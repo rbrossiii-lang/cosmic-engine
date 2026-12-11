@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from src.ccbh import CCBHHistory, solve_ccbh_history, solve_lcdm_mnu
 from src.cosmology import (
     GP_KNOTS_A_ASC,
     OMEGA_R_H2,
@@ -106,6 +107,9 @@ class MultiProbeLikelihood:
         if model == "LCDM":
             self.param_names = base_names
             self.prior_bounds = base_bounds
+        elif model == "LCDM_mnu":
+            self.param_names = base_names + ["sum_mnu"]
+            self.prior_bounds = base_bounds + [(0.0, 0.50)]
         elif model == "wCDM":
             self.param_names = base_names + ["w0"]
             self.prior_bounds = base_bounds + [(-1.6, -0.4)]
@@ -131,6 +135,18 @@ class MultiProbeLikelihood:
             draws = -1.0 + rng_trunc.multivariate_normal(np.zeros(len(GP_KNOTS_A_ASC)), K, size=200000)
             in_box = np.mean(np.all((draws >= -2.8) & (draws <= -0.05), axis=1))
             self._gp_log_norm = -0.5 * float(logdet) - float(np.log(max(in_box, 1e-6)))
+        elif model in ("CCBH_Trinca", "CCBH_Madau", "CCBH_Matthews", "CCBH_Harikane"):
+            self.param_names = ["omega_c_h2", "omega_b_proj", "Xi"]
+            xi_max = 15.0 if model in ("CCBH_Madau", "CCBH_Harikane") else 6.0
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.01, xi_max)]
+        elif model in ("CCBH_Trinca_mnu", "CCBH_Madau_mnu"):
+            self.param_names = ["omega_c_h2", "omega_b_proj", "Xi", "sum_mnu"]
+            xi_max = 15.0 if model == "CCBH_Madau_mnu" else 6.0
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.01, xi_max), (0.0, 0.50)]
+        elif model in ("CCBH_Trinca_Thawing", "CCBH_Madau_Thawing"):
+            self.param_names = ["omega_c_h2", "omega_b_proj", "Xi", "k"]
+            xi_max = 25.0 if model == "CCBH_Madau_Thawing" else 10.0
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.01, xi_max), (0.5, 3.0)]
         else:
             raise ValueError(f"Unknown model: {model}")
 
@@ -159,6 +175,30 @@ class MultiProbeLikelihood:
             lp_gp = -0.5 * float(dw @ (self._gp_inv_k @ dw)) + self._gp_log_norm
             return self._flat_log_prior + lp_gp
         return self._flat_log_prior
+
+    def _sfrd_name(self) -> str:
+        if "Trinca" in self.model:
+            return "Trinca24"
+        if "Madau" in self.model:
+            return "MadauFragos17"
+        if "Matthews" in self.model:
+            return "Matthews21_MF17"
+        if "Harikane" in self.model:
+            return "Harikane24_UV"
+        raise ValueError(f"No SFRD mapping for {self.model}")
+
+    def reconstruct_ccbh_history(self, theta: np.ndarray) -> CCBHHistory | None:
+        """Build CCBHHistory (or LCDM_mnu history) for CCBH / neutrino models; returns None otherwise."""
+        if self.model == "LCDM_mnu":
+            return solve_lcdm_mnu(float(theta[0]), float(theta[1]), float(theta[2]), float(theta[3]))
+        if self.model.startswith("CCBH_"):
+            oc_h2, ob_proj, xi = float(theta[0]), float(theta[1]), float(theta[2])
+            if self.model.endswith("_mnu"):
+                return solve_ccbh_history(self._sfrd_name(), oc_h2, ob_proj, xi, k=3.0, sum_mnu=float(theta[3]))
+            if self.model.endswith("_Thawing"):
+                return solve_ccbh_history(self._sfrd_name(), oc_h2, ob_proj, xi, k=float(theta[3]), sum_mnu=0.06)
+            return solve_ccbh_history(self._sfrd_name(), oc_h2, ob_proj, xi, k=3.0, sum_mnu=0.06)
+        return None
 
     def _decode_physics(self, theta: np.ndarray) -> tuple[float, float, float, float, float, DarkEnergyHistory | None, float, bool]:
         om, h, obh2 = float(theta[0]), float(theta[1]), float(theta[2])
@@ -189,6 +229,42 @@ class MultiProbeLikelihood:
             raise ValueError(f"Unknown model: {self.model}")
 
     def chi2(self, theta: np.ndarray) -> float:
+        delta_m = float(theta[-1]) if self.lowz_offset_mode is not None else 0.0
+        ccbh_hist = self.reconstruct_ccbh_history(theta)
+        if ccbh_hist is not None:
+            if not ccbh_hist.is_valid:
+                return 1e12
+            total_chi2 = 0.0
+            r_d = None
+            if self.cmb is not None or self.bao is not None:
+                R, l_A, ob_out, r_d = ccbh_hist.cmb_compressed_and_rd()
+                if not (np.isfinite(R) and np.isfinite(l_A) and np.isfinite(r_d)):
+                    return 1e12
+                if self.cmb is not None:
+                    diff_cmb = np.array([R, l_A, ob_out]) - self.cmb.mean
+                    total_chi2 += float(diff_cmb @ (self.cmb.inv_cov @ diff_cmb))
+            if self.bao is not None:
+                preds = ccbh_hist.bao_predictions(self.bao.z, self.bao.quantities, r_d)
+                if np.any(~np.isfinite(preds)):
+                    return 1e12
+                diff_bao = self.bao.values - preds
+                total_chi2 += float(diff_bao @ (self.bao.inv_cov @ diff_bao))
+            if self.sn is not None:
+                mu_th = ccbh_hist.distance_modulus_sn(self.sn.z_cmb, self.sn.z_hel)
+                if np.any(~np.isfinite(mu_th)):
+                    return 1e12
+                if self.lowz_mask is not None and delta_m != 0.0:
+                    mu_th = mu_th + delta_m * self.lowz_mask
+                delta_sn = mu_th - self.sn.mu_obs
+                total_chi2 += float(delta_sn @ (self.sn.proj_inv_cov @ delta_sn))
+            if self.cc is not None:
+                hz_pred = ccbh_hist.H(self.cc.z)
+                if np.any(~np.isfinite(hz_pred)):
+                    return 1e12
+                diff_cc = self.cc.hz - hz_pred
+                total_chi2 += float(diff_cc @ (self.cc.inv_cov @ diff_cc))
+            return total_chi2
+
         om, h, obh2, w0, wa, de_hist, delta_m, ok = self._decode_physics(theta)
         if not ok:
             return 1e12

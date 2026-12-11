@@ -21,25 +21,40 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 - [`LAB_LOG.md`](LAB_LOG.md) — Running lab notebook updated after every automated research cycle.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
 - `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — Core vectorized cosmological physics engine (`cosmology.py`), multi-probe datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`, `exp02`, `exp03`, ...).
+- `src/` — Core vectorized cosmological physics (`cosmology.py`), coupled CCBH + massive-neutrino ODE solver (`ccbh.py`), GWTC multi-messenger population engine (`gwtc_ccbh.py`), multi-probe datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`, `exp02`, `exp03`, `exp04`, ...).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 2 — 6-Probe Forensic Arena: DESI DR2 + Planck CMB + 32 Cosmic Chronometers + 4 Supernova Compilations)
+## Current Scoreboard (Cycle 3 — Phase 4: CCBH Cosmology vs 259 LIGO/Virgo/KAGRA BBHs)
 
-| Dataset (`DESI DR2 + Planck CMB + 32 CC + ...`) | $\Lambda$CDM $\chi^2$ | $w_0 w_a$CDM $\Delta\chi^2$ ($\sigma$) | $w_0 w_a$CDM $\Delta\ln Z$ (Bayes Factor) | Non-Phantom Thawing $\Delta\ln Z$ | Model-Free GP-Spline $\Delta\ln Z$ | $\Lambda$CDM + 1 Low-$z$ Step $\Delta\ln Z$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **No SNe (Geometric + Clocks Only)** | 29.89 | +7.10 (2.19$\sigma$) | +0.15 (1.16$\times$) | -1.84 (0.16$\times$) | -0.32 (0.73$\times$) | — |
-| **+ Pantheon+** (1,590 SNe) | 1435.70 | +7.28 (2.22$\sigma$) | **-1.28** (0.28$\times$, favors $\Lambda$CDM) | -0.86 (0.42$\times$) | -0.70 (0.50$\times$) | -2.02 (0.13$\times$) |
-| **+ DES-Dovekie** (1,820 recalibrated SNe) | 1665.01 | +10.42 (2.78$\sigma$) | **+0.28** (1.32$\times$, coin-flip) | -0.08 (0.92$\times$) | +0.04 (1.04$\times$) | **+0.96** ($z<0.1$) / **+1.16** (ext) |
-| **+ Legacy DES-SN5YR** (1,829 old SNe) | 1679.39 | +17.56 (3.78$\sigma$) | +3.89 (48.7$\times$) | +2.78 (16.1$\times$) | +3.45 (31.4$\times$) | +3.89 (48.9$\times$) |
-| **+ Union3** (22 spline nodes / 2,087 SNe) | 58.32 | +13.25 (**3.21$\sigma$**) | **+2.33** (**10.3$\times$**) | +0.40 (1.49$\times$) | +1.77 (5.88$\times$) | — |
+### 1. Cosmological Bayesian Evidence Arena (`DESI DR2 + Planck CMB + 32 CC + Supernovae`)
 
-### Key Cycle 2 Discoveries (`results/exp03_calibration_audit_and_modelfree/`)
-1. **The 339-Star Smoking Gun:** Comparing the exact same exploding stars measured by both DES and Pantheon+ reveals a **$+0.0327 \pm 0.0078\text{ mag}$ ($4.18\sigma$)** brightness step at $z < 0.1$ in `DES-Dovekie` ($+0.0414\text{ mag}$, $5.75\sigma$ in Legacy `DES-SN5YR`).
-2. **One Calibration Step Beats "Dying Dark Energy" in DES-Dovekie:** Allowing one systematic low-$z$ zero-point offset ($\Delta M_{\text{low-}z} \approx +0.035\text{ mag}$) beats $w_0 w_a$CDM in Bayesian Evidence ($\Delta\ln Z = +0.68$ to $+0.88$) and collapses DES-Dovekie's evolving-DE signal from $2.78\sigma \to \mathbf{1.10\sigma}$ (and $2.78\sigma \to \mathbf{1.08\sigma}$ when excising $z < 0.10$ SNe). Meanwhile, `Pantheon+` ($1.93\sigma$) and `Union3` ($3.24\sigma \to 2.31\sigma$) retain a genuine high-$z$ residual!
-3. **Model-Free Reconstruction & Independent Clocks:** The 8D `GPSplineW` curve traces a smooth non-monotonic bump in $\rho_{\text{DE}}(z)/\rho_{\text{DE},0}$ around $z \approx 0.5$ and dips to $\sim 0.75$ at $z = 2$, while 32 Cosmic Chronometers + 6 DESI radial BAO give a supernova-free $H_0 = 69.38 \pm 4.2\text{ km/s/Mpc}$ and flat Sahni $Om(z) = 0.273$ ($p = 0.363$).
-4. **25 Synthetic $\Lambda$CDM Null Universes:** Random full-covariance noise reaches at most $\Delta\chi^2 = 5.45$ (mean $1.97$, $0/25$ exceed Pantheon+ or DES-Dovekie), and Mock #0 GP-Spline rejects extra knots by $\Delta\ln Z = -3.38$ ($29:1$).
-5. **Plots:** [`results/exp03_calibration_audit_and_modelfree/`](results/exp03_calibration_audit_and_modelfree/) (`fig1_sn_calibration_forensics.png`, `fig2_modelfree_wz_rho_de.png`, `fig3_cc_hz_and_om_null_test.png`, `fig4_redteam_null_injection.png`).
+| Dataset | $\Lambda$CDM $\chi^2$ | $w_0 w_a$CDM $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Trinca $k=3$ [3p] $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Madau $k=3$ [3p] $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Thawing $k<3$ [4p] $\Delta\chi^2$ ($\Delta\ln Z$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **No SNe (`DESI + CMB + CC`)** | 29.89 | -7.10 (+0.14) | **-2.27 (+0.34)** | +2.58 (-1.42) | -4.33 (-0.75) |
+| **+ Pantheon+** (1,590 SNe) | 1435.70 | -7.28 (-1.30) | +1.92 (-1.77) | +12.37 (-6.32) | **-7.54 (+0.58)** |
+| **+ DES-Dovekie** (1,820 SNe) | 1665.01 | -10.42 (+0.25) | +3.33 (-2.48) | +15.76 (-8.01) | **-8.91 (+1.21)** |
+| **+ Union3** (22 binned nodes) | 58.32 | **-13.25 (+2.29)** | +1.08 (-1.36) | — | **-8.88 (+1.63)** |
+
+### 2. Multi-Messenger Guillotine: 259 `FAR < 1/yr` GWTC-2.1–5.0 BBHs ($m_{\mathrm{th}} = 2.0 M_\odot$)
+
+| Hypothesis / Dataset Split | Delay-Time Prior | $\log_{10} P_{\mathrm{surv}}$ (MC 95% Opt.) | Rejection ($\sigma$) | Verdict |
+| :--- | :--- | :---: | :---: | :--- |
+| **GWTC-2.1/3 O1–O3** ($N=69, m_2$) | Log-Uniform ($1/t_d$) | -2.66 (-2.65) | 3.50$\sigma$ | Tension only |
+| **GWTC-4.1/5.0 O4 New** ($N=190, m_2$) | Log-Uniform ($1/t_d$) | **-7.10** (-7.14) | **5.72$\sigma$** | Falsified by O4 alone! |
+| **Combined 259 BBHs ($m_1$ Conservative)** | Log-Uniform ($1/t_d$) | **-7.02** (-6.83) | **5.69$\sigma$** | Falsified on $m_1$ alone! |
+| **Combined 259 BBHs ($k=3, m_2$)** | Log-Uniform ($1/t_d$) | **-9.76** (-9.84) | **6.70$\sigma$** | **Decisively Falsified** |
+| **Cosmo Champion Thawing ($k=2.71, m_2$)** | Log-Uniform ($1/t_d$) | **-8.37** (-8.44) | **6.21$\sigma$** | **Cosmo Winner Falsified** |
+| **Combined 259 BBHs ($k=3, m_2$)** | `Trinca24` $\text{SFRD} \times 1/t_d$ | **-21.82** (-22.05) | **10.02$\sigma$** | Crushed by cosmic noon |
+| **Combined 259 BBHs ($k=3, m_2$)** | Peters (1964) GW Inspiral | **-88.29** (-88.36) | **20.16$\sigma$** | Crushed by $m^3$ decay |
+
+### Key Cycle 3 Discoveries (`results/exp04_ccbh_and_gwtc_multimessenger/`)
+1. **Cosmology Loves Baryon-to-DE Thawing (`CCBH_Trinca_Thawing`, $k \approx 2.71$):** Removing constant vacuum $k=3$ in favor of a thawing exponent $k \approx 2.70\text{–}2.76$ beats $\Lambda$CDM across **all** supernova surveys (`Pantheon+`: $\Delta\chi^2 = -7.54, \Delta\ln Z = +0.58$; `DES-Dovekie`: $\Delta\chi^2 = -8.91, \Delta\ln Z = +1.21$; `Union3`: $\Delta\chi^2 = -8.88, \Delta\ln Z = +1.63$) with **1 fewer parameter** than $w_0 w_a$CDM — mimicking phantom crossing purely through baryon depletion!
+2. **Neutrino-Mass Relief Confirmed:** Standard $\Lambda$CDM on `DESI DR2 + Planck CMB + CC` squeezes $\Sigma m_\nu$ against $0$ ($\text{median } 0.011\text{ eV}$, $95\% < 0.086\text{ eV}$, $P(>0.059\text{ NO}) = 11\%$). Baryon conversion in `CCBH_Trinca` relaxes it to $\Sigma m_\nu = 0.056\text{ eV}$ ($95\% < 0.156\text{ eV}$, $48\% > \text{NO}$) while preserving $71.7\%$ cosmic baryons; `CCBH_Madau` pushes $\Sigma m_\nu = 0.128\text{ eV}$ ($82\% > \text{NO}$) but fails SN/BAO fits ($\Delta\ln Z = -6.32$ to $-8.01$).
+3. **259 LIGO/Virgo/KAGRA Black Holes Destroy Physical BH Coupling ($k \approx 3$ and $k = 2.71$):** Even with the most conservative unweighted $1/t_d$ delay times, O4's low-mass binaries push $k=3$ to **$6.70\sigma$** ($5.69\sigma$ on primary $m_1$ alone!) and cosmology's $k=2.71$ favorite to **$6.21\sigma$** ($5.18\sigma$ on $m_1$). Two-channel mixture bounds force $f_{\text{CCBH}} < 13.9\%$ ($95\%$ CL) and $k \lesssim 1.4$ ($w_{\text{phys}} \gtrsim -0.47$, non-accelerating), while even hyper-generous escape hatches ($m_{\text{th}} = 1.2 M_\odot, t_{\min} = 0.01\text{ Gyr}, z_{\max} = 20$) leave $5.08\sigma$ exclusion!
+4. **Triple Red-Team Knockout:** (a) Required conversion $\Xi = 1.27\text{–}2.00$ exceeds theoretical Chabrier metal-poor stellar IMF black-hole remnant yields ($f_{\text{BH}} \le 0.0708$) by **$18\times\text{–}28\times$**; (b) 250 BBHs with $\chi_{\text{eff}}$ show zero redshift spin dilution ($\rho = +0.029, p = 0.65$); (c) `30%` of the $28\text{–}42 M_\odot$ PPISN peak smears below $20 M_\odot$ at birth. *Bonus Cycle 2 Link:* Floating Cycle 2's $\Delta M_{\text{low-}z}$ absorbs part of `DES-Dovekie`'s thawing preference ($\Delta\ln Z = -1.29$ vs $\Lambda$CDM+step), whereas `Pantheon+` still favors thawing ($\Delta\chi^2 = -5.15$ at $\Delta M_{\text{low-}z} = +0.0055$).
+5. **Plots:** [`results/exp04_ccbh_and_gwtc_multimessenger/`](results/exp04_ccbh_and_gwtc_multimessenger/) (`fig1_ccbh_cosmo_arena_and_de_density.png` through `fig5_redteam_sfrd_imf_and_lowz_step.png`).
+
+*Previous Cycle 2 Calibration Audit archive:* [`results/exp03_calibration_audit_and_modelfree/`](results/exp03_calibration_audit_and_modelfree/).

@@ -24,6 +24,8 @@ def _default_x0(like: MultiProbeLikelihood) -> np.ndarray:
     base = [0.31, 0.68, 0.0224]
     if like.model == "LCDM":
         x0 = base
+    elif like.model == "LCDM_mnu":
+        x0 = [0.305, 0.684, 0.0224, 0.04]
     elif like.model == "wCDM":
         x0 = base + [-0.98]
     elif like.model == "w0waCDM":
@@ -34,6 +36,22 @@ def _default_x0(like: MultiProbeLikelihood) -> np.ndarray:
         x0 = base + [-0.88, 1.5]
     elif like.model == "GPSplineW":
         x0 = base + [-1.0] * len(GP_KNOTS_A_ASC)
+    elif like.model == "CCBH_Trinca":
+        x0 = [0.1185, 0.0224, 1.30]
+    elif like.model == "CCBH_Madau":
+        x0 = [0.1185, 0.0224, 6.00]
+    elif like.model == "CCBH_Matthews":
+        x0 = [0.1185, 0.0224, 2.70]
+    elif like.model == "CCBH_Harikane":
+        x0 = [0.1185, 0.0224, 6.20]
+    elif like.model == "CCBH_Trinca_mnu":
+        x0 = [0.1185, 0.0224, 1.30, 0.05]
+    elif like.model == "CCBH_Madau_mnu":
+        x0 = [0.1185, 0.0224, 6.00, 0.10]
+    elif like.model == "CCBH_Trinca_Thawing":
+        x0 = [0.1185, 0.0224, 1.50, 2.75]
+    elif like.model == "CCBH_Madau_Thawing":
+        x0 = [0.1185, 0.0224, 7.00, 2.75]
     else:
         raise ValueError(f"No default x0 for {like.model}")
     if like.lowz_offset_mode is not None:
