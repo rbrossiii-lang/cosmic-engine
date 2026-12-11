@@ -7,6 +7,7 @@ __pycache__/
 # Large downloaded covariance / raw catalog binaries (reproducible via scripts/fetch_data.sh)
 data/pantheon_plus/*.cov
 data/des_sn5yr/*.npz
+data/des_sn5yr_legacy/*.txt
 data/ligo/*.h5
 data/ligo/*.hdf5
 *.fits

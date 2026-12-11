@@ -1,4 +1,13 @@
-"""Dataset loaders for public cosmology archives (DESI DR2, Pantheon+, DES-SN5YR/Dovekie, Planck 2018 CMB)."""
+"""
+Dataset loaders for public cosmology archives:
+  - DESI DR2 BAO (13 measurements, z = 0.295 to 2.33)
+  - Planck 2018 CMB compressed distance priors (R, l_A, omega_b_h2)
+  - Pantheon+SH0ES Supernovae (N = 1,590 Hubble-flow SNe)
+  - DES-SN5YR / DES-Dovekie recalibrated Supernovae (N = 1,820 SNe)
+  - Legacy DES-SN5YR Vincenzi+24 Supernovae (N = 1,829 SNe)
+  - Union3 / UNITY1.5 Supernovae (22 redshift spline nodes)
+  - Cosmic Chronometers (32 H(z) points with Moresco 2020 full stat+sys covariance)
+"""
 
 from __future__ import annotations
 
@@ -27,12 +36,25 @@ class SupernovaDataset:
     inv_cov: np.ndarray
     proj_inv_cov: np.ndarray  # Analytically marginalized over absolute magnitude M_B!
     log_c_norm: float
+    idsurvey: np.ndarray | None = None
+    cid: np.ndarray | None = None
+    cov: np.ndarray | None = None
 
 
 @dataclass
 class CMBPriorDataset:
     name: str
     mean: np.ndarray   # [R, l_A, omega_b_h2]
+    cov: np.ndarray
+    inv_cov: np.ndarray
+
+
+@dataclass
+class CosmicChronometersDataset:
+    name: str
+    z: np.ndarray
+    hz: np.ndarray
+    err_stat: np.ndarray
     cov: np.ndarray
     inv_cov: np.ndarray
 
@@ -71,7 +93,7 @@ def load_desi_dr2_bao(root_dir: str | Path, drop_z: float | None = None) -> BAOD
     inv_cov = np.linalg.inv(cov)
 
     return BAODataset(
-        name=f"DESI DR2 BAO" + (f" (drop z={drop_z})" if drop_z is not None else " (All Tracers)"),
+        name="DESI DR2 BAO" + (f" (drop z={drop_z})" if drop_z is not None else " (All Tracers)"),
         z=z_arr,
         values=val_arr,
         quantities=qty_list,
@@ -90,7 +112,31 @@ def _build_projected_precision(inv_cov: np.ndarray) -> tuple[np.ndarray, float]:
     c_sum = float(np.sum(v))
     proj = inv_cov - np.outer(v, v) / c_sum
     log_c_norm = float(np.log(c_sum / (2.0 * np.pi)))
-    return np.ascontiguousarray(proj, dtype=np.float32), log_c_norm
+    return np.ascontiguousarray(proj, dtype=np.float64), log_c_norm
+
+
+def slice_supernova_dataset(sn: SupernovaDataset, mask: np.ndarray, label_suffix: str = "") -> SupernovaDataset:
+    """
+    Exact marginalization subsetting of a SupernovaDataset onto boolean `mask`.
+    Important: slices the COVARIANCE matrix C_KK (not the precision matrix!) and re-inverts.
+    """
+    idx = np.where(mask)[0]
+    cov_full = sn.cov if sn.cov is not None else np.linalg.inv(sn.inv_cov)
+    cov_sub = cov_full[np.ix_(idx, idx)]
+    inv_cov_sub = np.linalg.inv(cov_sub)
+    proj, log_c = _build_projected_precision(inv_cov_sub)
+    return SupernovaDataset(
+        name=f"{sn.name}{label_suffix} (N={len(idx)})",
+        z_cmb=sn.z_cmb[idx],
+        z_hel=sn.z_hel[idx],
+        mu_obs=sn.mu_obs[idx],
+        inv_cov=inv_cov_sub,
+        proj_inv_cov=proj,
+        log_c_norm=log_c,
+        idsurvey=sn.idsurvey[idx] if sn.idsurvey is not None else None,
+        cid=sn.cid[idx] if sn.cid is not None else None,
+        cov=cov_sub,
+    )
 
 
 def load_pantheon_plus(root_dir: str | Path, z_min: float = 0.01) -> SupernovaDataset:
@@ -120,28 +166,36 @@ def load_pantheon_plus(root_dir: str | Path, z_min: float = 0.01) -> SupernovaDa
         inv_cov=inv_cov,
         proj_inv_cov=proj,
         log_c_norm=log_c,
+        idsurvey=df["IDSURVEY"].to_numpy(dtype=int)[idx],
+        cid=df["CID"].to_numpy(dtype=str)[idx],
+        cov=cov_sub,
     )
 
 
 def load_des_sn5yr(root_dir: str | Path) -> SupernovaDataset:
     """
-    Load DES-SN5YR / DES-Dovekie supernovae (N=1,820) and exact STAT+SYS inverse covariance.
+    Load DES-SN5YR / DES-Dovekie recalibrated supernovae (N=1,820) and exact STAT+SYS inverse covariance.
     Note: STAT+SYS.npz stores the upper-triangular INVERSE covariance matrix directly.
     """
     data_dir = Path(root_dir) / "data" / "des_sn5yr"
-    rows = []
+    cids, surveys, z_cmb_l, z_hel_l, mu_l = [], [], [], [], []
     with open(data_dir / "DES-Dovekie_HD.csv", "r", encoding="utf-8") as f:
         for line in f:
             s = line.strip()
             if s.startswith("SN:"):
                 parts = s.split()
                 # VARNAMES: CID IDSURVEY zHD zHEL MU MUERR MUERR_VPEC MUERR_SYS PROBIA_BEAMS
-                rows.append((float(parts[3]), float(parts[4]), float(parts[5])))
+                cids.append(parts[1])
+                surveys.append(int(parts[2]))
+                z_cmb_l.append(float(parts[3]))
+                z_hel_l.append(float(parts[4]))
+                mu_l.append(float(parts[5]))
 
-    arr = np.array(rows, dtype=float)
-    z_cmb = arr[:, 0]
-    z_hel = arr[:, 1]
-    mu_obs = arr[:, 2]
+    z_cmb = np.array(z_cmb_l, dtype=float)
+    z_hel = np.array(z_hel_l, dtype=float)
+    mu_obs = np.array(mu_l, dtype=float)
+    idsurvey = np.array(surveys, dtype=int)
+    cid = np.array(cids, dtype=str)
 
     npz = np.load(data_dir / "STAT+SYS.npz")
     n = int(npz["nsn"][0])
@@ -161,6 +215,104 @@ def load_des_sn5yr(root_dir: str | Path) -> SupernovaDataset:
         inv_cov=inv_cov,
         proj_inv_cov=proj,
         log_c_norm=log_c,
+        idsurvey=idsurvey,
+        cid=cid,
+        cov=None,
+    )
+
+
+def load_des_sn5yr_legacy(root_dir: str | Path) -> SupernovaDataset:
+    """
+    Load Legacy DES-SN5YR (Vincenzi+24, N=1,829) with full STAT+SYS covariance
+    (systematic covsys_000.txt + diagonal MUERR_FINAL^2).
+    """
+    data_dir = Path(root_dir) / "data" / "des_sn5yr_legacy"
+    df = pd.read_csv(data_dir / "DES-SN5YR_HD.csv")
+    with open(data_dir / "covsys_000.txt", "r", encoding="utf-8") as f:
+        n_total = int(f.readline().strip())
+        cov_flat = np.fromfile(f, sep=" ", count=n_total * n_total)
+    assert n_total == len(df), f"Mismatch DESY5 rows ({len(df)}) vs cov ({n_total})"
+    cov = cov_flat.reshape((n_total, n_total))
+    muerr = df["MUERR_FINAL"].to_numpy(dtype=float)
+    cov = cov + np.diag(muerr ** 2)
+
+    inv_cov = np.linalg.inv(cov)
+    proj, log_c = _build_projected_precision(inv_cov)
+
+    return SupernovaDataset(
+        name=f"DES-SN5YR Legacy (N={n_total})",
+        z_cmb=df["zHD"].to_numpy(dtype=float),
+        z_hel=df["zHEL"].to_numpy(dtype=float),
+        mu_obs=df["MU"].to_numpy(dtype=float),
+        inv_cov=inv_cov,
+        proj_inv_cov=proj,
+        log_c_norm=log_c,
+        idsurvey=df["IDSURVEY"].to_numpy(dtype=int),
+        cid=df["CID"].to_numpy(dtype=str),
+        cov=cov,
+    )
+
+
+def load_union3(root_dir: str | Path) -> SupernovaDataset:
+    """Load Union3 / UNITY1.5 compilation (22 redshift spline bins covering 2,087 SNe)."""
+    data_dir = Path(root_dir) / "data" / "union3"
+    df = pd.read_csv(data_dir / "lcparam_full.txt", sep=r"\s+", comment="#",
+                     names=["name", "zcmb", "zhel", "dz", "mb", "dmb", "x1", "dx1", "color", "dcolor",
+                            "3rdvar", "d3rdvar", "cov_m_s", "cov_m_c", "cov_s_c", "set", "ra", "dec", "biascor"])
+    with open(data_dir / "mag_covmat.txt", "r", encoding="utf-8") as f:
+        n_total = int(f.readline().strip())
+        cov_flat = np.fromfile(f, sep=" ", count=n_total * n_total)
+    assert n_total == len(df), f"Mismatch Union3 rows ({len(df)}) vs cov ({n_total})"
+    cov = cov_flat.reshape((n_total, n_total))
+    inv_cov = np.linalg.inv(cov)
+    proj, log_c = _build_projected_precision(inv_cov)
+
+    z_cmb = df["zcmb"].to_numpy(dtype=float)
+    return SupernovaDataset(
+        name=f"Union3 (22 spline nodes)",
+        z_cmb=z_cmb,
+        z_hel=z_cmb.copy(),
+        mu_obs=df["mb"].to_numpy(dtype=float),
+        inv_cov=inv_cov,
+        proj_inv_cov=proj,
+        log_c_norm=log_c,
+        cov=cov,
+    )
+
+
+def load_cosmic_chronometers(root_dir: str | Path) -> CosmicChronometersDataset:
+    """
+    Load 32 Cosmic Chronometer H(z) measurements (0.07 <= z <= 1.965) and construct
+    the full Moresco et al. (2020) statistical + systematic covariance matrix:
+        Cov = Cov_stat + Cov_IMF + Cov_SPS_ooo
+    """
+    data_dir = Path(root_dir) / "data" / "cosmic_chronometers"
+    cc_arr = np.loadtxt(data_dir / "HzTable_MM_BC32.txt")
+    z = cc_arr[:, 0]
+    hz = cc_arr[:, 1]
+    err_stat = cc_arr[:, 2]
+
+    sys_arr = np.loadtxt(data_dir / "data_MM20.dat", comments="#")
+    zmod = sys_arr[:, 0]
+    imf = sys_arr[:, 1]
+    spsooo = sys_arr[:, 4]
+
+    imf_intp = np.interp(z, zmod, imf) / 100.0
+    spsooo_intp = np.interp(z, zmod, spsooo) / 100.0
+
+    cov_diag = np.diag(err_stat ** 2)
+    cov_imf = np.outer(hz * imf_intp, hz * imf_intp)
+    cov_spsooo = np.outer(hz * spsooo_intp, hz * spsooo_intp)
+    cov = cov_diag + cov_imf + cov_spsooo
+    inv_cov = np.linalg.inv(cov)
+
+    return CosmicChronometersDataset(
+        name="Cosmic Chronometers (32 H(z), Moresco+2020 Cov)",
+        z=z,
+        hz=hz,
+        err_stat=err_stat,
+        cov=cov,
+        inv_cov=inv_cov,
     )
 
 

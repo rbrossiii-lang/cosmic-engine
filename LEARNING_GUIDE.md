@@ -69,3 +69,22 @@ So how do scientists avoid fooling themselves with overly flexible equations? **
   - $> 100\times$: Decisive — rewrite the physics textbooks!
 
 In Cycle 1, even when evolving dark energy hit **$3.05\sigma$** in raw error on DES-SN5YR, its Bayes Factor was only **$2.0\times$** (and **$0.32\times$** on Pantheon+, actually favoring constant dark energy 3-to-1!). That's why real physicists check *both* $\sigma$ and Bayesian Evidence!
+
+---
+
+## 8. The "Same Star, Two Rulers" Calibration Trap (Cycle 2 Lesson)
+Suppose you measure your height using a metal ruler in inches for your legs and a stretched plastic tape measure for your torso. You might think your torso grew weird!
+Astronomers face the exact same trap when stitching together supernova surveys:
+- **DES-Dovekie** measured ~1,620 distant exploding stars ($z > 0.1$) with one telescope (the Blanco 4m in Chile), then stitched on ~200 *nearby* supernovae ($z < 0.1$) measured by completely different telescopes (Foundation, CfA, CSP).
+- In Cycle 2, we noticed **339 identical exploding stars** appear in *both* DES-Dovekie and Pantheon+. Comparing the exact same stars directly cancels out all cosmology — and exposed a **3.3% brightness jump (`+0.0327 mag`, $4.18\sigma$)** between the nearby anchor stars and the distant DES stars!
+- Allowing **one single calibration number** for that ruler mismatch beats "dying dark energy" in Bayesian Evidence on DES-Dovekie, dropping the signal from $2.78\sigma$ down to a sleepy $1.10\sigma$!
+
+## 9. Gaussian Process Splines & The Sahni $Om(z)$ Null Test (Cycle 2 Lesson)
+In Cycle 1 we forced dark energy to follow a rigid straight line: $w(a) = w_0 + w_a (1 - a)$. That's dangerous: if dark energy bends slightly today, a stiff straight line can **overshoot** past $w = -1$ at early times just because straight lines have to keep going straight!
+- A **Gaussian Process Spline (`GPSplineW`)** removes the ruler: it places 5 smooth control knots across cosmic history and lets the telescope data bend the curve freely — penalized only for unnecessary wiggles.
+- Even better, **Cosmic Chronometers** are ancient, dead galaxies whose stars all formed together like cosmic stopwatches. Comparing their ages at different redshifts measures the universe's expansion speed $H(z)$ directly — **without needing supernovae or early-universe rulers**. Feeding them into **Sahni's $Om(z)$ formula** turns constant dark energy ($\Lambda$CDM) into a simple test: *is the line horizontal?* (Spoiler: with current error bars, $Om(z)$ is completely flat at $0.273$, $p = 0.36$!).
+
+## 10. Beware the "Look-Elsewhere Trap" (Why We Test on Fake Universes!)
+If you flip a fair coin 140 times and ask, *"What is the chance the running average ever dipped below 50%?"*, the answer is **almost 100%**!
+In Cycle 2, when we asked our flexible 5-knot curve *"Did $w(z)$ dip below $-1$ anywhere between $z = 0.15$ and $z = 2.0$?"*, it said **100%** on real data — *and* **100%** on a completely fake $\Lambda$CDM universe where the true value was nailed to $-1.0$! Checking synthetic null universes saved us from a classic statistical illusion!
+

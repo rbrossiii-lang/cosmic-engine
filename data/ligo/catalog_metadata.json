@@ -1,0 +1,299 @@
+{
+  "generated_utc": "2026-12-11T14:07:46Z",
+  "source_index_url": "https://gwosc.org/eventapi/json/",
+  "available_gwosc_catalogs": [
+    "GWTC-1-confident",
+    "GWTC-1-marginal",
+    "GWTC-2",
+    "GWTC-2.1-auxiliary",
+    "GWTC-2.1-confident",
+    "GWTC-2.1-marginal",
+    "GWTC-3-confident",
+    "GWTC-3-marginal",
+    "GWTC-4.0",
+    "GWTC-4.1",
+    "GWTC-5.0",
+    "IAS-O3a",
+    "Initial_LIGO_Virgo",
+    "O1_O2-Preliminary",
+    "O3_Discovery_Papers",
+    "O3_IMBH_marginal",
+    "O4_Discovery_Papers",
+    "GWTC"
+  ],
+  "audited_catalogs": {
+    "GWTC-1-confident": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-1-confident",
+      "json_bytes": 20950,
+      "event_count": 11
+    },
+    "GWTC-2.1-confident": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident",
+      "json_bytes": 102977,
+      "event_count": 54
+    },
+    "GWTC-3-confident": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-3-confident",
+      "json_bytes": 66630,
+      "event_count": 35
+    },
+    "GWTC-4.1": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-4.1",
+      "json_bytes": 263754,
+      "event_count": 140
+    },
+    "GWTC-5.0": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-5.0",
+      "json_bytes": 303234,
+      "event_count": 161
+    },
+    "GWTC-2": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-2",
+      "json_bytes": 74289,
+      "event_count": 39
+    },
+    "GWTC-2.1-marginal": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-2.1-marginal",
+      "json_bytes": 3802,
+      "event_count": 2
+    },
+    "GWTC-2.1-auxiliary": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-2.1-auxiliary",
+      "json_bytes": 3865,
+      "event_count": 2
+    },
+    "GWTC-3-marginal": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-3-marginal",
+      "json_bytes": 13196,
+      "event_count": 7
+    },
+    "GWTC-4.0": {
+      "url": "https://gwosc.org/eventapi/json/GWTC-4.0",
+      "json_bytes": 243131,
+      "event_count": 129
+    },
+    "O3_Discovery_Papers": {
+      "url": "https://gwosc.org/eventapi/json/O3_Discovery_Papers",
+      "json_bytes": 15186,
+      "event_count": 8
+    },
+    "O4_Discovery_Papers": {
+      "url": "https://gwosc.org/eventapi/json/O4_Discovery_Papers",
+      "json_bytes": 15368,
+      "event_count": 8
+    },
+    "IAS-O3a": {
+      "url": "https://gwosc.org/eventapi/json/IAS-O3a",
+      "json_bytes": 79155,
+      "event_count": 42
+    },
+    "GWTC": {
+      "url": "https://gwosc.org/eventapi/json/GWTC",
+      "json_bytes": 738435,
+      "event_count": 391
+    }
+  },
+  "deduplication": {
+    "release_order_applied": [
+      "GWTC-1-confident",
+      "GWTC-2.1-confident",
+      "GWTC-3-confident",
+      "GWTC-4.1",
+      "GWTC-5.0"
+    ],
+    "cumulative_gwtc_exact_match": true,
+    "total_unique_confident_events": 391,
+    "events_with_parameter_estimation": 282,
+    "events_without_parameter_estimation": 109,
+    "confident_bbh_m2_gt_3": 273,
+    "confident_bbh_m2_gt_3_and_far_lt_1yr": 259,
+    "non_bbh_pe_events_m2_le_3": 9,
+    "counts_by_active_catalog_all": {
+      "GWTC-5.0": 161,
+      "GWTC-4.1": 140,
+      "GWTC-2.1-confident": 54,
+      "GWTC-3-confident": 35,
+      "GWTC-1-confident": 1
+    },
+    "counts_by_active_catalog_bbh": {
+      "GWTC-5.0": 104,
+      "GWTC-4.1": 86,
+      "GWTC-2.1-confident": 51,
+      "GWTC-3-confident": 32
+    },
+    "counts_by_source_class": {
+      "BBH": 273,
+      "NO_PE": 109,
+      "NSBH_or_MassGap": 7,
+      "BNS": 2
+    },
+    "overlaps_and_supersessions": {
+      "GWTC-1_to_GWTC-2.1": {
+        "superseded_bbhs_count": 10,
+        "superseded_bbhs": [
+          "GW170823",
+          "GW170818",
+          "GW170814",
+          "GW170809",
+          "GW170729",
+          "GW170608",
+          "GW170104",
+          "GW151226",
+          "GW151012",
+          "GW150914"
+        ],
+        "retained_only_in_GWTC-1": [
+          "GW170817"
+        ]
+      },
+      "GWTC-2_to_GWTC-2.1": {
+        "gwtc2_total": 39,
+        "retained_in_gwtc21_confident": 36,
+        "demoted_to_marginal": [
+          "GW190426_152155"
+        ],
+        "demoted_to_auxiliary": [
+          "GW190424_180648",
+          "GW190909_114149"
+        ],
+        "new_in_gwtc21_confident": 8
+      },
+      "GWTC-4.0_to_GWTC-4.1": {
+        "gwtc40_total": 129,
+        "retained_in_gwtc41": 129,
+        "new_in_gwtc41": [
+          "GW230517_044807",
+          "GW230528_145129",
+          "GW230606_065320",
+          "GW230610_061439",
+          "GW230902_150325",
+          "GW231007_134720",
+          "GW231024_023603",
+          "GW231025_142306",
+          "GW231113_062050",
+          "GW231113_112825",
+          "GW231127_061546"
+        ]
+      },
+      "discovery_papers_outside_GWTC": {
+        "O3_Discovery_Papers": [
+          "GW200105_162426"
+        ],
+        "O4_Discovery_Papers": [
+          "GW250207_115645"
+        ]
+      }
+    }
+  },
+  "bbh_parameter_ranges": {
+    "mass_1_source": {
+      "count": 273,
+      "min": 7.3,
+      "median": 35.6,
+      "max": 137.0
+    },
+    "mass_2_source": {
+      "count": 273,
+      "min": 5.1,
+      "median": 24.2,
+      "max": 101.0
+    },
+    "chirp_mass_source": {
+      "count": 273,
+      "min": 5.29,
+      "median": 25.6,
+      "max": 101.0
+    },
+    "total_mass_source": {
+      "count": 273,
+      "min": 12.51,
+      "median": 60.5,
+      "max": 236.0
+    },
+    "final_mass_source": {
+      "count": 273,
+      "min": 11.94,
+      "median": 58.0,
+      "max": 222.0
+    },
+    "luminosity_distance": {
+      "count": 273,
+      "min": 212.0,
+      "median": 2200.0,
+      "max": 8280.0
+    },
+    "redshift": {
+      "count": 273,
+      "min": 0.05,
+      "median": 0.4,
+      "max": 1.18
+    },
+    "chi_eff": {
+      "count": 264,
+      "min": -0.31,
+      "median": 0.05,
+      "max": 0.68
+    },
+    "network_matched_filter_snr": {
+      "count": 273,
+      "min": 4.5,
+      "median": 11.0,
+      "max": 78.6
+    },
+    "p_astro_effective": {
+      "count": 273,
+      "min": 0.54334,
+      "median": 0.99,
+      "max": 1.0
+    },
+    "far_effective": {
+      "count": 273,
+      "min": 1e-07,
+      "median": 3.8e-05,
+      "max": 140.0
+    }
+  },
+  "missing_fields": {
+    "in_bbh_summary_csv": {
+      "chi_eff": 9,
+      "network_matched_filter_snr_lower": 190,
+      "p_astro": 10,
+      "far": 10
+    },
+    "in_all_confident_csv": {
+      "mass_1_source": 109,
+      "mass_2_source": 109,
+      "chirp_mass_source": 109,
+      "total_mass_source": 110,
+      "final_mass_source": 112,
+      "luminosity_distance": 109,
+      "redshift": 109,
+      "chi_eff": 118,
+      "network_matched_filter_snr_lower": 302,
+      "p_astro": 10,
+      "far": 10
+    }
+  },
+  "phase4_caveats": [
+    "Error bars (*_lower, *_upper) are signed 90% credible interval offsets relative to the posterior median (lower <= 0, upper >= 0), NOT 1-sigma standard deviations.",
+    "GWTC redshift and source-frame masses (*_source) are NOT independent of cosmology: redshift is derived from luminosity_distance assuming flat LCDM (Planck15 H0=67.9, Om0=0.3065 in GWTC-1/2.1/3 vs Planck18 H0=67.4, Om0=0.315 in GWTC-4.1/5.0), and redshift is rounded to 2 decimal places (0.01).",
+    "Detector-frame chirp_mass is null across GWTC-2.1/3/4.1/5.0 event-summary JSONs; reconstruct m_det = m_src * (1 + z_fid) or pull Zenodo posterior samples when testing alternative cosmologies / CCBH coupling.",
+    "GWTC-4.1 (88/140 with PE; 52 search-only) and GWTC-5.0 (104/161 with PE; 57 search-only) only release PE for events passing FAR < 1/yr (with 2-3 search-only exceptions having FAR <= 1/yr), whereas GWTC-2.1/3 ran PE on all p_astro > 0.5 candidates (leaving 14 BBHs with FAR > 1/yr, up to FAR=140/yr). Use passes_far_lt_1yr==True (N=259 BBHs) for a uniform significance cut.",
+    "The 10 GWTC-1 BBHs updated in GWTC-2.1-confident have p_astro=null and far=null in GWTC-2.1-confident; p_astro_effective/far_effective backfill these from GWTC-1-confident (all p_astro>=0.98, far<=0.02/yr) so a naive far<1 filter does not drop GW150914.",
+    "9 BBHs (2 in GWTC-4.1, 7 in GWTC-5.0) lack chi_eff in GWOSC summary JSONs; 190 O4 BBHs lack network_matched_filter_snr_lower/upper.",
+    "O4_Discovery_Papers contains GW250207_115645 (2025-02-07 UTC, SNR=68.91, m1=35.2, m2=30.6, dL=187 Mpc, z=0.04) from after the GWTC-5.0 O4b cutoff (2025-01-20), not yet in cumulative GWTC.",
+    "Summary JSONs contain no sky localization (RA/Dec) or full posterior samples; bright/dark standard-siren tests require either GW170817 (BNS in gwtc_all_confident_events.csv), spectral-siren mass features, or external Zenodo skymaps/samples."
+  ],
+  "output_files": {
+    "bbh_summary_csv": {
+      "path": "data/ligo/gwtc_confident_summary.csv",
+      "rows": 273,
+      "bytes": 96177
+    },
+    "all_confident_csv": {
+      "path": "data/ligo/gwtc_all_confident_events.csv",
+      "rows": 391,
+      "bytes": 125667
+    }
+  }
+}
