@@ -27,12 +27,17 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 
 ---
 
-## Current Scoreboard (Cycle 0 — DESI DR2 BAO Only, 13 Measurements)
-| Model | Plain-English Meaning | $\chi^2$ (lower = better fit) | $\Delta\chi^2$ vs $\Lambda$CDM | AIC | BIC | Best Fit |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **$\Lambda$CDM** | Constant Dark Energy | 10.27 | 0.00 | 14.27 | **15.40** | $\Omega_m = 0.297$ |
-| **$w$CDM** | Constant-$w$ Dark Energy | 9.04 | -1.23 | 15.04 | 16.74 | $\Omega_m = 0.298,\ w_0 = -0.91$ |
-| **$w_0 w_a$CDM** | Evolving / Dying Dark Energy | **5.62** | **-4.65** | **13.62** | 15.88 | $\Omega_m = 0.387,\ w_0 = -0.18,\ w_a = -2.72$ |
+## Current Scoreboard (Cycle 1 — Full Multi-Probe Bayesian Arena: DESI DR2 + Planck CMB + 3,410 Supernovae)
 
-*Takeaway: Even on DESI DR2 alone, evolving dark energy slashes $\chi^2$ by 4.65, but BIC says "not so fast — show me more data before adding 2 extra knobs." Next up (Cycle 1): add 3,500+ real supernovae (Pantheon+ & DES-SN5YR) + Big Bang afterglow (Planck CMB) + full Bayesian MCMC!*
+| Dataset Combination | $\Lambda$CDM $\chi^2$ | $w_0 w_a$CDM $\chi^2$ | $\Delta\chi^2$ Gain ($\sigma$) | Bayes Factor ($\Delta\ln Z$ vs $\Lambda$CDM) | Best Fit $(w_0, w_a)$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **DESI DR2 + Planck CMB** | 15.21 | **7.17** | +8.04 (2.36$\sigma$) | **1.9x** ($\Delta\ln Z = +0.66$) | $(-0.44, -1.67)$ |
+| **DESI + CMB + Pantheon+** (1,590 SNe) | 1420.08 | **1413.02** | +7.06 (2.18$\sigma$) | **0.32x** ($\Delta\ln Z = -1.13$, favors $\Lambda$CDM) | $(-0.88, -0.42)$ |
+| **DESI + CMB + DES-SN5YR** (1,820 SNe) | 1650.43 | **1638.23** | +12.20 (**3.05$\sigma$**) | **2.0x** ($\Delta\ln Z = +0.69$, mild $w_0 w_a$) | $(-0.80, -0.69)$ |
+
+### Red-Team Skeptic Highlights (Cycle 1)
+- **Jackknife Discovery:** Dropping a single DESI redshift slice ($z = 0.706$, ~6.4 billion years ago) cuts the DES-SN5YR signal from $3.05\sigma$ to $2.29\sigma$ (carrying **38% of $\Delta\chi^2$**) and drops Pantheon+ to $1.73\sigma$ — yet the direction $(w_0 \approx -0.84, w_a \approx -0.64)$ survives every single bin drop.
+- **Cross-Survey Blind Prediction:** Evolving dark energy fitted on Pantheon+ beats $\Lambda$CDM **blind** on DES-SN5YR by $+5.92$ $\chi^2$ (and vice versa by $+0.95$ $\chi^2$).
+- **Plots:** [`results/exp02_multiprobe_arena/`](results/exp02_multiprobe_arena/) (`fig1_w0_wa_contours.png`, `fig2_wz_evolution.png`, `fig3_redteam_jackknife_blind.png`).
+
 

@@ -52,3 +52,20 @@ A wild, testable hypothesis (**Cosmologically Coupled Black Holes**) asks: what 
 
 ---
 *New plain-English lessons will be appended here automatically as we unlock new math and physics in each experiment!*
+
+---
+
+## 7. Bayesian Evidence & Occam's Razor (Cycle 1 Lesson)
+Suppose you're trying to connect 10 dots on a graph.
+- A **straight line** (2 knobs: slope and intercept) gets close to the dots, with a little leftover error.
+- A **wiggly 5-knob curve** can bend around to hit the dots even closer — so its raw error ($\chi^2$) will *almost always* look better!
+
+So how do scientists avoid fooling themselves with overly flexible equations? **Bayesian Evidence ($\ln Z$)** — the mathematical version of **Occam's Razor**.
+- Instead of only checking the single *best* knob setting, Bayesian Evidence averages how well a theory predicts the data across **all** its allowed knob settings.
+- If a model adds 2 extra knobs ($w_0$ and $w_a$), it has to pay a "complexity tax." To truly beat standard constant dark energy ($\Lambda$CDM), evolving dark energy can't just fit slightly better — it has to fit **dramatically** better to overcome that tax.
+- The **Bayes Factor** ($e^{\Delta \ln Z}$) tells you the betting odds:
+  - $1\times \text{ to } 3\times$: Barely worth a mention (coin-flip territory).
+  - $10\times \text{ to } 30\times$: Strong evidence.
+  - $> 100\times$: Decisive — rewrite the physics textbooks!
+
+In Cycle 1, even when evolving dark energy hit **$3.05\sigma$** in raw error on DES-SN5YR, its Bayes Factor was only **$2.0\times$** (and **$0.32\times$** on Pantheon+, actually favoring constant dark energy 3-to-1!). That's why real physicists check *both* $\sigma$ and Bayesian Evidence!

@@ -12,16 +12,15 @@ Our rule: **Every run must compound.** No run repeats yesterday's work. Every cy
   - **Model B:** Evolving / Dying Dark Energy ($w_0 w_a \text{CDM}$)
   - **Model C:** Curvature-free constant-$w$ ($w\text{CDM}$)
 
-## Phase 1 — Multi-Probe Universe Arena (DESI DR2 + Supernovae + Big Bang Afterglow)
-- Integrate full covariance likelihoods for **Pantheon+SH0ES** (~1,701 supernovae) and **DES-SN5YR / DES-Dovekie** (~1,829 supernovae) plus **Planck CMB** compressed distance priors.
-- Upgrade from simple optimization to **full Bayesian inference** (`emcee` MCMC + `dynesty` Nested Sampling for exact Bayesian Evidence $\ln Z$, so models are fairly penalized for extra knobs).
-- **Compounding deliverable:** The first full multi-probe "Universe Scoreboard" comparing Constant vs. Evolving Dark Energy with honest error bars.
+## Phase 1 — Multi-Probe Universe Arena (DESI DR2 + Supernovae + Big Bang Afterglow) *(COMPLETE — Cycle 1)*
+- [x] Integrate full covariance likelihoods for **Pantheon+SH0ES** (1,590 Hubble-flow SNe) and **DES-SN5YR / DES-Dovekie** (1,820 SNe) plus **Planck CMB** compressed distance priors.
+- [x] Upgrade to **full Bayesian inference** (`emcee` MCMC + heavy-tailed Student-$t$ Importance Sampling for exact Bayesian Evidence $\ln Z$ to $\pm 0.04$).
+- [x] **Compounding deliverable:** Full multi-probe Universe Scoreboard (`exp02_multiprobe_arena.py`) + 3 publication-grade figures.
 
-## Phase 2 — The Skeptic's Torture Test (Is "Dying Dark Energy" Real or a Mirage?)
-- **Cross-survey blind test:** Train/fit dark energy evolution on DESI + Pantheon+, then *predict* DES-SN5YR blind (and vice versa). Do the supernova catalogs actually agree?
-- **Leave-one-redshift-bin-out jackknife:** Remove each DESI redshift slice one by one — is the entire "dying dark energy" signal secretly driven by a single noisy bin?
-- **Low-redshift anchor audit:** Test whether subtle calibration offsets in nearby supernovae ($z < 0.1$) can mimic evolving dark energy.
-- **Compounding deliverable:** A rigorous forensic report pinpointing *exactly* which data points drive the crack in $\Lambda\text{CDM}$.
+## Phase 2 — The Skeptic's Torture Test (Is "Dying Dark Energy" Real or a Mirage?) *(IN PROGRESS — 2/3 Complete)*
+- [x] **Cross-survey blind test:** Fit on Pantheon+, predict DES-SN5YR blind ($+5.92$ $\chi^2$ gain!) and vice versa ($+0.95$ $\chi^2$ gain!).
+- [x] **Leave-one-redshift-bin-out jackknife:** Discovered DESI $z = 0.706$ carries 38% of the $\Delta\chi^2$ signal, while the $(w_0 \approx -0.84, w_a \approx -0.64)$ direction survives every bin drop.
+- [ ] **Low-redshift anchor audit:** Test whether subtle calibration offsets in nearby supernovae ($z < 0.1$) explain why DES-SN5YR pulls harder than Pantheon+.
 
 ## Phase 3 — Model-Free Cosmic Reconstruction (Letting the Universe Draw Its Own Equation)
 - Stop forcing textbook straight-line formulas ($w(a) = w_0 + w_a(1-a)$), which can create fake "phantom" crossings.

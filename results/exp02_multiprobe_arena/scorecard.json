@@ -1,0 +1,490 @@
+{
+  "runtime_seconds": 365.08,
+  "arena": {
+    "DESI_CMB": {
+      "label": "DESI DR2 + Planck CMB",
+      "models": {
+        "LCDM": {
+          "model": "LCDM",
+          "ndim": 3,
+          "logZ": -18.069,
+          "logZ_err": 0.037,
+          "IS_ESS": 720.2,
+          "chi2_min": 15.205,
+          "best_fit": {
+            "omega_m": 0.30045,
+            "h": 0.68506,
+            "omega_b_h2": 0.02254
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.30183,
+              "minus": 0.00357,
+              "plus": 0.00322
+            },
+            "h": {
+              "median": 0.68392,
+              "minus": 0.00256,
+              "plus": 0.00279
+            },
+            "omega_b_h2": {
+              "median": 0.02252,
+              "minus": 0.00013,
+              "plus": 0.00012
+            }
+          }
+        },
+        "wCDM": {
+          "model": "wCDM",
+          "ndim": 4,
+          "logZ": -20.313,
+          "logZ_err": 0.038,
+          "IS_ESS": 699.7,
+          "chi2_min": 14.729,
+          "best_fit": {
+            "omega_m": 0.29601,
+            "h": 0.69125,
+            "omega_b_h2": 0.02251,
+            "w0": -1.02688
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.29645,
+              "minus": 0.00672,
+              "plus": 0.00638
+            },
+            "h": {
+              "median": 0.69037,
+              "minus": 0.00818,
+              "plus": 0.00895
+            },
+            "omega_b_h2": {
+              "median": 0.02249,
+              "minus": 0.00013,
+              "plus": 0.00015
+            },
+            "w0": {
+              "median": -1.02387,
+              "minus": 0.03686,
+              "plus": 0.03457
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 0.476,
+          "sigma_equiv_vs_LCDM": 0.69,
+          "delta_lnZ_vs_LCDM": -2.244,
+          "bayes_factor_vs_LCDM": 0.106
+        },
+        "w0waCDM": {
+          "model": "w0waCDM",
+          "ndim": 5,
+          "logZ": -17.408,
+          "logZ_err": 0.057,
+          "IS_ESS": 303.6,
+          "chi2_min": 7.167,
+          "best_fit": {
+            "omega_m": 0.35163,
+            "h": 0.63795,
+            "omega_b_h2": 0.02238,
+            "w0": -0.43742,
+            "wa": -1.67193
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.34732,
+              "minus": 0.01803,
+              "plus": 0.01811
+            },
+            "h": {
+              "median": 0.64227,
+              "minus": 0.01574,
+              "plus": 0.01607
+            },
+            "omega_b_h2": {
+              "median": 0.02238,
+              "minus": 0.00013,
+              "plus": 0.00014
+            },
+            "w0": {
+              "median": -0.48684,
+              "minus": 0.16866,
+              "plus": 0.16471
+            },
+            "wa": {
+              "median": -1.50707,
+              "minus": 0.48736,
+              "plus": 0.46278
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 8.038,
+          "sigma_equiv_vs_LCDM": 2.37,
+          "delta_lnZ_vs_LCDM": 0.661,
+          "bayes_factor_vs_LCDM": 1.937
+        }
+      }
+    },
+    "DESI_CMB_PantheonPlus": {
+      "label": "DESI DR2 + Planck CMB + Pantheon+",
+      "models": {
+        "LCDM": {
+          "model": "LCDM",
+          "ndim": 3,
+          "logZ": -720.98,
+          "logZ_err": 0.037,
+          "IS_ESS": 746.8,
+          "chi2_min": 1420.084,
+          "best_fit": {
+            "omega_m": 0.30021,
+            "h": 0.6852,
+            "omega_b_h2": 0.02254
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.30103,
+              "minus": 0.00333,
+              "plus": 0.0038
+            },
+            "h": {
+              "median": 0.68433,
+              "minus": 0.00284,
+              "plus": 0.00277
+            },
+            "omega_b_h2": {
+              "median": 0.02252,
+              "minus": 0.00013,
+              "plus": 0.00011
+            }
+          }
+        },
+        "wCDM": {
+          "model": "wCDM",
+          "ndim": 4,
+          "logZ": -723.539,
+          "logZ_err": 0.037,
+          "IS_ESS": 724.4,
+          "chi2_min": 1419.082,
+          "best_fit": {
+            "omega_m": 0.30489,
+            "h": 0.6787,
+            "omega_b_h2": 0.02258,
+            "w0": -0.97243
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.30469,
+              "minus": 0.00447,
+              "plus": 0.0046
+            },
+            "h": {
+              "median": 0.67965,
+              "minus": 0.00514,
+              "plus": 0.00538
+            },
+            "omega_b_h2": {
+              "median": 0.02257,
+              "minus": 0.00015,
+              "plus": 0.00012
+            },
+            "w0": {
+              "median": -0.97835,
+              "minus": 0.02429,
+              "plus": 0.0225
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 1.002,
+          "sigma_equiv_vs_LCDM": 1.0,
+          "delta_lnZ_vs_LCDM": -2.559,
+          "bayes_factor_vs_LCDM": 0.077
+        },
+        "w0waCDM": {
+          "model": "w0waCDM",
+          "ndim": 5,
+          "logZ": -722.113,
+          "logZ_err": 0.045,
+          "IS_ESS": 493.9,
+          "chi2_min": 1413.023,
+          "best_fit": {
+            "omega_m": 0.30967,
+            "h": 0.67699,
+            "omega_b_h2": 0.02252,
+            "w0": -0.87522,
+            "wa": -0.41635
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.3112,
+              "minus": 0.00552,
+              "plus": 0.00531
+            },
+            "h": {
+              "median": 0.67684,
+              "minus": 0.00568,
+              "plus": 0.00586
+            },
+            "omega_b_h2": {
+              "median": 0.02242,
+              "minus": 0.00014,
+              "plus": 0.00014
+            },
+            "w0": {
+              "median": -0.8595,
+              "minus": 0.04905,
+              "plus": 0.0545
+            },
+            "wa": {
+              "median": -0.52494,
+              "minus": 0.24641,
+              "plus": 0.19571
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 7.061,
+          "sigma_equiv_vs_LCDM": 2.18,
+          "delta_lnZ_vs_LCDM": -1.133,
+          "bayes_factor_vs_LCDM": 0.322
+        }
+      }
+    },
+    "DESI_CMB_DESSN5YR": {
+      "label": "DESI DR2 + Planck CMB + DES-SN5YR",
+      "models": {
+        "LCDM": {
+          "model": "LCDM",
+          "ndim": 3,
+          "logZ": -836.314,
+          "logZ_err": 0.041,
+          "IS_ESS": 589.4,
+          "chi2_min": 1650.428,
+          "best_fit": {
+            "omega_m": 0.30549,
+            "h": 0.68123,
+            "omega_b_h2": 0.02247
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.3033,
+              "minus": 0.00501,
+              "plus": 0.00375
+            },
+            "h": {
+              "median": 0.68298,
+              "minus": 0.0032,
+              "plus": 0.00369
+            },
+            "omega_b_h2": {
+              "median": 0.02249,
+              "minus": 0.00012,
+              "plus": 0.00015
+            }
+          }
+        },
+        "wCDM": {
+          "model": "wCDM",
+          "ndim": 4,
+          "logZ": -838.409,
+          "logZ_err": 0.043,
+          "IS_ESS": 541.8,
+          "chi2_min": 1647.437,
+          "best_fit": {
+            "omega_m": 0.30836,
+            "h": 0.67544,
+            "omega_b_h2": 0.02257,
+            "w0": -0.96571
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.30617,
+              "minus": 0.00449,
+              "plus": 0.00511
+            },
+            "h": {
+              "median": 0.67766,
+              "minus": 0.00484,
+              "plus": 0.0049
+            },
+            "omega_b_h2": {
+              "median": 0.02255,
+              "minus": 0.00011,
+              "plus": 0.00014
+            },
+            "w0": {
+              "median": -0.9714,
+              "minus": 0.02329,
+              "plus": 0.0198
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 2.991,
+          "sigma_equiv_vs_LCDM": 1.73,
+          "delta_lnZ_vs_LCDM": -2.095,
+          "bayes_factor_vs_LCDM": 0.123
+        },
+        "w0waCDM": {
+          "model": "w0waCDM",
+          "ndim": 5,
+          "logZ": -835.619,
+          "logZ_err": 0.053,
+          "IS_ESS": 362.4,
+          "chi2_min": 1638.23,
+          "best_fit": {
+            "omega_m": 0.31694,
+            "h": 0.67156,
+            "omega_b_h2": 0.02245,
+            "w0": -0.80308,
+            "wa": -0.68848
+          },
+          "posterior_median_68": {
+            "omega_m": {
+              "median": 0.31351,
+              "minus": 0.00584,
+              "plus": 0.00546
+            },
+            "h": {
+              "median": 0.67465,
+              "minus": 0.00567,
+              "plus": 0.00527
+            },
+            "omega_b_h2": {
+              "median": 0.0224,
+              "minus": 0.00013,
+              "plus": 0.00015
+            },
+            "w0": {
+              "median": -0.82237,
+              "minus": 0.04026,
+              "plus": 0.0461
+            },
+            "wa": {
+              "median": -0.64313,
+              "minus": 0.19348,
+              "plus": 0.17822
+            }
+          },
+          "delta_chi2_improvement_vs_LCDM": 12.198,
+          "sigma_equiv_vs_LCDM": 3.06,
+          "delta_lnZ_vs_LCDM": 0.695,
+          "bayes_factor_vs_LCDM": 2.004
+        }
+      }
+    }
+  },
+  "redteam_jackknife": {
+    "PantheonPlus": [
+      {
+        "dropped_z": 0.295,
+        "delta_chi2": 7.746,
+        "sigma_equiv": 2.31,
+        "w0_best": -0.832,
+        "wa_best": -0.656
+      },
+      {
+        "dropped_z": 0.51,
+        "delta_chi2": 8.361,
+        "sigma_equiv": 2.43,
+        "w0_best": -0.83,
+        "wa_best": -0.665
+      },
+      {
+        "dropped_z": 0.706,
+        "delta_chi2": 4.945,
+        "sigma_equiv": 1.73,
+        "w0_best": -0.837,
+        "wa_best": -0.637
+      },
+      {
+        "dropped_z": 0.934,
+        "delta_chi2": 5.598,
+        "sigma_equiv": 1.87,
+        "w0_best": -0.833,
+        "wa_best": -0.655
+      },
+      {
+        "dropped_z": 1.321,
+        "delta_chi2": 7.069,
+        "sigma_equiv": 2.18,
+        "w0_best": -0.834,
+        "wa_best": -0.645
+      },
+      {
+        "dropped_z": 1.484,
+        "delta_chi2": 7.408,
+        "sigma_equiv": 2.25,
+        "w0_best": -0.824,
+        "wa_best": -0.66
+      },
+      {
+        "dropped_z": 2.33,
+        "delta_chi2": 7.651,
+        "sigma_equiv": 2.29,
+        "w0_best": -0.832,
+        "wa_best": -0.655
+      }
+    ],
+    "DESSN5YR": [
+      {
+        "dropped_z": 0.295,
+        "delta_chi2": 11.859,
+        "sigma_equiv": 3.0,
+        "w0_best": -0.835,
+        "wa_best": -0.654
+      },
+      {
+        "dropped_z": 0.51,
+        "delta_chi2": 12.246,
+        "sigma_equiv": 3.06,
+        "w0_best": -0.837,
+        "wa_best": -0.649
+      },
+      {
+        "dropped_z": 0.706,
+        "delta_chi2": 7.615,
+        "sigma_equiv": 2.29,
+        "w0_best": -0.838,
+        "wa_best": -0.633
+      },
+      {
+        "dropped_z": 0.934,
+        "delta_chi2": 10.789,
+        "sigma_equiv": 2.84,
+        "w0_best": -0.838,
+        "wa_best": -0.645
+      },
+      {
+        "dropped_z": 1.321,
+        "delta_chi2": 11.213,
+        "sigma_equiv": 2.9,
+        "w0_best": -0.839,
+        "wa_best": -0.619
+      },
+      {
+        "dropped_z": 1.484,
+        "delta_chi2": 11.467,
+        "sigma_equiv": 2.94,
+        "w0_best": -0.836,
+        "wa_best": -0.641
+      },
+      {
+        "dropped_z": 2.33,
+        "delta_chi2": 11.464,
+        "sigma_equiv": 2.94,
+        "w0_best": -0.839,
+        "wa_best": -0.61
+      }
+    ]
+  },
+  "redteam_blind_cross_survey": {
+    "train_DESI_CMB_PantheonPlus_predict_DES-SN5YR": {
+      "train_on": "DESI_CMB_PantheonPlus",
+      "predict_blind_on": "DES-SN5YR",
+      "blind_chi2_LCDM": 1635.461,
+      "blind_chi2_w0waCDM": 1629.546,
+      "blind_chi2_improvement": 5.916,
+      "w0wa_beats_LCDM_blind": true
+    },
+    "train_DESI_CMB_DESSN5YR_predict_Pantheon+": {
+      "train_on": "DESI_CMB_DESSN5YR",
+      "predict_blind_on": "Pantheon+",
+      "blind_chi2_LCDM": 1405.464,
+      "blind_chi2_w0waCDM": 1404.514,
+      "blind_chi2_improvement": 0.95,
+      "w0wa_beats_LCDM_blind": true
+    }
+  }
+}
