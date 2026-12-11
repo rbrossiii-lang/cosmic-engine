@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+pandas
+emcee
+dynesty
+scikit-learn
+astropy
+requests

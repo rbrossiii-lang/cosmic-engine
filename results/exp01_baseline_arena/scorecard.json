@@ -1,0 +1,61 @@
+{
+  "dataset": "DESI DR2 BAO (All Tracers)",
+  "n_measurements": 13,
+  "redshift_range": [
+    0.295,
+    2.33
+  ],
+  "models": [
+    {
+      "model": "LCDM",
+      "k_params": 2,
+      "n_obs": 13,
+      "chi2": 10.271,
+      "dof": 11,
+      "reduced_chi2": 0.9337,
+      "AIC": 14.271,
+      "BIC": 15.4009,
+      "best_fit": {
+        "Omega_m": 0.29746,
+        "H0_rd_km_s": 10153.98,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "delta_chi2_vs_LCDM": 0.0
+    },
+    {
+      "model": "wCDM",
+      "k_params": 3,
+      "n_obs": 13,
+      "chi2": 9.041,
+      "dof": 10,
+      "reduced_chi2": 0.9041,
+      "AIC": 15.041,
+      "BIC": 16.7359,
+      "best_fit": {
+        "Omega_m": 0.29769,
+        "H0_rd_km_s": 9975.09,
+        "w0": -0.9119,
+        "wa": 0.0
+      },
+      "delta_chi2_vs_LCDM": -1.23
+    },
+    {
+      "model": "w0waCDM",
+      "k_params": 4,
+      "n_obs": 13,
+      "chi2": 5.6186,
+      "dof": 9,
+      "reduced_chi2": 0.6243,
+      "AIC": 13.6186,
+      "BIC": 15.8784,
+      "best_fit": {
+        "Omega_m": 0.38661,
+        "H0_rd_km_s": 9124.96,
+        "w0": -0.1788,
+        "wa": -2.7167
+      },
+      "delta_chi2_vs_LCDM": -4.6524
+    }
+  ]
+}

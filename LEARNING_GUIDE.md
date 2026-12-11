@@ -1,0 +1,54 @@
+# Plain-English Cosmology Field Guide (High-School Physics Edition)
+
+Welcome to your personal textbook for **Cosmic Engine**. Every concept we use in code gets translated here into everyday physics — no PhD jargon allowed without a plain-English translation.
+
+---
+
+## 1. What Does "The Universe Is Expanding" Actually Mean?
+Imagine drawing dots on the surface of a balloon and blowing it up.
+- The dots (galaxies) aren't flying *through* the rubber — the **rubber itself (space)** is stretching between them.
+- The farther apart two dots are, the faster they move away from each other.
+- We measure how stretched space is with one number called the **scale factor**, $a$:
+  - Today, $a = 1$.
+  - When the universe was half its current size, $a = 0.5$.
+
+## 2. What Is Redshift ($z$)? (Our Cosmic Time Machine)
+Light travels like a wave. As light crosses billions of light-years of stretching space, the light wave stretches too — turning bluer light redder. That stretch is called **redshift ($z$)**.
+- $z = 0$ means **right now** (nearby).
+- $z = 1$ means light left that galaxy when the universe was **half its current size** (about 7.8 billion years ago).
+- $z = 2.33$ (DESI's farthest ruler) means **~10.9 billion years ago**!
+- Formula linking them: $a = \frac{1}{1 + z}$.
+
+## 3. The Cosmic Tug-of-War: Gravity vs. Dark Energy
+Think of throwing a ball straight up on Earth:
+- **Matter (ordinary stuff + invisible dark matter)** pulls inward like gravity, trying to **slow expansion down**.
+- **Dark energy** pushes outward, trying to **speed expansion up**.
+
+We measure the expansion speed at any moment in history with $H(z)$ (the **Hubble rate** — basically the universe's speedometer at redshift $z$).
+
+## 4. What Is $w$? (Dark Energy's "Pushiness" Knob)
+In physics, $w$ is the ratio of **pressure to energy density**. You don't need to memorize the derivation — just remember what the number means:
+- **$w = 0$**: Normal matter / dark matter (pulls inward, slows expansion).
+- **$w = -1$**: **Constant Dark Energy** (Einstein's "cosmological constant" $\Lambda$). Its density never dilutes even as space stretches, causing runaway acceleration forever.
+- **$-1 < w < -1/3$**: **Weakening / Fading Dark Energy** (still pushes space apart, just less strongly than a constant).
+- **$w < -1$**: **"Phantom" Dark Energy** (weirdest of all — gets *stronger* as space expands!).
+
+In the famous **evolving dark energy model** ($w_0 w_a \text{CDM}$), we let $w$ change smoothly over time:
+$$w(a) = w_0 + w_a (1 - a)$$
+- $w_0$ = dark energy's pushiness **today** ($a = 1$).
+- $w_a$ = how fast it has **changed** since the early universe.
+- If $w_0 = -1$ and $w_a = 0$, we're back to boring, constant dark energy!
+
+## 5. How Do Telescopes Actually Measure This? (Our 3 Cosmic Rulers)
+1. **DESI (Baryon Acoustic Oscillations / "Frozen Sound Waves"):**
+   Right after the Big Bang, the universe was a hot soup ringing with sound waves. When the universe cooled 380,000 years later, those sound ripples **froze in place** as a fixed spacing (~490 million light-years) between galaxies. By measuring how big that "standard ruler" looks at different redshifts $z$, DESI maps the stretching of space!
+2. **Supernovae (Pantheon+ & DES-SN5YR — "Standard Candles"):**
+   Type Ia supernovae are exploding white dwarf stars that detonate with almost identical peak brightness. Just like you can tell how far away a 100-watt lightbulb is by how dim it looks, astronomers use thousands of supernovae to measure cosmic distances.
+3. **Planck CMB (Big Bang Afterglow):**
+   A baby picture of the universe at 380,000 years old ($z \approx 1090$), locking down the exact starting conditions of the cosmos.
+
+## 6. How Could Black Holes Be Linked to Dark Energy?
+A wild, testable hypothesis (**Cosmologically Coupled Black Holes**) asks: what if black holes aren't just dead point-masses, but contain trapped vacuum energy inside them? If so, as space stretches ($a$ grows), black holes gain mass like $M \propto a^k$. When $k \approx 3$, black holes as a population behave mathematically like **dark energy** — meaning star formation and black hole births could literally power cosmic acceleration! We will test this ruthlessly against real data in Phase 4.
+
+---
+*New plain-English lessons will be appended here automatically as we unlock new math and physics in each experiment!*

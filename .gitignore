@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+*.egg-info/
+
+# Large downloaded covariance / raw catalog binaries (reproducible via scripts/fetch_data.sh)
+data/pantheon_plus/*.cov
+data/des_sn5yr/*.npz
+data/ligo/*.h5
+data/ligo/*.hdf5
+*.fits
+
+# OS / editor
+.DS_Store
+*.swp
