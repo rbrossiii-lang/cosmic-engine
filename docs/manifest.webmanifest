@@ -1,0 +1,30 @@
+{
+  "name": "Cosmic Origins — Interactive Curriculum & Lab",
+  "short_name": "Cosmic Origins",
+  "description": "Free video-first cosmology & existential physics curriculum paired with the live Cosmic Engine open-data astrophysics lab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

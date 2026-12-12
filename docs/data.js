@@ -1,0 +1,980 @@
+/* Cosmic Origins — Verified Curriculum, Plain-English Glossary & Live Lab Highlights */
+
+export const REPO_RAW = 'https://raw.githubusercontent.com/rbrossiii-lang/cosmic-engine/main';
+export const REPO_BLOB = 'https://github.com/rbrossiii-lang/cosmic-engine/blob/main';
+
+export const STAGES = [
+  {
+    id: 1,
+    shortLabel: '1 · Map',
+    title: 'The Cosmic Map & Existential Big Picture',
+    pace: '~2–3 Weeks',
+    summary: 'Build the complete 13.8-billion-year story in your head — from light, stars, and black holes to dark energy and life — before touching heavy math.'
+  },
+  {
+    id: 2,
+    shortLabel: '2 · Math',
+    title: 'Visual Math Superpowers',
+    pace: '~3–4 Weeks',
+    summary: 'See calculus, matrices, and Bayesian odds as moving geometry — the exact visual toolkit powering our telescope pipelines.'
+  },
+  {
+    id: 3,
+    shortLabel: '3 · Gravity',
+    title: 'Spacetime, Gravity & Black Holes',
+    pace: '~3–4 Weeks',
+    summary: 'Upgrade from high-school forces to warped 4D spacetime, black holes, and the exact black-hole–dark-energy theory our lab tested against 259 LIGO mergers.'
+  },
+  {
+    id: 4,
+    shortLabel: '4 · Quantum',
+    title: 'Micro-to-Macro: Quantum Fields to Cosmos',
+    pace: '~4–5 Weeks',
+    summary: 'Cross the bridge from subatomic vibrating quantum fields to galaxy formation, entropy, and emergence.'
+  },
+  {
+    id: 5,
+    shortLabel: '5 · MIT',
+    title: "MIT's Creation Course: The Early Universe",
+    pace: '~6–8 Weeks',
+    summary: 'Learn the origin of the Big Bang and cosmic inflation directly from Alan Guth, who invented inflationary cosmology.'
+  },
+  {
+    id: 6,
+    shortLabel: '6 · Origins',
+    title: 'Existential Physics: Time, Life & Fate',
+    pace: 'Ongoing Frontier',
+    summary: 'Tackle the deepest "why are we here?" questions — entropy, quantum reality, the origin of biological complexity, and how the cosmos ends.'
+  }
+];
+
+export const LESSONS = [
+  // ================= STAGE 1 =================
+  {
+    id: 's1-01',
+    stage: 1,
+    num: 1,
+    type: 'youtube',
+    youtubeId: '2JsKwyRFiYY',
+    title: 'From the Big Bang to the Meaning of Life',
+    creator: 'Sean Carroll · The Royal Institution',
+    duration: '60m',
+    durationMin: 60,
+    whyItMatters: 'Your existential launchpad. Carroll traces one unbroken physical arc from the ultra-low-entropy Big Bang to atoms, complexity, consciousness, and human purpose.',
+    labConnection: 'Frames why Cosmic Engine asks not only how fast space stretches today, but what physical conditions at the beginning allow observers like us to exist.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I just watched Sean Carroll\'s "From the Big Bang to the Meaning of Life." Can you explain in simple high-school physics terms how low entropy at the Big Bang connects to why complex things like stars and life can exist?'
+  },
+  {
+    id: 's1-02',
+    stage: 1,
+    num: 2,
+    type: 'youtube',
+    youtubeId: 'jjy-eqWM38g',
+    title: 'Light (#24)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '11m',
+    durationMin: 11,
+    whyItMatters: 'Almost everything we know about the distant universe arrives encoded in ancient photons. Understanding wavelength and spectra is how telescopes become time machines.',
+    labConnection: 'DESI DR2 splits the light of tens of millions of galaxies into rainbows to measure exact cosmological redshifts up to z = 2.33 (~10.9 billion years ago).',
+    labUrl: `${REPO_BLOB}/LEARNING_GUIDE.md`,
+    tutorPrompt: 'I just watched Crash Course Astronomy #24 on Light. How does stretching a light wave as it crosses expanding space tell our DESI scripts how far back in time we are looking?'
+  },
+  {
+    id: 's1-03',
+    stage: 1,
+    num: 3,
+    type: 'youtube',
+    youtubeId: 'CWMh61yutjU',
+    title: 'Distances (#25)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '12m',
+    durationMin: 12,
+    whyItMatters: 'Space looks flat like wallpaper until you build a cosmic distance ladder. This shows how standard candles and geometric rulers unlock 3D cosmology.',
+    labConnection: 'Directly powers our distance modulus equation distance_modulus_sn() in src/cosmology.py, used across 3,410 real Pantheon+ and DES-Dovekie supernovae.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched Crash Course Astronomy #25 on Distances. Can you walk me through how our code converts a supernova\'s apparent brightness into a cosmic distance and why we subtract out its intrinsic brightness M_B?'
+  },
+  {
+    id: 's1-04',
+    stage: 1,
+    num: 4,
+    type: 'youtube',
+    youtubeId: 'ld75W1dz-h0',
+    title: 'Stars (#26)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '11m',
+    durationMin: 11,
+    whyItMatters: 'Stars are cosmic alchemy factories that fuse primordial hydrogen and helium into the carbon, oxygen, and iron inside your body.',
+    labConnection: 'In Cycle 3 (Phase 4), our lab modeled cosmic star-formation history (Trinca vs. Madau SFRDs) to test whether dying stars turning into black holes could power dark energy.',
+    labUrl: `${REPO_BLOB}/src/ccbh.py`,
+    tutorPrompt: 'I watched Crash Course Astronomy #26 on Stars. How does nuclear fusion in stars tie into the cosmic star formation rate curves we used in Cycle 3?'
+  },
+  {
+    id: 's1-05',
+    stage: 1,
+    num: 5,
+    type: 'youtube',
+    youtubeId: 'Mj06h8BeeOA',
+    title: 'White Dwarfs & Planetary Nebulae (#30)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '10m',
+    durationMin: 10,
+    whyItMatters: 'White dwarfs are the dense carbon-oxygen embers of Sun-like stars — and when one tips over the 1.4-solar-mass Chandrasekhar limit, it explodes as a Type Ia Supernova.',
+    labConnection: 'Type Ia white-dwarf explosions are the exact "standard candles" inside our Pantheon+ (1,590 stars), DES-Dovekie (1,820 stars), and Union3 datasets!',
+    labUrl: `${REPO_BLOB}/experiments/exp03_calibration_audit_and_modelfree.py`,
+    tutorPrompt: 'I watched Crash Course #30 on White Dwarfs. Why do exploding white dwarfs (Type Ia supernovae) shine at almost identical peak brightness, and how did our Cycle 2 audit catch a 0.033-magnitude calibration shift between surveys?'
+  },
+  {
+    id: 's1-06',
+    stage: 1,
+    num: 6,
+    type: 'youtube',
+    youtubeId: 'PWx9DurgPn8',
+    title: 'High Mass Stars (#31)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '12m',
+    durationMin: 12,
+    whyItMatters: 'Massive stars burn fast, fuse heavy elements up to iron, and detonate as core-collapse supernovae — seeding the universe with life-making elements and black holes.',
+    labConnection: 'Sets the theoretical maximum fraction of stellar mass that can collapse into black holes (~7% for metal-poor stars), which exposed an 18x–28x baryon deficit in Black-Hole Dark Energy!',
+    labUrl: `${REPO_BLOB}/results/exp04_ccbh_and_gwtc_multimessenger/fig5_redteam_sfrd_imf_and_lowz_step.png`,
+    tutorPrompt: 'I watched Crash Course #31 on High Mass Stars. Why can\'t high-mass stars forge enough black holes to explain dark energy without violating what we know about how stars die?'
+  },
+  {
+    id: 's1-07',
+    stage: 1,
+    num: 7,
+    type: 'youtube',
+    youtubeId: 'RrMvUL8HFlM',
+    title: 'Neutron Stars (#32)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '13m',
+    durationMin: 13,
+    whyItMatters: 'A city-sized atomic nucleus spinning hundreds of times per second — the last stable stop before gravity crushes matter all the way into a black hole.',
+    labConnection: 'Defines the famous ~2.0–2.2 solar mass ceiling (the neutron star / black hole boundary) that our LIGO GWTC-5.0 black-hole test used as its sharpest physical guillotine.',
+    labUrl: `${REPO_BLOB}/src/gwtc_ccbh.py`,
+    tutorPrompt: 'I watched Crash Course #32 on Neutron Stars. Why does the maximum mass of a neutron star (~2 solar masses) become a giant weapon for testing whether black holes gain mass as the universe expands?'
+  },
+  {
+    id: 's1-08',
+    stage: 1,
+    num: 8,
+    type: 'youtube',
+    youtubeId: 'qZWPBKULkdQ',
+    title: 'Black Holes (#33)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '12m',
+    durationMin: 12,
+    whyItMatters: 'Regions where gravity warps spacetime beyond an event horizon — nature\'s ultimate laboratory where General Relativity and quantum mystery collide.',
+    labConnection: 'In Cycle 3, we analyzed 273 real colliding binary black holes detected by LIGO/Virgo/KAGRA (GWTC-2.1 through GWTC-5.0) to test if black holes drive cosmic expansion.',
+    labUrl: `${REPO_BLOB}/experiments/exp04_ccbh_and_gwtc_multimessenger.py`,
+    tutorPrompt: 'I watched Crash Course #33 on Black Holes. Explain in plain English how LIGO measures black-hole crashes and what our 259-black-hole experiment in Cycle 3 proved!'
+  },
+  {
+    id: 's1-09',
+    stage: 1,
+    num: 9,
+    type: 'youtube',
+    youtubeId: '_O2sg-PGhEg',
+    title: 'Galaxies, Part 2 (#39)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '15m',
+    durationMin: 15,
+    whyItMatters: 'Galaxies aren\'t scattered randomly — gravity weaves them into an enormous cosmic web of filaments, clusters, and voids spanning billions of light-years. Also check Episode #38 in the full Crash Course Astronomy playlist.',
+    labConnection: 'DESI DR2 maps the 3D positions of millions of galaxies across this exact cosmic web to measure frozen Big Bang sound waves (Baryon Acoustic Oscillations). Full playlist: https://www.youtube.com/playlist?list=PL8dPuuaLjXtPAJr1ysd5yGIyiSFuh0mIL',
+    labUrl: `${REPO_BLOB}/data/desi_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt`,
+    tutorPrompt: 'I watched Crash Course #39 on Galaxies. How do astronomers use the spacing between millions of galaxies as a giant "frozen sound-wave ruler" across the universe?'
+  },
+  {
+    id: 's1-10',
+    stage: 1,
+    num: 10,
+    type: 'youtube',
+    youtubeId: '9W3RsaWuCuE',
+    title: 'Dark Matter (#41)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '12m',
+    durationMin: 12,
+    whyItMatters: 'Roughly 85% of all gravitating matter in the cosmos is invisible scaffolding that doesn\'t touch light — yet without its gravity, galaxies would never have formed.',
+    labConnection: 'Our models separate ordinary atoms (baryons ~5%, omega_b_h2) from total matter (Omega_m ~30%). Phase 4 even tested whether neutrinos or dark-matter conversion shift that balance.',
+    labUrl: `${REPO_BLOB}/results/exp04_ccbh_and_gwtc_multimessenger/fig2_ccbh_neutrino_mass_and_baryons.png`,
+    tutorPrompt: 'I watched Crash Course #41 on Dark Matter. What is the difference between Dark Matter (pulls things together) and Dark Energy (pushes space apart) in our Cosmic Engine models?'
+  },
+  {
+    id: 's1-11',
+    stage: 1,
+    num: 11,
+    type: 'youtube',
+    youtubeId: '9B7Ix2VQEGo',
+    title: 'The Big Bang, Cosmology Part 1 (#42)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '13m',
+    durationMin: 13,
+    whyItMatters: 'The universe isn\'t exploding *into* empty room — space itself has been stretching and cooling for 13.8 billion years, leaving behind the Cosmic Microwave Background afterglow.',
+    labConnection: 'That 380,000-year-old Big Bang baby picture gives us our razor-sharp Planck 2018 priors (0.03% precision!) anchored inside load_planck2018_cmb_prior().',
+    labUrl: `${REPO_BLOB}/src/datasets.py`,
+    tutorPrompt: 'I watched Crash Course #42 on the Big Bang. Why do the Cosmic Microwave Background (CMB) sound-wave spots at 380,000 years old lock down our universe models so tightly?'
+  },
+  {
+    id: 's1-12',
+    stage: 1,
+    num: 12,
+    type: 'youtube',
+    youtubeId: 'gzLM6ltw3l0',
+    title: 'Dark Energy, Cosmology Part 2 (#43)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '11m',
+    durationMin: 11,
+    whyItMatters: 'The 1998 shock discovery that cosmic expansion is speeding up, not slowing down — introducing the ~68% mystery ingredient dominating our universe today.',
+    labConnection: 'This is the centerpiece of Cycles 0–3: testing Einstein\'s constant Lambda against dying/evolving dark energy using DESI DR2, Planck, Supernovae, and Cosmic Chronometers.',
+    labUrl: `${REPO_BLOB}/results/exp02_multiprobe_arena/fig2_wz_evolution.png`,
+    tutorPrompt: 'I watched Crash Course #43 on Dark Energy. Based on our latest Cosmic Engine results, is dark energy actually constant or might it be changing over time?'
+  },
+  {
+    id: 's1-13',
+    stage: 1,
+    num: 13,
+    type: 'youtube',
+    youtubeId: 'IGCVTSQw7WU',
+    title: 'A Brief History of the Universe (#44)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '12m',
+    durationMin: 12,
+    whyItMatters: 'Connects cosmic inflation, the first protons, nuclear fusion in the first three minutes, first atoms, first stars, and accelerating expansion into one clean timeline.',
+    labConnection: 'Mirrors our exact 8-Phase Cosmic Engine Roadmap — Horizon I studies late-time acceleration, while Horizon II (Phases 6–8) dives back to inflation and the first three minutes.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Crash Course #44 on the History of the Universe. Can you map each major era from that video to the datasets and Phases in our Cosmic Engine roadmap?'
+  },
+  {
+    id: 's1-14',
+    stage: 1,
+    num: 14,
+    type: 'youtube',
+    youtubeId: 'mgdq6DOTU3M',
+    title: 'Everything, The Universe... And Life (#46)',
+    creator: 'Phil Plait · Crash Course Astronomy',
+    duration: '11m',
+    durationMin: 11,
+    whyItMatters: 'Brings cosmology back home: how cosmic structure, stellar nucleosynthesis, and deep time make living observers possible.',
+    labConnection: 'Sets up Phase 8 (Counterfactual Universes & Cosmic Habitability), where we will simulate what happens to stars and life if dark energy changes.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I finished the Stage 1 Crash Course fast-track (#46)! Give me a quick plain-English recap quiz or connect Stage 1 to what I\'ll unlock in Stage 2 visual math.'
+  },
+
+  // ================= STAGE 2 =================
+  {
+    id: 's2-01',
+    stage: 2,
+    num: 1,
+    type: 'youtube',
+    youtubeId: 'WUvTyaaNkzM',
+    title: 'The Essence of Calculus (Chapter 1)',
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '17m',
+    durationMin: 17,
+    whyItMatters: 'The single best visual antidote to intimidating calculus: see how slicing circles and areas reveals why nature\'s laws are written in rates of change.',
+    labConnection: 'Every distance calculation in Cosmic Engine slices the 13.8-billion-year expansion history into 800 tiny redshift strips and adds them up.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched 3Blue1Brown Essence of Calculus Ch. 1. How does slicing a curve into tiny pieces show up inside comoving_distance_grid() in our Python cosmology engine?'
+  },
+  {
+    id: 's2-02',
+    stage: 2,
+    num: 2,
+    type: 'youtube',
+    youtubeId: '9vKqVkMQHKk',
+    title: 'The Paradox of the Derivative (Chapter 2)',
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '19m',
+    durationMin: 19,
+    whyItMatters: 'What does "speed at a single frozen instant" even mean? Understanding derivatives unlocks the Hubble expansion speedometer H(z) = (da/dt) / a.',
+    labConnection: 'In Cycle 2, we took derivatives of noisy telescope data using Gaussian Processes to measure dark energy\'s changing behavior without forcing a straight line.',
+    labUrl: `${REPO_BLOB}/results/exp03_calibration_audit_and_modelfree/fig2_modelfree_wz_rho_de.png`,
+    tutorPrompt: 'I watched 3Blue1Brown Ch. 2 on Derivatives. Why is taking a derivative of real noisy supernova data tricky, and how did our Gaussian Process in Cycle 2 solve it?'
+  },
+  {
+    id: 's2-03',
+    stage: 2,
+    num: 3,
+    type: 'youtube',
+    youtubeId: 'rfG8ce4nNh0',
+    title: 'Integration & the Fundamental Theorem (Chapter 8)',
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '21m',
+    durationMin: 21,
+    whyItMatters: 'Connects speedometers (derivatives) to odometers (integrals). Knowing how fast the universe expanded at every moment lets you integrate the total distance light traveled.',
+    labConnection: 'Shows literally how cumulative_trapezoid() and Gauss-Legendre integration in src/cosmology.py compute supernova distances and the Big Bang sound horizon r_d.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched 3Blue1Brown Ch. 8 on Integration. Can you explain our comoving_distance_dimless integral using the speedometer-and-odometer analogy?'
+  },
+  {
+    id: 's2-04',
+    stage: 2,
+    num: 4,
+    type: 'youtube',
+    youtubeId: 'p_di4Zn4wz4',
+    title: "Differential Equations, a Tourist's Guide",
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '28m',
+    durationMin: 28,
+    whyItMatters: 'Physics doesn\'t tell you where a system will be — it tells you the rule for how it changes next. That rule is a differential equation.',
+    labConnection: 'In Cycle 3, our file src/ccbh.py used an 80-step RK4 differential-equation solver to simulate baryons turning into black holes as the universe expanded!',
+    labUrl: `${REPO_BLOB}/src/ccbh.py`,
+    tutorPrompt: 'I watched 3Blue1Brown on Differential Equations. How does our RK4 solver in src/ccbh.py step forward through cosmic time like the phase-space arrows in the video?'
+  },
+  {
+    id: 's2-05',
+    stage: 2,
+    num: 5,
+    type: 'youtube',
+    youtubeId: 'fNk_zzaMoSs',
+    title: 'Vectors (Essence of Linear Algebra, Ch. 1)',
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '10m',
+    durationMin: 10,
+    whyItMatters: 'Think of a vector as a list of measurements (1,820 supernova brightnesses) or a single point in parameter space (matter, Hubble speed, w0, wa).',
+    labConnection: 'Every dataset in src/datasets.py is a vector of observations, and every candidate universe is a vector theta = [Omega_m, h, ...].',
+    labUrl: `${REPO_BLOB}/src/datasets.py`,
+    tutorPrompt: 'I watched 3Blue1Brown Linear Algebra Ch. 1 on Vectors. How does our lab represent an entire universe hypothesis as a vector?'
+  },
+  {
+    id: 's2-06',
+    stage: 2,
+    num: 6,
+    type: 'youtube',
+    youtubeId: 'kYB8IZa5AuE',
+    title: 'Linear Transformations & Matrices (Ch. 3)',
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '11m',
+    durationMin: 11,
+    whyItMatters: 'Matrices aren\'t spreadsheets to multiply blindly — they stretch and rotate space. Covariance matrices capture how telescope errors lean together.',
+    labConnection: 'Powers our 1,820 x 1,820 supernova precision matrices and our Gaussian Process spline kernel!',
+    labUrl: `${REPO_BLOB}/src/likelihoods.py`,
+    tutorPrompt: 'I watched 3Blue1Brown Ch. 3 on Matrices. Why do we multiply residuals by an inverse covariance matrix instead of just squaring simple errors?'
+  },
+  {
+    id: 's2-07',
+    stage: 2,
+    num: 7,
+    type: 'youtube',
+    youtubeId: 'HZGCoVF3YvM',
+    title: "Bayes' Theorem: The Geometry of Changing Beliefs",
+    creator: 'Grant Sanderson · 3Blue1Brown',
+    duration: '15m',
+    durationMin: 15,
+    whyItMatters: 'The mathematical engine of modern science: start with prior possibilities, multiply by how well data matches each theory, and update reality cleanly.',
+    labConnection: 'Directly explains Bayesian Evidence (ln Z) and Bayes Factors in src/inference.py and LEARNING_GUIDE.md Section 7 — how Occam\'s Razor penalizes overly flexible theories.',
+    labUrl: `${REPO_BLOB}/src/inference.py`,
+    tutorPrompt: 'I watched 3Blue1Brown on Bayes\' Theorem. Using his visual rectangles analogy, explain how Bayesian Evidence (ln Z) acts like Occam\'s Razor on evolving dark energy!'
+  },
+  {
+    id: 's2-08',
+    stage: 2,
+    num: 8,
+    type: 'youtube',
+    youtubeId: 'pYxNSUDSFH4',
+    title: 'Probability Is NOT Likelihood',
+    creator: 'Josh Starmer · StatQuest',
+    duration: '5m',
+    durationMin: 5,
+    whyItMatters: 'Clears up the #1 confusion in statistics in five minutes flat: Probability predicts data from fixed laws; Likelihood scores competing laws from fixed telescope data.',
+    labConnection: 'Explains why our core scoring file is named src/likelihoods.py — we hold real DESI + Supernova data fixed and slide universe laws underneath it.',
+    labUrl: `${REPO_BLOB}/src/likelihoods.py`,
+    tutorPrompt: 'I watched StatQuest on Probability vs. Likelihood. Show me how MultiProbeLikelihood in src/likelihoods.py slides universe parameters across fixed telescope data.'
+  },
+  {
+    id: 's2-09',
+    stage: 2,
+    num: 9,
+    type: 'youtube',
+    youtubeId: 'XepXtl9YKwc',
+    title: 'Maximum Likelihood, Clearly Explained!',
+    creator: 'Josh Starmer · StatQuest',
+    duration: '5m',
+    durationMin: 5,
+    whyItMatters: 'Visualizes how computers slide model knobs until the curve fits the data as tightly as possible — the exact intuition behind chi-squared minimization.',
+    labConnection: 'Explains what optimize_map() does before our MCMC walkers map the full uncertainty cloud around the best-fit universe.',
+    labUrl: `${REPO_BLOB}/src/inference.py`,
+    tutorPrompt: 'I watched StatQuest on Maximum Likelihood. Explain how optimize_map() and emcee MCMC work together to find both the best universe and the honest error bars around it.'
+  },
+
+  // ================= STAGE 3 =================
+  {
+    id: 's3-01',
+    stage: 3,
+    num: 1,
+    type: 'youtube',
+    youtubeId: 'XRr1kaXKBsU',
+    title: 'Why Gravity Is NOT a Force',
+    creator: 'Derek Muller · Veritasium',
+    duration: '18m',
+    durationMin: 18,
+    whyItMatters: 'A mind-bending mental shift: an apple doesn\'t fall because Earth pulls it with a rope — curved spacetime turns straight paths through time into motion toward Earth.',
+    labConnection: 'General Relativity is the foundation of Friedmann cosmology and gravitational waves; without curved spacetime, neither cosmic expansion nor LIGO ripples exist.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched Veritasium\'s "Why Gravity Is NOT a Force." If mass curves spacetime locally, how does empty dark energy push spacetime apart globally?'
+  },
+  {
+    id: 's3-02',
+    stage: 3,
+    num: 2,
+    type: 'youtube',
+    youtubeId: 'wrwgIjBUYVc',
+    title: 'A New Way to Visualize General Relativity',
+    creator: 'Alessandro Roussel · ScienceClic English',
+    duration: '15m',
+    durationMin: 15,
+    whyItMatters: 'Replaces the misleading "bowling ball on a rubber sheet" cliché with genuine 4D spacetime animations — showing space and time flowing into black holes.',
+    labConnection: 'Prepares you to picture event horizons, gravitational wave chirps, and cosmic scale factor expansion in 4D.',
+    labUrl: `${REPO_BLOB}/src/gwtc_ccbh.py`,
+    tutorPrompt: 'I watched ScienceClic on visualizing General Relativity. Why is the rubber-sheet trampoline analogy broken, and how does 4D spacetime curvature apply to black holes?'
+  },
+  {
+    id: 's3-03',
+    stage: 3,
+    num: 3,
+    type: 'course',
+    externalUrl: 'https://worldscienceu.com/courses/space-time-and-einstein-brian-greene/',
+    title: 'Space, Time, and Einstein (Visual Course)',
+    creator: 'Brian Greene · World Science U',
+    duration: 'Self-Paced Course',
+    durationMin: 120,
+    whyItMatters: 'Free, studio-grade short video modules with interactive animations by Brian Greene — zero advanced math required to grasp time dilation and E = mc^2.',
+    labConnection: 'Time dilation directly affects distant supernovae too: a supernova at redshift z = 1 appears to brighten and fade in slow motion (stretched by 1 + z)!',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I\'m taking Brian Greene\'s "Space, Time, and Einstein." Why does cosmic expansion stretch both light wavelengths and the clock speed of distant exploding stars by (1 + z)?'
+  },
+  {
+    id: 's3-04',
+    stage: 3,
+    num: 4,
+    type: 'course',
+    externalUrl: 'https://worldscienceu.com/courses/special-relativity-world-science-u/',
+    title: 'Special Relativity (High-School Algebra Track)',
+    creator: 'Brian Greene · World Science U',
+    duration: 'Self-Paced Course',
+    durationMin: 180,
+    whyItMatters: 'Walks through spacetime diagrams and Lorentz transformations using only high-school algebra — turning intuition into real calculation skill.',
+    labConnection: 'Gives you the quantitative grip on spacetime intervals and relativistic energy needed before jumping to expanding universes.',
+    labUrl: `${REPO_BLOB}/LEARNING_GUIDE.md`,
+    tutorPrompt: 'I\'m working through Brian Greene\'s Special Relativity math course. How does the invariant speed of light force space and time to trade off against each other?'
+  },
+  {
+    id: 's3-05',
+    stage: 3,
+    num: 5,
+    type: 'youtube',
+    youtubeId: 'EGe5qvIzjTY',
+    title: 'What If Black Holes ARE Dark Energy?',
+    creator: 'Matt O\'Dowd · PBS Space Time',
+    duration: '17m',
+    durationMin: 17,
+    whyItMatters: 'Explores the exact wild hypothesis our lab tested in Cycle 3: could vacuum-energy interiors inside black holes grow with expanding space (M proportional to a^k) and drive cosmic acceleration?',
+    labConnection: 'Read Cycle 3 in LAB_LOG.md right after watching! Our lab actually reproduced its cosmological wins — then crushed k = 3 at 6.70 sigma using 259 LIGO black holes.',
+    labUrl: `${REPO_BLOB}/results/exp04_ccbh_and_gwtc_multimessenger/fig4_ccbh_multimessenger_exclusion_frontier.png`,
+    tutorPrompt: 'I just watched PBS Space Time "What If Black Holes ARE Dark Energy?" Walk me through Cycle 3 (exp04) and explain why LIGO\'s 259 black holes rejected k = 3 at 6.70 sigma!'
+  },
+  {
+    id: 's3-06',
+    stage: 3,
+    num: 6,
+    type: 'course',
+    externalUrl: 'https://www.pbsspacetime.com/playlists',
+    title: 'Curated General Relativity, Black Holes & Cosmology Playlists',
+    creator: 'Matt O\'Dowd · PBS Space Time',
+    duration: 'Curated Library',
+    durationMin: 90,
+    whyItMatters: 'PBS Space Time organizes dozens of crisp 12–18 minute deep dives by topic (Black Holes, The Big Bang, Dark Energy, Gravitational Waves).',
+    labConnection: 'Pick episodes on Gravitational Waves or Hubble Tension to pair directly with our multi-probe scorecard.',
+    labUrl: `${REPO_BLOB}/README.md`,
+    tutorPrompt: 'Which 3 PBS Space Time episodes should I pick next to understand the Hubble Tension and LIGO gravitational waves in our Cosmic Engine lab?'
+  },
+
+  // ================= STAGE 4 =================
+  {
+    id: 's4-01',
+    stage: 4,
+    num: 1,
+    type: 'youtube',
+    youtubeId: 'zNVQfWC_evg',
+    title: 'Quantum Fields: The Real Building Blocks of the Universe',
+    creator: 'David Tong · The Royal Institution',
+    duration: '60m',
+    durationMin: 60,
+    whyItMatters: 'Often called the finest 1-hour public physics lecture ever filmed. Leaves tiny billiard balls behind and shows how all matter and forces are ripples in universe-wide quantum fields.',
+    labConnection: 'Directly unlocks Horizon II (Phase 6): during cosmic inflation, microscopic quantum ripples in a primordial field stretched across space to become every galaxy.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I just watched David Tong on Quantum Fields! If "particles" are just ripples in invisible fields filling empty space, why doesn\'t empty vacuum energy weigh so much it rips the universe apart?'
+  },
+  {
+    id: 's4-02',
+    stage: 4,
+    num: 2,
+    type: 'youtube',
+    youtubeId: 'KYfFCApo-Rg',
+    title: 'Biggest Ideas #5: Time',
+    creator: 'Sean Carroll',
+    duration: '55m',
+    durationMin: 55,
+    whyItMatters: 'Examines why time differs from space, how Einstein merged them, and why the arrow of time points forward even though microscopic physics equations work backward.',
+    labConnection: 'Connects cosmic expansion history (z -> a -> cosmic age t) with why our universe looks fundamentally different 10 billion years ago vs. today.',
+    labUrl: `${REPO_BLOB}/LEARNING_GUIDE.md`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #5 on Time. Why do fundamental physics equations work the same forward and backward in time, yet the universe clearly evolves one way?'
+  },
+  {
+    id: 's4-03',
+    stage: 4,
+    num: 3,
+    type: 'youtube',
+    youtubeId: 'BJlkkOIFjx4',
+    title: 'Biggest Ideas #7: Quantum Mechanics',
+    creator: 'Sean Carroll',
+    duration: '65m',
+    durationMin: 65,
+    whyItMatters: 'Demystifies wavefunctions, probability amplitudes, superposition, and the quantum measurement problem — tying your interest in the ultra-small directly to real physics.',
+    labConnection: 'Quantum mechanics in the first 10^-35 seconds set the statistical spectrum (n_s, A_s) of primordial density fluctuations we test in Phase 6.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #7 on Quantum Mechanics. Explain wavefunctions and probability amplitudes simply, and tell me how quantum uncertainty seeded galaxies!'
+  },
+  {
+    id: 's4-04',
+    stage: 4,
+    num: 4,
+    type: 'youtube',
+    youtubeId: 'yZ1KSJbJAng',
+    title: 'Biggest Ideas #8: Entanglement',
+    creator: 'Sean Carroll',
+    duration: '80m',
+    durationMin: 80,
+    whyItMatters: 'Explores nature\'s weirdest non-local link, Bell\'s theorem, and why some physicists suspect spacetime geometry itself emerges from quantum entanglement.',
+    labConnection: 'Bridges your micro/quantum curiosity with cosmology\'s black hole information paradox and quantum spacetime.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #8 on Entanglement. Does quantum entanglement let anything travel faster than light, and how do physicists link entanglement to spacetime?'
+  },
+  {
+    id: 's4-05',
+    stage: 4,
+    num: 5,
+    type: 'youtube',
+    youtubeId: 'Dy1LNk_B6IE',
+    title: 'Biggest Ideas #9: Fields',
+    creator: 'Sean Carroll',
+    duration: '76m',
+    durationMin: 76,
+    whyItMatters: 'Shows mathematically why quantizing a continuous field like a plucked guitar string produces discrete particles — and gives birth to the inflaton & dark-energy scalar fields.',
+    labConnection: 'In Phases 3 and 5, our "Thawing Quintessence" dark-energy models are literally a cosmic scalar field slowly rolling downhill!',
+    labUrl: `${REPO_BLOB}/experiments/exp03_calibration_audit_and_modelfree.py`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #9 on Fields. How does a cosmic scalar field rolling down a hill explain "thawing dark energy" in our experiments?'
+  },
+  {
+    id: 's4-06',
+    stage: 4,
+    num: 6,
+    type: 'youtube',
+    youtubeId: '353lEB63iyg',
+    title: 'Biggest Ideas #16: Gravity',
+    creator: 'Sean Carroll',
+    duration: '109m',
+    durationMin: 109,
+    whyItMatters: 'Walks intuitively through Einstein\'s field equation — why energy, pressure, and vacuum density all curve spacetime and govern the fate of the entire universe.',
+    labConnection: 'Directly explains why pressure (w = pressure / energy density) enters our cosmic expansion equations in src/cosmology.py!',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #16 on Gravity. Why does negative pressure (w = -1) cause gravity to push space apart instead of pulling it together?'
+  },
+  {
+    id: 's4-07',
+    stage: 4,
+    num: 7,
+    type: 'youtube',
+    youtubeId: 'rBPPOI5UIe0',
+    title: 'Biggest Ideas #20: Entropy and Information',
+    creator: 'Sean Carroll',
+    duration: '99m',
+    durationMin: 99,
+    whyItMatters: 'Connects Boltzmann\'s counting of states, Shannon information, and black-hole entropy — revealing why the early universe had to be extraordinarily ordered.',
+    labConnection: 'Relates directly to horizon thermodynamics and Stage 6\'s deep questions about why complex structures (stars, brains, biosphere) emerge as entropy rises.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #20 on Entropy and Information. How does a black hole store more entropy than the whole observable universe?'
+  },
+  {
+    id: 's4-08',
+    stage: 4,
+    num: 8,
+    type: 'youtube',
+    youtubeId: '0_PdLja-eGQ',
+    title: 'Biggest Ideas #21: Emergence',
+    creator: 'Sean Carroll',
+    duration: '94m',
+    durationMin: 94,
+    whyItMatters: 'How large-scale laws (like fluid temperature, stars, biology, and maybe even psychology and gravity) emerge cleanly from tiny microscopic quantum rules.',
+    labConnection: 'Directly links your interest in psychology/micro-scale quantum ideas to macro-scale astrophysics and effective field theories.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #21 on Emergence. How does emergence let psychology, chemistry, and cosmology each have true laws without contradicting quantum physics?'
+  },
+  {
+    id: 's4-09',
+    stage: 4,
+    num: 9,
+    type: 'youtube',
+    youtubeId: 'tZQadPmTd84',
+    title: 'Biggest Ideas #22: Cosmology',
+    creator: 'Sean Carroll',
+    duration: '119m',
+    durationMin: 119,
+    whyItMatters: 'Full synthesis of how radiation, matter, dark energy, and cosmic temperature evolved together across 13.8 billion years — the complete manual for our lab. Full series index: https://preposterousuniverse.com/biggestideas/videos/',
+    labConnection: 'Every single term inside E_flat_w0wa(z) in src/cosmology.py (radiation z^4, matter z^3, dark energy) is derived right here.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched Sean Carroll\'s Biggest Ideas #22 on Cosmology! Walk me line by line through E_flat_w0wa(z) in src/cosmology.py now that I understand why radiation scales as (1+z)^4 and matter as (1+z)^3.'
+  },
+
+  // ================= STAGE 5 =================
+  {
+    id: 's5-01',
+    stage: 5,
+    num: 1,
+    type: 'youtube',
+    youtubeId: 'ANCN7vr9FVk',
+    title: 'MIT 8.286 Lec 1: Inflationary Cosmology & Multiverse (Pt. I)',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '77m',
+    durationMin: 77,
+    whyItMatters: 'Taught by Alan Guth himself — the physicist who discovered Cosmic Inflation. Explains how a subatomic patch of space doubled at least 60 times in a trillionth of a trillionth of a second.',
+    labConnection: 'Direct foundation for Horizon II Phase 6 (Quantum Seeds of Creation), where we test inflationary field potentials against Planck & DESI measurements.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I just watched MIT 8.286 Lecture 1 with Alan Guth! What problems with the original Big Bang forced him to invent cosmic inflation, and how do we test it today?'
+  },
+  {
+    id: 's5-02',
+    stage: 5,
+    num: 2,
+    type: 'youtube',
+    youtubeId: '4OinSH6sAUo',
+    title: 'MIT 8.286 Lec 2: Inflationary Cosmology & Multiverse (Pt. II)',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '78m',
+    durationMin: 78,
+    whyItMatters: 'Explains the repulsive-gravity magic of false vacuum energy and why once inflation begins, eternal inflation may naturally spawn pocket universes.',
+    labConnection: 'Connects cosmic inflation\'s vacuum push directly to today\'s mysterious dark-energy push and Phase 8\'s Counterfactual Universes.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched MIT 8.286 Lecture 2. How does a "false vacuum" create repulsive gravity just like dark energy, and why does eternal inflation imply pocket universes?'
+  },
+  {
+    id: 's5-03',
+    stage: 5,
+    num: 3,
+    type: 'youtube',
+    youtubeId: 'wuPEmfon9lg',
+    title: 'MIT 8.286 Lec 4: Kinematics of the Expanding Universe',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '78m',
+    durationMin: 78,
+    whyItMatters: 'Turns the balloon analogy into clean high-school-accessible coordinates: comoving grids vs. physical distances and Hubble\'s law v = H * d.',
+    labConnection: 'Explains why comoving distances in src/cosmology.py strip out expansion so galaxies sit still on a grid while space stretches around them.',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched MIT 8.286 Lecture 4 on Kinematics. Explain "comoving coordinates" vs. physical distance, and how Hubble\'s law allows faraway galaxies to recede faster than light without breaking Einstein.'
+  },
+  {
+    id: 's5-04',
+    stage: 5,
+    num: 4,
+    type: 'youtube',
+    youtubeId: '45RQrWHzovU',
+    title: 'MIT 8.286 Lec 5: Cosmological Redshift & Dynamics',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '79m',
+    durationMin: 79,
+    whyItMatters: 'Derives why light stretches by 1 + z = 1/a and introduces the Newtonian Friedmann equation governing the cosmic tug-of-war.',
+    labConnection: 'Shows how you can derive the core expansion equation used in our entire codebase using just conservation of energy and high-school physics!',
+    labUrl: `${REPO_BLOB}/src/cosmology.py`,
+    tutorPrompt: 'I watched MIT 8.286 Lecture 5. Can you derive the basic Friedmann expansion equation with me using just kinetic + gravitational potential energy like Guth does?'
+  },
+  {
+    id: 's5-05',
+    stage: 5,
+    num: 5,
+    type: 'youtube',
+    youtubeId: 'U_Ot1PTuUv4',
+    title: 'MIT 8.286 Lec 19: The Cosmological Constant (Dark Energy)',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '79m',
+    durationMin: 79,
+    whyItMatters: 'Deep dive into Einstein\'s cosmological constant, vacuum energy\'s 120-orders-of-magnitude quantum puzzle, and how Type Ia supernovae proved cosmic acceleration.',
+    labConnection: 'Covers the exact physics of our Cycle 0–3 experiments — comparing Lambda-CDM against evolving dark energy and dark-sector interactions.',
+    labUrl: `${REPO_BLOB}/experiments/exp02_multiprobe_arena.py`,
+    tutorPrompt: 'I watched MIT 8.286 Lecture 19 on the Cosmological Constant. Why is the quantum vacuum energy calculation off by 10^120, and what does our Cosmic Engine data say about Lambda right now?'
+  },
+  {
+    id: 's5-06',
+    stage: 5,
+    num: 6,
+    type: 'youtube',
+    youtubeId: 'PsfyE1-s9Rs',
+    title: 'MIT 8.286 Lec 23: Cosmic Inflation (How Quantum Fluctuations Became Galaxies)',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: '80m',
+    durationMin: 80,
+    whyItMatters: 'The grand climax of MIT 8.286: why the sky looks identical in every direction (Horizon Problem), why space is flat, and how quantum jitters painted the seeds of galaxies.',
+    labConnection: 'Unlocks Phase 6 & Phase 7 of Cosmic Engine — inflation models and Big Bang Nucleosynthesis!',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched MIT 8.286 Lecture 23 on Inflation! How do the Horizon and Flatness problems work, and what real numbers in Planck CMB data prove inflation happened?'
+  },
+  {
+    id: 's5-07',
+    stage: 5,
+    num: 7,
+    type: 'course',
+    externalUrl: 'https://ocw.mit.edu/courses/8-286-the-early-universe-fall-2013/',
+    title: 'MIT 8.286: Full 23-Lecture Archive, Slide Notes & Problem Sets',
+    creator: 'Alan Guth · MIT OpenCourseWare',
+    duration: 'Full Course Archive',
+    durationMin: 1200,
+    whyItMatters: 'Free access to all 23 video lectures, Alan Guth\'s clean lecture notes, and real problem sets with worked solutions — including Big Bang Nucleosynthesis and the CMB.',
+    labConnection: 'Reference Lectures 15–18 for Big Bang Nucleosynthesis (Phase 7) and Lectures 21–22 for CMB anisotropies (Phase 6).',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'Give me an intuitive overview of MIT 8.286 Lectures 15–18 (Big Bang Nucleosynthesis) so I\'m ready for our Phase 7 element-forging experiments.'
+  },
+  {
+    id: 's5-08',
+    stage: 5,
+    num: 8,
+    type: 'course',
+    externalUrl: 'https://theoreticalminimum.com/courses/cosmology/2013/winter',
+    title: 'The Theoretical Minimum: Cosmology (Companion Series)',
+    creator: 'Leonard Susskind · Stanford',
+    duration: '10-Lecture Course',
+    durationMin: 900,
+    whyItMatters: 'Leonard Susskind teaches black-hole cosmology, baryogenesis (why matter beat antimatter), and inflation in his signature conversational chalkboard style.',
+    labConnection: 'Great companion when exploring Phase 7 ("why something rather than nothing?" — matter vs. antimatter asymmetry) and Phase 8.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'Explain Leonard Susskind\'s take on Baryogenesis — why did the Big Bang leave behind a tiny leftover speck of matter instead of wiping out everything with antimatter?'
+  },
+
+  // ================= STAGE 6 =================
+  {
+    id: 's6-01',
+    stage: 6,
+    num: 1,
+    type: 'youtube',
+    youtubeId: 'DxL2HoqLbyA',
+    title: 'The Most Misunderstood Concept in Physics (Entropy)',
+    creator: 'Derek Muller · Veritasium',
+    duration: '27m',
+    durationMin: 27,
+    whyItMatters: 'Reveals why Earth doesn\'t run on "energy" from the Sun — it runs on *low-entropy* concentrated sunlight, turning cosmic order into life, ecosystems, and thinking minds.',
+    labConnection: 'Connects cosmic thermodynamics directly to Phase 8 (what makes a universe capable of hosting stars, energy gradients, and living complexity).',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Veritasium on Entropy. Explain why gravity makes clumped galaxies *higher* entropy than uniform gas — and why that cosmic energy gradient feeds life!'
+  },
+  {
+    id: 's6-02',
+    stage: 6,
+    num: 2,
+    type: 'youtube',
+    youtubeId: 'NnAt8omBUSY',
+    title: 'The Universe Isn\'t Made of "Things"',
+    creator: 'Carlo Rovelli · The Royal Institution',
+    duration: '58m',
+    durationMin: 58,
+    whyItMatters: 'One of the pioneers of Loop Quantum Gravity argues that at the deepest quantum level, reality isn\'t isolated objects — it\'s a web of interactions and relationships.',
+    labConnection: 'Ties your interest in philosophy, psychology, and quantum perspective directly into modern quantum-gravity thought.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched Carlo Rovelli\'s Royal Institution lecture. What does "relational quantum mechanics" mean, and how does quantum gravity reimagine the Big Bang?'
+  },
+  {
+    id: 's6-03',
+    stage: 6,
+    num: 3,
+    type: 'youtube',
+    youtubeId: 'Ci0ph4--8CQ',
+    title: 'The Black Hole at the Heart of Biology',
+    creator: 'Sean Carroll, Sara Walker & Nick Lane · Royal Institution',
+    duration: '65m',
+    durationMin: 65,
+    whyItMatters: 'Brings cosmologists and origin-of-life scientists onto one stage to explore how physics, thermodynamics, proton gradients, and information give birth to biology and consciousness.',
+    labConnection: 'Bridges our astrophysical origins lab with the ultimate existential jump from dead matter to living observers.',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I watched "The Black Hole at the Heart of Biology." How do physicists and astrobiologists think information and energy gradients turn lifeless chemistry into living organisms?'
+  },
+  {
+    id: 's6-04',
+    stage: 6,
+    num: 4,
+    type: 'youtube',
+    youtubeId: 'HF0SRWdnMb0',
+    title: 'How the Universe Ends',
+    creator: 'Katie Mack · The Royal Institution',
+    duration: '62m',
+    durationMin: 62,
+    whyItMatters: 'Tours all five ways physics says everything could end — Big Freeze, Big Rip, Big Crunch, Vacuum Decay, and Bounce — and which one our telescope measurements actually point toward.',
+    labConnection: 'Directly tied to our lab\'s core question: if w < -1 (Phantom Dark Energy), we risk a Big Rip; if dark energy weakens (w > -1), could expansion slow or even reverse?',
+    labUrl: `${REPO_BLOB}/results/exp02_multiprobe_arena/fig2_wz_evolution.png`,
+    tutorPrompt: 'I watched Katie Mack on "How the Universe Ends." Based on our Cosmic Engine data (w0, wa, and our GP-spline curve), which cosmic ending looks most likely right now?'
+  },
+  {
+    id: 's6-05',
+    stage: 6,
+    num: 5,
+    type: 'course',
+    externalUrl: 'https://worldscienceu.com/courses/',
+    title: 'World Science U Masterclasses (Multiverse & Origin of Life)',
+    creator: 'Andrei Linde, Sara Walker & Nobel Laureates',
+    duration: 'Masterclass Collection',
+    durationMin: 180,
+    whyItMatters: 'Explore short masterclasses from the founders of modern cosmology and astrobiology — including Andrei Linde on Eternal Inflation and Sara Walker on what makes life physics.',
+    labConnection: 'Pairs directly with Horizon II Phase 8 (Counterfactual Universes & Weinberg\'s Anthropic Dark-Energy Bound).',
+    labUrl: `${REPO_BLOB}/ROADMAP.md`,
+    tutorPrompt: 'I\'m exploring World Science U masterclasses. What is Steven Weinberg\'s "anthropic bound" on dark energy, and how will we simulate counterfactual universes in Phase 8?'
+  }
+];
+
+export const GLOSSARY = [
+  {
+    term: 'Scale Factor (a)',
+    analogy: 'How stretched the balloon is right now compared to today.',
+    detail: 'Today, a = 1. When the universe was half its current linear size (about 7.8 billion years ago), a = 0.5. All cosmic expansion laws track how a grows over time.'
+  },
+  {
+    term: 'Redshift (z)',
+    analogy: 'Our cosmic time machine — how much stretching turned ancient light redder.',
+    detail: 'Linked to scale factor by a = 1 / (1 + z). z = 0 means right here, right now. z = 1 means 7.8 billion years ago. DESI\'s farthest ruler at z = 2.33 looks back ~10.9 billion years.'
+  },
+  {
+    term: 'Hubble Parameter H(z)',
+    analogy: 'The universe\'s speedometer at any moment in history.',
+    detail: 'Measures how fast space stretches per unit distance at redshift z. Today\'s value H0 (~67–73 km/s/Mpc) is at the heart of the famous Hubble Tension.'
+  },
+  {
+    term: 'Dark Energy & w(z)',
+    analogy: 'The "pushiness knob" of empty space making expansion speed up.',
+    detail: 'w is the ratio of pressure to energy density. Matter has w = 0. Constant Dark Energy (Einstein\'s Lambda) has w = -1. Weakening dark energy has w > -1; "phantom" dark energy has w < -1.'
+  },
+  {
+    term: 'BAO (Frozen Sound Waves)',
+    analogy: 'A 490-million-light-year ruler frozen into galaxy spacing after the Big Bang.',
+    detail: 'Sound waves rippled through the hot primordial plasma until the universe cooled at 380,000 years, freezing a characteristic spacing between galaxies that DESI measures across time.'
+  },
+  {
+    term: 'Type Ia Supernovae ("Standard Candles")',
+    analogy: 'Identical 100-watt cosmic lightbulbs exploding across billions of light-years.',
+    detail: 'White dwarfs that accrete matter until hitting a crisp mass threshold explode with nearly uniform peak luminosity, letting Pantheon+ and DES measure cosmic distances by apparent dimness.'
+  },
+  {
+    term: 'CMB (Cosmic Microwave Background)',
+    analogy: 'A baby picture of the entire universe taken at 380,000 years old.',
+    detail: 'The oldest light in existence, mapped by ESA\'s Planck satellite. Its tiny hot/cold spots preserve the quantum seeds of galaxies and pin down early-universe physics to 0.03%.'
+  },
+  {
+    term: 'Cosmic Chronometers',
+    analogy: 'Ancient passive galaxies acting like synchronized clocks across cosmic history.',
+    detail: 'By comparing the ages of "red-and-dead" galaxies at slightly different redshifts, astronomers measure H(z) directly without relying on supernovae or sound waves.'
+  },
+  {
+    term: 'Bayesian Evidence (ln Z) & Occam\'s Razor',
+    analogy: 'A "complexity tax" that stops overly wiggly curves from fooling us.',
+    detail: 'Instead of grading a theory only at its luckiest knob setting, ln Z averages across all allowed knob settings. A model with extra parameters (like w0 and wa) must fit dramatically better to win.'
+  },
+  {
+    term: 'Sigma (σ) Significance',
+    analogy: 'How surprising a pattern would be if the boring standard theory were actually true.',
+    detail: '2σ happens ~5% of the time by fluke; 3σ is ~0.3% (intriguing clue); 5σ (~1 in 3.5 million) is the gold-standard physics discovery threshold.'
+  },
+  {
+    term: 'Gaussian Process (GP)',
+    analogy: 'Letting the telescope data draw its own smooth curve without forcing a formula.',
+    detail: 'Used in Cycle 2 to reconstruct dark energy w(z) directly from data without forcing a straight line that can create fake phantom-divide crossings.'
+  },
+  {
+    term: 'Jackknife & Null Injection',
+    analogy: 'Skeptic torture tests: delete slices or inject fake boring universes to catch mirages.',
+    detail: 'If deleting one single redshift slice destroys your "breakthrough," or if fake Lambda-CDM universes produce the same pattern 20% of the time, it isn\'t new physics yet.'
+  },
+  {
+    term: 'CCBH (Cosmologically Coupled Black Holes)',
+    analogy: 'What if black holes swell as space expands (M ∝ a^k) and power dark energy?',
+    detail: 'Tested rigorously in Cycle 3! While k < 3 mimics dark energy in galaxy/SN data, 259 real LIGO colliding black holes would have been born impossibly light (below 2 solar masses), falsifying k = 3 at 6.70σ.'
+  },
+  {
+    term: 'Gravitational Waves (GWTC)',
+    analogy: 'Spacetime ripples recorded like cosmic audio when black holes collide.',
+    detail: 'LIGO/Virgo/KAGRA measure chirping waves from merging black holes, directly weighing their masses across billions of light-years.'
+  },
+  {
+    term: 'Cosmic Inflation',
+    analogy: 'Hyper-fast stretching in the first 10^-35 seconds that turned quantum jitters into galaxies.',
+    detail: 'Solves why opposite ends of the sky have identical temperatures and why space is flat — the core focus of Horizon II Phase 6.'
+  },
+  {
+    term: 'Entropy & Arrow of Time',
+    analogy: 'Energy naturally spreads out — and living complexity thrives by riding that downhill flow.',
+    detail: 'Because the Big Bang started in an extraordinarily low-entropy state, energy flows from hot stars to cold space, fueling chemistry, evolution, and consciousness.'
+  }
+];
+
+export const LAB_HIGHLIGHTS = {
+  headline: 'Cycle 3 Complete: Black-Hole Dark Energy Crushed at 6.70σ by 259 LIGO Mergers — While Matter-to-DE Thawing Wins Cosmology!',
+  metrics: [
+    { label: 'Public Probes Unified', value: '6 + LIGO', sub: 'DESI DR2, Planck, 3 SN surveys, 32 CC, 273 BBHs' },
+    { label: 'SN Calibration Offset Found', value: '4.18σ', sub: '+0.0327 mag step across 339 shared stars' },
+    { label: 'Thawing Coupling (Pantheon+)', value: '-7.54 χ²', sub: 'Δln Z = +0.58 with 1 fewer knob than w0wa' },
+    { label: 'LIGO CCBH Exclusion (k=3)', value: '6.70σ', sub: '259 GWTC-2.1–5.0 BBHs (O4 alone: 5.72σ)' }
+  ],
+  plots: [
+    {
+      title: 'How Dark Energy Evolved Over 10 Billion Years',
+      cycle: 'Cycle 1 · exp02',
+      caption: 'DESI DR2 + Planck + Supernovae posterior band showing w(z) drifting above -1 today (weakening dark energy).',
+      src: `${REPO_RAW}/results/exp02_multiprobe_arena/fig2_wz_evolution.png`
+    },
+    {
+      title: 'Smoking Gun: 339 Shared Supernovae Calibration Audit',
+      cycle: 'Cycle 2 · exp03',
+      caption: 'A single 0.033-magnitude brightness step in nearby DES-Dovekie vs. Pantheon+ stars accounts for much of the 3σ dark-energy signal.',
+      src: `${REPO_RAW}/results/exp03_calibration_audit_and_modelfree/fig1_sn_calibration_forensics.png`
+    },
+    {
+      title: 'Model-Free Gaussian Process Dark Energy Curve',
+      cycle: 'Cycle 2 · exp03',
+      caption: 'Letting the universe draw its own curve without forcing w0-wa formulas still shows dark energy density peaking around z ~ 0.5.',
+      src: `${REPO_RAW}/results/exp03_calibration_audit_and_modelfree/fig2_modelfree_wz_rho_de.png`
+    },
+    {
+      title: 'Multi-Messenger Guillotine: 259 LIGO Colliding Black Holes vs. CCBH',
+      cycle: 'Cycle 3 · exp04',
+      caption: 'Combining cosmological expansion with LIGO/Virgo/KAGRA black-hole mass floors rules out Black-Hole Dark Energy (k = 3 at 6.70σ, thawing k = 2.71 at 6.21σ).',
+      src: `${REPO_RAW}/results/exp04_ccbh_and_gwtc_multimessenger/fig4_ccbh_multimessenger_exclusion_frontier.png`
+    },
+    {
+      title: 'Neutrino Mass Relief & Cosmic Baryons',
+      cycle: 'Cycle 3 · exp04',
+      caption: 'Standard Lambda-CDM squeezes neutrino masses against zero, while baryon-to-dark-energy transfer restores room for normal neutrino ordering.',
+      src: `${REPO_RAW}/results/exp04_ccbh_and_gwtc_multimessenger/fig2_ccbh_neutrino_mass_and_baryons.png`
+    }
+  ],
+  fallbackCycles: [
+    {
+      title: 'Cycle 3 — 2026-12-11 (Phase 4: Black-Hole–Dark-Energy Bridge vs. 259 LIGO BBHs)',
+      bullets: [
+        'Built an 80-step RK4 coupled baryon-to-CCBH & Fermi-Dirac neutrino solver and tested it across 6 cosmology probes plus 259 uniform FAR < 1/yr LIGO/Virgo/KAGRA binary black holes.',
+        'Cosmology loved the thawing coupling shape (beating Lambda-CDM on Pantheon+, DES-Dovekie, and Union3 with 1 fewer parameter than w0waCDM), and relaxed the neutrino mass squeeze.',
+        'HOWEVER, re-projecting 259 LIGO black holes backward in time forced too many mergers to be born below the 2 solar-mass floor — falsifying k = 3 at 6.70σ and thawing k = 2.71 at 6.21σ!',
+        'Takeaway: Black holes aren\'t the engine, so Phase 5 pivots to automated equation discovery for non-BH dark-sector energy exchange.'
+      ]
+    },
+    {
+      title: 'Cycle 2 — 2026-12-11 (Phase 2 & 3: Calibration Forensics + Model-Free GP Reconstruction)',
+      bullets: [
+        'Compared 339 identical exploding stars in DES-Dovekie vs. Pantheon+ and uncovered a 4.18σ (+0.0327 mag) low-z vs. high-z calibration step.',
+        'Adding 1 calibration offset beats w0waCDM in Bayesian Evidence on DES-Dovekie, while Pantheon+ and Union3 still retain a residual signal.',
+        'Built a model-free 8D Gaussian Process spline and validated against 25 full-covariance synthetic Lambda-CDM null universes.'
+      ]
+    },
+    {
+      title: 'Cycle 1 — 2026-12-11 (Phase 1: Multi-Probe Bayesian Arena & Red-Team Torture Tests)',
+      bullets: [
+        'Unified DESI DR2 BAO, Planck 2018 CMB priors, 1,590 Pantheon+ supernovae, and 1,820 DES-Dovekie supernovae.',
+        'DES-SN5YR reached 3.05σ in raw fit error, yet Bayesian Occam\'s Razor gave only 2.0x odds (and 0.32x on Pantheon+).',
+        'Leave-one-bin-out jackknife found DESI slice z = 0.706 carries 38% of the signal, while blind cross-survey predictions generalize both ways.'
+      ]
+    }
+  ]
+};

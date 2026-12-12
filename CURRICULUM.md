@@ -2,6 +2,8 @@
 
 A **100% free, video-first self-study curriculum** designed for someone with a high-school physics background who wants to understand reality from the smallest quantum ripples to the origin, structure, and ultimate fate of the entire cosmos — and actively steer our `cosmic-engine` research lab.
 
+> 📱 **Interactive Mobile & iPad App:** Open **[rbrossiii-lang.github.io/cosmic-engine](https://rbrossiii-lang.github.io/cosmic-engine/)** on your phone or iPad to watch embedded episodes, track completion & study streaks, take local notes, search the glossary, and view live lab charts (*Share → Add to Home Screen* installs it as a standalone app).
+
 ---
 
 ## How to Use This Curriculum ("The Dual-Track Couch Method")
