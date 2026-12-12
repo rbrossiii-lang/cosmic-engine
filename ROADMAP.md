@@ -42,3 +42,25 @@ Our rule: **Every run must compound.** No run repeats yesterday's work. Every cy
 - [ ] Build an automated **Symbolic / Parametric Equation Discovery Engine** that invents, screens, and scores novel dark-energy, thawing-potential, & dark-sector energy-exchange laws $E(z)$ / $w(a)$ / $Q(a)$ (preserving stellar BH mass invariance!) across all cosmic probes using out-of-sample cross-validation and full Bayesian Evidence $\ln Z$.
 - [ ] Specifically test whether **non-BH interacting dark-sector coupling** (matter $\to$ dark energy transfer without astrophysical stellar-mass coupling $M \propto a^k$, which reproduced Cycle 3's cosmological wins!) survives both $H_0$ priors, growth/neutrino-mass constraints, and synthetic null-universe & jackknife red-team batteries.
 - [ ] Produce a fully reproducible **Synthesis Technical Report** + interactive visual explorer summarizing every verified finding, every falsified theory, and open anomalies.
+
+---
+
+# Horizon II — Cosmic Origins & Why We're Here (Phases 6–8)
+
+Once Phase 5 wraps up dark-energy equation discovery, `cosmic-engine` pivots directly into **existential origin physics** — tracing the chain from subatomic quantum fluctuations at $10^{-35}\text{ s}$ to stable atoms, stars, galaxies, and life-permitting universes:
+
+## Phase 6 — Quantum Seeds of Creation (Cosmic Inflation & the Micro-to-Macro Bridge)
+- [ ] Pull public **Planck / ACT / SPT** primordial CMB power-spectrum constraints ($n_s, A_s, r, \alpha_s$) combined with **DESI** large-scale structure measurements.
+- [ ] Build a primordial inflation solver testing competing quantum-field creation models (**Starobinsky $R^2$**, hilltop, natural, $\alpha$-attractors) — quantifying how subatomic quantum vacuum jitters in the first $10^{-35}$ seconds stretched into every galaxy in the sky.
+- [ ] **Compounding deliverable:** Bayesian inflation-model scorecard + visual "quantum ripple $\to$ galaxy" map paired with [`CURRICULUM.md`](CURRICULUM.md) Stage 4 & 5.
+
+## Phase 7 — Why Something Rather Than Nothing? (The First Three Minutes & Big Bang Nucleosynthesis)
+- [ ] Build a quantitative early-universe thermal & nuclear reaction network solver tracking light-element synthesis ($\mathrm{D}/\mathrm{H}$, $^4\mathrm{He}$ yield $Y_p$, effective neutrino species $N_{\mathrm{eff}}$, baryon-to-photon ratio $\eta_{10}$).
+- [ ] Confront the solver against real primordial quasar absorption spectra and Planck CMB baryon-density bounds, probing the razor-thin physical window required to forge stable atoms without turning the whole cosmos into dead helium or pure hydrogen.
+- [ ] **Compounding deliverable:** Early-universe element-forging scorecard & sensitivity test on fundamental nuclear/cosmic constants.
+
+## Phase 8 — Counterfactual Universes & Cosmic Habitability ("Why Are We Here?")
+- [ ] Couple our cosmological expansion, perturbation growth, and dark-energy equation engine with Press–Schechter halo-collapse and cosmic star-formation physics.
+- [ ] Simulate thousands of **counterfactual universes** across $(\Lambda, \Omega_m, Q, \Sigma m_\nu, w(z))$ — directly testing **Weinberg's anthropic dark-energy bound** and mapping the exact physical island where galaxies can still collapse, stars can forge carbon and oxygen, and observers can emerge before runaway dark-energy expansion freezes the cosmos empty.
+- [ ] **Compounding deliverable:** Interactive "Habitable Universe Map" + existential origin synthesis report connecting real telescope data to why we're here.
+

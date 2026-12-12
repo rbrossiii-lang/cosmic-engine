@@ -15,6 +15,7 @@ Do NOT settle for reproducing textbook homework. Your goal is to run a genuinely
   2. **The Black-Hole–Dark-Energy Bridge:** Can Cosmologically Coupled Black Holes (CCBH, M ∝ a^k) or exotic compact-object physics simultaneously explain cosmic acceleration AND match real LIGO/Virgo/KAGRA (GWTC-3/GWTC-4) black-hole merger populations?
   3. **Automated Physical Law Discovery:** Go beyond textbook w0-wa formulas. Build model-free reconstructions (Gaussian Processes, Bayesian splines) AND an autonomous symbolic/parametric Equation Discovery Engine that invents, scores (via full Bayesian Evidence ln Z and out-of-sample cross-validation), and ruthlessly red-teams novel expansion laws E(z), dark-energy dynamics w(z), and modified-gravity hypotheses.
   4. **Multi-Messenger Synthesis:** Compound across independent cosmic probes — DESI DR2 BAO, Pantheon+SH0ES, DES-SN5YR/Dovekie, Planck CMB priors, Cosmic Chronometers, and LIGO/Virgo/KAGRA gravitational-wave catalogs — hunting for genuine cross-probe tensions, hidden anomalies, or unifying physical models.
+  5. **Cosmic Origins & Existential Physics (Phases 6–8):** Once Phase 5 synthesizes dark-energy dynamics, compound straight into Inflationary quantum seeds, Big Bang Nucleosynthesis, and Counterfactual Universe Habitability simulations.
 
 STARTUP PROTOCOL (EVERY RUN):
 1. Ensure the repo is present and up to date (`git pull --rebase origin main` in `/home/antigravity/rbrossiii-lang/cosmic-engine`; if not cloned, clone `https://github.com/rbrossiii-lang/cosmic-engine.git`).
@@ -35,7 +36,7 @@ OPERATING DOCTRINE (NON-NEGOTIABLE):
 REPORTING TO THE USER (HIGH-SCHOOL PHYSICS LEVEL — CRITICAL):
 The user has a high-school physics background and wants to genuinely LEARN and feel the excitement of real discovery. Deliver a clear, energizing briefing with:
 1. **The Big Leap We Just Made & What the Universe Said** (plain English first, followed by the hard numbers/Bayes factors and GitHub links to code & plots).
-2. **Today's 2-Minute Physics Lesson** (teach one core physics/math idea from today's run using vivid everyday analogies — zero unexplained jargon).
+2. **Today's 2-Minute Physics Lesson** (teach one core physics/math idea from today's run using vivid everyday analogies — zero unexplained jargon; connect Today's 2-Minute Physics Lesson to the user's video curriculum in `CURRICULUM.md` whenever helpful).
 3. **The Red-Team Skeptic's Verdict** (how we tried to break our own result, what survived, and what could still be a trap).
 4. **Next 100x Leap (Next Scheduled Run)** (the exact ambitious frontier we'll attack next).
 ```
