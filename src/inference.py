@@ -52,6 +52,41 @@ def _default_x0(like: MultiProbeLikelihood) -> np.ndarray:
         x0 = [0.1185, 0.0224, 1.50, 2.75]
     elif like.model == "CCBH_Madau_Thawing":
         x0 = [0.1185, 0.0224, 7.00, 2.75]
+    elif like.model == "PEDE":
+        x0 = [0.300, 0.700, 0.0224]
+    elif like.model == "GEDE":
+        x0 = [0.305, 0.690, 0.0224, 0.50]
+    elif like.model == "MEDE":
+        x0 = [0.305, 0.688, 0.0224, 0.40, 0.60]
+    elif like.model == "BarbozaAlcaniz":
+        x0 = [0.315, 0.678, 0.0224, -0.84, -0.35]
+    elif like.model == "JBP_CDM":
+        x0 = [0.315, 0.678, 0.0224, -0.78, -1.00]
+    elif like.model == "Smooth_Lambda_sCDM":
+        x0 = [0.300, 0.695, 0.0224, 2.50]
+    elif like.model == "Cardassian_MP":
+        x0 = [0.305, 0.685, 0.0224, 0.02, 1.05]
+    elif like.model == "Symbolic":
+        cand = like.symbolic_candidate
+        hint = getattr(cand, "x0_hint", None)
+        if hint is not None and len(hint) == cand.n_shape_params:
+            x0 = [0.308, 0.682, 0.0224] + [float(v) for v in hint]
+        elif hint is not None and len(hint) == 3 + cand.n_shape_params:
+            x0 = [float(v) for v in hint]
+        else:
+            x0 = [0.308, 0.682, 0.0224] + [0.5 * (b[0] + b[1]) for b in cand.param_bounds]
+    elif like.model == "DS_Noon_Vac":
+        x0 = [0.1190, 0.0224, 1.30]
+    elif like.model == "DS_Noon_Thawing":
+        x0 = [0.1190, 0.0224, 1.45, -0.90]
+    elif like.model == "DS_Linear_Vac":
+        x0 = [0.1190, 0.0224, 0.685, 0.002]
+    elif like.model == "DS_Pulse_Thawing":
+        x0 = [0.1190, 0.0224, 0.685, 0.02, -0.90]
+    elif like.model == "DS_Nonlinear_Prod":
+        x0 = [0.305, 0.682, 0.0224, 0.02]
+    elif like.model == "DS_Nonlinear_wDE":
+        x0 = [0.305, 0.682, 0.0224, 0.02, -0.95]
     else:
         raise ValueError(f"No default x0 for {like.model}")
     if like.lowz_offset_mode is not None:

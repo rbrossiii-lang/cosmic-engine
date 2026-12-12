@@ -112,3 +112,23 @@ Here is why astrophysics needs **multiple cosmic messengers** (light AND gravita
 ## 14. Why Deleting Baryons Relaxes the Neutrino-Mass Squeeze
 Neutrinos are ghostlike subatomic particles that whiz through walls by the trillions, and underground oscillation experiments prove their combined mass must be at least **$\Sigma m_\nu \ge 0.059\text{ eV}$**. Yet under standard $\Lambda$CDM, DESI DR2 + Planck CMB squeezed $\Sigma m_\nu$ down to **$< 0.086\text{ eV}$** (peaking right at an awkward $0.011\text{ eV}$!).
 Why? Because late-time DESI galaxies prefer slightly *less* clumping matter today than Planck extrapolated from the Big Bang. Adding heavy neutrinos makes matter heavier at late times — unless something else (*like baryon conversion*) gently trims late-time matter density to make room for massive neutrinos ($\Sigma m_\nu \approx 0.056\text{–}0.128\text{ eV}$)!
+
+
+---
+
+## 15. Teaching AI to Invent New Laws of the Cosmos (Cycle 4 Lesson)
+Suppose instead of forcing dark energy into a pre-written textbook box ($w_0 + w_a(1-a)$), you hand a computer basic math building blocks — ratios, powers, logarithms, and exponentials of $x = 1 + z$ — and tell it: *"Combine these into hundreds of brand-new candidate laws, throw out anything that breaks the Big Bang or produces negative energy, and race them against real telescopes!"*
+- Think of it like **building LEGO bridges under a strict weight budget**:
+  - Adding extra adjustable knobs (2-parameter curves) lets a bridge bend to hug noisy dots, **but** Bayesian Occam's Razor penalizes you for extra knobs — AND flexible curves often **overfit** and flop when predicting a *different* telescope!
+  - In Cycle 4 (`src/equation_discovery.py`), out of **341 unique mathematical equations**, our search engine autonomously discovered **`((p0 / x))^x`** (meaning $X(z) = p_0^{\,z}(1+z)^{-(1+z)}$): a compact **1-parameter** equation that predicts all 13 unseen DESI DR2 galaxy-ruler points from Pantheon+ supernovae at $\chi^2 = 10.62$ (vs $\Lambda$CDM's $37.85$!). We also checked **6 fake $\Lambda$CDM null universes** — random noise flukes only reach $\Delta\mathrm{AIC} \approx +1.1$, nowhere near the real Union3 signal ($+11.5$)!
+
+## 16. Dark-Matter-to-Dark-Energy Alchemists vs. LIGO (Why Dark Sector Transfer Wins Without Breaking Black Holes)
+In Cycle 3 we learned a crucial lesson: gravitational waves from 259 LIGO/Virgo/KAGRA black holes **crushed** the idea that ordinary stars & black holes turn into dark energy ($6.70\sigma$ exclusion, plus missing cosmic baryons).
+- **The Cycle 4 Twist:** What if normal atoms (baryons) and black holes stay **100% untouched** ($k_{\mathrm{BH}} = 0 \implies 0.0\sigma$ LIGO violation!), and *only invisible Cold Dark Matter* slowly leaks ~$9\%$ of its mass into thawing dark energy around cosmic noon (`DS_Noon_Thawing`)?
+- Because dark energy cannot push back on LIGO black-hole weights or Big Bang nuclei, **`DS_Noon_Thawing` keeps all of Cycle 3's cosmological wins ($\Delta\ln Z = +1.52$ Pantheon+, $+2.23$ DES-Dovekie, $+2.59$ Union3) while passing LIGO at $0.0\sigma$!**
+
+## 17. Breaking the Dark Degeneracy With Clumping Galaxies ($f\sigma_8$ and $S_8$)
+Here is the catch: two totally different universes — one where dark energy weakens on its own (`SR_Best_0p` or `w0wa`), and one where dark matter slowly dissolves into dark energy (`DS_Noon_Thawing`) — can stretch distances almost identically! Cosmologists call this the **dark degeneracy**.
+- **How do you break a tie when distances look the same?** You measure **gravity's tug-of-war**! Using **24 Redshift-Space Distortion ($f\sigma_8$) galaxy clustering measurements** (Probe #7, `src/growth.py`), we track how fast matter actually clumps into galaxies.
+- If $9\%$ of dark matter disappears late in cosmic history (`DS_Noon_Thawing`), gravity weakens slightly and today's clumping amplitude drops to **$S_8 = 0.754\text{–}0.763$** — which pulls its Bayesian Evidence down from `+2.23` to `+1.48` when RSD clustering joins the race, while 0-parameter `x^(exp(-x))` lands cleanly at **$S_8 = 0.794\text{–}0.800$**, right between DES Year 6 ($0.789$) and KiDS-Legacy ($0.815$)!
+- *(Study pairing in [`CURRICULUM.md`](CURRICULUM.md): connect today's growth ODE & equation discovery to Stage 2 Visual Math — differential equations & linear algebra — before we launch Horizon II Stage 4/5 on Cosmic Inflation!)*

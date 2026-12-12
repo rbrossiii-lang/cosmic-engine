@@ -899,6 +899,16 @@ export const GLOSSARY = [
     detail: 'LIGO/Virgo/KAGRA measure chirping waves from merging black holes, directly weighing their masses across billions of light-years.'
   },
   {
+    term: 'Symbolic Equation Discovery',
+    analogy: 'Letting a computer combine math LEGO blocks to invent brand-new laws of cosmic expansion.',
+    detail: 'Tested 341 unique expansion equations in Cycle 4 — discovering ((p0 / x))^x, a 1-parameter law that predicts unseen DESI galaxy data at chi2 = 10.62 vs Lambda-CDM 37.85.'
+  },
+  {
+    term: 'Structure Growth (f·sigma8 & S8)',
+    analogy: 'Measuring how fast gravity clumps galaxies together instead of just how fast space stretches.',
+    detail: 'Cycle 4 added 24 Redshift-Space Distortion measurements to break the tie between uncoupled dark energy (S8 ~ 0.80) and dark-matter-to-dark-energy transfer (S8 ~ 0.75).'
+  },
+  {
     term: 'Cosmic Inflation',
     analogy: 'Hyper-fast stretching in the first 10^-35 seconds that turned quantum jitters into galaxies.',
     detail: 'Solves why opposite ends of the sky have identical temperatures and why space is flat — the core focus of Horizon II Phase 6.'
@@ -911,53 +921,66 @@ export const GLOSSARY = [
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 3 Complete: Black-Hole Dark Energy Crushed at 6.70σ by 259 LIGO Mergers — While Matter-to-DE Thawing Wins Cosmology!',
+  headline: 'Cycle 4 Complete: AI Invents 1-Knob Law Predicting DESI Blind (χ²=10.6), While Dark-Sector Transfer Passes LIGO & Faces 7th-Probe Galaxy Clumping!',
   metrics: [
-    { label: 'Public Probes Unified', value: '6 + LIGO', sub: 'DESI DR2, Planck, 3 SN surveys, 32 CC, 273 BBHs' },
-    { label: 'SN Calibration Offset Found', value: '4.18σ', sub: '+0.0327 mag step across 339 shared stars' },
-    { label: 'Thawing Coupling (Pantheon+)', value: '-7.54 χ²', sub: 'Δln Z = +0.58 with 1 fewer knob than w0wa' },
-    { label: 'LIGO CCBH Exclusion (k=3)', value: '6.70σ', sub: '259 GWTC-2.1–5.0 BBHs (O4 alone: 5.72σ)' }
+    { label: 'Public Probes Unified', value: '7 + LIGO', sub: 'DESI DR2, Planck, 3 SN surveys, 32 CC, 24 RSD, 273 BBHs' },
+    { label: 'Symbolic Laws Screened', value: '341 Laws', sub: '1p ((p0/x))^x predicts DESI blind at χ²=10.62 (vs 37.85)' },
+    { label: 'Non-BH Dark Sector (Dovekie)', value: '+2.23 lnZ', sub: '9.3:1 odds, 100% conserved baryons, 0.0σ LIGO BH' },
+    { label: 'Look-Elsewhere Null Test', value: '0 / 6 Mocks', sub: 'Null noise max +1.13 AIC vs real Union3 +11.46 AIC' }
   ],
   plots: [
     {
-      title: 'How Dark Energy Evolved Over 10 Billion Years',
-      cycle: 'Cycle 1 · exp02',
-      caption: 'DESI DR2 + Planck + Supernovae posterior band showing w(z) drifting above -1 today (weakening dark energy).',
-      src: `${REPO_RAW}/results/exp02_multiprobe_arena/fig2_wz_evolution.png`
+      title: '341-Equation Symbolic Discovery Pareto Frontier',
+      cycle: 'Cycle 4 · exp05',
+      caption: 'Cross-survey AIC comparison across 0, 1, and 2 shape-parameter expansion laws against the 6-mock Lambda-CDM Look-Elsewhere null ceiling.',
+      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig1_symbolic_pareto_frontier.png`
     },
     {
-      title: 'Smoking Gun: 339 Shared Supernovae Calibration Audit',
-      cycle: 'Cycle 2 · exp03',
-      caption: 'A single 0.033-magnitude brightness step in nearby DES-Dovekie vs. Pantheon+ stars accounts for much of the 3σ dark-energy signal.',
-      src: `${REPO_RAW}/results/exp03_calibration_audit_and_modelfree/fig1_sn_calibration_forensics.png`
+      title: 'Full Bayesian Evidence Arena Across 4 Survey Suites',
+      cycle: 'Cycle 4 · exp05',
+      caption: 'DS_Noon_Thawing leads all SN compilations (+1.52 to +2.59 ln Z), 0-knob x^(exp(-x)) reaches +1.28 to +1.66 ln Z, and PEDE is crushed at -33.2 ln Z.',
+      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig2_bayesian_evidence_arena.png`
     },
     {
-      title: 'Model-Free Gaussian Process Dark Energy Curve',
-      cycle: 'Cycle 2 · exp03',
-      caption: 'Letting the universe draw its own curve without forcing w0-wa formulas still shows dark energy density peaking around z ~ 0.5.',
-      src: `${REPO_RAW}/results/exp03_calibration_audit_and_modelfree/fig2_modelfree_wz_rho_de.png`
+      title: 'Breaking the Dark Degeneracy: Blind f·sigma8(z) & S8–H0 Plane',
+      cycle: 'Cycle 4 · exp05',
+      caption: 'Galaxy clumping (24 RSD points) separates uncoupled dark energy (x^(exp(-x)) at S8 = 0.800) from dark-matter decay (DS_Noon_Thawing at S8 = 0.754).',
+      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig3_growth_degeneracy_breaker.png`
+    },
+    {
+      title: 'Dark-Sector Transfer Trajectories & 7th-Probe Selection Shift',
+      cycle: 'Cycle 4 · exp05',
+      caption: 'Conserved-baryon DM-to-DE transfer (~9% DM converted) avoids LIGO 6.21σ BH falsification while facing RSD perturbation growth checks.',
+      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig4_dark_sector_physics_and_multimessenger.png`
+    },
+    {
+      title: 'Red-Team Battery: Look-Elsewhere Nulls, Low-z SN Offset & Jackknife',
+      cycle: 'Cycle 4 · exp05',
+      caption: 'Real Union3 symbolic signals clear 6 full-covariance LCDM null universes, yet DES-Dovekie low-z offset absorbs SR_Best_0p (+1.75 chi2).',
+      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig5_redteam_look_elsewhere_and_oos.png`
     },
     {
       title: 'Multi-Messenger Guillotine: 259 LIGO Colliding Black Holes vs. CCBH',
       cycle: 'Cycle 3 · exp04',
-      caption: 'Combining cosmological expansion with LIGO/Virgo/KAGRA black-hole mass floors rules out Black-Hole Dark Energy (k = 3 at 6.70σ, thawing k = 2.71 at 6.21σ).',
+      caption: 'LIGO/Virgo/KAGRA black-hole mass floors falsify stellar-BH coupling (k = 3 at 6.70σ, thawing k = 2.71 at 6.21σ).',
       src: `${REPO_RAW}/results/exp04_ccbh_and_gwtc_multimessenger/fig4_ccbh_multimessenger_exclusion_frontier.png`
-    },
-    {
-      title: 'Neutrino Mass Relief & Cosmic Baryons',
-      cycle: 'Cycle 3 · exp04',
-      caption: 'Standard Lambda-CDM squeezes neutrino masses against zero, while baryon-to-dark-energy transfer restores room for normal neutrino ordering.',
-      src: `${REPO_RAW}/results/exp04_ccbh_and_gwtc_multimessenger/fig2_ccbh_neutrino_mass_and_baryons.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 4 — 2026-12-12 (Phase 5: Symbolic Equation Discovery, Non-BH Dark Sector & 7th-Probe Growth)',
+      bullets: [
+        'Generated and screened 341 unique expansion equations across Union3, Pantheon+, and DES-Dovekie, autonomously discovering ((p0 / x))^x (mean dAIC = -8.47) — which predicts all 13 DESI DR2 BAO points blindly from Pantheon+ at chi2 = 10.62 (vs Lambda-CDM 37.85).',
+        'Built conserved-baryon DM-to-DE transfer physics (0.0σ LIGO BH violation) plus Probe #7 (24 RSD f*sigma8 measurements). DS_Noon_Thawing leads all 3 SN surveys (+1.52 to +2.59 ln Z), while 0-knob x^(exp(-x)) lands squarely on DES Y6-KiDS clustering (S8 = 0.800, Joint +0.94 ln Z).',
+        'Red-Team proved 6 synthetic Lambda-CDM universes produce at most +1.13 dAIC noise (vs +11.46 real Union3), while DES-Dovekie low-z calibration still erases 0p SR gains.'
+      ]
+    },
     {
       title: 'Cycle 3 — 2026-12-11 (Phase 4: Black-Hole–Dark-Energy Bridge vs. 259 LIGO BBHs)',
       bullets: [
         'Built an 80-step RK4 coupled baryon-to-CCBH & Fermi-Dirac neutrino solver and tested it across 6 cosmology probes plus 259 uniform FAR < 1/yr LIGO/Virgo/KAGRA binary black holes.',
         'Cosmology loved the thawing coupling shape (beating Lambda-CDM on Pantheon+, DES-Dovekie, and Union3 with 1 fewer parameter than w0waCDM), and relaxed the neutrino mass squeeze.',
-        'HOWEVER, re-projecting 259 LIGO black holes backward in time forced too many mergers to be born below the 2 solar-mass floor — falsifying k = 3 at 6.70σ and thawing k = 2.71 at 6.21σ!',
-        'Takeaway: Black holes aren\'t the engine, so Phase 5 pivots to automated equation discovery for non-BH dark-sector energy exchange.'
+        'HOWEVER, re-projecting 259 LIGO black holes backward in time forced too many mergers to be born below the 2 solar-mass floor — falsifying k = 3 at 6.70σ and thawing k = 2.71 at 6.21σ!'
       ]
     },
     {
@@ -966,14 +989,6 @@ export const LAB_HIGHLIGHTS = {
         'Compared 339 identical exploding stars in DES-Dovekie vs. Pantheon+ and uncovered a 4.18σ (+0.0327 mag) low-z vs. high-z calibration step.',
         'Adding 1 calibration offset beats w0waCDM in Bayesian Evidence on DES-Dovekie, while Pantheon+ and Union3 still retain a residual signal.',
         'Built a model-free 8D Gaussian Process spline and validated against 25 full-covariance synthetic Lambda-CDM null universes.'
-      ]
-    },
-    {
-      title: 'Cycle 1 — 2026-12-11 (Phase 1: Multi-Probe Bayesian Arena & Red-Team Torture Tests)',
-      bullets: [
-        'Unified DESI DR2 BAO, Planck 2018 CMB priors, 1,590 Pantheon+ supernovae, and 1,820 DES-Dovekie supernovae.',
-        'DES-SN5YR reached 3.05σ in raw fit error, yet Bayesian Occam\'s Razor gave only 2.0x odds (and 0.32x on Pantheon+).',
-        'Leave-one-bin-out jackknife found DESI slice z = 0.706 carries 38% of the signal, while blind cross-survey predictions generalize both ways.'
       ]
     }
   ]

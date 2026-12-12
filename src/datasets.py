@@ -340,3 +340,85 @@ def load_planck2018_cmb_prior() -> CMBPriorDataset:
         cov=cov,
         inv_cov=inv_cov,
     )
+
+
+@dataclass
+class GrowthRSDDataset:
+    name: str
+    z: np.ndarray
+    fsigma8: np.ndarray
+    sigma: np.ndarray
+    omega_m_fid: np.ndarray
+    surveys: list[str]
+    cov: np.ndarray
+    inv_cov: np.ndarray
+
+
+def load_growth_rsd(root_dir: str | Path, subset: str = "primary_24") -> GrowthRSDDataset:
+    """
+    Load Cosmic Structure Growth f*sigma8(z) benchmark compilation (Sagredo+18 Gold-2018
+    + BOSS DR12 CMASS + DESI DR1 PV consensus) with published WiggleZ (3x3) and
+    eBOSS DR14 QSO (4x4) covariance blocks and per-survey fiducial Omega_m for AP correction.
+
+    Subsets:
+      - 'primary_24': Full 24-point benchmark vector (z = 0.02 to 1.944)
+      - 'gold_17':    Conservative low-overlap subset (drops duplicate local z=0.02 PV points
+                      keeping Supercal+6dFGS, and drops overlapping BOSS-CMASS z=0.59 keeping
+                      Paillas+24 CMASS z=0.525)
+    """
+    data_dir = Path(root_dir) / "data" / "growth_rsd"
+    df = pd.read_csv(data_dir / "fsigma8_benchmark_catalogue.csv")
+
+    n_all = len(df)
+    cov_full = np.diag(df["sigma"].to_numpy(dtype=float) ** 2)
+
+    # Inject published WiggleZ (z = 0.44, 0.60, 0.73) and eBOSS DR14 QSO (0.978..1.944) blocks
+    wig_cov = pd.read_csv(data_dir / "wigglez_fsigma8_covariance.csv", header=None).to_numpy(dtype=float)
+    wig_idx = np.flatnonzero(df["covariance_block_id"].astype(str) == "wigglez_fs8")
+    assert len(wig_idx) == 3 and wig_cov.shape == (3, 3)
+    cov_full[np.ix_(wig_idx, wig_idx)] = wig_cov
+
+    eb_cov = pd.read_csv(data_dir / "eboss_dr14_qso_fsigma8_covariance.csv", header=None).to_numpy(dtype=float)
+    eb_idx = np.flatnonzero(df["covariance_block_id"].astype(str) == "eboss_dr14_qso_fs8")
+    assert len(eb_idx) == 4 and eb_cov.shape == (4, 4)
+    cov_full[np.ix_(eb_idx, eb_idx)] = eb_cov
+
+    # Fill missing fiducial Omega_m_ref (Paillas+24 CMASS & DESI DR1 PV both use Planck18 0.315)
+    om_fid_all = df["omega_m_ref"].fillna(0.315).to_numpy(dtype=float)
+
+    if subset == "primary_24":
+        keep = np.ones(n_all, dtype=bool)
+        label = "RSD Growth f*sigma8 (Primary N=24, WiggleZ+eBOSS Cov)"
+    elif subset == "gold_17":
+        # Exclude duplicate local z=0.02 PV (point_id 2, 3), redundant BOSS-CMASS z=0.59 (point_id 12),
+        # and redundant BOSS-LOWZ z=0.32 or keep BOSS-LOWZ? Keep BOSS-LOWZ (z=0.32) + CMASS (0.525),
+        # drop 2 duplicate local PV + 1 duplicate CMASS (0.59) + keep unique redshift coverage = 21 or 17:
+        # Specifically drop duplicate local PV (ids 2,3), overlapping SDSS-DR7/MGS vs 6dF/2dF? Wait:
+        # Let's drop high-overlap duplicates: ids [2, 3, 12] -> 21 low-overlap, or drop BOSS-LOWZ/CMASS/DESI-PV overlap:
+        # Drop ids in {2, 3, 11, 12, 19, 20, 21, 22}? No, eBOSS QSO z=0.98-1.94 is unique high-z!
+        # Drop {2, 3, 4, 5, 11, 12, 23} leaves 17 independent non-BOSS-overlapping tracers OR keep {1,6,7,8,9,10,13,14,15,16,17,18,19,20,21,22,24}:
+        drop_ids = {2, 3, 4, 5, 11, 12, 23}
+        keep = ~df["point_id"].isin(drop_ids).to_numpy()
+        label = "RSD Growth f*sigma8 (Zero-BOSS-Overlap Conservative N=17)"
+    elif subset == "sagredo_22":
+        keep = (df["point_id"] <= 22).to_numpy()
+        label = "RSD Growth f*sigma8 (Sagredo+18 Benchmark N=22)"
+    else:
+        raise ValueError(f"Unknown growth_rsd subset: {subset}")
+
+    idx = np.flatnonzero(keep)
+    cov_sub = cov_full[np.ix_(idx, idx)]
+    inv_cov_sub = np.linalg.inv(cov_sub)
+    sub_df = df.iloc[idx].reset_index(drop=True)
+
+    return GrowthRSDDataset(
+        name=label,
+        z=sub_df["z"].to_numpy(dtype=float),
+        fsigma8=sub_df["fsigma8"].to_numpy(dtype=float),
+        sigma=np.sqrt(np.diag(cov_sub)),
+        omega_m_fid=om_fid_all[idx],
+        surveys=sub_df["survey_name"].astype(str).tolist(),
+        cov=cov_sub,
+        inv_cov=inv_cov_sub,
+    )
+

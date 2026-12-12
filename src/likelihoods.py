@@ -29,6 +29,7 @@ from src.cosmology import (
     GP_KNOTS_A_ASC,
     OMEGA_R_H2,
     DarkEnergyHistory,
+    E_flat_general,
     bao_predictions,
     build_dark_energy_history,
     build_gp_spline_history,
@@ -38,7 +39,29 @@ from src.cosmology import (
     make_thawing_powerlaw_w_fn,
     matern32_kernel,
 )
-from src.datasets import BAODataset, CMBPriorDataset, CosmicChronometersDataset, SupernovaDataset
+from src.dark_sector import (
+    DarkSectorHistory,
+    E_cardassian_mp,
+    make_mede_w_fn,
+    make_x_history,
+    solve_dark_sector_transfer,
+    solve_ds_from_h,
+    solve_ds_nonlinear_backward,
+    x_barboza_alcaniz,
+    x_gede,
+    x_jbp,
+    x_pede,
+    x_smooth_lambda_scdm,
+)
+from src.datasets import (
+    BAODataset,
+    CMBPriorDataset,
+    CosmicChronometersDataset,
+    GrowthRSDDataset,
+    SupernovaDataset,
+)
+from src.equation_discovery import SymbolicCandidate
+from src.growth import GrowthHistory, chi2_growth_rsd, compute_uncoupled_growth
 
 
 def chi2_sn(
@@ -61,8 +84,18 @@ def chi2_sn(
     return float(delta @ (sn.proj_inv_cov @ delta))
 
 
+DARK_SECTOR_MODELS = (
+    "DS_Noon_Vac",
+    "DS_Noon_Thawing",
+    "DS_Linear_Vac",
+    "DS_Pulse_Thawing",
+    "DS_Nonlinear_Prod",
+    "DS_Nonlinear_wDE",
+)
+
+
 class MultiProbeLikelihood:
-    """Joint cosmological log-likelihood & normalized log-prior across CMB + BAO + SNe + CC."""
+    """Joint cosmological log-likelihood & normalized log-prior across CMB + BAO + SNe + CC + RSD."""
 
     def __init__(
         self,
@@ -74,7 +107,15 @@ class MultiProbeLikelihood:
         lowz_offset_mode: str | None = None,
         gp_sigma_w: float = 0.45,
         gp_ell_a: float = 0.35,
+        growth_rsd: GrowthRSDDataset | None = None,
+        h0_prior: tuple[float, float] | None = None,
+        symbolic_candidate: SymbolicCandidate | None = None,
+        apply_ap: bool = True,
     ):
+        self.growth_rsd = growth_rsd
+        self.h0_prior = h0_prior
+        self.symbolic_candidate = symbolic_candidate
+        self.apply_ap = apply_ap
         self.model = model
         self.bao = bao
         self.cmb = cmb
@@ -147,6 +188,54 @@ class MultiProbeLikelihood:
             self.param_names = ["omega_c_h2", "omega_b_proj", "Xi", "k"]
             xi_max = 25.0 if model == "CCBH_Madau_Thawing" else 10.0
             self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.01, xi_max), (0.5, 3.0)]
+        elif model == "PEDE":
+            self.param_names = ["omega_m", "h", "omega_b_h2"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025)]
+        elif model == "GEDE":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "delta_ede"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (-2.0, 3.0)]
+        elif model == "MEDE":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "delta_mede", "z_t"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (-2.0, 2.5), (0.0, 2.0)]
+        elif model == "BarbozaAlcaniz":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "w0", "wa"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (-1.6, -0.2), (-2.0, 1.2)]
+        elif model == "JBP_CDM":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "w0", "wa"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (-1.6, -0.2), (-3.0, 2.0)]
+        elif model == "Smooth_Lambda_sCDM":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "z_dag"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (1.0, 6.0)]
+        elif model == "Cardassian_MP":
+            self.param_names = ["omega_m", "h", "omega_b_h2", "n_card", "q_card"]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025), (-0.8, 0.5), (0.3, 3.5)]
+        elif model == "Symbolic":
+            if symbolic_candidate is None:
+                raise ValueError("symbolic_candidate is required for model='Symbolic'")
+            self.param_names = ["omega_m", "h", "omega_b_h2"] + [
+                f"p{i}" for i in range(symbolic_candidate.n_shape_params)
+            ]
+            self.prior_bounds = [(0.15, 0.50), (0.55, 0.85), (0.020, 0.025)] + list(
+                symbolic_candidate.param_bounds
+            )
+        elif model == "DS_Noon_Vac":
+            self.param_names = ["omega_c_h2", "omega_b_h2", "Xi"]
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.2, 4.0)]
+        elif model == "DS_Noon_Thawing":
+            self.param_names = ["omega_c_h2", "omega_b_h2", "Xi", "w_de"]
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.2, 4.0), (-1.15, -0.35)]
+        elif model == "DS_Linear_Vac":
+            self.param_names = ["omega_c_h2", "omega_b_h2", "h", "delta_dm"]
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.58, 0.78), (-0.015, 0.025)]
+        elif model == "DS_Pulse_Thawing":
+            self.param_names = ["omega_c_h2", "omega_b_h2", "h", "eps_pulse", "w_de"]
+            self.prior_bounds = [(0.105, 0.135), (0.0210, 0.0238), (0.58, 0.78), (-0.12, 0.15), (-1.2, -0.4)]
+        elif model == "DS_Nonlinear_Prod":
+            self.param_names = ["omega_m0", "h", "omega_b_h2", "xi_nl"]
+            self.prior_bounds = [(0.18, 0.42), (0.58, 0.78), (0.0210, 0.0238), (-0.5, 0.5)]
+        elif model == "DS_Nonlinear_wDE":
+            self.param_names = ["omega_m0", "h", "omega_b_h2", "xi_nl", "w_de"]
+            self.prior_bounds = [(0.18, 0.42), (0.58, 0.78), (0.0210, 0.0238), (-0.5, 0.5), (-1.35, -0.5)]
         else:
             raise ValueError(f"Unknown model: {model}")
 
@@ -200,6 +289,131 @@ class MultiProbeLikelihood:
             return solve_ccbh_history(self._sfrd_name(), oc_h2, ob_proj, xi, k=3.0, sum_mnu=0.06)
         return None
 
+    def is_dark_sector_model(self) -> bool:
+        return self.model in DARK_SECTOR_MODELS
+
+    def reconstruct_dark_sector_history(self, theta: np.ndarray) -> DarkSectorHistory | None:
+        """Build DarkSectorHistory for Non-BH Interacting Dark-Sector models; returns None otherwise."""
+        if self.model == "DS_Noon_Vac":
+            return solve_dark_sector_transfer(
+                "noon_emergent", float(theta[0]), float(theta[1]), float(theta[2]), omega_de_base_h2=0.0, w_de=-1.0
+            )
+        if self.model == "DS_Noon_Thawing":
+            return solve_dark_sector_transfer(
+                "noon_emergent",
+                float(theta[0]),
+                float(theta[1]),
+                float(theta[2]),
+                omega_de_base_h2=0.0,
+                w_de=float(theta[3]),
+            )
+        if self.model == "DS_Linear_Vac":
+            return solve_ds_from_h(
+                "linear_dm", float(theta[0]), float(theta[1]), float(theta[2]), float(theta[3]), w_de=-1.0
+            )
+        if self.model == "DS_Pulse_Thawing":
+            return solve_ds_from_h(
+                "gaussian_pulse",
+                float(theta[0]),
+                float(theta[1]),
+                float(theta[2]),
+                float(theta[3]),
+                w_de=float(theta[4]),
+            )
+        if self.model == "DS_Nonlinear_Prod":
+            return solve_ds_nonlinear_backward(
+                float(theta[0]), float(theta[1]), float(theta[2]), float(theta[3]), w_de=-1.0
+            )
+        if self.model == "DS_Nonlinear_wDE":
+            return solve_ds_nonlinear_backward(
+                float(theta[0]), float(theta[1]), float(theta[2]), float(theta[3]), w_de=float(theta[4])
+            )
+        return None
+
+    def eval_E_fn_and_growth(
+        self,
+        theta: np.ndarray,
+        need_growth: bool = True,
+    ) -> tuple[float, float, callable | None, GrowthHistory | None]:
+        """Return (H0, omega_m0, E(z) callable, GrowthHistory | None) for any model in the suite."""
+        theta_arr = np.asarray(theta, dtype=float)
+        if self.is_dark_sector_model():
+            ds = self.reconstruct_dark_sector_history(theta_arr)
+            if ds is None or not ds.is_valid:
+                return np.nan, np.nan, None, None
+            gh = ds.compute_growth() if need_growth else None
+            return float(ds.h0), float(ds.omega_m0), ds.E, gh
+
+        ccbh_hist = self.reconstruct_ccbh_history(theta_arr)
+        if ccbh_hist is not None:
+            if not ccbh_hist.is_valid:
+                return np.nan, np.nan, None, None
+            gh = (
+                compute_uncoupled_growth(ccbh_hist.omega_m0, ccbh_hist.h, ccbh_hist.omega_b_proj, ccbh_hist.E)
+                if need_growth
+                else None
+            )
+            return float(ccbh_hist.h0), float(ccbh_hist.omega_m0), ccbh_hist.E, gh
+
+        om, h, ob_h2, w0, wa, de_hist, _, valid = self._decode_physics(theta_arr)
+        if not valid:
+            return np.nan, np.nan, None, None
+        omega_r = OMEGA_R_H2 / (h * h)
+        e_fn = lambda z, om_=om, dh_=de_hist, w0_=w0, wa_=wa, or_=omega_r: E_flat_general(
+            z, om_, de_hist=dh_, w0=w0_, wa=wa_, omega_r=or_
+        )
+        gh = compute_uncoupled_growth(om, h, ob_h2, e_fn) if need_growth else None
+        return float(100.0 * h), float(om), e_fn, gh
+
+    def _chi2_dark_sector(self, theta: np.ndarray) -> float:
+        ds = self.reconstruct_dark_sector_history(theta)
+        if ds is None or not ds.is_valid:
+            return 1e12
+        R, l_A, ob_h2, r_d = ds.cmb_compressed_and_rd()
+        if not (np.isfinite(R) and np.isfinite(l_A) and np.isfinite(ob_h2) and np.isfinite(r_d) and r_d > 0.0):
+            return 1e12
+
+        total_chi2 = 0.0
+        if self.cmb is not None:
+            diff_cmb = np.array([R, l_A, ob_h2]) - self.cmb.mean
+            total_chi2 += float(diff_cmb @ (self.cmb.inv_cov @ diff_cmb))
+
+        if self.bao is not None:
+            bao_pred = ds.bao_predictions(self.bao.z, self.bao.quantities, r_d)
+            if np.any(~np.isfinite(bao_pred)):
+                return 1e12
+            diff_bao = self.bao.values - bao_pred
+            total_chi2 += float(diff_bao @ (self.bao.inv_cov @ diff_bao))
+
+        if self.sn is not None:
+            mu_th = ds.distance_modulus_sn(self.sn.z_cmb, self.sn.z_hel)
+            if np.any(~np.isfinite(mu_th)):
+                return 1e12
+            if self.lowz_offset_mode is not None:
+                mu_th = mu_th + float(theta[-1]) * self.lowz_mask
+            diff_sn = mu_th - self.sn.mu_obs
+            total_chi2 += float(diff_sn @ (self.sn.proj_inv_cov @ diff_sn))
+
+        if self.cc is not None:
+            hz_pred = np.asarray(ds.H(self.cc.z), dtype=float)
+            if np.any(~np.isfinite(hz_pred)):
+                return 1e12
+            diff_cc = self.cc.hz - hz_pred
+            total_chi2 += float(diff_cc @ (self.cc.inv_cov @ diff_cc))
+
+        if self.growth_rsd is not None:
+            gh = ds.compute_growth()
+            c2_gr = chi2_growth_rsd(self.growth_rsd, gh, ds.E, apply_ap=self.apply_ap)
+            if c2_gr >= 1e11:
+                return 1e12
+            total_chi2 += c2_gr
+
+        if self.h0_prior is not None:
+            h0_mu, h0_sig = self.h0_prior
+            total_chi2 += float(((ds.h0 - h0_mu) / h0_sig) ** 2)
+
+        return total_chi2 if np.isfinite(total_chi2) else 1e12
+
     def _decode_physics(self, theta: np.ndarray) -> tuple[float, float, float, float, float, DarkEnergyHistory | None, float, bool]:
         om, h, obh2 = float(theta[0]), float(theta[1]), float(theta[2])
         delta_m = float(theta[-1]) if self.lowz_offset_mode is not None else 0.0
@@ -225,10 +439,132 @@ class MultiProbeLikelihood:
             w_knots = np.asarray(theta[3:3 + len(GP_KNOTS_A_ASC)], dtype=float)
             de_hist = build_gp_spline_history(w_knots)
             return om, h, obh2, float(w_knots[-1]), 0.0, de_hist, delta_m, True
+        elif self.model == "PEDE":
+            return self._safe_de_decode(om, h, obh2, delta_m, lambda: make_x_history(x_pede), require_positive=False)
+        elif self.model == "GEDE":
+            delta_ede = float(theta[3])
+            return self._safe_de_decode(
+                om, h, obh2, delta_m, lambda: make_x_history(lambda z, d_=delta_ede, om_=om: x_gede(z, d_, om_)), require_positive=False
+            )
+        elif self.model == "MEDE":
+            delta_mede, z_t = float(theta[3]), float(theta[4])
+            return self._safe_de_decode(
+                om, h, obh2, delta_m, lambda: build_dark_energy_history(make_mede_w_fn(delta_mede, z_t)), require_positive=False
+            )
+        elif self.model == "BarbozaAlcaniz":
+            w0_v, wa_v = float(theta[3]), float(theta[4])
+            return self._safe_de_decode(
+                om,
+                h,
+                obh2,
+                delta_m,
+                lambda: make_x_history(lambda z, w0_=w0_v, wa_=wa_v: x_barboza_alcaniz(z, w0_, wa_)),
+                w0=w0_v,
+                wa=wa_v,
+                require_positive=False,
+            )
+        elif self.model == "JBP_CDM":
+            w0_v, wa_v = float(theta[3]), float(theta[4])
+            return self._safe_de_decode(
+                om,
+                h,
+                obh2,
+                delta_m,
+                lambda: make_x_history(lambda z, w0_=w0_v, wa_=wa_v: x_jbp(z, w0_, wa_)),
+                w0=w0_v,
+                wa=wa_v,
+                require_positive=False,
+            )
+        elif self.model == "Smooth_Lambda_sCDM":
+            z_dag = float(theta[3])
+            return self._safe_de_decode(
+                om, h, obh2, delta_m, lambda: make_x_history(lambda z, zd_=z_dag: x_smooth_lambda_scdm(z, zd_)), require_positive=False
+            )
+        elif self.model == "Cardassian_MP":
+            n_c, q_c = float(theta[3]), float(theta[4])
+            orad = OMEGA_R_H2 / (h * h)
+            ode = 1.0 - om - orad
+            if ode <= 0.05 or q_c <= 0.1 or om >= 1.0 - orad:
+                return om, h, obh2, -1.0, 0.0, None, delta_m, False
+            c_pref = ((1.0 - orad) / om) ** q_c - 1.0
+            if c_pref <= 0.0 or not np.isfinite(c_pref):
+                return om, h, obh2, -1.0, 0.0, None, delta_m, False
+            x_card = lambda z, om_=om, nc_=n_c, qc_=q_c, cp_=c_pref, od_=ode: (
+                om_
+                * ((1.0 + np.asarray(z, dtype=float)) ** 3)
+                * np.expm1(
+                    np.log1p(
+                        np.maximum(cp_ * ((1.0 + np.asarray(z, dtype=float)) ** (3.0 * qc_ * (nc_ - 1.0))), -0.999999999)
+                    )
+                    / qc_
+                )
+            ) / od_
+            return self._safe_de_decode(om, h, obh2, delta_m, lambda: make_x_history(x_card), require_positive=False)
+        elif self.model == "Symbolic":
+            cand = self.symbolic_candidate
+            th_shape = np.asarray(theta[3 : 3 + cand.n_shape_params], dtype=float)
+            return self._safe_de_decode(
+                om,
+                h,
+                obh2,
+                delta_m,
+                lambda: make_x_history(lambda z, c_=cand, s_=th_shape: c_.eval_X(z, s_)),
+                require_positive=True,
+            )
         else:
             raise ValueError(f"Unknown model: {self.model}")
 
+    def _safe_de_decode(
+        self,
+        om: float,
+        h: float,
+        obh2: float,
+        delta_m: float,
+        builder: callable,
+        w0: float = -1.0,
+        wa: float = 0.0,
+        require_positive: bool = False,
+    ) -> tuple[float, float, float, float, float, DarkEnergyHistory | None, float, bool]:
+        try:
+            with np.errstate(all="ignore"):
+                de_hist = builder()
+                valid = self._check_de_hist_valid(om, h, de_hist, require_positive=require_positive)
+        except (ValueError, ZeroDivisionError, FloatingPointError, OverflowError):
+            return om, h, obh2, w0, wa, None, delta_m, False
+        return om, h, obh2, w0, wa, (de_hist if valid else None), delta_m, valid
+
+    def _check_de_hist_valid(
+        self,
+        om: float,
+        h: float,
+        de_hist: DarkEnergyHistory,
+        require_positive: bool = False,
+    ) -> bool:
+        orad = OMEGA_R_H2 / (h * h)
+        ode = 1.0 - om - orad
+        if ode <= 0.02 or om <= 0.02:
+            return False
+        z_chk = np.array([0.0, 0.2, 0.7, 1.5, 2.5, 10.0, 100.0, 1090.0])
+        x_chk = np.asarray(de_hist.f_de_of_z(z_chk), dtype=float)
+        if np.any(~np.isfinite(x_chk)):
+            return False
+        if require_positive and np.any(x_chk <= 0.0):
+            return False
+        e2_chk = orad * ((1.0 + z_chk) ** 4) + om * ((1.0 + z_chk) ** 3) + ode * x_chk
+        if np.any(~np.isfinite(e2_chk)) or np.any(e2_chk <= 0.0):
+            return False
+        hi = z_chk >= 10.0
+        m_hi = om * ((1.0 + z_chk[hi]) ** 3) + orad * ((1.0 + z_chk[hi]) ** 4)
+        if np.any(np.abs(ode * x_chk[hi]) > 0.05 * m_hi):
+            return False
+        return True
+
     def chi2(self, theta: np.ndarray) -> float:
+        theta_arr = np.asarray(theta, dtype=float)
+        if np.any(theta_arr <= self._lo) or np.any(theta_arr >= self._hi):
+            return 1e12
+        if self.is_dark_sector_model():
+            return self._chi2_dark_sector(theta_arr)
         delta_m = float(theta[-1]) if self.lowz_offset_mode is not None else 0.0
         ccbh_hist = self.reconstruct_ccbh_history(theta)
         if ccbh_hist is not None:
@@ -314,6 +650,22 @@ class MultiProbeLikelihood:
                 return 1e12
             diff_cc = self.cc.hz - hz_pred
             total_chi2 += float(diff_cc @ (self.cc.inv_cov @ diff_cc))
+
+        # 5. Cosmic Structure Growth RSD f*sigma8(z) & external H0 prior (optional)
+        if self.growth_rsd is not None or self.h0_prior is not None:
+            h0_val, _, e_fn, gh = self.eval_E_fn_and_growth(theta_arr, need_growth=(self.growth_rsd is not None))
+            if not np.isfinite(h0_val) or e_fn is None:
+                return 1e12
+            if self.growth_rsd is not None:
+                if gh is None:
+                    return 1e12
+                c2_gr = chi2_growth_rsd(self.growth_rsd, gh, e_fn, apply_ap=self.apply_ap)
+                if c2_gr >= 1e11:
+                    return 1e12
+                total_chi2 += c2_gr
+            if self.h0_prior is not None:
+                h0_mu, h0_sig = self.h0_prior
+                total_chi2 += float(((h0_val - h0_mu) / h0_sig) ** 2)
 
         return total_chi2
 

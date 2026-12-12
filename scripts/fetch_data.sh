@@ -53,4 +53,13 @@ curl -fsSL --max-time 30 "https://raw.githubusercontent.com/Ahmadmehrabi/Cosmic_
 curl -fsSL --max-time 30 "https://gitlab.com/mmoresco/CCcovariance/-/raw/master/data/data_MM20.dat" \
   -o "$ROOT_DIR/data/cosmic_chronometers/data_MM20.dat"
 
-echo "All 6 public datasets downloaded successfully!"
+echo "[7/7] Fetching Cosmic Structure Growth f*sigma8(z) benchmark + covariance blocks..."
+mkdir -p "$ROOT_DIR/data/growth_rsd"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/fsigma8_benchmark_catalogue.csv" \
+  -o "$ROOT_DIR/data/growth_rsd/fsigma8_benchmark_catalogue.csv"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/covariance_blocks/wigglez_fsigma8_covariance.csv" \
+  -o "$ROOT_DIR/data/growth_rsd/wigglez_fsigma8_covariance.csv"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/covariance_blocks/eboss_dr14_qso_fsigma8_covariance.csv" \
+  -o "$ROOT_DIR/data/growth_rsd/eboss_dr14_qso_fsigma8_covariance.csv"
+
+echo "All 7 public datasets downloaded successfully!"

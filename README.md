@@ -23,41 +23,45 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 - [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) — Plain-English field guide to cosmic expansion, redshift, dark energy, calibration traps, Gaussian Processes, and black holes.
 - [`LAB_LOG.md`](LAB_LOG.md) — Running lab notebook updated after every automated research cycle.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
-- `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — Core vectorized cosmological physics (`cosmology.py`), coupled CCBH + massive-neutrino ODE solver (`ccbh.py`), GWTC multi-messenger population engine (`gwtc_ccbh.py`), multi-probe datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`, `exp02`, `exp03`, `exp04`, ...).
+- `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, RSD $f\sigma_8(z)$ growth (`data/growth_rsd/`), and LIGO/Virgo/KAGRA GWTC catalogs.
+- `src/` — Core cosmological physics (`cosmology.py`), coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), Eisenstein-Hu + AP-corrected perturbation growth engine (`growth.py`), autonomous symbolic equation discovery engine (`equation_discovery.py`), GWTC multi-messenger population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`, `exp02`, `exp03`, `exp04`, `exp05`, ...).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 3 — Phase 4: CCBH Cosmology vs 259 LIGO/Virgo/KAGRA BBHs)
+## Current Scoreboard (Cycle 4 — Phase 5 Complete: Autonomous Equation Discovery, Non-BH Dark Sector & 7th-Probe Structure Growth)
 
-### 1. Cosmological Bayesian Evidence Arena (`DESI DR2 + Planck CMB + 32 CC + Supernovae`)
+We unified **7 independent cosmological probes** — adding **24 RSD $f\sigma_8(z)$ structure-growth measurements** (with WiggleZ/eBOSS covariance + Alcock-Paczynski corrections) and $S_8$ / $H_0$ tension checks — alongside **341 autonomously generated symbolic expansion laws** and **conserved-baryon, zero-BH DM$\to$DE transfer physics** (`0.0σ` LIGO violation).
 
-| Dataset | $\Lambda$CDM $\chi^2$ | $w_0 w_a$CDM $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Trinca $k=3$ [3p] $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Madau $k=3$ [3p] $\Delta\chi^2$ ($\Delta\ln Z$) | CCBH Thawing $k<3$ [4p] $\Delta\chi^2$ ($\Delta\ln Z$) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **No SNe (`DESI + CMB + CC`)** | 29.89 | -7.10 (+0.14) | **-2.27 (+0.34)** | +2.58 (-1.42) | -4.33 (-0.75) |
-| **+ Pantheon+** (1,590 SNe) | 1435.70 | -7.28 (-1.30) | +1.92 (-1.77) | +12.37 (-6.32) | **-7.54 (+0.58)** |
-| **+ DES-Dovekie** (1,820 SNe) | 1665.01 | -10.42 (+0.25) | +3.33 (-2.48) | +15.76 (-8.01) | **-8.91 (+1.21)** |
-| **+ Union3** (22 binned nodes) | 58.32 | **-13.25 (+2.29)** | +1.08 (-1.36) | — | **-8.88 (+1.63)** |
+### 1. Autonomous Symbolic Equation Discovery Pareto Champions (`341` Equations Screened)
 
-### 2. Multi-Messenger Guillotine: 259 `FAR < 1/yr` GWTC-2.1–5.0 BBHs ($m_{\mathrm{th}} = 2.0 M_\odot$)
+| Tier | Discovered Law $X(z) = f(1+z)/f(1)$ | Union3 $\Delta\mathrm{AIC}$ | Pantheon+ $\Delta\mathrm{AIC}$ | DES-Dovekie $\Delta\mathrm{AIC}$ | Mean $\Delta\mathrm{AIC}$ | Blind `PP -> DESI` $\chi^2$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **0p Pure** | `x^(exp(-x))` ($x=1+z$) | -6.95 | -4.11 | -6.29 | **-5.78** | 22.56 *(vs $\Lambda$CDM 37.85)* |
+| **1p Champion** | `((p0 / x))^x` $\equiv p_0^z (1+z)^{-(1+z)}$ | -10.72 | **-6.22** | **-8.46** | **-8.47** | **10.62** *(13 BAO pts!)* |
+| **2p Standard** | `CPL_w0wa` ($w_0 w_a$CDM baseline) | -9.33 | -3.41 | -6.54 | -6.43 | 26.04 *(overfits SN!)* |
+| **2p Physical** | `BarbozaAlcaniz` | -9.20 | -3.55 | -6.29 | -6.34 | 26.50 |
 
-| Hypothesis / Dataset Split | Delay-Time Prior | $\log_{10} P_{\mathrm{surv}}$ (MC 95% Opt.) | Rejection ($\sigma$) | Verdict |
-| :--- | :--- | :---: | :---: | :--- |
-| **GWTC-2.1/3 O1–O3** ($N=69, m_2$) | Log-Uniform ($1/t_d$) | -2.66 (-2.65) | 3.50$\sigma$ | Tension only |
-| **GWTC-4.1/5.0 O4 New** ($N=190, m_2$) | Log-Uniform ($1/t_d$) | **-7.10** (-7.14) | **5.72$\sigma$** | Falsified by O4 alone! |
-| **Combined 259 BBHs ($m_1$ Conservative)** | Log-Uniform ($1/t_d$) | **-7.02** (-6.83) | **5.69$\sigma$** | Falsified on $m_1$ alone! |
-| **Combined 259 BBHs ($k=3, m_2$)** | Log-Uniform ($1/t_d$) | **-9.76** (-9.84) | **6.70$\sigma$** | **Decisively Falsified** |
-| **Cosmo Champion Thawing ($k=2.71, m_2$)** | Log-Uniform ($1/t_d$) | **-8.37** (-8.44) | **6.21$\sigma$** | **Cosmo Winner Falsified** |
-| **Combined 259 BBHs ($k=3, m_2$)** | `Trinca24` $\text{SFRD} \times 1/t_d$ | **-21.82** (-22.05) | **10.02$\sigma$** | Crushed by cosmic noon |
-| **Combined 259 BBHs ($k=3, m_2$)** | Peters (1964) GW Inspiral | **-88.29** (-88.36) | **20.16$\sigma$** | Crushed by $m^3$ decay |
+### 2. Full Bayesian Evidence $\Delta\ln Z$ & 7th-Probe Structure Growth (`DESI + CMB + CC + SNe [+ RSD]`)
 
-### Key Cycle 3 Discoveries (`results/exp04_ccbh_and_gwtc_multimessenger/`)
-1. **Cosmology Loves Baryon-to-DE Thawing (`CCBH_Trinca_Thawing`, $k \approx 2.71$):** Removing constant vacuum $k=3$ in favor of a thawing exponent $k \approx 2.70\text{–}2.76$ beats $\Lambda$CDM across **all** supernova surveys (`Pantheon+`: $\Delta\chi^2 = -7.54, \Delta\ln Z = +0.58$; `DES-Dovekie`: $\Delta\chi^2 = -8.91, \Delta\ln Z = +1.21$; `Union3`: $\Delta\chi^2 = -8.88, \Delta\ln Z = +1.63$) with **1 fewer parameter** than $w_0 w_a$CDM — mimicking phantom crossing purely through baryon depletion!
-2. **Neutrino-Mass Relief Confirmed:** Standard $\Lambda$CDM on `DESI DR2 + Planck CMB + CC` squeezes $\Sigma m_\nu$ against $0$ ($\text{median } 0.011\text{ eV}$, $95\% < 0.086\text{ eV}$, $P(>0.059\text{ NO}) = 11\%$). Baryon conversion in `CCBH_Trinca` relaxes it to $\Sigma m_\nu = 0.056\text{ eV}$ ($95\% < 0.156\text{ eV}$, $48\% > \text{NO}$) while preserving $71.7\%$ cosmic baryons; `CCBH_Madau` pushes $\Sigma m_\nu = 0.128\text{ eV}$ ($82\% > \text{NO}$) but fails SN/BAO fits ($\Delta\ln Z = -6.32$ to $-8.01$).
-3. **259 LIGO/Virgo/KAGRA Black Holes Destroy Physical BH Coupling ($k \approx 3$ and $k = 2.71$):** Even with the most conservative unweighted $1/t_d$ delay times, O4's low-mass binaries push $k=3$ to **$6.70\sigma$** ($5.69\sigma$ on primary $m_1$ alone!) and cosmology's $k=2.71$ favorite to **$6.21\sigma$** ($5.18\sigma$ on $m_1$). Two-channel mixture bounds force $f_{\text{CCBH}} < 13.9\%$ ($95\%$ CL) and $k \lesssim 1.4$ ($w_{\text{phys}} \gtrsim -0.47$, non-accelerating), while even hyper-generous escape hatches ($m_{\text{th}} = 1.2 M_\odot, t_{\min} = 0.01\text{ Gyr}, z_{\max} = 20$) leave $5.08\sigma$ exclusion!
-4. **Triple Red-Team Knockout:** (a) Required conversion $\Xi = 1.27\text{–}2.00$ exceeds theoretical Chabrier metal-poor stellar IMF black-hole remnant yields ($f_{\text{BH}} \le 0.0708$) by **$18\times\text{–}28\times$**; (b) 250 BBHs with $\chi_{\text{eff}}$ show zero redshift spin dilution ($\rho = +0.029, p = 0.65$); (c) `30%` of the $28\text{–}42 M_\odot$ PPISN peak smears below $20 M_\odot$ at birth. *Bonus Cycle 2 Link:* Floating Cycle 2's $\Delta M_{\text{low-}z}$ absorbs part of `DES-Dovekie`'s thawing preference ($\Delta\ln Z = -1.29$ vs $\Lambda$CDM+step), whereas `Pantheon+` still favors thawing ($\Delta\chi^2 = -5.15$ at $\Delta M_{\text{low-}z} = +0.0055$).
-5. **Plots:** [`results/exp04_ccbh_and_gwtc_multimessenger/`](results/exp04_ccbh_and_gwtc_multimessenger/) (`fig1_ccbh_cosmo_arena_and_de_density.png` through `fig5_redteam_sfrd_imf_and_lowz_step.png`).
+| Model | No SNe $\Delta\ln Z$ | Pantheon+ $\Delta\ln Z$ | DES-Dovekie $\Delta\ln Z$ | Union3 $\Delta\ln Z$ | Blind $S_8$ (Dovekie) | Joint +`RSD_24` $\Delta\ln Z$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`DS_Noon_Thawing`** *(4p, DM$\to$DE, $0\sigma$ LIGO)* | +0.34 | **+1.52** | **+2.23** *(9.3:1)* | **+2.59** *(13.3:1)* | $0.754$ | **+1.48** |
+| **`SR_Best_0p`: `x^(exp(-x))`** *(3p)* | -1.07 | +0.13 | **+1.28** *(3.6:1)* | **+1.66** *(5.2:1)* | **$0.800$** *(DES Y6–KiDS)* | **+0.94** |
+| **`LCDM`** *(3p Baseline)* | 0.00 | 0.00 | 0.00 | 0.00 | $0.779$ | 0.00 |
+| **`w0waCDM`** *(5p CPL)* | +0.16 | -1.37 | +0.31 | +2.22 | $0.815$ | -0.13 |
+| **`SR_Best_1p`: `((p0/x))^x`** *(4p)* | -1.02 | -0.57 | +0.50 | **+1.95** | $0.837$ *(Planck)* | -0.44 |
+| **`DS_Pulse_Thawing`** *(5p)* | -0.80 | -0.34 | +0.30 | +0.54 | $0.754$ | -0.36 |
+| **`MEDE`** *(5p)* | -1.23 | -1.55 | -0.25 | +1.34 | $0.819$ | — |
+| **`Cardassian_MP`** *(5p Mod. Friedmann)* | -3.10 | -2.88 | -1.34 | +0.41 | $0.824$ | -1.51 |
+| **`PEDE`** *(3p Emergent DE)* | -7.15 | -27.56 | -33.17 | -19.84 | $0.784$ | — |
 
-*Previous Cycle 2 Calibration Audit archive:* [`results/exp03_calibration_audit_and_modelfree/`](results/exp03_calibration_audit_and_modelfree/).
+### Key Cycle 4 Discoveries (`results/exp05_equation_discovery_and_dark_sector/`)
+1. **AI-Discovered 1-Parameter Law `((p0 / x))^x` Generalizes Blind to DESI DR2 at $\chi^2 = 10.62$:** Out of 341 unique equations searched across Union3, Pantheon+, and DES-Dovekie, $X(z) = p_0^{\,z} (1+z)^{-(1+z)}$ ($p_0 \approx 4.04$, beating CPL and Barboza-Alcaniz on cross-survey mean $\Delta\mathrm{AIC} = -8.47$ vs $-6.43$) predicts all 13 DESI DR2 BAO points *blindly* from `CMB+CC+Pantheon+` at **$\chi^2 = 10.62$** (vs $\Lambda$CDM $37.85$ and $w_0 w_a$CDM $26.04$), and achieves the lowest $\chi^2$ of all 16 models on Pantheon+ ($1427.65$). Meanwhile, **0-parameter `x^(exp(-x))`** hits $\Delta\ln Z = +1.28$ (DES-Dovekie) / $+1.66$ (Union3) with $S_8 = 0.800$, while **0-parameter `PEDE` is ruled out at $\Delta\ln Z = -33.2$**.
+2. **Conserved-Baryon Dark-Sector Transfer Replaces Falsified Black-Hole Coupling:** `DS_Noon_Thawing` ($\sim 9.0\%$ CDM converted into $w \approx -0.90$ dark energy around cosmic noon; **$100\%$ baryons conserved, $0.0\sigma$ LIGO BH violation**) wins cosmological Bayesian Evidence across **all 3 SN surveys** ($\Delta\ln Z = +1.52$ PP, $+2.23$ DES-Dovekie, $+2.59$ Union3) and survives `Pantheon+` low-$z$ calibration marginalization ($\Delta\chi^2 = -5.15$).
+3. **7th-Probe Structure Growth ($f\sigma_8$ + $S_8$) Breaks the Dark Degeneracy:** Background-only probes cannot tell uncoupled DE apart from DM$\to$DE energy exchange. Adding real RSD $f\sigma_8(z)$ ($N=24$) penalizes `DS_Noon_Thawing` ($S_8 = 0.754 \to 0.763$, lowering $\Delta\ln Z$ from $+2.23 \to +1.48$) and crushes `BarbozaAlcaniz` ($\Delta\ln Z = -2.76$) & `w0waCDM` ($\Delta\ln Z = -0.13$), whereas `SR_Best_0p` lands squarely on `DES Y6`–`KiDS` weak lensing ($S_8 = 0.794\text{–}0.800$, Joint $\Delta\ln Z = +0.94$).
+4. **Red-Team Look-Elsewhere & Calibration Reality Check:** Across **6 correlated full-covariance $\Lambda$CDM null universes $\times 100$ symbolic laws each**, spurious noise fluctuations reach at most $\Delta\mathrm{AIC} = +1.13$ ($\Delta\chi^2 = 3.81$), vs real Union3 gains of $+11.46$ AIC ($+13.46\ \chi^2$, empirical $p = 0/6$). However, freeing Cycle 2's low-$z$ SN offset ($\Delta m_{z<0.1} = +0.0348\text{ mag}$) erases `SR_Best_0p`'s DES-Dovekie gain ($+1.75$ worse than $\Lambda$CDM+step), proving high-precision cosmology still hinges on SN low-$z$ anchoring — and late-time physics still cannot absorb SH0ES $H_0 = 73.04$ ($\Delta\chi^2_{\mathrm{stress}} = +12.6$ to $+31.5$).
+5. **Plots:** [`results/exp05_equation_discovery_and_dark_sector/`](results/exp05_equation_discovery_and_dark_sector/) (`fig1_symbolic_pareto_frontier.png` through `fig5_redteam_look_elsewhere_and_oos.png`).
+
+*Archive:* [Cycle 3 CCBH vs 259 LIGO BBHs](results/exp04_ccbh_and_gwtc_multimessenger/) · [Cycle 2 Calibration & GP Audit](results/exp03_calibration_audit_and_modelfree/) · [Cycle 1 Multi-Probe](results/exp02_multiprobe_arena/)
