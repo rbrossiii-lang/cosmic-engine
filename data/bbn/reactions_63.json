@@ -1,0 +1,1383 @@
+{
+  "constants": {
+    "clight": 29979245800.0,
+    "hbar": 1.0545718176461565e-27,
+    "kB": 1.380649e-16,
+    "MeV": 1.602176634e-06,
+    "keV": 1.602176634e-09,
+    "MeV_to_Kelvin": 11604518121.550083,
+    "MeV_to_secm1": 1.519267447878626e+21,
+    "MeV_to_g": 1.7826619216278976e-27,
+    "MeV_to_cmm1": 50677307161.56396,
+    "MeV4_to_gcmm3": 232011.5348269848,
+    "GN": 6.708829999999999e-45,
+    "Mpl": 1.220890196484453e+22,
+    "alphaem": 0.0072973525692838015,
+    "GF": 1.1663787e-11,
+    "mZ": 91187.6,
+    "sW2": 0.21215165647076062,
+    "Vud": 0.9738,
+    "tau_n": 878.4,
+    "gA": 1.2756,
+    "kappa_p": 1.7928473446300002,
+    "kappa_n": -1.91304273,
+    "deltakappa": 3.70589007463,
+    "radproton": 8.409e-14,
+    "me": 0.51099895,
+    "mn": 939.56542052,
+    "mp": 938.27208816,
+    "ma": 931.494061,
+    "He4Overma": 4.0026032541,
+    "HOverma": 1.00782503223,
+    "mB": 937.132394746721,
+    "maOvermB": 0.9939834181612675,
+    "T0CMB": 2.7255,
+    "s0bar": 0.8772981689857207,
+    "s0CMB": 1.1365916178018472e-29,
+    "n0CMB": 3.155822026400018e-30,
+    "HubbleOverh": 2.1331196781520894e-39,
+    "rhocOverh2": 8.095898452918764e-35,
+    "Omegabh2_to_eta0b": 2.7374840554924405e-08,
+    "geL": 0.7121516564707606,
+    "geR": 0.21215165647076062,
+    "gmuL": -0.2878483435292394,
+    "gmuR": 0.21215165647076062,
+    "T_start": 116045181215.50082,
+    "T_weak": 11604518121.550083,
+    "T_nucl": 1160451812.1550083,
+    "T_end": 11604518.121550083
+  },
+  "species": [
+    {
+      "index": 0,
+      "name": "n",
+      "N": 1,
+      "Z": 0,
+      "A": 1,
+      "spin": 0.5,
+      "dm_keV": 8071.3171,
+      "mass_MeV": 939.565378
+    },
+    {
+      "index": 1,
+      "name": "p",
+      "N": 0,
+      "Z": 1,
+      "A": 1,
+      "spin": 0.5,
+      "dm_keV": 7288.9706,
+      "mass_MeV": 938.272033
+    },
+    {
+      "index": 2,
+      "name": "d",
+      "N": 1,
+      "Z": 1,
+      "A": 2,
+      "spin": 1.0,
+      "dm_keV": 13135.722,
+      "mass_MeV": 1875.612845
+    },
+    {
+      "index": 3,
+      "name": "t",
+      "N": 2,
+      "Z": 1,
+      "A": 3,
+      "spin": 0.5,
+      "dm_keV": 14949.81,
+      "mass_MeV": 2808.920994
+    },
+    {
+      "index": 4,
+      "name": "He3",
+      "N": 1,
+      "Z": 2,
+      "A": 3,
+      "spin": 0.5,
+      "dm_keV": 14931.218,
+      "mass_MeV": 2808.391403
+    },
+    {
+      "index": 5,
+      "name": "a",
+      "N": 2,
+      "Z": 2,
+      "A": 4,
+      "spin": 0.0,
+      "dm_keV": 2424.9156,
+      "mass_MeV": 3727.379162
+    },
+    {
+      "index": 6,
+      "name": "Li7",
+      "N": 4,
+      "Z": 3,
+      "A": 7,
+      "spin": 1.5,
+      "dm_keV": 14907.105,
+      "mass_MeV": 6533.832535
+    },
+    {
+      "index": 7,
+      "name": "Be7",
+      "N": 3,
+      "Z": 4,
+      "A": 7,
+      "spin": 1.5,
+      "dm_keV": 15769.0,
+      "mass_MeV": 6534.183431
+    },
+    {
+      "index": 8,
+      "name": "He6",
+      "N": 4,
+      "Z": 2,
+      "A": 6,
+      "spin": 0.0,
+      "dm_keV": 17592.1,
+      "mass_MeV": 5605.534468
+    },
+    {
+      "index": 9,
+      "name": "Li8",
+      "N": 5,
+      "Z": 3,
+      "A": 8,
+      "spin": 2.0,
+      "dm_keV": 20945.8,
+      "mass_MeV": 7471.365291
+    },
+    {
+      "index": 10,
+      "name": "Li6",
+      "N": 3,
+      "Z": 3,
+      "A": 6,
+      "spin": 1.0,
+      "dm_keV": 14086.8789,
+      "mass_MeV": 5601.518248
+    },
+    {
+      "index": 11,
+      "name": "B8",
+      "N": 3,
+      "Z": 5,
+      "A": 8,
+      "spin": 2.0,
+      "dm_keV": 22921.6,
+      "mass_MeV": 7472.319093
+    }
+  ],
+  "reactions": [
+    {
+      "name": "npdg",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        0,
+        1
+      ],
+      "out_states": [
+        2
+      ],
+      "alpha": 4716140000.0,
+      "beta": 1.5,
+      "gamma": -25.815,
+      "Q_MeV_check": 2.22457,
+      "gamma_check": -25.81501
+    },
+    {
+      "name": "dpHe3g",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        1
+      ],
+      "out_states": [
+        4
+      ],
+      "alpha": 16335000000.0,
+      "beta": 1.5,
+      "gamma": -63.7491,
+      "Q_MeV_check": 5.49347,
+      "gamma_check": -63.74913
+    },
+    {
+      "name": "ddHe3n",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        2
+      ],
+      "out_states": [
+        4,
+        0
+      ],
+      "alpha": 1.73183,
+      "beta": 0.0,
+      "gamma": -37.9341,
+      "Q_MeV_check": 3.26891,
+      "gamma_check": -37.93411
+    },
+    {
+      "name": "ddtp",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        2
+      ],
+      "out_states": [
+        3,
+        1
+      ],
+      "alpha": 1.73492,
+      "beta": 0.0,
+      "gamma": -46.7971,
+      "Q_MeV_check": 4.03266,
+      "gamma_check": -46.79712
+    },
+    {
+      "name": "tpag",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        3,
+        1
+      ],
+      "out_states": [
+        5
+      ],
+      "alpha": 26105800000.0,
+      "beta": 1.5,
+      "gamma": -229.93,
+      "Q_MeV_check": 19.81386,
+      "gamma_check": -229.93036
+    },
+    {
+      "name": "tdan",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        3,
+        2
+      ],
+      "out_states": [
+        5,
+        0
+      ],
+      "alpha": 5.5369,
+      "beta": 0.0,
+      "gamma": -204.1236,
+      "Q_MeV_check": 17.5893,
+      "gamma_check": -204.11534
+    },
+    {
+      "name": "taLi7g",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        3,
+        5
+      ],
+      "out_states": [
+        6
+      ],
+      "alpha": 11133000000.0,
+      "beta": 1.5,
+      "gamma": -28.6355,
+      "Q_MeV_check": 2.46762,
+      "gamma_check": -28.63555
+    },
+    {
+      "name": "He3ntp",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        0
+      ],
+      "out_states": [
+        3,
+        1
+      ],
+      "alpha": 1.00178,
+      "beta": 0.0,
+      "gamma": -8.863,
+      "Q_MeV_check": 0.76375,
+      "gamma_check": -8.863
+    },
+    {
+      "name": "He3dap",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        2
+      ],
+      "out_states": [
+        5,
+        1
+      ],
+      "alpha": 5.5438,
+      "beta": 0.0,
+      "gamma": -212.987,
+      "Q_MeV_check": 18.35305,
+      "gamma_check": -212.97835
+    },
+    {
+      "name": "He3aBe7g",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        5
+      ],
+      "out_states": [
+        7
+      ],
+      "alpha": 11128900000.0,
+      "beta": 1.5,
+      "gamma": -18.4179,
+      "Q_MeV_check": 1.58713,
+      "gamma_check": -18.41792
+    },
+    {
+      "name": "Be7nLi7p",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        0
+      ],
+      "out_states": [
+        6,
+        1
+      ],
+      "alpha": 1.00215,
+      "beta": 0.0,
+      "gamma": -19.0806,
+      "Q_MeV_check": 1.64424,
+      "gamma_check": -19.08063
+    },
+    {
+      "name": "Li7paa",
+      "is_key12": true,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        1
+      ],
+      "out_states": [
+        5,
+        5
+      ],
+      "alpha": 4.6898,
+      "beta": 0.0,
+      "gamma": -201.295,
+      "Q_MeV_check": 17.34624,
+      "gamma_check": -201.29481
+    },
+    {
+      "name": "B8dBe7He3",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        2
+      ],
+      "out_states": [
+        7,
+        4
+      ],
+      "alpha": 1.2514,
+      "beta": 0.0,
+      "gamma": -62.1535,
+      "Q_MeV_check": 5.3571,
+      "gamma_check": -62.16661
+    },
+    {
+      "name": "B8nBe7d",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        0
+      ],
+      "out_states": [
+        7,
+        2
+      ],
+      "alpha": 0.36119,
+      "beta": 0.0,
+      "gamma": -24.2194,
+      "Q_MeV_check": 2.0882,
+      "gamma_check": -24.2325
+    },
+    {
+      "name": "B8nLi6He3",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        0
+      ],
+      "out_states": [
+        10,
+        4
+      ],
+      "alpha": 0.49669,
+      "beta": 0.0,
+      "gamma": -22.9167,
+      "Q_MeV_check": 1.97482,
+      "gamma_check": -22.91684
+    },
+    {
+      "name": "B8naap",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        0
+      ],
+      "out_states": [
+        5,
+        5,
+        1
+      ],
+      "alpha": 3.6007e-10,
+      "beta": -1.5,
+      "gamma": -218.7915,
+      "Q_MeV_check": 18.85412,
+      "gamma_check": -218.79292
+    },
+    {
+      "name": "B8tBe7a",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        3
+      ],
+      "out_states": [
+        7,
+        5
+      ],
+      "alpha": 1.9999,
+      "beta": 0.0,
+      "gamma": -228.3344,
+      "Q_MeV_check": 19.67749,
+      "gamma_check": -228.34784
+    },
+    {
+      "name": "B8taaHe3",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        11,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        4
+      ],
+      "alpha": 3.5922000000000003e-10,
+      "beta": -1.5,
+      "gamma": -209.9285,
+      "Q_MeV_check": 18.09036,
+      "gamma_check": -209.92992
+    },
+    {
+      "name": "Be7He3aapp",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        4
+      ],
+      "out_states": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "alpha": 1.2201356e-19,
+      "beta": -3.0,
+      "gamma": -130.81131,
+      "Q_MeV_check": 11.27245,
+      "gamma_check": -130.8113
+    },
+    {
+      "name": "Be7He3ppaa",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        4
+      ],
+      "out_states": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "alpha": 1.2200999999999999e-19,
+      "beta": -3.0,
+      "gamma": -130.8113,
+      "Q_MeV_check": 11.27245,
+      "gamma_check": -130.8113
+    },
+    {
+      "name": "Be7daap",
+      "is_key12": false,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        2
+      ],
+      "out_states": [
+        5,
+        5,
+        1
+      ],
+      "alpha": 9.957900000000001e-10,
+      "beta": -1.5,
+      "gamma": -194.5722,
+      "Q_MeV_check": 16.76592,
+      "gamma_check": -194.56042
+    },
+    {
+      "name": "Be7naa",
+      "is_key12": false,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        0
+      ],
+      "out_states": [
+        5,
+        5
+      ],
+      "alpha": 4.6982,
+      "beta": 0.0,
+      "gamma": -220.3871,
+      "Q_MeV_check": 18.99049,
+      "gamma_check": -220.37544
+    },
+    {
+      "name": "Be7pB8g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        1
+      ],
+      "out_states": [
+        11
+      ],
+      "alpha": 13063000000.0,
+      "beta": 1.5,
+      "gamma": -1.5825,
+      "Q_MeV_check": 0.13637,
+      "gamma_check": -1.58252
+    },
+    {
+      "name": "Be7tLi6a",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        3
+      ],
+      "out_states": [
+        10,
+        5
+      ],
+      "alpha": 2.1977,
+      "beta": 0.0,
+      "gamma": -164.8783,
+      "Q_MeV_check": 14.20702,
+      "gamma_check": -164.86557
+    },
+    {
+      "name": "Be7tLi7He3",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        3
+      ],
+      "out_states": [
+        6,
+        4
+      ],
+      "alpha": 1.0002,
+      "beta": 0.0,
+      "gamma": -10.2176,
+      "Q_MeV_check": 0.88049,
+      "gamma_check": -10.21763
+    },
+    {
+      "name": "Be7taad",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        2
+      ],
+      "alpha": 2.8706e-10,
+      "beta": -1.5,
+      "gamma": -147.7751,
+      "Q_MeV_check": 12.73326,
+      "gamma_check": -147.76331
+    },
+    {
+      "name": "Be7taanp",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        7,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        0,
+        1
+      ],
+      "alpha": 6.089807699999999e-20,
+      "beta": -3.0,
+      "gamma": -121.9483,
+      "Q_MeV_check": 10.50869,
+      "gamma_check": -121.9483
+    },
+    {
+      "name": "He3He3app",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        4
+      ],
+      "out_states": [
+        5,
+        1,
+        1
+      ],
+      "alpha": 3.3915e-10,
+      "beta": -1.5,
+      "gamma": -149.229,
+      "Q_MeV_check": 12.85958,
+      "gamma_check": -149.22922
+    },
+    {
+      "name": "He3nag",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        0
+      ],
+      "out_states": [
+        5
+      ],
+      "alpha": 26152351000.0,
+      "beta": 1.5,
+      "gamma": -238.79338,
+      "Q_MeV_check": 20.57762,
+      "gamma_check": -238.79336
+    },
+    {
+      "name": "He3tLi6g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        3
+      ],
+      "out_states": [
+        10
+      ],
+      "alpha": 24459918000.0,
+      "beta": 1.5,
+      "gamma": -183.2835,
+      "Q_MeV_check": 15.79415,
+      "gamma_check": -183.28349
+    },
+    {
+      "name": "He3tad",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        3
+      ],
+      "out_states": [
+        5,
+        2
+      ],
+      "alpha": 1.5981381,
+      "beta": 0.0,
+      "gamma": -166.18124,
+      "Q_MeV_check": 14.32039,
+      "gamma_check": -166.18123
+    },
+    {
+      "name": "He3tanp",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        4,
+        3
+      ],
+      "out_states": [
+        5,
+        0,
+        1
+      ],
+      "alpha": 3.3886566e-10,
+      "beta": -1.5,
+      "gamma": -140.36623,
+      "Q_MeV_check": 12.09582,
+      "gamma_check": -140.36622
+    },
+    {
+      "name": "Li6He3Be7d",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        4
+      ],
+      "out_states": [
+        7,
+        2
+      ],
+      "alpha": 0.72719,
+      "beta": 0.0,
+      "gamma": -1.3157,
+      "Q_MeV_check": 0.11337,
+      "gamma_check": -1.31566
+    },
+    {
+      "name": "Li6He3aap",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        4
+      ],
+      "out_states": [
+        5,
+        5,
+        1
+      ],
+      "alpha": 7.241300000000001e-10,
+      "beta": -1.5,
+      "gamma": -195.8748,
+      "Q_MeV_check": 16.8793,
+      "gamma_check": -195.87609
+    },
+    {
+      "name": "Li6dBe7n",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        2
+      ],
+      "out_states": [
+        7,
+        0
+      ],
+      "alpha": 2.5185377,
+      "beta": 0.0,
+      "gamma": -39.249773,
+      "Q_MeV_check": 3.38228,
+      "gamma_check": -39.24977
+    },
+    {
+      "name": "Li6dLi7p",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        2
+      ],
+      "out_states": [
+        6,
+        1
+      ],
+      "alpha": 2.5239503,
+      "beta": 0.0,
+      "gamma": -58.330405,
+      "Q_MeV_check": 5.02653,
+      "gamma_check": -58.3304
+    },
+    {
+      "name": "Li6nLi7g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        0
+      ],
+      "out_states": [
+        6
+      ],
+      "alpha": 11903305000.0,
+      "beta": 1.5,
+      "gamma": -84.145424,
+      "Q_MeV_check": 7.25109,
+      "gamma_check": -84.14542
+    },
+    {
+      "name": "Li6nta",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        0
+      ],
+      "out_states": [
+        3,
+        5
+      ],
+      "alpha": 1.0691921,
+      "beta": 0.0,
+      "gamma": -55.509875,
+      "Q_MeV_check": 4.78347,
+      "gamma_check": -55.50987
+    },
+    {
+      "name": "Li6pBe7g",
+      "is_key12": false,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        1
+      ],
+      "out_states": [
+        7
+      ],
+      "alpha": 11877800000.0,
+      "beta": 1.5,
+      "gamma": -65.0648,
+      "Q_MeV_check": 5.60685,
+      "gamma_check": -65.06479
+    },
+    {
+      "name": "Li6pHe3a",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        1
+      ],
+      "out_states": [
+        4,
+        5
+      ],
+      "alpha": 1.06729,
+      "beta": 0.0,
+      "gamma": -46.6469,
+      "Q_MeV_check": 4.01972,
+      "gamma_check": -46.64687
+    },
+    {
+      "name": "Li6tLi7d",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        3
+      ],
+      "out_states": [
+        6,
+        2
+      ],
+      "alpha": 0.72734,
+      "beta": 0.0,
+      "gamma": -11.5332,
+      "Q_MeV_check": 0.99386,
+      "gamma_check": -11.53329
+    },
+    {
+      "name": "Li6tLi8p",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        3
+      ],
+      "out_states": [
+        9,
+        1
+      ],
+      "alpha": 2.0167,
+      "beta": 0.0,
+      "gamma": -9.306,
+      "Q_MeV_check": 0.80192,
+      "gamma_check": -9.30588
+    },
+    {
+      "name": "Li6taan",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        10,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        0
+      ],
+      "alpha": 7.2333e-10,
+      "beta": -1.5,
+      "gamma": -187.0131,
+      "Q_MeV_check": 16.11554,
+      "gamma_check": -187.01308
+    },
+    {
+      "name": "Li7He3Li6a",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        4
+      ],
+      "out_states": [
+        10,
+        5
+      ],
+      "alpha": 2.1972,
+      "beta": 0.0,
+      "gamma": -154.6607,
+      "Q_MeV_check": 13.32653,
+      "gamma_check": -154.64794
+    },
+    {
+      "name": "Li7He3aad",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        4
+      ],
+      "out_states": [
+        5,
+        5,
+        2
+      ],
+      "alpha": 2.8700000000000004e-10,
+      "beta": -1.5,
+      "gamma": -137.5575,
+      "Q_MeV_check": 11.85277,
+      "gamma_check": -137.54568
+    },
+    {
+      "name": "Li7He3aanp",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        4
+      ],
+      "out_states": [
+        5,
+        5,
+        0,
+        1
+      ],
+      "alpha": 6.0875952e-20,
+      "beta": -3.0,
+      "gamma": -111.73068,
+      "Q_MeV_check": 9.6282,
+      "gamma_check": -111.73067
+    },
+    {
+      "name": "Li7dLi8p",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        2
+      ],
+      "out_states": [
+        9,
+        1
+      ],
+      "alpha": 2.7736709,
+      "beta": 0.0,
+      "gamma": 2.2274166,
+      "Q_MeV_check": -0.19194,
+      "gamma_check": 2.22741
+    },
+    {
+      "name": "Li7daan",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        2
+      ],
+      "out_states": [
+        5,
+        5,
+        0
+      ],
+      "alpha": 9.9435e-10,
+      "beta": -1.5,
+      "gamma": -175.4916,
+      "Q_MeV_check": 15.12168,
+      "gamma_check": -175.47979
+    },
+    {
+      "name": "Li7nLi8g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        0
+      ],
+      "out_states": [
+        9
+      ],
+      "alpha": 13081022000.0,
+      "beta": 1.5,
+      "gamma": -23.587602,
+      "Q_MeV_check": 2.03262,
+      "gamma_check": -23.5876
+    },
+    {
+      "name": "Li7paag",
+      "is_key12": false,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        1
+      ],
+      "out_states": [
+        5,
+        5
+      ],
+      "alpha": 4.6898,
+      "beta": 0.0,
+      "gamma": -201.295,
+      "Q_MeV_check": 17.34624,
+      "gamma_check": -201.29481
+    },
+    {
+      "name": "Li7taan",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": false,
+      "in_states": [
+        6,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        0,
+        0
+      ],
+      "alpha": 1.2153497e-19,
+      "beta": -3.0,
+      "gamma": -102.86767,
+      "Q_MeV_check": 8.86445,
+      "gamma_check": -102.86767
+    },
+    {
+      "name": "Li7taann",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        6,
+        3
+      ],
+      "out_states": [
+        5,
+        5,
+        0,
+        0
+      ],
+      "alpha": 1.2153497e-19,
+      "beta": -3.0,
+      "gamma": -102.86767,
+      "Q_MeV_check": 8.86445,
+      "gamma_check": -102.86767
+    },
+    {
+      "name": "Li8He3Li7a",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        9,
+        4
+      ],
+      "out_states": [
+        6,
+        5
+      ],
+      "alpha": 1.9994,
+      "beta": 0.0,
+      "gamma": -215.2055,
+      "Q_MeV_check": 18.545,
+      "gamma_check": -215.20576
+    },
+    {
+      "name": "Li8He3aat",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        9,
+        4
+      ],
+      "out_states": [
+        5,
+        5,
+        3
+      ],
+      "alpha": 3.5907000000000003e-10,
+      "beta": -1.5,
+      "gamma": -186.5821,
+      "Q_MeV_check": 16.07738,
+      "gamma_check": -186.57021
+    },
+    {
+      "name": "Li8dLi7t",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        9,
+        2
+      ],
+      "out_states": [
+        6,
+        3
+      ],
+      "alpha": 1.2509926,
+      "beta": 0.0,
+      "gamma": -49.02453,
+      "Q_MeV_check": 4.22461,
+      "gamma_check": -49.02453
+    },
+    {
+      "name": "Li8paan",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        9,
+        1
+      ],
+      "out_states": [
+        5,
+        5,
+        0
+      ],
+      "alpha": 3.5851946e-10,
+      "beta": -1.5,
+      "gamma": -177.70722,
+      "Q_MeV_check": 15.31362,
+      "gamma_check": -177.70721
+    },
+    {
+      "name": "annHe6g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        5,
+        0,
+        0
+      ],
+      "out_states": [
+        8
+      ],
+      "alpha": 1.0837999e+20,
+      "beta": 3.0,
+      "gamma": -11.319626,
+      "Q_MeV_check": 0.97545,
+      "gamma_check": -11.31962
+    },
+    {
+      "name": "anpLi6g",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        5,
+        0,
+        1
+      ],
+      "out_states": [
+        10
+      ],
+      "alpha": 7.2181753000000004e+19,
+      "beta": 3.0,
+      "gamma": -42.917276,
+      "Q_MeV_check": 3.69832,
+      "gamma_check": -42.91727
+    },
+    {
+      "name": "daLi6g",
+      "is_key12": false,
+      "in_mt_ode": true,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        5
+      ],
+      "out_states": [
+        10
+      ],
+      "alpha": 15305300000.0,
+      "beta": 1.5,
+      "gamma": -17.1023,
+      "Q_MeV_check": 1.47376,
+      "gamma_check": -17.10226
+    },
+    {
+      "name": "ddag",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        2
+      ],
+      "out_states": [
+        5
+      ],
+      "alpha": 45310000000.0,
+      "beta": 1.5,
+      "gamma": -276.7271,
+      "Q_MeV_check": 23.84653,
+      "gamma_check": -276.72747
+    },
+    {
+      "name": "dntg",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        2,
+        0
+      ],
+      "out_states": [
+        3
+      ],
+      "alpha": 16364262000.0,
+      "beta": 1.5,
+      "gamma": -72.612132,
+      "Q_MeV_check": 6.25723,
+      "gamma_check": -72.61213
+    },
+    {
+      "name": "ppndp",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        1,
+        1,
+        0
+      ],
+      "out_states": [
+        2,
+        1
+      ],
+      "alpha": 2358070300.0,
+      "beta": 1.5,
+      "gamma": -25.815019,
+      "Q_MeV_check": 2.22457,
+      "gamma_check": -25.81501
+    },
+    {
+      "name": "ttann",
+      "is_key12": false,
+      "in_mt_ode": false,
+      "in_lt_ode": true,
+      "in_states": [
+        3,
+        3
+      ],
+      "out_states": [
+        5,
+        0,
+        0
+      ],
+      "alpha": 3.3826187000000004e-10,
+      "beta": -1.5,
+      "gamma": -131.50322,
+      "Q_MeV_check": 11.33207,
+      "gamma_check": -131.50321
+    }
+  ]
+}

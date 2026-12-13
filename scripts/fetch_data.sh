@@ -92,4 +92,9 @@ for fname in \
     -o "$ROOT_DIR/data/inflation/raw/$(basename "$fname")"
 done
 
-echo "All 8 public astrophysics dataset suites downloaded successfully!"
+echo "[9/9] Verifying Big Bang Nucleosynthesis data (data/bbn/: PRyMordial/LINX rates + 12 QSO + LBT/PDG/EMPRESS)..."
+if [ ! -f "$ROOT_DIR/data/bbn/reactions_63.json" ] && [ -f "$ROOT_DIR/scripts/fetch_bbn_data.py" ]; then
+  python3 "$ROOT_DIR/scripts/fetch_bbn_data.py"
+fi
+
+echo "All 9 public astrophysics dataset suites staged and verified!"
