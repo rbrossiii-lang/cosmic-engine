@@ -10,8 +10,10 @@ data/des_sn5yr/*.npz
 data/des_sn5yr_legacy/*.txt
 data/ligo/*.h5
 data/ligo/*.hdf5
+data/inflation/raw/
 *.fits
 
 # OS / editor
 .DS_Store
 *.swp
+results/**/cache/

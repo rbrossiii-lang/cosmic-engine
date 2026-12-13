@@ -53,13 +53,43 @@ curl -fsSL --max-time 30 "https://raw.githubusercontent.com/Ahmadmehrabi/Cosmic_
 curl -fsSL --max-time 30 "https://gitlab.com/mmoresco/CCcovariance/-/raw/master/data/data_MM20.dat" \
   -o "$ROOT_DIR/data/cosmic_chronometers/data_MM20.dat"
 
-echo "[7/7] Fetching Cosmic Structure Growth f*sigma8(z) benchmark + covariance blocks..."
+echo "[7/8] Fetching Cosmic Structure Growth f*sigma8(z) benchmark + covariance blocks..."
 mkdir -p "$ROOT_DIR/data/growth_rsd"
-curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/fsigma8_benchmark_catalogue.csv" \
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/master/data/fsigma8_benchmark_catalogue.csv" \
   -o "$ROOT_DIR/data/growth_rsd/fsigma8_benchmark_catalogue.csv"
-curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/covariance_blocks/wigglez_fsigma8_covariance.csv" \
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/master/data/covariance_blocks/wigglez_fsigma8_covariance.csv" \
   -o "$ROOT_DIR/data/growth_rsd/wigglez_fsigma8_covariance.csv"
-curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/main/data/covariance_blocks/eboss_dr14_qso_fsigma8_covariance.csv" \
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/master/data/covariance_blocks/eboss_dr14_qso_fsigma8_covariance.csv" \
   -o "$ROOT_DIR/data/growth_rsd/eboss_dr14_qso_fsigma8_covariance.csv"
 
-echo "All 7 public datasets downloaded successfully!"
+echo "[8/8] Fetching Phase 6 Primordial Inflation & CMB/B-Mode Archives (Planck, ACT DR6, SPT-3G D1, BK18, DESI DR2)..."
+mkdir -p "$ROOT_DIR/data/inflation/raw"
+curl -fsSL --max-time 60 "https://raw.githubusercontent.com/Lbalkenhol/r_ns_2025/main/chains/SPA_BK.zip" \
+  -o "$ROOT_DIR/data/inflation/raw/SPA_BK.zip"
+curl -fsSL --max-time 60 "https://raw.githubusercontent.com/Lbalkenhol/r_ns_2025/main/chains/SPA_BK_DESI.zip" \
+  -o "$ROOT_DIR/data/inflation/raw/SPA_BK_DESI.zip"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/Lbalkenhol/r_ns_2025/main/contour_lines/SPA_BK_r_ns_contour_lines.txt" \
+  -o "$ROOT_DIR/data/inflation/SPA_BK_r_ns_contour_lines.txt"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/Lbalkenhol/r_ns_2025/main/contour_lines/SPA_BK_DESI_r_ns_contour_lines.txt" \
+  -o "$ROOT_DIR/data/inflation/SPA_BK_DESI_r_ns_contour_lines.txt"
+curl -fsSL --max-time 30 "http://bicepkeck.org/BK18_datarelease/BK18_r_likelihood_20210607.txt" \
+  -o "$ROOT_DIR/data/inflation/BK18_r_likelihood_20210607.txt"
+curl -fsSL --max-time 30 "http://bicepkeck.org/BK18_datarelease/BK18_bandpowers_20210607.txt" \
+  -o "$ROOT_DIR/data/inflation/BK18_bandpowers_20210607.txt"
+curl -fsSL --max-time 60 "http://bicepkeck.org/BK18_datarelease/rns_code.tgz" \
+  -o "$ROOT_DIR/data/inflation/raw/rns_code.tgz"
+tar -xzf "$ROOT_DIR/data/inflation/raw/rns_code.tgz" -C "$ROOT_DIR/data/inflation/raw/"
+for fname in \
+  "r/p-actlite-bk-l-b_r_camb.tar.gz" \
+  "r/p-actlite-bk_r_camb.tar.gz" \
+  "r/planck-bk-l-b_r_camb.tar.gz" \
+  "r/planck-bk_r_camb.tar.gz" \
+  "r/actlite-bk_r_camb.tar.gz" \
+  "nrun/p-actlite-l-b_nrun_camb.tar.gz" \
+  "nrun/p-actlite_nrun_camb.tar.gz" \
+  "nrun/planck-l-b_nrun_camb.tar.gz"; do
+  curl -fsSL --max-time 90 "https://lambda.gsfc.nasa.gov/data/act/chains/$fname" \
+    -o "$ROOT_DIR/data/inflation/raw/$(basename "$fname")"
+done
+
+echo "All 8 public astrophysics dataset suites downloaded successfully!"

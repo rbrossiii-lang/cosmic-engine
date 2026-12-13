@@ -330,6 +330,101 @@ def cmb_compressed_predictions(
     return float(R), float(l_A), float(omega_b_h2), float(r_d)
 
 
+# Exact Phase 6 Stefan-Boltzmann + N_eff=3.044 + 1 massive 0.06 eV Fermi-Dirac neutrino helpers
+_OMEGA_GAMMA_EXACT_H2 = 2.47298e-5 * ((T_CMB / 2.7255) ** 4)
+_NEFF_EXACT = 3.044
+_OMEGA_NU1_EXACT_H2 = _OMEGA_GAMMA_EXACT_H2 * 0.22710731766 * (_NEFF_EXACT / 3.0)
+_OMEGA_RAD_MASSLESS2_EXACT_H2 = _OMEGA_GAMMA_EXACT_H2 + 2.0 * _OMEGA_NU1_EXACT_H2
+_FD_I0_C = 7.0 * (np.pi ** 4) / 120.0
+_FD_Z3_C = 1.2020569031595942
+_FD_U_C = 0.5 * (_GL48_U + 1.0)
+_FD_DU_C = 0.5 * _GL48_W
+_FD_Q_C = 4.0 * _FD_U_C / (1.0 - _FD_U_C)
+_FD_DQ_C = 4.0 / ((1.0 - _FD_U_C) ** 2)
+with np.errstate(over="ignore"):
+    _FD_W_C = (_FD_Q_C ** 2) / (np.exp(_FD_Q_C) + 1.0) * _FD_DQ_C * _FD_DU_C / _FD_I0_C
+_FD_W_C = _FD_W_C / np.sum(_FD_W_C * _FD_Q_C)
+_FD_Q2_C = _FD_Q_C ** 2
+_T_NU1_EXACT_EV = _OMEGA_NU1_EXACT_H2 * (1.5 * _FD_Z3_C / _FD_I0_C) * 93.14
+
+
+def _rho_rad_exact_h2(a: np.ndarray, sum_mnu_ev: float = 0.06) -> np.ndarray:
+    if sum_mnu_ev <= 0.0:
+        return (_OMEGA_GAMMA_EXACT_H2 + 3.0 * _OMEGA_NU1_EXACT_H2) / (a ** 4)
+    y = (sum_mnu_ev / _T_NU1_EXACT_EV) * a
+    ratio = np.sqrt(_FD_Q2_C[None, :] + (y[:, None] ** 2)) @ _FD_W_C
+    return (_OMEGA_RAD_MASSLESS2_EXACT_H2 + _OMEGA_NU1_EXACT_H2 * ratio) / (a ** 4)
+
+
+def cmb_early_observables_exact(
+    omega_b_h2: float,
+    omega_c_h2: float,
+    h: float,
+    de_hist: DarkEnergyHistory | None = None,
+    w0: float = -1.0,
+    wa: float = 0.0,
+    sum_mnu: float = 0.06,
+    code: str = "camb",
+) -> tuple[float, float, float, float]:
+    """
+    High-precision CMB acoustic observables calibrated against CAMB ('camb': z_* = z_HS - 2.0,
+    matches `thetastar` to ~2e-6) and CLASS ('class': z_rec = z_HS - 3.1, matches `theta_s_1e2`
+    to ~1e-5) using exact Stefan-Boltzmann photons, N_eff=3.044, and 1 massive 0.06 eV FD neutrino.
+    Returns (theta_100, r_d_mpc, R, l_A).
+    """
+    omega_nu0_h2 = sum_mnu / 93.14 if sum_mnu > 0.0 else 0.0
+    omega_cb_h2 = float(omega_b_h2) + float(omega_c_h2)
+    omega_m_h2 = omega_cb_h2 + omega_nu0_h2
+    if omega_cb_h2 <= 0.01 or omega_b_h2 <= 0.002 or h <= 0.2:
+        return np.nan, np.nan, np.nan, np.nan
+    h2 = h * h
+    omega_de0_h2 = h2 - omega_cb_h2 - float(np.squeeze(_rho_rad_exact_h2(np.array([1.0]), sum_mnu)))
+    if omega_de0_h2 <= 0.01 * h2:
+        return np.nan, np.nan, np.nan, np.nan
+
+    def _htilde_sq(a_arr: np.ndarray) -> np.ndarray:
+        if de_hist is not None:
+            fde = de_hist.f_de_of_a(a_arr)
+        elif w0 == -1.0 and wa == 0.0:
+            fde = np.ones_like(a_arr)
+        else:
+            z_a = 1.0 / a_arr - 1.0
+            expnt = np.clip(3.0 * (1.0 + w0 + wa) * np.log1p(z_a) - 3.0 * wa * (z_a / (1.0 + z_a)), -700.0, 700.0)
+            fde = np.exp(expnt)
+        return omega_cb_h2 / (a_arr ** 3) + _rho_rad_exact_h2(a_arr, sum_mnu) + omega_de0_h2 * fde
+
+    z_hs = z_star_hu_sugiyama(omega_m_h2, omega_b_h2)
+    z_star = z_hs - (3.1 if code.lower() == "class" else 2.0)
+
+    # Sound horizon r_s(z_star) in Mpc
+    a_star = 1.0 / (1.0 + z_star)
+    a_rs = 0.5 * a_star * (_GL48_U + 1.0)
+    ht2_rs = _htilde_sq(a_rs)
+    if np.any(ht2_rs <= 0.0) or np.any(~np.isfinite(ht2_rs)):
+        return np.nan, np.nan, np.nan, np.nan
+    rb_pref = 3.0 * omega_b_h2 / (4.0 * _OMEGA_GAMMA_EXACT_H2)
+    cs_inv = np.sqrt(3.0 * (1.0 + rb_pref * a_rs))
+    rs_star = (C_KM_S / 100.0) * 0.5 * a_star * float(np.dot(_GL48_W, 1.0 / (a_rs * a_rs * np.sqrt(ht2_rs) * cs_inv)))
+
+    # Comoving distance D_M(z_star) in Mpc via a = x^2
+    x_min, x_max = np.sqrt(a_star), 1.0
+    x = 0.5 * (x_max - x_min) * _GL64_U + 0.5 * (x_max + x_min)
+    a_dm = x * x
+    ht2_dm = _htilde_sq(a_dm)
+    if np.any(ht2_dm <= 0.0) or np.any(~np.isfinite(ht2_dm)):
+        return np.nan, np.nan, np.nan, np.nan
+    dm_star = (C_KM_S / 100.0) * 0.5 * (x_max - x_min) * float(np.dot(_GL64_W, 2.0 / (x * x * x * np.sqrt(ht2_dm))))
+
+    # Sound horizon at drag epoch r_d [Mpc]
+    r_d = 55.154 * np.exp(-72.3 * (omega_nu0_h2 + 0.0006) ** 2) / (
+        (omega_cb_h2 ** 0.25351) * (omega_b_h2 ** 0.12807)
+    )
+    theta_100 = 100.0 * rs_star / dm_star
+    l_A = np.pi * dm_star / rs_star
+    R = np.sqrt(omega_m_h2 / h2) * (100.0 * h / C_KM_S) * dm_star
+    return float(theta_100), float(r_d), float(R), float(l_A)
+
+
 def bao_predictions(
     z_list: np.ndarray,
     quantities: list[str],

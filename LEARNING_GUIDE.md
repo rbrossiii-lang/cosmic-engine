@@ -132,3 +132,33 @@ Here is the catch: two totally different universes — one where dark energy wea
 - **How do you break a tie when distances look the same?** You measure **gravity's tug-of-war**! Using **24 Redshift-Space Distortion ($f\sigma_8$) galaxy clustering measurements** (Probe #7, `src/growth.py`), we track how fast matter actually clumps into galaxies.
 - If $9\%$ of dark matter disappears late in cosmic history (`DS_Noon_Thawing`), gravity weakens slightly and today's clumping amplitude drops to **$S_8 = 0.754\text{–}0.763$** — which pulls its Bayesian Evidence down from `+2.23` to `+1.48` when RSD clustering joins the race, while 0-parameter `x^(exp(-x))` lands cleanly at **$S_8 = 0.794\text{–}0.800$**, right between DES Year 6 ($0.789$) and KiDS-Legacy ($0.815$)!
 - *(Study pairing in [`CURRICULUM.md`](CURRICULUM.md): connect today's growth ODE & equation discovery to Stage 2 Visual Math — differential equations & linear algebra — before we launch Horizon II Stage 4/5 on Cosmic Inflation!)*
+## 18. Cosmic Inflation ($10^{-35}$ Seconds): How Microscopic Jitters Built Every Galaxy
+
+Before stars, before atoms, before the universe was even a millionth of a billionth of a billionth of a second old ($t \sim 10^{-35}\text{ s}$), cosmic inflation stretched a region smaller than a proton by **at least $e^{55} \approx 10^{24}$ times** in a flash. Think of a calm quantum field — the **inflaton $\phi$** — slowly rolling down a gentle hill (like a marble rolling across an almost-flat tabletop before plunging into a steep valley).
+
+Two numbers measured in the Cosmic Microwave Background (CMB) freeze that moment forever:
+- **Scalar Spectral Index $n_s$:** How the size of primordial ripples changes with ruler scale. If ripples had identical strength on all scales, $n_s = 1.000$. Because inflation gradually winds down as the marble nears the cliff edge, tiny late ripples are slightly weaker than huge early ripples (**red tilt**, $n_s \approx 0.965\text{–}0.974$).
+- **Tensor-to-Scalar Ratio $r$:** The ratio of primordial gravitational waves (ripples in spacetime itself, hunted via twisted "B-mode" polarization by **BICEP/Keck BK18**) to ordinary density ripples. Moving steeply down a $V \propto \phi^2$ bowl makes giant gravitational waves ($r \approx 0.13$, excluded at $>10\sigma$!), whereas flat plateaus like **Starobinsky $R^2$ gravity** stay eerily quiet ($r \approx 0.0036$).
+
+## 19. Bunch-Davies Vacuum & Mukhanov-Sasaki Freeze-Out: Why Quantum Waves Turn Into Galaxies
+
+According to Heisenberg's Uncertainty Principle, "empty space" can never be truly still — quantum fields constantly jitter around zero. While a ripple's wavelength $\lambda_{\rm phys}$ is much smaller than the cosmic event horizon $1/H$ ($k \gg aH$), it oscillates rapidly like a microscopic guitar string in its lowest-energy **Bunch-Davies vacuum state**.
+
+But because space doubles exponentially during inflation while the horizon $1/H$ barely budges, every wavelength gets ripped wider than the horizon ($k = aH$, **horizon crossing**). Once a ripple outgrows the horizon, gravity can no longer coordinate across its crests and troughs: its oscillation **freezes out solid** (`solve_mukhanov_sasaki_mode` in [`src/inflation.py`](src/inflation.py) matches 2nd-order horizon flow to $1.15 \times 10^{-5}$ in $n_s$!). When inflation ends ($N_* = 55 \to 0$) and hot matter later catches up, those frozen quantum density highs pull gas inward to spark every star cluster and galaxy in the sky (`fig2` & `fig3`).
+
+## 20. The Optical-Depth ($\tau$) Trap & Reheating + Gravitational-Wave Pincer
+
+When **ACT DR6**, **SPT-3G D1**, and **DESI DR2** are combined under standard $\Lambda\text{CDM}$, the measured tilt jumps rightward to $n_s \approx 0.9728\text{–}0.9741$, putting Starobinsky $R^2$ ($n_s \approx 0.965$) into tension! Before abandoning Starobinsky, our Red Team tested two famous "escape hatches":
+1. **Can reionization optical depth $\tau_{\rm reio}$ rescue $R^2$?** No! In `SPA_BK18+DESI2`, $\tau$ correlates **positively** with $n_s$ (`corr = +0.308`), so raising $\tau \to 0.090$ actually makes Starobinsky **worse** ($1.88\sigma \to 2.64\sigma$). Lowering $n_s$ into $R^2$ via $\tau$ alone would require $\tau < 0.025$ — ruled out by cosmic reionization!
+2. **Can exotic post-inflation reheating save $R^2$?** Stretching the equation of state of reheating $w_{\rm re} \to +0.9$ buys extra inflation $e$-folds ($N_* \to 65.5$, pushing $n_s \to 0.9704$), **except** stiff post-inflation expansion amplifies relic gravitational waves so hard that they violate Big Bang Nucleosynthesis / CMB radiation limits ($\Delta N_{\mathrm{eff}}^{\mathrm{PGW}} < 0.30$). This **PGW + BBN pincer** caps Starobinsky rigidly at $n_s \le 0.9681$ ($N_* \le 60.8$).
+
+## 21. The Cross-Horizon Bridge: Late Dark Energy Rescues Early Inflation!
+
+Notice the deep twist discovered in [`exp06`](experiments/exp06_inflation_quantum_to_cosmos.py): Starobinsky $R^2$ works **great** on **every single pure CMB dataset alone** (`Planck18`, `ACT`, `SPT+Planck+ACT+BK18`, $\Delta\ln Z \le 0.04$). The push rightward to $n_s \approx 0.973$ happens **only** when DESI DR2 BAO forces $\Omega_m$ down to $0.304$ inside a rigid $\Lambda\text{CDM}$ straitjacket (`corr(n_s, Omega_c h^2) = -0.575`)!
+
+When we swap out $\Lambda\text{CDM}$ for Cycle 4's best dynamical dark-energy law `SR_Best_1p` ($X(z) = (p/(1+z))^{1+z}/p$), three miracles happen simultaneously across `SPA+DESI2+Dovekie+CC+RSD`:
+- Joint Bayesian Evidence beats $\Lambda\text{CDM}$ by **$\Delta\ln Z = +4.43$ (`84:1` odds)** (and **+3.42** with Pantheon+, **+6.08** with Union3);
+- $\Omega_m$ relaxes naturally back to $0.3133$;
+- **$n_s$ drops back from $0.9722$ to $0.9696$**, rescuing Starobinsky $R^2$ from $1.51\sigma$ all the way down to **$0.49\sigma$**!
+
+Either dark energy really is evolving today (making Starobinsky $R^2$ completely healthy!), or if $\Lambda\text{CDM}$ is held rigid, 98.5%–99% of simulated Starobinsky universes reject the `SPA+BK18+DESI2` combination ($p_{\rm LEE} = 0.010$), pointing instead to steeper-approach potentials like our autonomous symbolic discovery **`SYM0_Arctan2`: $V(\phi) \propto \arctan(\phi)^2$** ($\Delta\ln Z = +3.02$ over $R^2$)!

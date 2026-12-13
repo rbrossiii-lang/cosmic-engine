@@ -909,9 +909,14 @@ export const GLOSSARY = [
     detail: 'Cycle 4 added 24 Redshift-Space Distortion measurements to break the tie between uncoupled dark energy (S8 ~ 0.80) and dark-matter-to-dark-energy transfer (S8 ~ 0.75).'
   },
   {
-    term: 'Cosmic Inflation',
+    term: 'Cosmic Inflation & (n_s, r)',
     analogy: 'Hyper-fast stretching in the first 10^-35 seconds that turned quantum jitters into galaxies.',
-    detail: 'Solves why opposite ends of the sky have identical temperatures and why space is flat — the core focus of Horizon II Phase 6.'
+    detail: 'Tested in Cycle 5 across 9 public CMB/BK18/BAO archives: scalar tilt n_s measures scale dependence (~0.965–0.974) and r measures primordial gravity waves (<0.035). Pure CMB supports Starobinsky R^2, while DESI+LCDM shifts n_s right unless late dark energy evolves.'
+  },
+  {
+    term: 'Mukhanov-Sasaki Freeze-Out',
+    analogy: 'A vibrating microscopic quantum string gets stretched wider than the cosmos and freezes solid.',
+    detail: 'While inside the horizon (k >> aH), Bunch-Davies quantum modes oscillate. Once stretched outside k = aH during inflation, they freeze into permanent classical density seeds that grew into today\'s cosmic web.'
   },
   {
     term: 'Entropy & Arrow of Time',
@@ -921,52 +926,60 @@ export const GLOSSARY = [
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 4 Complete: AI Invents 1-Knob Law Predicting DESI Blind (χ²=10.6), While Dark-Sector Transfer Passes LIGO & Faces 7th-Probe Galaxy Clumping!',
+  headline: 'Cycle 5 (Horizon II) Complete: 9 CMB+BK18+DESI Archives, 150 Symbolic Inflatons & Dynamical Dark Energy Rescuing Starobinsky R²!',
   metrics: [
-    { label: 'Public Probes Unified', value: '7 + LIGO', sub: 'DESI DR2, Planck, 3 SN surveys, 32 CC, 24 RSD, 273 BBHs' },
-    { label: 'Symbolic Laws Screened', value: '341 Laws', sub: '1p ((p0/x))^x predicts DESI blind at χ²=10.62 (vs 37.85)' },
-    { label: 'Non-BH Dark Sector (Dovekie)', value: '+2.23 lnZ', sub: '9.3:1 odds, 100% conserved baryons, 0.0σ LIGO BH' },
-    { label: 'Look-Elsewhere Null Test', value: '0 / 6 Mocks', sub: 'Null noise max +1.13 AIC vs real Union3 +11.46 AIC' }
+    { label: 'Inflation Archives Unified', value: '9 CMB+BAO', sub: 'Planck, ACT DR6, SPT-3G D1, BK18 & DESI DR2 (24x18 GL lnZ)' },
+    { label: 'Symbolic Inflaton Winner', value: 'atan(phi)^2', sub: '0 free parameters: +3.02 lnZ (20.4:1) vs R^2 on SPA+DESI2' },
+    { label: 'Cross-Horizon R^2 Rescue', value: '+4.43 lnZ', sub: 'Cycle 4 SR_Best_1p cuts R^2 tension 1.51σ -> 0.49σ (0.12σ on PP!)' },
+    { label: '200 Starobinsky Nulls (LEE)', value: 'p = 0.010', sub: 'PGW pincer caps R^2 n_s <= 0.9681; higher tau worsens to 2.64σ' }
   ],
   plots: [
     {
-      title: '341-Equation Symbolic Discovery Pareto Frontier',
+      title: 'Inflation Frontier: Empirical CMB+DESI Contours & Bayes Shift',
+      cycle: 'Cycle 5 · exp06',
+      caption: 'Pure CMB datasets keep Starobinsky R^2 near #1, while DESI DR2 / Lensing shifts n_s right toward atan(phi)^2 (+3.02 lnZ), Inverse-Exp (+2.58 lnZ), and Poly-alpha k=2 (+2.45 lnZ).',
+      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig1_r_ns_inflation_arena.png`
+    },
+    {
+      title: '150-Potential Symbolic Discovery & Bunch-Davies Mukhanov-Sasaki Freeze-Out',
+      cycle: 'Cycle 5 · exp06',
+      caption: 'Left: Zero-knob atan(phi)^2 tops 150 symbolic laws. Right: Exact quantum vacuum oscillations freeze solid across k = aH (N_*=55), matching 2nd-order horizon flow to 1.15e-5 in n_s.',
+      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig2_symbolic_inflaton_discovery_and_ms.png`
+    },
+    {
+      title: 'Quantum-to-Galaxy Macro Bridge: P(k) Tilt, Running alpha_s & Poisson S8',
+      cycle: 'Cycle 5 · exp06',
+      caption: 'Higher spectral index n_s = 0.9728 and positive running alpha_s = +0.0063 amplify cluster-scale matter fluctuations by +2% to +5% under Poisson growth.',
+      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig3_quantum_to_galaxy_growth_bridge.png`
+    },
+    {
+      title: 'Cross-Horizon Synthesis: Late Dark Energy Rescues Early Inflation!',
+      cycle: 'Cycle 5 · exp06',
+      caption: 'Replacing rigid Lambda with Cycle 4 symbolic law SR_Best_1p wins +4.43 lnZ (84:1) on 5 probes and pulls n_s back from 0.9722 to 0.9696 (0.49σ from R^2; 0.12σ with Pantheon+).',
+      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig4_cross_horizon_de_inflation_bridge.png`
+    },
+    {
+      title: '4-Pronged Red-Team: tau_reio Trap, PGW Reheating Pincer & 200 Nulls',
+      cycle: 'Cycle 5 · exp06',
+      caption: 'Higher tau worsens Starobinsky (2.64σ), PGW Delta N_eff < 0.30 + BBN caps R^2 at n_s <= 0.9681, and only 2/200 null universes exceed the 133-law Look-Elsewhere gain (p = 0.010).',
+      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig5_redteam_tau_reheating_and_nulls.png`
+    },
+    {
+      title: 'Cycle 4 Archive: 341-Equation Symbolic Discovery Pareto Frontier',
       cycle: 'Cycle 4 · exp05',
-      caption: 'Cross-survey AIC comparison across 0, 1, and 2 shape-parameter expansion laws against the 6-mock Lambda-CDM Look-Elsewhere null ceiling.',
+      caption: 'Cycle 4 law ((p0/x))^x predicts all 13 unseen DESI DR2 points blindly from Pantheon+ at chi2 = 10.62 (vs Lambda-CDM 37.85).',
       src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig1_symbolic_pareto_frontier.png`
-    },
-    {
-      title: 'Full Bayesian Evidence Arena Across 4 Survey Suites',
-      cycle: 'Cycle 4 · exp05',
-      caption: 'DS_Noon_Thawing leads all SN compilations (+1.52 to +2.59 ln Z), 0-knob x^(exp(-x)) reaches +1.28 to +1.66 ln Z, and PEDE is crushed at -33.2 ln Z.',
-      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig2_bayesian_evidence_arena.png`
-    },
-    {
-      title: 'Breaking the Dark Degeneracy: Blind f·sigma8(z) & S8–H0 Plane',
-      cycle: 'Cycle 4 · exp05',
-      caption: 'Galaxy clumping (24 RSD points) separates uncoupled dark energy (x^(exp(-x)) at S8 = 0.800) from dark-matter decay (DS_Noon_Thawing at S8 = 0.754).',
-      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig3_growth_degeneracy_breaker.png`
-    },
-    {
-      title: 'Dark-Sector Transfer Trajectories & 7th-Probe Selection Shift',
-      cycle: 'Cycle 4 · exp05',
-      caption: 'Conserved-baryon DM-to-DE transfer (~9% DM converted) avoids LIGO 6.21σ BH falsification while facing RSD perturbation growth checks.',
-      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig4_dark_sector_physics_and_multimessenger.png`
-    },
-    {
-      title: 'Red-Team Battery: Look-Elsewhere Nulls, Low-z SN Offset & Jackknife',
-      cycle: 'Cycle 4 · exp05',
-      caption: 'Real Union3 symbolic signals clear 6 full-covariance LCDM null universes, yet DES-Dovekie low-z offset absorbs SR_Best_0p (+1.75 chi2).',
-      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig5_redteam_look_elsewhere_and_oos.png`
-    },
-    {
-      title: 'Multi-Messenger Guillotine: 259 LIGO Colliding Black Holes vs. CCBH',
-      cycle: 'Cycle 3 · exp04',
-      caption: 'LIGO/Virgo/KAGRA black-hole mass floors falsify stellar-BH coupling (k = 3 at 6.70σ, thawing k = 2.71 at 6.21σ).',
-      src: `${REPO_RAW}/results/exp04_ccbh_and_gwtc_multimessenger/fig4_ccbh_multimessenger_exclusion_frontier.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 5 — 2026-12-13 (Phase 6: Cosmic Inflation, 150 Symbolic Inflatons & Cross-Horizon Unification)',
+      bullets: [
+        'Ingested 9 public CMB/BK18/DESI archives and built exact Bunch-Davies Mukhanov-Sasaki quantum ODE + reheating PGW + 150 symbolic inflaton solvers (MS vs KG match: 1.15e-5 in n_s). Pure CMB keeps Starobinsky R^2 competitive, while DESI2 under Lambda-CDM favors 0-knob symbolic atan(phi)^2 (+3.02 lnZ, chi2=0.04).',
+        'Cross-Horizon breakthrough across 21 joint Early+Late MCMC+IS chains: Cycle 4 SR_Best_1p beats Lambda-CDM by +4.43 lnZ (84:1 on Dovekie+DESI2+CC+RSD; +3.42 Pantheon+; +6.08 Union3) and pulls n_s down into 0.12σ–0.57σ agreement with Starobinsky R^2, while DS_Noon_Thawing scores +2.97 lnZ at S8 = 0.779.',
+        'Red-Team killed tau and reheating escape hatches (higher tau worsens R^2 to 2.64σ; PGW caps R^2 at n_s <= 0.9681) and found global LEE p = 0.010 across 200 synthetic Starobinsky null universes.'
+      ]
+    },
     {
       title: 'Cycle 4 — 2026-12-12 (Phase 5: Symbolic Equation Discovery, Non-BH Dark Sector & 7th-Probe Growth)',
       bullets: [
@@ -993,3 +1006,4 @@ export const LAB_HIGHLIGHTS = {
     }
   ]
 };
+

@@ -54,9 +54,11 @@ from src.cosmology import (
     OMEGA_GAMMA_H2,
     OMEGA_R_H2,
     DarkEnergyHistory,
+    _OMEGA_GAMMA_EXACT_H2,
+    _rho_rad_exact_h2,
     z_star_hu_sugiyama,
 )
-from src.growth import GrowthHistory, compute_coupled_growth, compute_uncoupled_growth
+from src.growth import PLANCK18_LOGA, PLANCK18_NS, GrowthHistory, compute_coupled_growth, compute_uncoupled_growth
 
 
 @dataclass
@@ -211,6 +213,49 @@ class DarkSectorHistory:
         l_A = float(np.pi * dm_star / rs_star)
         return R, l_A, float(self.omega_b_h2), float(r_d)
 
+    def early_cmb_observables_exact(self, code: str = "class") -> tuple[float, float, float, float]:
+        """
+        Phase 6 exact CLASS/CAMB-matched (theta_100, r_d, R, l_A) for coupled DM<->DE histories,
+        matching src.cosmology.cmb_early_observables_exact identically at zero coupling.
+        """
+        if not self.is_valid or not np.isfinite(self.h):
+            return np.nan, np.nan, np.nan, np.nan
+        sum_mnu = 0.06
+        omega_nu0_h2 = sum_mnu / 93.14
+        omega_cb_h2 = float(self.omega_cb_early_h2)
+        omega_m_early_h2 = omega_cb_h2 + omega_nu0_h2
+        z_hs = z_star_hu_sugiyama(omega_m_early_h2, self.omega_b_h2)
+        z_star = z_hs - (3.1 if code.lower() == "class" else 2.0)
+
+        a_star = 1.0 / (1.0 + z_star)
+        a_rs = 0.5 * a_star * (_DIST_X + 1.0)
+        rad_rs = _rho_rad_exact_h2(a_rs, sum_mnu)
+        ht_rs = np.sqrt(omega_cb_h2 / (a_rs ** 3) + rad_rs)
+        rb_pref = 3.0 * self.omega_b_h2 / (4.0 * _OMEGA_GAMMA_EXACT_H2)
+        cs_inv = np.sqrt(3.0 * (1.0 + rb_pref * a_rs))
+        rs_star = (C_KM_S / 100.0) * 0.5 * a_star * float(np.dot(_DIST_W, 1.0 / (a_rs * a_rs * ht_rs * cs_inv)))
+
+        # Late-time D_M(z_*) using DarkSectorHistory.E(z) for z<=Z_ONSET and exact rad above Z_ONSET
+        a_split = A_ONSET
+        z_lo = 0.5 * Z_ONSET * (_DIST_X + 1.0)
+        i_lo = 0.5 * Z_ONSET * float(np.dot(_DIST_W, 1.0 / self.E(z_lo))) * (C_KM_S / self.h0)
+        a_hi = 0.5 * (a_split - a_star) * _DIST_X + 0.5 * (a_split + a_star)
+        de0_on = max(float(self.rho_de_h2_grid[0]), 0.0) if self.rho_de_h2_grid is not None else 0.0
+        de_hi = de0_on * (((1.0 / a_hi) / (1.0 + Z_ONSET)) ** (3.0 * (1.0 + self.w_de)))
+        ht_hi = np.sqrt(omega_cb_h2 / (a_hi ** 3) + _rho_rad_exact_h2(a_hi, sum_mnu) + de_hi)
+        i_hi = 0.5 * (a_split - a_star) * float(np.dot(_DIST_W, 1.0 / (a_hi * a_hi * ht_hi))) * (C_KM_S / 100.0)
+        dm_star = i_lo + i_hi
+
+        r_d = 55.154 * np.exp(-72.3 * ((omega_nu0_h2 + 0.0006) ** 2)) / (
+            (omega_cb_h2 ** 0.25351) * (self.omega_b_h2 ** 0.12807)
+        )
+        if not (np.isfinite(dm_star) and np.isfinite(rs_star) and np.isfinite(r_d) and rs_star > 0.0):
+            return np.nan, np.nan, np.nan, np.nan
+        theta_100 = 100.0 * rs_star / dm_star
+        l_A = np.pi * dm_star / rs_star
+        R = float(np.sqrt(self.omega_m0) * (self.h0 / C_KM_S) * dm_star)
+        return float(theta_100), float(r_d), float(R), float(l_A)
+
     def bao_predictions(self, z_eff: np.ndarray, quantities: list[str], r_d: float) -> np.ndarray:
         preds = np.empty(len(z_eff), dtype=float)
         for i, (zi, qty) in enumerate(zip(z_eff, quantities)):
@@ -226,7 +271,13 @@ class DarkSectorHistory:
                 raise ValueError(f"Unknown BAO quantity: {qty}")
         return preds
 
-    def compute_growth(self) -> GrowthHistory:
+    def compute_growth(
+        self,
+        logA: float = PLANCK18_LOGA,
+        n_s: float = PLANCK18_NS,
+        alpha_s: float = 0.0,
+        poisson_norm: bool = False,
+    ) -> GrowthHistory:
         return compute_coupled_growth(
             omega_c_early_h2=self.omega_c_early_h2,
             omega_b_h2=self.omega_b_h2,
@@ -237,6 +288,10 @@ class DarkSectorHistory:
             q_rate_of_a_fn=self.q_rate_of_a,
             eta_src=self.eta_src,
             beta_fifth=0.0,
+            logA=logA,
+            n_s=n_s,
+            alpha_s=alpha_s,
+            poisson_norm=poisson_norm,
         )
 
 
