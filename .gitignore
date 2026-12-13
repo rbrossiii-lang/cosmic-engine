@@ -16,4 +16,5 @@ data/inflation/raw/
 # OS / editor
 .DS_Store
 *.swp
+*.so
 results/**/cache/

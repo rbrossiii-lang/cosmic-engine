@@ -1,0 +1,329 @@
+{
+  "qso_dh_12": [
+    {
+      "system": "SDSS J1419+0829",
+      "ref": "Cooke et al. 2014",
+      "z_em": 3.03,
+      "z_abs": 3.049,
+      "logNHI": 20.392,
+      "logNHI_err": 0.003,
+      "metallicity": -1.92,
+      "metal_elem": "O",
+      "DH_1e5": 2.506,
+      "sigma_hi_1e5": 0.052,
+      "sigma_lo_1e5": 0.052,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.052
+    },
+    {
+      "system": "HS 0105+1619",
+      "ref": "Cooke et al. 2014",
+      "z_em": 2.65,
+      "z_abs": 2.536,
+      "logNHI": 19.426,
+      "logNHI_err": 0.006,
+      "metallicity": -1.77,
+      "metal_elem": "O",
+      "DH_1e5": 2.576,
+      "sigma_hi_1e5": 0.154,
+      "sigma_lo_1e5": 0.154,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.154
+    },
+    {
+      "system": "QSO B0913+0715",
+      "ref": "Cooke et al. 2014",
+      "z_em": 2.78,
+      "z_abs": 2.618,
+      "logNHI": 20.312,
+      "logNHI_err": 0.008,
+      "metallicity": -2.4,
+      "metal_elem": "O",
+      "DH_1e5": 2.529,
+      "sigma_hi_1e5": 0.105,
+      "sigma_lo_1e5": 0.105,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.105
+    },
+    {
+      "system": "SDSS J1358+0349",
+      "ref": "Cooke et al. 2016",
+      "z_em": 2.89,
+      "z_abs": 2.853,
+      "logNHI": 20.524,
+      "logNHI_err": 0.006,
+      "metallicity": -2.8,
+      "metal_elem": "O",
+      "DH_1e5": 2.618,
+      "sigma_hi_1e5": 0.072,
+      "sigma_lo_1e5": 0.072,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.072
+    },
+    {
+      "system": "SDSS J1358+6522",
+      "ref": "Cooke et al. 2014",
+      "z_em": 3.17,
+      "z_abs": 3.067,
+      "logNHI": 20.495,
+      "logNHI_err": 0.008,
+      "metallicity": -2.33,
+      "metal_elem": "O",
+      "DH_1e5": 2.582,
+      "sigma_hi_1e5": 0.071,
+      "sigma_lo_1e5": 0.071,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.071
+    },
+    {
+      "system": "SDSS J1558-0031",
+      "ref": "Cooke et al. 2014",
+      "z_em": 2.82,
+      "z_abs": 2.702,
+      "logNHI": 20.75,
+      "logNHI_err": 0.03,
+      "metallicity": -1.55,
+      "metal_elem": "O",
+      "DH_1e5": 2.404,
+      "sigma_hi_1e5": 0.144,
+      "sigma_lo_1e5": 0.144,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.144
+    },
+    {
+      "system": "PKS 1937-1009 (a)",
+      "ref": "Riemer-Sorensen et al. 2015",
+      "z_em": 3.78,
+      "z_abs": 3.256,
+      "logNHI": 18.09,
+      "logNHI_err": 0.03,
+      "metallicity": -1.87,
+      "metal_elem": "O",
+      "DH_1e5": 2.449,
+      "sigma_hi_1e5": 0.28,
+      "sigma_lo_1e5": 0.28,
+      "in_cooke18_7dla": false,
+      "sigma_sym_1e5": 0.28
+    },
+    {
+      "system": "QSO J1444+2919",
+      "ref": "Balashev et al. 2016",
+      "z_em": 2.66,
+      "z_abs": 2.437,
+      "logNHI": 19.983,
+      "logNHI_err": 0.01,
+      "metallicity": -2.04,
+      "metal_elem": "O",
+      "DH_1e5": 1.968,
+      "sigma_hi_1e5": 0.33,
+      "sigma_lo_1e5": 0.28,
+      "in_cooke18_7dla": false,
+      "sigma_sym_1e5": 0.305
+    },
+    {
+      "system": "PKS 1937-1009 (b)",
+      "ref": "Guarneri et al. 2024 (ESPRESSO+UVES)",
+      "z_em": 3.78,
+      "z_abs": 3.572,
+      "logNHI": 17.925,
+      "logNHI_err": 0.006,
+      "metallicity": -2.52,
+      "metal_elem": "O",
+      "DH_1e5": 2.608,
+      "sigma_hi_1e5": 0.102,
+      "sigma_lo_1e5": 0.102,
+      "in_cooke18_7dla": false,
+      "sigma_sym_1e5": 0.102
+    },
+    {
+      "system": "QSO 1009+2956",
+      "ref": "Zavarygin et al. 2018",
+      "z_em": 2.63,
+      "z_abs": 2.504,
+      "logNHI": 17.362,
+      "logNHI_err": 0.005,
+      "metallicity": -2.5,
+      "metal_elem": "Si",
+      "DH_1e5": 2.477,
+      "sigma_hi_1e5": 0.41,
+      "sigma_lo_1e5": 0.35,
+      "in_cooke18_7dla": false,
+      "sigma_sym_1e5": 0.38
+    },
+    {
+      "system": "QSO 1243+307",
+      "ref": "Cooke et al. 2018",
+      "z_em": 2.55,
+      "z_abs": 2.525,
+      "logNHI": 19.761,
+      "logNHI_err": 0.026,
+      "metallicity": -2.77,
+      "metal_elem": "O",
+      "DH_1e5": 2.388,
+      "sigma_hi_1e5": 0.082,
+      "sigma_lo_1e5": 0.082,
+      "in_cooke18_7dla": true,
+      "sigma_sym_1e5": 0.082
+    },
+    {
+      "system": "QSO J1332+0052",
+      "ref": "Kislitsyn et al. 2024",
+      "z_em": 3.51,
+      "z_abs": 3.42,
+      "logNHI": 19.304,
+      "logNHI_err": 0.004,
+      "metallicity": -1.71,
+      "metal_elem": "O",
+      "DH_1e5": 2.388,
+      "sigma_hi_1e5": 0.077,
+      "sigma_lo_1e5": 0.077,
+      "in_cooke18_7dla": false,
+      "sigma_sym_1e5": 0.077
+    }
+  ],
+  "dh_summaries": {
+    "PDG_2026_reported": {
+      "DH_1e5": 2.508,
+      "sigma_1e5": 0.029,
+      "chi2_dof": 1.16,
+      "pdg_scale_S": 1.08,
+      "ref": "PDG 2026 BBN Review Table 24.1"
+    },
+    "computed_12qso": {
+      "DH_1e5": 2.50776,
+      "sigma_raw_1e5": 0.02686,
+      "sigma_pdg_scaled_1e5": 0.02908,
+      "chi2": 12.8956,
+      "chi2_dof": 1.1723,
+      "scale_S": 1.0827
+    },
+    "Cooke_2018_7DLA": {
+      "DH_1e5": 2.527,
+      "sigma_1e5": 0.03,
+      "ref": "Cooke et al. 2018 (ApJ 855, 102)"
+    }
+  },
+  "helium4_Yp_CMB": {
+    "LBT_2026": {
+      "Yp": 0.2458,
+      "sigma": 0.0013,
+      "ref": "Aver et al. 2026 (LBT 15 low-Z HII targets)"
+    },
+    "PDG_2026": {
+      "Yp": 0.245,
+      "sigma": 0.003,
+      "ref": "PDG 2026 HII compilation (7 surveys)"
+    },
+    "EMPRESS_XV_2026": {
+      "Yp": 0.2402,
+      "sigma": 0.004,
+      "ref": "Yanagisawa et al. 2025/2026 (EMPRESS XV)"
+    },
+    "EMPRESS_VIII_2022": {
+      "Yp": 0.237,
+      "sigma": 0.0034,
+      "ref": "Matsumoto et al. 2022 (EMPRESS VIII)"
+    },
+    "ACT_DR6_CMB_direct": {
+      "Yp": 0.227,
+      "sigma": 0.014,
+      "ref": "ACT DR6 (Louis+2025)"
+    },
+    "Planck18_CMB_direct": {
+      "Yp": 0.239,
+      "sigma_95": 0.0245,
+      "ref": "Planck 2018 TTTEEE+lowE"
+    },
+    "hii_compilations_7": [
+      {
+        "ref": "Aver et al. 2021",
+        "Yp": 0.2453,
+        "sigma": 0.0034
+      },
+      {
+        "ref": "Valerdi et al. 2019",
+        "Yp": 0.2451,
+        "sigma": 0.0026
+      },
+      {
+        "ref": "Fernandez et al. 2019",
+        "Yp": 0.243,
+        "sigma": 0.005
+      },
+      {
+        "ref": "Kurichin et al. 2021",
+        "Yp": 0.2462,
+        "sigma": 0.0022
+      },
+      {
+        "ref": "Hsyu et al. 2020",
+        "Yp": 0.2436,
+        "sigma": 0.004
+      },
+      {
+        "ref": "Valerdi et al. 2021",
+        "Yp": 0.2448,
+        "sigma": 0.0033
+      },
+      {
+        "ref": "Aver et al. 2022",
+        "Yp": 0.2448,
+        "sigma": 0.0033
+      }
+    ]
+  },
+  "lithium7": {
+    "PDG_2026": {
+      "Li7_H_1e10": 1.45,
+      "sigma_1e10": 0.25,
+      "ref": "PDG 2026 Spite plateau"
+    }
+  },
+  "neutron_lifetime_s": {
+    "PDG_2026_bottle": {
+      "tau_n": 878.4,
+      "sigma": 0.5,
+      "ref": "PDG 2026 recommended (UCN bottle)"
+    },
+    "UCNtau_2021": {
+      "tau_n": 877.75,
+      "sigma": 0.36,
+      "ref": "Gonzalez et al. 2021 (PRL 127, 162501)"
+    },
+    "Beam_Yue2013": {
+      "tau_n": 887.7,
+      "sigma": 2.2,
+      "ref": "Yue et al. 2013 (PRL 111, 222501)"
+    }
+  },
+  "cmb_priors": {
+    "Planck18_base": {
+      "omega_b_h2": 0.02237,
+      "sigma": 0.00015,
+      "ref": "Planck 2018 TTTEEE+lowE+lensing"
+    },
+    "Planck18_noBBN": {
+      "omega_b_h2": 0.0223,
+      "sigma": 0.00021,
+      "Neff": 2.99,
+      "Neff_sigma": 0.17,
+      "ref": "Planck 2018 without BBN Yp consistency"
+    },
+    "ACT_DR6_Neff": {
+      "Neff": 2.86,
+      "Neff_sigma": 0.13,
+      "ref": "ACT DR6 (Louis+2025)"
+    },
+    "SPT3G_Neff": {
+      "Neff": 2.83,
+      "Neff_sigma": 0.13,
+      "ref": "SPT-3G D1 (Camphuis+2025)"
+    },
+    "CMB_BBN_BAO_2026": {
+      "Neff": 2.99,
+      "Neff_sigma": 0.07,
+      "ref": "Goldstein & Hill 2026"
+    },
+    "local_chains": {}
+  }
+}
