@@ -17,3 +17,7 @@ data/inflation/raw/
 .DS_Store
 *.swp
 results/**/cache/
+
+# Third-party physics repos (reproducible via scripts/setup_physics_stack.sh)
+external/
+

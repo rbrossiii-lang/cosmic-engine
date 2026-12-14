@@ -1,3 +1,4 @@
+# Core scientific computing & Bayesian inference
 numpy
 scipy
 matplotlib
@@ -7,3 +8,20 @@ dynesty
 scikit-learn
 astropy
 requests
+
+# Precision cosmology, Boltzmann CMB & dark matter halos
+camb
+colossus
+
+# Nuclear astrophysics & Big Bang Nucleosynthesis support
+pynucastro
+numba
+numdifftools
+
+# Ab initio quantum chemistry & atomic/molecular physics
+pyscf
+ase
+
+# Symbolic algebra for equation discovery
+sympy
+
