@@ -44,9 +44,13 @@ try:
     PRyMini.smallnet_flag = True        # True = 12 key reactions (fast); False = full 63 reactions
 
     # Optional parameter overrides (Standard Model or Counterfactual / BSM):
-    # PRyMini.Omegabh2 = 0.02237        # Planck18 baryon density
+    # CRITICAL: PRyM_main reads PRyMini.eta0b, NOT Omegabh2 directly!
+    # Always recompute eta0b whenever Omegabh2, T0CMB, or GN changes:
+    # PRyMini.Omegabh2 = 0.02237
+    # PRyMini.eta0b = PRyMini.Omegabh2_to_eta0b * PRyMini.Omegabh2
     # PRyMini.tau_n = 878.4             # neutron lifetime [s]
     # PRyMini.NP_nTOp_flag = True; PRyMini.NP_delta_nTOp = 0.05  # shift weak rates
+    # WARNING: If changing PRyMini.me, set PRyMini.numba_flag = False & reload PRyM_thermo (Numba @njit bakes me in!).
 
     import PRyM.PRyM_main as PRyMmain
     run = PRyMmain.PRyMclass()
@@ -58,13 +62,16 @@ finally:
     os.chdir(orig_cwd)
 ```
 
+> **Unified Bridge Shortcut (Recommended):** Instead of managing `os.chdir`, `eta0b` sync, Numba reloads, and weak-rate cache protection manually, use `src/physics_bridge.py` (`UniverseState`, `run_bbn`, `run_stellar_nuclear`) — see `ARCHITECTURE.md`.
+
 > **Return tuple note:** Prefer the named methods (`.Neff()`, `.YPCMB()`, `.YPBBN()`, `.DoH()`, `.He3oH()`, `.Li7oH()`) over raw indexing of `run.PRyMresults()`, which returns `[Neff, Omeganurel, OneOverOmeganunr, YPCMB, YPBBN, DoHx1e5, He3oHx1e5, Li7oHx1e10]`.
 
-### Verified Standard Model Benchmark (12-reaction network)
+### Verified Standard Model Benchmark (12-reaction PRIMAT network, Planck18 $\Omega_b h^2 = 0.02237$)
 - $N_{\mathrm{eff}} = 3.0444$
-- $Y_p^{\mathrm{CMB}} = 0.24555$, $Y_p^{\mathrm{BBN}} = 0.2469$
-- $\mathrm{D}/\mathrm{H} = 2.4565 \times 10^{-5}$
-- $^3\mathrm{He}/\mathrm{H} = 1.042 \times 10^{-5}$
+- $Y_p^{\mathrm{CMB}} = 0.2455$, $Y_p^{\mathrm{BBN}} = 0.24691$
+- $\mathrm{D}/\mathrm{H} = 2.4453 \times 10^{-5}$
+- $^3\mathrm{He}/\mathrm{H} \approx 1.04 \times 10^{-5}$
+- $^7\mathrm{Li}/\mathrm{H} = 5.525 \times 10^{-10}$ (illustrating the Cosmic Lithium Problem!)
 
 ### Real Observational Anchors for Likelihoods
 - **Primordial Deuterium (Cooke+2018 quasar absorption):** $\mathrm{D}/\mathrm{H} = (2.527 \pm 0.030) \times 10^{-5}$

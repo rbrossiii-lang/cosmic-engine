@@ -64,3 +64,5 @@ Using `pyscf`:
 - Compute exact non-relativistic potential energy curves $E(R)$ for key cosmic/life molecules ($\mathrm{H}_2$ primordial cooling, $\mathrm{H}_2\mathrm{O}$ polar solvent, $\mathrm{CO}$ vs $\mathrm{CH}_4$ carbon chemistry).
 - Include relativistic effects via `mf.x2c()` (exact two-component Dirac-Coulomb Hamiltonian) when testing how larger fine-structure constant $\alpha$ destabilizes heavy atoms or alters chemical bonding.
 - Couple `pynucastro` C/O stellar yields with `pyscf` molecular stability to map the full **Quantum $\to$ Nuclear $\to$ Chemical $\to$ Galactic** habitability island!
+
+> **Unified Bridge Shortcut (Recommended):** Use `src/physics_bridge.py` (`UniverseState`, `run_chemistry`, `evaluate_universe`) for cached `PySCF` baselines + instantaneous counterfactual $(\alpha_{\mathrm{em}}, m_e, m_p)$ sweeps — see `ARCHITECTURE.md`.

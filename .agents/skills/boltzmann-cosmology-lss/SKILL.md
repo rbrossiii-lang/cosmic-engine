@@ -70,9 +70,9 @@ from colossus.lss import mass_function, peaks
 # Use Planck18 or register a custom counterfactual cosmology
 cosmo = col_cosmo.setCosmology('planck18')
 
-# Custom counterfactual universe (e.g. 10x higher dark energy density):
+# Custom counterfactual universe (always pass persistence="" to avoid stale disk caches!):
 # params = dict(flat=True, H0=67.36, Om0=0.315, Ob0=0.0493, sigma8=0.811, ns=0.965, de_model='w0wa', w0=-0.84, wa=-0.64)
-# cosmo = col_cosmo.setCosmology('counterfactual', params)
+# cosmo = col_cosmo.setCosmology('counterfactual_run1', params, persistence="")
 
 # Milky-Way scale halo mass (1e12 Msun/h)
 M = 1e12
@@ -84,6 +84,8 @@ dn_dlnM = mass_function.massFunction(
 # Also available: model='press74' (Press-Schechter), 'sheth99', 'despali16'
 # q_out='f' returns collapse fraction f(sigma)
 ```
+
+> **Unified Bridge Shortcut (Recommended):** Use `src/physics_bridge.py` (`UniverseState`, `run_cmb_and_background`, `run_halos`) to run fast native + CAMB cross-checks and ephemeral Colossus halo runs cleanly — see `ARCHITECTURE.md`.
 
 ### Best Uses in Cosmic Engine
 - Validate `src/growth.py` Eisenstein-Hu + AP approximations against exact `camb` $P(k, z)$ and $f\sigma_8(z)$ to sub-percent precision.

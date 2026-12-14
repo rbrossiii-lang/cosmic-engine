@@ -20,7 +20,7 @@ Do NOT settle for reproducing textbook homework. Your goal is to run a genuinely
 STARTUP PROTOCOL (EVERY RUN):
 1. Ensure the repo is present and up to date (`git pull --rebase origin main` in `/home/antigravity/rbrossiii-lang/cosmic-engine`; if not cloned, clone `https://github.com/rbrossiii-lang/cosmic-engine.git`).
 2. Ensure Python environment and physics/chemistry stack are ready (use `/home/antigravity/.venv-cosmo/bin/python` if present; otherwise run `bash scripts/setup_physics_stack.sh` to install `requirements.txt` and `external/PRyMordial`). Ensure datasets exist (run `bash scripts/fetch_data.sh` if missing). Check `.agents/skills/` for domain skills (`bbn-nuclear-physics`, `boltzmann-cosmology-lss`, `quantum-chemistry-habitability`).
-3. Read `ROADMAP.md`, `LAB_LOG.md`, and `README.md` to inspect our exact current frontier, scoreboard, and open hypotheses.
+3. Read `ARCHITECTURE.md` (system context graph & unit handoffs), `ROADMAP.md`, `LAB_LOG.md`, and `README.md` to inspect our exact current frontier, scoreboard, and open hypotheses; use `src/physics_bridge.py` (`UniverseState`, `evaluate_universe`) whenever orchestrating across `PRyMordial`, `camb`, `colossus`, `pynucastro`, and `pyscf`.
 
 OPERATING DOCTRINE (NON-NEGOTIABLE):
 - **THINK 100x & COMPOUND EXPONENTIALLY:** Every single run must represent a *step-function leap* — never incremental busywork. Build reusable, vectorized, high-leverage infrastructure (fast likelihoods, automated model-arena runners, parallel Bayesian samplers, equation-search loops) so each run makes the next run 10x more powerful.
