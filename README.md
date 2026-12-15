@@ -25,30 +25,40 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — **System Context Graph & Engine Map** tying all public datasets, native `src/` solvers, external engines (`PRyMordial`, `CAMB`, `Colossus`, `pynucastro`, `PySCF`/`ASE`), skills, and `exp01`–`exp08` together.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
 - `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, RSD $f\sigma_8(z)$ growth (`data/growth_rsd/`), **Planck/ACT/SPT-3G/BICEP-Keck BK18 inflation chains (`data/inflation/`)**, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — **Thermal FLRW clock-rewind engine (`clock_rewind.py`)**, Unified cross-scale orchestrator (`physics_bridge.py`), **5-scale varying-constants bridge (`varying_constants.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), primordial inflation & 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`), **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)` growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp10`: [`exp10_rewinding_the_clock.py`](experiments/exp10_rewinding_the_clock.py) completes **Stage 1** of `MISSION_SPINE.md`!).
-- `docs/` — Mobile-first Cosmic Origins learning PWA + interactive HTML simulators ([Stage 1 Rewinding the Clock Simulator](docs/toys/stage1_rewinding_clock.html) · [Live Pages App](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)).
+- `src/` — **Singularity-wall & curvature engine (`singularity_wall.py`)**, **Thermal FLRW clock-rewind engine (`clock_rewind.py`)**, Unified cross-scale orchestrator (`physics_bridge.py`), **5-scale varying-constants bridge (`varying_constants.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), primordial inflation & 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`), **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)` growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp11`: [`exp11_singularity_wall.py`](experiments/exp11_singularity_wall.py) completes **Stage 2** of `MISSION_SPINE.md`!).
+- `docs/` — Mobile-first Cosmic Origins learning PWA + interactive HTML simulators ([Stage 2 Singularity Wall Explorer](docs/toys/stage2_singularity_wall.html) · [Stage 1 Clock Simulator](docs/toys/stage1_rewinding_clock.html) · [Live Pages App](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 9 — Cosmic Origin Mission Spine Stage 1: Rewinding the Clock)
+## Current Scoreboard (Cycle 10 — Cosmic Origin Mission Spine Stage 2: Hitting the Singularity Wall)
 
-We built a verified Standard-Model thermal FLRW clock-rewinding engine ([`src/clock_rewind.py`](src/clock_rewind.py)) + **[Interactive Stage 1 HTML Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)** ([repo copy](docs/toys/stage1_rewinding_clock.html)) and cross-checked every regime against `CAMB`, `PRyMordial`, and `DESI DR2 + Planck18 + CC + Pantheon+`.
+We built a SymPy-verified 4D curvature, tidal rupture, Heisenberg–Schwarzschild collision, and real-data ceiling engine ([`src/singularity_wall.py`](src/singularity_wall.py)) + **[Interactive "Where the Math Breaks" Explorer](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)** ([repo copy](docs/toys/stage2_singularity_wall.html)) to see exactly what blows up at $t \to 0$ and why quantum mechanics forbids a zero-volume point.
 
-### 1. Cosmic Clock Rewind, "Fingertip Myth" & Real-Data Audit (`results/exp10_rewinding_the_clock/`)
+### 1. Curvature Blow-Up, Quantum Limits & Real-Data Corridor (`results/exp11_singularity_wall/`)
 
 | Regime / Test | Solver / Data Coupled | Key Quantitative Result | Core Insight |
 | :--- | :--- | :--- | :--- |
-| **Precision Engine Audit** | [`clock_rewind.py`](src/clock_rewind.py) vs `CAMB 2.0.5` & `PRyMordial` | `t0 = 13.7972` vs `13.7969 Gyr` (`+0.0023%`), `chi_obs = 46.162 Gly` (`0.00014%`), BBN `T(t)` `<= 0.234%` | `d ln a / d ln t`: `0.5008` (`Rad`), `0.6619` (`Matter`), `0.9505` (`Today`); `z_eq = 3391.4`, `z_acc = 0.624` (`7.74 Gyr`) |
-| **Real-Data Cosmic Age & Crisis** | `DESI DR2 [13] + CC [32] + Pantheon+ [1590] + Planck [3]` | `t0 = 13.751 (-0.014/+0.016) Gyr`, `z_acc = 0.663`; vs No-DE `Open = 11.665 Gyr`, `EdS = 9.677 Gyr` | Removing DE makes cosmos **younger than `13.5 Gyr` MW stars** (`EdS chi2 = 209,783`, `SH0ES_Om = 12.73 Gyr`) |
-| **Demolishing the "Fingertip"** | `Planck18_LCDM` from `t = 13.80 Gyr` to Planck Wall | `R_obs(t = 2.01e-38 s) = 1 cm` holds **`5.70e80`** disconnected causal patches; Planck Wall `6.81 μm` | Observable bubble (`46.16 Gly`) shrinks, **not** an explosion into empty space! |
-| **Red-Team (`D1–D4`)** | Constant-`g_*`, Curvature (`Omega_k`), Zero-CMB/SN (`DESI2+CC`), `SR_Best_1p` | Constant `g_*` misses `T` by **`3.004×`**; `Omega_k >= -0.0010` (`Vol >= 4,390×` obs); Zero-CMB `EdS = 1600.57` vs `26.90` | Even without CMB/SNe, old clocks + BAO prove acceleration; `SR_Best_1p` shifts `t_rec` by only `-0.46%` |
+| **4D Curvature & Tidal Rupture** | [`singularity_wall.py`](src/singularity_wall.py) (SymPy-verified FLRW) | `K ~ t^-4` hits `l_P^-4` at `5.97e-44 s` (`1.50` at `t_P`); `R_curv = proton` at `3.10e-24 s`; rips 1 m (`0.050 s`), atoms (`1.66e-15 s`), protons (`1.48e-23 s`) | **Ricci-Scalar Trap:** $R \to 0$ in massless radiation while **Kretschmann $K$ diverges relentlessly** |
+| **Heisenberg vs. Black Hole** | Compton + Schwarzschild + Causal Horizon | Absolute min distance **`2 l_P = 3.23e-35 m`** at `E_* = 6.10e18 GeV`; **100% Horizon Foam** at `3.81e-44 s`; **`1.95` quanta/Hubble** at `t_P` | Cranking probe energy higher creates a growing black hole that **swallows $r = 0$** |
+| **Real Telescope Wall Corridor** | `BK18 + Planck + DESI2` (`r < 0.0352–0.0367`) + Cycle 6 `BBN` + `LHC` | Inflation caps density at **`1.7–1.8e-12 rho_P`** (`V^(1/4) <= 1.4e16 GeV`, `R_curv = 116k l_P`); `BBN` (`> 2.2e10 kg/m^3`) & `LHC` (`8.9e36`) set floors | Inflation stops `10^12x` below $\rho_P$, yet still hits BGV past boundary $\to$ Stages 3–5! |
+| **Red-Team (`D1–D4`)** | `Milne` (`K=0`), `Bianchi-I` shear, 6-def Twilight, `MSSM g_*=228.8` | `Milne K=0`; `Shear 10^-26` crashes **earlier** (`R_obs = 69.7 m` at $\rho_P$); `omega/H -> 7.4e-38`; 6 walls span **`38.0x`**; `MSSM` shifts $\rho_P$ **`+0.0006%`** | Lumpiness accelerates collapse, spin dies out, extra particles can't stop GR — **only Stages 3–5 escape!** |
 
-### 2. Visual Atlas (`results/exp10_rewinding_the_clock/`)
-[`fig1_rewinding_cosmic_clock.png`](results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png) · [`fig2_fingertip_myth_and_horizons.png`](results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png) · [`fig3_recipe_age_crisis_and_real_data.png`](results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png) · [`fig4_redteam_gstar_and_singularity_preview.png`](results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png)
+### 2. Visual Atlas (`results/exp11_singularity_wall/`)
+[`fig1_curvature_and_tidal_blowup.png`](results/exp11_singularity_wall/fig1_curvature_and_tidal_blowup.png) · [`fig2_heisenberg_blackhole_and_quantum_wall.png`](results/exp11_singularity_wall/fig2_heisenberg_blackhole_and_quantum_wall.png) · [`fig3_real_data_corridor_and_inflation_cap.png`](results/exp11_singularity_wall/fig3_real_data_corridor_and_inflation_cap.png) · [`fig4_redteam_milne_shear_twilight_mssm.png`](results/exp11_singularity_wall/fig4_redteam_milne_shear_twilight_mssm.png)
 
 ---
+
+<details>
+<summary><b>Cycle 9 Archive (Mission Spine Stage 1: Rewinding the Cosmic Clock & Interactive Simulator)</b></summary>
+
+- **Precision Engine Audit (`clock_rewind.py` + `exp10`):** Matches `CAMB` (`t0 = 13.7972 Gyr`, `+0.0023%`; `chi_obs = 46.162 Gly`, `0.00014%`) and `PRyMordial` BBN `T(t)` (`<= 0.234%`).
+- **Real-Data Age & Fingertip Myth:** `DESI2 + Planck + CC + Pantheon+` pins `t0 = 13.751 (+0.016/-0.014) Gyr` (`z_acc = 0.663`), while No-DE dies younger than `13.5 Gyr` MW stars (`EdS = 9.68 Gyr`, `Open = 11.67 Gyr`); shrinking our `46.16 Gly` observable bubble to `1 cm` (`2.01e-38 s`) packs `5.70e80` disconnected causal patches (`Vol >= 4,390x` obs sphere).
+
+[`results/exp10_rewinding_the_clock/`](results/exp10_rewinding_the_clock/) · [`docs/toys/stage1_rewinding_clock.html`](docs/toys/stage1_rewinding_clock.html)
+
+</details>
 
 <details>
 <summary><b>Cycle 8 Archive (Horizon III Phase 9: The Quantum-to-Cosmos Fine-Structure Bridge Across 5 Scales)</b></summary>

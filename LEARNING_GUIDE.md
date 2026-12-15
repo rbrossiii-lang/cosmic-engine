@@ -311,3 +311,50 @@ Think Dark Energy was only invented from faint exploding supernovae? Try running
 - **The Astrophysical Contradiction:** Our own Milky Way holds ancient metal-poor globular-cluster stars dated by radioactive decay and white-dwarf cooling to **`~13.5 billion years`**! If there were no Dark Energy, the cosmos would be **younger than its own stars**!
 
 Better yet, in our **Red-Team Zero-CMB / Zero-SN Jackknife (D3)** using ONLY `DESI DR2` galaxy rulers + `32` passive galaxy clocks (`Cosmic Chronometers`), those no-dark-energy universes explode to `chi^2 = 1600.57` and `2345.71` vs **`26.90`** (`DESI2 LCDM`) and **`24.32`** (`SR_Best_1p`), while our joint real-data MCMC pins the true age of the universe cleanly at **`13.751 (+0.016/-0.014) Gyr`**! And rewinding through early particle eras shows why particle physics matters too: ignoring the Standard Model's changing relativistic species `g_*(T) = 3.38 -> 106.75` overpredicts temperature at `a = 10^-29` by **`3.004×`**!
+
+
+---
+
+## Section 37 — What Actually Blows Up at $t \to 0$ (And When Tidal Gravity Rips Protons) *(Cycle 10 — Stage 2)*
+
+Play this Stage in our **[Interactive "Where the Math Breaks" Explorer](docs/toys/stage2_singularity_wall.html)**!
+
+Wait: in Stage 1 we watched distances shrink as $a(t) \to 0$. A skeptical physicist immediately asks: *"Wait — at the North Pole, lines of longitude all crunch to zero separation too, yet there's no physical explosion there! How do we know $t = 0$ isn't just a fake coordinate glitch?"*
+
+Einstein's answer is **coordinate-independent curvature invariants** — numbers calculated from the 4D geometry of spacetime itself that have the **exact same value** no matter how you draw your grid lines. And our `sympy`-verified solver ([`src/singularity_wall.py`](src/singularity_wall.py)) uncovered a subtle trap:
+1. **The Ricci-Scalar Trap:** If you measure average spacetime curvature with the **Ricci scalar $R$**, pure radiation ($w = 1/3$) is trace-free — meaning $R \to 0$ whenever temperatures exceed the top quark mass (`|R|/sqrt(K) = 0.0000` at $t = 10^{-18}\text{ s}$)! Looking only at $R$ hides the singularity!
+2. **The Kretschmann Tidal Monster ($K = R_{\alpha\beta\gamma\delta}R^{\alpha\beta\gamma\delta}$):** Measuring full 4D tidal curvature $K \propto t^{-4}$ exposes the truth: spacetime bends tighter and tighter until its **characteristic curvature radius $R_{\rm curv} = K^{-1/4}$** shrinks smaller than:
+   - Planet Earth (`6,371 km`) at `~0.02 s`,
+   - A single **proton** (`0.841 fm`) at **`3.10 × 10^-24 s`**,
+   - The **Planck length** ($\ell_P = 1.62\times 10^{-35}\text{ m}$) at **`5.97 × 10^-44 s`**!
+3. **Cosmic Spaghettification:** Because $\Delta a_{\rm tidal} = |q| H^2 L \propto t^{-2}$, rewinding past `0.050 s` rips apart a 1-meter object (`100 m/s^2`), `1.66 × 10^-15 s` snaps atomic chemical bonds (`4.79 × 10^18 m/s^2`), and **`1.48 × 10^-23 s`** tears apart protons against the strong nuclear force (`9.58 × 10^29 m/s^2`)!
+
+---
+
+## Section 38 — The Microscope Black-Hole Trap: Why Zero Volume Cannot Exist *(Cycle 10 — Stage 2)*
+
+If classical gravity keeps accelerating curvature toward $\infty$, why doesn't the universe collapse to an actual $V = 0$ mathematical point? Because **Quantum Mechanics** and **General Relativity** collide head-on at the Planck Wall:
+
+1. **The Heisenberg Microscope vs. Schwarzschild Black Hole:**
+   Think of trying to take a sharper and sharper photo of a tiny speck of space of size $\Delta x$. By Heisenberg's uncertainty principle, smaller $\Delta x$ demands shorter photon wavelengths — which means **more energy** ($\Delta x_{\rm Heis} = \hbar c / 2E$). That works fine at optical light (`2 eV -> 49 nm`) and at CERN's `14 TeV` LHC (`7e-21 m`).
+   **Here is the trap:** General Relativity says cramming energy $E$ into too tight a spot creates a **Schwarzschild black hole** of radius $R_s = 2GE / c^4$! The two curves cross at $E_* = E_P / 2 = 6.10\times 10^{18}\text{ GeV}$, locking in an **unbreakable minimum distance in nature**:
+   $$\Delta x_{\min} = 2\,\ell_P = 3.23\times 10^{-35}\text{ m}$$
+   Pump 100× more energy into your microscope and you don't zoom in — the black hole swells back UP to `200 l_P`, hiding $r = 0$ forever behind an event horizon!
+2. **100% Horizon Quantum Foam:** Inside a single causal Hubble patch ($R_H = c/H$), quantum energy uncertainty $\Delta E / E_H = \frac{16\pi}{3}(\rho / \rho_P)$ climbs from `2.77e-122` today to `50%` at $t_P = 5.39\times 10^{-44}\text{ s}$ and hits **`100%` quantum spacetime foam at `3.81 × 10^-44 s`**.
+3. **Down to 1.95 Photons:** Smooth fluid cosmology treats radiation like a continuous soup (`6.78 × 10^87` quanta inside our horizon today). By $t_P$, only **`1.95` particles** exist inside the entire causal Hubble volume (`1.00` at `3.45e-44 s`)! You literally cannot have a smooth classical fluid below the Planck Wall!
+
+---
+
+## Section 39 — What Telescopes Say & The 3 Quantum Escape Doors *(Cycle 10 — Stage 2)*
+
+Real telescope archives in `cosmic-engine` tighten the story even further:
+- **Real Inflation Stops $10^{12}\times$ Below Planck Density:** From `BICEP/Keck BK18 + Planck + DESI2` (`r < 0.0352–0.0367`), smooth inflation hits a vacuum plateau at **`V_inf^(1/4) <= 1.40–1.42 × 10^16 GeV`** (`rho_inf / rho_P <= 1.7–1.8 × 10^-12`), meaning our observable post-Big-Bang universe never actually reached Planck density — though Borde–Guth–Vilenkin (2003) proved inflation itself still hits a past wall!
+- **Why Skeptics Can't Escape Classical Collapse (`Red-Team D1–D4`):**
+  - *D1 (Empty Milne Check):* Only an empty $\rho = 0$ universe has $K \equiv 0$ as $a \to 0$; ours has real matter/light, so $K \to \infty$.
+  - *D2 (Lumpiness & Spin):* Adding even tiny BBN/CMB-allowed anisotropic **shear** ($\Omega_{\sigma 0} = 10^{-26} \propto a^{-6}$) makes collapse happen **earlier** (`R_obs = 69.7 m` at $\rho_P$!), while **cosmic spin** ($\omega/H \propto a^{+1}$ in radiation) shrinks away to `7.45e-38` at $t_P$!
+  - *D3 & D4:* Six wall definitions span a `38×` Planck Twilight Zone (`1.57e-45` to `5.97e-44 s`), and adding `228.8` MSSM particle species cools $T$ by `-31.7%` without moving $\rho(t)$ (`+0.0006%`).
+
+That locks in **Raychaudhuri's Singularity Theorem** and hands us the exact **3 escape doors** driving **Stages 3, 4, and 5**:
+1. **Stage 3 (Hawking No-Boundary):** Rotate time $t \to -i\tau$ to round away the singular point.
+2. **Stage 4 (Quantum Bounce):** Modify gravity at $\rho_P$ ($H^2 \propto \rho(1-\rho/\rho_c)$) so gravity bounces.
+3. **Stage 5 (Tunneling & Eternal Inflation):** Violate the Strong Energy Condition ($q < 0$) from a quantum vacuum!
