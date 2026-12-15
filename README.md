@@ -19,42 +19,56 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 
 ## Repository Map
 - [`CURRICULUM.md`](CURRICULUM.md) — **100% free, video-first learning curriculum** from high-school physics to frontier cosmic origins & existential questions.
-- [`ROADMAP.md`](ROADMAP.md) — Our compounding 8-phase research plan (Horizon I: dark energy & black holes $\to$ Horizon II: cosmic inflation, nucleosynthesis & habitable counterfactual universes).
-- [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) — Plain-English field guide to cosmic expansion, redshift, dark energy, calibration traps, Gaussian Processes, and black holes.
+- [`ROADMAP.md`](ROADMAP.md) — Our compounding research plan (Horizon I: dark energy & black holes $\to$ Horizon II: inflation, BBN & counterfactual habitability ✅ $\to$ Horizon III: full-sky `CAMB` $C_\ell$ + GW standard sirens).
+- [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) — Plain-English field guide to cosmic expansion, redshift, dark energy, calibration traps, Gaussian Processes, black holes, BBN, and cosmic habitability.
 - [`LAB_LOG.md`](LAB_LOG.md) — Running lab notebook updated after every automated research cycle.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — **System Context Graph & Engine Map** tying all public datasets, native `src/` solvers, external engines (`PRyMordial`, `CAMB`, `Colossus`, `pynucastro`, `PySCF`/`ASE`), skills, and `exp01`–`exp08` together.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
 - `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, RSD $f\sigma_8(z)$ growth (`data/growth_rsd/`), **Planck/ACT/SPT-3G/BICEP-Keck BK18 inflation chains (`data/inflation/`)**, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — **Unified cross-scale orchestrator (`physics_bridge.py`)**, core cosmological & CLASS/CAMB early-CMB physics (`cosmology.py`), **primordial inflation ODE / Mukhanov-Sasaki / PGW reheating / 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), Poisson `(logA, n_s, alpha_s)`-calibrated Eisenstein-Hu + AP perturbation growth engine (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp07`: [`exp07_bbn_first_three_minutes.py`](experiments/exp07_bbn_first_three_minutes.py) completes Horizon II Phase 7!).
+- `src/` — **Unified cross-scale orchestrator (`physics_bridge.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), **primordial inflation ODE / Mukhanov-Sasaki / PGW reheating / 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`)**, **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)`-calibrated perturbation growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp08`: [`exp08_counterfactual_habitability.py`](experiments/exp08_counterfactual_habitability.py) completes Horizon II Phase 8!).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 6 — Horizon II Phase 7 Complete: The First Three Minutes, Big Bang Nucleosynthesis & Fundamental Constants)
+## Current Scoreboard (Cycle 7 — Horizon II Finale, Phase 8 Complete: Counterfactual Universes & Cosmic Habitability)
 
-We simulated the **First Three Minutes of the universe** ($t = 0.01\text{ s} \to 10^5\text{ s}$) with exact non-instantaneous neutrino decoupling and **63-reaction nuclear networks** (`PRyMordial`: **PRIMAT** vs. **NACRE II**), cross-checked all 12 key reactions against **JINA ReacLib (`pynucastro`)**, chained primordial Helium-4 directly into **exact `CAMB` Boltzmann CMB acoustics** ($r_d = 147.101\text{ Mpc}$, `-0.026%` match), and confronted real quasar deuterium (**Cooke+18** 7 DLAs, **Kislitsyn+24** 11 DLAs), primordial Helium (**Aver+21** vs. **EMPRESS+22**), **Sbordone+10** Lithium-7, **Planck 2018**, **DESI DR2**, and **SH0ES**.
+We unified **all 6 physics engines** in `cosmic-engine` (`src/inflation.py`, `external/PRyMordial` 63-net BBN, `CAMB`, `Colossus`, `pynucastro`, and `PySCF`+`ASE` relativistic Dirac-Coulomb `X2C`) alongside our Cycles 4–6 empirical dark-energy & inflation winners to map **why our Universe supports galaxies, stars, carbon, liquid water, and observers**.
 
-### 1. Primordial Light-Element & BSM Bayesian Evidence Arena ($\Delta\ln Z$ vs. Standard BBN)
+### 1. Multi-Scale Counterfactual Habitability Summary (`results/exp08_counterfactual_habitability/`)
 
-| Dataset Suite & Nuclear Library | SBBN $\Omega_b h^2$ ($\sigma$ vs. Planck18) | $+\Delta N_{\mathrm{eff}}$ Mean ($\Delta\ln Z$) | +Lepton Asym. $\xi_{\nu_e}$ ($\Delta\ln Z$) | Verdict |
-| :--- | :---: | :---: | :---: | :--- |
-| **`Cooke+18 + Aver+21` (PRIMAT)** | `0.02193 ± 0.00023` (`-1.60σ`) | `-0.076 ± 0.231` (**`-0.99`**) | `+0.0061 ± 0.0139` (**`-1.93`**) | **SBBN wins** |
-| **`Cooke+18 + Aver+21` (NACRE II)** | `0.02226 ± 0.00050` (`-0.22σ`) | `-0.082 ± 0.233` (**`-0.95`**) | — | **SBBN wins (zero Planck tension)** |
-| **`+ Planck 2018 CMB` (PRIMAT)** | `0.02229 ± 0.00008` | `+0.079 ± 0.097` (**`-1.65`**) | `+0.0037 ± 0.0129` (**`-0.80`**) | **SBBN wins decisively** |
-| **`+ Planck 2018 CMB` (NACRE II)** | `0.02233 ± 0.00010` | `-0.044 ± 0.125` (**`-1.65`**) | — | **SBBN wins decisively** |
-| **`Cooke+18 + EMPRESS+22` (PRIMAT)** | `0.02191 ± 0.00023` (`χ²=8.16`) | `-0.499 ± 0.147` (`+2.38`) | `+0.0406 ± 0.0143` (`+2.06`) | Low $Y_p=0.2370$ pulls BSM |
-| **`EMPRESS+22 + Planck18` (PRIMAT)** | `0.02229 ± 0.00008` (`χ²=11.21`) | `-0.014 ± 0.099` (**`-1.97`**) | `+0.0328 ± 0.0133` (**`+2.37`**) | **CMB kills $\Delta N_{\mathrm{eff}}$; isolates $\xi_{\nu_e}$** |
+| Physical Gate / Counterfactual Sweep | Engine(s) Coupled | Key Quantitative Result | Where Our Universe ($\Lambda_0, Q_0, \alpha_0, \ldots$) Sits |
+| :--- | :--- | :--- | :--- |
+| **Weinberg (1987) Bound ($\Lambda > 0$)** | Exact fixed-density growth + `Colossus`/`CAMB` (`0.704%` max diff) | Median `15.9× Λ0` (`68%`: `[2.9, 57.2]`, `95% < 152.0`); 1% MW limit **`114.1×`** | **6.23rd percentile** (Sheth-Tormen `4.87%`) — no 120-digit fine-tuning! |
+| **AdS Big Crunch ($\Lambda < 0$)** | Exact Friedmann turnaround & crunch integration | $t_{\rm crunch} < 9.2\text{ Gyr}$ below **`-16.30× Λ0`**; `< 4.5 Gyr` below **`-72.68×`** (`3.67 Gyr` at `-100×`) | Safe eternal expansion zone (`+1.0×`) |
+| **DE Future Eschatology ($a = 0.1 \to 100$)** | Cycles 4–6 telescope winners + Press-Schechter halo growth | `Planck18 +31.3%`, `SR_Best_1p +35.4%`, `w0waCDM +116.3%` (`98%` re-growth), `BigRip +23.1%` (`~57 Gyr`) | `SR_Best_1p` avoids Big Freeze/Rip with a gentle `24%` floor |
+| **Neutrino Galaxy-Suppression Wall** | Exact `CAMB` $P(k) \to$ `Colossus Tinker08` (fixed physical $\Lambda$) | Raising $\Sigma m_\nu$ `0.059 -> 6.50 eV` cuts $\sigma_{\rm MW}$ `2.248 -> 0.934` & `Tinker08` collapse `37.0% -> 8.0%` | Cycle 3 `DESI+Planck` (`< 0.086 eV`) clears the wall (`37.0%`) |
+| **2D $(\Lambda, Q_{\rm prim})$ Habitable Island** | `45 × 45 = 2,025` universes + Tegmark-Rees disruption + $T_{\rm vir}$ | Island covers **`41.19%`** of log-plane; at $\Lambda_0$, $Q/Q_0 \in [0.208, 48.4]$ (`233×` dynamic range) | Deep inside the island (above freeze-out, $48\times$ below chaos) |
+| **Stellar Hoyle Forging & Gamow $\alpha$** | `pynucastro` JINA ReacLib `He4 -> C12 -> O16 -> Ne20` | Hydrostatic self-regulation widens C+O window `1.5×` (`0.080 -> 0.120 MeV`); Gamow requires $\alpha/\alpha_0 \in [0.758, 1.741]$ | $\Delta E = 0, \alpha/\alpha_0 = 1$: simultaneous C+O peak (`0.736 C / 0.259 O`) |
+| **Relativistic Quantum Chemistry** | `PySCF B3LYP/cc-pvdz` + Dirac-Coulomb `X2C` | Equilibrium `H2O`: `r=0.9675 A`, $D_0 = 9.512\text{ eV}$ (`9.51` exp), $\mu = 1.92\text{ D}$; `X2C` softens O–H `-0.11%` (`-6.71%` at `12×`); Fe $1s$ collapses at `5.27×` | Polar water solvent well clear of $Z_{\rm Fe}\alpha = 1$ relativistic collapse |
+| **Joint 6-Engine Survival Cascade** | **3,000 counterfactual universes** across all 6 axes | Cosmo `46.43%` $\to$ +BBN `42.10%` $\to$ +Stellar `1.47%` $\to$ +Chemistry **`1.47%` (`44/3000`)** | Rare multi-physics oasis (`1.47%` of explored prior volume) |
 
-### 2. Fundamental Constants, Hubble Tension & Cosmic Lithium Problem (`results/exp07_bbn_first_three_minutes/`)
-1. **The First Three Minutes & Deuterium Bottleneck:** Weak $n/p$ freeze-out occurs at $t \approx 1\text{ s}$ ($T \approx 0.8\text{ MeV}$); the **Deuterium Bottleneck breaks at $t = 248.4\text{ s}$ ($T = 72.1\text{ keV}$)**, forging $24.69\%$ $^4\mathrm{He}$ (`PRIMAT 63-net`: $\mathrm{D}/\mathrm{H} = 2.445\times 10^{-5}$; `NACRE II 63-net`: $2.502\times 10^{-5}$).
-2. **Hubble-Tension Dark-Radiation Escape Hatch Crushed:** Combining exact `CAMB` $r_d(\Omega_c h^2, \Delta N_{\mathrm{eff}}, Y_p)$ + BBN + Planck18 + DESI DR2 + SH0ES (`73.04 ± 1.04`) stalls at **$H_0 = 70.10\text{ km/s/Mpc}$ ($\Delta N_{\mathrm{eff}} = +0.20$)** with **$\Delta\chi^2 = +10.42$** residual tension.
-3. **The Hydrogen-Life Cliff ($Q = m_n - m_p$ at fixed $G_F$):** Dropping $Q$ from $1.293 \to 0.60\text{ MeV}$ drives primordial Helium from **`24.7% -> 63.9%`** (cutting hydrogen fuel for water & stars in half, approaching $p+e^- \to n$ collapse at $m_e = 0.511\text{ MeV}$); raising $Q \to 2.20\text{ MeV}$ drives $Y_p \to 0.0000$. Meanwhile Bottle (`877.75 s`) vs. Beam (`887.7 s`) neutron lifetimes differ by only $\Delta Y_p = +0.00204$ ($0.60\sigma$ of `Aver+21`).
-4. **The Cosmic Lithium Problem ($10.8\sigma$ Nuclear Wall):** SBBN 63-net predicts $^7\mathrm{Li}/\mathrm{H} = 5.465\times 10^{-10}$ vs. Sbordone+10 $(1.58 \pm 0.31)\times 10^{-10}$ (**$3.46\times$ higher**). Our 12-reaction sensitivity Jacobian yields a combined $1\sigma$ nuclear RSS of only **$\pm 3.3\%$** (top lever: $^3\mathrm{He}(\alpha,\gamma)^7\mathrm{Be}$ at $+2.32\%$), proving nuclear-rate noise cannot solve it.
-5. **Red-Team Forensics:** All 7 Cooke+18 quasars pass Leave-One-Quasar-Out jackknife ($\chi^2 = 6.33/6\text{ dof}$); 40-draw Nuclear MC proves the PRIMAT vs. Planck18 `-1.58σ` offset is a nuclear-rate systematic (`PRIMAT` `1.27%` vs `NACRE II` `3.50%`); and `200` synthetic true-SBBN null injections confirm Standard BBN is completely null (`p = 0.775`) while EMPRESS $\xi_{\nu_e} = +2.06$ sits outside `200/200` nulls (`p = 0.000`), isolating the entire anomaly onto `EMPRESS+22`'s $Y_p$ measurement.
-6. **Plots:** [`results/exp07_bbn_first_three_minutes/`](results/exp07_bbn_first_three_minutes/) (`fig1_first_three_minutes_timeline.png` through `fig5_redteam_quasar_jackknife_and_nulls.png`).
+### 2. 4-Pronged Adversarial Red-Team Skeptic Battery & Visual Atlas (`results/exp08_counterfactual_habitability/`)
+1. **D1 (Multiverse Measure & Galaxy Mass):** Changing from a Flat $\Lambda$ prior (`med 15.96×`, `6.41%` at $10^{12} M_\odot$) to a Scale-Invariant `Log_Lambda` prior flips median to `0.04×` (`obs pct 82.44%`), while Barnes+18 cosmic SFR weighting pulls flat-prior median down to `7.54×` (`obs pct 11.86%`).
+2. **D2 (Stellar Population Diversity):** Varying He-core density (`10^3 -> 10^5 g cm^-3`) shifts the Hoyle window from `[-0.072, +0.024] MeV` to `[0.000, +0.144] MeV`, showing multi-mass stellar populations partially buffer nuclear shifts.
+3. **D3 (2D $Q^3$ Compensation Ridge Defeated):** Co-varying $\rho_\Lambda \propto Q^3$ keeps Milky-Way collapse at `~60%` out to **`90,375× Λ0`** (`792×` past Weinberg's 1D limit!) — until Tegmark-Rees stellar flybys scatter 1 AU planets at $Q > 48.4\times Q_0$.
+4. **D4 (Cross-Engine Convergence):** Direct `CAMB` vs. our growth solver agrees within **`0.704%`** max relative error across $f_\Lambda \in [0.01, 100]$, and `PySCF B3LYP/cc-pvdz` matches experimental water dissociation (`9.512 eV` vs `9.51 eV`).
+5. **Plots:** [`fig1_weinberg_anthropic_and_eschatology.png`](results/exp08_counterfactual_habitability/fig1_weinberg_anthropic_and_eschatology.png) · [`fig2_habitable_island_lambda_Q.png`](results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png) · [`fig3_stellar_hoyle_forging_redteam.png`](results/exp08_counterfactual_habitability/fig3_stellar_hoyle_forging_redteam.png) · [`fig4_relativistic_chemistry_alpha_sweep.png`](results/exp08_counterfactual_habitability/fig4_relativistic_chemistry_alpha_sweep.png) · [`fig5_joint_6engine_habitability_and_redteam.png`](results/exp08_counterfactual_habitability/fig5_joint_6engine_habitability_and_redteam.png).
 
 ---
+
+<details>
+<summary><b>Cycle 6 Archive (Horizon II Phase 7: The First Three Minutes, 63-Reaction BBN, EMPRESS Split & 10.8σ Cosmic Lithium Wall)</b></summary>
+
+We simulated the **First Three Minutes of the universe** ($t = 0.01\text{ s} \to 10^5\text{ s}$) with exact non-instantaneous neutrino decoupling and **63-reaction nuclear networks** (`PRyMordial`: **PRIMAT** vs. **NACRE II**), cross-checked all 12 key reactions against **JINA ReacLib (`pynucastro`)**, chained primordial Helium-4 directly into **exact `CAMB` Boltzmann CMB acoustics** ($r_d = 147.101\text{ Mpc}$, `-0.026%` match), and confronted real quasar deuterium (**Cooke+18** 7 DLAs, **Kislitsyn+24** 11 DLAs), primordial Helium (**Aver+21** vs. **EMPRESS+22**), **Sbordone+10** Lithium-7, **Planck 2018**, **DESI DR2**, and **SH0ES**:
+- **SBBN vs. BSM:** Standard `Cooke+18 + Aver+21 + Planck18` decisively favors Standard BBN (`dlnZ = -1.65` vs `dNeff`, `-0.80` vs `xi_nu`); `EMPRESS+22 + Planck18` crushes `dNeff` (`-1.97`) and isolates electron-neutrino asymmetry `xi_nu = +0.0328` (`dlnZ = +2.37`).
+- **Hubble-Tension Escape Hatch Crushed:** Joint `CAMB + BBN + Planck18 + DESI2 + SH0ES` stalls at `H0 = 70.10 km/s/Mpc` (`dNeff = +0.20`, `Δχ² = +10.42`).
+- **Hydrogen-Life Cliff & 10.8σ Lithium Wall:** Lowering $Q = m_n - m_p$ (`1.293 -> 0.60 MeV` at fixed $G_F$) pushes Helium `24.7% -> 63.9%`; SBBN predicts `5.465e-10` $^7\mathrm{Li}/\mathrm{H}$ vs `Sbordone+10` `(1.58 ± 0.31)e-10` with only `±3.3%` 12-reaction nuclear RSS.
+
+[`results/exp07_bbn_first_three_minutes/`](results/exp07_bbn_first_three_minutes/)
+
+</details>
+
 
 <details>
 <summary><b>Cycle 5 Archive (Horizon II Phase 6: Cosmic Inflation, 150 Symbolic Potentials & Cross-Horizon Synthesis)</b></summary>

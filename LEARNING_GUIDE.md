@@ -193,3 +193,44 @@ Why is the universe $75\%$ Hydrogen (the fuel for long-lived stars and the **H**
 Standard BBN nails Hydrogen, Helium-4, and Deuterium across **nine orders of magnitude** — yet for **Lithium-7**, our 63-reaction network predicts $^7\mathrm{Li}/\mathrm{H} = 5.47 \times 10^{-10}$, while ancient metal-poor Milky Way halo stars (Sbordone+2010 Spite plateau) show only **$(1.58 \pm 0.31) \times 10^{-10}$** — **$3.46\times$ lower**!
 - Could experimental uncertainties in our 12 key BBN nuclear rates explain the gap? Our exact 12-reaction sensitivity Jacobian (`fig4`) proves all 12 nuclear uncertainties combined add up to just **$\pm 3.3\%$** (top lever: $^3\mathrm{He}(\alpha,\gamma)^7\mathrm{Be}$ at $+2.3\%$) — leaving a **$10.8\sigma$ wall**! That means the Lithium Problem requires either **astrophysical stellar depletion** (lithium slowly sinking into hot stellar interiors over 13 billion years) or exotic early-universe physics beyond standard nuclear rates.
 - *(Study pairing in [`CURRICULUM.md`](CURRICULUM.md): connect today's First Three Minutes & nuclear bottleneck to **Stage 5 — MIT 8.286: The Early Universe** before we launch our Phase 8 grand finale on Counterfactual Universes & Habitability!)*
+
+
+---
+
+## Section 26 — Weinberg's Anthropic Bound: Why Empty Space Isn't $10^{120}$ Times Stronger *(Cycle 7, Phase 8)*
+
+Imagine trying to build sandcastles on a beach while the ocean tide is rushing in. If the tide rises slowly, you have all afternoon to pile sand into tall castles. If a tsunami hits thirty seconds after you touch the sand, no sandcastle can ever form.
+
+Gravity is the hands piling gas together into galaxies like our Milky Way, and **dark energy ($\Lambda$)** is the rising cosmic tide stretching space apart. Quantum field theory naively guesses that empty space should carry $10^{120}$ times more energy than we observe — which would rip atoms apart before protons even met. Even lowering it to just **115 times** stronger than today makes dark energy take over so early that less than `1%` of Milky-Way-mass gas clouds ever collapse (our `114.1x` Weinberg Freeze-Out Wall in [`fig1`](results/exp08_counterfactual_habitability/fig1_weinberg_anthropic_and_eschatology.png)). On the flip side, flipping dark energy **negative** (Anti-de Sitter space) makes gravity pull the whole universe backward into a violent **Big Crunch** — faster than Earth's `9.2 Gyr` epoch if $|\Lambda| > 16.3\times\Lambda_0$, and faster than `4.5 Gyr` (before rocky stars and planets can even form Earth-like biospheres) below **$-72.68\times\Lambda_0$**.
+
+Across universes that actually build Milky-Way galaxies, Weinberg's 1987 calculation predicts a typical vacuum energy of **$15.9\times\Lambda_0$** — placing our Universe comfortably at the **6.23rd percentile**, no 120-digit miracle required! *(And in our Red-Team D1 audit, we proved how strongly that median shifts from `15.96x` under a flat prior down to `7.54x` with star-formation peak weighting or `0.04x` under a log prior!)*
+
+---
+
+## Section 27 — Cosmic Eschatology & The $(\Lambda, Q_{\rm prim})$ Habitable Island *(Cycle 7, Phase 8)*
+
+Once dark energy wins today, what happens to the future universe over the next trillion years (`a = 1 -> 100`)? Using our real-telescope winners from Cycles 4–6:
+- **Eternal de Sitter Big Freeze (`Planck18 LCDM`):** Today's `45.1%` halo collapse crawls up to `59.3%` (`+31.3%`) and then freezes permanently as galaxies drift beyond each other's horizons.
+- **Cycle 5's `SR_Best_1p` (`24%` Floor):** Gentle coasting yields `+35.4%` (`45.6% -> 61.7%`).
+- **Kination Re-Growth (`w0waCDM_PhysicalCap`):** If DESI's hint of dying dark energy is real and dark energy decays away faster than matter, gravity wins a second act — collapsing **`98.0%`** of all cosmic matter (`+116.3%` more galaxies!).
+- **Phantom Big Rip:** Stops growth earliest (`+23.1%`) before tearing space apart near `~57 Gyr`.
+
+Why doesn't the universe just boost its initial inflation ripples ($Q_{\rm prim}$) by `100x` so galaxies still collapse even with huge dark energy? **Red-Team D3 + Part B** tested exactly that across **2,025** counterfactual universes! Following $f_\Lambda \propto Q^3$ keeps Milky-Way collapse alive up to **$90{,}375\times\,\Lambda_0$** — until another wall slams shut: **Tegmark-Rees Galactic Planet Disruption**! When $Q_{\rm prim} > 48.4\times Q_0$, galaxies pack stars together so tightly that passing stars scatter Earth out of its orbit in under `4.5 Gyr`! Trapped between Weinberg Freeze-Out, Atomic Hydrogen Cooling ($T_{\rm vir} \ge 10^4\text{ K}$), and stellar flybys, only **`41.19%`** of the $(\Lambda, Q)$ log-plane forms our **Cosmic Habitable Island** — and at $\Lambda = \Lambda_0$, $Q_{\rm prim}/Q_0$ is pinned inside **`[0.208, 48.4]`**. Meanwhile, massive neutrinos above `DESI DR2 + Planck`'s `< 0.086 eV` bound erase small galaxies via free-streaming, cutting `Tinker08` Milky-Way collapse `4.6x` (from `37.0%` at `0.059 eV` to `8.0%` at `6.50 eV`).
+
+---
+
+## Section 28 — Stellar Gravity's Self-Regulating Furnace & The Hoyle Window *(Cycle 7, Phase 8)*
+
+Every carbon atom in your DNA and every oxygen atom you breathe was forged inside dying red giant stars through a nuclear shortcut predicted by Fred Hoyle in 1953: three helium nuclei ($\alpha$ particles) fusing through a razor-matched `7.654 MeV` resonance inside $^{12}\mathrm{C}$. If you hold stellar core temperature rigidly fixed at $1.8 \times 10^8\text{ K}$ ("Naive Fixed-$T$"), shifting that Hoyle resonance by just `±0.04 MeV` seems to wipe out C+O (`0.080 MeV` window).
+
+When we unleashed our `pynucastro` JINA ReacLib stellar ODE solver with **hydrostatic thermal self-regulation** — letting a star's own gravity squeeze and heat its core until nuclear energy balances gravity (`T_burn` self-adjusting across `1.27e8 -> 3.27e8 K`) — stellar feedback widened the habitable C+O window by **1.5x** (`0.080 MeV -> 0.120 MeV`, $\Delta E \in [-0.04, +0.08]\text{ MeV}$), and varying stellar core mass (`rho = 10^3` to `10^5 g cm^-3` in Red-Team D2) staggered the left and right edges! Yet stellar feedback isn't infinitely forgiving: below `-0.08 MeV` stars stop at pure carbon with zero oxygen; above `+0.12 MeV` they overheat and burn carbon and oxygen straight into lifeless neon (`Ne20`)! Even more remarkably, varying electromagnetic strength $\alpha_{\rm em}$ alone confines balanced C+O production inside **`alpha_em / alpha_0 in [0.758, 1.741]`** because stronger repulsion pushes Gamow tunneling into the Neon-burning regime!
+
+---
+
+## Section 29 — Relativistic Quantum Chemistry (`X2C`) & The 6-Engine Survival Cascade *(Cycle 7, Phase 8)*
+
+What makes water ($\mathrm{H}_2\mathrm{O}$), methane ($\mathrm{CH}_4$), and ammonia ($\mathrm{NH}_3$) stay glued together as liquid life solvents instead of boiling or snapping apart? Inside `PySCF B3LYP/cc-pvdz`, solving Schrödinger's and Dirac's equations from first principles yields water's exact `0.9675 A` O–H bond, `9.512 eV` atomization energy (matching the `9.51 eV` lab measurement!), and a huge **`1.92 Debye`** polarity (compared to symmetric `CH4`'s `0.00 D`) that lets water dissolve salts and fold proteins.
+
+Switching on **Exact Two-Component Dirac-Coulomb relativity (`X2C`)** and varying $\alpha_{\rm em} = e^2 / \hbar c$ across `[0.15x, 12.0x]` directly exposes Einstein's relativity tugging inside chemical bonds: as $\alpha_{\rm em}$ climbs, inner $1s$ electrons race closer to the speed of light ($Z_{\rm Fe}\alpha = 1$ causes relativistic atomic collapse past **`alpha/alpha_0 = 5.27`** — the exact same Dirac barrier that turns gold yellow in our universe!), contracting oxygen's $2s$ orbital and softening water's O–H bond in atomic units by `-0.11%` today up to **`-6.71%`** at `12x alpha_0`!
+
+Putting all **6 cosmic engines together** (`Inflation`, `PRyMordial BBN`, `CAMB` + `Colossus` halos, `Tegmark-Rees` planets, `pynucastro` stars, and `PySCF X2C` water/iron) across **3,000 random counterfactual universes**: **`46.43%`** build quiet galaxies and stable planets, **`42.10%`** keep Big Bang hydrogen, **`1.47%`** forge both stellar carbon and oxygen, and **`1.47%` (just 44 universes out of 3,000!)** pass all six gates simultaneously — showing why **our Universe sits right near the sweet spot of a rare, multi-physics habitable oasis**!

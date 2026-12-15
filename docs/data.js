@@ -932,56 +932,84 @@ export const GLOSSARY = [
     term: 'Entropy & Arrow of Time',
     analogy: 'Energy naturally spreads out — and living complexity thrives by riding that downhill flow.',
     detail: 'Because the Big Bang started in an extraordinarily low-entropy state, energy flows from hot stars to cold space, fueling chemistry, evolution, and consciousness.'
+  },
+  {
+    term: 'Weinberg Anthropic Bound',
+    analogy: 'Building sandcastles before a rising cosmic tide wipes the beach flat.',
+    detail: 'If empty space held 114x more dark energy (Lambda), the universe would accelerate apart before 1% of Milky-Way galaxies could collapse. Weinberg (1987) predicted Lambda ~ 16x observed, putting us comfortably near the 6.2nd percentile.'
+  },
+  {
+    term: 'Habitable Island (Lambda, Q_prim)',
+    analogy: 'A safe valley squeezed between a desert that never builds cities and an earthquake zone where planets get bumped out.',
+    detail: 'Across 2,025 simulated universes, habitable cosmoses cover 41.19% of the (Lambda, Q) plane — bounded below by Weinberg freeze-out / atomic cooling and above by stellar flybys disrupting 1 AU orbits above Q > 48.4x Q_obs.'
+  },
+  {
+    term: 'Hoyle Resonance Self-Regulation',
+    analogy: 'A pressure-cooker thermostat inside dying stars — gravity squeezes hotter until fusion balances it.',
+    detail: 'Self-regulating stellar cores widen the carbon+oxygen Hoyle window 1.5x (0.08 -> 0.12 MeV), yet shifting it further still leaves pure Carbon (negative) or blasts straight into lifeless Neon (positive).'
+  },
+  {
+    term: 'Relativistic Dirac-Coulomb X2C',
+    analogy: 'Einstein’s speed limit tugging inner electrons tighter around oxygen nuclei, slightly loosening water bonds.',
+    detail: 'Exact two-component relativistic DFT in PySCF shows inner 1s electrons contract at higher fine-structure constant alpha_em, softening water O-H bonds by -6.71% at 12x alpha_0 and triggering Iron 1s collapse past alpha/alpha_0 = 5.27.'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 6 (Horizon II Phase 7) Complete: First Three Minutes 63-Reaction BBN, Hydrogen-Life Cliff, EMPRESS Split & 10.8σ Cosmic Lithium Wall!',
+  headline: 'Cycle 7 (Horizon II Finale — Phase 8 Complete): Weinberg Bound, 2,025-Universe (Λ, Q) Habitable Island, Self-Regulated Hoyle Stars & Relativistic X2C Water!',
   metrics: [
-    { label: 'Deuterium Bottleneck', value: 't = 248 s', sub: 'T = 72.1 keV: 63-net PRyMordial + CAMB r_d = 147.101 Mpc (-0.026%)' },
-    { label: 'SBBN vs. Dark Radiation', value: 'SBBN Wins', sub: 'dlnZ = -1.65 (dNeff) on Standard+Planck18; SH0ES DR stalls at H0=70.10' },
-    { label: 'Hydrogen-Life Cliff', value: 'Yp -> 63.9%', sub: 'Lowering Q=m_n-m_p from 1.293->0.60 MeV cuts H fuel in half!' },
-    { label: 'Cosmic Lithium Wall', value: '10.8σ Gap', sub: 'SBBN 3.46x above Sbordone+10; 12-rxn nuclear RSS is only ±3.3%' }
+    { label: 'Weinberg Bound', value: '15.9× Λ₀', sub: 'Our Λ sits at 6.23rd percentile; 1% MW limit = 114.1×; AdS crunches <4.5 Gyr at -72.7×' },
+    { label: 'Habitable Island', value: '41.19%', sub: '2,025 (Λ, Q) universes: Q/Q₀ in [0.208, 48.4] before Tegmark-Rees orbit chaos!' },
+    { label: 'Hoyle Core Window', value: '0.120 MeV', sub: 'Stellar self-regulation 1.5x wider than fixed-T; Gamow alpha in [0.758, 1.741]x' },
+    { label: '6-Engine Cascade', value: '1.47%', sub: '44/3,000 universes survive Cosmo (46.4%) -> BBN (42.1%) -> Stars (1.47%) -> X2C Chem' }
   ],
   plots: [
     {
-      title: 'The First Three Minutes Cascade & Classic Schramm Diagram',
+      title: 'Weinberg Anthropic Bound, AdS Big Crunch, DE Eschatology & Neutrino Wall',
+      cycle: 'Cycle 7 · exp08',
+      caption: 'Sweeps rho_Lambda across [1e-3, 1e6] + AdS Big Crunch lifetimes, compares future galaxy re-growth (SR_Best_1p +35.4%, w0waCDM +116.3%), and computes exact CAMB+Tinker08 neutrino suppression.',
+      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig1_weinberg_anthropic_and_eschatology.png`
+    },
+    {
+      title: 'The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
+      cycle: 'Cycle 7 · exp08',
+      caption: '45x45 counterfactual map bounded by Weinberg Freeze-Out, Atomic Hydrogen Cooling (T_vir = 10^4 K), and Tegmark-Rees planetary orbit disruption (t_disrupt < 4.5 Gyr above 48.4x Q_0).',
+      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png`
+    },
+    {
+      title: 'pynucastro Hoyle Resonance Forging: Fixed-T Illusion vs. Self-Regulation',
+      cycle: 'Cycle 7 · exp08',
+      caption: '4-species JINA ReacLib He-burning ODEs showing how hydrostatic gravity self-regulates T_burn (1.27e8 -> 3.27e8 K) to widen C+O forging 1.5x while Neon overshoot still caps Delta E.',
+      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig3_stellar_hoyle_forging_redteam.png`
+    },
+    {
+      title: 'Ab Initio PySCF Life Molecules & Relativistic Dirac-Coulomb X2C Water',
+      cycle: 'Cycle 7 · exp08',
+      caption: 'B3LYP/cc-pvdz predicts H2O (D0 = 9.512 eV, dipole 1.92 D) while exact X2C Dirac-Coulomb relativity softens O-H bonds up to -6.71% at 12x alpha_0 (Iron 1s collapse at Z_Fe*alpha = 1).',
+      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig4_relativistic_chemistry_alpha_sweep.png`
+    },
+    {
+      title: 'Joint 6-Engine Survival Cascade & 4-Pronged Adversarial Red-Team Battery',
+      cycle: 'Cycle 7 · exp08',
+      caption: '3,000 counterfactual universes (1.47% survive all 6 engines), Weinberg prior/mass sensitivity (Flat vs Log vs SFR), stellar density buffers, and 2D Q^3 ridge killed at 90,375x by planet chaos.',
+      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig5_joint_6engine_habitability_and_redteam.png`
+    },
+    {
+      title: 'Cycle 6 Archive: The First Three Minutes Cascade & Schramm Diagram',
       cycle: 'Cycle 6 · exp07',
-      caption: 'Exact PRyMordial nuclear cascade from t = 0.01 s to 10^5 s (Deuterium Bottleneck breaks at 248 s) paired with the Schramm diagram across 3 orders of magnitude in eta_10.',
+      caption: '63-net PRyMordial BBN from t = 0.01 s to 10^5 s (Deuterium Bottleneck breaks at 248.4 s) alongside exact CAMB r_d = 147.101 Mpc.',
       src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig1_first_three_minutes_timeline.png`
-    },
-    {
-      title: 'BBN vs. Planck CMB Contours & Hubble-Tension Dark-Radiation Test',
-      cycle: 'Cycle 6 · exp07',
-      caption: 'Left: PRIMAT vs NACRE II vs EMPRESS+22 in (Omega_b h^2, N_eff). Right: Exact CAMB r_d + BBN + DESI DR2 crushes the dark-radiation Hubble escape hatch (H0=70.10, +10.4 chi2).',
-      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig2_bbn_cmb_arena_and_hubble.png`
-    },
-    {
-      title: 'Counterfactual Fundamental Constants: The Hydrogen-Life Cliff',
-      cycle: 'Cycle 6 · exp07',
-      caption: 'Sweeping Q = m_n - m_p (fixed G_F), gravity G_N at t = 1 s, Bottle vs. Beam neutron lifetime (4.4σ lab anomaly = 0.60σ in Y_p), and eta_10 cosmic composition.',
-      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig3_fundamental_constants_habitability.png`
-    },
-    {
-      title: 'Cross-Database Nuclear Audit & 10.8σ Cosmic Lithium Tornado',
-      cycle: 'Cycle 6 · exp07',
-      caption: 'PRIMAT vs. NACRE II vs. JINA ReacLib (pynucastro) at T9 = 0.8 GK, plus 12-reaction Jacobian proving nuclear rate errors (±3.3% RSS) cannot bridge the -71% Lithium gap.',
-      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig4_cosmic_lithium_and_nuclear_audit.png`
-    },
-    {
-      title: '4-Pronged BBN Red-Team: 7-Quasar Jackknife, Nuclear MC & 200 Nulls',
-      cycle: 'Cycle 6 · exp07',
-      caption: 'Cooke+18 7-quasar jackknife, 40-draw Nuclear MC (PRIMAT 1.27% vs NACRE II 3.50%), 8-way systematic matrix (Aver+21 kills EMPRESS), and 200 true-SBBN null injections.',
-      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig5_redteam_quasar_jackknife_and_nulls.png`
-    },
-    {
-      title: 'Cycle 5 Archive: Cross-Horizon Dark Energy Rescuing Starobinsky R²',
-      cycle: 'Cycle 5 · exp06',
-      caption: 'Replacing rigid Lambda with Cycle 4 symbolic law SR_Best_1p wins +4.43 lnZ (84:1) on 5 probes and pulls n_s back from 0.9722 to 0.9696 (0.49σ from R^2).',
-      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig4_cross_horizon_de_inflation_bridge.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 7 — 2026-12-15 (Horizon II Finale — Phase 8: Weinberg Bound, Habitable Island, Stellar Hoyle Forging & Relativistic X2C Water)',
+      bullets: [
+        'Unified all 6 engines (src/inflation.py, PRyMordial, CAMB, Colossus, pynucastro, PySCF X2C): Weinberg flat-prior median 15.9x puts Lambda_obs at the 6.23rd percentile (1% limit 114.1x; AdS Big Crunch <4.5 Gyr below -72.68x), while CAMB+Tinker08 proves Cycle 3 neutrinos (<0.086 eV) clear the 6.5 eV galaxy-suppression wall.',
+        'Evaluated 2,025 universes across (Lambda, Q_prim): the Habitable Island covers 41.19% of the plane (Q/Q_0 in [0.208, 48.4] at Lambda_obs), while Cycle 5 SR_Best_1p yields +35.4% future structure growth vs w0waCDM +116.3% kination re-growth and Phantom Big Rip at ~57 Gyr.',
+        'Hydrostatic pynucastro cores widen Hoyle C+O forging 1.5x (0.080 -> 0.120 MeV) and confine alpha_em/alpha_0 to [0.758, 1.741]; PySCF X2C reveals -6.71% O-H relativistic bond softening at 12x alpha_0; 1.47% (44/3,000) pass all 6 gates, and Red-Team D3 proves the 2D Q^3 ridge reaches 90,375x Lambda_0 before Tegmark-Rees chaos kills 1 AU planets!'
+      ]
+    },
     {
       title: 'Cycle 6 — 2026-12-14 (Phase 7: First Three Minutes, 63-Reaction BBN, Fundamental Constants & Cosmic Lithium)',
       bullets: [
@@ -1005,15 +1033,8 @@ export const LAB_HIGHLIGHTS = {
         'Built conserved-baryon DM-to-DE transfer physics (0.0σ LIGO BH violation) plus Probe #7 (24 RSD f*sigma8 measurements). DS_Noon_Thawing leads all 3 SN surveys (+1.52 to +2.59 ln Z), while 0-knob x^(exp(-x)) lands squarely on DES Y6-KiDS clustering (S8 = 0.800, Joint +0.94 ln Z).',
         'Red-Team proved 6 synthetic Lambda-CDM universes produce at most +1.13 dAIC noise (vs +11.46 real Union3), while DES-Dovekie low-z calibration still erases 0p SR gains.'
       ]
-    },
-    {
-      title: 'Cycle 3 — 2026-12-11 (Phase 4: Black-Hole–Dark-Energy Bridge vs. 259 LIGO BBHs)',
-      bullets: [
-        'Built an 80-step RK4 coupled baryon-to-CCBH & Fermi-Dirac neutrino solver and tested it across 6 cosmology probes plus 259 uniform FAR < 1/yr LIGO/Virgo/KAGRA binary black holes.',
-        'Cosmology loved the thawing coupling shape (beating Lambda-CDM on Pantheon+, DES-Dovekie, and Union3 with 1 fewer parameter than w0waCDM), and relaxed the neutrino mass squeeze.',
-        'HOWEVER, re-projecting 259 LIGO black holes backward in time forced too many mergers to be born below the 2 solar-mass floor — falsifying k = 3 at 6.70σ and thawing k = 2.71 at 6.21σ!'
-      ]
     }
   ]
 };
+
 

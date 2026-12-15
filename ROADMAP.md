@@ -65,8 +65,19 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
   - **Counterfactual Constants & Cosmic Lithium:** Mapped the fixed-$G_F$ **Hydrogen-Life Cliff** ($Q = m_n - m_p = 0.60\text{ MeV} \implies Y_p = 63.9\%$, $Q = 2.20\text{ MeV} \implies Y_p = 0.00\%$), gravity $G_N$ at $t=1\text{ s}$, Bottle vs. Beam $\tau_n$ ($\Delta Y_p = +0.00204 = 0.60\sigma$), and proved via a 12-reaction Jacobian ($\pm 3.3\%$ RSS) that nuclear rate noise cannot solve the $3.46\times$ ($10.8\sigma$) **Cosmic Lithium Problem**.
 - [x] **Compounding deliverable:** 5 publication figures + `scorecard.json` in [`results/exp07_bbn_first_three_minutes/`](results/exp07_bbn_first_three_minutes/) + [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) Sections 22–25.
 
-## Phase 8 — Counterfactual Universes & Cosmic Habitability ("Why Are We Here?") *(NEXT FRONTIER)*
-- [ ] Couple our cosmological expansion, perturbation growth, and dark-energy equation engine (`src/physics_bridge.py`) with `colossus` halo-collapse (`tinker08`, `press74`), `pynucastro` stellar triple-alpha Hoyle carbon/oxygen forging, and `pyscf` ab initio quantum chemistry (`H2O` stability & polarity).
-- [ ] Simulate thousands of **counterfactual universes** across $(\Lambda, \Omega_m, Q_{\rm prim}, \Sigma m_\nu, w(z), \Delta E_{\rm Hoyle}, \alpha_{\rm em})$ — directly testing **Weinberg's anthropic dark-energy bound** and mapping the exact physical island where galaxies can still collapse, stars can forge carbon and oxygen, water remains stable, and observers can emerge before runaway dark-energy expansion freezes the cosmos empty.
-- [ ] **Compounding deliverable:** "Habitable Universe Map" (`exp08_counterfactual_habitability.py`) + existential origin synthesis report connecting real telescope data to why we're here.
+## Phase 8 — Counterfactual Universes & Cosmic Habitability ("Why Are We Here?") ✅
+- [x] Coupled cosmological expansion, perturbation growth, and our Cycle 4–6 empirical dark-energy/inflation winners (`src/physics_bridge.py`, `src/habitability.py`) with `CAMB`, `Colossus` (`tinker08`, `sheth99`, `press74`), `PRyMordial` (63-net BBN), `pynucastro` stellar triple-alpha Hoyle forging (`He4 -> C12 -> O16 -> Ne20`), and `PySCF`+`ASE` ab initio `B3LYP` & exact two-component Dirac-Coulomb (`X2C`) quantum chemistry.
+- [x] Simulated **Weinberg's (1987) anthropic bound** across $\rho_\Lambda / \rho_{\Lambda,\mathrm{obs}} \in [10^{-3}, 10^6]$ (median $15.9\times$, obs at **6.23rd percentile**, 1%-collapse limit **$114.1\times$**), AdS $\Lambda < 0$ Big Crunch horizons (`<-16.30x` for $9.2\text{ Gyr}$, `<-72.68x` for $4.5\text{ Gyr}$), future structure eschatology (`SR_Best_1p +35.4%` vs `w0waCDM +116.3%` kination re-growth vs `Phantom_BigRip` at `~57 Gyr`), the exact `CAMB`+`Tinker08` neutrino galaxy-suppression wall, the 2D **2,025-universe $(\Lambda, Q_{\rm prim})$ Habitable Island** (`41.19%` area; $Q/Q_0 \in [0.208, 48.4]$), self-regulated Hoyle stars + `X2C` water/atoms, and **3,000 joint 6-engine counterfactual universes** (`1.47%` / 44 survivors).
+- [x] **Compounding deliverable:** `src/habitability.py`, `experiments/exp08_counterfactual_habitability.py`, `results/exp08_counterfactual_habitability/` (5 publication figures + `scorecard.json` audited within `0.704%` of `CAMB` across $4$ orders of magnitude in $\Lambda$, plus 4-pronged Red-Team Battery).
+
+---
+
+# Horizon III — Precision Multi-Messenger & Fundamental Frontiers *(NEW EXPANSION)*
+
+## Phase 9 — Full-Sky CMB $C_\ell^{TT,TE,EE}$ & Exact Late-DE Joint MCMC *(NEXT FRONTIER)*
+- [ ] Upgrade from compressed Planck distance priors to direct `CAMB` Boltzmann CMB angular power spectra ($C_\ell^{TT,TE,EE}$, CMB lensing $C_\ell^{\phi\phi}$) coupled to `DESI DR2 + Pantheon+ / DES-SN5YR` to test whether Cycle 5's empirical `SR_Best_1p` floor or `DS_Noon_Thawing` relieves late-ISW and $S_8$ anomalies simultaneously.
+
+## Phase 10 — Dark-Siren GW Standard Sirens, Multi-Messenger $H_0$ & Cosmic Lithium Microphysics
+- [ ] Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a $5\sigma$ multi-messenger $H_0$ + CCBH $\kappa(z)$ test, and couple `PRyMordial` + `pynucastro` radiative capture to explicitly solve counterfactual stellar $^{7}\mathrm{Li}$ burning and liquid-water H-bond clusters ($\mathrm{(H_2O)}_n$ `X2C`).
+
 
