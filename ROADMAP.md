@@ -1,5 +1,14 @@
 # Cosmic Engine — Compounding Research Roadmap
 
+> **ACTIVE PRIORITY DIRECTIVE (Locked in by User on Dec 14, 2026 — SUPERSEDES PREVIOUS DARK-ENERGY/CCBH QUEUE):**
+> Read **[`MISSION_SPINE.md`](./MISSION_SPINE.md)** first and operate strictly under its **North Star**, **6-Stage Linear Spine**, and **Guardrails**:
+> - **North Star:** Understand how the math behaves as we rewind the universe to $t = 0$, why the Big Bang singularity happens, and what real physics says could be "before" the Big Bang.
+> - **Active Stage:** Start with **Stage 1 — Rewinding the Clock** (unless already checked off in `MISSION_SPINE.md`).
+> - **No Jargon Without a Toy:** Deliver verified Python physics code + a self-contained interactive HTML simulator ("toy") + a clear plain-English explanation + a 3-bullet "What Clicked" summary.
+> - **Three Steering Buttons Only:** End every briefing with **Next**, **Zoom In**, or **Side Quest** (never open-ended questions).
+
+---
+
 Our rule: **Every run must compound.** No run repeats yesterday's work. Every cycle adds either (a) a new independent dataset, (b) a sharper mathematical model, (c) a brutal skepticism / null test that tries to break our best result, or (d) an automated discovery engine that explores model space faster than humans can.
 
 ---
