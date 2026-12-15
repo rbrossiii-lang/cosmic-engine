@@ -1,0 +1,3 @@
+{
+  "install": "bash scripts/setup_physics_stack.sh && ([ -f data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov ] && [ -f data/des_sn5yr/STAT+SYS.npz ] || bash scripts/fetch_data.sh)"
+}
