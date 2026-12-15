@@ -72,12 +72,21 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
 
 ---
 
-# Horizon III — Precision Multi-Messenger & Fundamental Frontiers *(NEW EXPANSION)*
+# Horizon III — The Cross-Domain Unification Frontier *(USER NORTH STAR)*
 
-## Phase 9 — Full-Sky CMB $C_\ell^{TT,TE,EE}$ & Exact Late-DE Joint MCMC *(NEXT FRONTIER)*
+> **Core Thesis (Why This Lab Exists):** Modern science is siloed — quantum chemists rarely talk to cosmologists, nuclear astrophysicists rarely couple their code to galaxy surveys, and gravitational-wave astronomers rarely test vacuum-energy models against atomic physics. Our mission in Horizon III is to hunt for **undiscovered leaps of insight at the bridges *between* quantum physics, chemistry, nuclear physics, astronomy, and cosmology** — using real public telescope & laboratory datasets plus our unified 6-engine physics stack.
+
+## Phase 9 — The Quantum-to-Cosmos Fine-Structure Bridge ($\alpha_{\rm em}$, $\mu = m_p/m_e$ Across 13.8 Billion Years) *(NEXT FRONTIER)*
+- [ ] **Cross-Domain Bridge (Quantum Chemistry $\times$ Quasar Astronomy $\times$ BBN Nuclear Physics $\times$ CMB Cosmology):** Can a subtle drift in fundamental quantum constants ($\Delta\alpha/\alpha$, $\Delta\mu/\mu$) driven by a rolling dark-energy scalar field (like our Cycle 4–5 `DS_Noon_Thawing` / `SR_Best_1p`) simultaneously explain late-time dark energy AND leave a testable fingerprint in **real high-redshift quasar atomic/molecular absorption spectra (Webb/King/Murphy VLT+Keck $\Delta\alpha/\alpha$ & $\mathrm{H}_2$ $\Delta\mu/\mu$)**, **atomic-clock lab bounds**, **63-net `PRyMordial` BBN**, **`CAMB` recombination**, and **ab initio `PySCF X2C` molecular spectra**?
+
+## Phase 10 — Full-Sky CMB $C_\ell^{TT,TE,EE}$ & Exact Late-DE Joint MCMC
 - [ ] Upgrade from compressed Planck distance priors to direct `CAMB` Boltzmann CMB angular power spectra ($C_\ell^{TT,TE,EE}$, CMB lensing $C_\ell^{\phi\phi}$) coupled to `DESI DR2 + Pantheon+ / DES-SN5YR` to test whether Cycle 5's empirical `SR_Best_1p` floor or `DS_Noon_Thawing` relieves late-ISW and $S_8$ anomalies simultaneously.
 
-## Phase 10 — Dark-Siren GW Standard Sirens, Multi-Messenger $H_0$ & Cosmic Lithium Microphysics
-- [ ] Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a $5\sigma$ multi-messenger $H_0$ + CCBH $\kappa(z)$ test, and couple `PRyMordial` + `pynucastro` radiative capture to explicitly solve counterfactual stellar $^{7}\mathrm{Li}$ burning and liquid-water H-bond clusters ($\mathrm{(H_2O)}_n$ `X2C`).
+## Phase 11 — Prebiotic Quantum Astrochemistry, Stellar $^{7}\mathrm{Li}$ Burning & GW Standard Sirens
+- [ ] **Cross-Domain Bridge (Quantum Chemistry $\times$ Star Formation $\times$ Nuclear Physics $\times$ Gravitational Waves):**
+  - Couple `PySCF X2C` + `ASE` to compute ab initio **liquid-water hydrogen-bond clusters** ($(\mathrm{H}_2\mathrm{O})_n$) and **interstellar prebiotic reaction barriers** ($\mathrm{CO} + \mathrm{H}_2 \to \mathrm{H}_2\mathrm{CO} / \mathrm{CH}_3\mathrm{OH}$, $\mathrm{HCN}$, glycine precursors) under cosmic-ray & varying-constant environments.
+  - Couple `PRyMordial` + `pynucastro` stellar mixing to attack the **$10.8\sigma$ Cosmic Lithium Problem** at the bridge between Big Bang nuclear physics and stellar astrophysics.
+  - Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a multi-messenger $H_0$ + CCBH $\kappa(z)$ test.
+
 
 
