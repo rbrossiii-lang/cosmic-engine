@@ -249,3 +249,39 @@ A chronological record of every autonomous research cycle. Each entry records: *
 
 ### Publication Figures (`results/exp10_rewinding_the_clock/`)
 - [`fig1_rewinding_cosmic_clock.png`](results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png) · [`fig2_fingertip_myth_and_horizons.png`](results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png) · [`fig3_recipe_age_crisis_and_real_data.png`](results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png) · [`fig4_redteam_gstar_and_singularity_preview.png`](results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png)
+
+
+---
+
+## Cycle 10 — 2026-12-15 (Cosmic Origin Mission Spine — Stage 2: Hitting the Singularity Wall)
+**Experiment:** [`experiments/exp11_singularity_wall.py`](experiments/exp11_singularity_wall.py) · **Solver:** [`src/singularity_wall.py`](src/singularity_wall.py) · **Interactive Simulator:** [`docs/toys/stage2_singularity_wall.html`](docs/toys/stage2_singularity_wall.html) ([Live Online Lab](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)) · **Scorecard & Plots:** [`results/exp11_singularity_wall/`](results/exp11_singularity_wall/)  
+**Mission Question:** *What exact physical quantities blow up to infinity as $t \to 0$, and why does quantum mechanics step in at the Planck wall ($t \approx 10^{-43}\text{ s}$) to say a literal zero-volume point cannot happen?*
+
+### Part A — Exact Spacetime Curvature Blow-Up, `SymPy` Proof & Raychaudhuri Theorem
+- **From-Scratch Symbolic & Numerical Tensor Verification:** `verify_flrw_curvature_identities_sympy()` derived the Christoffel, Riemann, Ricci, and Kretschmann invariants from the curved FLRW line element, proving `sympy_R_formula_residual = 0`, `sympy_Ric2_formula_residual = 0`, `sympy_K_formula_residual = 0`, and exact isotropic Weyl `C^2 = 0`. Numerical finite-difference `K(t)` matches exact analytic formula to **`0.0065%`** median error.
+- **The Ricci Trace Surprise vs. Kretschmann $K \propto t^{-4}$:** Today's Kretschmann curvature is `K = 4.311e-104 m^-4` (`2.94e-243 K_P`). Rewinding to `t = 5.966e-44 s` (`1.107 t_P`) blasts $K$ up by **243 orders of magnitude** to `1.000 K_P` (`1.465e139 m^-4`). Meanwhile, pure radiation makes the Ricci trace scalar $|R|/\sqrt{K}$ nearly cancel (`min = 1.88e-5`) except for Standard-Model massive-particle trace bumps (`0.078` at $e^\pm$ annihilation and `0.437` at the `156 MeV` QCD crossover).
+- **Hawking's Raychaudhuri Focusing & Tidal Shredding Ladder:** Strong Energy Condition $(1 + 3 w_{\rm eff}) < 0$ holds ONLY during the last `~6 Gyr` of Dark Energy (`sec = -0.005` at $z=0.62$); rewinding earlier locks `1 + 3w >= +1.0` up to `+2.0`, forcing `t <= 1/H(t)` (`t / t_max = 0.500` in radiation) and guaranteeing finite-time geodesic collapse. Pure gravitational tidal gradient $|q| H^2$ rips apart Earth (`574 s`), a `1.7 m` human/spacecraft at `65.9 ms` (`3.89e10 K`), Hydrogen atoms at `1.80e-14 s` (`4.19e16 K`), Protons at `5.92e-24 s` (`2.31e21 K`), and Planck spacetime cells at `2.70e-44 s` — though thermal heat melts matter (`3000 K`, `10^10 K`, `156 MeV`) long before pure tidal forces tear it.
+
+### Part B — Three Quantum Mechanics Walls & Real Telescope Inflation Shield (`data/inflation/`)
+- **9 Exact Quantum-Gravity Breakdown Thresholds (`Planck18_LCDM`):**
+  1. `Dvali 107-Species Curvature Wall` ($\sqrt{g_*}\,\ell_P = r_{\rm curv}$): **`t = 6.165e-43 s`** (`11.43 t_P`, `T = 6.16e17 GeV`, `2,370 bits`).
+  2. `Dvali 107-Species Temp Wall`: `t = 1.678e-43 s` (`3.11 t_P`, `T = 1.18e18 GeV`, `175.6 bits`).
+  3. `Kretschmann Curvature Wall` ($r_{\rm curv} = \ell_P$): **`t = 5.966e-44 s`** (`1.107 t_P`, `T = 1.98e18 GeV`, `R_obs = 17.23 μm`, `22.20 bits`).
+  4. `Heisenberg-Horizon Clash` ($\lambda_C(M_H) = R_H = \sqrt{2}\,\ell_P$): **`t = 3.812e-44 s`** (`0.707 t_P`, `T = 2.48e18 GeV`, `K = 6.00 K_P`, **`9.06 bits`**).
+  5. `Hubble Rate Wall` ($H = 1/t_P$): `t = 2.696e-44 s` (`0.500 t_P`, `4.53 bits`).
+  6. `Single-Photon Black Hole Collapse` ($r_s(E_{\rm th}) = \lambda_{\rm th}$): `t = 2.293e-44 s` (`0.425 t_P`, `3.28 bits`).
+  7. `Holographic 1-Bit Ceiling` ($N_{\rm bits} = 1.00$): **`t = 1.266e-44 s`** (`0.235 t_P`, `T = 4.30e18 GeV`).
+  8. `Planck Density Wall` ($\rho = \rho_P$): `t = 9.313e-45 s` (`0.173 t_P`, `6.81 μm`, `0.54 bits`).
+  9. `Planck Temperature Wall` ($T = T_P$): `t = 1.572e-45 s` (`0.029 t_P`, `1.22e19 GeV`, `0.02 bits`).
+- **Real Telescope Inflation Shield (`BK18 + Planck18 + ACT DR6 + SPT-3G + DESI DR2`):** `SPA_BK18_DESI2` ($r_{95} = 0.0349$; `SPA_BK18 = 0.0336`, `Planck18_BK18 = 0.0337`, `P_ACT_LB_BK18 = 0.0383`) caps maximum pre-radiation Hubble scale at **`H_inf <= 4.631e13 GeV`** (`V^(1/4) <= 1.398e16 GeV`, `T_re <= 5.74e15 GeV`, **`K <= 4.97e-21 K_P`**), forcing classical thermal radiation to terminate at **`t_shield >= 7.107e-39 s`** (**`131,821×` earlier in time and `2.01e20×` lower in curvature** than the Planck Wall!).
+
+### Part C — Dialing $\hbar \to 0$ & Stage 3–5 Singularity Escape Previews
+- Sweeping $\hbar / \hbar_0$ from `1e4` down to `1e-8` shifts the Heisenberg collision cleanly as $t_{\rm Heis} \propto \sqrt{\hbar}$ (`3.81e-42 s -> 3.81e-48 s`) and $K_{\rm wall} \propto \hbar^{-2}$ (`1.47e131 -> 1.47e155 m^-4`), while setting $\hbar = 0$ removes the wall completely (`K, rho -> infinity`).
+- **Escape Previews:** Exact Stage 4 LQC analytical radiation bounce (`rho_c = 0.41 rho_P`, `t_B = 1.45e-44 s`) caps density smoothly at `0.41 rho_P` and Kretschmann curvature at finite `K_max = 566.3 K_P`, while Stage 3/5 inflation/No-Boundary holds `K_cap = 4.97e-21 K_P`.
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (Coordinate Mirage Check):** Transforming cosmic time $t \to e$-folds $N = \ln a$ stretches the start to $N \to -\infty$, yet at $a = 10^{-33}$ ($N = -75.99$) proper clock back from today converges to a finite `13.797170 Gyr` and coordinate-invariant $K$ still explodes to `5.87e+12 K_P` — proving $t=0$ is a genuine curvature singularity, unlike a black-hole horizon.
+2. **D2 (Classical Curvature Bounce & DE Escape Check):** Even at real `DESI2 + Planck + CC + Pantheon+`'s `95% CL` closed curvature limit ($\Omega_k = -0.0010$), curvature energy at the Planck Wall is **`5.50e-64`** of radiation energy — **`63.3` orders of magnitude too weak** to bounce classically. Meanwhile Cycle 5 dynamical DE (`SR_Best_1p`) shifts `t_K` by `+0.0000%`.
+3. **D3 (Real-Data `emcee` MCMC + `SPA_BK18_DESI2` Posterior Propagation):** Joint `DESI2 + Planck + CC + PP` posterior (`logZ = -728.37 ± 0.04`) pins observable wall size to **`R_obs(K_wall) = 17.267 [17.243, 17.287] μm`** (`t_K = 5.967e-44 s`, `t_Heis = 3.813e-44 s`), while integrating real marginalized `SPA_BK18_DESI2` gives `H_inf = 3.04e13 GeV` median (`95% <= 4.60e13 GeV`, `t_shield >= 7.15e-39 s`).
+4. **D4 (QG Cutoff & Constant-$g_*$ Sensitivity):** Compares Planck `1.0 M_P` (`5.97e-44 s`), Heisenberg (`3.81e-44 s`), Dvali `107`-species (`6.17e-43 s`), naive constant-$g_*$ (`9.31e-45 s`, overpredicting `T` to `1.19e19 GeV`), and Real `BK18` Shield (`7.11e-39 s`).
+- **Next 100x Leap (Cycle 11 — Stage 3):** **Theory A: Hawking's "No-Boundary" (Time Without a Beginning)** — build an exact Wick-rotated Euclidean-to-Lorentzian minisuperspace solver (`t -> -i tau`), compute the Hartle-Hawking instanton action & no-boundary wavefunction $|\Psi(a,\phi)|^2$, and deliver an interactive Euclidean South-Pole vs. singular cone geometry explorer!
