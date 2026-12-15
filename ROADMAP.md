@@ -3,7 +3,7 @@
 > **ACTIVE PRIORITY DIRECTIVE (Locked in by User on Dec 14, 2026 — SUPERSEDES PREVIOUS DARK-ENERGY/CCBH QUEUE):**
 > Read **[`MISSION_SPINE.md`](./MISSION_SPINE.md)** first and operate strictly under its **North Star**, **6-Stage Linear Spine**, and **Guardrails**:
 > - **North Star:** Understand how the math behaves as we rewind the universe to $t = 0$, why the Big Bang singularity happens, and what real physics says could be "before" the Big Bang.
-> - **Active Stage:** Start with **Stage 1 — Rewinding the Clock** (unless already checked off in `MISSION_SPINE.md`).
+> - **Active Stage:** **Stage 1 — Rewinding the Clock** ✅ COMPLETED in `exp10` (`src/clock_rewind.py` + `docs/toys/stage1_rewinding_clock.html`); next active stage is **Stage 2 — Hitting the Singularity Wall** (check `MISSION_SPINE.md`).
 > - **No Jargon Without a Toy:** Deliver verified Python physics code + a self-contained interactive HTML simulator ("toy") + a clear plain-English explanation + a 3-bullet "What Clicked" summary.
 > - **Three Steering Buttons Only:** End every briefing with **Next**, **Zoom In**, or **Side Quest** (never open-ended questions).
 
@@ -101,6 +101,12 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
   - Couple `PySCF X2C` + `ASE` to compute ab initio **liquid-water hydrogen-bond clusters** ($(\mathrm{H}_2\mathrm{O})_n$) and **interstellar prebiotic reaction barriers** ($\mathrm{CO} + \mathrm{H}_2 \to \mathrm{H}_2\mathrm{CO} / \mathrm{CH}_3\mathrm{OH}$, $\mathrm{HCN}$, glycine precursors) under cosmic-ray & varying-constant environments.
   - Couple `PRyMordial` + `pynucastro` stellar mixing to attack the **$10.8\sigma$ Cosmic Lithium Problem** at the bridge between Big Bang nuclear physics and stellar astrophysics.
   - Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a multi-messenger $H_0$ + CCBH $\kappa(z)$ test.
+
+---
+
+## Cosmic Origin Mission Spine Milestones *(Active Track — [`MISSION_SPINE.md`](./MISSION_SPINE.md))*
+- [x] **Stage 1 — Rewinding the Clock (`exp10_rewinding_the_clock.py` ✅ COMPLETED 2026-12-15):** Built [`src/clock_rewind.py`](src/clock_rewind.py) + interactive simulator ([`docs/toys/stage1_rewinding_clock.html`](docs/toys/stage1_rewinding_clock.html)). Matches `CAMB` (`t0 = 13.7972 Gyr`, `+0.0023%`; `chi_obs = 46.162 Gly`, `0.00014%`) and `PRyMordial` BBN `T(t)` (`<= 0.234%`); `DESI2 + Planck + CC + PP` yields **`t0 = 13.751 (+0.016/-0.014) Gyr`** while No-DE kills old stars (`EdS = 9.68 Gyr`, `Open = 11.67 Gyr`, even zero-CMB `chi2 = 1600.6 vs 26.9`); and `1 cm` fingertip holds **`5.70e80`** causal patches (`Vol >= 4,390x` obs sphere).
+- [ ] **Stage 2 — Hitting the Singularity Wall *(NEXT ACTIVE RUN)*:** Quantify which curvature invariants, temperatures, and quantum wavelength scales blow up at the Planck Wall (`t = 9.33e-45 s`, `R_obs = 6.81 μm`).
 
 
 

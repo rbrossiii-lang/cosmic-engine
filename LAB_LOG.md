@@ -200,3 +200,52 @@ A chronological record of every autonomous research cycle. Each entry records: *
 2. **D2 (Quasar "Australian Dipole" & LOQO Jackknife):** Legacy `Keck/HIRES` (`-5.70 ± 1.10 ppm`) vs. `VLT/UVES` (`+2.08 ± 1.24 ppm`) exhibits a **`4.69σ`** calibration split that collapses upon `±4 ppm` distortion marginalization (`-1.85 ± 2.95 ppm`); Modern Dedicated `ESPRESSO/UVES` (11 sightlines) is completely null at **`-0.29 ± 0.57 ppm`** (`χ² = 11.50/10 dof`, max LOQO shift `1.63σ`).
 3. **D3 (Oklo QCD–EM Blindness Pole):** Flambaum–Wiringa $(k_\alpha, k_q)$ physics creates a complete blindness pole at $S - R = +0.11$ where Oklo's `4.08e-8` bound blows up past `>1e-4`, proving why `Clean_EM_Only` (Clocks + ESPRESSO + CMB) must be the headline anchor.
 4. **D4 (`200` Synthetic Null-Universe Injections):** Clean $\Lambda$CDM nulls give median $\Delta\ln Z = -0.12$, `FP(>2.5) = 1.5%`, and real modern quasar obs `+0.73` (`p = 0.125`), whereas injecting unmodeled `±3.5 ppm` legacy distortion explodes false positives to **`69.0%`**!
+
+---
+
+## Cycle 9 — 2026-12-15 (Cosmic Origin Mission Spine — Stage 1: Rewinding the Clock)
+**Experiment:** [`experiments/exp10_rewinding_the_clock.py`](experiments/exp10_rewinding_the_clock.py) · **Solver:** [`src/clock_rewind.py`](src/clock_rewind.py) · **Interactive Simulator:** [`docs/toys/stage1_rewinding_clock.html`](docs/toys/stage1_rewinding_clock.html) · **Scorecard & Plots:** [`results/exp10_rewinding_the_clock/`](results/exp10_rewinding_the_clock/)  
+**Mission Question:** *How does the actual Friedmann equation rewind cosmic time from today (`13.80 Gyr`) toward `t = 0` (`t_Pl ~ 5.39e-44 s`), and why does the "entire universe squeezed into a fingertip" picture break down?*
+
+### Part A — Full Thermal Standard-Model Rewind Engine & `CAMB` / `PRyMordial` Audit
+- Built [`src/clock_rewind.py`](src/clock_rewind.py) integrating the full FLRW Friedmann equation across `a = 10^-32 -> 1.0` with physical photon-neutrino freeze-out (`N_eff = 3.044`), Fermi-Dirac / Bose-Einstein thermal degrees of freedom `g_*(T)` & entropy `g_*s(T)` (`3.38 -> 106.75` from `e+-`, muon/pion, QCD crossover at `156 MeV`, EW `W/Z/H/t`), plus late-time dark energy.
+- **Independent External Engine Validation (`Planck18_LCDM`):**
+  - Cosmic age today: `t0_ours = 13.797171 Gyr` vs `CAMB = 13.796857 Gyr` (**`+0.0023%`** difference).
+  - Observable particle horizon radius: `chi_obs = 14153.279 Mpc (46.162 Gly)` vs `CAMB = 14153.259 Mpc` (**`0.00014%`** difference).
+  - Across `z <= 10^6`: max `CAMB` error is **`0.0023%`** in $t(a)$ and **`0.00021%`** in $H(a)$; matter-radiation equality `z_eq = 3391.4` (`CAMB: 3402.9`, `t_eq = 51,270 yr`); dark-energy acceleration takeover (`q = 0`) at `z_acc = 0.624` (`t_acc = 7.74 Gyr`).
+  - `PRyMordial` BBN nuclear epoch check (`t = 0.007 s .. 1,000 s`): `T(t)` matches `PRyMordial` across the entire `e+-` annihilation transition within **`0.234%`**.
+- **Exact Expansion Regimes (`d ln a / d ln t`) & Expansion Speed Paradox (`da/dt`):**
+  - Era power laws match analytic limits: Radiation (`1 s`) = **`0.5008`** (`a ~ t^{1/2}`), Matter (`0.1 Gyr`) = **`0.6619`** (`a ~ t^{2/3}`), Today (`DE takeoff`) = **`0.9505`**.
+  - `da/dt` speeds (`s^-1`): Planck Wall `3.478e11`, BBN (`1 s`) `9.800e-11`, Recombination (`372 kyr`) `4.642e-17`, bottoming out around `z_acc = 0.624` before climbing back to **`2.183e-18`** today!
+
+### Part B — Real-Data Clock Anchor & Cosmic Age-Crisis Showdown (`DESI DR2 + 32 CC + Pantheon+ + Planck`)
+- **Real Multi-Probe Flat $\Lambda$CDM MCMC Posterior:** **`t0 = 13.751 (-0.014/+0.016) Gyr`**, `z_acc = 0.663 [0.651, 0.675]`, observable horizon **`46.25 Gly`**, `chi2_min = 1435.704`, `logZ = -728.34 ± 0.035`.
+- **7-Universe Age-Crisis Comparison vs. Oldest Milky Way Stars (`~13.5 Gyr`):**
+  - `DESI2_Planck_PP_LCDM`: `t0 = 13.754 Gyr`, `BAO+CC chi2 = 26.90`, `Total chi2 = 1437.95` (**`+0.25 Gyr`** margin — PASS).
+  - `Planck18_LCDM`: `t0 = 13.797 Gyr`, `BAO+CC chi2 = 45.22`, `Total chi2 = 1459.53` (**`+0.30 Gyr`** margin — PASS).
+  - `SR_Best_1p_DE` (Cycle 5/6 symbolic DE): `t0 = 13.714 Gyr`, `BAO+CC chi2 = 24.32`, `Total chi2 = 1430.45` (**`+0.21 Gyr`** margin — PASS).
+  - `SH0ES_HighH0` (`H0 = 73.04`, fixed `Omega_m h^2`): `t0 = 13.311 Gyr`, `Total chi2 = 4515.48` (**`-0.19 Gyr`** — SQUEEZE!).
+  - `SH0ES_PlanckOm` (`H0 = 73.04`, fixed `Omega_m`): `t0 = 12.727 Gyr`, `Total chi2 = 10163.43` (**`-0.77 Gyr`** — AGE CRISIS!).
+  - `Open_NoDE` (`Omega_L = 0, Omega_k > 0`): `t0 = 11.665 Gyr`, `BAO+CC chi2 = 2345.71`, `Total chi2 = 9,269,625.76` (**`-1.84 Gyr`** — CRUSHED!).
+  - `EdS_MatterOnly` (`Omega_m = 1, Omega_L = 0`): `t0 = 9.677 Gyr`, `BAO+CC chi2 = 1600.57`, `Total chi2 = 209,782.80` (**`-3.82 Gyr`** — YOUNGER THAN OLDEST STARS!).
+
+### Part C — Demolishing the "Fingertip Explosion" Myth (`Planck18_LCDM` Milestones)
+- `Today (13.80 Gyr)`: `R_obs = 4.37e26 m (46.16 Gly)` = `1.00` causal patch (`R_p = 4.37e26 m`).
+- `Recombination (372 kyr)`: `R_obs = 4.00e23 m`, `R_p = 7.93e21 m`, `N_causal = 1.28e5`.
+- `Matter-Rad Equality (51.3 kyr)`: `R_obs = 1.29e23 m`, `R_p = 1.03e21 m`, `N_causal = 1.96e6`.
+- `BBN (1.00 s)`: `R_obs = 8.55e16 m`, `R_p = 6.01e8 m`, `N_causal = 2.87e24`.
+- `QCD Transition (156 MeV, 1.69e-5 s)`: `R_obs = 3.07e14 m`, `R_p = 1.03e4 m`, `N_causal = 2.63e31`.
+- `Electroweak (100 GeV, 2.40e-11 s)`: `R_obs = 3.47e11 m`, `R_p = 1.44e-2 m`, `N_causal = 1.39e40`.
+- `Basketball (12 cm, 2.90e-36 s)`: `R_obs = 0.12 m`, `R_p = 1.74e-27 m`, `N_causal = 3.29e77`.
+- `Fingertip (1 cm, 2.01e-38 s)`: `R_obs = 0.01 m`, `R_p = 1.21e-29 m`, **`N_causal = 5.70e80`** disconnected causal patches (`T = 3.41e15 GeV` — GUT/Inflation horizon!).
+- `Planck Temperature Wall (T = T_Planck, 1.58e-45 s)`: `R_obs = 2.81e-6 m (2.81 μm)`, `R_p = 9.50e-37 m`, `N_causal = 2.58e91`.
+- `Planck Density Wall (rho = rho_Planck, 9.33e-45 s)`: `R_obs = 6.81e-6 m (6.81 μm = 4.22e29 l_Planck)`, `R_p = 5.59e-36 m`, `N_causal = 1.81e90`.
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (Naive Constant-$g_*$ Formula Check):** Holding today's `g_* = 3.38` constant back to `a = 10^-29` overpredicts temperature by **`3.004×`** (`T_naive / T_exact`) and radiation energy density by **`2.581×`**.
+2. **D2 (Closed Curvature Minimum Whole-Universe Size):** Scanning `Omega_k` directly against `DESI DR2 + Planck18 + CC + Pantheon+` yields flat `chi2 = 1434.78` (min `1430.65` at `Omega_k = +0.003`), bounding closed curvature at `95% CL` to **`Omega_k >= -0.0010`**. Even if closed, the whole universe's circumference is **`>= 30.7×`** our observable diameter and its total volume is **`>= 4,390×`** our observable sphere — killing any "finite ball in empty space" picture!
+3. **D3 (Zero-CMB, Zero-SN Clock+BAO Jackknife):** Stripping ALL CMB and supernova data leaves pure `DESI2 + 32 Cosmic Chronometers`: `SR_Best_1p` (`24.32`), `DESI2_LCDM` (`26.90`), `Planck18_LCDM` (`45.22`) still obliterate `EdS_MatterOnly` (`1600.57`) and `Open_NoDE` (`2345.71`) — proving cosmic acceleration and the 13.8 Gyr clock directly from galaxy rulers + old-galaxy clocks alone.
+4. **D4 (Cycle 5 `SR_Best_1p` vs. $\Lambda$CDM Early-Clock Invariance):** Replacing $\Lambda$ with our best evolving dark energy law (`SR_Best_1p`) shifts recombination time ($z = 1090$) by only **`-0.46%`** and today's age by only **`-0.29%`**, proving early-universe thermodynamics and Stage 1 rewind milestones are airtight against late-time dark-energy uncertainty.
+
+### Publication Figures (`results/exp10_rewinding_the_clock/`)
+- [`fig1_rewinding_cosmic_clock.png`](results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png) · [`fig2_fingertip_myth_and_horizons.png`](results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png) · [`fig3_recipe_age_crisis_and_real_data.png`](results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png) · [`fig4_redteam_gstar_and_singularity_preview.png`](results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png)

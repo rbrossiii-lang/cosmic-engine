@@ -271,3 +271,43 @@ Two classic traps nearly fooled astrophysicists hunting for changing constants �
 What if $\alpha_{\rm em}$ and the electron mass $m_e$ were slightly different in the **early universe** (before settling to their valley floor today)?
 - **At 380,000 Years (CMB Recombination, $z = 1090$):** Slightly shifting $\alpha$ and $m_e$ along our exact Peebles+`CAMB` **zero-Silk-distortion ridge** ($\delta\alpha = +4.46\%, \delta m_e = -4.38\%$) lets hydrogen atoms form slightly earlier, shrinking the cosmic sound-wave ruler $r_d$ without blurring the CMB's small-scale ripples. When paired with `SH0ES`, this pulls the Hubble constant from **`67.05` right up to `70.96 ± 0.77 km/s/Mpc`** ($\Delta\chi^2 = -25.72$, **$\Delta\ln Z = +8.71$, `6,063:1`**) — though without `SH0ES`, `Planck + DESI2 + Pantheon+` alone shows zero preference (`-1.87 lnZ`).
 - **At 3 Minutes (Big Bang Nucleosynthesis, $z = 10^9$):** Adding physical electromagnetic proton-neutron mass splitting and Gamow Coulomb barriers to `PRyMordial` shows that a `-2.1%` shift in $\alpha$ lands right on `EMPRESS+22`'s low Helium-4 (`Yp = 0.2375` vs `0.2370`), but pulls Deuterium too low (`2.25e-5` vs `Cooke+18 2.53e-5`). Likewise, neither pure-EM nor GUT shifts can break the **`10.8σ` Cosmic Lithium-7 Wall** (best viable: `9.56σ`) without breaking Deuterium!
+
+---
+
+## Section 34 — Rewinding the Cosmic Clock: The Rising Raisin-Bread Loaf & The Speed Paradox *(Cycle 9 — Stage 1)*
+
+Play this Stage in our **[Interactive Cosmic Clock Simulator](docs/toys/stage1_rewinding_clock.html)**!
+
+Most people picture the Big Bang like a stick of dynamite exploding *into* empty darkness. Einstein's **Friedmann equation** says the opposite: **space itself is a stretchy rubber grid**, and galaxies sit anchored like raisins inside rising bread dough.
+
+To describe the whole cosmos at once, cosmologists define one master dial: the **scale factor $a(t)$**, set to $a = 1.000$ today (at `t_0 = 13.75–13.80 Gyr`).
+- Cut $a$ in half ($a = 0.5$), and *every* unglued distance between distant galaxies shrinks in half.
+- Shrink $a$ to $1/1090$ (`z = 1089`), and you're at `t = 372,000 yr` when the universe cooled to `~3,000 K` and released the baby-photo CMB light.
+- Shrink $a$ down to `2.3e-10` (`t = 1 s`), and hydrogen/helium nuclei are cooking in the First Three Minutes (`BBN`).
+
+### The Interest Rate ($H$) vs. The Actual Speed ($\dot{a}$)
+Why do people get confused when astrophysicists say expansion "slowed down and then sped back up"? Because there are **two** different clocks:
+1. **$H(t) = \dot{a}/a$ (The Hubble "Interest Rate"):** How many percent per second any ruler stretches. Because empty dark energy has constant density while matter dilutes as $a^{-3}$, $H(t)$ goes **down** over time toward a constant floor — like an interest rate settling at 5% forever.
+2. **$\dot{a}(t) = da/dt$ (The True Stretching Speed):** Just like a bank account compounding at a steady interest rate grows *faster and faster* in dollars per second, $\dot{a}$ slowed down under gravity's braking for the first **7.7 billion years** (`t_acc = 7.74 Gyr` in `Planck18`; `z_acc = 0.663` in real `DESI2+Planck+CC+Pantheon+` data) — and then **flipped upward** once Dark Energy took over! Today $\dot{a} = 2.183\times 10^{-18}\text{ s}^{-1}$ is accelerating again, whereas rewinding backward hits $\dot{a} = 9.80\times 10^{-11}\text{ s}^{-1}$ at 1 second and `3.48e11 s^-1` at the Planck Wall!
+
+---
+
+## Section 35 — Killing the "Fingertip Explosion" Myth: Infinite Grid vs. Observable Bubble *(Cycle 9 — Stage 1)*
+
+"Wait — didn't scientists say the *entire* universe used to fit inside the tip of your finger?"
+
+Half right — and that missing distinction between **Observable Universe** and **Whole Universe** explains almost every Big Bang paradox:
+- **Our Observable Bubble (`R_obs = 46.16 Gly` today):** This is simply how far light has had time to travel to *our* eyes since $t = 0$, stretched by cosmic expansion (`14,153 Mpc`, matching `CAMB` to `0.00014%`). When we rewind $a(t)$ back to `t = 2.01e-38 s` (temperature `3.41e15 GeV`), everything inside *our* `46.16 Gly` sphere fits inside **`1 cm` — one fingertip!** And back at the Planck Density Wall (`t = 9.33e-45 s`), that same observable region is **`6.81 μm` (`4.22e29` Planck lengths) wide** — tiny compared to an apple, yet still vastly bigger than a subatomic proton!
+- **Why It Wasn't All Talking Together:** Meanwhile, a light signal since $t = 0$ can only travel out to the **causal horizon radius $R_p(t)$**. Inside that `1 cm` fingertip (`2.01e-38 s`), $R_p$ is only `1.21e-29 m`, meaning our future observable universe is fractured into **`5.70 × 10^80`** disconnected, non-communicating patches! (That horizon puzzle is literally why Stage 3–4 Cosmic Inflation had to be invented!)
+- **How Big Is the *Whole* Cosmos Beyond Our Bubble?** Using real `DESI DR2 + Planck + CC + Pantheon+` geometry, even if the universe curves closed on itself like a giant 3-sphere ($95\%$ CL $|\Omega_k| \le 0.0010$), the whole closed cosmos must have a circumference at least **`30.7×` our observable diameter** and a total volume at least **`4,390×` larger than what we can ever see** — and in a flat cosmos, it was infinite even at $t = 10^{-44}\text{ s}$! You don't need an edge; you just stretch an infinite grid!
+
+---
+
+## Section 36 — The Cosmic Age Crisis & Why Old Stars Alone Demand Dark Energy *(Cycle 9 — Stage 1)*
+
+Think Dark Energy was only invented from faint exploding supernovae? Try running our cosmic clock backwards **without** it:
+- **Matter-Only Universe (`EdS`, $\Omega_m = 1, \Omega_\Lambda = 0$):** Gravity brakes expansion so hard in the past that rewinding to $a = 0$ hits empty zero in just **`9.68 billion years`** (`9.677 Gyr`)!
+- **Open Empty Universe ($\Omega_m = 0.315, \Omega_\Lambda = 0, \Omega_k = 0.685$):** Still hits $t = 0$ in only **`11.67 billion years`** (`11.665 Gyr`)!
+- **The Astrophysical Contradiction:** Our own Milky Way holds ancient metal-poor globular-cluster stars dated by radioactive decay and white-dwarf cooling to **`~13.5 billion years`**! If there were no Dark Energy, the cosmos would be **younger than its own stars**!
+
+Better yet, in our **Red-Team Zero-CMB / Zero-SN Jackknife (D3)** using ONLY `DESI DR2` galaxy rulers + `32` passive galaxy clocks (`Cosmic Chronometers`), those no-dark-energy universes explode to `chi^2 = 1600.57` and `2345.71` vs **`26.90`** (`DESI2 LCDM`) and **`24.32`** (`SR_Best_1p`), while our joint real-data MCMC pins the true age of the universe cleanly at **`13.751 (+0.016/-0.014) Gyr`**! And rewinding through early particle eras shows why particle physics matters too: ignoring the Standard Model's changing relativistic species `g_*(T) = 3.38 -> 106.75` overpredicts temperature at `a = 10^-29` by **`3.004×`**!

@@ -25,33 +25,39 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — **System Context Graph & Engine Map** tying all public datasets, native `src/` solvers, external engines (`PRyMordial`, `CAMB`, `Colossus`, `pynucastro`, `PySCF`/`ASE`), skills, and `exp01`–`exp08` together.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
 - `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, RSD $f\sigma_8(z)$ growth (`data/growth_rsd/`), **Planck/ACT/SPT-3G/BICEP-Keck BK18 inflation chains (`data/inflation/`)**, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — **Unified cross-scale orchestrator (`physics_bridge.py`)**, **5-scale varying-constants bridge (`varying_constants.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), **primordial inflation ODE / Mukhanov-Sasaki / PGW reheating / 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`)**, **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)`-calibrated perturbation growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp09`: [`exp09_quantum_to_cosmos_bridge.py`](experiments/exp09_quantum_to_cosmos_bridge.py) launches Horizon III Phase 9!).
+- `src/` — **Thermal FLRW clock-rewind engine (`clock_rewind.py`)**, Unified cross-scale orchestrator (`physics_bridge.py`), **5-scale varying-constants bridge (`varying_constants.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), primordial inflation & 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`), **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)` growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp10`: [`exp10_rewinding_the_clock.py`](experiments/exp10_rewinding_the_clock.py) completes **Stage 1** of `MISSION_SPINE.md`!).
+- `docs/` — Mobile-first Cosmic Origins learning PWA + interactive HTML simulators ([Stage 1 Rewinding the Clock Simulator](docs/toys/stage1_rewinding_clock.html) · [Live Pages App](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 8 — Horizon III Phase 9 Complete: The Quantum-to-Cosmos Fine-Structure Bridge)
+## Current Scoreboard (Cycle 9 — Cosmic Origin Mission Spine Stage 1: Rewinding the Clock)
 
-We bridged **5 physical scales across 13.8 billion years** — **Quantum Chemistry (`PySCF X2C` + 1D DVR/Mathieu)** $\times$ **Optical Atomic Clocks** $\times$ **MICROSCOPE Gravity** $\times$ **Quasar Spectroscopy (`ESPRESSO/VLT`, `Keck`)** $\times$ **CMB Recombination (Peebles ODE + `CAMB`)** $\times$ **BBN Nuclear Physics (`PRyMordial`)** — with zero hardcoded sensitivity lookup tables.
+We built a verified Standard-Model thermal FLRW clock-rewinding engine ([`src/clock_rewind.py`](src/clock_rewind.py)) + **[Interactive Stage 1 HTML Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)** ([repo copy](docs/toys/stage1_rewinding_clock.html)) and cross-checked every regime against `CAMB`, `PRyMordial`, and `DESI DR2 + Planck18 + CC + Pantheon+`.
 
-### 1. Five-Scale Cross-Domain Discovery Table (`results/exp09_quantum_to_cosmos_bridge/`)
+### 1. Cosmic Clock Rewind, "Fingertip Myth" & Real-Data Audit (`results/exp10_rewinding_the_clock/`)
 
-| Cross-Domain Bridge | Engines & Real Data Coupled | Key Quantitative Result | Scientific Verdict |
+| Regime / Test | Solver / Data Coupled | Key Quantitative Result | Core Insight |
 | :--- | :--- | :--- | :--- |
-| **Ab Initio Clocks & Tunneling** | `PySCF B3LYP + X2C` (`dzp-dkh`), 1D DVR (`NH3`) & Mathieu (`CH3OH`) | Clock $Z$-ladder `Be -> Hg` (`q = +17 -> +19,682 cm^-1`, `Hg 5d->6s K = -1.616`); `NH3` $K_\mu = -4.100$, `CH3OH` $K_\mu(12.2\text{ GHz}) = +32.38$ | **Novel `X2C` finding:** `NH3` has $K_\alpha^{\rm rel} = -0.0931$ vs `CH3OH` `-0.0020` (**`47×` cleaner!**) |
-| **Late-Time Rolling DE Pincer ($z=0\to 4$)** | `DESI2 + Planck + Pantheon+ + CC + Yb+ Clocks + ESPRESSO` (+ `MICROSCOPE`) | Optical clocks pin linear $|\zeta_\alpha| < 1.9\times 10^{-8}$ (`DS_Noon_Linear` `-0.19 lnZ`; `SR1`/`w0wa` `-10.4 lnZ`), while **`DS_Noon_Quadratic`** hits **`+5.40 lnZ` (`221:1`)** | Linear rolling-DE EM couplings crushed; **Damour–Polyakov quadratic attractor** survives clocks & WEP! |
-| **CMB Hubble Bridge ($z = 1090$)** | Peebles 3-level ODE (`+0.06%` vs `CAMB`) + `Planck + DESI2 + Pantheon+ + SH0ES` | `Early_FreeAlphaMe` ($\delta\alpha = +4.46\%, \delta m_e = -4.38\%$) pulls $H_0 = 67.05 \to \mathbf{70.96 \pm 0.77}$ (**$\Delta\chi^2 = -25.72, \Delta\ln Z = +8.71$**) | **6,063:1** with SH0ES along zero-Silk-distortion ridge; **null (`-1.87 lnZ`) without SH0ES**! |
-| **BBN `EMPRESS` & Li-7 Wall ($z = 10^9$)** | `PRyMordial` + physical $\Delta Q_{\rm EM}$, $\Delta B_d(R, S)$, & Gamow barriers | $\delta\alpha = -2.10\%$ hits `EMPRESS` $Y_p = 0.2375$ (at lower `D/H = 2.25e-5`); best viable Li-7 softens `10.8σ -> 9.56σ` | Neither pure-EM nor GUT breaks the $10.8\sigma$ Lithium wall without breaking `Cooke+18` `D/H` |
+| **Precision Engine Audit** | [`clock_rewind.py`](src/clock_rewind.py) vs `CAMB 2.0.5` & `PRyMordial` | `t0 = 13.7972` vs `13.7969 Gyr` (`+0.0023%`), `chi_obs = 46.162 Gly` (`0.00014%`), BBN `T(t)` `<= 0.234%` | `d ln a / d ln t`: `0.5008` (`Rad`), `0.6619` (`Matter`), `0.9505` (`Today`); `z_eq = 3391.4`, `z_acc = 0.624` (`7.74 Gyr`) |
+| **Real-Data Cosmic Age & Crisis** | `DESI DR2 [13] + CC [32] + Pantheon+ [1590] + Planck [3]` | `t0 = 13.751 (-0.014/+0.016) Gyr`, `z_acc = 0.663`; vs No-DE `Open = 11.665 Gyr`, `EdS = 9.677 Gyr` | Removing DE makes cosmos **younger than `13.5 Gyr` MW stars** (`EdS chi2 = 209,783`, `SH0ES_Om = 12.73 Gyr`) |
+| **Demolishing the "Fingertip"** | `Planck18_LCDM` from `t = 13.80 Gyr` to Planck Wall | `R_obs(t = 2.01e-38 s) = 1 cm` holds **`5.70e80`** disconnected causal patches; Planck Wall `6.81 μm` | Observable bubble (`46.16 Gly`) shrinks, **not** an explosion into empty space! |
+| **Red-Team (`D1–D4`)** | Constant-`g_*`, Curvature (`Omega_k`), Zero-CMB/SN (`DESI2+CC`), `SR_Best_1p` | Constant `g_*` misses `T` by **`3.004×`**; `Omega_k >= -0.0010` (`Vol >= 4,390×` obs); Zero-CMB `EdS = 1600.57` vs `26.90` | Even without CMB/SNe, old clocks + BAO prove acceleration; `SR_Best_1p` shifts `t_rec` by only `-0.46%` |
 
-### 2. 5-Pronged Adversarial Red-Team Battery & Visual Atlas (`results/exp09_quantum_to_cosmos_bridge/`)
-1. **D1 (`MICROSCOPE` WEP Kill-Switch):** Final $\eta(\mathrm{Ti,Pt}) = (-1.5 \pm 2.75)\times 10^{-15}$ caps linear $|\zeta_\alpha| < 2.50\times 10^{-6}$ (`< 0.88 ppm` quasar shift); `Yb+` clocks beat WEP above $1+w_0 > 7.35\times 10^{-6}$.
-2. **D2 (Quasar "Australian Dipole" & LOQO Jackknife):** Legacy `Keck/HIRES` (`-5.70 ± 1.10 ppm`) vs `VLT/UVES` (`+2.08 ± 1.24 ppm`) has a **`4.69σ`** split erased by `±4 ppm` distortion marginalization (`-1.85 ± 2.95 ppm`); Modern Dedicated `ESPRESSO/UVES` (11 sightlines) is null at **`-0.29 ± 0.57 ppm`** (`χ² = 11.50/10`, max LOQO `1.63σ`).
-3. **D3 (Oklo QCD–EM Blindness Pole):** Flambaum–Wiringa $(k_\alpha, k_q)$ creates a complete blindness pole at $S - R = +0.11$ (`4.08e-8` blows up to `> 1e-4`).
-4. **D4 (`200` Synthetic Null-Universe Injections):** Clean $\Lambda$CDM nulls yield median $\Delta\ln Z = -0.12$, `FP(>2.5) = 1.5%`, real modern obs `+0.73` (`p = 0.125`) — whereas unmodeled `±3.5 ppm` legacy distortions explode false positives to **`69.0%`**!
-5. **Plots:** [`fig1_quantum_chemistry_to_clocks_and_quasars.png`](results/exp09_quantum_to_cosmos_bridge/fig1_quantum_chemistry_to_clocks_and_quasars.png) · [`fig2_rolling_de_fine_structure_pincer.png`](results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png) · [`fig3_cmb_varying_constants_hubble_bridge.png`](results/exp09_quantum_to_cosmos_bridge/fig3_cmb_varying_constants_hubble_bridge.png) · [`fig4_bbn_empress_and_lithium_pareto.png`](results/exp09_quantum_to_cosmos_bridge/fig4_bbn_empress_and_lithium_pareto.png) · [`fig5_red_team_wep_dipole_oklo_nulls.png`](results/exp09_quantum_to_cosmos_bridge/fig5_red_team_wep_dipole_oklo_nulls.png).
+### 2. Visual Atlas (`results/exp10_rewinding_the_clock/`)
+[`fig1_rewinding_cosmic_clock.png`](results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png) · [`fig2_fingertip_myth_and_horizons.png`](results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png) · [`fig3_recipe_age_crisis_and_real_data.png`](results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png) · [`fig4_redteam_gstar_and_singularity_preview.png`](results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png)
 
 ---
+
+<details>
+<summary><b>Cycle 8 Archive (Horizon III Phase 9: The Quantum-to-Cosmos Fine-Structure Bridge Across 5 Scales)</b></summary>
+
+- **Ab Initio `PySCF X2C` Clocks & Tunneling:** Derived the `Be -> Hg` clock $Z$-ladder (`Hg 5d->6s K = -1.616`), `NH3` DVR (`K_mu = -4.100`), `CH3OH` Mathieu (`K_mu = +32.38`), and novel X2C finding that `CH3OH` (`K_a = -0.0020`) is **`47×` cleaner** against $\alpha$-leakage than `NH3` (`-0.0931`).
+- **Late-Time Rolling DE Pincer & CMB Hubble Bridge:** Optical clocks pin linear couplings to `|\zeta_\alpha| < 1.9e-8`, while **Damour–Polyakov `DS_Noon_Quadratic`** hits **`+5.40 ln Z` (`221:1`)**. At recombination (`z = 1090`), `Early_FreeAlphaMe` ($\delta\alpha = +4.46\%, \delta m_e = -4.38\%$) pulls $H_0 = 67.05 \to \mathbf{70.96 \pm 0.77}$ (**`+8.71 ln Z` w/ SH0ES**, null `-1.87` without SH0ES).
+- **5-Pronged Red-Team:** `MICROSCOPE` kills linear $|\zeta_\alpha| > 2.50\times 10^{-6}$, `ESPRESSO` (`-0.29 ± 0.57 ppm`) erases `Keck/VLT`'s `4.69σ` dipole, Oklo hits an `S - R = +0.11` blindness pole, and `200` nulls yield `1.5%` Clean FP vs `69.0%` Legacy FP. ([`results/exp09_quantum_to_cosmos_bridge/`](results/exp09_quantum_to_cosmos_bridge/))
+
+</details>
 
 <details>
 <summary><b>Cycle 7 Archive (Horizon II Finale — Phase 8: Weinberg Bound, 2,025-Universe (Λ, Q) Habitable Island, Self-Regulated Hoyle Stars & Relativistic X2C Water)</b></summary>

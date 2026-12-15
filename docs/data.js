@@ -967,47 +967,71 @@ export const GLOSSARY = [
     term: 'Zero-Silk-Distortion Hubble Bridge',
     analogy: 'Shrinking the early universe’s sound-wave ruler without blurring its crisp baby photo.',
     detail: 'Shifting alpha (+4.46%) and electron mass m_e (-4.38%) together at 380,000 years shrinks r_d while preserving CMB Silk damping, pulling H0 from 67.05 up to 70.96 km/s/Mpc (+8.71 lnZ with SH0ES).'
+  },
+  {
+    term: 'Scale Factor a(t)',
+    tag: 'Stage 1',
+    analogy: 'The universal stretch dial on the raisin-bread dough of spacetime — set to 1.000 today and 0.500 when all unglued distances were half as big.',
+    detail: 'Rewinding from a = 1 to 10^-32 shrinks our 46.16 Gly observable bubble proportionally without needing an empty room outside to explode into.'
+  },
+  {
+    term: 'Particle Horizon R_p(t)',
+    tag: 'Stage 1',
+    analogy: 'How far light could possibly carry news since t = 0 — even when our whole future universe fits in a 1 cm fingertip (t = 2.01e-38 s), light had only traveled 1.21e-29 m.',
+    detail: 'Dividing our shrinking observable sphere by R_p(t) proves a 1 cm fingertip held 5.70 × 10^80 disconnected causal patches!'
+  },
+  {
+    term: 'Thermal Species g_*(T)',
+    tag: 'Stage 1',
+    analogy: 'How many particle types (photons, electrons, quarks, W/Z/Higgs) are hot enough to bounce around like light as you rewind past QCD and Electroweak thresholds.',
+    detail: 'g_*(T) climbs from 3.38 today to 106.75 above 100 GeV; ignoring it (constant g_*) overpredicts early temperature at a = 10^-29 by 3.004x.'
+  },
+  {
+    term: 'Cosmic Age Crisis',
+    tag: 'Stage 1',
+    analogy: 'An impossible birth certificate where the cosmos ends up younger than the oldest stars inside the Milky Way.',
+    detail: 'Dropping Dark Energy gives t0 = 9.68 Gyr (EdS) or 11.67 Gyr (Open) — contradicting ~13.5 Gyr stars, whereas DESI2+Planck+CC+Pantheon+ yields 13.751 (+0.016/-0.014) Gyr.'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 8 (Horizon III Phase 9 Complete): The Quantum-to-Cosmos Bridge — Ab Initio PySCF X2C Clocks & Tunneling, Quadratic DE (+5.40 lnZ) & CMB Hubble Bridge (H₀ = 70.96)!',
+  headline: 'Cycle 9 (Stage 1 Complete — Rewinding the Clock): CAMB-Verified Friedmann Rewind, Fingertip Myth Demolished (5.70×10^80 Patches) & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)!',
   metrics: [
-    { label: 'Ab Initio PySCF X2C', value: '47× Cleaner', sub: 'CH3OH torsion (K_a = -0.0020) beats NH3 (-0.0931); Be->Hg clock Z-ladder derived from scratch' },
-    { label: 'Late-Time DE Pincer', value: '+5.40 ln Z', sub: '221:1! Quadratic attractor escapes Yb+ clocks (|ζ|<1.9e-8) & MICROSCOPE WEP' },
-    { label: 'CMB Hubble Bridge', value: 'H₀ = 70.96', sub: '+8.71 ln Z (6,063:1 w/ SH0ES) along zero-Silk ridge; null (-1.87 ln Z) without SH0ES' },
-    { label: 'Red-Team Nulls (200)', value: '1.5% vs 69%', sub: 'Clean ESPRESSO (-0.29±0.57 ppm, p=0.125) vs 69% false alarms from legacy distortion!' }
+    { label: 'Real-Data Cosmic Age', value: '13.751 Gyr', sub: 'DESI2+Planck+CC+PP MCMC (z_acc=0.663, chi_obs=46.25 Gly); matches CAMB to 0.0023%' },
+    { label: '1 cm Fingertip Patch Count', value: '5.70 × 10⁸⁰', sub: 'At t = 2.01e-38 s; whole closed cosmos >= 4,390x our observable volume (95% CL)' },
+    { label: 'No-DE Age Crisis', value: '9.68 Gyr EdS', sub: 'Open_NoDE 11.67 Gyr — younger than 13.5 Gyr MW stars; Zero-CMB DESI2+CC chi2 = 1600.6' },
+    { label: 'Red-Team Thermal & DE', value: '3.004× / -0.46%', sub: 'Constant-g_* misses T at a=1e-29 by 3.004x; SR_Best_1p shifts t_rec by just -0.46%' }
   ],
   plots: [
     {
-      title: 'Ab Initio PySCF X2C Optical Clocks, NH₃/CH₃OH Tunneling & DE Sign Reversal',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'Be->Hg clock Z-ladder (dzp-dkh + X2C), quantum tunneling K_mu amplification, novel X2C alpha-leakage test (CH3OH 47x cleaner than NH3), and phantom sign reversal in SR_Best_1p/w0waCDM.',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig1_quantum_chemistry_to_clocks_and_quasars.png`
+      title: 'Stage 1: Rewinding a(t), H(t), True Stretch Speed da/dt & Standard-Model Thermal g_*(T)',
+      cycle: 'Cycle 9 · exp10',
+      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from t = 13.80 Gyr back to the Planck Wall, capturing d(ln a)/d(ln t) slopes (0.50 -> 0.66 -> 0.95) and the da/dt braking-to-acceleration turnaround at 7.74 Gyr.',
+      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
     },
     {
-      title: 'Late-Time Rolling Dark Energy Pincer: Clocks, ESPRESSO & MICROSCOPE',
+      title: 'Stage 1: Killing the "Fingertip Explosion" Myth — Observable Sphere vs. Causal Horizon R_p(t)',
+      cycle: 'Cycle 9 · exp10',
+      caption: 'Even when our 46.16 Gly observable sphere shrinks to 1 cm (t = 2.01e-38 s), it contains 5.70e80 causal horizons; and DESI2+Planck bounds the whole cosmos at >= 4,390x our observable volume.',
+      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
+    },
+    {
+      title: 'Stage 1: The Cosmic Age Crisis Across 7 Universes & Real-Data Posterior',
+      cycle: 'Cycle 9 · exp10',
+      caption: 'Matter-only EdS (9.68 Gyr) and Open No-DE (11.67 Gyr) die younger than 13.5 Gyr Milky Way stars; real DESI2+Planck+CC+Pantheon+ pins t0 = 13.751 Gyr and survives even zero-CMB/zero-SN jackknife.',
+      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png`
+    },
+    {
+      title: 'Stage 1 Red-Team: Constant-g_* Breakdown (3.004x), Whole-Universe Size & Stage 2 Planck Wall',
+      cycle: 'Cycle 9 · exp10',
+      caption: 'Four-pronged Red-Team: constant g_* overpredicts early T by 3.004x, curvature pins whole volume >= 4,390x obs, Zero-CMB DESI2+CC crushes No-DE (1600.6 vs 26.9), and Stage 2 Planck Density Wall sits at t = 9.33e-45 s (6.81 um).',
+      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png`
+    },
+    {
+      title: 'Cycle 8 Archive: Late-Time Rolling DE Pincer & Ab Initio PySCF X2C Clocks',
       cycle: 'Cycle 8 · exp09',
-      caption: 'Optical clocks pin linear couplings to |zeta| < 1.9e-8 (crushing linear dlnZ), while Damour-Polyakov quadratic coupling (DS_Noon_Quadratic) wins +5.40 ln Z (221:1) cleanly!',
+      caption: 'Yb+ optical clocks pin linear DE couplings to |zeta| < 1.9e-8, while Damour-Polyakov quadratic coupling wins +5.40 ln Z (221:1) cleanly.',
       src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png`
-    },
-    {
-      title: 'Peebles+CAMB Recombination: Zero-Silk-Distortion Hubble-Tension Bridge',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'Left: Exact r_d and Silk-damping contours across (dalpha, dm_e). Right: Free (alpha, m_e) pulls H0 from 67.05 -> 70.96 ± 0.77 km/s/Mpc (+8.71 ln Z with SH0ES; null without SH0ES).',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig3_cmb_varying_constants_hubble_bridge.png`
-    },
-    {
-      title: 'PRyMordial BBN: Testing -2% alpha vs. EMPRESS+22 & 10.8σ Lithium-7 Pareto',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'Left: -2.1% alpha matches EMPRESS Y_p = 0.2375 (at lower D/H). Right: Neither pure-EM nor GUT (R=36, S=30) breaks the 10.8σ Lithium wall without violating Cooke+18 D/H.',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig4_bbn_empress_and_lithium_pareto.png`
-    },
-    {
-      title: '5-Pronged Adversarial Red-Team: WEP Kill-Switch, Dipole, Oklo Pole & 200 Nulls',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'MICROSCOPE (|zeta|<2.5e-6), 4.7σ Keck-vs-VLT calibration dipole erased by ESPRESSO, Oklo QCD-EM blindness pole (S-R=+0.11), and 200 synthetic nulls (1.5% clean vs 69% legacy FP).',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig5_red_team_wep_dipole_oklo_nulls.png`
     },
     {
       title: 'Cycle 7 Archive: The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
@@ -1017,6 +1041,14 @@ export const LAB_HIGHLIGHTS = {
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 9 — 2026-12-15 (Mission Spine Stage 1: Rewinding the Cosmic Clock & Interactive Simulator)',
+      bullets: [
+        'Built verified SM thermal FLRW solver (src/clock_rewind.py + exp10) + standalone Interactive Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html): matches CAMB to +0.0023% in t0 (13.7972 Gyr), 0.00014% in observable horizon (46.162 Gly), and PRyMordial BBN T(t) within 0.234%.',
+        'Real-data MCMC (DESI DR2 + Planck + 32 CC + Pantheon+) yields t0 = 13.751 (+0.016/-0.014) Gyr with DE takeover at z_acc = 0.663 (~7.7 Gyr), while No-DE universes (EdS 9.677 Gyr, Open 11.665 Gyr) die younger than 13.5 Gyr Milky Way stars and fail even zero-CMB/zero-SN DESI2+CC (chi2 = 1600.6 vs 26.9).',
+        'Killed the Fingertip Explosion myth: shrinking our 46.16 Gly observable bubble to 1 cm (t = 2.01e-38 s) packs 5.70e80 disconnected causal horizons, DESI2+Planck bounds whole volume >= 4,390x observable sphere, and constant-g_* overpredicts early T by 3.004x.'
+      ]
+    },
     {
       title: 'Cycle 8 — 2026-12-15 (Horizon III Phase 9: Quantum-to-Cosmos Fine-Structure Bridge Across 5 Scales)',
       bullets: [

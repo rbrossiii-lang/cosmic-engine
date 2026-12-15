@@ -22,11 +22,11 @@
 
 ## The 6-Stage Linear Spine
 
-- [ ] **Stage 1 — Rewinding the Clock** *(ACTIVE — START HERE)*
+- [x] **Stage 1 — Rewinding the Clock** *(COMPLETED 2026-12-15 — [`src/clock_rewind.py`](src/clock_rewind.py) · [`exp10`](experiments/exp10_rewinding_the_clock.py) · [Interactive Simulator](docs/toys/stage1_rewinding_clock.html))*
   - **Core Question:** How does the actual equation of cosmic expansion (the Friedmann equation) rewind time, and why does the "entire universe squeezed into a fingertip" picture break down?
   - **Deliverable:** A clean Python solver + interactive self-contained HTML simulator where the user can drag a time slider backward from today ($13.8\text{ Gyr}$) toward $t = 0$ and watch scale factor $a(t)$, density, temperature, and horizon size evolve—seeing clearly why space itself stretches rather than matter exploding into empty space.
 
-- [ ] **Stage 2 — Hitting the Singularity Wall**
+- [ ] **Stage 2 — Hitting the Singularity Wall** *(ACTIVE — NEXT UP)*
   - **Core Question:** What exact physical quantities blow up to infinity as $t \to 0$, and why does quantum mechanics step in at the Planck wall ($t \approx 10^{-43}\text{ s}$) to say a literal zero-volume point cannot happen?
   - **Deliverable:** Interactive "Where the Math Breaks" explorer comparing General Relativity's singularity against the Planck length, Planck density, and Heisenberg uncertainty limit.
 
@@ -50,3 +50,7 @@
 
 ## Progress & "What Clicked" Log
 - **2026-12-14:** Pivoted Cosmic Engine autonomous runs onto the **Cosmic Origin Mission Spine**. Stage 1 (**Rewinding the Clock**) is queued for the next run.
+- **2026-12-15 — Stage 1 Completed ([`src/clock_rewind.py`](src/clock_rewind.py) · [`exp10`](experiments/exp10_rewinding_the_clock.py) · [Interactive HTML Simulator](docs/toys/stage1_rewinding_clock.html) · [Online Lab](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)):**
+  - **Space stretches everywhere at once — there is no center or empty edge:** Rewinding our `46.16 Gly` observable sphere shrinks it proportionally with `a(t)` (`1 cm` fingertip at $t = 2.01\times 10^{-38}\text{ s}$; `2.81–6.81 μm` at the Planck Wall), yet `DESI2 + Planck + CC + Pantheon+` proves the whole cosmos is at least **`4,390×` larger in volume** ($95\%$ CL curvature limit, circumference `>= 30.7×` observable diameter) and breaks into **`5.70e80`** disconnected causal patches inside a fingertip.
+  - **You need all 3 cosmic ingredients — cosmic age alone proves Dark Energy:** Dropping Dark Energy leaves `EdS_MatterOnly = 9.68 Gyr` and `Open_NoDE = 11.67 Gyr`, both younger than the oldest `13.5 Gyr` Milky Way stars (and even zero-CMB/zero-SN `DESI2 + 32 CC` crushes them: `\chi^2 = 26.90` vs `1600.57–2345.71`). Real multi-probe $\Lambda$CDM gives **$13.751^{+0.016}_{-0.014}\text{ Gyr}$** (`Planck18 = 13.7972 Gyr`, matching `CAMB` to **`0.0023%`**!).
+  - **The "speed" paradox ($da/dt$ vs. $H$):** Today's fractional stretch rate `H_0 = 67.36` looks calm, yet because Dark Energy overcame Matter's braking at `z_acc = 0.624` (`0.663` in real data, `t ~ 7.7 Gyr`), actual expansion speed $\dot{a} = da/dt$ bottomed out and is now **speeding back up** — while rewinding past `T_QCD` (`156 MeV`) requires tracking $g_*(T) = 3.38 \to 106.75$ or textbook constant-$g_*$ overpredicts temperature by **`3.004×`**!

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cosmic-origins-v1';
+const CACHE_NAME = 'cosmic-origins-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data.js',
+  './toys/stage1_rewinding_clock.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

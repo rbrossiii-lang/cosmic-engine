@@ -80,6 +80,7 @@ flowchart TD
 | Layer / Module | Role & Physics Owned | Key Public Symbols | Speed Class | When to Use |
 | :--- | :--- | :--- | :--- | :--- |
 | **`src/physics_bridge.py`** | Unified cross-epoch orchestrator (`UniverseState` $\to$ 6 engines) | `UniverseState`, `evaluate_universe`, `run_inflation`, `run_bbn`, `run_cmb_and_background`, `run_halos`, `run_stellar_nuclear`, `run_chemistry` | `~1-5s` cached | End-to-end Phase 7/8 pipelines, cross-engine chaining, counterfactual tests |
+| `src/clock_rewind.py` | Mission Spine Stage 1 thermal SM FLRW clock rewind (`a=1 -> 1e-32`), real-data likelihood & JSON toy export | `CosmicRecipe`, `RewindTrajectory`, `rewind_universe`, `evaluate_recipe_against_real_data`, `export_toy_payload` | `< 5 ms` | Rewinding `t(a)`, `R_p(t)`, `g_*(T)`, age-crisis & singularity-wall sims |
 | `src/cosmology.py` | Flat FLRW expansion `E(z)`, BAO distances, CMB shift priors, GP spline `w(a)` | `E_flat_w0wa`, `E_flat_general`, `cmb_early_observables_exact`, `bao_predictions`, `hubble_predictions` | `< 0.5 ms` | Inside MCMC / Importance Sampling likelihoods |
 | `src/growth.py` | Eisenstein-Hu `T(k)` + 90-step RK4 linear growth + AP RSD `f*sigma8` | `eisenstein_hu_sigma_unnorm`, `compute_uncoupled_growth`, `compute_coupled_growth`, `chi2_growth_rsd` | `< 1 ms` | RSD growth likelihoods & Poisson inflation-to-galaxy bridge |
 | `src/inflation.py` | Klein-Gordon inflation ODE, Mukhanov-Sasaki quantum modes, reheating, symbolic `V(phi)` | `solve_inflation_observables`, `solve_mukhanov_sasaki_mode`, `solve_reheating_from_w_tre`, `build_symbolic_inflaton_library` | `1-50 ms` | Primordial `(n_s, r, alpha_s)` & quantum-to-classical evolution |
@@ -167,8 +168,9 @@ flowchart TD
 | `experiments/exp07_bbn_first_three_minutes.py` | Phase 7 ✅ | `bbn.py`, `physics_bridge.py`, `external/PRyMordial`, `pynucastro`, `camb`, `datasets.py` | `results/exp07_bbn_first_three_minutes/` |
 | `experiments/exp08_counterfactual_habitability.py` | Phase 8 ✅ | `habitability.py`, `physics_bridge.py`, `camb`, `colossus`, `pynucastro`, `pyscf`, `growth.py` | `results/exp08_counterfactual_habitability/` |
 | `experiments/exp09_quantum_to_cosmos_bridge.py` | Phase 9 ✅ | `varying_constants.py`, `physics_bridge.py`, `bbn.py`, `dark_sector.py`, `inference.py`, `camb`, `pyscf` | `results/exp09_quantum_to_cosmos_bridge/` |
+| `experiments/exp10_rewinding_the_clock.py` | **Spine Stage 1** ✅ | `clock_rewind.py`, `cosmology.py`, `datasets.py`, `likelihoods.py`, `inference.py`, `camb`, `external/PRyMordial` | `results/exp10_rewinding_the_clock/` |
 
-**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`).
+**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, `MISSION_SPINE.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`, plus interactive HTML simulators such as `docs/toys/stage1_rewinding_clock.html`).
 
 ---
 
