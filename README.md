@@ -25,37 +25,44 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — **System Context Graph & Engine Map** tying all public datasets, native `src/` solvers, external engines (`PRyMordial`, `CAMB`, `Colossus`, `pynucastro`, `PySCF`/`ASE`), skills, and `exp01`–`exp08` together.
 - [`AUTOMATION_PROMPT.md`](AUTOMATION_PROMPT.md) — The exact 2x/day autonomous orchestrator prompt.
 - `scripts/fetch_data.sh` & `scripts/fetch_gwtc_catalogs.py` — Reproducibly download DESI DR2, Pantheon+, DES-Dovekie, Legacy DES-SN5YR, Union3, Cosmic Chronometers, RSD $f\sigma_8(z)$ growth (`data/growth_rsd/`), **Planck/ACT/SPT-3G/BICEP-Keck BK18 inflation chains (`data/inflation/`)**, and LIGO/Virgo/KAGRA GWTC catalogs.
-- `src/` — **Unified cross-scale orchestrator (`physics_bridge.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), **primordial inflation ODE / Mukhanov-Sasaki / PGW reheating / 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`)**, **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)`-calibrated perturbation growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
-- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp08`: [`exp08_counterfactual_habitability.py`](experiments/exp08_counterfactual_habitability.py) completes Horizon II Phase 8!).
+- `src/` — **Unified cross-scale orchestrator (`physics_bridge.py`)**, **5-scale varying-constants bridge (`varying_constants.py`)** & **6-engine counterfactual habitability suite (`habitability.py`)**, core cosmological & early-CMB physics (`cosmology.py`), **primordial inflation ODE / Mukhanov-Sasaki / PGW reheating / 150-law symbolic discovery (`inflation.py`, `inflation_arena.py`)**, **63-net BBN (`bbn.py`)**, coupled CCBH solver (`ccbh.py`), Non-BH interacting dark-sector & extended gravity solver (`dark_sector.py`), `(logA, n_s, alpha_s)`-calibrated perturbation growth (`growth.py`), late-time symbolic discovery (`equation_discovery.py`), GWTC population engine (`gwtc_ccbh.py`), datasets (`datasets.py`), likelihoods (`likelihoods.py`), and Bayesian Evidence engine (`inference.py`).
+- `experiments/` — Numbered, self-contained scientific experiments (`exp01`–`exp09`: [`exp09_quantum_to_cosmos_bridge.py`](experiments/exp09_quantum_to_cosmos_bridge.py) launches Horizon III Phase 9!).
 - `results/` — Machine-readable JSON scorecards, publication plots, and plain-English takeaways.
 
 ---
 
-## Current Scoreboard (Cycle 7 — Horizon II Finale, Phase 8 Complete: Counterfactual Universes & Cosmic Habitability)
+## Current Scoreboard (Cycle 8 — Horizon III Phase 9 Complete: The Quantum-to-Cosmos Fine-Structure Bridge)
 
-We unified **all 6 physics engines** in `cosmic-engine` (`src/inflation.py`, `external/PRyMordial` 63-net BBN, `CAMB`, `Colossus`, `pynucastro`, and `PySCF`+`ASE` relativistic Dirac-Coulomb `X2C`) alongside our Cycles 4–6 empirical dark-energy & inflation winners to map **why our Universe supports galaxies, stars, carbon, liquid water, and observers**.
+We bridged **5 physical scales across 13.8 billion years** — **Quantum Chemistry (`PySCF X2C` + 1D DVR/Mathieu)** $\times$ **Optical Atomic Clocks** $\times$ **MICROSCOPE Gravity** $\times$ **Quasar Spectroscopy (`ESPRESSO/VLT`, `Keck`)** $\times$ **CMB Recombination (Peebles ODE + `CAMB`)** $\times$ **BBN Nuclear Physics (`PRyMordial`)** — with zero hardcoded sensitivity lookup tables.
 
-### 1. Multi-Scale Counterfactual Habitability Summary (`results/exp08_counterfactual_habitability/`)
+### 1. Five-Scale Cross-Domain Discovery Table (`results/exp09_quantum_to_cosmos_bridge/`)
 
-| Physical Gate / Counterfactual Sweep | Engine(s) Coupled | Key Quantitative Result | Where Our Universe ($\Lambda_0, Q_0, \alpha_0, \ldots$) Sits |
+| Cross-Domain Bridge | Engines & Real Data Coupled | Key Quantitative Result | Scientific Verdict |
 | :--- | :--- | :--- | :--- |
-| **Weinberg (1987) Bound ($\Lambda > 0$)** | Exact fixed-density growth + `Colossus`/`CAMB` (`0.704%` max diff) | Median `15.9× Λ0` (`68%`: `[2.9, 57.2]`, `95% < 152.0`); 1% MW limit **`114.1×`** | **6.23rd percentile** (Sheth-Tormen `4.87%`) — no 120-digit fine-tuning! |
-| **AdS Big Crunch ($\Lambda < 0$)** | Exact Friedmann turnaround & crunch integration | $t_{\rm crunch} < 9.2\text{ Gyr}$ below **`-16.30× Λ0`**; `< 4.5 Gyr` below **`-72.68×`** (`3.67 Gyr` at `-100×`) | Safe eternal expansion zone (`+1.0×`) |
-| **DE Future Eschatology ($a = 0.1 \to 100$)** | Cycles 4–6 telescope winners + Press-Schechter halo growth | `Planck18 +31.3%`, `SR_Best_1p +35.4%`, `w0waCDM +116.3%` (`98%` re-growth), `BigRip +23.1%` (`~57 Gyr`) | `SR_Best_1p` avoids Big Freeze/Rip with a gentle `24%` floor |
-| **Neutrino Galaxy-Suppression Wall** | Exact `CAMB` $P(k) \to$ `Colossus Tinker08` (fixed physical $\Lambda$) | Raising $\Sigma m_\nu$ `0.059 -> 6.50 eV` cuts $\sigma_{\rm MW}$ `2.248 -> 0.934` & `Tinker08` collapse `37.0% -> 8.0%` | Cycle 3 `DESI+Planck` (`< 0.086 eV`) clears the wall (`37.0%`) |
-| **2D $(\Lambda, Q_{\rm prim})$ Habitable Island** | `45 × 45 = 2,025` universes + Tegmark-Rees disruption + $T_{\rm vir}$ | Island covers **`41.19%`** of log-plane; at $\Lambda_0$, $Q/Q_0 \in [0.208, 48.4]$ (`233×` dynamic range) | Deep inside the island (above freeze-out, $48\times$ below chaos) |
-| **Stellar Hoyle Forging & Gamow $\alpha$** | `pynucastro` JINA ReacLib `He4 -> C12 -> O16 -> Ne20` | Hydrostatic self-regulation widens C+O window `1.5×` (`0.080 -> 0.120 MeV`); Gamow requires $\alpha/\alpha_0 \in [0.758, 1.741]$ | $\Delta E = 0, \alpha/\alpha_0 = 1$: simultaneous C+O peak (`0.736 C / 0.259 O`) |
-| **Relativistic Quantum Chemistry** | `PySCF B3LYP/cc-pvdz` + Dirac-Coulomb `X2C` | Equilibrium `H2O`: `r=0.9675 A`, $D_0 = 9.512\text{ eV}$ (`9.51` exp), $\mu = 1.92\text{ D}$; `X2C` softens O–H `-0.11%` (`-6.71%` at `12×`); Fe $1s$ collapses at `5.27×` | Polar water solvent well clear of $Z_{\rm Fe}\alpha = 1$ relativistic collapse |
-| **Joint 6-Engine Survival Cascade** | **3,000 counterfactual universes** across all 6 axes | Cosmo `46.43%` $\to$ +BBN `42.10%` $\to$ +Stellar `1.47%` $\to$ +Chemistry **`1.47%` (`44/3000`)** | Rare multi-physics oasis (`1.47%` of explored prior volume) |
+| **Ab Initio Clocks & Tunneling** | `PySCF B3LYP + X2C` (`dzp-dkh`), 1D DVR (`NH3`) & Mathieu (`CH3OH`) | Clock $Z$-ladder `Be -> Hg` (`q = +17 -> +19,682 cm^-1`, `Hg 5d->6s K = -1.616`); `NH3` $K_\mu = -4.100$, `CH3OH` $K_\mu(12.2\text{ GHz}) = +32.38$ | **Novel `X2C` finding:** `NH3` has $K_\alpha^{\rm rel} = -0.0931$ vs `CH3OH` `-0.0020` (**`47×` cleaner!**) |
+| **Late-Time Rolling DE Pincer ($z=0\to 4$)** | `DESI2 + Planck + Pantheon+ + CC + Yb+ Clocks + ESPRESSO` (+ `MICROSCOPE`) | Optical clocks pin linear $|\zeta_\alpha| < 1.9\times 10^{-8}$ (`DS_Noon_Linear` `-0.19 lnZ`; `SR1`/`w0wa` `-10.4 lnZ`), while **`DS_Noon_Quadratic`** hits **`+5.40 lnZ` (`221:1`)** | Linear rolling-DE EM couplings crushed; **Damour–Polyakov quadratic attractor** survives clocks & WEP! |
+| **CMB Hubble Bridge ($z = 1090$)** | Peebles 3-level ODE (`+0.06%` vs `CAMB`) + `Planck + DESI2 + Pantheon+ + SH0ES` | `Early_FreeAlphaMe` ($\delta\alpha = +4.46\%, \delta m_e = -4.38\%$) pulls $H_0 = 67.05 \to \mathbf{70.96 \pm 0.77}$ (**$\Delta\chi^2 = -25.72, \Delta\ln Z = +8.71$**) | **6,063:1** with SH0ES along zero-Silk-distortion ridge; **null (`-1.87 lnZ`) without SH0ES**! |
+| **BBN `EMPRESS` & Li-7 Wall ($z = 10^9$)** | `PRyMordial` + physical $\Delta Q_{\rm EM}$, $\Delta B_d(R, S)$, & Gamow barriers | $\delta\alpha = -2.10\%$ hits `EMPRESS` $Y_p = 0.2375$ (at lower `D/H = 2.25e-5`); best viable Li-7 softens `10.8σ -> 9.56σ` | Neither pure-EM nor GUT breaks the $10.8\sigma$ Lithium wall without breaking `Cooke+18` `D/H` |
 
-### 2. 4-Pronged Adversarial Red-Team Skeptic Battery & Visual Atlas (`results/exp08_counterfactual_habitability/`)
-1. **D1 (Multiverse Measure & Galaxy Mass):** Changing from a Flat $\Lambda$ prior (`med 15.96×`, `6.41%` at $10^{12} M_\odot$) to a Scale-Invariant `Log_Lambda` prior flips median to `0.04×` (`obs pct 82.44%`), while Barnes+18 cosmic SFR weighting pulls flat-prior median down to `7.54×` (`obs pct 11.86%`).
-2. **D2 (Stellar Population Diversity):** Varying He-core density (`10^3 -> 10^5 g cm^-3`) shifts the Hoyle window from `[-0.072, +0.024] MeV` to `[0.000, +0.144] MeV`, showing multi-mass stellar populations partially buffer nuclear shifts.
-3. **D3 (2D $Q^3$ Compensation Ridge Defeated):** Co-varying $\rho_\Lambda \propto Q^3$ keeps Milky-Way collapse at `~60%` out to **`90,375× Λ0`** (`792×` past Weinberg's 1D limit!) — until Tegmark-Rees stellar flybys scatter 1 AU planets at $Q > 48.4\times Q_0$.
-4. **D4 (Cross-Engine Convergence):** Direct `CAMB` vs. our growth solver agrees within **`0.704%`** max relative error across $f_\Lambda \in [0.01, 100]$, and `PySCF B3LYP/cc-pvdz` matches experimental water dissociation (`9.512 eV` vs `9.51 eV`).
-5. **Plots:** [`fig1_weinberg_anthropic_and_eschatology.png`](results/exp08_counterfactual_habitability/fig1_weinberg_anthropic_and_eschatology.png) · [`fig2_habitable_island_lambda_Q.png`](results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png) · [`fig3_stellar_hoyle_forging_redteam.png`](results/exp08_counterfactual_habitability/fig3_stellar_hoyle_forging_redteam.png) · [`fig4_relativistic_chemistry_alpha_sweep.png`](results/exp08_counterfactual_habitability/fig4_relativistic_chemistry_alpha_sweep.png) · [`fig5_joint_6engine_habitability_and_redteam.png`](results/exp08_counterfactual_habitability/fig5_joint_6engine_habitability_and_redteam.png).
+### 2. 5-Pronged Adversarial Red-Team Battery & Visual Atlas (`results/exp09_quantum_to_cosmos_bridge/`)
+1. **D1 (`MICROSCOPE` WEP Kill-Switch):** Final $\eta(\mathrm{Ti,Pt}) = (-1.5 \pm 2.75)\times 10^{-15}$ caps linear $|\zeta_\alpha| < 2.50\times 10^{-6}$ (`< 0.88 ppm` quasar shift); `Yb+` clocks beat WEP above $1+w_0 > 7.35\times 10^{-6}$.
+2. **D2 (Quasar "Australian Dipole" & LOQO Jackknife):** Legacy `Keck/HIRES` (`-5.70 ± 1.10 ppm`) vs `VLT/UVES` (`+2.08 ± 1.24 ppm`) has a **`4.69σ`** split erased by `±4 ppm` distortion marginalization (`-1.85 ± 2.95 ppm`); Modern Dedicated `ESPRESSO/UVES` (11 sightlines) is null at **`-0.29 ± 0.57 ppm`** (`χ² = 11.50/10`, max LOQO `1.63σ`).
+3. **D3 (Oklo QCD–EM Blindness Pole):** Flambaum–Wiringa $(k_\alpha, k_q)$ creates a complete blindness pole at $S - R = +0.11$ (`4.08e-8` blows up to `> 1e-4`).
+4. **D4 (`200` Synthetic Null-Universe Injections):** Clean $\Lambda$CDM nulls yield median $\Delta\ln Z = -0.12$, `FP(>2.5) = 1.5%`, real modern obs `+0.73` (`p = 0.125`) — whereas unmodeled `±3.5 ppm` legacy distortions explode false positives to **`69.0%`**!
+5. **Plots:** [`fig1_quantum_chemistry_to_clocks_and_quasars.png`](results/exp09_quantum_to_cosmos_bridge/fig1_quantum_chemistry_to_clocks_and_quasars.png) · [`fig2_rolling_de_fine_structure_pincer.png`](results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png) · [`fig3_cmb_varying_constants_hubble_bridge.png`](results/exp09_quantum_to_cosmos_bridge/fig3_cmb_varying_constants_hubble_bridge.png) · [`fig4_bbn_empress_and_lithium_pareto.png`](results/exp09_quantum_to_cosmos_bridge/fig4_bbn_empress_and_lithium_pareto.png) · [`fig5_red_team_wep_dipole_oklo_nulls.png`](results/exp09_quantum_to_cosmos_bridge/fig5_red_team_wep_dipole_oklo_nulls.png).
 
 ---
+
+<details>
+<summary><b>Cycle 7 Archive (Horizon II Finale — Phase 8: Weinberg Bound, 2,025-Universe (Λ, Q) Habitable Island, Self-Regulated Hoyle Stars & Relativistic X2C Water)</b></summary>
+
+- **Weinberg Bound & AdS Big Crunch:** Flat-prior median `15.9× Λ0` places $\Lambda_0$ at the **6.23rd percentile** (`1%` MW collapse limit `114.1×`; AdS crunches `< 4.5 Gyr` below `-72.68×`); `CAMB+Tinker08` neutrino wall cuts MW collapse `4.6×` (`37.0% -> 8.0%` at `6.50 eV`).
+- **2,025-Universe $(\Lambda, Q)$ Island & 3,000-Universe 6-Engine Cascade:** Island spans **`41.19%`** ($Q/Q_0 \in [0.208, 48.4]$ at $\Lambda_0$); hydrostatic `pynucastro` cores widen Hoyle C+O `1.5×` (`0.080 -> 0.120 MeV`); `PySCF X2C` reveals `-6.71%` O–H softening at `12× alpha_0`; **`1.47%` (`44/3,000`)** survive all 6 engines; Red-Team D3 2D $Q^3$ ridge reaches `90,375× Λ0` before Tegmark–Rees chaos shreds 1 AU orbits.
+
+[`results/exp08_counterfactual_habitability/`](results/exp08_counterfactual_habitability/)
+
+</details>
+
 
 <details>
 <summary><b>Cycle 6 Archive (Horizon II Phase 7: The First Three Minutes, 63-Reaction BBN, EMPRESS Split & 10.8σ Cosmic Lithium Wall)</b></summary>

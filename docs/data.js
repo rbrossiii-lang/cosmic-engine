@@ -952,56 +952,79 @@ export const GLOSSARY = [
     term: 'Relativistic Dirac-Coulomb X2C',
     analogy: 'Einstein’s speed limit tugging inner electrons tighter around oxygen nuclei, slightly loosening water bonds.',
     detail: 'Exact two-component relativistic DFT in PySCF shows inner 1s electrons contract at higher fine-structure constant alpha_em, softening water O-H bonds by -6.71% at 12x alpha_0 and triggering Iron 1s collapse past alpha/alpha_0 = 5.27.'
+  },
+  {
+    term: 'Fine-Structure Constant (alpha ≈ 1/137)',
+    analogy: 'The guitar-string tension of the universe — setting how tightly electrons grip nuclei and what musical notes starlight plays.',
+    detail: 'By computing ab initio PySCF X2C sensitivities for Be->Hg optical clocks and NH3/CH3OH quantum tunneling, we directly test whether the universe’s guitar has drifted out of tune over 13.8 billion years.'
+  },
+  {
+    term: 'MICROSCOPE Equivalence Principle',
+    analogy: 'Galileo dropping a titanium and platinum ball in orbit to check for a hidden dark-energy magnet.',
+    detail: 'MICROSCOPE bounded free-fall differences to 15 decimal places (eta < 6.9e-15), killing linear dark-energy EM couplings above |zeta_alpha| > 2.5e-6 — leaving quadratic valley attractors (DS_Noon_Quadratic) as the clean escape hatch.'
+  },
+  {
+    term: 'Zero-Silk-Distortion Hubble Bridge',
+    analogy: 'Shrinking the early universe’s sound-wave ruler without blurring its crisp baby photo.',
+    detail: 'Shifting alpha (+4.46%) and electron mass m_e (-4.38%) together at 380,000 years shrinks r_d while preserving CMB Silk damping, pulling H0 from 67.05 up to 70.96 km/s/Mpc (+8.71 lnZ with SH0ES).'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 7 (Horizon II Finale — Phase 8 Complete): Weinberg Bound, 2,025-Universe (Λ, Q) Habitable Island, Self-Regulated Hoyle Stars & Relativistic X2C Water!',
+  headline: 'Cycle 8 (Horizon III Phase 9 Complete): The Quantum-to-Cosmos Bridge — Ab Initio PySCF X2C Clocks & Tunneling, Quadratic DE (+5.40 lnZ) & CMB Hubble Bridge (H₀ = 70.96)!',
   metrics: [
-    { label: 'Weinberg Bound', value: '15.9× Λ₀', sub: 'Our Λ sits at 6.23rd percentile; 1% MW limit = 114.1×; AdS crunches <4.5 Gyr at -72.7×' },
-    { label: 'Habitable Island', value: '41.19%', sub: '2,025 (Λ, Q) universes: Q/Q₀ in [0.208, 48.4] before Tegmark-Rees orbit chaos!' },
-    { label: 'Hoyle Core Window', value: '0.120 MeV', sub: 'Stellar self-regulation 1.5x wider than fixed-T; Gamow alpha in [0.758, 1.741]x' },
-    { label: '6-Engine Cascade', value: '1.47%', sub: '44/3,000 universes survive Cosmo (46.4%) -> BBN (42.1%) -> Stars (1.47%) -> X2C Chem' }
+    { label: 'Ab Initio PySCF X2C', value: '47× Cleaner', sub: 'CH3OH torsion (K_a = -0.0020) beats NH3 (-0.0931); Be->Hg clock Z-ladder derived from scratch' },
+    { label: 'Late-Time DE Pincer', value: '+5.40 ln Z', sub: '221:1! Quadratic attractor escapes Yb+ clocks (|ζ|<1.9e-8) & MICROSCOPE WEP' },
+    { label: 'CMB Hubble Bridge', value: 'H₀ = 70.96', sub: '+8.71 ln Z (6,063:1 w/ SH0ES) along zero-Silk ridge; null (-1.87 ln Z) without SH0ES' },
+    { label: 'Red-Team Nulls (200)', value: '1.5% vs 69%', sub: 'Clean ESPRESSO (-0.29±0.57 ppm, p=0.125) vs 69% false alarms from legacy distortion!' }
   ],
   plots: [
     {
-      title: 'Weinberg Anthropic Bound, AdS Big Crunch, DE Eschatology & Neutrino Wall',
-      cycle: 'Cycle 7 · exp08',
-      caption: 'Sweeps rho_Lambda across [1e-3, 1e6] + AdS Big Crunch lifetimes, compares future galaxy re-growth (SR_Best_1p +35.4%, w0waCDM +116.3%), and computes exact CAMB+Tinker08 neutrino suppression.',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig1_weinberg_anthropic_and_eschatology.png`
+      title: 'Ab Initio PySCF X2C Optical Clocks, NH₃/CH₃OH Tunneling & DE Sign Reversal',
+      cycle: 'Cycle 8 · exp09',
+      caption: 'Be->Hg clock Z-ladder (dzp-dkh + X2C), quantum tunneling K_mu amplification, novel X2C alpha-leakage test (CH3OH 47x cleaner than NH3), and phantom sign reversal in SR_Best_1p/w0waCDM.',
+      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig1_quantum_chemistry_to_clocks_and_quasars.png`
     },
     {
-      title: 'The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
+      title: 'Late-Time Rolling Dark Energy Pincer: Clocks, ESPRESSO & MICROSCOPE',
+      cycle: 'Cycle 8 · exp09',
+      caption: 'Optical clocks pin linear couplings to |zeta| < 1.9e-8 (crushing linear dlnZ), while Damour-Polyakov quadratic coupling (DS_Noon_Quadratic) wins +5.40 ln Z (221:1) cleanly!',
+      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png`
+    },
+    {
+      title: 'Peebles+CAMB Recombination: Zero-Silk-Distortion Hubble-Tension Bridge',
+      cycle: 'Cycle 8 · exp09',
+      caption: 'Left: Exact r_d and Silk-damping contours across (dalpha, dm_e). Right: Free (alpha, m_e) pulls H0 from 67.05 -> 70.96 ± 0.77 km/s/Mpc (+8.71 ln Z with SH0ES; null without SH0ES).',
+      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig3_cmb_varying_constants_hubble_bridge.png`
+    },
+    {
+      title: 'PRyMordial BBN: Testing -2% alpha vs. EMPRESS+22 & 10.8σ Lithium-7 Pareto',
+      cycle: 'Cycle 8 · exp09',
+      caption: 'Left: -2.1% alpha matches EMPRESS Y_p = 0.2375 (at lower D/H). Right: Neither pure-EM nor GUT (R=36, S=30) breaks the 10.8σ Lithium wall without violating Cooke+18 D/H.',
+      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig4_bbn_empress_and_lithium_pareto.png`
+    },
+    {
+      title: '5-Pronged Adversarial Red-Team: WEP Kill-Switch, Dipole, Oklo Pole & 200 Nulls',
+      cycle: 'Cycle 8 · exp09',
+      caption: 'MICROSCOPE (|zeta|<2.5e-6), 4.7σ Keck-vs-VLT calibration dipole erased by ESPRESSO, Oklo QCD-EM blindness pole (S-R=+0.11), and 200 synthetic nulls (1.5% clean vs 69% legacy FP).',
+      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig5_red_team_wep_dipole_oklo_nulls.png`
+    },
+    {
+      title: 'Cycle 7 Archive: The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
       cycle: 'Cycle 7 · exp08',
-      caption: '45x45 counterfactual map bounded by Weinberg Freeze-Out, Atomic Hydrogen Cooling (T_vir = 10^4 K), and Tegmark-Rees planetary orbit disruption (t_disrupt < 4.5 Gyr above 48.4x Q_0).',
+      caption: '45x45 counterfactual map bounded by Weinberg Freeze-Out, Atomic Hydrogen Cooling, and Tegmark-Rees planetary orbit disruption (41.19% habitable plane).',
       src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png`
-    },
-    {
-      title: 'pynucastro Hoyle Resonance Forging: Fixed-T Illusion vs. Self-Regulation',
-      cycle: 'Cycle 7 · exp08',
-      caption: '4-species JINA ReacLib He-burning ODEs showing how hydrostatic gravity self-regulates T_burn (1.27e8 -> 3.27e8 K) to widen C+O forging 1.5x while Neon overshoot still caps Delta E.',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig3_stellar_hoyle_forging_redteam.png`
-    },
-    {
-      title: 'Ab Initio PySCF Life Molecules & Relativistic Dirac-Coulomb X2C Water',
-      cycle: 'Cycle 7 · exp08',
-      caption: 'B3LYP/cc-pvdz predicts H2O (D0 = 9.512 eV, dipole 1.92 D) while exact X2C Dirac-Coulomb relativity softens O-H bonds up to -6.71% at 12x alpha_0 (Iron 1s collapse at Z_Fe*alpha = 1).',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig4_relativistic_chemistry_alpha_sweep.png`
-    },
-    {
-      title: 'Joint 6-Engine Survival Cascade & 4-Pronged Adversarial Red-Team Battery',
-      cycle: 'Cycle 7 · exp08',
-      caption: '3,000 counterfactual universes (1.47% survive all 6 engines), Weinberg prior/mass sensitivity (Flat vs Log vs SFR), stellar density buffers, and 2D Q^3 ridge killed at 90,375x by planet chaos.',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig5_joint_6engine_habitability_and_redteam.png`
-    },
-    {
-      title: 'Cycle 6 Archive: The First Three Minutes Cascade & Schramm Diagram',
-      cycle: 'Cycle 6 · exp07',
-      caption: '63-net PRyMordial BBN from t = 0.01 s to 10^5 s (Deuterium Bottleneck breaks at 248.4 s) alongside exact CAMB r_d = 147.101 Mpc.',
-      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig1_first_three_minutes_timeline.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 8 — 2026-12-15 (Horizon III Phase 9: Quantum-to-Cosmos Fine-Structure Bridge Across 5 Scales)',
+      bullets: [
+        'Computed ab initio PySCF X2C Be->Hg clock ladder (Hg 5d->6s K = -1.616), NH3 umbrella DVR (K_mu = -4.10), CH3OH Mathieu torsion (K_mu = +32.38), and novel X2C relativistic tunneling shift proving CH3OH is 47x cleaner than NH3 against alpha-contamination!',
+        'Late-time 5-scale Bayesian arena: Yb+ optical clocks pin linear DE couplings to |zeta| < 1.9e-8, whereas Damour-Polyakov quadratic coupling (DS_Noon_Quadratic) evades clocks & MICROSCOPE WEP with +5.40 ln Z (221:1).',
+        'Early-universe Peebles+CAMB bridge pulls H0 from 67.05 -> 70.96 ± 0.77 (+8.71 ln Z w/ SH0ES; null without SH0ES); Red-Team exposes 4.69σ Keck/VLT dipole, Oklo S-R=+0.11 blindness pole, and 69.0% legacy false alarms across 200 nulls.'
+      ]
+    },
     {
       title: 'Cycle 7 — 2026-12-15 (Horizon II Finale — Phase 8: Weinberg Bound, Habitable Island, Stellar Hoyle Forging & Relativistic X2C Water)',
       bullets: [
@@ -1025,16 +1048,9 @@ export const LAB_HIGHLIGHTS = {
         'Cross-Horizon breakthrough across 21 joint Early+Late MCMC+IS chains: Cycle 4 SR_Best_1p beats Lambda-CDM by +4.43 lnZ (84:1 on Dovekie+DESI2+CC+RSD; +3.42 Pantheon+; +6.08 Union3) and pulls n_s down into 0.12σ–0.57σ agreement with Starobinsky R^2, while DS_Noon_Thawing scores +2.97 lnZ at S8 = 0.779.',
         'Red-Team killed tau and reheating escape hatches (higher tau worsens R^2 to 2.64σ; PGW caps R^2 at n_s <= 0.9681) and found global LEE p = 0.010 across 200 synthetic Starobinsky null universes.'
       ]
-    },
-    {
-      title: 'Cycle 4 — 2026-12-12 (Phase 5: Symbolic Equation Discovery, Non-BH Dark Sector & 7th-Probe Growth)',
-      bullets: [
-        'Generated and screened 341 unique expansion equations across Union3, Pantheon+, and DES-Dovekie, autonomously discovering ((p0 / x))^x (mean dAIC = -8.47) — which predicts all 13 DESI DR2 BAO points blindly from Pantheon+ at chi2 = 10.62 (vs Lambda-CDM 37.85).',
-        'Built conserved-baryon DM-to-DE transfer physics (0.0σ LIGO BH violation) plus Probe #7 (24 RSD f*sigma8 measurements). DS_Noon_Thawing leads all 3 SN surveys (+1.52 to +2.59 ln Z), while 0-knob x^(exp(-x)) lands squarely on DES Y6-KiDS clustering (S8 = 0.800, Joint +0.94 ln Z).',
-        'Red-Team proved 6 synthetic Lambda-CDM universes produce at most +1.13 dAIC noise (vs +11.46 real Union3), while DES-Dovekie low-z calibration still erases 0p SR gains.'
-      ]
     }
   ]
 };
+
 
 

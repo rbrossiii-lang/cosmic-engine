@@ -103,6 +103,11 @@ class UniverseState:
     g_newton_ratio: float = 1.0
     hoyle_energy_shift_mev: float = 0.0
 
+    # Cross-Domain Varying-Constant Coupling (Phase 9)
+    zeta_alpha: float = 0.0
+    gut_R_mu: float = 0.0
+    de_coupling_model: str = "none"
+
     @property
     def h(self) -> float:
         return self.H0 / 100.0

@@ -21,6 +21,8 @@ from src.likelihoods import MultiProbeLikelihood
 
 
 def _default_x0(like: MultiProbeLikelihood) -> np.ndarray:
+    if hasattr(like, "default_x0"):
+        return np.asarray(like.default_x0(), dtype=float)
     base = [0.31, 0.68, 0.0224]
     if like.model == "LCDM":
         x0 = base
