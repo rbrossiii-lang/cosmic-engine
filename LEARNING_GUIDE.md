@@ -162,3 +162,34 @@ When we swap out $\Lambda\text{CDM}$ for Cycle 4's best dynamical dark-energy la
 - **$n_s$ drops back from $0.9722$ to $0.9696$**, rescuing Starobinsky $R^2$ from $1.51\sigma$ all the way down to **$0.49\sigma$**!
 
 Either dark energy really is evolving today (making Starobinsky $R^2$ completely healthy!), or if $\Lambda\text{CDM}$ is held rigid, 98.5%–99% of simulated Starobinsky universes reject the `SPA+BK18+DESI2` combination ($p_{\rm LEE} = 0.010$), pointing instead to steeper-approach potentials like our autonomous symbolic discovery **`SYM0_Arctan2`: $V(\phi) \propto \arctan(\phi)^2$** ($\Delta\ln Z = +3.02$ over $R^2$)!
+
+
+---
+
+## 22. The First Three Minutes & The Deuterium Bottleneck (Cycle 6 Lesson)
+
+Imagine baking cosmic elements in an oven that starts at **100 billion Kelvin** ($t = 0.01\text{ s}$) and cools down at breakneck speed as space expands.
+- At **$t \approx 1\text{ s}$ ($T \approx 0.8\text{ MeV}$)**, the weak nuclear force can no longer keep flipping protons and neutrons back and forth fast enough to outrun cosmic expansion. Neutrons **freeze out** at a ratio of roughly **1 neutron for every 6 protons** (and slowly tick downward via free-neutron radioactive decay, $\tau_n \approx 878\text{ s}$).
+- You might expect protons and neutrons to immediately fuse into Helium-4 — **except they hit the Deuterium Bottleneck!** To build Helium-4, you first have to fuse $p + n \to \mathrm{D} + \gamma$ (Deuterium, "heavy hydrogen"). Because Deuterium is weakly bound ($2.22\text{ MeV}$) and there are **1.6 billion photons for every single proton** ($\eta_{10} = 6.12$), blazing high-energy photons instantly blast every newly formed Deuterium nucleus back apart!
+- Only at **$t = 248\text{ seconds}$ (~4 minutes, $T = 72\text{ keV}$)** does the universe finally cool enough for Deuterium to survive. The instant the bottleneck breaks (`fig1` of [`exp07`](experiments/exp07_bbn_first_three_minutes.py)), almost **every surviving neutron** snaps into ultra-stable Helium-4 ($Y_p = 24.7\%$ by mass), leaving $75.3\%$ Hydrogen, a tiny trace of leftover Deuterium ($\mathrm{D}/\mathrm{H} \approx 2.5 \times 10^{-5}$, our sharpest **cosmic baryometer**!), and traces of $^3\mathrm{He}$ and $^7\mathrm{Li}$.
+
+## 23. Why `PRIMAT` vs. `NACRE II` & `Aver+21` vs. `EMPRESS+22` Matter (Nuclear Systematics vs. New Physics)
+
+Even in the First Three Minutes, **two subtle modern controversies** test Standard Big Bang Nucleosynthesis (SBBN):
+1. **Nuclear Rate Compilations (`PRIMAT` vs. `NACRE II`):** Measuring nuclear cross-sections like $d(d,n)^3\mathrm{He}$ in underground accelerators is hard — `NACRE II` sits `-4.4%` below `PRIMAT` at $T_9 = 0.8\text{ GK}$. That tiny difference shifts predicted $\mathrm{D}/\mathrm{H}$ from `2.445` (`PRIMAT`, `-1.6σ` below Cooke+18 quasars) to `2.502` (`NACRE II`, dead-center at `-0.2σ`!). Our 40-draw Nuclear Monte Carlo proved this is a nuclear-data systematic, not new physics.
+2. **The EMPRESS Helium Anomaly:** Standard metal-poor galaxy measurements (`Aver+21`: $Y_p = 0.2453 \pm 0.0034$) match SBBN effortlessly ($\Delta\ln Z < -0.95$ against new physics). The Japanese **EMPRESS** survey measured $Y_p = 0.2370 \pm 0.0034$ — which *by itself* looks like either missing dark radiation ($\Delta N_{\mathrm{eff}} = -0.50$) or a primordial imbalance between neutrinos and antineutrinos (**lepton asymmetry**, $\xi_{\nu_e} = +0.041$). Adding Planck 2018 CMB **kills** $\Delta N_{\mathrm{eff}}$ ($\Delta\ln Z = -1.97$), isolating the entire EMPRESS debate onto whether `EMPRESS` has an observational systematic or a genuine primordial neutrino asymmetry ($\Delta\ln Z = +2.37$).
+
+## 24. The Hydrogen-Life Cliff: Why $m_n > m_p$ by Just 0.14% Makes Water Possible
+
+Why is the universe $75\%$ Hydrogen (the fuel for long-lived stars and the **H** in $\mathrm{H}_2\mathrm{O}$) instead of $100\%$ inert Helium?
+- In our universe, a neutron is heavier than a proton by just **$Q = m_n - m_p = 1.293\text{ MeV}$** (only **0.14%** of a proton's mass!). Because neutrons cost slightly more energy to make, Boltzmann's factor $e^{-Q/T}$ leaves far fewer neutrons than protons when weak interactions freeze out.
+- In [`exp07`](experiments/exp07_bbn_first_three_minutes.py) Part C (holding the weak force $G_F$ physically fixed), we swept $Q$ across counterfactual universes:
+  - **Lower $Q$ to $0.60\text{ MeV}$:** Neutrons become nearly as abundant as protons and decay 100x slower, locking **`63.9%` of all matter into inert Helium** (slashing hydrogen fuel in half!). Drop $Q$ just slightly further below the electron mass ($0.511\text{ MeV}$), and protons capture electrons to turn into neutrons — **wiping out hydrogen atoms and water completely!**
+  - **Raise $Q$ to $2.20\text{ MeV}$:** Almost all neutrons vanish before BBN ($Y_p = 0.0000$, pure hydrogen).
+- *(Bonus Red-Team Catch: Default `PRyMordial` holds $\tau_n = 878.4\text{ s}$ fixed even when $Q$ changes, which secretly rescales $G_F$ by $100\times$ and flips the sign of $Y_p(Q)$! Disabling `tau_n_flag` when varying masses restored exact microphysics.)*
+
+## 25. The Cosmic Lithium Problem: A $10.8\sigma$ Mystery Nuclear Noise Cannot Solve
+
+Standard BBN nails Hydrogen, Helium-4, and Deuterium across **nine orders of magnitude** — yet for **Lithium-7**, our 63-reaction network predicts $^7\mathrm{Li}/\mathrm{H} = 5.47 \times 10^{-10}$, while ancient metal-poor Milky Way halo stars (Sbordone+2010 Spite plateau) show only **$(1.58 \pm 0.31) \times 10^{-10}$** — **$3.46\times$ lower**!
+- Could experimental uncertainties in our 12 key BBN nuclear rates explain the gap? Our exact 12-reaction sensitivity Jacobian (`fig4`) proves all 12 nuclear uncertainties combined add up to just **$\pm 3.3\%$** (top lever: $^3\mathrm{He}(\alpha,\gamma)^7\mathrm{Be}$ at $+2.3\%$) — leaving a **$10.8\sigma$ wall**! That means the Lithium Problem requires either **astrophysical stellar depletion** (lithium slowly sinking into hot stellar interiors over 13 billion years) or exotic early-universe physics beyond standard nuclear rates.
+- *(Study pairing in [`CURRICULUM.md`](CURRICULUM.md): connect today's First Three Minutes & nuclear bottleneck to **Stage 5 — MIT 8.286: The Early Universe** before we launch our Phase 8 grand finale on Counterfactual Universes & Habitability!)*

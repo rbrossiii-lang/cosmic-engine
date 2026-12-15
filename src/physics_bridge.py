@@ -505,6 +505,7 @@ def run_bbn(
             "save_bckg_flag",
             "compute_nTOp_flag",
             "save_nTOp_flag",
+            "tau_n_flag",
             "smallnet_flag",
             "nacreii_flag",
             "T0CMB",
@@ -537,6 +538,12 @@ def run_bbn(
         PRyMini.save_bckg_flag = False
         PRyMini.compute_nTOp_flag = compute_weak
         PRyMini.save_nTOp_flag = save_weak
+        masses_changed = (
+            abs(state.m_n_mev - SM_M_N_MEV) > 1e-9
+            or abs(state.m_p_mev - SM_M_P_MEV) > 1e-9
+            or abs(state.m_e_mev - SM_M_E_MEV) > 1e-9
+        )
+        PRyMini.tau_n_flag = not masses_changed
         PRyMini.smallnet_flag = bool(smallnet)
 
         want_nacreii = rate_choice == "nacreii"

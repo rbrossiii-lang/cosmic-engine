@@ -919,6 +919,16 @@ export const GLOSSARY = [
     detail: 'While inside the horizon (k >> aH), Bunch-Davies quantum modes oscillate. Once stretched outside k = aH during inflation, they freeze into permanent classical density seeds that grew into today\'s cosmic web.'
   },
   {
+    term: 'Big Bang Nucleosynthesis (BBN) & Deuterium Bottleneck',
+    analogy: 'A 4-minute cosmic oven where blazing photons shatter Deuterium until the cosmos cools enough to snap neutrons into Helium.',
+    detail: 'Tested in Cycle 6 with 63-reaction networks (PRyMordial + pynucastro + CAMB): n/p freeze-out occurs at t ~ 1 s, the Deuterium Bottleneck breaks at t = 248 s (T = 72 keV), forging 24.7% He-4 and 75.3% Hydrogen.'
+  },
+  {
+    term: 'Cosmic Lithium Problem',
+    analogy: 'Standard BBN nails Hydrogen, Helium, and Deuterium to sub-percent precision — yet predicts 3.5x too much Lithium-7.',
+    detail: 'Cycle 6 proved via a 12-reaction nuclear Jacobian that all nuclear rate uncertainties combined add only ±3.3% (a 10.8σ gap), pointing to stellar depletion or exotic early-universe physics.'
+  },
+  {
     term: 'Entropy & Arrow of Time',
     analogy: 'Energy naturally spreads out — and living complexity thrives by riding that downhill flow.',
     detail: 'Because the Big Bang started in an extraordinarily low-entropy state, energy flows from hot stars to cold space, fueling chemistry, evolution, and consciousness.'
@@ -926,52 +936,60 @@ export const GLOSSARY = [
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 5 (Horizon II) Complete: 9 CMB+BK18+DESI Archives, 150 Symbolic Inflatons & Dynamical Dark Energy Rescuing Starobinsky R²!',
+  headline: 'Cycle 6 (Horizon II Phase 7) Complete: First Three Minutes 63-Reaction BBN, Hydrogen-Life Cliff, EMPRESS Split & 10.8σ Cosmic Lithium Wall!',
   metrics: [
-    { label: 'Inflation Archives Unified', value: '9 CMB+BAO', sub: 'Planck, ACT DR6, SPT-3G D1, BK18 & DESI DR2 (24x18 GL lnZ)' },
-    { label: 'Symbolic Inflaton Winner', value: 'atan(phi)^2', sub: '0 free parameters: +3.02 lnZ (20.4:1) vs R^2 on SPA+DESI2' },
-    { label: 'Cross-Horizon R^2 Rescue', value: '+4.43 lnZ', sub: 'Cycle 4 SR_Best_1p cuts R^2 tension 1.51σ -> 0.49σ (0.12σ on PP!)' },
-    { label: '200 Starobinsky Nulls (LEE)', value: 'p = 0.010', sub: 'PGW pincer caps R^2 n_s <= 0.9681; higher tau worsens to 2.64σ' }
+    { label: 'Deuterium Bottleneck', value: 't = 248 s', sub: 'T = 72.1 keV: 63-net PRyMordial + CAMB r_d = 147.101 Mpc (-0.026%)' },
+    { label: 'SBBN vs. Dark Radiation', value: 'SBBN Wins', sub: 'dlnZ = -1.65 (dNeff) on Standard+Planck18; SH0ES DR stalls at H0=70.10' },
+    { label: 'Hydrogen-Life Cliff', value: 'Yp -> 63.9%', sub: 'Lowering Q=m_n-m_p from 1.293->0.60 MeV cuts H fuel in half!' },
+    { label: 'Cosmic Lithium Wall', value: '10.8σ Gap', sub: 'SBBN 3.46x above Sbordone+10; 12-rxn nuclear RSS is only ±3.3%' }
   ],
   plots: [
     {
-      title: 'Inflation Frontier: Empirical CMB+DESI Contours & Bayes Shift',
-      cycle: 'Cycle 5 · exp06',
-      caption: 'Pure CMB datasets keep Starobinsky R^2 near #1, while DESI DR2 / Lensing shifts n_s right toward atan(phi)^2 (+3.02 lnZ), Inverse-Exp (+2.58 lnZ), and Poly-alpha k=2 (+2.45 lnZ).',
-      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig1_r_ns_inflation_arena.png`
+      title: 'The First Three Minutes Cascade & Classic Schramm Diagram',
+      cycle: 'Cycle 6 · exp07',
+      caption: 'Exact PRyMordial nuclear cascade from t = 0.01 s to 10^5 s (Deuterium Bottleneck breaks at 248 s) paired with the Schramm diagram across 3 orders of magnitude in eta_10.',
+      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig1_first_three_minutes_timeline.png`
     },
     {
-      title: '150-Potential Symbolic Discovery & Bunch-Davies Mukhanov-Sasaki Freeze-Out',
-      cycle: 'Cycle 5 · exp06',
-      caption: 'Left: Zero-knob atan(phi)^2 tops 150 symbolic laws. Right: Exact quantum vacuum oscillations freeze solid across k = aH (N_*=55), matching 2nd-order horizon flow to 1.15e-5 in n_s.',
-      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig2_symbolic_inflaton_discovery_and_ms.png`
+      title: 'BBN vs. Planck CMB Contours & Hubble-Tension Dark-Radiation Test',
+      cycle: 'Cycle 6 · exp07',
+      caption: 'Left: PRIMAT vs NACRE II vs EMPRESS+22 in (Omega_b h^2, N_eff). Right: Exact CAMB r_d + BBN + DESI DR2 crushes the dark-radiation Hubble escape hatch (H0=70.10, +10.4 chi2).',
+      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig2_bbn_cmb_arena_and_hubble.png`
     },
     {
-      title: 'Quantum-to-Galaxy Macro Bridge: P(k) Tilt, Running alpha_s & Poisson S8',
-      cycle: 'Cycle 5 · exp06',
-      caption: 'Higher spectral index n_s = 0.9728 and positive running alpha_s = +0.0063 amplify cluster-scale matter fluctuations by +2% to +5% under Poisson growth.',
-      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig3_quantum_to_galaxy_growth_bridge.png`
+      title: 'Counterfactual Fundamental Constants: The Hydrogen-Life Cliff',
+      cycle: 'Cycle 6 · exp07',
+      caption: 'Sweeping Q = m_n - m_p (fixed G_F), gravity G_N at t = 1 s, Bottle vs. Beam neutron lifetime (4.4σ lab anomaly = 0.60σ in Y_p), and eta_10 cosmic composition.',
+      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig3_fundamental_constants_habitability.png`
     },
     {
-      title: 'Cross-Horizon Synthesis: Late Dark Energy Rescues Early Inflation!',
+      title: 'Cross-Database Nuclear Audit & 10.8σ Cosmic Lithium Tornado',
+      cycle: 'Cycle 6 · exp07',
+      caption: 'PRIMAT vs. NACRE II vs. JINA ReacLib (pynucastro) at T9 = 0.8 GK, plus 12-reaction Jacobian proving nuclear rate errors (±3.3% RSS) cannot bridge the -71% Lithium gap.',
+      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig4_cosmic_lithium_and_nuclear_audit.png`
+    },
+    {
+      title: '4-Pronged BBN Red-Team: 7-Quasar Jackknife, Nuclear MC & 200 Nulls',
+      cycle: 'Cycle 6 · exp07',
+      caption: 'Cooke+18 7-quasar jackknife, 40-draw Nuclear MC (PRIMAT 1.27% vs NACRE II 3.50%), 8-way systematic matrix (Aver+21 kills EMPRESS), and 200 true-SBBN null injections.',
+      src: `${REPO_RAW}/results/exp07_bbn_first_three_minutes/fig5_redteam_quasar_jackknife_and_nulls.png`
+    },
+    {
+      title: 'Cycle 5 Archive: Cross-Horizon Dark Energy Rescuing Starobinsky R²',
       cycle: 'Cycle 5 · exp06',
-      caption: 'Replacing rigid Lambda with Cycle 4 symbolic law SR_Best_1p wins +4.43 lnZ (84:1) on 5 probes and pulls n_s back from 0.9722 to 0.9696 (0.49σ from R^2; 0.12σ with Pantheon+).',
+      caption: 'Replacing rigid Lambda with Cycle 4 symbolic law SR_Best_1p wins +4.43 lnZ (84:1) on 5 probes and pulls n_s back from 0.9722 to 0.9696 (0.49σ from R^2).',
       src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig4_cross_horizon_de_inflation_bridge.png`
-    },
-    {
-      title: '4-Pronged Red-Team: tau_reio Trap, PGW Reheating Pincer & 200 Nulls',
-      cycle: 'Cycle 5 · exp06',
-      caption: 'Higher tau worsens Starobinsky (2.64σ), PGW Delta N_eff < 0.30 + BBN caps R^2 at n_s <= 0.9681, and only 2/200 null universes exceed the 133-law Look-Elsewhere gain (p = 0.010).',
-      src: `${REPO_RAW}/results/exp06_inflation_quantum_to_cosmos/fig5_redteam_tau_reheating_and_nulls.png`
-    },
-    {
-      title: 'Cycle 4 Archive: 341-Equation Symbolic Discovery Pareto Frontier',
-      cycle: 'Cycle 4 · exp05',
-      caption: 'Cycle 4 law ((p0/x))^x predicts all 13 unseen DESI DR2 points blindly from Pantheon+ at chi2 = 10.62 (vs Lambda-CDM 37.85).',
-      src: `${REPO_RAW}/results/exp05_equation_discovery_and_dark_sector/fig1_symbolic_pareto_frontier.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 6 — 2026-12-14 (Phase 7: First Three Minutes, 63-Reaction BBN, Fundamental Constants & Cosmic Lithium)',
+      bullets: [
+        'Ran 63-reaction PRyMordial (PRIMAT vs NACRE II), pynucastro JINA ReacLib audit, and exact CAMB YHe->r_d bridge (147.101 Mpc, -0.026% match). Standard Aver+21 + Cooke+18 + Planck18 favors SBBN decisively (dlnZ = -1.65 vs DeltaNeff), while EMPRESS+22 + Planck18 kills DeltaNeff (-1.97) and isolates lepton asymmetry xi_nu = +0.033 (+2.37 lnZ).',
+        'Exact CAMB + BBN + DESI DR2 crushes the dark-radiation Hubble-tension escape hatch (best +SH0ES stalls at H0=70.10, +10.42 chi2).',
+        'Mapped the fixed-G_F Hydrogen-Life Cliff (Q=0.60 MeV -> Y_p=63.9%, Q=2.20 MeV -> Y_p=0.00%) and proved via 12-reaction Jacobian (±3.3% RSS) that nuclear rate noise cannot solve the 10.8σ (3.46x) Cosmic Lithium Problem.'
+      ]
+    },
     {
       title: 'Cycle 5 — 2026-12-13 (Phase 6: Cosmic Inflation, 150 Symbolic Inflatons & Cross-Horizon Unification)',
       bullets: [
@@ -994,14 +1012,6 @@ export const LAB_HIGHLIGHTS = {
         'Built an 80-step RK4 coupled baryon-to-CCBH & Fermi-Dirac neutrino solver and tested it across 6 cosmology probes plus 259 uniform FAR < 1/yr LIGO/Virgo/KAGRA binary black holes.',
         'Cosmology loved the thawing coupling shape (beating Lambda-CDM on Pantheon+, DES-Dovekie, and Union3 with 1 fewer parameter than w0waCDM), and relaxed the neutrino mass squeeze.',
         'HOWEVER, re-projecting 259 LIGO black holes backward in time forced too many mergers to be born below the 2 solar-mass floor — falsifying k = 3 at 6.70σ and thawing k = 2.71 at 6.21σ!'
-      ]
-    },
-    {
-      title: 'Cycle 2 — 2026-12-11 (Phase 2 & 3: Calibration Forensics + Model-Free GP Reconstruction)',
-      bullets: [
-        'Compared 339 identical exploding stars in DES-Dovekie vs. Pantheon+ and uncovered a 4.18σ (+0.0327 mag) low-z vs. high-z calibration step.',
-        'Adding 1 calibration offset beats w0waCDM in Bayesian Evidence on DES-Dovekie, while Pantheon+ and Union3 still retain a residual signal.',
-        'Built a model-free 8D Gaussian Process spline and validated against 25 full-covariance synthetic Lambda-CDM null universes.'
       ]
     }
   ]
