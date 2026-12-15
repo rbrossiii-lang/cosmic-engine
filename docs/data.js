@@ -991,56 +991,88 @@ export const GLOSSARY = [
     tag: 'Stage 1',
     analogy: 'An impossible birth certificate where the cosmos ends up younger than the oldest stars inside the Milky Way.',
     detail: 'Dropping Dark Energy gives t0 = 9.68 Gyr (EdS) or 11.67 Gyr (Open) — contradicting ~13.5 Gyr stars, whereas DESI2+Planck+CC+Pantheon+ yields 13.751 (+0.016/-0.014) Gyr.'
+  },
+  {
+    term: 'Kretschmann Curvature (K) vs. Ricci Trace (R)',
+    tag: 'Stage 2',
+    analogy: 'Averaging +10 and -10 gives 0 even in a hurricane — Kretschmann K measures total tidal violence without canceling out.',
+    detail: 'In pure radiation, Einstein’s average Ricci scalar R nearly cancels to 0 (except tiny bumps at e+- and QCD transitions), whereas coordinate-invariant Kretschmann curvature K proportional to t^-4 climbs 243 orders of magnitude to K_P at t = 5.97e-44 s.'
+  },
+  {
+    term: 'Heisenberg–Horizon Collision & Quantum Foam',
+    tag: 'Stage 2',
+    analogy: 'Trying to pack an elephant into a shoebox smaller than its own quantum blur.',
+    detail: 'Rewinding shrinks the cosmic horizon R_H = c/H while growing quantum wavelength lambda_C = hbar/(M_H c). They collide at t = 3.81e-44 s (9.06 holographic bits left, 1.0 bit at 1.27e-44 s), forbidding a zero-volume point whenever hbar > 0.'
+  },
+  {
+    term: 'Raychaudhuri Focusing & Singularity Wall',
+    tag: 'Stage 2',
+    analogy: 'Once every marble rolls downhill together (1 + 3w > 0), Einstein’s math proves they MUST collide in finite time.',
+    detail: 'Only the last ~6 Gyr of Dark Energy violates the Strong Energy Condition; rewinding past z = 0.62 locks 1 + 3w >= +1.0 all the way back, guaranteeing finite-time geodesic collapse unless quantum gravity or Stage 3–5 physics takes over.'
+  },
+  {
+    term: 'Real-Telescope Inflation Shield (BK18)',
+    tag: 'Stage 2',
+    analogy: 'A speed-trap camera on cosmic gravitational waves proving the radiation Big Bang never got hotter than 5.7e15 GeV.',
+    detail: 'Real BICEP/Keck + Planck + ACT + SPT + DESI bounds (r < 0.035) cap H <= 4.63e13 GeV (2e20x lower curvature than the Planck Wall), forcing classical thermal radiation to stop at t >= 7.11e-39 s — 132,000x before the Planck crash.'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 9 (Stage 1 Complete — Rewinding the Clock): CAMB-Verified Friedmann Rewind, Fingertip Myth Demolished (5.70×10^80 Patches) & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)!',
+  headline: 'Cycle 10 (Stage 2 Complete — Hitting the Singularity Wall): SymPy-Verified Curvature Blow-Up (K ∝ t⁻⁴), Heisenberg 1-Bit Cliff, Real BK18 Inflation Shield & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)!',
   metrics: [
-    { label: 'Real-Data Cosmic Age', value: '13.751 Gyr', sub: 'DESI2+Planck+CC+PP MCMC (z_acc=0.663, chi_obs=46.25 Gly); matches CAMB to 0.0023%' },
-    { label: '1 cm Fingertip Patch Count', value: '5.70 × 10⁸⁰', sub: 'At t = 2.01e-38 s; whole closed cosmos >= 4,390x our observable volume (95% CL)' },
-    { label: 'No-DE Age Crisis', value: '9.68 Gyr EdS', sub: 'Open_NoDE 11.67 Gyr — younger than 13.5 Gyr MW stars; Zero-CMB DESI2+CC chi2 = 1600.6' },
-    { label: 'Red-Team Thermal & DE', value: '3.004× / -0.46%', sub: 'Constant-g_* misses T at a=1e-29 by 3.004x; SR_Best_1p shifts t_rec by just -0.46%' }
+    { label: 'Kretschmann Wall (K = K_P)', value: '5.97 × 10⁻⁴⁴ s', sub: 'Climbs 243 decades; SymPy 0 residual; R_obs = 17.27 [17.24–17.29] μm (MCMC)' },
+    { label: 'Heisenberg Clash & 1-Bit', value: '3.81 × 10⁻⁴⁴ s', sub: 'λ_C(M_H) = R_H at 9.06 bits; 1.0 bit at 1.27e-44 s; Dvali 107-species at 6.17e-43 s' },
+    { label: 'BK18 Inflation Shield', value: '7.11 × 10⁻³⁹ s', sub: 'SPA+BK18+DESI2 r95 < 0.0349 blocks radiation 132,000× early (2.0e20× below K_P)' },
+    { label: 'Classical Bounce No-Go', value: '63.3 Decades Short', sub: 'Real Ω_k >= -0.0010 curvature is 5.5e-64 of radiation at wall; Stage 4 LQC finite 0.41 ρ_P' }
   ],
   plots: [
     {
-      title: 'Stage 1: Rewinding a(t), H(t), True Stretch Speed da/dt & Standard-Model Thermal g_*(T)',
+      title: 'Stage 2: Curvature Blow-Up (K ∝ t⁻⁴ vs Ricci Trace R ≈ 0), Raychaudhuri & Tidal Shredding',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'SymPy-verified FLRW invariants: radiation cancels Ricci R except e+-/QCD bumps while Kretschmann K climbs 243 decades to K_P; Raychaudhuri focusing guarantees collapse; thermal heat melts matter before pure tides tear atoms (1.8e-14 s) & protons (5.9e-24 s).',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_trace_surprise.png`
+    },
+    {
+      title: 'Stage 2: Heisenberg–Horizon Collision, 10^122 → 1 Bit Crash & Dialing ħ → 0',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'R_H shrinks into growing quantum wavelength lambda_C at t = 3.81e-44 s (9.06 bits), holographic entropy hits 1 bit at 1.27e-44 s, and dialing hbar -> 0 restores the GR singularity linearly in sqrt(hbar).',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig2_heisenberg_horizon_and_holography.png`
+    },
+    {
+      title: 'Stage 2: Real BK18+Planck+ACT+SPT Inflation Shield & Stage 3–5 Singularity Escapes',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'Real B-mode gravitational-wave limits (r95 < 0.0349) block classical thermal radiation 20+ orders of magnitude in curvature before the Planck Wall — motivating Stage 4 LQC Bounce (max 0.41 rho_P) & Stage 3/5 No-Boundary/Inflation.',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_real_data_inflation_shield_and_escapes.png`
+    },
+    {
+      title: 'Stage 2 Red-Team: Coordinate Invariance, 63-Decade Curvature No-Go, MCMC & QG Cutoffs',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'e-folds N = ln(a) -> -inf cannot cure K -> inf; DESI2+Planck Ω_k >= -0.0010 is 5.5e-64 too weak to bounce; real-data MCMC pins wall R_obs = 17.27 um; and Dvali 107-species lowers cutoff 10.3x earlier.',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig4_redteam_singularity_audit.png`
+    },
+    {
+      title: 'Stage 1 Archive: Rewinding a(t), H(t), True Stretch Speed da/dt & Standard-Model Thermal g_*(T)',
       cycle: 'Cycle 9 · exp10',
-      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from t = 13.80 Gyr back to the Planck Wall, capturing d(ln a)/d(ln t) slopes (0.50 -> 0.66 -> 0.95) and the da/dt braking-to-acceleration turnaround at 7.74 Gyr.',
+      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from 13.80 Gyr back to the Planck Wall, capturing the da/dt turnaround at 7.74 Gyr.',
       src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
     },
     {
-      title: 'Stage 1: Killing the "Fingertip Explosion" Myth — Observable Sphere vs. Causal Horizon R_p(t)',
+      title: 'Stage 1 Archive: Killing the "Fingertip Explosion" Myth — 5.70×10⁸⁰ Disconnected Patches',
       cycle: 'Cycle 9 · exp10',
-      caption: 'Even when our 46.16 Gly observable sphere shrinks to 1 cm (t = 2.01e-38 s), it contains 5.70e80 causal horizons; and DESI2+Planck bounds the whole cosmos at >= 4,390x our observable volume.',
+      caption: 'Even when our 46.16 Gly observable sphere shrinks to 1 cm (t = 2.01e-38 s), it packs 5.70e80 causal horizons; DESI2+Planck bounds whole volume >= 4,390x our observable sphere.',
       src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
-    },
-    {
-      title: 'Stage 1: The Cosmic Age Crisis Across 7 Universes & Real-Data Posterior',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Matter-only EdS (9.68 Gyr) and Open No-DE (11.67 Gyr) die younger than 13.5 Gyr Milky Way stars; real DESI2+Planck+CC+Pantheon+ pins t0 = 13.751 Gyr and survives even zero-CMB/zero-SN jackknife.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png`
-    },
-    {
-      title: 'Stage 1 Red-Team: Constant-g_* Breakdown (3.004x), Whole-Universe Size & Stage 2 Planck Wall',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Four-pronged Red-Team: constant g_* overpredicts early T by 3.004x, curvature pins whole volume >= 4,390x obs, Zero-CMB DESI2+CC crushes No-DE (1600.6 vs 26.9), and Stage 2 Planck Density Wall sits at t = 9.33e-45 s (6.81 um).',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png`
-    },
-    {
-      title: 'Cycle 8 Archive: Late-Time Rolling DE Pincer & Ab Initio PySCF X2C Clocks',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'Yb+ optical clocks pin linear DE couplings to |zeta| < 1.9e-8, while Damour-Polyakov quadratic coupling wins +5.40 ln Z (221:1) cleanly.',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png`
-    },
-    {
-      title: 'Cycle 7 Archive: The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
-      cycle: 'Cycle 7 · exp08',
-      caption: '45x45 counterfactual map bounded by Weinberg Freeze-Out, Atomic Hydrogen Cooling, and Tegmark-Rees planetary orbit disruption (41.19% habitable plane).',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 10 — 2026-12-15 (Mission Spine Stage 2: Hitting the Singularity Wall & Interactive Simulator)',
+      bullets: [
+        'Built SymPy-verified curvature, Raychaudhuri, and quantum-breakdown engine (src/singularity_wall.py + exp11) + Interactive Explorer (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html): proves FLRW invariants to 0 symbolic residual (0.0065% finite-diff match) and exposes why Ricci trace R nearly vanishes in radiation while Kretschmann K ~ t^-4 explodes 243 decades to K_P at t = 5.966e-44 s.',
+        'Quantified the Heisenberg-Horizon Clash (lambda_C = R_H at t = 3.812e-44 s, 9.06 bits), Holographic 1-Bit floor (1.266e-44 s), Dvali 107-species cutoff (6.165e-43 s), and proved dialing hbar -> 0 erases the quantum wall cleanly as t ~ sqrt(hbar).',
+        'Connected real BK18+Planck+ACT+SPT+DESI2 B-mode bounds (r95 < 0.0349) to cap thermal radiation 20.3 decades below K_P (t_shield >= 7.11e-39 s, 131,821x before Planck), and proved DESI2+Planck Omega_k >= -0.0010 falls 63.3 decades short of a classical bounce.'
+      ]
+    },
     {
       title: 'Cycle 9 — 2026-12-15 (Mission Spine Stage 1: Rewinding the Cosmic Clock & Interactive Simulator)',
       bullets: [
@@ -1072,17 +1104,10 @@ export const LAB_HIGHLIGHTS = {
         'Exact CAMB + BBN + DESI DR2 crushes the dark-radiation Hubble-tension escape hatch (best +SH0ES stalls at H0=70.10, +10.42 chi2).',
         'Mapped the fixed-G_F Hydrogen-Life Cliff (Q=0.60 MeV -> Y_p=63.9%, Q=2.20 MeV -> Y_p=0.00%) and proved via 12-reaction Jacobian (±3.3% RSS) that nuclear rate noise cannot solve the 10.8σ (3.46x) Cosmic Lithium Problem.'
       ]
-    },
-    {
-      title: 'Cycle 5 — 2026-12-13 (Phase 6: Cosmic Inflation, 150 Symbolic Inflatons & Cross-Horizon Unification)',
-      bullets: [
-        'Ingested 9 public CMB/BK18/DESI archives and built exact Bunch-Davies Mukhanov-Sasaki quantum ODE + reheating PGW + 150 symbolic inflaton solvers (MS vs KG match: 1.15e-5 in n_s). Pure CMB keeps Starobinsky R^2 competitive, while DESI2 under Lambda-CDM favors 0-knob symbolic atan(phi)^2 (+3.02 lnZ, chi2=0.04).',
-        'Cross-Horizon breakthrough across 21 joint Early+Late MCMC+IS chains: Cycle 4 SR_Best_1p beats Lambda-CDM by +4.43 lnZ (84:1 on Dovekie+DESI2+CC+RSD; +3.42 Pantheon+; +6.08 Union3) and pulls n_s down into 0.12σ–0.57σ agreement with Starobinsky R^2, while DS_Noon_Thawing scores +2.97 lnZ at S8 = 0.779.',
-        'Red-Team killed tau and reheating escape hatches (higher tau worsens R^2 to 2.64σ; PGW caps R^2 at n_s <= 0.9681) and found global LEE p = 0.010 across 200 synthetic Starobinsky null universes.'
-      ]
     }
   ]
 };
+
 
 
 

@@ -3,7 +3,7 @@
 > **ACTIVE PRIORITY DIRECTIVE (Locked in by User on Dec 14, 2026 — SUPERSEDES PREVIOUS DARK-ENERGY/CCBH QUEUE):**
 > Read **[`MISSION_SPINE.md`](./MISSION_SPINE.md)** first and operate strictly under its **North Star**, **6-Stage Linear Spine**, and **Guardrails**:
 > - **North Star:** Understand how the math behaves as we rewind the universe to $t = 0$, why the Big Bang singularity happens, and what real physics says could be "before" the Big Bang.
-> - **Active Stage:** **Stage 1 — Rewinding the Clock** ✅ COMPLETED in `exp10` (`src/clock_rewind.py` + `docs/toys/stage1_rewinding_clock.html`); next active stage is **Stage 2 — Hitting the Singularity Wall** (check `MISSION_SPINE.md`).
+> - **Active Stage:** **Stage 2 — Hitting the Singularity Wall** ✅ COMPLETED in `exp11` (`src/singularity_wall.py` + `docs/toys/stage2_singularity_wall.html`); next active stage is **Stage 3 — Theory A: Hawking's "No-Boundary"** (check `MISSION_SPINE.md`).
 > - **No Jargon Without a Toy:** Deliver verified Python physics code + a self-contained interactive HTML simulator ("toy") + a clear plain-English explanation + a 3-bullet "What Clicked" summary.
 > - **Three Steering Buttons Only:** End every briefing with **Next**, **Zoom In**, or **Side Quest** (never open-ended questions).
 
@@ -106,7 +106,8 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
 
 ## Cosmic Origin Mission Spine Milestones *(Active Track — [`MISSION_SPINE.md`](./MISSION_SPINE.md))*
 - [x] **Stage 1 — Rewinding the Clock (`exp10_rewinding_the_clock.py` ✅ COMPLETED 2026-12-15):** Built [`src/clock_rewind.py`](src/clock_rewind.py) + interactive simulator ([`docs/toys/stage1_rewinding_clock.html`](docs/toys/stage1_rewinding_clock.html)). Matches `CAMB` (`t0 = 13.7972 Gyr`, `+0.0023%`; `chi_obs = 46.162 Gly`, `0.00014%`) and `PRyMordial` BBN `T(t)` (`<= 0.234%`); `DESI2 + Planck + CC + PP` yields **`t0 = 13.751 (+0.016/-0.014) Gyr`** while No-DE kills old stars (`EdS = 9.68 Gyr`, `Open = 11.67 Gyr`, even zero-CMB `chi2 = 1600.6 vs 26.9`); and `1 cm` fingertip holds **`5.70e80`** causal patches (`Vol >= 4,390x` obs sphere).
-- [ ] **Stage 2 — Hitting the Singularity Wall *(NEXT ACTIVE RUN)*:** Quantify which curvature invariants, temperatures, and quantum wavelength scales blow up at the Planck Wall (`t = 9.33e-45 s`, `R_obs = 6.81 μm`).
+- [x] **Stage 2 — Hitting the Singularity Wall (`exp11_singularity_wall.py` ✅ COMPLETED 2026-12-15):** Built [`src/singularity_wall.py`](src/singularity_wall.py) + interactive explorer ([`docs/toys/stage2_singularity_wall.html`](docs/toys/stage2_singularity_wall.html)). `SymPy` proves FLRW invariants to exact `0` residual; Kretschmann $K \propto t^{-4}$ climbs `243` decades to $K_{\rm P}$ at `5.97e-44 s` (`17.27 μm` obs) even while radiation Ricci trace nearly cancels (`1.9e-5` except $e^\pm$/QCD bumps); Heisenberg-Horizon clash hits at `3.81e-44 s` (`9.06 bits`, `1.0 bit` at `1.27e-44 s`, `hbar -> 0` erases wall); Dvali `107`-species breaks at `6.17e-43 s`; real `BK18+SPA+DESI2` ($r_{95} < 0.0349$) caps radiation `20.3` decades below `K_P` at `7.11e-39 s`; and `Omega_k >= -0.0010` falls `63.3` decades short of a classical bounce!
+- [ ] **Stage 3 — Theory A: Hawking's "No-Boundary" *(NEXT ACTIVE RUN)*:** Rotate real time into Euclidean imaginary time ($t \to -i\tau$) to replace the singular cone with a smooth rounded 4-sphere "South Pole" and build an interactive geometry & Hartle-Hawking wavefunction simulator.
 
 
 

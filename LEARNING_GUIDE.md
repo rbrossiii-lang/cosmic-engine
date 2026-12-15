@@ -311,3 +311,34 @@ Think Dark Energy was only invented from faint exploding supernovae? Try running
 - **The Astrophysical Contradiction:** Our own Milky Way holds ancient metal-poor globular-cluster stars dated by radioactive decay and white-dwarf cooling to **`~13.5 billion years`**! If there were no Dark Energy, the cosmos would be **younger than its own stars**!
 
 Better yet, in our **Red-Team Zero-CMB / Zero-SN Jackknife (D3)** using ONLY `DESI DR2` galaxy rulers + `32` passive galaxy clocks (`Cosmic Chronometers`), those no-dark-energy universes explode to `chi^2 = 1600.57` and `2345.71` vs **`26.90`** (`DESI2 LCDM`) and **`24.32`** (`SR_Best_1p`), while our joint real-data MCMC pins the true age of the universe cleanly at **`13.751 (+0.016/-0.014) Gyr`**! And rewinding through early particle eras shows why particle physics matters too: ignoring the Standard Model's changing relativistic species `g_*(T) = 3.38 -> 106.75` overpredicts temperature at `a = 10^-29` by **`3.004×`**!
+
+
+---
+
+## Section 37 — Four Quantities Racing to Infinity (And Why One Almost Cancels!) *(Cycle 10 — Stage 2)*
+
+Play this Stage in our **[Interactive Singularity Wall Simulator](docs/toys/stage2_singularity_wall.html)**!
+
+If you rewind Einstein's cosmic clock all the way back toward $t = 0$, what *actually* goes to infinity — and how do we prove it isn't just a trick of our stopwatch?
+In General Relativity, physicists measure the true "bending" of spacetime using numbers called **curvature invariants** that stay identical no matter how you stretch or relabel your rulers and clocks:
+- **Kretschmann Tidal Curvature ($K \propto t^{-4}$):** Today, $K \approx 4.31\times 10^{-104}\text{ m}^{-4}$ (`2.94e-243` of the Planck Wall!). Rewind to `5.97e-44 s`, and $K$ rockets up **243 orders of magnitude** until the characteristic bending radius of spacetime shrinks to one **Planck length** ($\ell_P = 1.62\times 10^{-35}\text{ m}$).
+- **The Ricci Trace Surprise ($R \approx 0$ in Pure Radiation!):** Einstein's simpler average curvature, the **Ricci scalar $R$**, depends on $(\rho c^2 - 3 P)$ — which is **zero** for pure light ($P = \frac{1}{3}\rho c^2$)! If you only checked $R$, spacetime would look deceptively calm at $t \to 0$ (showing only tiny bumps at $e^\pm$ annihilation and the `156 MeV` quark-soup transition). Yet full **Kretschmann tidal curvature $K$** explodes as $t^{-4}$ anyway!
+- **Tidal Shredding vs. Thermal Meltdown:** Because $1 + 3 w_{\rm eff} > 0$ for every moment earlier than `~7.7 Gyr`, **Hawking's Raychaudhuri focusing theorem** proves every particle path is focused into a finite-time crash. On our **Tidal Shredding Ladder**, pure spacetime stretching exceeds a `10g` pull across a spacecraft at `65.9 ms`, tears an atom at `1.8e-14 s`, and rips a proton apart at `5.9e-24 s` — though intense cosmic heat already melted atoms (`3,000 K`), nuclei (`10^10 K`), and protons (`156 MeV`) long before pure tidal gravity tore them!
+
+---
+
+## Section 38 — Why Quantum Mechanics Forbids a Zero-Volume Point *(Cycle 10 — Stage 2)*
+
+If General Relativity drives density $\rho$, temperature $T$, and curvature $K$ to $\infty$ at $t = 0$, why do physicists say a literal **zero-volume point** cannot happen? Because **quantum mechanics steps in and collides head-on with gravity** right around $t \approx 10^{-43}\text{ s}$:
+
+1. **The Heisenberg–Horizon Collision (`t = 3.81e-44 s`):** Gravity squeezes the cosmic horizon radius $R_H = c/H$ smaller as you rewind, enclosing mass $M_H$. Meanwhile, Heisenberg's uncertainty principle smears any mass $M_H$ across a minimum quantum wave size $\lambda_C = \hbar / (M_H c)$ that **grows** as $M_H$ gets smaller! At $t = 3.81\times 10^{-44}\text{ s}$ ($R_H = \sqrt{2}\,\ell_P$), the quantum wave catches up with the horizon itself — you physically cannot squeeze energy into a box smaller than its own quantum blur!
+2. **The 1-Bit Holographic Ceiling & Quantum Foam:** Today our cosmic horizon holds $\sim 2.2\times 10^{122}$ bits of geometric information (Bekenstein–Hawking entropy). At the Heisenberg clash, only **`9.06` bits** remain; at $t = 1.27\times 10^{-44}\text{ s}$, the entire causal universe drops to **`1.00 bit`** and Wheeler's **quantum metric foam** ($\delta g/g = \ell_P/R_H$) reaches `100%`!
+3. **Dialing $\hbar \to 0$:** In our simulator, if you literally dial Planck's constant $\hbar \to 0$ (turning quantum mechanics *off*), the quantum wall shrinks to `t = 0` ($t_{\rm Heis} \propto \sqrt{\hbar}$) and Classical GR crashes into infinite density. Turn $\hbar$ back on — plus account for all `106.75` Standard-Model particle species (**Dvali's Species Scale** at `t = 6.17e-43 s`, $10.3\times$ lower in energy!) — and the Classical Singularity Wall becomes strictly impassable!
+
+---
+
+## Section 39 — The Real-Telescope Inflation Shield & Why Space Can't Bounce Classically *(Cycle 10 — Stage 2)*
+
+Here is the coolest empirical twist from our real public telescope archives (`BK18 + Planck18 + ACT DR6 + SPT-3G + DESI DR2`):
+- **Telescopes Already Block the Radiation Crash!** BICEP/Keck's hunt for primordial gravitational waves pins tensor-to-scalar ratio to $r_{95} < 0.0349$. That single measurement caps the maximum expansion rate at the end of inflation to $H_{\max} \le 4.63\times 10^{13}\text{ GeV}$ ($K \le 4.97\times 10^{-21}\,K_{\rm P}$), forcing our classical radiation rewind to **stop** at $t_{\rm shield} \ge 7.11\times 10^{-39}\text{ s}$ — **`132,000×` earlier in time and `2.0×10^20` times lower in curvature** than the Planck Wall!
+- **Red-Team Proof Against Classical Escapes:** What if the singularity is just a bad time coordinate (like $r = r_s$ on a black hole), or what if a slightly closed universe bounces classically? Using $e$-folds $N = \ln a$ stretches the graph to $-\infty$, yet proper clock time back from today STILL converges to `13.797 Gyr` and coordinate-invariant $K$ still shoots to infinity. And using our real `DESI2 + Planck` closed-geometry limit ($\Omega_k \ge -0.0010$), spatial curvature at the Planck Wall is `5.50e-64` of radiation energy (**`63.3` orders of magnitude too weak** to bounce!). To survive the Wall, physics MUST change cleanly — leading straight into **Stage 3 (Hawking's No-Boundary)**, **Stage 4 (Loop Quantum Bounce)**, and **Stage 5 (Quantum Tunneling & Inflation)**!
