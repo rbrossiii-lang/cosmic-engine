@@ -346,3 +346,35 @@ When you rewind the Standard Model cosmos past `a = 10^-31`, **smooth General Re
 
 **Wait—Did Our Thermal Universe Even Reach That Wall?** Toggle **`Enforce Real BK18 Inflation Ceiling`** in our simulator! Real B-mode polarization limits from **BICEP/Keck `BK18` + `SPA` + `DESI DR2`** (`r_0.05 < 0.0349` at `95% CL`) prove our hot thermal Big Bang peaked no hotter than `T_re <= 5.76e15 GeV` (`t_re >= 7.06e-39 s`—**`130,894 × t_Planck`**) and energy density **`<= 1.74 × 10^-12 × rho_Planck`**. Before that, cosmic **inflation** stretched space nearly exponentially—yet the **Borde–Guth–Vilenkin (`BGV`) Theorem** shows that anyone moving through an expanding multiverse (even Earth moving at `370 km/s` relative to the CMB!) experiences at most **`7.391` proper e-folds** (`<= 1.04e-37 s`) looking backward before hitting a past origin boundary! To cross beyond $t = 0$, we *need* Quantum Gravity—starting in **Stage 3** with Hawking's "No-Boundary" proposal!
 
+
+---
+
+## Section 40 — Imaginary Time & Earth's South Pole: How Hawking Removed the Edge *(Cycle 11 — Stage 3)*
+
+Play with this live in our **[Interactive Stage 3 No-Boundary Geometry Explorer](docs/toys/stage3_no_boundary.html)**!
+
+Stage 2 proved that rewinding classical General Relativity crashes into a sharp singularity wall near $10^{-44}\text{ s}$. In 1983, James Hartle and Stephen Hawking asked a radical question: **what if the universe had a finite age, yet NEVER had a "beginning" edge or "before"?**
+
+Their trick is called **Wick rotation** ($t \to -i\tau$):
+- In ordinary Einstein spacetime (`signature -+++`), time carries a **minus sign** while the three space directions carry **plus signs**. That minus sign is why gravity acts like a focusing funnel that pinches into a sharp cone tip!
+- As you shrink into the quantum realm ($a < 1/H$), Hawking multiplies time by $i = \sqrt{-1}$. That flips time's minus sign into a plus sign (`++++`), turning time into a **4th ordinary direction of space**!
+- Instead of a pointy ice-cream cone ($a \propto t^{1/2}$) whose tip snaps at infinite curvature, the bottom of the universe rounds into a **smooth 4-dimensional hemisphere (`S^4`)**—just like the bottom of Earth!
+- **Why "What Came Before the Big Bang?" Dissolves:** Stand at Earth's South Pole and walk due south—you can't, because every direction points north! In Hawking's rounded cap, asking *"what happened before $\tau = 0$?"* is literally identical to asking *"what's 1 mile south of the South Pole?"*
+- **The Exact Tip Slope Rule ($\dot{a}_E(0) = 1$):** Try dragging the **Tip Slope ($\alpha$)** slider below `1.00` in Lab 1 of our simulator. Our brute-force 4D Riemann check (`6.79e-7` accuracy) proves that even $\alpha = 0.70$ triggers a curvature explosion $K \propto (1-\alpha^2)^2 / \tau^4 \to \infty$ (`3,328` at $\tau = 0.25$!). ONLY at exact $\alpha = 1.00$ does the $S^4$ cap stay completely smooth (`K = 24 H^4 = 1.500` everywhere), gluing seamlessly at the **Equator ($t = 0$, $da/d\tau = da/dt = 0$)** onto our expanding universe!
+
+---
+
+## Section 41 — Tunneling Across the Barrier & Complex "Fuzzy Instantons" *(Cycle 11 — Stage 3)*
+
+How does a tiny quantum cap cross into real-time cosmic expansion?
+1. **Wheeler–DeWitt Tunneling ($\Psi_{\rm HH}(a)$):** In quantum cosmology, the whole universe has a wavefunction $\Psi(a)$ obeying the Wheeler–DeWitt equation ($\hat{H}\Psi = 0$). Classically, a closed universe smaller than $a_{\rm eq} = 1/H$ is **forbidden** (like a ball trapped inside a concrete hill). Quantum mechanically, $\Psi_{\rm HH}(a)$ grows exponentially across the rounded Euclidean cap ($10^{23.86}\times$ for $H = 0.85\,M_{\rm Pl}$, matching exact `Airy Ai(z)` to `9.36e-10`!) and bursts into oscillating classical spacetime waves beyond $a > 1/H$.
+2. **Complex "Fuzzy Instantons":** Real inflation uses a rolling scalar field $\phi$ (like `Starobinsky R^2` or Cycle 5's `arctan(phi)^2`), not a rigid constant. To emerge into real classical space (`Im(phi) -> 0` and `Im(a) -> 0`), the field at the South Pole must start **slightly complex** ($\phi(0) = \phi_{R,0} + i \phi_{I,0}$, e.g. `5.321 - 0.0335i` for `Starobinsky_R2`), shedding its imaginary ghost (`Im(phi) -> -8.89e-16`) as real inflation locks in—unless you drop below the **Classicality Wall ($N_{\min} \approx 1.1\text{–}1.7$)**, where classical universes fail to emerge at all!
+3. **What Real Telescopes Say About the Cap Size:** Using real **BICEP/Keck `BK18` + `SPA` + `DESI DR2`** limits ($r < 0.0349$), Hawking's South-Pole cap isn't a microscopic Planck grain—it had radius **$R_{\rm cap} \ge 2.64 \times 10^5\,\ell_{\rm Planck}$ (`4.26e-30 m`)** (`8.26e5 l_P` for Starobinsky $R^2$, `1.06e6 l_P` for `PolyAlphaAttractor_k2`), making South-Pole curvature `10^20 ×` calmer than Planck foam!
+
+---
+
+## Section 42 — Hawking's Two Great Traps: Empty Universes & The FLT Wrinkle Runaway *(Cycle 11 — Stage 3)*
+
+Even though Hawking's geometry is breathtaking, our **Red-Team Skeptic** uncovered two massive theoretical headaches:
+- **Trap #1 — The Empty-Universe Crisis (`+2.05 × 10^10` vs. `+90`):** Hartle–Hawking gives probability $P_{\rm HH} \propto \exp(+8\pi^2 M_{\rm Pl}^2 / H^2) = \exp(+S_{\rm dS})$, which **loves the lowest possible energy $H$** (unlike Vilenkin's Tunneling $\exp(-8\pi^2/H^2)$, which loves high energy!). On `Starobinsky_R2`, dropping from $N = 85$ down to $N = 55$ boosts $\ln P_{\rm HH}$ by **`+2.05 × 10^10`**, overwhelming standard $+3\Delta N = +90$ volume growth by **`228 million to 1`**! Left alone, Bare No-Boundary predicts an empty, un-inflated universe (`N -> 0`), colliding head-on with `DESI2+Planck`'s flatness wall ($N_{\rm tot} \ge 58.5$) unless eternal inflation pushes past **`N_crit = 1.02 × 10^6` e-folds**.
+- **Trap #2 — The Feldbrugge–Lehners–Turok (`FLT 2017`) Perturbation Runaway:** What if we refuse to assume imaginary time from the start, and instead evaluate Einstein's real-time path integral using **Picard–Lefschetz** complex contour theory? Our solver proves that while Hawking's Euclidean saddle ($\mathrm{Im}\,N < 0$) smoothly damps primordial wrinkles ($\mathrm{Re}(i S_2 / h^2) = \mathbf{-11.43}$ at $\ell=2$, `-84.27` at $\ell=16$), the pure Lorentzian Picard–Lefschetz saddle ($\mathrm{Im}\,N > 0$) flips the sign to **`+11.43`..`+84.27`** — making wildly crumpled, uninhabitable spacetimes exponentially more likely than smooth ones! In **Stage 4**, we test **Theory B (The Quantum Bounce)** to see if rebounding from a prior contracting universe dodges *both* traps!

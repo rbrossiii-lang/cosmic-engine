@@ -1015,56 +1015,88 @@ export const GLOSSARY = [
     tag: 'Stage 2',
     analogy: 'Trying to outrun an endless expanding cosmic past still hits a mathematical starting line if you look backward along your own motion.',
     detail: 'Even though real BK18 + DESI2 bounds (r < 0.0349) cap our hot plasma at 1.74e-12 rho_Planck (t_re >= 7.06e-39 s), Earth\'s 370 km/s CMB motion gives <= 7.391 past e-folds before a past boundary!'
+  },
+  {
+    term: 'Wick Rotation & South-Pole Cap (No-Boundary)',
+    tag: 'Stage 3',
+    analogy: 'Rotating time 90 degrees into a 4th direction of space — turning a sharp Big Bang cone tip into a smooth rounded South Pole like Earth\'s globe.',
+    detail: 'At tau = 0, a(tau) = H^-1 sin(H*tau) has exact tip slope da/dtau = 1.0, holding 4D curvature finite (K = 24 H^4) while any sharper cone (alpha < 1) spikes as tau^-4.'
+  },
+  {
+    term: 'Wheeler–DeWitt Tunneling (Psi_HH vs. Psi_T)',
+    tag: 'Stage 3',
+    analogy: 'A quantum universe tunneling smoothly through a classically forbidden barrier before bursting into real expanding waves.',
+    detail: 'Inside a < 1/H, Hartle-Hawking Psi_HH amplifies exponentially (matching exact Airy Ai(z) to 9.36e-10) into standing classical spacetime waves with probability ~ exp(+8 pi^2 / H^2).'
+  },
+  {
+    term: 'Complex Fuzzy Instanton & Empty-Universe Crisis',
+    tag: 'Stage 3',
+    analogy: 'Giving an inflating field a tiny imaginary starting push at the South Pole that fades away once real time begins.',
+    detail: 'On 6 real CMB-calibrated potentials, fuzzy instantons hit a classicality wall around N_min ~ 1.1–1.7 e-folds. Yet Bare HH pulls toward low N by +2.05e10 over +90 volume growth until N_crit ~ 1.02e6!'
+  },
+  {
+    term: 'Feldbrugge–Lehners–Turok (FLT) Runaway',
+    tag: 'Stage 3',
+    analogy: 'Trying to keep time purely real instead of imaginary flips quantum stability upside down — favoring violent wrinkles over smooth space.',
+    detail: 'Along Hawking\'s Euclidean saddle (Im N < 0), gravitational ripples are Gaussian-damped (Re(i S2) = -11.4 at l=2); on the real Lorentzian Picard-Lefschetz contour (Im N > 0), it flips to +11.4..+84.3 runaway!'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 10 (Stage 2 Complete — Hitting the Singularity Wall): 5.73×10^245 Tidal Blow-Up, Kasner Shear Trap, 8 Quantum Walls & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)!',
+  headline: 'Cycle 11 (Stage 3 Complete — Hawking\'s "No-Boundary"): Smooth S⁴ South-Pole Cap, 9.36e-10 Wheeler–DeWitt Tunneling, FLT Wrinkle Runaway & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html)!',
   metrics: [
-    { label: '4D Tidal Blow-Up (K)', value: '5.73 × 10²⁴⁵ ×', sub: 'K hits 2.47e142 m^-4 (proton tide 2.43e72 m/s^2); Riemann check 9.56e-8; Milne K = 0' },
-    { label: '1st Quantum Wall Hits Early', value: '4.62 × 10⁻⁴³ s', sub: 'Horizon = Thermal Photon Wave (8.58 t_P, 924 bits) breaks 50x before rho = rho_Planck!' },
-    { label: 'Lumpiness Fails (0 Bounces)', value: '-4.04 Gyr Crunch', sub: 'Shear (sigma^2 ~ a^-6) & closed Omega_k never bounce; BBN-safe 1e-22 -> Weyl^2 1.16e139' },
-    { label: 'Real BK18 & BGV Bound', value: '1.74 × 10⁻¹² ρ_P', sub: 'SPA+BK18+DESI2 (r < 0.0349) caps t_re >= 7.06e-39 s; Earth BGV <= 7.391 e-folds' }
+    { label: 'South-Pole 4D Curvature', value: 'Finite 24H⁴', sub: '6.79e-7 Riemann check; 0.00 seam gap vs K ~ tau^-4 sharp cone blow-up!' },
+    { label: 'Wheeler–DeWitt Tunneling', value: '9.36 × 10⁻¹⁰ err', sub: 'Exact Airy Ai(z) match; Psi_HH amplifies 10^23.86x across a < 1/H barrier' },
+    { label: 'Real BK18 Cap Scale', value: '≥ 2.64 × 10⁵ ℓ_P', sub: 'Starobinsky R^2 = 8.26e5 l_P, PolyAlpha = 1.06e6 l_P (safe from Planck foam!)' },
+    { label: 'Red-Team FLT & Empty Pull', value: '+2.05e10 vs +90', sub: 'Bare HH pulls to N -> 0 (N_crit = 1.02e6); FLT flips -11.43 to +11.43 runaway!' }
   ],
   plots: [
     {
-      title: 'Stage 2: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Kretschmann invariant K and Ricci R vs scale factor a (verified to 9.56e-8 against brute-force 4D Riemann tensors), plus tidal pull tearing a 1.7m human, 1 AU orbit, and single proton.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png`
+      title: 'Stage 3: 5D Smooth South-Pole S⁴ Cap vs. Sharp Singularity Cone & 4D Tensor Audit',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Wick rotation rounds the sharp tip into a smooth S^4 bowl glued across a zero-kink equator (K = 24H^4, 6.79e-7 Riemann check), whereas any conical alpha < 1 explodes as tau^-4.',
+      src: `${REPO_RAW}/results/exp12_no_boundary/fig1_smooth_cap_vs_singular_cone.png`
     },
     {
-      title: 'Stage 2: Raychaudhuri Gravity Funnel, SEC Turnaround (z = 0.668) & Kasner Shear Trap',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Real-data SEC switchover, shear sigma^2 ~ a^-6 accelerating collapse by up to -4.04 Gyr (0 bounces), and even BBN-safe shear 1e-22 awakening Weyl^2 = 1.16e139 m^-4 at t_Planck.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png`
+      title: 'Stage 3: Complex Fuzzy Instantons, Classicality Walls & Wheeler–DeWitt Airy Tunneling',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Starobinsky R^2 fuzzy instanton sheds Im(phi) -> -8.89e-16 as Re(S_E) freezes; classicality walls across 5 potentials; exact Airy-verified (9.36e-10) WdW barrier tunneling.',
+      src: `${REPO_RAW}/results/exp12_no_boundary/fig2_fuzzy_instanton_and_wdw_wavefunction.png`
     },
     {
-      title: 'Stage 2: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
+      title: 'Stage 3: Real SPA+BK18+DESI2 Cap Sizes (≥ 2.6e5 ℓ_P) & The Empty-Universe Crisis',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'All surviving CMB potentials produce huge semi-classical caps (10^-30 m), yet Bare HH empty-pull (+2.05e10) dwarfs +3N volume growth (+90) until eternal N_crit = 1.02e6.',
+      src: `${REPO_RAW}/results/exp12_no_boundary/fig3_real_cmb_cap_and_empty_crisis.png`
+    },
+    {
+      title: 'Stage 3 Red-Team: Complex Lapse Saddles, FLT Perturbation Runaway & Planck-Foam Limit',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Four complex lapse saddles: Euclidean HH (Im N < 0) gives Gaussian damping (-11.4 to -84.3) while Lorentzian FLT (Im N > 0) triggers +11.4 to +84.3 wrinkle instability!',
+      src: `${REPO_RAW}/results/exp12_no_boundary/fig4_redteam_picard_lefschetz_and_ordering.png`
+    },
+    {
+      title: 'Stage 2 Archive: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Protons',
       cycle: 'Cycle 10 · exp11',
-      caption: 'Exact order of breakdown: Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P) -> 1-bit -> rho_P (9.31e-45 s).',
+      caption: 'Kretschmann invariant K vs scale factor a (9.56e-8 Riemann precision) plus Raychaudhuri focusing, 8 quantum walls, and SPA+BK18 ceiling (1.74e-12 rho_Planck).',
       src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png`
-    },
-    {
-      title: 'Stage 2 Red-Team: Real BK18 Inflation Ceiling, BGV Boundary & Particle Zoo (g_*) Shift',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Four-pronged Red-Team: Ricci R=0 mirage vs Milne fake singularity, no-bounce shear/curvature, DESI2 MCMC invariance (0.00 Planck spread), and SPA+BK18 ceiling (rho_inf <= 1.74e-12 rho_P).',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png`
     },
     {
       title: 'Stage 1 Archive: Rewinding a(t), H(t), True Stretch Speed da/dt & Thermal g_*(T)',
       cycle: 'Cycle 9 · exp10',
       caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from 13.80 Gyr back to the Planck Wall, plus da/dt turnaround at 7.74 Gyr.',
       src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
-    },
-    {
-      title: 'Stage 1 Archive: Killing the "Fingertip Explosion" Myth (5.70e80 Causal Patches)',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Shrinking our 46.16 Gly observable sphere to 1 cm leaves 5.70e80 disconnected causal patches; DESI2+Planck bounds whole volume >= 4,390x our observable bubble.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 11 — 2026-12-16 (Mission Spine Stage 3: Hawking\'s "No-Boundary" & Interactive Geometry Explorer)',
+      bullets: [
+        'Built Hartle–Hawking No-Boundary engine (src/no_boundary.py + exp12) + Interactive Stage 3 Explorer (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html): 4D Riemann audit (6.79e-7 err) confirms S^4 cap keeps K = 24H^4 finite while alpha=0.7 conical tip explodes as tau^-4; zero-kink Equator seam (0.00 gap) matches Gibbons–Hawking S_dS = 8pi^2/H^2 to 0.00 rel err.',
+        'Solved complex fuzzy instantons across 6 CMB-calibrated potentials (Starobinsky R^2 shoots to Im(phi_end) = -8.89e-16; classicality walls hit at N_min = 1.13–1.68) and 1D Wheeler–DeWitt ODE matching exact Airy Ai(z) to 9.36e-10 across the a < 1/H tunneling barrier.',
+        'Real SPA+BK18+DESI2 (r < 0.0349) keeps caps huge & semi-classical (R_cap >= 2.64e5 l_P; SYM0_Arctan2 dchi2 = 0.31, PolyAlpha_k2 = 0.85, Phi2 killed at 104.5), yet Red-Team exposes a 2.28e8x Empty-Universe pull (+2.05e10 vs +90 volume up to N_crit = 1.02e6) and Feldbrugge–Lehners–Turok wrinkle runaway (-11.43 HH -> +11.43..+84.27 FLT).'
+      ]
+    },
     {
       title: 'Cycle 10 — 2026-12-16 (Mission Spine Stage 2: Hitting the Singularity Wall & Interactive Simulator)',
       bullets: [
