@@ -991,56 +991,88 @@ export const GLOSSARY = [
     tag: 'Stage 1',
     analogy: 'An impossible birth certificate where the cosmos ends up younger than the oldest stars inside the Milky Way.',
     detail: 'Dropping Dark Energy gives t0 = 9.68 Gyr (EdS) or 11.67 Gyr (Open) — contradicting ~13.5 Gyr stars, whereas DESI2+Planck+CC+Pantheon+ yields 13.751 (+0.016/-0.014) Gyr.'
+  },
+  {
+    term: 'Kretschmann Curvature (K)',
+    tag: 'Stage 2',
+    analogy: 'The true "tidal torture thermometer" of spacetime — squaring all 4D bending so negative and positive stretches never cancel out.',
+    detail: 'Even when radiation tricks Ricci scalar R into looking tiny (R^2/K = 2.89e-57), Kretschmann K explodes by 5.726e+245x from Today to the Planck density wall (tide = 4.90e87 m/s^2 across 1.7 m, ripping protons at 2.43e72 m/s^2).'
+  },
+  {
+    term: 'Strong Energy Condition (SEC)',
+    tag: 'Stage 2',
+    analogy: 'Gravity\'s one-way focusing lens (rho + 3P/c^2 > 0) — pressure adds weight, so even hot radiation pulls trajectories inward twice as hard.',
+    detail: 'Real data flips SEC at z_SEC = 0.668 [0.655, 0.678] (~7.5 Gyr). Earlier than that, Raychaudhuri focusing plus any lumpiness/shear (sigma^2 ~ a^-6) crushes the funnel sooner instead of dodging t = 0.'
+  },
+  {
+    term: 'Heisenberg-Schwarzschild Collision',
+    tag: 'Stage 2',
+    analogy: 'Shrinking a photon\'s fuzzy quantum wave until its own concentrated energy turns it into a black hole that swallows itself.',
+    detail: 'At t = 2.293e-44 s (E = 8.63e18 GeV), R_s = lambda_C locks a minimum scale sqrt(2)*l_P. Even earlier at t = 4.624e-43 s, the entire causal horizon shrinks inside one thermal photon\'s wavelength.'
+  },
+  {
+    term: 'Borde–Guth–Vilenkin (BGV) Theorem',
+    tag: 'Stage 2',
+    analogy: 'Trying to outrun an endless expanding cosmic past still hits a mathematical starting line if you look backward along your own motion.',
+    detail: 'Even though real BK18 + DESI2 bounds (r < 0.0349) cap our hot plasma at 1.74e-12 rho_Planck (t_re >= 7.06e-39 s), Earth\'s 370 km/s CMB motion gives <= 7.391 past e-folds before a past boundary!'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 9 (Stage 1 Complete — Rewinding the Clock): CAMB-Verified Friedmann Rewind, Fingertip Myth Demolished (5.70×10^80 Patches) & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage1_rewinding_clock.html)!',
+  headline: 'Cycle 10 (Stage 2 Complete — Hitting the Singularity Wall): 5.73×10^245 Tidal Blow-Up, Kasner Shear Trap, 8 Quantum Walls & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)!',
   metrics: [
-    { label: 'Real-Data Cosmic Age', value: '13.751 Gyr', sub: 'DESI2+Planck+CC+PP MCMC (z_acc=0.663, chi_obs=46.25 Gly); matches CAMB to 0.0023%' },
-    { label: '1 cm Fingertip Patch Count', value: '5.70 × 10⁸⁰', sub: 'At t = 2.01e-38 s; whole closed cosmos >= 4,390x our observable volume (95% CL)' },
-    { label: 'No-DE Age Crisis', value: '9.68 Gyr EdS', sub: 'Open_NoDE 11.67 Gyr — younger than 13.5 Gyr MW stars; Zero-CMB DESI2+CC chi2 = 1600.6' },
-    { label: 'Red-Team Thermal & DE', value: '3.004× / -0.46%', sub: 'Constant-g_* misses T at a=1e-29 by 3.004x; SR_Best_1p shifts t_rec by just -0.46%' }
+    { label: '4D Tidal Blow-Up (K)', value: '5.73 × 10²⁴⁵ ×', sub: 'K hits 2.47e142 m^-4 (proton tide 2.43e72 m/s^2); Riemann check 9.56e-8; Milne K = 0' },
+    { label: '1st Quantum Wall Hits Early', value: '4.62 × 10⁻⁴³ s', sub: 'Horizon = Thermal Photon Wave (8.58 t_P, 924 bits) breaks 50x before rho = rho_Planck!' },
+    { label: 'Lumpiness Fails (0 Bounces)', value: '-4.04 Gyr Crunch', sub: 'Shear (sigma^2 ~ a^-6) & closed Omega_k never bounce; BBN-safe 1e-22 -> Weyl^2 1.16e139' },
+    { label: 'Real BK18 & BGV Bound', value: '1.74 × 10⁻¹² ρ_P', sub: 'SPA+BK18+DESI2 (r < 0.0349) caps t_re >= 7.06e-39 s; Earth BGV <= 7.391 e-folds' }
   ],
   plots: [
     {
-      title: 'Stage 1: Rewinding a(t), H(t), True Stretch Speed da/dt & Standard-Model Thermal g_*(T)',
+      title: 'Stage 2: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'Kretschmann invariant K and Ricci R vs scale factor a (verified to 9.56e-8 against brute-force 4D Riemann tensors), plus tidal pull tearing a 1.7m human, 1 AU orbit, and single proton.',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png`
+    },
+    {
+      title: 'Stage 2: Raychaudhuri Gravity Funnel, SEC Turnaround (z = 0.668) & Kasner Shear Trap',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'Real-data SEC switchover, shear sigma^2 ~ a^-6 accelerating collapse by up to -4.04 Gyr (0 bounces), and even BBN-safe shear 1e-22 awakening Weyl^2 = 1.16e139 m^-4 at t_Planck.',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png`
+    },
+    {
+      title: 'Stage 2: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'Exact order of breakdown: Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P) -> 1-bit -> rho_P (9.31e-45 s).',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png`
+    },
+    {
+      title: 'Stage 2 Red-Team: Real BK18 Inflation Ceiling, BGV Boundary & Particle Zoo (g_*) Shift',
+      cycle: 'Cycle 10 · exp11',
+      caption: 'Four-pronged Red-Team: Ricci R=0 mirage vs Milne fake singularity, no-bounce shear/curvature, DESI2 MCMC invariance (0.00 Planck spread), and SPA+BK18 ceiling (rho_inf <= 1.74e-12 rho_P).',
+      src: `${REPO_RAW}/results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png`
+    },
+    {
+      title: 'Stage 1 Archive: Rewinding a(t), H(t), True Stretch Speed da/dt & Thermal g_*(T)',
       cycle: 'Cycle 9 · exp10',
-      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from t = 13.80 Gyr back to the Planck Wall, capturing d(ln a)/d(ln t) slopes (0.50 -> 0.66 -> 0.95) and the da/dt braking-to-acceleration turnaround at 7.74 Gyr.',
+      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from 13.80 Gyr back to the Planck Wall, plus da/dt turnaround at 7.74 Gyr.',
       src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
     },
     {
-      title: 'Stage 1: Killing the "Fingertip Explosion" Myth — Observable Sphere vs. Causal Horizon R_p(t)',
+      title: 'Stage 1 Archive: Killing the "Fingertip Explosion" Myth (5.70e80 Causal Patches)',
       cycle: 'Cycle 9 · exp10',
-      caption: 'Even when our 46.16 Gly observable sphere shrinks to 1 cm (t = 2.01e-38 s), it contains 5.70e80 causal horizons; and DESI2+Planck bounds the whole cosmos at >= 4,390x our observable volume.',
+      caption: 'Shrinking our 46.16 Gly observable sphere to 1 cm leaves 5.70e80 disconnected causal patches; DESI2+Planck bounds whole volume >= 4,390x our observable bubble.',
       src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
-    },
-    {
-      title: 'Stage 1: The Cosmic Age Crisis Across 7 Universes & Real-Data Posterior',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Matter-only EdS (9.68 Gyr) and Open No-DE (11.67 Gyr) die younger than 13.5 Gyr Milky Way stars; real DESI2+Planck+CC+Pantheon+ pins t0 = 13.751 Gyr and survives even zero-CMB/zero-SN jackknife.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png`
-    },
-    {
-      title: 'Stage 1 Red-Team: Constant-g_* Breakdown (3.004x), Whole-Universe Size & Stage 2 Planck Wall',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Four-pronged Red-Team: constant g_* overpredicts early T by 3.004x, curvature pins whole volume >= 4,390x obs, Zero-CMB DESI2+CC crushes No-DE (1600.6 vs 26.9), and Stage 2 Planck Density Wall sits at t = 9.33e-45 s (6.81 um).',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png`
-    },
-    {
-      title: 'Cycle 8 Archive: Late-Time Rolling DE Pincer & Ab Initio PySCF X2C Clocks',
-      cycle: 'Cycle 8 · exp09',
-      caption: 'Yb+ optical clocks pin linear DE couplings to |zeta| < 1.9e-8, while Damour-Polyakov quadratic coupling wins +5.40 ln Z (221:1) cleanly.',
-      src: `${REPO_RAW}/results/exp09_quantum_to_cosmos_bridge/fig2_rolling_de_fine_structure_pincer.png`
-    },
-    {
-      title: 'Cycle 7 Archive: The 2,025-Universe (Lambda, Q_prim) Cosmic Habitable Island',
-      cycle: 'Cycle 7 · exp08',
-      caption: '45x45 counterfactual map bounded by Weinberg Freeze-Out, Atomic Hydrogen Cooling, and Tegmark-Rees planetary orbit disruption (41.19% habitable plane).',
-      src: `${REPO_RAW}/results/exp08_counterfactual_habitability/fig2_habitable_island_lambda_Q.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 10 — 2026-12-16 (Mission Spine Stage 2: Hitting the Singularity Wall & Interactive Simulator)',
+      bullets: [
+        'Built verified 4D Christoffel-Riemann & Raychaudhuri solver (src/singularity_wall.py + exp11, max_K_err = 9.56e-8) + Interactive Stage 2 HTML Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html): Kretschmann K explodes by 5.726e+245x (tide_proton = 2.425e72 m/s^2 at rho_P) while Milne gives K = 8.31e-15 (exact 0) and pure radiation tricks R ~ 0.',
+        'Integrated Raychaudhuri focusing with Bianchi-I shear (max_friedmann_err <= 8.03e-9): real DESI2+Planck+CC+PP flips SEC at z_SEC = 0.668 [0.655, 0.678], zero trajectories bounce across shear 0..0.20 (-4.04 Gyr faster crunch!) or closed Omega_k, and BBN-safe 1e-22 shear unleashes Weyl^2 = 1.16e139 m^-4 at t_Planck.',
+        'Pinned chronological 8-wall breakdown: Horizon = Photon Wave breaks first at 4.624e-43 s (8.58 t_P, 924 bits; GUT g*=1000 pushes it to 1.42e-42 s), followed by Curvature (5.97e-44 s), Action=1 hbar (3.81e-44 s), Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P), 1-bit (1.52e-44 s), and rho_P (9.31e-45 s). Real SPA+BK18+DESI2 (r < 0.0349) caps hot plasma at 1.74e-12 rho_Planck (t_re >= 7.06e-39 s), yet BGV proves a past boundary (Earth <= 7.391 e-folds).'
+      ]
+    },
     {
       title: 'Cycle 9 — 2026-12-15 (Mission Spine Stage 1: Rewinding the Cosmic Clock & Interactive Simulator)',
       bullets: [

@@ -1,0 +1,670 @@
+{
+  "experiment": "exp11_singularity_wall",
+  "mission_stage": "Stage 2 \u2014 Hitting the Singularity Wall",
+  "quick_mode": 0,
+  "runtime_sec": 61.17,
+  "figures": [
+    "results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png",
+    "results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png",
+    "results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png",
+    "results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png"
+  ],
+  "part_a_curvature_blowup_and_4d_riemann": {
+    "riemann_4d_verification": {
+      "checks": [
+        {
+          "name": "Flat_Radiation_a_t12",
+          "R_num": -9.91529384986034e-08,
+          "R_analytic": 0.0,
+          "K_num": 0.7233795604501142,
+          "K_analytic": 0.7233796296296297,
+          "K_rel_err": 9.563376215737662e-08,
+          "Weyl2_num": 4.453110297268125e-11
+        },
+        {
+          "name": "Flat_Matter_a_t23",
+          "R_num": 0.9259258324344386,
+          "R_analytic": 0.9259259259259258,
+          "R_rel_err": 1.009708061960879e-07,
+          "K_num": 1.42889791830956,
+          "K_analytic": 1.4288980338363055,
+          "K_rel_err": 8.085023757303133e-08,
+          "Weyl2_num": 8.290207409444861e-11
+        },
+        {
+          "name": "Closed_Curved_FLRW",
+          "R_num": 5.337032174026698,
+          "R_analytic": 5.337032311305748,
+          "R_rel_err": 2.572198224446604e-08,
+          "K_num": 13.360660992902663,
+          "K_analytic": 13.360661567203287,
+          "K_rel_err": 4.298444518971399e-08,
+          "Weyl2_num": 2.1433343988519482e-10
+        },
+        {
+          "name": "de_Sitter_Inflation",
+          "R_num": 8.669999984305477,
+          "R_analytic": 8.669999999999998,
+          "R_rel_err": 1.8102100620731578e-09,
+          "K_num": 12.528149954642823,
+          "K_analytic": 12.528149999999997,
+          "K_rel_err": 3.6204207338400383e-09,
+          "Weyl2_num": 0.0
+        },
+        {
+          "name": "Milne_Coordinate_Illusion",
+          "R_num": -9.13710629804598e-08,
+          "R_analytic": 0.0,
+          "K_num": 8.307680371329875e-15,
+          "K_analytic": 0.0,
+          "Weyl2_num": -5.524463297029026e-15
+        },
+        {
+          "name": "Bianchi_I_Kasner_Vacuum",
+          "R_num": -8.622898298471967e-11,
+          "R_analytic": 0.0,
+          "K_num": 1.1431184269425227,
+          "K_analytic": 1.1431184270690444,
+          "K_rel_err": 1.1068116743118138e-10,
+          "Weyl2_num": 1.1431184269425227
+        }
+      ],
+      "max_kretschmann_rel_err": 9.563376215737662e-08,
+      "milne_abs_kretschmann": 8.307680371329875e-15
+    },
+    "epoch_curvature_table": [
+      {
+        "epoch": "Today (13.80 Gyr)",
+        "a": 1.0,
+        "t_s": 4.3540553158167955e+17,
+        "T_K": 2.725500000000006,
+        "rho_kgm3": 8.522730151087392e-27,
+        "K_m4": 4.3108212230389136e-104,
+        "R_ricci_m2": 4.8580860152209825e-52,
+        "R_curv_4d_m": 6.9400084129294874e+25,
+        "tidal_human_ms2": 4.2697357688551725e-36,
+        "tidal_proton_ms2": 2.1132680446557283e-51
+      },
+      {
+        "epoch": "SEC Switchover (z=0.63)",
+        "a": 0.6130185271883823,
+        "t_s": 2.429688951360942e+17,
+        "T_K": 4.446032018804628,
+        "rho_kgm3": 1.7501561812430895e-26,
+        "K_m4": 1.4226643946552633e-103,
+        "R_ricci_m2": 6.533027898027418e-52,
+        "R_curv_4d_m": 5.14901769581104e+25,
+        "tidal_human_ms2": 2.5997449772818086e-38,
+        "tidal_proton_ms2": 1.2867208375793594e-53
+      },
+      {
+        "epoch": "Recombination (372 kyr)",
+        "a": 0.0009166686756988475,
+        "t_s": 11732274770676.844,
+        "T_K": 2973.2662108499962,
+        "rho_kgm3": 4.58562994188172e-18,
+        "K_m4": 1.3536967755969444e-86,
+        "R_ricci_m2": 6.481999354702284e-44,
+        "R_curv_4d_m": 2.931700839555568e+21,
+        "tidal_human_ms2": 2.7082536503935654e-27,
+        "tidal_proton_ms2": 1.340426247906574e-42
+      },
+      {
+        "epoch": "BBN (a = 1e-10, ~0.2 s)",
+        "a": 9.999999999999996e-11,
+        "t_s": 0.26138508900697194,
+        "T_K": 19522589641.1031,
+        "rho_kgm3": 6549764409.700146,
+        "K_m4": 3.976781215655498e-32,
+        "R_ricci_m2": 5.048318042115641e-19,
+        "R_curv_4d_m": 70813665.52128549,
+        "tidal_human_ms2": 6.212998585497789,
+        "tidal_proton_ms2": 3.075068829316379e-15
+      },
+      {
+        "epoch": "QCD Crossover (a = 1e-12)",
+        "a": 1.000000000000001e-12,
+        "t_s": 3.2487839784756806e-05,
+        "T_K": 1484478092317.5498,
+        "rho_kgm3": 5.027055236427659e+17,
+        "K_m4": 2.3132296705374285e-16,
+        "R_ricci_m2": 2.7592208595960866e-10,
+        "R_curv_4d_m": 8108.589440141653,
+        "tidal_human_ms2": 470818600.4894798,
+        "tidal_proton_ms2": 2.3302751203049916e-07
+      },
+      {
+        "epoch": "Electroweak (a = 1e-15)",
+        "a": 1.0000000000000013e-15,
+        "t_s": 3.803813120122082e-11,
+        "T_K": 923569641437935.9,
+        "rho_kgm3": 3.1232422118509005e+29,
+        "K_m4": 89196405.5099035,
+        "R_ricci_m2": 183.65775803393842,
+        "R_curv_4d_m": 0.0102899475643017,
+        "tidal_human_ms2": 2.9220194742640106e+20,
+        "tidal_proton_ms2": 144622.7756262195
+      },
+      {
+        "epoch": "1 cm Fingertip (2e-38 s)",
+        "a": 2.2930256436128085e-29,
+        "t_s": 2.0152263091881617e-38,
+        "T_K": 3.9564571014184292e+28,
+        "rho_kgm3": 1.1009666716872409e+84,
+        "K_m4": 1.1259664022563572e+117,
+        "R_ricci_m2": 4.1408070283459946e+33,
+        "R_curv_4d_m": 5.459069734597871e-30,
+        "tidal_human_ms2": 1.046519734287587e+75,
+        "tidal_proton_ms2": 5.179657084879851e+59
+      },
+      {
+        "epoch": "Horizon = Wave (4.6e-43 s)",
+        "a": 1.0983596727327487e-31,
+        "t_s": 4.6237586749293185e-43,
+        "T_K": 8.259824005404747e+30,
+        "rho_kgm3": 2.091373027754331e+93,
+        "K_m4": 4.0629370409422304e+135,
+        "R_ricci_m2": 3.766790175777143e+40,
+        "R_curv_4d_m": 1.2525353071913397e-34,
+        "tidal_human_ms2": 1.987946775852482e+84,
+        "tidal_proton_ms2": 9.839167160013392e+68
+      },
+      {
+        "epoch": "Curvature l_P (6.0e-44 s)",
+        "a": 3.9455225921009334e-32,
+        "t_s": 5.966437149420853e-44,
+        "T_K": 2.2993804697936387e+31,
+        "rho_kgm3": 1.2560059035271414e+95,
+        "K_m4": 1.4654143790306359e+139,
+        "R_ricci_m2": 8.126185629063371e+41,
+        "R_curv_4d_m": 1.616255023928561e-35,
+        "tidal_human_ms2": 1.1938916937498949e+86,
+        "tidal_proton_ms2": 5.909061594830356e+70
+      },
+      {
+        "epoch": "Planck Time (5.4e-44 s)",
+        "a": 3.7505209169344514e-32,
+        "t_s": 5.391246446661911e-44,
+        "T_K": 2.4189326742435062e+31,
+        "rho_kgm3": 1.5383085401515823e+95,
+        "K_m4": 2.198183731846152e+139,
+        "R_ricci_m2": 9.460754278807195e+41,
+        "R_curv_4d_m": 1.4604409526881552e-35,
+        "tidal_human_ms2": 1.4622334045994503e+86,
+        "tidal_proton_ms2": 7.237195215470448e+70
+      },
+      {
+        "epoch": "Density rho_P (9.3e-45 s)",
+        "a": 1.5588290048831293e-32,
+        "t_s": 9.313286372616543e-45,
+        "T_K": 5.8199183893724365e+31,
+        "rho_kgm3": 5.15484850640358e+96,
+        "K_m4": 2.468362274935795e+142,
+        "R_ricci_m2": 1.3176809796007426e+43,
+        "R_curv_4d_m": 2.522886860626436e-36,
+        "tidal_human_ms2": 4.899921884962141e+87,
+        "tidal_proton_ms2": 2.4251731023571415e+72
+      }
+    ],
+    "K_jump_factor_today_to_rhoP": 5.7259676224655005e+245
+  },
+  "part_b_raychaudhuri_and_escape_tests": {
+    "shear_focusing_runs": [
+      {
+        "shear_sigma0_over_H0": 0.0,
+        "t_sing_gyr": 13.796507344420068,
+        "delta_t_gyr": 0.0,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1202212236606675e-09,
+        "Weyl2_at_tP_m4": 0.0,
+        "K_at_tP_m4": 2.198183731846152e+139
+      },
+      {
+        "shear_sigma0_over_H0": 1e-22,
+        "t_sing_gyr": 13.796507344420068,
+        "delta_t_gyr": 0.0,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1202212236606675e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.244073225185207e+139
+      },
+      {
+        "shear_sigma0_over_H0": 3e-14,
+        "t_sing_gyr": 13.796507344420068,
+        "delta_t_gyr": 0.0,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1202114207565966e-09,
+        "Weyl2_at_tP_m4": 1.1582313420310636e+139,
+        "K_at_tP_m4": 2.244073225185207e+139
+      },
+      {
+        "shear_sigma0_over_H0": 1e-05,
+        "t_sing_gyr": 13.796304185621674,
+        "delta_t_gyr": -0.00020315879839394313,
+        "bounced": 0,
+        "max_friedmann_rel_err": 8.034632360061635e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.244073225185207e+139
+      },
+      {
+        "shear_sigma0_over_H0": 0.001,
+        "t_sing_gyr": 13.766782047278577,
+        "delta_t_gyr": -0.02972529714149097,
+        "bounced": 0,
+        "max_friedmann_rel_err": 7.724732269983032e-09,
+        "Weyl2_at_tP_m4": 1.1582313420310636e+139,
+        "K_at_tP_m4": 2.244073225185207e+139
+      },
+      {
+        "shear_sigma0_over_H0": 0.01,
+        "t_sing_gyr": 13.4998070689322,
+        "delta_t_gyr": -0.2967002754878685,
+        "bounced": 0,
+        "max_friedmann_rel_err": 7.695624296947202e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.2440732251849518e+139
+      },
+      {
+        "shear_sigma0_over_H0": 0.05,
+        "t_sing_gyr": 12.447815736660033,
+        "delta_t_gyr": -1.3486916077600348,
+        "bounced": 0,
+        "max_friedmann_rel_err": 7.883656684685879e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.2440732251850795e+139
+      },
+      {
+        "shear_sigma0_over_H0": 0.2,
+        "t_sing_gyr": 9.751703453076855,
+        "delta_t_gyr": -4.0448038913432125,
+        "bounced": 0,
+        "max_friedmann_rel_err": 7.914604198283266e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.2440732251849518e+139
+      }
+    ],
+    "closed_curvature_runs": [
+      {
+        "omega_k": 0.0,
+        "t_sing_gyr": 13.796507344420068,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1202212236606675e-09
+      },
+      {
+        "omega_k": -0.001,
+        "t_sing_gyr": 13.800751685156525,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1096916734444886e-09
+      },
+      {
+        "omega_k": -0.05,
+        "t_sing_gyr": 14.014770824584817,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1255520306870985e-09
+      },
+      {
+        "omega_k": -0.25,
+        "t_sing_gyr": 15.036709819961336,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1084838693391603e-09
+      }
+    ],
+    "sec_switchover_recipes": {
+      "Planck18_LCDM": {
+        "z_sec_switchover": 0.6312366264082061,
+        "t_sec_switchover_gyr": 7.699489595435562,
+        "t0_gyr": 13.797218023736574
+      },
+      "DESI2_Planck_PP_LCDM": {
+        "z_sec_switchover": 0.6653789142370432,
+        "t_sec_switchover_gyr": 7.510634661942195,
+        "t0_gyr": 13.753599294976715
+      },
+      "SR_Best_1p_DE": {
+        "z_sec_switchover": 0.7483612505150987,
+        "t_sec_switchover_gyr": 7.054423699242671,
+        "t0_gyr": 13.714222987112034
+      },
+      "EdS_MatterOnly": {
+        "z_sec_switchover": null,
+        "t_sec_switchover_gyr": null,
+        "t0_gyr": 9.676757465468269
+      }
+    }
+  },
+  "part_c_four_quantum_walls_and_bk18": {
+    "chronological_quantum_walls": [
+      {
+        "wall_name": "1. Horizon = Thermal Wave (R_H = \u03bb_th)",
+        "key": "wall_horizon_equals_wave",
+        "t_s": 4.6237586749293185e-43,
+        "t_over_tP": 8.57641868290435,
+        "T_K": 8.259824005404747e+30,
+        "T_GeV": 7.117765614123955e+17,
+        "rho_over_rhoP": 0.0004057098914073624,
+        "R_H_m": 2.77231635650989e-34,
+        "R_curv_4d_m": 1.2525353071913397e-34,
+        "K_m4": 4.0629370409422304e+135,
+        "N_bits_hubble": 924.3057858391588,
+        "S_eh_over_hbar": 147.10783474474096,
+        "R_obs_m": 4.79680660651606e-05
+      },
+      {
+        "wall_name": "2. 4D Curvature = Planck Length (K^-1/4 = l_P)",
+        "key": "wall_curvature_lP",
+        "t_s": 5.966437149420853e-44,
+        "t_over_tP": 1.1066897439116414,
+        "T_K": 2.2993804697936387e+31,
+        "T_GeV": 1.981452780467973e+18,
+        "rho_over_rhoP": 0.024365525038551904,
+        "R_H_m": 3.5773604252131013e-35,
+        "R_curv_4d_m": 1.616255023928561e-35,
+        "K_m4": 1.4654143790306359e+139,
+        "N_bits_hubble": 15.390597961942738,
+        "S_eh_over_hbar": 2.4494897427832374,
+        "R_obs_m": 1.7231066749619414e-05
+      },
+      {
+        "wall_name": "3. Planck Clock Tick (t = t_Planck)",
+        "key": "wall_time_tP",
+        "t_s": 5.391246446661911e-44,
+        "t_over_tP": 0.9999999999999939,
+        "T_K": 2.4189326742435062e+31,
+        "T_GeV": 2.0844748992648356e+18,
+        "rho_over_rhoP": 0.029841973789155565,
+        "R_H_m": 3.232487194259791e-35,
+        "R_curv_4d_m": 1.4604409526881552e-35,
+        "K_m4": 2.198183731846152e+139,
+        "N_bits_hubble": 12.56619292844079,
+        "S_eh_over_hbar": 1.9999717204077716,
+        "R_obs_m": 1.6379446513606e-05
+      },
+      {
+        "wall_name": "4. Quantum Action = 1 hbar (S_EH = hbar)",
+        "key": "wall_action_1_hbar",
+        "t_s": 3.8122138735411876e-44,
+        "t_over_tP": 0.7071117804124066,
+        "T_K": 2.8766017781924333e+31,
+        "T_GeV": 2.478863618516362e+18,
+        "rho_over_rhoP": 0.05968310365946127,
+        "R_H_m": 2.2857297750933919e-35,
+        "R_curv_4d_m": 1.0326950022425336e-35,
+        "K_m4": 8.792486274184312e+139,
+        "N_bits_hubble": 6.283185307179562,
+        "S_eh_over_hbar": 0.9999999999999962,
+        "R_obs_m": 1.3773466545891484e-05
+      },
+      {
+        "wall_name": "5. Heisenberg-Schwarzschild (R_s = \u03bb_C)",
+        "key": "wall_heisenberg_schwarzschild",
+        "t_s": 2.293325836028539e-44,
+        "t_over_tP": 0.4253795219189952,
+        "T_K": 3.708817738898508e+31,
+        "T_GeV": 3.196011846464419e+18,
+        "rho_over_rhoP": 0.16492040283975065,
+        "R_H_m": 1.3750338573035512e-35,
+        "R_curv_4d_m": 6.212416742454306e-36,
+        "K_m4": 6.7136341946852965e+140,
+        "N_bits_hubble": 2.2738241815015487,
+        "S_eh_over_hbar": 0.3618903582078546,
+        "R_obs_m": 1.0682859376517252e-05
+      },
+      {
+        "wall_name": "6. Holographic Limit (N_bits = 1 bit)",
+        "key": "wall_holographic_1bit",
+        "t_s": 1.5208532960884445e-44,
+        "t_over_tP": 0.28209678617643225,
+        "T_K": 4.554332264245872e+31,
+        "T_GeV": 3.924619890754692e+18,
+        "rho_over_rhoP": 0.37500000000000955,
+        "R_H_m": 9.11874248857204e-36,
+        "R_curv_4d_m": 4.1198569915379554e-36,
+        "K_m4": 3.471134449128406e+141,
+        "N_bits_hubble": 0.9999999999999789,
+        "S_eh_over_hbar": 0.15915494309189196,
+        "R_obs_m": 8.699580105042254e-06
+      },
+      {
+        "wall_name": "7. Planck Density Wall (\u03c1 = \u03c1_Planck)",
+        "key": "wall_density_rhoP",
+        "t_s": 9.313286372616543e-45,
+        "t_over_tP": 0.17274829605281686,
+        "T_K": 5.8199183893724365e+31,
+        "T_GeV": 5.015217631970949e+18,
+        "rho_over_rhoP": 1.0000000000000333,
+        "R_H_m": 5.5840665482095686e-36,
+        "R_curv_4d_m": 2.522886860626436e-36,
+        "K_m4": 2.468362274935795e+142,
+        "N_bits_hubble": 0.3749999999999893,
+        "S_eh_over_hbar": 0.05968310365945904,
+        "R_obs_m": 6.807789337756977e-06
+      },
+      {
+        "wall_name": "8. Planck Temperature Wall (T = T_Planck)",
+        "key": "wall_temp_TP",
+        "t_s": 1.5715541877669443e-45,
+        "t_over_tP": 0.029150108482612427,
+        "T_K": 1.4167841617232972e+32,
+        "T_GeV": 1.2208901282098645e+19,
+        "rho_over_rhoP": 35.119408600756344,
+        "R_H_m": 9.422735238134636e-37,
+        "R_curv_4d_m": 4.257201220331769e-37,
+        "K_m4": 3.04441103970589e+145,
+        "N_bits_hubble": 0.010677856346132369,
+        "S_eh_over_hbar": 0.001699433619112131,
+        "R_obs_m": 2.7965288876177815e-06
+      }
+    ],
+    "inflation_ceiling_and_bgv": {
+      "As_obs_SPA_BK18_DESI2": 2.1298066255166143e-09,
+      "bounds_by_archive": {
+        "SPA_BK18_DESI2": {
+          "r005_upper_95": 0.034892230340149,
+          "H_inf_max_GeV": 46636503181067.586,
+          "H_inf_over_MPl_red": 1.9150024199964377e-05,
+          "V_quarter_max_GeV": 1.4025605832034296e+16,
+          "rho_inf_over_rho_planck": 1.7417274224414347e-12,
+          "T_re_max_GeV": 5761492965486600.0,
+          "T_re_max_K": 6.685934952517256e+28,
+          "t_re_min_s": 7.056832219946684e-39,
+          "t_re_over_t_planck": 130894.2614618556
+        },
+        "SPA_BK18": {
+          "r005_upper_95": 0.033593802499896575,
+          "H_inf_max_GeV": 45760545861660.68,
+          "H_inf_over_MPl_red": 1.8790335914595935e-05,
+          "V_quarter_max_GeV": 1.3893262392754466e+16,
+          "rho_inf_over_rho_planck": 1.6769133548572588e-12,
+          "T_re_max_GeV": 5707128412285089.0,
+          "T_re_max_K": 6.622847508237566e+28,
+          "t_re_min_s": 7.19191548258031e-39,
+          "t_re_over_t_planck": 133399.86501699014
+        },
+        "Planck18_BK18": {
+          "r005_upper_95": 0.03374836909683786,
+          "H_inf_max_GeV": 45865698213104.836,
+          "H_inf_over_MPl_red": 1.8833513896165877e-05,
+          "V_quarter_max_GeV": 1.3909215774601462e+16,
+          "rho_inf_over_rho_planck": 1.6846289086599714e-12,
+          "T_re_max_GeV": 5713681804586850.0,
+          "T_re_max_K": 6.6304524042099066e+28,
+          "t_re_min_s": 7.175427194952652e-39,
+          "t_re_over_t_planck": 133094.0305909296
+        },
+        "BK18_Alone": {
+          "r005_upper_95": 0.03622420845793501,
+          "H_inf_max_GeV": 47518318729113.914,
+          "H_inf_over_MPl_red": 1.951211800917277e-05,
+          "V_quarter_max_GeV": 1.415758484398776e+16,
+          "rho_inf_over_rho_planck": 1.8082162307298054e-12,
+          "T_re_max_GeV": 5815707817812267.0,
+          "T_re_max_K": 6.748848676144293e+28,
+          "t_re_min_s": 6.925875895355793e-39,
+          "t_re_over_t_planck": 128465.20677317643
+        },
+        "Planck18_NoBK": {
+          "r005_upper_95": 0.103083723710643,
+          "H_inf_max_GeV": 80159807054057.06,
+          "H_inf_over_MPl_red": 3.2915466217305016e-05,
+          "V_quarter_max_GeV": 1.838810484860571e+16,
+          "rho_inf_over_rho_planck": 5.145665572074653e-12,
+          "T_re_max_GeV": 7553537294759817.0,
+          "T_re_max_K": 8.765516041884466e+28,
+          "t_re_min_s": 4.105623383697341e-39,
+          "t_re_over_t_planck": 76153.50966267528
+        }
+      },
+      "bgv_past_incompleteness": {
+        "exact_identity": "int_{tau_past}^{tau_0} H(t) dtau = 0.5 * ln((gamma_0 + 1)/(gamma_0 - 1))",
+        "cases": [
+          {
+            "label": "Galaxy / CMB Dipole (370 km/s)",
+            "beta0": 0.001233586736861806,
+            "gamma0": 1.0000007608689871,
+            "bgv_integral_H_tau": 7.390976106853112,
+            "max_past_proper_time_if_H_inf_s": 1.0431375665539429e-37,
+            "max_past_proper_time_if_H0_gyr": 107.28680148321756
+          },
+          {
+            "label": "Cluster Galaxy (1000 km/s)",
+            "beta0": 0.0033356409519815205,
+            "gamma0": 1.0000055632967053,
+            "bgv_integral_H_tau": 6.396234827505506,
+            "max_past_proper_time_if_H_inf_s": 9.027431203417193e-38,
+            "max_past_proper_time_if_H0_gyr": 92.84721885954049
+          },
+          {
+            "label": "Relativistic Cosmic Ray (0.99c)",
+            "beta0": 0.99,
+            "gamma0": 7.088812050083354,
+            "bgv_integral_H_tau": 0.14201444074607722,
+            "max_past_proper_time_if_H_inf_s": 2.0043441623092536e-39,
+            "max_past_proper_time_if_H0_gyr": 2.0614699454848817
+          }
+        ],
+        "earth_cmb_bgv_integral": 7.390976106853112
+      }
+    }
+  },
+  "part_d_red_team_battery": {
+    "d1_ricci_vs_kretschmann": [
+      {
+        "a": 1.0,
+        "T_GeV": 2.348654180597674e-13,
+        "R_ricci_m2": 4.8580860152209825e-52,
+        "K_m4": 4.3108212230389136e-104,
+        "R2_over_K": 5.474826839292621
+      },
+      {
+        "a": 0.0001,
+        "T_GeV": 2.3486541805976634e-09,
+        "R_ricci_m2": 4.991341411662682e-41,
+        "K_m4": 9.076174092749379e-80,
+        "R2_over_K": 0.02744932923629273
+      },
+      {
+        "a": 1e-10,
+        "T_GeV": 0.0016823266107748867,
+        "R_ricci_m2": 5.048318042115641e-19,
+        "K_m4": 3.976781215655498e-32,
+        "R2_over_K": 6.408578614790477e-06
+      },
+      {
+        "a": 1e-12,
+        "T_GeV": 0.12792242441853843,
+        "R_ricci_m2": 2.7592208595960866e-10,
+        "K_m4": 2.3132296705374285e-16,
+        "R2_over_K": 0.0003291199247959405
+      },
+      {
+        "a": 1e-15,
+        "T_GeV": 79.58707391070621,
+        "R_ricci_m2": 183.65775803393842,
+        "K_m4": 89196405.5099035,
+        "R2_over_K": 0.00037815618121862094
+      },
+      {
+        "a": 1e-22,
+        "T_GeV": 781786671.0517623,
+        "R_ricci_m2": 5.760417764437519e+16,
+        "K_m4": 8.60590850754242e+63,
+        "R2_over_K": 3.855771042855673e-31
+      },
+      {
+        "a": 1e-32,
+        "T_GeV": 7.817866710517655e+18,
+        "R_ricci_m2": 4.991158962890795e+43,
+        "K_m4": 8.605908507542692e+143,
+        "R2_over_K": 2.8947167833600785e-57
+      }
+    ],
+    "d2_escape_hatch_verdict": {
+      "max_shear": {
+        "shear_sigma0_over_H0": 0.2,
+        "t_sing_gyr": 9.751703453076855,
+        "delta_t_gyr": -4.0448038913432125,
+        "bounced": 0,
+        "max_friedmann_rel_err": 7.914604198283266e-09,
+        "Weyl2_at_tP_m4": 1.1582313420309978e+139,
+        "K_at_tP_m4": 2.2440732251849518e+139
+      },
+      "max_closed_curv": {
+        "omega_k": -0.25,
+        "t_sing_gyr": 15.036709819961336,
+        "bounced": 0,
+        "max_friedmann_rel_err": 2.1084838693391603e-09
+      }
+    },
+    "d3_real_data_posterior": {
+      "z_sec_med": 0.6679577690047624,
+      "z_sec_p16": 0.6554641946909178,
+      "z_sec_p84": 0.6776878769715691,
+      "t_sec_gyr_med": 7.498018491644734,
+      "t_rhoP_s_med": 9.314274364796788e-45,
+      "t_rhoP_rel_spread": 0.0,
+      "K_at_tP_med": 2.1991166502043497e+139,
+      "K_at_tP_rel_spread": 0.0,
+      "sr_best_1p_z_sec": 0.7483612505150987,
+      "sr_best_1p_t_rhoP_s": 9.313553909139011e-45,
+      "sr_best_1p_K_at_tP": 2.1984363257215055e+139
+    },
+    "d4_particle_zoo_sensitivity": [
+      {
+        "label": "Textbook_ConstG (g*=3.38)",
+        "g_star_uv": 3.382629349915535,
+        "t_wave_s": 8.230905891171227e-44,
+        "t_curv_s": 5.96656371420927e-44,
+        "t_rhoP_s": 9.313483933420501e-45,
+        "t_tempP_s": 8.828670492804015e-45,
+        "T_at_rhoP_K": 1.3794160106582696e+32
+      },
+      {
+        "label": "Standard_Model (g*=106.75)",
+        "g_star_uv": 106.75,
+        "t_wave_s": 4.623856757759072e-43,
+        "t_curv_s": 5.96656371420944e-44,
+        "t_rhoP_s": 9.313483933420104e-45,
+        "t_tempP_s": 1.5715875248177864e-45,
+        "T_at_rhoP_K": 5.819918389372354e+31
+      },
+      {
+        "label": "MSSM_SUSY (g*=228.75)",
+        "g_star_uv": 228.75,
+        "t_wave_s": 6.768633220800797e-43,
+        "t_curv_s": 5.96656371420944e-44,
+        "t_rhoP_s": 9.313483933419574e-45,
+        "t_tempP_s": 1.0735986660797864e-45,
+        "T_at_rhoP_K": 4.810260430411746e+31
+      },
+      {
+        "label": "SO10_GUT (g*=1000.0)",
+        "g_star_uv": 1000.0,
+        "t_wave_s": 1.4152085046362562e-42,
+        "t_curv_s": 5.966563714209185e-44,
+        "t_rhoP_s": 9.313483933419574e-45,
+        "t_tempP_s": 5.134787964610965e-46,
+        "T_at_rhoP_K": 3.326663442552108e+31
+      }
+    ]
+  }
+}

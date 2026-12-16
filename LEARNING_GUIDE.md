@@ -311,3 +311,38 @@ Think Dark Energy was only invented from faint exploding supernovae? Try running
 - **The Astrophysical Contradiction:** Our own Milky Way holds ancient metal-poor globular-cluster stars dated by radioactive decay and white-dwarf cooling to **`~13.5 billion years`**! If there were no Dark Energy, the cosmos would be **younger than its own stars**!
 
 Better yet, in our **Red-Team Zero-CMB / Zero-SN Jackknife (D3)** using ONLY `DESI DR2` galaxy rulers + `32` passive galaxy clocks (`Cosmic Chronometers`), those no-dark-energy universes explode to `chi^2 = 1600.57` and `2345.71` vs **`26.90`** (`DESI2 LCDM`) and **`24.32`** (`SR_Best_1p`), while our joint real-data MCMC pins the true age of the universe cleanly at **`13.751 (+0.016/-0.014) Gyr`**! And rewinding through early particle eras shows why particle physics matters too: ignoring the Standard Model's changing relativistic species `g_*(T) = 3.38 -> 106.75` overpredicts temperature at `a = 10^-29` by **`3.004×`**!
+
+---
+
+## Section 37 — Why Tidal Curvature Breaks the $R=0$ Mirage & Milne Coordinate Trick *(Cycle 10 — Stage 2)*
+
+Play with this live in our **[Interactive Stage 2 Singularity Wall Simulator](docs/toys/stage2_singularity_wall.html)**!
+
+When you first study Einstein's gravity, it's tempting to look at one single number—the **Ricci curvature scalar $R$**—and think "if $R = 0$, spacetime is flat and safe." That turns out to be a sneaky **mirage**:
+- **Radiation's Trick ($R = 0$, Yet Everything Rips Apart):** Pure light (photons, with $P = +\rho c^2/3$) has zero trace, so **Ricci scalar $R$ literally vanishes**! At the Planck scale (`a = 1e-32`), $R^2 / K = 2.89\times 10^{-57}$. Yet if you drop two neighboring marbles—or the head and feet of an astronaut—toward the Big Bang, they experience ferocious **tidal stretching/squeezing** (`tide = R_{0i0j} dx`).
+- **Meet the True Singularity Thermometer — The Kretschmann Scalar $K$:** Instead of averaging components into $R$, the **Kretschmann invariant $K = R^{\mu\nu\rho\sigma} R_{\mu\nu\rho\sigma}$** squares *every single piece* of 4D spacetime bending (`24 H^4/c^4` in a radiation FLRW cosmos) so negative and positive tides can't cancel out, and **every observer agrees on it regardless of their coordinates**!
+- **Fake Coordinate Singularities (`Milne` Trap):** An empty cosmos expanding linearly ($a = t$, $k = -1$) looks like it hits $a = 0$ at $t = 0$, yet our 4D Christoffel-Riemann check proves **`K = 0` (`8.31e-15` numerically)**! It's just a tilted coordinate chart on completely flat Minkowski spacetime—whereas our real universe's $K$ explodes by **`5.726 × 10^245 ×`** from `4.311e-104 m^-4` today (`4.27e-36 m/s^2` across your body) to `2.468e142 m^-4` at the Planck density wall (`4.90e87 m/s^2` across your body, `2.43e72 m/s^2` ripping even a single proton)!
+
+---
+
+## Section 38 — Raychaudhuri's Gravity Funnel & Why Lumpiness Crushes Faster *(Cycle 10 — Stage 2)*
+
+A classic hope in the 1960s went like this: *"Sure, a **perfectly smooth** expanding universe rewinds to $t = 0$. What if tiny primordial lumps and sideways swirls let cosmic trajectories miss each other and bounce back out?"*
+
+Penrose and Hawking shattered that loophole using the **Raychaudhuri equation**—which governs how a bundle of parallel paths (galaxies or light rays) focuses together:
+- **Positive Pressure Helps Gravity Focus:** Whenever the **Strong Energy Condition (`SEC`: $\rho + 3P/c^2 > 0$)** holds, gravity acts strictly like a converging glass lens. Even better: while Dark Energy temporarily flips gravity repulsive today (`z < 0.631` in `Planck18`, `z < 0.665` in real `DESI2+Planck+CC+PP` data, `t ~ 7.5–7.7 Gyr`), rewinding past `7.7 Gyr` puts us permanently in the attractive funnel—and early radiation pressure ($P = \rho c^2/3$) **doubles** gravity's inward grip ($\rho + 3P/c^2 = 2\rho$)!
+- **Why Shear (`Lumpiness`) Backfires:** In the Raychaudhuri equation, asymmetric stretching/squashing enters as **$+\sigma^2$**, which grows wildly as **`a^{-6}`**—far faster than matter (`a^{-3}`) or even radiation (`a^{-4}`)! Drag the *Lumpiness* slider in our Stage 2 Simulator: **every single sheared run (`0` bounces)** crushes inward **sooner** (`sigma_0/H_0 = 0.20` cuts `t_sing` by `-4.04 Gyr` to `9.75 Gyr`). Even a tiny lumpiness `1e-22` that hides cleanly below Big Bang Nucleosynthesis wakes up before $t_P$ and unleashes tidal **Weyl curvature** (`Weyl^2 = 1.16e139 m^-4`)! Gravity isn't dodged by lumpiness—it gets weaponized by it!
+
+---
+
+## Section 39 — Four Quantum Walls Colliding, Real `BK18` Ceiling & The BGV Theorem *(Cycle 10 — Stage 2)*
+
+When you rewind the Standard Model cosmos past `a = 10^-31`, **smooth General Relativity doesn't crash all at once—it fractures across an exact sequence of 8 quantum walls between $10^{-43}\text{ s}$ and $10^{-45}\text{ s}$**:
+1. **Horizon Shrinks Smaller Than One Photon Wave ($t = 4.62 \times 10^{-43}\text{ s} = 8.58\, t_P$):** Because `106.75` particle species supercharge early expansion $H(T)$, the entire observable causal horizon $R_H = c/H$ shrinks down to the de Broglie wavelength $\lambda_{\rm th}$ of a single thermal photon—when density is still just `0.00041 × rho_Planck` (`924 bits` of holographic information)! You can't put a "classical" hot soup inside a box smaller than its own quantum wave! *(Note: in a high-energy `SO(10)` GUT zoo with `1000` species, this hits 3× earlier at `1.42e-42 s`!)*
+2. **4D Curvature Radius Hits $\ell_P$ (`5.97e-44 s`) & Planck Clock Tick (`5.39e-44 s`):** Spacetime bends over a single Planck length `1.62e-35 m`.
+3. **Quantum Action $= 1\,\hbar$ (`3.81e-44 s`):** The Einstein-Hilbert action inside one causal horizon hits a single quantum of action (`1 hbar`), so Feynman's path integral ceases to pick one classical history—all curved geometries smear into quantum superposition!
+4. **Heisenberg Meets Schwarzschild (`2.29e-44 s`, `sqrt(2) * l_P`):** Trying to squeeze a photon (`E = 8.63e18 GeV`) into a tiny Heisenberg wave $\lambda_C$ packs enough energy into such a small radius that **its own event horizon $R_s$ swallows its quantum wave** (`R_s = \lambda_C`)!
+5. **Holographic 1-Bit Limit (`1.52e-44 s`) $\to$ Planck Density Wall (`9.31e-45 s`, only `0.375` bits!) $\to$ Planck Temperature (`1.57e-45 s`).**
+
+**Wait—Did Our Thermal Universe Even Reach That Wall?** Toggle **`Enforce Real BK18 Inflation Ceiling`** in our simulator! Real B-mode polarization limits from **BICEP/Keck `BK18` + `SPA` + `DESI DR2`** (`r_0.05 < 0.0349` at `95% CL`) prove our hot thermal Big Bang peaked no hotter than `T_re <= 5.76e15 GeV` (`t_re >= 7.06e-39 s`—**`130,894 × t_Planck`**) and energy density **`<= 1.74 × 10^-12 × rho_Planck`**. Before that, cosmic **inflation** stretched space nearly exponentially—yet the **Borde–Guth–Vilenkin (`BGV`) Theorem** shows that anyone moving through an expanding multiverse (even Earth moving at `370 km/s` relative to the CMB!) experiences at most **`7.391` proper e-folds** (`<= 1.04e-37 s`) looking backward before hitting a past origin boundary! To cross beyond $t = 0$, we *need* Quantum Gravity—starting in **Stage 3** with Hawking's "No-Boundary" proposal!
+

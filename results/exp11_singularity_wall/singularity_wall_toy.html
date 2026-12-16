@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 2 Simulator — Hitting the Singularity Wall</title>
+  <style>
+    :root {
+      --background: #0e1116; --card: #161b22; --foreground: #eef1f4;
+      --muted-foreground: #9aa4b2; --border: rgba(255,255,255,0.12);
+      --primary: #d99b38; --primary-foreground: #0e1116;
+      --secondary: #222a35; --secondary-foreground: #eef1f4;
+      --chart-1: #60a5fa; --chart-2: #f59e0b; --chart-3: #34d399; --chart-4: #a78bfa;
+      --warning: #f59e0b; --error: #ef4444; --success: #10b981;
+    }
+    [data-theme='light'] {
+      --background: #f6f4ef; --card: #ffffff; --foreground: #181a1f;
+      --muted-foreground: #535b66; --border: rgba(20,24,31,0.14);
+      --primary: #b07219; --primary-foreground: #ffffff;
+      --secondary: #e7e2d8; --secondary-foreground: #181a1f;
+      --chart-1: #2563eb; --chart-2: #d97706; --chart-3: #059669; --chart-4: #7c3aed;
+      --warning: #d97706; --error: #dc2626; --success: #059669;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--background); color: var(--foreground); padding: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .m-0 { margin: 0; } .max-w-6xl { max-width: 72rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 1rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .flex-wrap { flex-wrap: wrap; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; }
+    .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0,1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (min-width: 640px) { .sm\:p-5 { padding: 1.25rem; } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .sm\:text-2xl { font-size: 1.5rem; } .sm\:text-base { font-size: 1rem; } .sm\:text-sm { font-size: 0.875rem; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .hidden { display: none !important; } .block { display: block; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; } .h-auto { height: auto; } .select-none { user-select: none; }
+    .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-3 { padding-bottom: 0.75rem; } .pt-1 { padding-top: 0.25rem; } .mt-0\.5 { margin-top: 0.125rem; }
+    .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; }
+    .border { border: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--primary\)\] { background: var(--primary); } .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .border-\[var\(--border\)\] { border-color: var(--border); } .border-\[var\(--error\)\] { border-color: var(--error); } .border-\[var\(--warning\)\] { border-color: var(--warning); } .border-\[var\(--chart-1\)\] { border-color: var(--chart-1); }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-base { font-size: 1rem; } .text-xl { font-size: 1.25rem; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; } .tracking-wider { letter-spacing: 0.05em; } .leading-relaxed { line-height: 1.625; }
+    .overflow-hidden { overflow: hidden; } .cursor-pointer { cursor: pointer; } .transition { transition: all 0.15s ease; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); } .hover\:opacity-90:hover { opacity: 0.9; }
+    input[type='range'], input[type='checkbox'] { accent-color: var(--primary); } select { color: var(--foreground); background: var(--background); }
+    button:hover { opacity: 0.9; }
+    .nav-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; }
+    .nav-link { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-6xl mx-auto nav-bar-top">
+    <a class="nav-link" href="../index.html">&larr; Back to Cosmic Origins App</a>
+    <button type="button" id="btnThemeStandalone" class="px-2.5 py-1 rounded-md border text-xs cursor-pointer" style="background:var(--card);color:var(--foreground);border-color:var(--border)">Switch Light / Dark</button>
+  </div>
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Cosmic Origin Mission Spine &middot; Stage 2 Interactive Simulator</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Where the Math Breaks: Hitting the Singularity Wall</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Watch 4D spacetime curvature explode by 10<sup>245</sup>&times;, test whether lumpiness saves you from <em>t</em> = 0, and watch 4 quantum limits collide near 10<sup>&minus;44</sup> s.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnPlay" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          &#9664; Crash Toward Wall
+        </button>
+        <button id="btnResetToday" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer">
+          Today (13.8 Gyr)
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="profileSelect" class="text-xs font-semibold text-[var(--muted-foreground)]">Universe Scenario:</label>
+          <select id="profileSelect" class="text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="Planck18_LCDM">Our Universe — Standard Hot Big Bang (Planck18 &Lambda;CDM)</option>
+            <option value="DESI2_Planck_PP_LCDM">Real Telescope Fit — DESI DR2 + Planck + CC + Pantheon+</option>
+            <option value="Shear_BBN_1e22">BBN-Safe Lumpy Cosmos (&sigma;₀/H₀ = 10⁻²² &rarr; Weyl Overtake!)</option>
+            <option value="Shear_Lumpy_1e5">Extreme Lumpy Cosmos (&sigma;₀/H₀ = 10⁻⁵ &rarr; Faster Crunch!)</option>
+            <option value="SO10_GUT">High-Energy Particle Zoo — SO(10) GUT (g* = 1000 species)</option>
+            <option value="EdS_MatterOnly">Matter-Only Cosmos (EdS, No Dark Energy, z_SEC = Never)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+            <input id="toggleBK18" type="checkbox" class="accent-[var(--primary)]" />
+            <span>Enforce Real <strong>BK18</strong> Inflation Ceiling (r &lt; 0.035)</span>
+          </label>
+          <span id="statusBadge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            CLASSICAL GR OK
+          </span>
+        </div>
+      </div>
+
+      <!-- Master Log-Time Slider -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium">&larr; Quantum Singularity Wall (10⁻⁴⁵ s)</span>
+          <span id="sliderTimeLabel" class="font-mono font-bold text-sm text-[var(--primary)]">t = 13.80 Gyr (Today)</span>
+          <span class="text-[var(--muted-foreground)] font-medium">Today (13.8 Gyr) &rarr;</span>
+        </div>
+        <input id="timeSlider" type="range" min="0" max="1000" value="1000" class="w-full accent-[var(--primary)] cursor-pointer" />
+      </div>
+
+      <!-- Epoch Quick-Jump Buttons -->
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-44.804">Planck Temp (1.6e-45 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-44.031">Planck Density (9.3e-45 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-43.640">Heisenberg=BH (2.3e-44 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-43.224">Curvature = ℓₚ (6.0e-44 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-42.335">Horizon = Wave (4.6e-43 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-38.151">BK18 Ceiling (7.1e-39 s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="-4.49">QCD Quark Soup (32 &mu;s)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="13.069">CMB Light (372 kyr)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="17.385">Gravity Focuses (7.7 Gyr)</button>
+        <button type="button" class="epoch-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-logt="17.639">Today (13.8 Gyr)</button>
+      </div>
+    </section>
+
+    <!-- 6 Live Telemetry Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">4D Curvature Radius</div>
+        <div id="statRcurv" class="font-mono font-bold text-sm sm:text-base mt-0.5">6.94e25 m</div>
+        <div id="statK" class="text-xs text-[var(--muted-foreground)] font-mono">K = 4.3e-104</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Tidal Pull (1.7 m)</div>
+        <div id="statTide" class="font-mono font-bold text-sm sm:text-base mt-0.5">4.27e-36 m/s²</div>
+        <div id="statTideProton" class="text-xs text-[var(--muted-foreground)] font-mono">Proton: 2e-51</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Horizon / 1 Wave</div>
+        <div id="statWave" class="font-mono font-bold text-sm sm:text-base mt-0.5">1.63e29 &times;</div>
+        <div id="statWaveNote" class="text-xs text-[var(--muted-foreground)]">Smooth classical space</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Quantum Bits Inside</div>
+        <div id="statBits" class="font-mono font-bold text-sm sm:text-base mt-0.5">2.27e122</div>
+        <div id="statAction" class="text-xs text-[var(--muted-foreground)] font-mono">S/ℏ = 3.6e121</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Photon BH vs Wave</div>
+        <div id="statHeis" class="font-mono font-bold text-sm sm:text-base mt-0.5">1.6e-58 &times;</div>
+        <div id="statHeisNote" class="text-xs text-[var(--muted-foreground)]">Rₛ &ll; &lambda;_C</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Gravity Focusing (SEC)</div>
+        <div id="statSec" class="font-mono font-bold text-sm sm:text-base mt-0.5">Repelling</div>
+        <div id="statSecSub" class="text-xs text-[var(--muted-foreground)]">Focuses z &gt; 0.63</div>
+      </div>
+    </section>
+
+    <!-- Narrator & Alert Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <p id="eraNarrator" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div id="alertBanner" class="hidden text-xs font-medium px-3 py-2 rounded-lg border"></div>
+    </section>
+
+    <!-- Two Visual Labs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Lab 1: Quantum Microscope (Heisenberg vs Schwarzschild + Tidal Stretcher) -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 1: Heisenberg Wave vs. Black-Hole Trap</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              As temperature spikes, a single photon&rsquo;s quantum wavelength &lambda;<sub>C</sub> shrinks while its own gravity horizon R<sub>s</sub> swells&mdash;colliding at &radic;2&middot;&ell;<sub>P</sub>!
+            </p>
+          </div>
+          <span id="microTag" class="shrink-0 text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">No BH Trap</span>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="quantumCanvas" width="540" height="320" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Blue wave = Quantum fuzz (&lambda;<sub>C</sub>)</span>
+          <span>Red ring = Photon&rsquo;s own black hole (R<sub>s</sub>)</span>
+        </div>
+      </section>
+
+      <!-- Lab 2: Raychaudhuri's Gravity Funnel & Shear Sandbox -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 2: Raychaudhuri Funnel &amp; Why Lumpiness Fails</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Can asymmetric collapse dodge <em>t</em> = 0? Drag the lumpiness slider: shear (&sigma;&sup2; &prop; a⁻⁶) makes gravity focus <strong>harder</strong>, pinching the funnel faster!
+            </p>
+          </div>
+          <span id="shearTag" class="shrink-0 text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">t_sing = 13.80 Gyr</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <label for="shearSlider" class="text-[var(--muted-foreground)] shrink-0">Lumpiness (&sigma;₀/H₀):</label>
+          <input id="shearSlider" type="range" min="0" max="100" value="0" class="w-full accent-[var(--primary)] cursor-pointer" />
+          <span id="shearVal" class="font-mono font-semibold shrink-0">0 (Smooth)</span>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="funnelCanvas" width="540" height="275" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Blue = Smooth FLRW cone</span>
+          <span>Red dashed = Sheared BKL pinch</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Wide Interactive Lab: Four Quantum Breakdown Walls -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 3: The Four Quantum Breakdown Walls Converge (10⁻⁴⁵ s &ndash; 10⁻³⁷ s)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Every physical breakdown criterion (Wave/Horizon, 4D Curvature, Feynman Action, Heisenberg-BH, Planck Density) crosses <strong>1.0 = Math Breaks</strong> together &mdash; unless BK18 Inflation stops thermal rewinding earlier!
+          </p>
+        </div>
+        <span id="wallOrderNote" class="text-xs font-mono text-[var(--muted-foreground)]">First Wall: R_H = &lambda;_th at 4.62e-43 s</span>
+      </div>
+      <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <canvas id="wallCanvas" width="1080" height="260" class="w-full h-auto block"></canvas>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pb-2 flex flex-wrap justify-between gap-2">
+      <span>Verified to 9.56e-8 against brute-force 4D Riemann tensors &middot; Real bounds: SPA + BICEP/Keck BK18 (r &lt; 0.035) + DESI DR2 + Planck18</span>
+      <span>Cosmic Engine Frontier Lab &middot; Stage 2</span>
+    </footer>
+  </div>
+
+  <script>
+    const WALL_DATA = {"constants":{"t_planck_s":5.391e-44,"l_planck_m":1.616e-35,"rho_planck_kgm3":5.155e+96,"temp_planck_K":1.417e+32,"E_planck_GeV":1.221e+19,"K_planck_m4":1.465e+139,"proton_m":8.414e-16,"gyr_s":3.156e+16},"inflation_ceiling":{"r005_upper_95":0.03489,"H_inf_max_GeV":46640000000000.0,"H_inf_over_MPl_red":1.915e-05,"V_quarter_max_GeV":1.403e+16,"rho_inf_over_rho_planck":1.742e-12,"T_re_max_GeV":5761000000000000.0,"T_re_max_K":6.686e+28,"t_re_min_s":7.057e-39,"t_re_over_t_planck":130900.0},"bgv_earth":7.391,"profiles":{"Planck18_LCDM":{"label":"Our Universe (Planck18 + DESI LCDM)","shear":0.0,"bsm":1.0,"z_sec":0.6313,"t_sec_gyr":7.699,"walls":{"wall_horizon_equals_wave":{"t_s":4.624e-43,"T_gamma_K":8.26e+30,"rho_over_rho_planck":0.0004057,"N_bits_hubble":924.3,"R_curv_4d_m":1.253e-34},"wall_curvature_lP":{"t_s":5.966e-44,"T_gamma_K":2.299e+31,"rho_over_rho_planck":0.02437,"N_bits_hubble":15.39,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":2.419e+31,"rho_over_rho_planck":0.02984,"N_bits_hubble":12.57,"R_curv_4d_m":1.46e-35},"wall_action_1_hbar":{"t_s":3.812e-44,"T_gamma_K":2.877e+31,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":1.033e-35},"wall_heisenberg_schwarzschild":{"t_s":2.293e-44,"T_gamma_K":3.709e+31,"rho_over_rho_planck":0.1649,"N_bits_hubble":2.274,"R_curv_4d_m":6.212e-36},"wall_holographic_1bit":{"t_s":1.521e-44,"T_gamma_K":4.554e+31,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":4.12e-36},"wall_density_rhoP":{"t_s":9.313e-45,"T_gamma_K":5.82e+31,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":2.523e-36},"wall_temp_TP":{"t_s":1.572e-45,"T_gamma_K":1.417e+32,"rho_over_rho_planck":35.12,"N_bits_hubble":0.01068,"R_curv_4d_m":4.257e-37}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[3.833e-53,5.172e-51,2.617e-49,3.532e-47,1.787e-45,2.412e-43,1.22e-41,1.647e-39,2.222e-37,1.125e-35,1.518e-33,7.679e-32,1.036e-29,5.243e-28,7.076e-26,9.549e-24,4.832e-22,6.52e-20,3.299e-18,4.452e-16,2.253e-14,3.038e-12,1.512e-10,1.998e-08,2.596e-06,0.0001086,0.01309,0.6598,84.59,4119.0,555100.0,74780000.0,3738000000.0,444600000000.0,14540000000000.0,703800000000000.0,1.368e+16,4.354e+17],"T":[9.072e+35,7.81e+34,1.098e+34,9.451e+32,1.329e+32,1.144e+31,1.608e+30,1.384e+29,1.191e+28,1.675e+27,1.442e+26,2.027e+25,1.745e+24,2.453e+23,2.111e+22,1.818e+21,2.555e+20,2.2e+19,3.092e+18,2.662e+17,3.742e+16,3227000000000000.0,472000000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[3.044e+113,1.671e+109,6.528e+105,3.584e+101,1.4e+98,7.687e+93,3.003e+90,1.649e+86,9.053e+81,3.536e+78,1.942e+74,7.583e+70,4.164e+66,1.626e+63,8.93e+58,4.904e+54,1.915e+51,1.052e+47,4.108e+43,2.255e+39,8.81e+35,4.854e+31,1.986e+28,1.126e+24,6.766e+19,4.276e+16,2626000000000.0,1029000000.0,65330.0,26.42,0.001451,8.012e-08,3.244e-11,2.56e-15,3.034e-18,1.549e-21,4.23e-24,8.523e-27],"K":[8.606e+175,2.595e+167,3.958e+160,1.193e+152,1.821e+145,5.489e+136,8.375e+129,2.525e+121,7.613e+112,1.161e+106,3.502e+97,5.342e+90,1.611e+82,2.457e+75,7.408e+66,2.234e+58,3.407e+51,1.027e+43,1.567e+36,4.725e+27,7.209e+20,2182000000000.0,360300.0,0.001167,4.186e-12,1.645e-18,6.406e-27,9.789e-34,3.802e-42,6.482e-49,1.956e-57,5.945e-66,9.577e-73,5.157e-81,5.865e-87,1.407e-93,1.038e-98,4.311e-104],"R_ricci":[4.991e+55,3.184e+52,8.846e+49,5.642e+46,1.568e+44,1e+41,2.778e+38,1.772e+35,1.131e+32,3.16e+29,2.149e+26,8.446e+23,2.472e+21,4.32e+19,3.109e+17,2317000000000000.0,45680000000000.0,337900000000.0,6707000000.0,49120000.0,971500.0,5756.0,12.25,0.0003684,3.979e-08,5.07e-11,1.311e-17,1.869e-19,1.021e-22,2.204e-29,1.406e-32,8.967e-36,2.491e-38,1.589e-41,4.417e-44,2.823e-47,7.9e-50,4.858e-52],"R_H":[2.298e-44,3.101e-42,1.569e-40,2.118e-38,1.072e-36,1.446e-34,7.317e-33,9.874e-31,1.333e-28,6.742e-27,9.099e-25,4.604e-23,6.213e-21,3.144e-19,4.243e-17,5.725e-15,2.897e-13,3.91e-11,1.978e-09,2.67e-07,1.351e-05,0.00182,0.08997,11.95,1541.0,61310.0,7823000.0,395200000.0,49600000000.0,2467000000000.0,332800000000000.0,4.479e+16,2.226e+18,2.506e+20,7.279e+21,3.221e+23,6.165e+24,1.373e+26],"lam_th":[2.524e-39,2.932e-38,2.086e-37,2.423e-36,1.724e-35,2.002e-34,1.424e-33,1.654e-32,1.922e-31,1.367e-30,1.588e-29,1.13e-28,1.312e-27,9.336e-27,1.085e-25,1.26e-24,8.962e-24,1.041e-22,7.405e-22,8.603e-21,6.119e-20,7.095e-19,4.851e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[6.088e+113,3.343e+109,1.306e+106,7.169e+101,2.8e+98,1.538e+94,6.005e+90,3.297e+86,1.811e+82,7.072e+78,3.883e+74,1.517e+71,8.328e+66,3.253e+63,1.786e+59,9.807e+54,3.831e+51,2.103e+47,8.215e+43,4.511e+39,1.762e+36,9.678e+31,3.906e+28,2.232e+24,1.332e+20,8.28e+16,5252000000000.0,2048000000.0,125200.0,52.83,0.002902,1.598e-07,6.355e-11,4.268e-15,3.701e-18,1.586e-21,4.227e-24,-8.984e-27],"tide_m":[2.893e+104,1.589e+100,6.205e+96,3.407e+92,1.331e+89,7.307e+84,2.854e+81,1.567e+77,8.605e+72,3.361e+69,1.846e+65,7.208e+61,3.958e+57,1.546e+54,8.489e+49,4.661e+45,1.821e+42,9.996e+37,3.904e+34,2.144e+30,8.374e+26,4.599e+22,1.856e+19,1061000000000000.0,63300000000.0,39350000.0,2496.0,0.9734,5.95e-05,2.511e-08,1.379e-12,7.593e-17,3.02e-20,2.028e-24,1.759e-27,7.537e-31,2.009e-33,4.27e-36]}},"DESI2_Planck_PP_LCDM":{"label":"Joint Real-Data Fit (DESI2+Planck+CC+PP LCDM)","shear":0.0,"bsm":1.0,"z_sec":0.6654,"t_sec_gyr":7.51,"walls":{"wall_horizon_equals_wave":{"t_s":4.624e-43,"T_gamma_K":8.26e+30,"rho_over_rho_planck":0.0004057,"N_bits_hubble":924.3,"R_curv_4d_m":1.253e-34},"wall_curvature_lP":{"t_s":5.966e-44,"T_gamma_K":2.299e+31,"rho_over_rho_planck":0.02437,"N_bits_hubble":15.39,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":2.419e+31,"rho_over_rho_planck":0.02984,"N_bits_hubble":12.57,"R_curv_4d_m":1.46e-35},"wall_action_1_hbar":{"t_s":3.812e-44,"T_gamma_K":2.877e+31,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":1.033e-35},"wall_heisenberg_schwarzschild":{"t_s":2.293e-44,"T_gamma_K":3.709e+31,"rho_over_rho_planck":0.1649,"N_bits_hubble":2.274,"R_curv_4d_m":6.212e-36},"wall_holographic_1bit":{"t_s":1.521e-44,"T_gamma_K":4.554e+31,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":4.12e-36},"wall_density_rhoP":{"t_s":9.313e-45,"T_gamma_K":5.82e+31,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":2.523e-36},"wall_temp_TP":{"t_s":1.572e-45,"T_gamma_K":1.417e+32,"rho_over_rho_planck":35.12,"N_bits_hubble":0.01068,"R_curv_4d_m":4.257e-37}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[3.833e-53,5.172e-51,2.617e-49,3.532e-47,1.787e-45,2.412e-43,1.22e-41,1.647e-39,2.222e-37,1.125e-35,1.518e-33,7.679e-32,1.036e-29,5.243e-28,7.076e-26,9.549e-24,4.832e-22,6.52e-20,3.299e-18,4.452e-16,2.253e-14,3.038e-12,1.512e-10,1.998e-08,2.596e-06,0.0001086,0.01309,0.6598,84.59,4119.0,555100.0,74780000.0,3739000000.0,445300000000.0,14600000000000.0,708000000000000.0,1.376e+16,4.34e+17],"T":[9.072e+35,7.81e+34,1.098e+34,9.451e+32,1.329e+32,1.144e+31,1.608e+30,1.384e+29,1.191e+28,1.675e+27,1.442e+26,2.027e+25,1.745e+24,2.453e+23,2.111e+22,1.818e+21,2.555e+20,2.2e+19,3.092e+18,2.662e+17,3.742e+16,3227000000000000.0,472000000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[3.044e+113,1.671e+109,6.528e+105,3.584e+101,1.4e+98,7.687e+93,3.003e+90,1.649e+86,9.053e+81,3.536e+78,1.942e+74,7.583e+70,4.164e+66,1.626e+63,8.93e+58,4.904e+54,1.915e+51,1.052e+47,4.108e+43,2.255e+39,8.81e+35,4.854e+31,1.986e+28,1.126e+24,6.766e+19,4.276e+16,2626000000000.0,1029000000.0,65330.0,26.42,0.001451,8.012e-08,3.242e-11,2.549e-15,3.004e-18,1.53e-21,4.178e-24,8.786e-27],"K":[8.606e+175,2.595e+167,3.958e+160,1.193e+152,1.821e+145,5.489e+136,8.375e+129,2.525e+121,7.613e+112,1.161e+106,3.502e+97,5.342e+90,1.611e+82,2.457e+75,7.408e+66,2.234e+58,3.407e+51,1.027e+43,1.567e+36,4.725e+27,7.209e+20,2182000000000.0,360300.0,0.001167,4.186e-12,1.645e-18,6.406e-27,9.789e-34,3.802e-42,6.482e-49,1.956e-57,5.945e-66,9.57e-73,5.122e-81,5.756e-87,1.373e-93,1.013e-98,4.658e-104],"R_ricci":[4.929e+55,3.144e+52,8.735e+49,5.572e+46,1.548e+44,9.874e+40,2.743e+38,1.75e+35,1.117e+32,3.121e+29,2.124e+26,8.377e+23,2.467e+21,4.319e+19,3.109e+17,2317000000000000.0,45680000000000.0,337900000000.0,6707000000.0,49100000.0,971500.0,5756.0,12.25,0.0003684,3.979e-08,5.07e-11,1.311e-17,1.869e-19,1.021e-22,2.176e-29,1.388e-32,8.855e-36,2.46e-38,1.569e-41,4.362e-44,2.788e-47,7.805e-50,5.074e-52],"R_H":[2.298e-44,3.101e-42,1.569e-40,2.118e-38,1.072e-36,1.446e-34,7.317e-33,9.874e-31,1.333e-28,6.742e-27,9.099e-25,4.604e-23,6.213e-21,3.144e-19,4.243e-17,5.725e-15,2.897e-13,3.91e-11,1.978e-09,2.67e-07,1.351e-05,0.00182,0.08997,11.95,1541.0,61310.0,7823000.0,395200000.0,49600000000.0,2467000000000.0,332800000000000.0,4.479e+16,2.226e+18,2.511e+20,7.315e+21,3.241e+23,6.203e+24,1.353e+26],"lam_th":[2.524e-39,2.932e-38,2.086e-37,2.423e-36,1.724e-35,2.002e-34,1.424e-33,1.654e-32,1.922e-31,1.367e-30,1.588e-29,1.13e-28,1.312e-27,9.336e-27,1.085e-25,1.26e-24,8.962e-24,1.041e-22,7.405e-22,8.603e-21,6.119e-20,7.095e-19,4.851e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[6.088e+113,3.343e+109,1.306e+106,7.169e+101,2.8e+98,1.537e+94,6.005e+90,3.297e+86,1.811e+82,7.072e+78,3.883e+74,1.517e+71,8.328e+66,3.253e+63,1.786e+59,9.807e+54,3.831e+51,2.103e+47,8.215e+43,4.511e+39,1.762e+36,9.677e+31,3.906e+28,2.232e+24,1.332e+20,8.28e+16,5252000000000.0,2048000000.0,125200.0,52.83,0.002902,1.598e-07,6.353e-11,4.257e-15,3.671e-18,1.567e-21,4.173e-24,-9.611e-27],"tide_m":[2.893e+104,1.589e+100,6.205e+96,3.407e+92,1.331e+89,7.307e+84,2.854e+81,1.567e+77,8.605e+72,3.361e+69,1.846e+65,7.208e+61,3.958e+57,1.546e+54,8.489e+49,4.661e+45,1.821e+42,9.996e+37,3.904e+34,2.144e+30,8.374e+26,4.599e+22,1.856e+19,1061000000000000.0,63300000000.0,39350000.0,2496.0,0.9734,5.95e-05,2.511e-08,1.379e-12,7.593e-17,3.019e-20,2.023e-24,1.745e-27,7.448e-31,1.984e-33,4.568e-36]}},"Shear_BBN_1e22":{"label":"Our Universe (Planck18 + DESI LCDM)","shear":1e-22,"bsm":1.0,"z_sec":0.6313,"t_sec_gyr":7.699,"walls":{"wall_horizon_equals_wave":{"t_s":1.203e-37,"T_gamma_K":2.116e+25,"rho_over_rho_planck":2.663e-15,"N_bits_hubble":140800000000000.0,"R_curv_4d_m":3.243e-29},"wall_curvature_lP":{"t_s":5.997e-44,"T_gamma_K":2.669e+27,"rho_over_rho_planck":0.01072,"N_bits_hubble":34.98,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":2.765e+27,"rho_over_rho_planck":0.01326,"N_bits_hubble":28.27,"R_curv_4d_m":1.453e-35},"wall_action_1_hbar":{"t_s":2.542e-44,"T_gamma_K":3.553e+27,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":6.85e-36},"wall_heisenberg_schwarzschild":{"t_s":2.235e-56,"T_gamma_K":3.709e+31,"rho_over_rho_planck":7.718e+22,"N_bits_hubble":4.859e-24,"R_curv_4d_m":6.024e-48},"wall_holographic_1bit":{"t_s":1.014e-44,"T_gamma_K":4.827e+27,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":2.733e-36},"wall_density_rhoP":{"t_s":6.209e-45,"T_gamma_K":5.684e+27,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":1.673e-36},"wall_temp_TP":{"t_s":4.009e-58,"T_gamma_K":1.417e+32,"rho_over_rho_planck":2.398e+26,"N_bits_hubble":1.564e-27,"R_curv_4d_m":1.081e-49}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[1.527e-69,2.394e-66,8.616e-64,1.351e-60,4.862e-58,7.622e-55,2.743e-52,4.301e-49,6.742e-46,2.427e-43,3.804e-40,1.369e-37,2.147e-34,7.727e-32,1.211e-28,1.898e-25,6.745e-23,5.283e-20,3.266e-18,4.452e-16,2.253e-14,3.038e-12,1.512e-10,1.998e-08,2.596e-06,0.0001086,0.01309,0.6598,84.59,4119.0,555100.0,74780000.0,3738000000.0,444600000000.0,14540000000000.0,703800000000000.0,1.368e+16,4.354e+17],"T":[9.072e+35,7.81e+34,1.098e+34,9.451e+32,1.329e+32,1.144e+31,1.608e+30,1.384e+29,1.191e+28,1.675e+27,1.442e+26,2.027e+25,1.745e+24,2.453e+23,2.111e+22,1.818e+21,2.555e+20,2.2e+19,3.092e+18,2.662e+17,3.742e+16,3227000000000000.0,472000000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[8.523e+145,3.468e+139,2.677e+134,1.089e+128,8.407e+122,3.421e+116,2.641e+111,1.074e+105,4.372e+98,3.375e+93,1.373e+87,1.06e+82,4.312e+75,3.329e+70,1.354e+64,5.516e+57,4.446e+52,1.225e+47,4.121e+43,2.256e+39,8.81e+35,4.854e+31,1.986e+28,1.126e+24,6.766e+19,4.276e+16,2626000000000.0,1029000000.0,65330.0,26.42,0.001451,8.012e-08,3.244e-11,2.56e-15,3.034e-18,1.549e-21,4.23e-24,8.523e-27],"K":[3.486e+241,5.771e+228,3.439e+218,5.693e+205,3.392e+195,5.616e+182,3.347e+172,5.54e+159,9.172e+146,5.465e+136,9.048e+123,5.391e+113,8.925e+100,5.318e+90,8.805e+77,1.459e+65,8.966e+54,1.791e+43,1.586e+36,4.726e+27,7.209e+20,2182000000000.0,360300.0,0.001167,4.186e-12,1.645e-18,6.406e-27,9.789e-34,3.802e-42,6.482e-49,1.956e-57,5.945e-66,9.577e-73,5.157e-81,5.865e-87,1.407e-93,1.038e-98,4.311e-104],"R_ricci":[-3.181e+120,-1.294e+114,-9.992e+108,-4.066e+102,-3.138e+97,-1.277e+91,-9.857e+85,-4.011e+79,-1.632e+73,-1.26e+68,-5.125e+61,-3.956e+56,-1.61e+50,-1.243e+45,-5.056e+38,-2.057e+32,-1.588e+27,-6.461e+20,-4987000000000000.0,-1980000000.0,955800.0,5756.0,12.25,0.0003684,3.979e-08,5.07e-11,1.311e-17,1.869e-19,1.021e-22,2.204e-29,1.406e-32,8.967e-36,2.491e-38,1.589e-41,4.417e-44,2.823e-47,7.9e-50,4.858e-52],"R_H":[1.373e-60,2.153e-57,7.749e-55,1.215e-51,4.372e-49,6.855e-46,2.467e-43,3.868e-40,6.064e-37,2.182e-34,3.422e-31,1.231e-28,1.931e-25,6.949e-23,1.089e-19,1.707e-16,6.013e-14,3.623e-11,1.975e-09,2.67e-07,1.351e-05,0.00182,0.08997,11.95,1541.0,61310.0,7823000.0,395200000.0,49600000000.0,2467000000000.0,332800000000000.0,4.479e+16,2.226e+18,2.506e+20,7.279e+21,3.221e+23,6.165e+24,1.373e+26],"lam_th":[2.524e-39,2.932e-38,2.086e-37,2.423e-36,1.724e-35,2.002e-34,1.424e-33,1.654e-32,1.922e-31,1.367e-30,1.588e-29,1.13e-28,1.312e-27,9.336e-27,1.085e-25,1.26e-24,8.962e-24,1.041e-22,7.405e-22,8.603e-21,6.119e-20,7.095e-19,4.851e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[3.409e+146,1.387e+140,1.071e+135,4.357e+128,3.363e+123,1.368e+117,1.056e+112,4.298e+105,1.749e+99,1.35e+94,5.492e+87,4.239e+82,1.725e+76,1.332e+71,5.418e+64,2.205e+58,1.74e+53,2.796e+47,8.269e+43,4.511e+39,1.762e+36,9.677e+31,3.906e+28,2.232e+24,1.332e+20,8.28e+16,5252000000000.0,2048000000.0,125200.0,52.83,0.002902,1.598e-07,6.355e-11,4.268e-15,3.701e-18,1.586e-21,4.226e-24,-8.984e-27],"tide_m":[4.051e+137,1.648e+131,1.272e+126,5.176e+119,3.996e+114,1.626e+108,1.255e+103,5.106e+96,2.078e+90,1.604e+85,6.526e+78,5.037e+73,2.05e+67,1.582e+62,6.437e+55,2.62e+49,2.04e+44,1.822e+38,3.968e+34,2.144e+30,8.374e+26,4.599e+22,1.856e+19,1061000000000000.0,63300000000.0,39350000.0,2496.0,0.9734,5.95e-05,2.511e-08,1.379e-12,7.593e-17,3.02e-20,2.028e-24,1.759e-27,7.537e-31,2.009e-33,4.27e-36]}},"Shear_Lumpy_1e5":{"label":"Our Universe (Planck18 + DESI LCDM)","shear":1e-05,"bsm":1.0,"z_sec":0.6313,"t_sec_gyr":7.699,"walls":{"wall_horizon_equals_wave":{"t_s":3.805e-29,"T_gamma_K":6.692e+16,"rho_over_rho_planck":2.663e-32,"N_bits_hubble":1.408e+31,"R_curv_4d_m":1.025e-20},"wall_curvature_lP":{"t_s":5.997e-44,"T_gamma_K":5.75e+21,"rho_over_rho_planck":0.01072,"N_bits_hubble":34.98,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":5.958e+21,"rho_over_rho_planck":0.01326,"N_bits_hubble":28.27,"R_curv_4d_m":1.453e-35},"wall_action_1_hbar":{"t_s":2.542e-44,"T_gamma_K":7.655e+21,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":6.85e-36},"wall_heisenberg_schwarzschild":{"t_s":2.235e-73,"T_gamma_K":3.709e+31,"rho_over_rho_planck":7.718e+56,"N_bits_hubble":4.859e-58,"R_curv_4d_m":6.024e-65},"wall_holographic_1bit":{"t_s":1.014e-44,"T_gamma_K":1.04e+22,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":2.733e-36},"wall_density_rhoP":{"t_s":6.209e-45,"T_gamma_K":1.225e+22,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":1.673e-36},"wall_temp_TP":{"t_s":4.009e-75,"T_gamma_K":1.417e+32,"rho_over_rho_planck":2.398e+60,"N_bits_hubble":1.564e-61,"R_curv_4d_m":1.081e-66}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[1.527e-86,2.394e-83,8.616e-81,1.351e-77,4.862e-75,7.622e-72,2.743e-69,4.301e-66,6.742e-63,2.427e-60,3.804e-57,1.369e-54,2.147e-51,7.727e-49,1.211e-45,1.899e-42,6.835e-40,1.072e-36,3.857e-34,6.046e-31,2.176e-28,3.412e-25,1.228e-22,1.925e-19,3.018e-16,1.086e-13,1.703e-10,6.129e-08,9.609e-05,0.03458,54.22,85000.0,30590000.0,47560000000.0,10070000000000.0,697400000000000.0,1.367e+16,4.354e+17],"T":[9.072e+35,7.81e+34,1.098e+34,9.451e+32,1.329e+32,1.144e+31,1.608e+30,1.384e+29,1.191e+28,1.675e+27,1.442e+26,2.027e+25,1.745e+24,2.453e+23,2.111e+22,1.818e+21,2.555e+20,2.2e+19,3.092e+18,2.662e+17,3.742e+16,3227000000000000.0,472000000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[8.523e+179,3.468e+173,2.677e+168,1.089e+162,8.407e+156,3.421e+150,2.641e+145,1.074e+139,4.372e+132,3.375e+127,1.373e+121,1.06e+116,4.312e+109,3.329e+104,1.354e+98,5.511e+91,4.254e+86,1.731e+80,1.336e+75,5.436e+68,4.196e+63,1.707e+57,1.318e+52,5.363e+45,2.182e+39,1.684e+34,6.853e+27,5.29e+22,2.153e+16,166200000000.0,67610.0,0.02751,2.124e-07,8.896e-14,3.701e-18,1.55e-21,4.23e-24,8.523e-27],"K":[3.023e+307,5.771e+296,3.439e+286,5.693e+273,3.392e+263,5.616e+250,3.347e+240,5.54e+227,9.172e+214,5.465e+204,9.048e+191,5.391e+181,8.925e+168,5.318e+158,8.805e+145,1.458e+133,8.685e+122,1.438e+110,8.568e+99,1.418e+87,8.452e+76,1.399e+64,8.338e+53,1.38e+41,2.285e+28,1.362e+18,225400.0,1.343e-05,2.224e-18,1.325e-28,2.194e-41,3.632e-54,2.164e-64,3.651e-77,1.342e-86,1.408e-93,1.038e-98,4.311e-104],"R_ricci":[-3.181e+154,-1.294e+148,-9.992e+142,-4.066e+136,-3.138e+131,-1.277e+125,-9.857e+119,-4.011e+113,-1.632e+107,-1.26e+102,-5.125e+95,-3.956e+90,-1.61e+84,-1.243e+79,-5.056e+72,-2.057e+66,-1.588e+61,-6.461e+54,-4.987e+49,-2.029e+43,-1.566e+38,-6.374e+31,-4.92e+26,-2.002e+20,-81450000000000.0,-628700000.0,-255.8,-0.001975,-8.035e-10,-6.202e-15,-2.524e-21,-1.027e-27,-7.926e-33,-3.209e-39,1.927e-44,2.822e-47,7.9e-50,4.858e-52],"R_H":[1.373e-77,2.153e-74,7.749e-72,1.215e-68,4.372e-66,6.855e-63,2.467e-60,3.868e-57,6.064e-54,2.182e-51,3.422e-48,1.231e-45,1.931e-42,6.949e-40,1.089e-36,1.708e-33,6.147e-31,9.637e-28,3.468e-25,5.438e-22,1.957e-19,3.068e-16,1.104e-13,1.731e-10,2.714e-07,9.769e-05,0.1531,55.12,86410.0,31100000.0,48760000000.0,76440000000000.0,2.751e+16,4.251e+19,6.591e+21,3.221e+23,6.165e+24,1.373e+26],"lam_th":[2.524e-39,2.932e-38,2.086e-37,2.423e-36,1.724e-35,2.002e-34,1.424e-33,1.654e-32,1.922e-31,1.367e-30,1.588e-29,1.13e-28,1.312e-27,9.336e-27,1.085e-25,1.26e-24,8.962e-24,1.041e-22,7.405e-22,8.603e-21,6.119e-20,7.095e-19,4.851e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[3.409e+180,1.387e+174,1.071e+169,4.357e+162,3.363e+157,1.368e+151,1.056e+146,4.298e+139,1.749e+133,1.35e+128,5.492e+121,4.239e+116,1.725e+110,1.332e+105,5.418e+98,2.204e+92,1.702e+87,6.924e+80,5.344e+75,2.175e+69,1.679e+64,6.83e+57,5.272e+52,2.145e+46,8.728e+39,6.737e+34,2.741e+28,2.116e+23,8.61e+16,664600000000.0,270400.0,0.11,8.494e-07,3.499e-13,6.368e-18,1.587e-21,4.226e-24,-8.984e-27],"tide_m":[4.051e+171,1.648e+165,1.272e+160,5.176e+153,3.996e+148,1.626e+142,1.255e+137,5.106e+130,2.078e+124,1.604e+119,6.526e+112,5.037e+107,2.05e+101,1.582e+96,6.437e+89,2.619e+83,2.022e+78,8.226e+71,6.35e+66,2.584e+60,1.994e+55,8.115e+48,6.264e+43,2.549e+37,1.037e+31,8.005e+25,3.257e+19,251400000000000.0,102300000.0,789.7,0.0003213,1.307e-10,1.009e-15,4.126e-22,4.929e-27,7.55e-31,2.009e-33,4.27e-36]}},"SO10_GUT":{"label":"Our Universe (Planck18 + DESI LCDM)","shear":0.0,"bsm":9.368,"z_sec":0.6313,"t_sec_gyr":7.699,"walls":{"wall_horizon_equals_wave":{"t_s":1.415e-42,"T_gamma_K":2.699e+30,"rho_over_rho_planck":4.331e-05,"N_bits_hubble":8659.0,"R_curv_4d_m":3.834e-34},"wall_curvature_lP":{"t_s":5.966e-44,"T_gamma_K":1.314e+31,"rho_over_rho_planck":0.02437,"N_bits_hubble":15.39,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":1.383e+31,"rho_over_rho_planck":0.02984,"N_bits_hubble":12.57,"R_curv_4d_m":1.46e-35},"wall_action_1_hbar":{"t_s":3.812e-44,"T_gamma_K":1.644e+31,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":1.033e-35},"wall_heisenberg_schwarzschild":{"t_s":7.493e-45,"T_gamma_K":3.709e+31,"rho_over_rho_planck":1.545,"N_bits_hubble":0.2427,"R_curv_4d_m":2.03e-36},"wall_holographic_1bit":{"t_s":1.521e-44,"T_gamma_K":2.603e+31,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":4.12e-36},"wall_density_rhoP":{"t_s":9.313e-45,"T_gamma_K":3.327e+31,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":2.523e-36},"wall_temp_TP":{"t_s":5.135e-46,"T_gamma_K":1.417e+32,"rho_over_rho_planck":329.0,"N_bits_hubble":0.00114,"R_curv_4d_m":1.391e-37}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[5.565e-53,7.51e-51,3.8e-49,5.128e-47,2.595e-45,3.502e-43,1.772e-41,2.391e-39,3.227e-37,1.633e-35,2.203e-33,1.115e-31,1.505e-29,7.613e-28,1.027e-25,1.386e-23,7.015e-22,9.467e-20,4.79e-18,6.465e-16,3.271e-14,4.357e-12,1.58e-10,1.999e-08,2.596e-06,0.0001086,0.01309,0.6598,84.59,4119.0,555100.0,74780000.0,3738000000.0,444600000000.0,14540000000000.0,703800000000000.0,1.368e+16,4.354e+17],"T":[4.304e+35,3.705e+34,5.208e+33,4.483e+32,6.303e+31,5.425e+30,7.627e+29,6.566e+28,5.652e+27,7.945e+26,6.839e+25,9.615e+24,8.277e+23,1.164e+23,1.002e+22,8.622e+20,1.212e+20,1.043e+19,1.467e+18,1.263e+17,1.775e+16,1641000000000000.0,469800000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[1.444e+113,7.928e+108,3.097e+105,1.7e+101,6.641e+97,3.647e+93,1.424e+90,7.821e+85,4.294e+81,1.677e+78,9.21e+73,3.597e+70,1.975e+66,7.715e+62,4.236e+58,2.326e+54,9.086e+50,4.989e+46,1.949e+43,1.07e+39,4.179e+35,2.469e+31,1.976e+28,1.126e+24,6.766e+19,4.276e+16,2626000000000.0,1029000000.0,65330.0,26.42,0.001451,8.012e-08,3.244e-11,2.56e-15,3.034e-18,1.549e-21,4.23e-24,8.523e-27],"K":[1.937e+175,5.839e+166,8.908e+159,2.686e+151,4.097e+144,1.235e+136,1.885e+129,5.682e+120,1.713e+112,2.613e+105,7.88e+96,1.202e+90,3.624e+81,5.529e+74,1.667e+66,5.026e+57,7.668e+50,2.312e+42,3.527e+35,1.063e+27,1.622e+20,561100000000.0,356900.0,0.001167,4.186e-12,1.645e-18,6.406e-27,9.789e-34,3.802e-42,6.482e-49,1.956e-57,5.945e-66,9.577e-73,5.157e-81,5.865e-87,1.407e-93,1.038e-98,4.311e-104],"R_ricci":[4.991e+55,3.184e+52,8.845e+49,5.642e+46,1.568e+44,9.999e+40,2.778e+38,1.772e+35,1.132e+32,3.182e+29,2.308e+26,1.163e+24,4.84e+21,8.943e+19,6.596e+17,4840000000000000.0,96560000000000.0,710100000000.0,14110000000.0,104300000.0,2001000.0,8201.0,12.16,0.0003684,3.979e-08,5.07e-11,1.311e-17,1.869e-19,1.021e-22,2.204e-29,1.406e-32,8.967e-36,2.491e-38,1.589e-41,4.417e-44,2.823e-47,7.9e-50,4.858e-52],"R_H":[3.337e-44,4.503e-42,2.278e-40,3.075e-38,1.556e-36,2.099e-34,1.062e-32,1.434e-30,1.935e-28,9.789e-27,1.321e-24,6.684e-23,9.021e-21,4.564e-19,6.16e-17,8.313e-15,4.206e-13,5.676e-11,2.872e-09,3.876e-07,1.961e-05,0.002552,0.09018,11.95,1541.0,61310.0,7823000.0,395200000.0,49600000000.0,2467000000000.0,332800000000000.0,4.479e+16,2.226e+18,2.506e+20,7.279e+21,3.221e+23,6.165e+24,1.373e+26],"lam_th":[5.321e-39,6.181e-38,4.397e-37,5.108e-36,3.633e-35,4.221e-34,3.002e-33,3.488e-32,4.052e-31,2.882e-30,3.348e-29,2.382e-28,2.767e-27,1.968e-26,2.286e-25,2.656e-24,1.889e-23,2.195e-22,1.561e-21,1.814e-20,1.29e-19,1.395e-18,4.874e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[2.888e+113,1.586e+109,6.193e+105,3.401e+101,1.328e+98,7.293e+93,2.849e+90,1.564e+86,8.589e+81,3.355e+78,1.842e+74,7.195e+70,3.951e+66,1.543e+63,8.473e+58,4.652e+54,1.817e+51,9.978e+46,3.897e+43,2.14e+39,8.357e+35,4.893e+31,3.888e+28,2.232e+24,1.332e+20,8.28e+16,5252000000000.0,2048000000.0,125200.0,52.83,0.002902,1.598e-07,6.355e-11,4.268e-15,3.701e-18,1.586e-21,4.226e-24,-8.984e-27],"tide_m":[1.372e+104,7.536e+99,2.944e+96,1.616e+92,6.313e+88,3.466e+84,1.354e+81,7.434e+76,4.082e+72,1.594e+69,8.755e+64,3.419e+61,1.878e+57,7.334e+53,4.027e+49,2.211e+45,8.636e+41,4.742e+37,1.852e+34,1.017e+30,3.972e+26,2.326e+22,1.848e+19,1061000000000000.0,63300000000.0,39350000.0,2496.0,0.9734,5.95e-05,2.511e-08,1.379e-12,7.593e-17,3.02e-20,2.028e-24,1.759e-27,7.537e-31,2.009e-33,4.27e-36]}},"EdS_MatterOnly":{"label":"Einstein-de Sitter (Matter-Only, Omega_m=1, No DE)","shear":0.0,"bsm":1.0,"z_sec":null,"t_sec_gyr":null,"walls":{"wall_horizon_equals_wave":{"t_s":4.624e-43,"T_gamma_K":8.26e+30,"rho_over_rho_planck":0.0004057,"N_bits_hubble":924.3,"R_curv_4d_m":1.253e-34},"wall_curvature_lP":{"t_s":5.966e-44,"T_gamma_K":2.299e+31,"rho_over_rho_planck":0.02437,"N_bits_hubble":15.39,"R_curv_4d_m":1.616e-35},"wall_time_tP":{"t_s":5.391e-44,"T_gamma_K":2.419e+31,"rho_over_rho_planck":0.02984,"N_bits_hubble":12.57,"R_curv_4d_m":1.46e-35},"wall_action_1_hbar":{"t_s":3.812e-44,"T_gamma_K":2.877e+31,"rho_over_rho_planck":0.05968,"N_bits_hubble":6.283,"R_curv_4d_m":1.033e-35},"wall_heisenberg_schwarzschild":{"t_s":2.293e-44,"T_gamma_K":3.709e+31,"rho_over_rho_planck":0.1649,"N_bits_hubble":2.274,"R_curv_4d_m":6.212e-36},"wall_holographic_1bit":{"t_s":1.521e-44,"T_gamma_K":4.554e+31,"rho_over_rho_planck":0.375,"N_bits_hubble":1.0,"R_curv_4d_m":4.12e-36},"wall_density_rhoP":{"t_s":9.313e-45,"T_gamma_K":5.82e+31,"rho_over_rho_planck":1.0,"N_bits_hubble":0.375,"R_curv_4d_m":2.523e-36},"wall_temp_TP":{"t_s":1.572e-45,"T_gamma_K":1.417e+32,"rho_over_rho_planck":35.12,"N_bits_hubble":0.01068,"R_curv_4d_m":4.257e-37}},"s":{"a":[1e-36,1.162e-35,8.263e-35,9.599e-34,6.828e-33,7.932e-32,5.643e-31,6.555e-30,7.615e-29,5.417e-28,6.292e-27,4.476e-26,5.2e-25,3.699e-24,4.297e-23,4.991e-22,3.551e-21,4.125e-20,2.934e-19,3.408e-18,2.424e-17,2.816e-16,2.003e-15,2.327e-14,2.704e-13,1.923e-12,2.234e-11,1.589e-10,1.846e-09,1.313e-08,1.526e-07,1.772e-06,1.261e-05,0.0001464,0.001042,0.0121,0.08608,1.0],"t":[3.833e-53,5.172e-51,2.617e-49,3.532e-47,1.787e-45,2.412e-43,1.22e-41,1.647e-39,2.222e-37,1.125e-35,1.518e-33,7.679e-32,1.036e-29,5.243e-28,7.076e-26,9.549e-24,4.832e-22,6.52e-20,3.299e-18,4.452e-16,2.253e-14,3.038e-12,1.512e-10,1.998e-08,2.596e-06,0.0001086,0.01309,0.6598,84.59,4119.0,554900.0,74450000.0,3631000000.0,361800000000.0,9363000000000.0,402600000000000.0,7703000000000000.0,3.054e+17],"T":[9.072e+35,7.81e+34,1.098e+34,9.451e+32,1.329e+32,1.144e+31,1.608e+30,1.384e+29,1.191e+28,1.675e+27,1.442e+26,2.027e+25,1.745e+24,2.453e+23,2.111e+22,1.818e+21,2.555e+20,2.2e+19,3.092e+18,2.662e+17,3.742e+16,3227000000000000.0,472000000000000.0,42120000000000.0,3956000000000.0,892200000000.0,87290000000.0,12310000000.0,1339000000.0,207500000.0,17870000.0,1538000.0,216200.0,18610.0,2616.0,225.2,31.66,2.726],"rho":[3.044e+113,1.671e+109,6.528e+105,3.584e+101,1.4e+98,7.687e+93,3.003e+90,1.649e+86,9.053e+81,3.536e+78,1.942e+74,7.583e+70,4.164e+66,1.626e+63,8.93e+58,4.904e+54,1.915e+51,1.052e+47,4.108e+43,2.255e+39,8.81e+35,4.854e+31,1.986e+28,1.126e+24,6.766e+19,4.276e+16,2626000000000.0,1029000000.0,65330.0,26.42,0.001453,8.117e-08,3.535e-11,4.418e-15,8.196e-18,4.842e-21,1.337e-23,8.523e-27],"K":[8.606e+175,2.595e+167,3.958e+160,1.193e+152,1.821e+145,5.489e+136,8.375e+129,2.525e+121,7.613e+112,1.161e+106,3.502e+97,5.342e+90,1.611e+82,2.457e+75,7.408e+66,2.234e+58,3.407e+51,1.027e+43,1.567e+36,4.725e+27,7.209e+20,2182000000000.0,360300.0,0.001167,4.186e-12,1.645e-18,6.406e-27,9.789e-34,3.802e-42,6.483e-49,1.959e-57,6.063e-66,1.093e-72,1.342e-80,4.032e-86,1.365e-92,1.039e-97,4.217e-104],"R_ricci":[1.588e+56,1.013e+53,2.815e+50,1.795e+47,4.988e+44,3.182e+41,8.841e+38,5.639e+35,3.598e+32,1.001e+30,6.52e+26,2.059e+24,3.246e+21,4.535e+19,3.123e+17,2318000000000000.0,45680000000000.0,337900000000.0,6707000000.0,49100000.0,971500.0,5756.0,12.25,0.0003684,3.979e-08,5.07e-11,1.312e-17,1.869e-19,1.021e-22,7.013e-29,4.473e-32,2.853e-35,7.928e-38,5.057e-41,1.405e-43,8.969e-47,2.493e-49,1.591e-52],"R_H":[2.298e-44,3.101e-42,1.569e-40,2.118e-38,1.072e-36,1.446e-34,7.317e-33,9.874e-31,1.333e-28,6.742e-27,9.099e-25,4.604e-23,6.213e-21,3.144e-19,4.243e-17,5.725e-15,2.897e-13,3.91e-11,1.978e-09,2.67e-07,1.351e-05,0.00182,0.08997,11.95,1541.0,61310.0,7823000.0,395200000.0,49600000000.0,2467000000000.0,332600000000000.0,4.45e+16,2.132e+18,1.908e+20,4.429e+21,1.822e+23,3.467e+24,1.373e+26],"lam_th":[2.524e-39,2.932e-38,2.086e-37,2.423e-36,1.724e-35,2.002e-34,1.424e-33,1.654e-32,1.922e-31,1.367e-30,1.588e-29,1.13e-28,1.312e-27,9.336e-27,1.085e-25,1.26e-24,8.962e-24,1.041e-22,7.405e-22,8.603e-21,6.119e-20,7.095e-19,4.851e-18,5.437e-17,5.788e-16,2.567e-15,2.623e-14,1.86e-13,1.711e-12,1.103e-11,1.282e-10,1.489e-09,1.059e-08,1.23e-07,8.752e-07,1.017e-05,7.232e-05,0.0008402],"sec":[6.088e+113,3.343e+109,1.306e+106,7.169e+101,2.8e+98,1.537e+94,6.005e+90,3.297e+86,1.811e+82,7.072e+78,3.883e+74,1.517e+71,8.328e+66,3.253e+63,1.786e+59,9.807e+54,3.831e+51,2.103e+47,8.215e+43,4.511e+39,1.762e+36,9.677e+31,3.906e+28,2.232e+24,1.332e+20,8.28e+16,5252000000000.0,2048000000.0,125200.0,52.83,0.002903,1.608e-07,6.646e-11,6.126e-15,8.863e-18,4.879e-21,1.339e-23,8.523e-27],"tide_m":[2.893e+104,1.589e+100,6.205e+96,3.407e+92,1.331e+89,7.307e+84,2.854e+81,1.567e+77,8.605e+72,3.361e+69,1.846e+65,7.208e+61,3.958e+57,1.546e+54,8.489e+49,4.661e+45,1.821e+42,9.996e+37,3.904e+34,2.144e+30,8.374e+26,4.599e+22,1.856e+19,1061000000000000.0,63300000000.0,39350000.0,2496.0,0.9734,5.95e-05,2.511e-08,1.38e-12,7.643e-17,3.159e-20,2.911e-24,4.212e-27,2.319e-30,6.362e-33,4.051e-36]}}}};
+
+    const K_C = WALL_DATA.constants;
+    const INF_CEIL = WALL_DATA.inflation_ceiling;
+    const C_SI = 299792458.0, G_SI = 6.67430e-11, HBAR_SI = 1.0545718e-34, KB_SI = 1.380649e-23;
+    const LOGT_MIN = -45.0; // 1e-45 s (just past Planck Density Wall 9.3e-45 s)
+
+    let activeKey = "Planck18_LCDM";
+    let bk18Enabled = false;
+    let customShearIdx = 0; // 0 => smooth, 1..100 => interactive shear sweep in Funnel
+    let currentLogT = Math.log10(13.8 * K_C.gyr_s);
+    let playing = false, animId = null, animPhase = 0;
+
+    function logInterp(xArr, yArr, xVal, isLogY = true) {
+      const n = xArr.length;
+      if (xVal <= xArr[0]) return yArr[0];
+      if (xVal >= xArr[n - 1]) return yArr[n - 1];
+      let lo = 0, hi = n - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (xArr[mid] <= xVal) lo = mid; else hi = mid;
+      }
+      const lx0 = Math.log(xArr[lo]), lx1 = Math.log(xArr[hi]);
+      const w = (Math.log(xVal) - lx0) / (lx1 - lx0);
+      if (!isLogY) return yArr[lo] + w * (yArr[hi] - yArr[lo]);
+      const ly0 = Math.log(Math.max(yArr[lo], 1e-300));
+      const ly1 = Math.log(Math.max(yArr[hi], 1e-300));
+      return Math.exp(ly0 + w * (ly1 - ly0));
+    }
+
+    function sampleState(prof, log10t) {
+      const s = prof.s;
+      const t_s = Math.pow(10, log10t);
+      const a = logInterp(s.t, s.a, t_s, true);
+      const T = logInterp(s.t, s.T, t_s, true);
+      const rho = logInterp(s.t, s.rho, t_s, true);
+      const K = logInterp(s.t, s.K, t_s, true);
+      const R_H = logInterp(s.t, s.R_H, t_s, true);
+      const lam_th = logInterp(s.t, s.lam_th, t_s, true);
+      const sec = logInterp(s.t, s.sec, t_s, false);
+      const tide_m = logInterp(s.t, s.tide_m, t_s, true);
+      const tide_p = tide_m * (K_C.proton_m / 1.70);
+      const R_curv = Math.pow(Math.max(K, 1e-300), -0.25);
+      const lam_mean = lam_th / 2.701178;
+      const E_mean_J = 2.701178 * KB_SI * T;
+      const R_s = 2.0 * G_SI * E_mean_J / (C_SI * C_SI * C_SI * C_SI);
+      const bits = Math.PI * Math.pow(R_H / K_C.l_planck_m, 2);
+      const S_eh = 0.5 * Math.pow(R_H / K_C.l_planck_m, 2);
+      const r_curv = K_C.l_planck_m / R_curv;
+      const r_rho = rho / K_C.rho_planck_kgm3;
+      const r_heis = R_s / lam_mean;
+      const r_wave = lam_th / R_H;
+      return { a, t_s, T, rho, K, R_curv, R_H, lam_th, lam_mean, R_s, sec, tide_m, tide_p, bits, S_eh, r_curv, r_rho, r_heis, r_wave };
+    }
+
+    function fmtSci(val, unit = "") {
+      if (val === 0) return "0" + (unit ? " " + unit : "");
+      const av = Math.abs(val);
+      if (av >= 0.01 && av < 10000) return val.toPrecision(3) + (unit ? " " + unit : "");
+      const exp = Math.floor(Math.log10(av));
+      const mant = (val / Math.pow(10, exp)).toFixed(2);
+      return `${mant}×10^${exp}${unit ? " " + unit : ""}`;
+    }
+
+    function fmtTime(t_s) {
+      if (t_s >= K_C.gyr_s * 0.1) return `${(t_s / K_C.gyr_s).toFixed(2)} Gyr`;
+      const yr = 365.25 * 86400;
+      if (t_s >= 1e6 * yr) return `${(t_s / (1e6 * yr)).toFixed(1)} Myr`;
+      if (t_s >= 1e3 * yr) return `${(t_s / (1e3 * yr)).toFixed(1)} kyr`;
+      if (t_s >= yr) return `${(t_s / yr).toFixed(1)} yr`;
+      if (t_s >= 0.01) return `${t_s.toFixed(2)} s`;
+      return fmtSci(t_s, "s");
+    }
+
+    function fmtLength(m) {
+      if (m >= 9.4607e24 * 0.1) return `${(m / 9.4607e24).toFixed(2)} Gly`;
+      if (m >= 9.4607e15) return `${(m / 9.4607e15).toFixed(1)} ly`;
+      if (m >= 1.0) return `${m.toFixed(2)} m`;
+      if (m >= 1e-3) return `${(m * 100).toFixed(2)} cm`;
+      if (m >= 1e-6) return `${(m * 1e6).toFixed(1)} μm`;
+      return fmtSci(m, "m");
+    }
+
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (v, fb) => cs.getPropertyValue(v).trim() || fb;
+      return {
+        bg: get("--background", "#0e1116"),
+        card: get("--card", "#161b22"),
+        fg: get("--foreground", "#eef1f4"),
+        muted: get("--muted-foreground", "#9aa4b2"),
+        border: get("--border", "rgba(255,255,255,0.14)"),
+        primary: get("--primary", "#d99b38"),
+        c1: get("--chart-1", "#60a5fa"),
+        c2: get("--chart-2", "#f59e0b"),
+        c3: get("--chart-3", "#34d399"),
+        c4: get("--chart-4", "#a78bfa"),
+        warn: get("--warning", "#f59e0b"),
+        err: get("--error", "#ef4444"),
+        ok: get("--success", "#10b981"),
+      };
+    }
+
+    function drawQuantumLab(st) {
+      const canvas = document.getElementById("quantumCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.34, cy = H * 0.48;
+      const ratioRs = st.r_heis;
+      const wavePx = 88;
+      const rsPx = Math.max(2, Math.min(132, wavePx * Math.pow(ratioRs, 0.35)));
+      const rHPx = Math.max(4, Math.min(148, wavePx * Math.pow(Math.max(1.0 / st.r_wave, 1e-3), 0.16)));
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = tc.ok;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, rHPx, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = tc.c1;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      const nSeg = 90;
+      for (let i = 0; i <= nSeg; i++) {
+        const u = (i / nSeg) * 2 - 1;
+        const px = cx + u * wavePx;
+        const env = Math.exp(-3.2 * u * u);
+        const py = cy + Math.sin(u * 14 + animPhase * 0.12) * 24 * env;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.save();
+      ctx.fillStyle = ratioRs >= 1.0 ? "rgba(239,68,68,0.28)" : "rgba(239,68,68,0.12)";
+      ctx.strokeStyle = tc.err;
+      ctx.lineWidth = ratioRs >= 1.0 ? 2.8 : 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, rsPx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = tc.c1;
+      ctx.fillText(`Quantum Wave λ_C = ${fmtLength(st.lam_mean)}`, cx, 24);
+      ctx.fillStyle = ratioRs >= 1.0 ? tc.err : tc.muted;
+      ctx.fillText(
+        ratioRs >= 1.0 ? "BLACK HOLE SWALLOWS WAVE!" : `Photon BH Radius Rₛ = ${fmtLength(st.R_s)}`,
+        cx, H - 14
+      );
+      ctx.fillStyle = tc.ok;
+      ctx.font = "12px sans-serif";
+      ctx.fillText(`Hubble Horizon R_H = ${fmtLength(st.R_H)}`, cx, 42);
+
+      const rx = W * 0.68, rw = W * 0.28;
+      ctx.fillStyle = tc.card;
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      ctx.fillRect(rx, 20, rw, H - 40);
+      ctx.strokeRect(rx, 20, rw, H - 40);
+
+      ctx.fillStyle = tc.fg;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Tidal Pull", rx + rw * 0.5, 42);
+
+      const lgTide = Math.max(-38, Math.min(90, Math.log10(Math.max(st.tide_m, 1e-40))));
+      const fracT = (lgTide + 38) / (90 + 38);
+      const barH = 165;
+      const barY = 62;
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(rx + rw * 0.5 - 14, barY, 28, barH);
+      const fillH = fracT * barH;
+      ctx.fillStyle = st.tide_p > 1e15 ? tc.err : (st.tide_m > 9.81 ? tc.warn : tc.c1);
+      ctx.fillRect(rx + rw * 0.5 - 14, barY + barH - fillH, 28, fillH);
+
+      const yEarth = barY + barH * (1 - (Math.log10(9.81) + 38) / 128);
+      ctx.strokeStyle = tc.ok;
+      ctx.beginPath(); ctx.moveTo(rx + 10, yEarth); ctx.lineTo(rx + rw - 10, yEarth); ctx.stroke();
+      ctx.fillStyle = tc.ok;
+      ctx.font = "12px sans-serif";
+      ctx.fillText("1g (Earth)", rx + rw * 0.5, yEarth - 4);
+
+      ctx.fillStyle = tc.fg;
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(fmtSci(st.tide_m, "m/s²"), rx + rw * 0.5, H - 52);
+      ctx.fillStyle = tc.muted;
+      ctx.font = "12px sans-serif";
+      ctx.fillText(st.tide_p > 1e30 ? "Rips protons!" : (st.tide_m > 100 ? "Rips stars!" : "Imperceptible"), rx + rw * 0.5, H - 32);
+
+      const mTag = document.getElementById("microTag");
+      if (ratioRs >= 1.0) {
+        mTag.textContent = "BH COLLISION!";
+        mTag.style.color = tc.err;
+      } else if (st.r_wave >= 1.0) {
+        mTag.textContent = "R_H < λ_th!";
+        mTag.style.color = tc.warn;
+      } else {
+        mTag.textContent = "No BH Trap";
+        mTag.style.color = tc.fg;
+      }
+    }
+
+    function drawFunnelLab(st, prof) {
+      const canvas = document.getElementById("funnelCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const shearFrac = customShearIdx / 100.0;
+      const ageDropGyr = 4.04 * Math.pow(shearFrac, 2.2);
+      const tSingGyr = Math.max(9.75, 13.80 - ageDropGyr);
+      document.getElementById("shearTag").textContent = `t_sing = ${tSingGyr.toFixed(2)} Gyr`;
+
+      const padL = 44, padR = 26, padT = 26, padB = 34;
+      const plotW = W - padL - padR, midY = padT + (H - padT - padB) * 0.5;
+      const maxHalfH = (H - padT - padB) * 0.44;
+      const xOfFrac = (f) => padL + f * plotW;
+
+      const xFog = xOfFrac(0.08);
+      const grad = ctx.createLinearGradient(padL, 0, xFog + 24, 0);
+      grad.addColorStop(0, "rgba(239, 68, 68, 0.34)");
+      grad.addColorStop(1, "rgba(239, 68, 68, 0.0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(padL, padT, 60, H - padT - padB);
+      ctx.strokeStyle = tc.err;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(xFog, padT); ctx.lineTo(xFog, H - padB); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const drawCone = (tShiftFrac, color, dashed) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        if (dashed) ctx.setLineDash([6, 4]);
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i <= 80; i++) {
+            const f = tShiftFrac + (i / 80) * (1.0 - tShiftFrac);
+            const u = Math.max(0, (f - tShiftFrac) / (1.0 - tShiftFrac));
+            const aShape = Math.pow(u, 0.62) * (1.0 + 0.14 * Math.pow(Math.max(0, u - 0.56), 1.5));
+            const x = xOfFrac(f);
+            const y = midY + sgn * maxHalfH * Math.min(1.0, aShape);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      drawCone(0.0, tc.c1, false);
+      if (shearFrac > 0.02) {
+        const shift = (ageDropGyr / 13.80) * 0.85;
+        drawCone(shift, tc.err, true);
+        ctx.fillStyle = tc.err;
+        ctx.beginPath(); ctx.arc(xOfFrac(shift), midY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`Crushed ${ageDropGyr.toFixed(2)} Gyr sooner!`, xOfFrac(shift) + 6, midY - 12);
+      }
+
+      if (prof.z_sec !== null) {
+        const xSec = xOfFrac(0.56);
+        ctx.strokeStyle = tc.c4;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(xSec, padT); ctx.lineTo(xSec, H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = tc.c4;
+        ctx.font = "12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`SEC Flip (z=${prof.z_sec.toFixed(2)})`, xSec, padT + 12);
+      }
+
+      const fVis = st.t_s < 1e14 ? 0.04 + 0.08 * ((Math.log10(st.t_s) - LOGT_MIN) / (14 - LOGT_MIN)) : 0.12 + 0.88 * ((st.t_s - 1e14) / (4.354e17 - 1e14));
+      const xCur = xOfFrac(Math.max(0.01, Math.min(1.0, fVis)));
+      ctx.strokeStyle = tc.primary;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(xCur, padT + 16); ctx.lineTo(xCur, H - padB); ctx.stroke();
+      ctx.fillStyle = tc.primary;
+      ctx.beginPath(); ctx.arc(xCur, midY, 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = tc.err;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Planck Wall", padL + 4, H - padB - 8);
+      ctx.fillStyle = tc.muted;
+      ctx.textAlign = "right";
+      ctx.fillText("Today (a = 1)", W - padR, H - 10);
+      ctx.textAlign = "left";
+      ctx.fillText("t → 0 (Tip)", padL, H - 10);
+    }
+
+    function drawWallLab(st, prof) {
+      const canvas = document.getElementById("wallCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = 62, padR = 32, padT = 22, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const ltMin = -45.2, ltMax = -37.0;
+      const lrMin = -6.5, lrMax = 2.5;
+      const xOf = (lt) => padL + ((lt - ltMin) / (ltMax - ltMin)) * plotW;
+      const yOf = (lr) => padT + (1 - (lr - lrMin) / (lrMax - lrMin)) * plotH;
+
+      const yWall = yOf(0.0);
+      ctx.fillStyle = "rgba(239, 68, 68, 0.13)";
+      ctx.fillRect(padL, padT, plotW, Math.max(0, yWall - padT));
+
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      for (let lt = -45; lt <= -37; lt += 1) {
+        const x = xOf(lt);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        ctx.fillStyle = tc.muted;
+        ctx.font = "12px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`10^${lt}s`, x, H - 10);
+      }
+      for (let lr = -6; lr <= 2; lr += 2) {
+        const y = yOf(lr);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+        ctx.fillStyle = tc.muted;
+        ctx.font = "12px monospace";
+        ctx.textAlign = "right";
+        ctx.fillText(`10^${lr}`, padL - 6, y + 4);
+      }
+
+      ctx.strokeStyle = tc.fg;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(padL, yWall); ctx.lineTo(padL + plotW, yWall); ctx.stroke();
+      ctx.fillStyle = tc.err;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("THRESHOLD = 1.0 (CLASSICAL GR BREAKS ABOVE THIS LINE)", padL + 10, yWall - 7);
+
+      if (bk18Enabled) {
+        const xBk = xOf(Math.log10(INF_CEIL.t_re_min_s));
+        ctx.fillStyle = "rgba(96, 165, 250, 0.14)";
+        ctx.fillRect(padL, padT, Math.max(0, xBk - padL), plotH);
+        ctx.strokeStyle = tc.c1;
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.moveTo(xBk, padT); ctx.lineTo(xBk, padT + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = tc.c1;
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("Real BK18 Ceiling (r < 0.035)", xBk - 8, padT + 18);
+      }
+
+      const s = prof.s;
+      const curves = [
+        { name: "Wave / Horizon", color: tc.c2, fn: (i) => s.lam_th[i] / s.R_H[i] },
+        { name: "Curvature (ℓ_P·K¹/⁴)", color: tc.c4, fn: (i) => K_C.l_planck_m * Math.pow(s.K[i], 0.25) },
+        { name: "Action (ℏ/S_EH)", color: tc.ok, fn: (i) => 2.0 / Math.pow(s.R_H[i] / K_C.l_planck_m, 2) },
+        { name: "Heisenberg-BH", color: tc.c1, fn: (i) => {
+          const lm = s.lam_th[i] / 2.701178;
+          const rs = 2.0 * G_SI * (2.701178 * KB_SI * s.T[i]) / Math.pow(C_SI, 4);
+          return rs / lm;
+        }},
+        { name: "Density (ρ/ρ_P)", color: tc.err, fn: (i) => s.rho[i] / K_C.rho_planck_kgm3 },
+      ];
+
+      for (const c of curves) {
+        ctx.strokeStyle = c.color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < s.t.length; i++) {
+          const lt = Math.log10(s.t[i]);
+          if (lt < ltMin - 2 || lt > ltMax + 2) continue;
+          const lr = Math.log10(Math.max(c.fn(i), 1e-12));
+          const x = xOf(lt), y = Math.max(padT, Math.min(padT + plotH, yOf(lr)));
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      const curLt = Math.log10(st.t_s);
+      if (curLt >= ltMin && curLt <= ltMax) {
+        const curX = xOf(curLt);
+        ctx.strokeStyle = tc.primary;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, padT + plotH); ctx.stroke();
+      }
+
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      let lx = padL + 12;
+      for (const c of curves) {
+        ctx.fillStyle = c.color;
+        ctx.fillText(`● ${c.name}`, lx, padT + plotH - 12);
+        lx += 155;
+      }
+    }
+
+    function updateNarrator(st, prof) {
+      const nEl = document.getElementById("eraNarrator");
+      const aEl = document.getElementById("alertBanner");
+      const badge = document.getElementById("statusBadge");
+      const tc = themeColors();
+      aEl.className = "hidden";
+
+      if (bk18Enabled && st.t_s <= INF_CEIL.t_re_min_s * 1.15) {
+        nEl.innerHTML = `<strong>Real Telescope BK18 Inflation Ceiling (t &approx; 7.1 &times; 10<sup>&minus;39</sup> s):</strong> Because BICEP/Keck + DESI DR2 limit gravitational waves to <em>r</em> &lt; 0.035, our hot thermal Big Bang topped out at <strong>1.74 &times; 10<sup>&minus;12</sup> &rho;<sub>Planck</sub></strong> (10<sup>12</sup> times calmer than Planck density!). Before this moment, cosmic inflation stretched space&mdash;yet the <strong>BGV Theorem</strong> (&le; ${WALL_DATA.bgv_earth} e-folds along our motion) proves inflation <em>still</em> had a past boundary!`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--chart-1)] text-[var(--chart-1)]";
+        aEl.textContent = "REAL CMB CEILING REACHED: Post-inflation plasma never touches Planck density, yet BGV still demands Stage 3–5 origin physics!";
+        badge.textContent = "BK18 INFLATION WALL";
+        badge.style.color = tc.c1;
+      } else if (st.r_rho >= 1.0) {
+        nEl.innerHTML = `<strong>PAST THE PLANCK DENSITY WALL (&rho; &ge; 5.15 &times; 10<sup>96</sup> kg/m³):</strong> You have crashed past every classical boundary. Holographic horizon capacity has collapsed to <strong>${st.bits.toFixed(2)} quantum bits</strong>, tidal gravity rips even subatomic protons at <strong>${fmtSci(st.tide_p, "m/s²")}</strong>, and General Relativity is mathematically dead.`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--error)] text-[var(--error)]";
+        aEl.textContent = "QUANTUM GRAVITY WALL BROKEN: Smooth spacetime ceases to exist here — jump to Stage 3 (Hawking) or Stage 4 (Bounce)!";
+        badge.textContent = "MATH BROKEN!";
+        badge.style.color = tc.err;
+      } else if (st.r_wave >= 1.0 || st.r_curv >= 1.0) {
+        nEl.innerHTML = `<strong>Entering the Quantum Collision Zone (10<sup>&minus;43</sup> &rarr; 10<sup>&minus;44</sup> s):</strong> Even BEFORE density hits &rho;<sub>Planck</sub>, the entire causal Hubble horizon (<em>R</em><sub>H</sub> = ${fmtLength(st.R_H)}) has shrunk smaller than a single thermal photon&rsquo;s quantum wavelength (&lambda;<sub>th</sub> = ${fmtLength(st.lam_th)}), and 4D curvature radius hits &ell;<sub>P</sub>!`;
+        badge.textContent = "QUANTUM BREAKDOWN";
+        badge.style.color = tc.warn;
+      } else if (prof.shear > 0 && st.t_s < 1e-18) {
+        nEl.innerHTML = `<strong>Kasner Shear Wake-Up (&sigma;₀/H₀ = ${prof.shear}):</strong> Primordial lumpiness slept quietly below BBN and CMB limits, then woke up as &sigma;&sup2; &prop; a⁻⁶ and unleashed tidal <strong>Weyl curvature</strong> &mdash; racing faster toward the singularity instead of avoiding it!`;
+        badge.textContent = "WEYL TIDAL SPIKE";
+        badge.style.color = tc.warn;
+      } else if (st.sec > 0) {
+        nEl.innerHTML = `<strong>Raychaudhuri Focusing Zone (z &gt; ${prof.z_sec !== null ? prof.z_sec.toFixed(2) : "0"}):</strong> The Strong Energy Condition (&rho; + 3P/c&sup2; &gt; 0) holds strictly here. Radiation carries <em>double</em> gravitational punch (P = &rho;c&sup2;/3), guaranteeing every backward trajectory slams toward the singularity wall unless quantum gravity intervenes.`;
+        badge.textContent = "GRAVITY FOCUSING";
+        badge.style.color = tc.primary;
+      } else {
+        nEl.innerHTML = `<strong>Today&rsquo;s Late-Time Dark Energy Bubble (0 &le; z &lt; ${prof.z_sec !== null ? prof.z_sec.toFixed(2) : "0"}):</strong> Spacetime curvature today is absurdly gentle (radius 6.94 &times; 10<sup>25</sup> m, tidal pull 4.3 &times; 10<sup>&minus;36</sup> m/s&sup2; across your body) and Dark Energy temporarily violates the Strong Energy Condition. Drag backward past z = 0.63 to watch gravity take over and crash into the Wall!`;
+        badge.textContent = "CLASSICAL GR OK";
+        badge.style.color = tc.ok;
+      }
+    }
+
+    function updateAll() {
+      const prof = WALL_DATA.profiles[activeKey];
+      const maxLogT = Math.log10(prof.s.t[prof.s.t.length - 1]);
+      const minLogT = bk18Enabled ? Math.log10(INF_CEIL.t_re_min_s) : LOGT_MIN;
+      const sliderVal = parseFloat(document.getElementById("timeSlider").value) / 1000.0;
+      currentLogT = minLogT + sliderVal * (maxLogT - minLogT);
+
+      const st = sampleState(prof, currentLogT);
+      document.getElementById("sliderTimeLabel").textContent = `t = ${fmtTime(st.t_s)}  (a = ${st.a > 0.01 ? st.a.toFixed(3) : fmtSci(st.a)})`;
+      document.getElementById("statRcurv").textContent = fmtLength(st.R_curv);
+      document.getElementById("statK").textContent = `K = ${fmtSci(st.K, "m⁻⁴")}`;
+      document.getElementById("statTide").textContent = fmtSci(st.tide_m, "m/s²");
+      document.getElementById("statTideProton").textContent = `Proton: ${fmtSci(st.tide_p)}`;
+      const hOverW = 1.0 / st.r_wave;
+      document.getElementById("statWave").textContent = hOverW >= 1 ? `${fmtSci(hOverW)} ×` : `${hOverW.toFixed(2)} ×`;
+      document.getElementById("statWaveNote").textContent = hOverW < 1 ? "1 wave > whole horizon!" : "Horizon holds many waves";
+      document.getElementById("statBits").textContent = st.bits < 100 ? `${st.bits.toFixed(2)} bits` : fmtSci(st.bits, "bits");
+      document.getElementById("statAction").textContent = `S/ℏ = ${st.S_eh < 100 ? st.S_eh.toFixed(2) : fmtSci(st.S_eh)}`;
+      document.getElementById("statHeis").textContent = st.r_heis < 0.01 ? fmtSci(st.r_heis) : `${st.r_heis.toFixed(2)} ×`;
+      document.getElementById("statHeisNote").textContent = st.r_heis >= 1 ? "Black-hole trap!" : "Rₛ ≪ λ_C (Safe)";
+      document.getElementById("statSec").textContent = st.sec > 0 ? "Focusing (+)" : "Repelling (−)";
+      document.getElementById("statSecSub").textContent = prof.z_sec !== null ? `Flips at z = ${prof.z_sec.toFixed(3)}` : "Always focusing!";
+
+      const w1 = prof.walls.wall_horizon_equals_wave;
+      document.getElementById("wallOrderNote").textContent = `First Quantum Wall: R_H = λ_th at ${fmtSci(w1.t_s, "s")} (ρ = ${fmtSci(w1.rho_over_rho_planck)} ρ_P)`;
+
+      updateNarrator(st, prof);
+      drawQuantumLab(st);
+      drawFunnelLab(st, prof);
+      drawWallLab(st, prof);
+    }
+
+    document.getElementById("timeSlider").addEventListener("input", () => {
+      if (playing) togglePlay();
+      updateAll();
+    });
+    document.getElementById("profileSelect").addEventListener("change", (e) => {
+      activeKey = e.target.value;
+      updateAll();
+    });
+    document.getElementById("toggleBK18").addEventListener("change", (e) => {
+      bk18Enabled = e.target.checked;
+      updateAll();
+    });
+    document.getElementById("shearSlider").addEventListener("input", (e) => {
+      customShearIdx = parseInt(e.target.value, 10);
+      const shVal = customShearIdx === 0 ? "0 (Smooth)" : fmtSci(0.20 * Math.pow(customShearIdx / 100.0, 2.2));
+      document.getElementById("shearVal").textContent = shVal;
+      updateAll();
+    });
+
+    document.querySelectorAll(".epoch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (playing) togglePlay();
+        const prof = WALL_DATA.profiles[activeKey];
+        const maxLogT = Math.log10(prof.s.t[prof.s.t.length - 1]);
+        const minLogT = bk18Enabled ? Math.log10(INF_CEIL.t_re_min_s) : LOGT_MIN;
+        const target = Math.min(maxLogT, Math.max(minLogT, parseFloat(btn.dataset.logt)));
+        const frac = (target - minLogT) / (maxLogT - minLogT);
+        document.getElementById("timeSlider").value = Math.round(frac * 1000);
+        updateAll();
+      });
+    });
+
+    document.getElementById("btnResetToday").addEventListener("click", () => {
+      if (playing) togglePlay();
+      document.getElementById("timeSlider").value = 1000;
+      updateAll();
+    });
+
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById("btnPlay");
+      btn.innerHTML = playing ? "&#10074;&#10074; Pause Crash" : "&#9664; Crash Toward Wall";
+      if (playing) {
+        const slider = document.getElementById("timeSlider");
+        if (parseFloat(slider.value) <= 2) slider.value = 1000;
+        const step = () => {
+          if (!playing) return;
+          animPhase += 1;
+          let v = parseFloat(slider.value) - 3.2;
+          if (v <= 0) {
+            slider.value = 0;
+            updateAll();
+            togglePlay();
+            return;
+          }
+          slider.value = v;
+          updateAll();
+          animId = requestAnimationFrame(step);
+        };
+        animId = requestAnimationFrame(step);
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+      }
+    }
+    document.getElementById("btnPlay").addEventListener("click", togglePlay);
+    document.getElementById("btnThemeStandalone")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : "light");
+      updateAll();
+    });
+    window.addEventListener("themechange", updateAll);
+    updateAll();
+  </script>
+</body>
+</html>

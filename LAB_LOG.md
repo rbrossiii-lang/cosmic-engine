@@ -249,3 +249,50 @@ A chronological record of every autonomous research cycle. Each entry records: *
 
 ### Publication Figures (`results/exp10_rewinding_the_clock/`)
 - [`fig1_rewinding_cosmic_clock.png`](results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png) · [`fig2_fingertip_myth_and_horizons.png`](results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png) · [`fig3_recipe_age_crisis_and_real_data.png`](results/exp10_rewinding_the_clock/fig3_recipe_age_crisis_and_real_data.png) · [`fig4_redteam_gstar_and_singularity_preview.png`](results/exp10_rewinding_the_clock/fig4_redteam_gstar_and_singularity_preview.png)
+
+---
+
+## Cycle 10 — 2026-12-16 (Cosmic Origin Mission Spine — Stage 2: Hitting the Singularity Wall)
+
+**Stage Goal (from [`MISSION_SPINE.md`](MISSION_SPINE.md)):** Build an exact 4D General-Relativity curvature, Raychaudhuri focusing, and quantum-breakdown simulator ([`src/singularity_wall.py`](src/singularity_wall.py) + [`experiments/exp11_singularity_wall.py`](experiments/exp11_singularity_wall.py) + **[Interactive Stage 2 HTML Simulator](docs/toys/stage2_singularity_wall.html)** / **[Online PWA Toy](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)**) revealing *what exact quantities blow up as $t \to 0$*, why asymmetric lumpiness fails to prevent collapse, and when Quantum Mechanics crashes the classical equations.
+
+### Part A — Brute-Force 4D Riemann Curvature Audit & $10^{245}\times$ Tidal Blow-Up
+- Built [`src/singularity_wall.py`](src/singularity_wall.py) with [`verify_4d_riemann_numerical`](src/singularity_wall.py), solving metric components $g_{\mu\nu}(x)$, Christoffel symbols $\Gamma^\lambda_{\mu\nu}$, 4D Riemann tensors $R^\rho_{\ \sigma\mu\nu}$, Ricci scalar $R$, Kretschmann scalar $K = R^{\mu\nu\rho\sigma} R_{\mu\nu\rho\sigma}$, and Weyl scalar $C^2 = C^{\mu\nu\rho\sigma} C_{\mu\nu\rho\sigma}$ via finite differences across 6 exact spacetimes (`max_kretschmann_rel_err = 9.56e-8` across `Flat_Radiation_a_t12`, `Flat_Matter_a_t23`, `Closed_Curved_FLRW`, `de_Sitter_Inflation`, and `Bianchi_I_Kasner_Vacuum` with `Weyl2 = 1.1431`, while `Milne_Coordinate_Illusion` gives `K_num = 8.31e-15`, exact `0.0`).
+- **Curvature & Tidal Explosion Along `Planck18_LCDM`:**
+  - `Today (13.80 Gyr)`: `K = 4.311e-104 m^-4`, `R = 4.858e-52 m^-2`, 4D curvature radius `R_curv = 6.940e25 m`, `1.7 m` human tidal acceleration `4.270e-36 m/s^2`.
+  - `SEC Switchover (z = 0.6312)`: `K = 1.423e-103 m^-4`, `R_curv = 5.149e25 m`, `tide_1.7m = 2.600e-38 m/s^2`.
+  - `BBN (a = 1e-10, 0.261 s)`: `K = 3.977e-32 m^-4`, `R_curv = 7.081e7 m`, `tide_1.7m = 6.213 m/s^2` (already `~0.63g` across a person!).
+  - `QCD (a = 1e-12)`: `K = 2.313e-16 m^-4`, `R_curv = 8.109e3 m`, `tide_1.7m = 4.708e8 m/s^2`.
+  - `1 cm Fingertip (2.015e-38 s)`: `K = 1.126e117 m^-4`, `R_curv = 5.459e-30 m`, `tide_1.7m = 1.047e75 m/s^2`.
+  - `Planck Density Wall (9.313e-45 s)`: `K = 2.468e142 m^-4`, `R = 1.318e43 m^-2`, `R_curv = 2.523e-36 m`, `tide_1.7m = 4.900e87 m/s^2`, `tide_proton = 2.425e72 m/s^2`.
+  - **Total Blow-Up Factor (`Today -> rho_P`):** **`5.726e+245 ×`** in Kretschmann tidal invariant $K$!
+
+### Part B — Raychaudhuri Focusing Theorem, Radiation Pressure Trap & Kasner Shear
+- Integrated the nonlinear Raychaudhuri + Friedmann + Bianchi-I anisotropic shear ODE (`max_friedmann_rel_err <= 8.03e-9`), proving how the Strong Energy Condition (`SEC`, $\rho + 3P/c^2 > 0$) turns backward trajectories into a one-way gravitational funnel:
+  - **Late-Time SEC Turnaround:** Real-data fit (`DESI2_Planck_PP_LCDM`) flips from Dark Energy repulsion to attractive focusing at **`z_SEC = 0.6654`** (`t = 7.511 Gyr`, vs `Planck18_LCDM = 0.6312 / 7.699 Gyr` and `SR_Best_1p_DE = 0.7484 / 7.054 Gyr`), while `EdS_MatterOnly` never stops focusing (`z_SEC = None`).
+  - **Why Radiation Hurts (`P = +rho c^2/3`):** Even though pure radiation makes Ricci scalar $R = 0$, pressure *doubles* active gravitational mass density $\rho + 3P/c^2 = 2\rho$, guaranteeing finite-time geodesic focusing.
+  - **Testing Lumpiness (`sigma_0/H_0` Shear Sweep) & Closed Geometry (`Omega_k`):** Across `sigma_0/H_0 in [0, 1e-22, 3e-14, 1e-5, 1e-3, 0.01, 0.05, 0.20]`, **zero trajectories bounce (`bounced = 0`)**: shear enters Raychaudhuri as $+\sigma^2 \propto a^{-6}$, accelerating collapse (`0.01` cuts `t_sing` by `-0.2967 Gyr`; `0.20` cuts it by **`-4.0448 Gyr`** to `9.7517 Gyr`). Even BBN-safe `1e-22` wakes up before `t_P` to inject **`Weyl^2(t_P) = 1.158e139 m^-4`**. Likewise closed curvature (`Omega_k = -0.001, -0.05, -0.25`) produces `0` bounces (`13.8008`, `14.0148`, `15.0367 Gyr`).
+
+### Part C — Exact Order of 8 Quantum Walls, Real `BK18` Inflation Ceiling & BGV Theorem
+- **Chronological Breakdown Sequence Along `Planck18_LCDM` (from classical today backward toward $t \to 0$):**
+  1. `Horizon = Thermal Wave (R_H = lam_th)`: **`t = 4.624e-43 s`** (`8.58 t_P`, `rho/rho_P = 4.057e-4`, `N_bits = 924.31`, `T = 8.260e30 K`) — **breaks first** because `g_* = 106.75` species boosts $H(T)$!
+  2. `4D Curvature = l_P (K^-1/4 = l_P)`: **`5.966e-44 s`** (`1.11 t_P`, `rho/rho_P = 0.02437`, `N_bits = 15.39`).
+  3. `Planck Clock Tick (t = t_P)`: **`5.391e-44 s`** (`1.00 t_P`, `rho/rho_P = 0.02984`, `N_bits = 12.57`).
+  4. `Quantum Action = 1 hbar (S_EH = hbar)`: **`3.812e-44 s`** (`0.71 t_P`, `rho/rho_P = 0.05968`, `N_bits = 6.283`).
+  5. `Heisenberg-Schwarzschild Collision (R_s = lam_C)`: **`2.293e-44 s`** (`0.43 t_P`, `rho/rho_P = 0.1649`, `N_bits = 2.274`, `E = 8.63e18 GeV`, scale `sqrt(2) l_P`).
+  6. `Holographic Limit (N_bits = 1)`: **`1.521e-44 s`** (`0.28 t_P`, `rho/rho_P = 0.3750`).
+  7. `Planck Density Wall (rho = rho_P)`: **`9.313e-45 s`** (`0.17 t_P`, `N_bits = 0.375`, `R_obs = 6.81 μm`).
+  8. `Planck Temperature Wall (T = T_P)`: **`1.572e-45 s`** (`0.03 t_P`, `rho/rho_P = 35.12`, `T = 1.417e32 K`).
+- **Real Telescope `BK18` Inflation Ceiling & Borde–Guth–Vilenkin (BGV) Bound:**
+  - `SPA + BICEP/Keck BK18 + DESI2` (`r_0.05 < 0.03489` at `95% CL`, matching `BK18 Alone < 0.0362`, `SPA_BK18 < 0.0336`) caps maximum inflation energy density at **`rho_inf / rho_Planck <= 1.742e-12`** (`H_inf <= 4.664e13 GeV`, `V^(1/4) <= 1.403e16 GeV`, `T_re <= 5.761e15 GeV = 6.686e28 K`, **`t_re >= 7.057e-39 s = 130,894 × t_Planck`**) — meaning our thermal plasma never hit $\rho_P$!
+  - Yet **BGV Theorem** ($\int H d\tau = \frac{1}{2}\ln\frac{\gamma_0+1}{\gamma_0-1}$) proves any observer moving relative to the CMB still hits a finite past boundary (`Earth 370 km/s`: **`<= 7.391` e-folds**, `<= 1.043e-37 s` at max `H_inf`; `1,000 km/s` cluster: `6.396`; `0.99c` cosmic ray: `0.142` or `2.00e-39 s`).
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (Ricci $R \approx 0$ Mirage & Milne Fake Singularity):** At Planck scale (`a = 1e-32`), scalar curvature appears suppressed next to Kretschmann (`R^2/K = 2.89e-57` despite `K = 8.61e143 m^-4`), while empty Milne (`a = t, k = -1`) gives `K_num = 8.31e-15` (exact `0`) — exposing singularities that vanish in different coordinates!
+2. **D2 (Shear & Closed-Geometry No-Bounce Stress Test):** Extremal shear (`sigma_0/H_0 = 0.20`) cuts cosmic age by `-4.04 Gyr` (`0` bounces) and closed geometry (`Omega_k = -0.25`) reaches `15.04 Gyr` (`0` bounces) — classical lumpiness only worsens focusing.
+3. **D3 (Real-Data `DESI2+Planck+CC+PP` MCMC Propagation):** Posterior yields **`z_SEC = 0.668 [0.655, 0.678]`** (`t_SEC = 7.498 Gyr`), `SR_Best_1p` `z_SEC = 0.748`, while Planck-wall scales stay rock-solid (**`t(rho_P) = 9.314e-45 s`, `K(t_P) = 2.199e139 m^-4`, `0.00` spread**) because late-time dark-energy uncertainty cannot shield the early singularity wall!
+4. **D4 (Particle-Zoo `g_*` Wall Shift):** Sweeping relativistic species from `Textbook (3.38)` -> `SM (106.75)` -> `MSSM (228.75)` -> `GUT (1000.0)` leaves `t(rho_P) = 9.31e-45 s` invariant while pushing the earliest `Horizon = Wave` wall **17× earlier (`8.23e-44 s` -> `1.42e-42 s`)** and `t(T_P)` down to `5.13e-46 s`.
+
+### Publication Figures & Interactive Toy (`results/exp11_singularity_wall/`)
+- [`fig1_curvature_blowup_and_tidal_wall.png`](results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png) · [`fig2_raychaudhuri_sec_and_shear_trap.png`](results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png) · [`fig3_four_quantum_walls_collision.png`](results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png) · [`fig4_redteam_bk18_ceiling_and_particle_zoo.png`](results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png) · [Interactive HTML Simulator](docs/toys/stage2_singularity_wall.html)
+
