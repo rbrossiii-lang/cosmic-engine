@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 3 Simulator — Hawking's "No-Boundary" Explorer</title>
+  <style>
+    :root {
+      --background: #0e1116; --card: #161b22; --foreground: #eef1f4;
+      --muted-foreground: #9aa4b2; --border: rgba(255,255,255,0.12);
+      --primary: #d99b38; --primary-foreground: #0e1116;
+      --secondary: #222a35; --secondary-foreground: #eef1f4;
+      --chart-1: #38bdf8; --chart-2: #f59e0b; --chart-3: #34d399; --chart-4: #a78bfa;
+      --warning: #f59e0b; --error: #ef4444; --success: #10b981;
+    }
+    [data-theme='light'] {
+      --background: #f6f4ef; --card: #ffffff; --foreground: #181a1f;
+      --muted-foreground: #535b66; --border: rgba(20,24,31,0.14);
+      --primary: #b07219; --primary-foreground: #ffffff;
+      --secondary: #e7e2d8; --secondary-foreground: #181a1f;
+      --chart-1: #0284c7; --chart-2: #d97706; --chart-3: #059669; --chart-4: #7c3aed;
+      --warning: #d97706; --error: #dc2626; --success: #059669;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--background); color: var(--foreground); padding: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .m-0 { margin: 0; } .max-w-6xl { max-width: 72rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 1rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .flex-wrap { flex-wrap: wrap; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; }
+    .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0,1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (min-width: 640px) { .sm\:p-5 { padding: 1.25rem; } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .sm\:text-2xl { font-size: 1.5rem; } .sm\:text-base { font-size: 1rem; } .sm\:text-sm { font-size: 0.875rem; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .hidden { display: none !important; } .block { display: block; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; } .h-auto { height: auto; } .select-none { user-select: none; }
+    .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-3 { padding-bottom: 0.75rem; } .pt-1 { padding-top: 0.25rem; } .mt-0\.5 { margin-top: 0.125rem; }
+    .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; }
+    .border { border: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--primary\)\] { background: var(--primary); } .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-base { font-size: 1rem; } .text-xl { font-size: 1.25rem; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; } .tracking-wider { letter-spacing: 0.05em; } .leading-relaxed { line-height: 1.625; }
+    .overflow-hidden { overflow: hidden; } .cursor-pointer { cursor: pointer; } .transition { transition: all 0.15s ease; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); } .hover\:opacity-90:hover { opacity: 0.9; }
+    input[type='range'], input[type='checkbox'] { accent-color: var(--primary); } select { color: var(--foreground); background: var(--background); }
+    button:hover { opacity: 0.9; }
+    .nav-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; }
+    .nav-link { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-6xl mx-auto nav-bar-top">
+    <a class="nav-link" href="../index.html">&larr; Back to Cosmic Origins App</a>
+    <button type="button" id="btnThemeStandalone" class="px-2.5 py-1 rounded-md border text-xs cursor-pointer" style="background:var(--card);color:var(--foreground);border-color:var(--border)">Switch Light / Dark</button>
+  </div>
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Cosmic Origin Mission Spine &middot; Stage 3 Interactive Geometry Explorer</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Time Without a Beginning: Hawking&rsquo;s &ldquo;No-Boundary&rdquo; Proposal</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Rotate time into imaginary space (&tau; = <em>i</em>t) to melt a sharp Big Bang cone into a smooth rounded &ldquo;South Pole&rdquo; &mdash; then try to break it with quantum ripples and real telescope bounds!
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnPlay" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          &#9654; Walk From South Pole
+        </button>
+        <button id="btnResetPole" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer">
+          South Pole (&tau; = 0)
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Card -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="modeSelect" class="text-xs font-semibold text-[var(--muted-foreground)]">Origin Theory / Contour:</label>
+          <select id="modeSelect" class="text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="HH_Smooth">Hartle&ndash;Hawking &ldquo;No-Boundary&rdquo; Smooth S&sup4; Cap (Stable!)</option>
+            <option value="Cone_Overlay">Side-by-Side: Smooth South Pole vs. Sharp Radiation Cone</option>
+            <option value="Vilenkin">Vilenkin Quantum Tunneling (Opposite Sign &Psi;_T)</option>
+            <option value="FLT_Lorentz">Red-Team: Pure Real-Time Contour (FLT Wrinkle Runaway!)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+            <input id="toggleBK18" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span>Use Real <strong>BK18</strong> Cap Scale (R &ge; 2.6&times;10⁵ &ell;_P)</span>
+          </label>
+          <span id="statusBadge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            EUCLIDEAN CAP (++++)
+          </span>
+        </div>
+      </div>
+
+      <!-- Master Walk Slider -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--chart-1)] font-medium">&larr; South Pole (&tau; = 0, Smooth Start)</span>
+          <span id="walkLabel" class="font-mono font-bold text-sm text-[var(--primary)]">South Pole (&tau; = 0, No Edge!)</span>
+          <span class="text-[var(--chart-2)] font-medium">Real-Time Inflation Flare (t &gt; 0) &rarr;</span>
+        </div>
+        <input id="walkSlider" type="range" min="0" max="1000" value="180" class="w-full accent-[var(--primary)] cursor-pointer" />
+      </div>
+
+      <!-- Quick Jump Buttons -->
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-val="0">South Pole (&tau; = 0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-val="250">Mid-Cap (Imaginary Space)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-val="500">Equator Seam (t = 0, K_ij = 0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-val="740">Inflation Takeoff</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-val="960">Classical Spacetime (WKB)</button>
+      </div>
+    </section>
+
+    <!-- 6 Live Telemetry Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Universe Radius (a / a_eq)</div>
+        <div id="statRadius" class="font-mono font-bold text-sm sm:text-base mt-0.5">0.54 &times;</div>
+        <div id="statRadiusSub" class="text-xs text-[var(--muted-foreground)] font-mono">Inside Cap</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Spacetime Signature</div>
+        <div id="statSig" class="font-mono font-bold text-sm sm:text-base mt-0.5">4D Space (++++)</div>
+        <div id="statSigSub" class="text-xs text-[var(--muted-foreground)]">Imaginary time &tau;</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Tip Curvature (K)</div>
+        <div id="statCurv" class="font-mono font-bold text-sm sm:text-base mt-0.5">Finite 24H⁴</div>
+        <div id="statCurvSub" class="text-xs text-[var(--muted-foreground)]">Zero singularity!</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Quantum Log-Odds</div>
+        <div id="statProb" class="font-mono font-bold text-sm sm:text-base mt-0.5">+2.2e11</div>
+        <div id="statProbSub" class="text-xs text-[var(--muted-foreground)] font-mono">S_dS = 8&pi;²/H²</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Wrinkle Stability (ℓ=2)</div>
+        <div id="statPert" class="font-mono font-bold text-sm sm:text-base mt-0.5">Damped (−)</div>
+        <div id="statPertSub" class="text-xs text-[var(--muted-foreground)] font-mono">Smooth universe!</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Real Cap Size (BK18)</div>
+        <div id="statCap" class="font-mono font-bold text-sm sm:text-base mt-0.5">8.26e5 &ell;_P</div>
+        <div id="statCapSub" class="text-xs text-[var(--muted-foreground)]">Safe from Planck foam</div>
+      </div>
+    </section>
+
+    <!-- Narrator & Alert Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <p id="narratorText" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div id="alertBanner" class="hidden text-xs font-medium px-3 py-2 rounded-lg border"></div>
+    </section>
+
+    <!-- Two Primary Interactive Labs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Lab 1: 3D Isometric Geometry (Smooth South Pole Bowl vs Sharp Cone) -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 1: 3D South-Pole Bowl vs. Sharp Singularity Cone</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Drag <strong>Tip Slope (&alpha;)</strong> below 1.0 to see why ONLY a vertical tangent &alpha; = 1.0 avoids an infinite <em>K</em> &propto; &tau;⁻⁴ spike at &tau; = 0!
+            </p>
+          </div>
+          <span id="tipTag" class="shrink-0 text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">&alpha; = 1.00 (Smooth)</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <label for="alphaSlider" class="text-[var(--muted-foreground)] shrink-0">Tip Slope (&alpha;):</label>
+          <input id="alphaSlider" type="range" min="40" max="100" value="100" class="w-full accent-[var(--primary)] cursor-pointer" />
+          <span id="alphaVal" class="font-mono font-semibold shrink-0">1.00 (S⁴ Bowl)</span>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="geomCanvas" width="560" height="335" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Cyan = Imaginary-time bowl (&tau;)</span>
+          <span>Gold = Smooth seam (t=0)</span>
+          <span>Amber = Expanding space (t)</span>
+        </div>
+      </section>
+
+      <!-- Lab 2: Wheeler-DeWitt Quantum Wavefunction & Perturbation Ripples -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 2: Tunneling Into Existence &amp; Red-Team Ripple Trap</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Inside the cap (a &lt; 1/H), &Psi;<sub>HH</sub> grows across the quantum barrier, then bursts into classical waves. Below: test whether wrinkles stay smooth or explode!
+            </p>
+          </div>
+          <span id="wdwTag" class="shrink-0 text-xs font-mono px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">Airy err 9.4e-10</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <label for="wickSlider" class="text-[var(--muted-foreground)] shrink-0">Wick Contour (&theta;<sub>W</sub>):</label>
+          <input id="wickSlider" type="range" min="0" max="90" value="90" class="w-full accent-[var(--primary)] cursor-pointer" />
+          <span id="wickVal" class="font-mono font-semibold shrink-0">90&deg; (HH Euclidean)</span>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="wdwCanvas" width="560" height="335" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Blue = Hartle&ndash;Hawking &Psi;<sub>HH</sub></span>
+          <span>Red dashed = Vilenkin &Psi;<sub>T</sub></span>
+          <span>Inset = FLT vs. HH wrinkle stability</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Wide Interactive Lab 3: Real Telescope Confrontation & Empty-Universe Crisis -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 3: Real Telescope Test &mdash; Fuzzy Instanton Classicality Wall &amp; The Empty-Universe Crisis</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Pick an inflation potential tested against real <strong>SPA + BK18 + DESI DR2</strong> CMB data. Notice why Bare Hartle&ndash;Hawking pulls left toward empty <em>N</em> &rarr; 0 unless flatness (<em>N</em> &ge; 58.5) or eternal volume saves us!
+          </p>
+        </div>
+        <select id="potSelect" class="text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+          <option value="Starobinsky_R2">Starobinsky R&sup2; / Higgs (r = 0.0035, R_cap = 8.26e5 &ell;_P)</option>
+          <option value="PolyAlphaAttractor_k2">Poly &alpha;-Attractor k=2 (SPA+DESI2 Winner, d&chi;&sup2;=0.85!)</option>
+          <option value="SYM0_Arctan2">Cycle 5 Symbolic arctan(&phi;)&sup2; (d&chi;&sup2;=0.31, R_cap=4.75e5 &ell;_P!)</option>
+          <option value="Hilltop_Quartic">Quartic Hilltop (&mu;=16, r = 0.0148, d&chi;&sup2;=20.27)</option>
+          <option value="Monomial_Phi2">Chaotic m&sup2;&phi;&sup2; (Killed &gt;10&sigma; by BK18: d&chi;&sup2;=104.5!)</option>
+        </select>
+      </div>
+      <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <canvas id="realCanvas" width="1080" height="270" class="w-full h-auto block"></canvas>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pb-2 flex flex-wrap justify-between gap-2">
+      <span>4D Riemann error 6.79e-7 &middot; Wheeler&ndash;DeWitt Airy match 9.36e-10 &middot; Real archives: SPA + BICEP/Keck BK18 + DESI DR2 + Planck18</span>
+      <span>Cosmic Engine Frontier Lab &middot; Stage 3</span>
+    </footer>
+  </div>
+
+  <script>
+    const NB_DATA = {"geom":{"H":0.5,"R_eq":2.0,"S_dS":315.827,"tau":[0.0,0.0528,0.1056,0.1584,0.2112,0.263999,0.316799,0.369599,0.422399,0.475199,0.527999,0.580799,0.633599,0.686398,0.739198,0.791998,0.844798,0.897598,0.950398,1.003198,1.055998,1.108797,1.161597,1.214397,1.267197,1.319997,1.372797,1.425597,1.478397,1.531196,1.583996,1.636796,1.689596,1.742396,1.795196,1.847996,1.900796,1.953595,2.006395,2.059195,2.111995,2.164795,2.217595,2.270395,2.323195,2.375994,2.428794,2.481594,2.534394,2.587194,2.639994,2.692794,2.745594,2.798393,2.851193,2.903993,2.956793,3.009593,3.062393,3.115193],"a_euc":[0.0,0.052794,0.105551,0.158234,0.210807,0.263233,0.315476,0.367499,0.419266,0.47074,0.521887,0.57267,0.623053,0.673003,0.722483,0.77146,0.8199,0.867767,0.915031,0.961656,1.007611,1.052864,1.097384,1.141138,1.184097,1.226231,1.267511,1.307907,1.347391,1.385937,1.423516,1.460104,1.495674,1.530202,1.563663,1.596034,1.627294,1.657419,1.686389,1.714184,1.740784,1.766171,1.790327,1.813235,1.83488,1.855246,1.874318,1.892085,1.908533,1.923651,1.937429,1.949856,1.960924,1.970626,1.978954,1.985903,1.991468,1.995646,1.998432,1.999826],"Z_euc":[-2.0,-1.999303,-1.997213,-1.993731,-1.988859,-1.982601,-1.974962,-1.965946,-1.95556,-1.943812,-1.930708,-1.916259,-1.900475,-1.883366,-1.864944,-1.845223,-1.824216,-1.801938,-1.778403,-1.75363,-1.727634,-1.700434,-1.672049,-1.642499,-1.611804,-1.579986,-1.547067,-1.51307,-1.478018,-1.441936,-1.404849,-1.366783,-1.327765,-1.287821,-1.24698,-1.205269,-1.162719,-1.119358,-1.075218,-1.030328,-0.984719,-0.938425,-0.891477,-0.843907,-0.795749,-0.747037,-0.697804,-0.648085,-0.597914,-0.547326,-0.496357,-0.445042,-0.393417,-0.341517,-0.28938,-0.237041,-0.184537,-0.131904,-0.079179,-0.026399],"t_lor":[0.0,0.053782,0.107563,0.161345,0.215126,0.268908,0.322689,0.376471,0.430252,0.484034,0.537815,0.591597,0.645378,0.69916,0.752941,0.806723,0.860504,0.914286,0.968067,1.021849,1.07563,1.129412,1.183193,1.236975,1.290756,1.344538,1.398319,1.452101,1.505882,1.559664,1.613445,1.667227,1.721008,1.77479,1.828571,1.882353,1.936134,1.989916,2.043697,2.097479,2.151261,2.205042,2.258824,2.312605,2.366387,2.420168,2.47395,2.527731,2.581513,2.635294,2.689076,2.742857,2.796639,2.85042,2.904202,2.957983,3.011765,3.065546,3.119328,3.173109],"a_lor":[2.0,2.000723,2.002893,2.006512,2.011581,2.018105,2.026089,2.035537,2.046458,2.058859,2.072748,2.088136,2.105035,2.123456,2.143412,2.164918,2.18799,2.212644,2.238899,2.266772,2.296285,2.327458,2.360314,2.394877,2.431172,2.469225,2.509064,2.550717,2.594215,2.639589,2.686871,2.736097,2.787301,2.840521,2.895795,2.953163,3.012667,3.07435,3.138255,3.20443,3.272923,3.343782,3.417059,3.492808,3.571082,3.651939,3.735436,3.821635,3.910598,4.002388,4.097073,4.194721,4.295402,4.399189,4.506158,4.616385,4.729951,4.846937,4.967429,5.091512],"T_lor":[0.0,0.053788,0.107615,0.16152,0.215541,0.269719,0.324091,0.378698,0.433578,0.488773,0.54432,0.600262,0.656637,0.713487,0.770853,0.828777,0.8873,0.946465,1.006314,1.06689,1.128239,1.190403,1.253428,1.31736,1.382244,1.448127,1.515058,1.583085,1.652256,1.722623,1.794235,1.867144,1.941404,2.017067,2.09419,2.172826,2.253034,2.334872,2.418398,2.503672,2.590757,2.679716,2.770613,2.863513,2.958484,3.055594,3.154914,3.256516,3.360472,3.466859,3.575753,3.687232,3.801378,3.918273,4.038002,4.160651,4.286308,4.415065,4.547015,4.682253],"t_cone":[0.0,0.087395,0.17479,0.262185,0.34958,0.436975,0.52437,0.611765,0.69916,0.786555,0.87395,0.961345,1.048739,1.136134,1.223529,1.310924,1.398319,1.485714,1.573109,1.660504,1.747899,1.835294,1.922689,2.010084,2.097479,2.184874,2.272269,2.359664,2.447059,2.534454,2.621849,2.709244,2.796639,2.884034,2.971429,3.058824,3.146218,3.233613,3.321008,3.408403,3.495798,3.583193,3.670588,3.757983,3.845378,3.932773,4.020168,4.107563,4.194958,4.282353,4.369748,4.457143,4.544538,4.631933,4.719328,4.806723,4.894118,4.981513,5.068908,5.156303],"a_cone":[0.0,0.418079,0.591253,0.724134,0.836158,0.934853,1.02408,1.106133,1.182506,1.254237,1.322081,1.386611,1.448268,1.507405,1.564308,1.619212,1.672315,1.723783,1.773758,1.822363,1.869705,1.915878,1.960964,2.005036,2.04816,2.090394,2.131792,2.172401,2.212265,2.251423,2.289912,2.327764,2.365011,2.40168,2.437798,2.473388,2.508473,2.543074,2.577211,2.610902,2.644163,2.677011,2.709461,2.741526,2.773221,2.804558,2.835549,2.866204,2.896535,2.926552,2.956264,2.98568,3.014809,3.04366,3.072239,3.100556,3.128616,3.156426,3.183994,3.211324]},"curvature":{"max_K_err":6.79410147548983e-07,"tau":[0.04,0.042987,0.046196,0.049645,0.053352,0.057336,0.061617,0.066217,0.071161,0.076474,0.082184,0.08832,0.094915,0.102002,0.109617,0.117802,0.126598,0.13605,0.146208,0.157125,0.168856,0.181464,0.195013,0.209573,0.225221,0.242037,0.260108,0.279529,0.3004,0.322829,0.346933,0.372836,0.400674,0.43059,0.46274,0.49729,0.53442,0.574322,0.617203,0.663286,0.71281,0.766032,0.823227,0.884693,0.950748,1.021735,1.098022,1.180005,1.268109,1.362792,1.464544,1.573893,1.691407,1.817695,1.953412,2.099262,2.256002,2.424445,2.605465,2.8],"K_smooth":[1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5],"K_cone07":[5078000.0,3807100.0,2854300.0,2140000.0,1604400.0,1202900.0,901864.137509,676160.388761,506942.068449,380072.930972,284954.518176,213640.779997,160174.273319,120088.486073,90034.711495,67502.30217,50608.934294,37943.361161,28447.519716,21328.141558,15990.484473,11988.648564,8988.326442,6738.875678,5052.380518,3787.953676,2839.966824,2129.226556,1596.358693,1196.84825,897.320721,672.754024,504.388193,378.158197,283.518973,212.564499,159.367346,119.483504,89.581134,67.162239,50.353976,37.75221,28.304207,21.220695,15.909928,11.928252,8.943045,6.704927,5.026928,3.768871,2.82566,2.1185,1.588317,1.190819,0.8928,0.669365,0.501847,0.376253,0.282091,0.211494],"K_rad":[585937.5,439298.68293,329358.221353,246931.853402,185133.803474,138801.554828,104064.58065,78021.006027,58495.189655,43855.974013,32880.420903,24651.649018,18482.239054,13856.807721,10388.953398,7788.976716,5839.67951,4378.220403,3282.511286,2461.018256,1845.115014,1383.349923,1037.147818,777.587491,582.985661,437.085581,327.698979,245.687859,184.201135,138.1023,103.540323,77.627951,58.200502,43.635036,32.714776,24.527459,18.389129,13.787,10.336616,7.749737,5.81026,4.356164,3.265975,2.44862,1.83582,1.376381,1.031923,0.77367,0.580049,0.434884,0.326048,0.24445,0.183273,0.137407,0.103019,0.077237,0.057907,0.043415,0.03255,0.024404]},"wdw":{"H":0.85,"a_over_aeq":[0.001,0.012717,0.024435,0.036152,0.04787,0.059587,0.071305,0.083022,0.094739,0.106457,0.118174,0.129892,0.141609,0.153327,0.165044,0.176762,0.188479,0.200196,0.211914,0.223631,0.235349,0.247066,0.258784,0.270501,0.282218,0.293936,0.305653,0.317371,0.329088,0.340806,0.352523,0.36424,0.375958,0.387675,0.399393,0.41111,0.422828,0.434545,0.446263,0.45798,0.469697,0.481415,0.493132,0.50485,0.516567,0.528285,0.540002,0.551719,0.563437,0.575154,0.586872,0.598589,0.610307,0.622024,0.633741,0.645459,0.657176,0.668894,0.680611,0.692329,0.704046,0.715764,0.727481,0.739198,0.750916,0.762633,0.774351,0.786068,0.797786,0.809503,0.82122,0.832938,0.844655,0.856373,0.86809,0.879808,0.891525,0.903242,0.91496,0.926677,0.938395,0.950112,0.96183,0.973547,0.985265,0.996982,1.008699,1.020417,1.032134,1.043852,1.055569,1.067287,1.079004,1.090721,1.102439,1.114156,1.125874,1.137591,1.149309,1.161026,1.172743,1.184461,1.196178,1.207896,1.219613,1.231331,1.243048,1.254766,1.266483,1.2782,1.289918,1.301635,1.313353,1.32507,1.336788,1.348505,1.360222,1.37194,1.383657,1.395375,1.407092,1.41881,1.430527,1.442244,1.453962,1.465679,1.477397,1.489114,1.500832,1.512549,1.524267,1.535984,1.547701,1.559419,1.571136,1.582854,1.594571,1.606289,1.618006,1.629723,1.641441,1.653158,1.664876,1.676593,1.688311,1.700028,1.711745,1.723463,1.73518,1.746898,1.758615,1.770333,1.78205,1.793768,1.805485,1.817202,1.82892,1.840637,1.852355,1.864072,1.87579,1.887507,1.899224,1.910942,1.922659,1.934377,1.946094],"U_norm":[4e-06,0.000647,0.002387,0.005221,0.009145,0.014152,0.020234,0.027381,0.03558,0.044819,0.055081,0.066349,0.078605,0.091826,0.105991,0.121074,0.13705,0.15389,0.171564,0.19004,0.209285,0.229264,0.249938,0.271269,0.293216,0.315736,0.338786,0.362317,0.386284,0.410634,0.435318,0.460281,0.485467,0.510821,0.536282,0.56179,0.587282,0.612695,0.637961,0.663013,0.687781,0.712194,0.736177,0.759656,0.782553,0.80479,0.826286,0.846959,0.866723,0.885494,0.903183,0.9197,0.934954,0.948852,0.961298,0.972195,0.981445,0.988947,0.994598,0.998295,0.999931,0.999399,0.996588,0.991389,0.983686,0.973365,0.96031,0.944401,0.925518,0.903539,0.878339,0.849794,0.817774,0.78215,0.742792,0.699565,0.652336,0.600966,0.545318,0.485251,0.420623,0.35129,0.277106,0.197923,0.113593,0.023963,-0.07112,-0.171809,-0.278263,-0.390639,-0.509098,-0.633802,-0.764915,-0.902602,-1.047031,-1.198372,-1.356796,-1.522475,-1.695585,-1.876301,-2.064803,-2.261271,-2.465886,-2.678833,-2.900297,-3.130466,-3.369529,-3.617676,-3.875102,-4.142,-4.418567,-4.705001,-5.001503,-5.308274,-5.625519,-5.953442,-6.292251,-6.642156,-7.003367,-7.376097,-7.76056,-8.156974,-8.565556,-8.986526,-9.420106,-9.86652,-10.325994,-10.798753,-11.285029,-11.785051,-12.299052,-12.827267,-13.369932,-13.927285,-14.499567,-15.087018,-15.689882,-16.308406,-16.942835,-17.593419,-18.260409,-18.944057,-19.644618,-20.362348,-21.097505,-21.850349,-22.621141,-23.410146,-24.217627,-25.043853,-25.889092,-26.753615,-27.637695,-28.541605,-29.465622,-30.410024,-31.375091,-32.361104,-33.368346,-34.397103,-35.447662,-36.520311,-37.615341,-38.733045,-39.873717,-41.037652,-42.225149],"psi_HH":[1.387e-24,1.3871e-24,1.3886e-24,1.3949e-24,1.4115e-24,1.446e-24,1.5089e-24,1.6137e-24,1.7782e-24,2.0269e-24,2.3937e-24,2.9277e-24,3.7016e-24,4.8254e-24,6.4686e-24,8.8976e-24,1.2537e-23,1.8072e-23,2.6631e-23,4.0095e-23,6.1653e-23,9.679e-23,1.551e-22,2.5364e-22,4.2318e-22,7.2016e-22,1.2498e-21,2.2112e-21,3.9874e-21,7.3266e-21,1.3713e-20,2.6138e-20,5.0717e-20,1.0015e-19,2.0119e-19,4.1102e-19,8.5365e-19,1.8016e-18,3.8625e-18,8.408e-18,1.8576e-17,4.1636e-17,9.4628e-17,2.1797e-16,5.0864e-16,1.2017e-15,2.8731e-15,6.9474e-15,1.6981e-14,4.1926e-14,1.0451e-13,2.6281e-13,6.6635e-13,1.7022e-12,4.3777e-12,1.1326e-11,2.9455e-11,7.6939e-11,2.0167e-10,5.2999e-10,1.3951e-09,3.6748e-09,9.6758e-09,2.5439e-08,6.671e-08,1.7427e-07,4.5293e-07,1.1696e-06,2.9966e-06,7.6055e-06,1.9092e-05,4.7316e-05,0.000116,0.000278,0.000654,0.00151,0.003402,0.007461,0.015879,0.03267,0.064706,0.122752,0.221725,0.378567,0.605337,0.895457,1.204268,1.433006,1.436415,1.079284,0.348056,-0.53388,-1.111413,-0.947004,-0.053347,0.875347,0.914504,-0.068898,-0.949022,-0.523348,0.667115,0.760364,-0.460781,-0.795576,0.449013,0.711912,-0.612689,-0.454667,0.813029,-0.06596,-0.725488,0.675097,0.040724,-0.676712,0.745711,-0.30665,-0.274979,0.670729,-0.755209,0.581343,-0.277456,-0.038882,0.298171,-0.478042,0.585965,-0.641303,0.66306,-0.663525,0.645814,-0.603547,0.522225,-0.383325,0.173169,0.102089,-0.398081,0.621681,-0.649273,0.393651,0.091678,-0.547969,0.614558,-0.146803,-0.484004,0.582875,0.058152,-0.625531,0.219397,0.56291,-0.291939,-0.564699,0.181886,0.613646,0.128969,-0.506997,-0.526274,-0.012329,0.480366,0.584814,0.325143,-0.068757,-0.391399,-0.557594,-0.582079,-0.522233,-0.435107,-0.360028,-0.318137],"psi_T_abs":[2.0769e+23,2.0498e+23,1.9782e+23,1.8668e+23,1.7226e+23,1.5544e+23,1.3717e+23,1.1838e+23,9.9924e+22,8.2498e+22,6.6625e+22,5.2637e+22,4.0687e+22,3.0774e+22,2.2777e+22,1.65e+22,1.17e+22,8.1227e+21,5.5215e+21,3.6757e+21,2.3969e+21,1.5312e+21,9.5853e+20,5.881e+20,3.5373e+20,2.0862e+20,1.2068e+20,6.8485e+19,3.8139e+19,2.0848e+19,1.119e+19,5.8994e+18,3.0557e+18,1.5556e+18,7.7858e+17,3.8327e+17,1.8564e+17,8.8501e+16,4.1546e+16,1.9213e+16,8756700000000000.0,3935100000000000.0,1744500000000000.0,763230000000000.0,329740000000000.0,140750000000000.0,59387000000000.0,24785000000000.0,10237000000000.0,4187300000000.0,1697200000000.0,682150000000.0,272070000000.0,107750000000.0,42410000000.0,16602000000.0,6468800000.0,2511100000.0,972040000.0,375560000.0,144970000.0,55969000.0,21635000.0,8383500.0,3260500.0,1274300.0,501242.75604,198706.6432,79518.150562,32177.400846,13190.698847,5488.939439,2323.634674,1003.140248,442.842992,200.52581,93.469657,45.039155,22.552676,11.814515,6.532987,3.856931,2.461485,1.712726,1.297458,1.056853,0.909416,0.813193,0.746369,0.697317,0.659596,0.629474,0.60468,0.583773,0.565795,0.550088,0.536184,0.523739,0.512498,0.502263,0.49288,0.484228,0.476207,0.468738,0.461755,0.4552,0.449029,0.443202,0.437684,0.432445,0.427462,0.422711,0.418173,0.413832,0.40967,0.405676,0.401837,0.398141,0.39458,0.391144,0.387826,0.384618,0.381513,0.378505,0.375589,0.37276,0.370013,0.367343,0.364747,0.362221,0.359761,0.357365,0.355029,0.35275,0.350526,0.348355,0.346234,0.344161,0.342134,0.340152,0.338211,0.336312,0.334452,0.332629,0.330843,0.329092,0.327374,0.325689,0.324036,0.322413,0.320819,0.319253,0.317715,0.316204,0.314718,0.313257,0.311821,0.310407,0.309017,0.307648,0.306301,0.304975,0.303669,0.302383,0.301116,0.299867,0.298637],"psi_T_real":[2.0769e+23,2.0498e+23,1.9782e+23,1.8668e+23,1.7226e+23,1.5544e+23,1.3717e+23,1.1838e+23,9.9924e+22,8.2498e+22,6.6625e+22,5.2637e+22,4.0687e+22,3.0774e+22,2.2777e+22,1.65e+22,1.17e+22,8.1227e+21,5.5215e+21,3.6757e+21,2.3969e+21,1.5312e+21,9.5853e+20,5.881e+20,3.5373e+20,2.0862e+20,1.2068e+20,6.8485e+19,3.8139e+19,2.0848e+19,1.119e+19,5.8994e+18,3.0557e+18,1.5556e+18,7.7858e+17,3.8327e+17,1.8564e+17,8.8501e+16,4.1546e+16,1.9213e+16,8756700000000000.0,3935100000000000.0,1744500000000000.0,763230000000000.0,329740000000000.0,140750000000000.0,59387000000000.0,24785000000000.0,10237000000000.0,4187300000000.0,1697200000000.0,682150000000.0,272070000000.0,107750000000.0,42410000000.0,16602000000.0,6468800000.0,2511100000.0,972040000.0,375560000.0,144970000.0,55969000.0,21635000.0,8383500.0,3260500.0,1274300.0,501242.75604,198706.6432,79518.150562,32177.400846,13190.698847,5488.939439,2323.634674,1003.140248,442.842992,200.52581,93.469657,45.039155,22.552674,11.814503,6.532901,3.856405,2.458799,1.701444,1.258932,0.949434,0.661245,0.330688,-0.050106,-0.416137,-0.634435,-0.565358,-0.183408,0.315832,0.565118,0.310892,-0.250425,-0.52252,-0.143475,0.422673,0.351163,-0.28122,-0.411956,0.222706,0.398785,-0.266436,-0.317385,0.375322,0.117912,-0.431091,0.203125,0.237044,-0.41764,0.219487,0.135531,-0.373228,0.375699,-0.19391,-0.049,0.249318,-0.360164,0.384089,-0.348793,0.286085,-0.220868,0.168558,-0.136908,0.128877,-0.144713,0.182478,-0.236915,0.297013,-0.34349,0.348757,-0.283331,0.132189,0.081088,-0.277124,0.338817,-0.187079,-0.113472,0.327587,-0.221122,-0.139026,0.329466,-0.055975,-0.30698,0.144595,0.286517,-0.135064,-0.306648,0.0267,0.3106,0.175778,-0.156866,-0.313192,-0.187649,0.06656,0.258993,0.305576,0.229448,0.097186,-0.033915,-0.134661,-0.199467,-0.234695,-0.24896],"airy_err":9.358134822612385e-10},"flt":{"pert":[{"ell":2,"HH_Re_iS2_over_h2":-11.428571428516593,"FLT_Re_iS2_over_h2":11.428571428516593,"HH_is_stable":1,"FLT_is_unstable":1},{"ell":4,"HH_Re_iS2_over_h2":-22.64150943391102,"FLT_Re_iS2_over_h2":22.64150943391102,"HH_is_stable":1,"FLT_is_unstable":1},{"ell":6,"HH_Re_iS2_over_h2":-33.26732673266187,"FLT_Re_iS2_over_h2":33.26732673266187,"HH_is_stable":1,"FLT_is_unstable":1},{"ell":10,"HH_Re_iS2_over_h2":-53.877551020397384,"FLT_Re_iS2_over_h2":53.877551020397384,"HH_is_stable":1,"FLT_is_unstable":1},{"ell":16,"HH_Re_iS2_over_h2":-84.26822793869428,"FLT_Re_iS2_over_h2":84.26822793869428,"HH_is_stable":1,"FLT_is_unstable":1}],"wick_scan":[{"angle_deg":0.0,"N_imag_H2":1.0,"Re_iS_L":-157.91367041742973,"ell2_Re_iS2":11.428571428516593},{"angle_deg":5.0,"N_imag_H2":0.984807753012208,"Re_iS_L":-157.88074560766128,"ell2_Re_iS2":11.394028037368408},{"angle_deg":10.0,"N_imag_H2":0.9396926207859084,"Re_iS_L":-157.38902807295585,"ell2_Re_iS2":11.293685669151447},{"angle_deg":15.0,"N_imag_H2":0.8660254037844387,"Re_iS_L":-155.2764611490705,"ell2_Re_iS2":11.137768184916188},{"angle_deg":20.0,"N_imag_H2":0.766044443118978,"Re_iS_L":-149.67058955509333,"ell2_Re_iS2":10.944521904254009},{"angle_deg":25.0,"N_imag_H2":0.6427876096865394,"Re_iS_L":-138.1391279333552,"ell2_Re_iS2":10.74188544454318},{"angle_deg":30.0,"N_imag_H2":0.5000000000000001,"Re_iS_L":-118.08276694160483,"ell2_Re_iS2":10.56882135889951},{"angle_deg":35.0,"N_imag_H2":0.3420201433256688,"Re_iS_L":-87.62208560613648,"ell2_Re_iS2":10.473187936560796},{"angle_deg":40.0,"N_imag_H2":0.17364817766693041,"Re_iS_L":-47.03979362918413,"ell2_Re_iS2":10.499553144142725},{"angle_deg":45.0,"N_imag_H2":6.123233995736766e-17,"Re_iS_L":-1.6921491214102598e-14,"ell2_Re_iS2":5.259954890111648e-14},{"angle_deg":50.0,"N_imag_H2":-0.1736481776669303,"Re_iS_L":47.039793629184125,"ell2_Re_iS2":-10.499553144142727},{"angle_deg":55.0,"N_imag_H2":-0.3420201433256687,"Re_iS_L":87.62208560613644,"ell2_Re_iS2":-10.473187936560796},{"angle_deg":60.0,"N_imag_H2":-0.4999999999999998,"Re_iS_L":118.08276694160479,"ell2_Re_iS2":-10.56882135889951},{"angle_deg":65.0,"N_imag_H2":-0.6427876096865394,"Re_iS_L":138.1391279333552,"ell2_Re_iS2":-10.74188544454318},{"angle_deg":70.0,"N_imag_H2":-0.7660444431189779,"Re_iS_L":149.67058955509333,"ell2_Re_iS2":-10.944521904254009},{"angle_deg":75.0,"N_imag_H2":-0.8660254037844387,"Re_iS_L":155.2764611490705,"ell2_Re_iS2":-11.137768184916188},{"angle_deg":80.0,"N_imag_H2":-0.9396926207859083,"Re_iS_L":157.38902807295585,"ell2_Re_iS2":-11.293685669151445},{"angle_deg":85.0,"N_imag_H2":-0.984807753012208,"Re_iS_L":157.88074560766128,"ell2_Re_iS2":-11.394028037368408},{"angle_deg":90.0,"N_imag_H2":-1.0,"Re_iS_L":157.91367041742973,"ell2_Re_iS2":-11.428571428516593}]},"real_data":{"N_star_pivot":55.0,"N_min_flatness_DESI2":58.45387763949107,"real_bk18_ceiling":{"r005_upper_95":0.034892230340149,"H_max_over_MPl_red":1.901554983784077e-05,"R_cap_min_lP":263639.84170921345,"R_cap_min_m":4.261092186702439e-30,"S_dS_min_exponent":218359432594.96094,"K_E_max_over_K_planck":4.967833969958997e-21},"models":[{"model_name":"Starobinsky_R2","label":"Starobinsky $R^2$ / Higgs","n_s":0.9648850934822492,"r_005":0.003549725186246377,"alpha_s":-0.0006211349157800052,"V_star_quarter_GeV":7894667730632357.0,"H_star_GeV":14776344097223.357,"H_star_over_MPl_red":6.067508949417945e-06,"R_cap_lP":826246.2554328694,"R_cap_m":1.3354246613455272e-29,"K_E_m4":7.546293169172588e+116,"K_E_over_K_planck":5.1495967810580753e-23,"log_P_HH_S_dS":2144711503627.8223,"dchi2_SPA_BK18_DESI2":7.570186400481971,"dchi2_Planck18_BK18":0.8692849711427404,"dchi2_P_ACT_LB_BK18":9.005735664608986,"delta_logP_HH_N55_vs_N85":20541468011.22616,"delta_logP_Vol_N55_vs_N85":20541467921.22616,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0},{"model_name":"AlphaAttractor_T_a1","label":"$\\alpha$-Attractor T ($\\alpha=1$)","n_s":0.9637697182668107,"r_005":0.003871376945053596,"alpha_s":-0.0006531737842421265,"V_star_quarter_GeV":8067825196074058.0,"H_star_GeV":15431699278727.016,"H_star_over_MPl_red":6.3366129580047555e-06,"R_cap_lP":791157.1343376719,"R_cap_m":1.2787116930901768e-29,"K_E_m4":8.97678234938737e+116,"K_E_over_K_planck":6.125763796125175e-23,"log_P_HH_S_dS":1966415868252.3235,"dchi2_SPA_BK18_DESI2":9.38699145042359,"dchi2_Planck18_BK18":1.1821737565716361,"dchi2_P_ACT_LB_BK18":11.799678263474004,"delta_logP_HH_N55_vs_N85":19722861830.207634,"delta_logP_Vol_N55_vs_N85":19722861740.207634,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0},{"model_name":"PolyAlphaAttractor_k2","label":"Poly $\\alpha$-Attractor ($k=2, \\mu=0.6$)","n_s":0.9722339346936407,"r_005":0.0021495631825206173,"alpha_s":-0.0005069250557469539,"V_star_quarter_GeV":6963771301058477.0,"H_star_GeV":11496925799659.545,"H_star_over_MPl_red":4.7209038799615266e-06,"R_cap_lP":1061927.2657809032,"R_cap_m":1.716345278365093e-29,"K_E_m4":2.765620611393128e+116,"K_E_over_K_planck":1.8872618222993662e-23,"log_P_HH_S_dS":3542741104678.672,"dchi2_SPA_BK18_DESI2":0.8505332859685285,"dchi2_Planck18_BK18":3.283978507733482,"dchi2_P_ACT_LB_BK18":1.7320798824011057,"delta_logP_HH_N55_vs_N85":23352845710.561256,"delta_logP_Vol_N55_vs_N85":23352845620.561256,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0},{"model_name":"Hilltop_Quartic","label":"Quartic Hilltop ($\\mu = 16 M_{\\rm Pl}$)","n_s":0.9594042022159373,"r_005":0.014832798196097932,"alpha_s":-0.0006308917857386886,"V_star_quarter_GeV":1.1288155829880538e+16,"H_star_GeV":30213279966654.164,"H_star_over_MPl_red":1.2406272172789468e-05,"R_cap_lP":404090.4857993941,"R_cap_m":6.53113277794999e-30,"K_E_m4":1.3190376422640091e+118,"K_E_over_K_planck":9.001123921934692e-22,"log_P_HH_S_dS":512987902044.95233,"dchi2_SPA_BK18_DESI2":20.26580175604447,"dchi2_Planck18_BK18":4.105397012501493,"dchi2_P_ACT_LB_BK18":18.3302487218831,"delta_logP_HH_N55_vs_N85":18243335307.57535,"delta_logP_Vol_N55_vs_N85":18243335217.57535,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0},{"model_name":"SYM0_Arctan2","label":"Cycle 5 Symbolic $\\arctan(\\phi)^2$","n_s":0.9741341149503643,"r_005":0.010730409759358971,"alpha_s":-0.00047963399219247025,"V_star_quarter_GeV":1.0409106829578482e+16,"H_star_GeV":25689708566227.055,"H_star_over_MPl_red":1.054878903793339e-05,"R_cap_lP":475244.74432414526,"R_cap_m":7.68116705609539e-30,"K_E_m4":6.894494021471509e+117,"K_E_over_K_planck":4.70480849657828e-22,"log_P_HH_S_dS":709552473269.1248,"dchi2_SPA_BK18_DESI2":0.31386836172059396,"dchi2_Planck18_BK18":4.004723047300635,"dchi2_P_ACT_LB_BK18":0.09510774146773453,"delta_logP_HH_N55_vs_N85":21421440906.78733,"delta_logP_Vol_N55_vs_N85":21421440816.78733,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0},{"model_name":"Monomial_Phi2","label":"Chaotic $m^2 \\phi^2$ (Ruled out by BK18)","n_s":0.9633752678504695,"r_005":0.14405430278592185,"alpha_s":-0.0006748575087675026,"V_star_quarter_GeV":1.9932375927048724e+16,"H_star_GeV":94332729868703.83,"H_star_over_MPl_red":3.873520262762017e-05,"R_cap_lP":129423.78532150218,"R_cap_m":2.09181843241728e-30,"K_E_m4":1.2534739118497665e+120,"K_E_over_K_planck":8.553716476283648e-20,"log_P_HH_S_dS":52623298659.57924,"dchi2_SPA_BK18_DESI2":104.44887511569902,"dchi2_Planck18_BK18":102.74743304446727,"dchi2_P_ACT_LB_BK18":81.92672409182353,"delta_logP_HH_N55_vs_N85":18907707265.85462,"delta_logP_Vol_N55_vs_N85":18907707175.85462,"bare_HH_prefers_low_N":1,"volume_weighted_rescues_high_N":0}]},"fuzzy_scans":{"Starobinsky_R2":{"label":"Starobinsky $R^2$ / Higgs","phi_ref_55":5.3213,"wall_phi0":1.688,"wall_N":1.35,"phi_R0":[6.2,6.012,5.824,5.636,5.448,5.26,5.072,4.884,4.696,4.508,4.32,4.132,3.944,3.756,3.568,3.38,3.192,3.004,2.816,2.628,2.44,2.252,2.064,1.876,1.688,1.5],"N_tot":[115.35,98.56,84.17,71.83,61.26,52.2,44.44,37.79,32.09,27.22,23.05,19.48,16.43,13.82,11.59,9.69,8.06,6.68,5.5,4.5,3.64,2.92,2.31,1.79,1.35,0.98],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0],"S_E":[-38.949,-39.03,-39.124,-39.235,-39.364,-39.514,-39.689,-39.894,-40.134,-40.413,-40.74,-41.123,-41.57,-42.093,-42.706,-43.425,-44.269,-45.261,-46.43,-47.809,-49.443,-51.39,-53.734,-56.687,-61.522,null],"S_stat":[-38.952,-39.035,-39.131,-39.244,-39.377,-39.532,-39.714,-39.928,-40.179,-40.475,-40.825,-41.238,-41.728,-42.31,-43.004,-43.835,-44.835,-46.045,-47.518,-49.326,-51.568,-54.38,-57.96,-62.598,-68.744,-77.126]},"AlphaAttractor_T_a1":{"label":"$\\alpha$-Attractor T ($\\alpha=1$)","phi_ref_55":6.1005,"wall_phi0":2.2,"wall_N":1.68,"phi_R0":[6.4,6.2,6.0,5.8,5.6,5.4,5.2,5.0,4.8,4.6,4.4,4.2,4.0,3.8,3.6,3.4,3.2,3.0,2.8,2.6,2.4,2.2,2.0,1.8,1.6,1.4],"N_tot":[70.21,59.65,50.67,43.04,36.55,31.03,26.33,22.33,18.93,16.03,13.56,11.46,9.67,8.13,6.83,5.71,4.76,3.94,3.24,2.64,2.12,1.68,1.3,0.97,0.68,0.41],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0],"S_E":[-39.233,-39.379,-39.551,-39.752,-39.99,-40.269,-40.598,-40.985,-41.439,-41.974,-42.603,-43.344,-44.215,-45.24,-46.447,-47.869,-49.544,-51.518,-53.845,-56.589,-59.858,-64.413,null,null,null,null],"S_stat":[-39.244,-39.394,-39.571,-39.781,-40.03,-40.324,-40.674,-41.09,-41.584,-42.175,-42.881,-43.727,-44.746,-45.976,-47.469,-49.291,-51.528,-54.299,-57.761,-62.136,-67.743,-75.048,-84.761,-98.006,-116.649,-143.979]},"PolyAlphaAttractor_k2":{"label":"Poly $\\alpha$-Attractor ($k=2, \\mu=0.6$)","phi_ref_55":3.4767,"wall_phi0":1.2,"wall_N":1.38,"phi_R0":[6.2,6.0,5.8,5.6,5.4,5.2,5.0,4.8,4.6,4.4,4.2,4.0,3.8,3.6,3.4,3.2,3.0,2.8,2.6,2.4,2.2,2.0,1.8,1.6,1.4,1.2],"N_tot":[400.0,400.0,400.0,351.03,304.22,262.28,224.87,191.65,162.28,136.46,113.89,94.27,77.35,62.84,50.52,40.14,31.48,24.34,18.52,13.85,10.15,7.28,5.08,3.44,2.24,1.38],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"S_E":[-38.695,-38.72,-38.746,-38.776,-38.809,-38.846,-38.887,-38.934,-38.987,-39.047,-39.116,-39.195,-39.287,-39.394,-39.519,-39.669,-39.847,-40.063,-40.327,-40.653,-41.06,-41.577,-42.244,-43.125,-44.353,-46.346],"S_stat":[-38.696,-38.72,-38.747,-38.777,-38.81,-38.847,-38.889,-38.936,-38.989,-39.049,-39.119,-39.199,-39.292,-39.402,-39.53,-39.684,-39.87,-40.097,-40.378,-40.733,-41.188,-41.787,-42.596,-43.728,-45.378,-47.921]},"Hilltop_Quartic":{"label":"Quartic Hilltop ($\\mu = 16 M_{\\rm Pl}$)","phi_ref_55":7.0258,"wall_phi0":13.74,"wall_N":1.53,"phi_R0":[5.0,5.38,5.76,6.14,6.52,6.9,7.28,7.66,8.04,8.42,8.8,9.18,9.56,9.94,10.32,10.7,11.08,11.46,11.84,12.22,12.6,12.98,13.36,13.74,14.12,14.5],"N_tot":[134.69,112.53,94.67,80.08,68.02,57.96,49.5,42.32,36.2,30.95,26.42,22.52,19.13,16.18,13.62,11.39,9.45,7.76,6.29,5.03,3.93,3.0,2.2,1.53,0.97,0.48],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0],"S_E":[-37.297,-37.539,-37.839,-38.209,-38.661,-39.207,-39.863,-40.649,-41.585,-42.698,-44.021,-45.593,-47.461,-49.687,-52.348,-55.54,-59.388,-64.052,-69.735,-76.689,-85.208,-95.573,-107.831,-121.919,null,null],"S_stat":[-37.306,-37.551,-37.858,-38.238,-38.702,-39.267,-39.948,-40.768,-41.752,-42.93,-44.341,-46.034,-48.07,-50.53,-53.52,-57.185,-61.722,-67.411,-74.66,-84.081,-96.633,-113.889,-138.59,-175.876,-236.4,-345.454]},"SYM0_Arctan2":{"label":"Cycle 5 Symbolic $\\arctan(\\phi)^2$","phi_ref_55":6.1043,"wall_phi0":1.552,"wall_N":1.13,"phi_R0":[5.6,5.424,5.248,5.072,4.896,4.72,4.544,4.368,4.192,4.016,3.84,3.664,3.488,3.312,3.136,2.96,2.784,2.608,2.432,2.256,2.08,1.904,1.728,1.552,1.376,1.2],"N_tot":[42.47,38.61,34.99,31.62,28.47,25.55,22.84,20.33,18.02,15.9,13.96,12.19,10.58,9.13,7.82,6.64,5.6,4.67,3.85,3.14,2.52,1.98,1.52,1.13,0.8,0.52],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0],"S_E":[-40.224,-40.54,-40.879,-41.245,-41.64,-42.068,-42.532,-43.038,-43.591,-44.197,-44.864,-45.601,-46.418,-47.328,-48.346,-49.491,-50.786,-52.258,-53.945,-55.894,-58.176,-60.909,-64.446,-71.728,null,null],"S_stat":[-40.294,-40.621,-40.972,-41.353,-41.765,-42.214,-42.704,-43.242,-43.834,-44.488,-45.216,-46.029,-46.944,-47.98,-49.162,-50.523,-52.105,-53.964,-56.177,-58.85,-62.135,-66.255,-71.55,-78.56,-88.187,-102.037]},"Monomial_Phi2":{"label":"Chaotic $m^2 \\phi^2$ (Ruled out by BK18)","phi_ref_55":14.7602,"wall_phi0":2.6,"wall_N":1.65,"phi_R0":[17.0,16.4,15.8,15.2,14.6,14.0,13.4,12.8,12.2,11.6,11.0,10.4,9.8,9.2,8.6,8.0,7.4,6.8,6.2,5.6,5.0,4.4,3.8,3.2,2.6,2.0],"N_tot":[72.83,67.81,62.97,58.3,53.82,49.52,45.39,41.45,37.68,34.09,30.69,27.46,24.41,21.54,18.84,16.33,13.99,11.84,9.85,8.05,6.42,4.97,3.69,2.58,1.65,0.86],"ok":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0],"S_E":[-29.384,-31.543,-33.948,-36.637,-39.656,-43.063,-46.924,-51.323,-56.366,-62.182,-68.934,-76.834,-86.15,-97.236,-110.557,-126.739,-146.63,-171.394,-202.653,-242.66,-294.505,-362.126,-449.221,-553.619,-658.508,null],"S_stat":[-29.761,-31.978,-34.453,-37.227,-40.349,-43.882,-47.9,-52.495,-57.786,-63.918,-71.081,-79.52,-89.555,-101.617,-116.291,-134.388,-157.065,-186.005,-223.748,-274.262,-344.034,-444.259,-595.627,-839.927,-1272.316,-2150.214]}}};
+
+    let activeMode = "HH_Smooth";
+    let bk18Real = true;
+    let activePot = "Starobinsky_R2";
+    let walkVal = 180; // 0..1000 (0..500 Euclidean, 500 Equator, 500..1000 Lorentzian)
+    let alphaTip = 1.00;
+    let wickAngleDeg = 90;
+    let playing = false, animId = null, animPhase = 0;
+
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (v, fb) => cs.getPropertyValue(v).trim() || fb;
+      return {
+        bg: get("--background", "#0e1116"),
+        card: get("--card", "#161b22"),
+        fg: get("--foreground", "#eef1f4"),
+        muted: get("--muted-foreground", "#9aa4b2"),
+        border: get("--border", "rgba(255,255,255,0.14)"),
+        primary: get("--primary", "#d99b38"),
+        c1: get("--chart-1", "#38bdf8"),
+        c2: get("--chart-2", "#f59e0b"),
+        c3: get("--chart-3", "#34d399"),
+        c4: get("--chart-4", "#a78bfa"),
+        warn: get("--warning", "#f59e0b"),
+        err: get("--error", "#ef4444"),
+        ok: get("--success", "#10b981"),
+      };
+    }
+
+    function fmtSci(val, unit = "") {
+      if (val === 0) return "0" + (unit ? " " + unit : "");
+      const av = Math.abs(val);
+      if (av >= 0.01 && av < 10000) return val.toPrecision(3) + (unit ? " " + unit : "");
+      const exp = Math.floor(Math.log10(av));
+      const mant = (val / Math.pow(10, exp)).toFixed(2);
+      return `${mant}×10^${exp}${unit ? " " + unit : ""}`;
+    }
+
+    function interp1(xs, ys, x) {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+      let lo = 0, hi = xs.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (xs[mid] <= x) lo = mid; else hi = mid;
+      }
+      const w = (x - xs[lo]) / Math.max(xs[hi] - xs[lo], 1e-12);
+      return ys[lo] + w * (ys[hi] - ys[lo]);
+    }
+
+    function getWalkState() {
+      const f = walkVal / 1000.0;
+      const isEuc = f <= 0.5;
+      const H_sim = NB_DATA.geom.H;
+      const rEq = NB_DATA.geom.R_eq;
+      if (isEuc) {
+        const s = f / 0.5; // 0 = South Pole, 1 = Equator
+        const theta = s * (Math.PI / 2);
+        // If alphaTip < 1, cone deforms bottom cap toward sharp tip!
+        const aSmooth = Math.sin(theta);
+        const aCone = s;
+        const aNorm = alphaTip * aSmooth + (1 - alphaTip) * aCone;
+        const zNorm = -Math.cos(theta) * alphaTip + (s - 1.0) * (1 - alphaTip);
+        return { f, isEuc: true, s, aNorm, zNorm, theta };
+      } else {
+        const s = (f - 0.5) / 0.5; // 0 = Equator, 1 = end of Lorentzian flare
+        const ht = s * 1.45;
+        const aNorm = Math.cosh(ht);
+        const zNorm = Math.sinh(ht);
+        return { f, isEuc: false, s, aNorm, zNorm, ht };
+      }
+    }
+
+    function drawGeomLab(ws) {
+      const canvas = document.getElementById("geomCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.44;
+      const baseY = H * 0.56;
+      const scaleR = 54.0;
+      const scaleZ = 56.0;
+      const tiltY = 0.25; // 3D ellipse perspective tilt
+
+      // Project (r_norm, z_norm, phi) -> (px, py)
+      const proj = (r, z, phi) => {
+        const x3 = r * Math.cos(phi);
+        const y3 = r * Math.sin(phi);
+        return [cx + x3 * scaleR, baseY - z * scaleZ + y3 * scaleR * tiltY];
+      };
+
+      // Draw subtle classical sharp radiation cone if Cone_Overlay or alphaTip < 0.99
+      if (activeMode === "Cone_Overlay" || alphaTip < 0.99) {
+        ctx.save();
+        ctx.strokeStyle = tc.err;
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2.0;
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 50; i++) {
+            const u = (i / 50) * 2.25;
+            const rC = Math.sqrt(u) * 1.35;
+            const zC = -1.0 + u * 1.15;
+            const [px, py] = [cx + sgn * rC * scaleR, baseY - zC * scaleZ];
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Build Euclidean profile (u=0..1) and Lorentzian profile (u=0..1)
+      const eucRings = 10, lorRings = 9;
+      // Draw background shaded silhouettes first
+      ctx.save();
+      ctx.fillStyle = alphaTip < 0.99 ? "rgba(239,68,68,0.12)" : "rgba(56,189,248,0.14)";
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const s = i / 40, th = s * Math.PI / 2;
+        const r = alphaTip * Math.sin(th) + (1 - alphaTip) * s;
+        const z = -Math.cos(th) * alphaTip + (s - 1) * (1 - alphaTip);
+        ctx.lineTo(cx + r * scaleR, baseY - z * scaleZ);
+      }
+      for (let i = 40; i >= 0; i--) {
+        const s = i / 40, th = s * Math.PI / 2;
+        const r = alphaTip * Math.sin(th) + (1 - alphaTip) * s;
+        const z = -Math.cos(th) * alphaTip + (s - 1) * (1 - alphaTip);
+        ctx.lineTo(cx - r * scaleR, baseY - z * scaleZ);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(245,158,11,0.10)";
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const ht = (i / 40) * 1.45;
+        ctx.lineTo(cx + Math.cosh(ht) * scaleR, baseY - Math.sinh(ht) * scaleZ);
+      }
+      for (let i = 40; i >= 0; i--) {
+        const ht = (i / 40) * 1.45;
+        ctx.lineTo(cx - Math.cosh(ht) * scaleR, baseY - Math.sinh(ht) * scaleZ);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Draw 3D latitude rings on Euclidean cap
+      const drawRing = (r, z, color, lw = 1.1, dash = []) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        for (let j = 0; j <= 64; j++) {
+          const phi = (j / 64) * Math.PI * 2;
+          const [px, py] = proj(r, z, phi);
+          if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      for (let i = 1; i < eucRings; i++) {
+        const s = i / eucRings, th = s * Math.PI / 2;
+        const r = alphaTip * Math.sin(th) + (1 - alphaTip) * s;
+        const z = -Math.cos(th) * alphaTip + (s - 1) * (1 - alphaTip);
+        drawRing(r, z, alphaTip < 0.99 ? "rgba(245,158,11,0.35)" : "rgba(56,189,248,0.42)", 1.1);
+      }
+      // Equator gold seam!
+      drawRing(1.0, 0.0, tc.primary, 2.5, [6, 3]);
+
+      // Lorentzian rings
+      for (let i = 1; i <= lorRings; i++) {
+        const ht = (i / lorRings) * 1.45;
+        drawRing(Math.cosh(ht), Math.sinh(ht), "rgba(245,158,11,0.38)", 1.1);
+      }
+
+      // Outer wireframe silhouette outlines
+      ctx.strokeStyle = alphaTip < 0.99 ? tc.err : tc.c1;
+      ctx.lineWidth = 2.6;
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const s = i / 40, th = s * Math.PI / 2;
+          const r = alphaTip * Math.sin(th) + (1 - alphaTip) * s;
+          const z = -Math.cos(th) * alphaTip + (s - 1) * (1 - alphaTip);
+          const px = cx + sgn * r * scaleR, py = baseY - z * scaleZ;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = tc.c2;
+      ctx.lineWidth = 2.6;
+      for (const sgn of [-1, 1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const ht = (i / 40) * 1.45;
+          const px = cx + sgn * Math.cosh(ht) * scaleR, py = baseY - Math.sinh(ht) * scaleZ;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // South Pole marker & Current Walker Ring!
+      const [spX, spY] = proj(0, -1.0, 0);
+      ctx.fillStyle = alphaTip < 0.99 ? tc.err : tc.c1;
+      ctx.beginPath(); ctx.arc(spX, spY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(alphaTip < 0.99 ? `SHARP CONE TIP (K → ∞!)` : "South Pole (τ = 0, Smooth!)", spX, spY + 20);
+
+      // Highlight current time slice ring and moving Explorer dot!
+      drawRing(ws.aNorm, ws.zNorm, tc.fg, 2.4);
+      const exPhi = 0.4 + animPhase * 0.05;
+      const [exX, exY] = proj(ws.aNorm, ws.zNorm, exPhi);
+      ctx.fillStyle = tc.primary;
+      ctx.beginPath(); ctx.arc(exX, exY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // Right-hand Curvature Meter Bar
+      const mx = W * 0.80, mw = W * 0.16;
+      ctx.fillStyle = tc.card;
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      ctx.fillRect(mx, 18, mw, H - 36);
+      ctx.strokeRect(mx, 18, mw, H - 36);
+      ctx.fillStyle = tc.fg;
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("Tip K", mx + mw * 0.5, 38);
+
+      const barH = 195, barY = 54;
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(mx + mw * 0.5 - 11, barY, 22, barH);
+      const kFrac = alphaTip >= 0.99 ? 0.12 : Math.min(1.0, 0.25 + (1.0 - alphaTip) * 1.25);
+      ctx.fillStyle = alphaTip >= 0.99 ? tc.c1 : tc.err;
+      ctx.fillRect(mx + mw * 0.5 - 11, barY + barH * (1 - kFrac), 22, barH * kFrac);
+      ctx.fillStyle = alphaTip >= 0.99 ? tc.ok : tc.err;
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(alphaTip >= 0.99 ? "24 H⁴" : "∞ !", mx + mw * 0.5, H - 46);
+      ctx.fillStyle = tc.muted;
+      ctx.font = "12px sans-serif";
+      ctx.fillText(alphaTip >= 0.99 ? "Finite" : "Singular!", mx + mw * 0.5, H - 28);
+
+      const tipTag = document.getElementById("tipTag");
+      if (alphaTip >= 0.995) {
+        tipTag.textContent = "α = 1.00 (Smooth)";
+        tipTag.style.color = tc.ok;
+      } else {
+        tipTag.textContent = `α = ${alphaTip.toFixed(2)} (K → ∞)`;
+        tipTag.style.color = tc.err;
+      }
+    }
+
+    function drawWdwLab(ws) {
+      const canvas = document.getElementById("wdwCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top 58% = Wheeler-DeWitt wavefunction Psi(a); Bottom 38% = FLT vs HH Ripple Stability!
+      const padL = 52, padR = 20, padT = 22;
+      const topH = H * 0.50;
+      const botTop = H * 0.64, botH = H * 0.28;
+      const plotW = W - padL - padR;
+
+      const xOfA = (ar) => padL + (ar / 1.95) * plotW;
+      const yOfPsi = (psi) => padT + (1 - (psi + 1.55) / 3.10) * topH;
+
+      // Shaded Euclidean barrier region (a/a_eq < 1.0)
+      ctx.fillStyle = "rgba(56,189,248,0.10)";
+      ctx.fillRect(padL, padT, xOfA(1.0) - padL, topH);
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(padL, padT, plotW, topH);
+
+      // Horizon turning point line a = 1/H
+      ctx.strokeStyle = tc.primary;
+      ctx.setLineDash([5, 3]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xOfA(1.0), padT); ctx.lineTo(xOfA(1.0), padT + topH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Zero axis
+      ctx.strokeStyle = tc.border;
+      ctx.beginPath(); ctx.moveTo(padL, yOfPsi(0)); ctx.lineTo(padL + plotW, yOfPsi(0)); ctx.stroke();
+
+      // Plot Psi_HH and optionally Psi_T
+      const wdw = NB_DATA.wdw;
+      const plotWave = (arr, color, lw, dash = []) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        for (let i = 0; i < wdw.a_over_aeq.length; i++) {
+          const x = xOfA(wdw.a_over_aeq[i]);
+          const y = Math.max(padT, Math.min(padT + topH, yOfPsi(arr[i])));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (activeMode === "Vilenkin") {
+        plotWave(wdw.psi_T_real, tc.err, 2.2);
+        plotWave(wdw.psi_HH, tc.c1, 1.5, [4, 3]);
+      } else {
+        plotWave(wdw.psi_T_real, "rgba(239,68,68,0.55)", 1.4, [4, 3]);
+        plotWave(wdw.psi_HH, tc.c1, 2.4);
+      }
+
+      // Current position marker
+      const curX = xOfA(Math.min(1.94, ws.aNorm));
+      ctx.strokeStyle = tc.primary;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, padT + topH); ctx.stroke();
+
+      ctx.fillStyle = tc.c1;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Euclidean Tunneling (a < 1/H)", padL + 8, padT + 16);
+      ctx.fillStyle = tc.c2;
+      ctx.textAlign = "right";
+      ctx.fillText("Classical Oscillations (a > 1/H)", padL + plotW - 8, padT + 16);
+
+      // Bottom Panel: Interactive Wick-Angle Ripple Stability (HH Stable vs FLT Runaway!)
+      ctx.strokeStyle = tc.border;
+      ctx.strokeRect(padL, botTop, plotW, botH);
+      const scan = NB_DATA.flt.wick_scan;
+      const curPt = scan.reduce((best, p) => Math.abs(p.angle_deg - wickAngleDeg) < Math.abs(best.angle_deg - wickAngleDeg) ? p : best, scan[0]);
+      const isStable = curPt.ell2_Re_iS2 < 0;
+
+      ctx.fillStyle = isStable ? "rgba(16,185,129,0.10)" : "rgba(239,68,68,0.14)";
+      ctx.fillRect(padL, botTop, plotW, botH);
+
+      // Draw animated cosmic fluctuation wave damped or blowing up!
+      const midBotY = botTop + botH * 0.56;
+      ctx.strokeStyle = isStable ? tc.ok : tc.err;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      const amp = isStable ? 8.0 : 32.0;
+      for (let i = 0; i <= 120; i++) {
+        const u = i / 120;
+        const x = padL + u * plotW;
+        const env = isStable ? 0.35 + 0.65 * Math.exp(-3.0 * Math.pow(u - 0.5, 2)) : 0.3 + 0.9 * Math.abs(Math.sin(u * 10));
+        const y = midBotY + Math.sin(u * 26 + animPhase * 0.12) * amp * env;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = isStable ? tc.ok : tc.err;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(
+        isStable
+          ? `Wick θ=${wickAngleDeg}°: Re(iS₂) = ${curPt.ell2_Re_iS2.toFixed(1)} < 0 → SMOOTH UNIVERSE (Gaussian Damped!)`
+          : `Wick θ=${wickAngleDeg}°: Re(iS₂) = +${curPt.ell2_Re_iS2.toFixed(1)} > 0 → FLT WRINKLE RUNAWAY!`,
+        padL + 8, botTop + 16
+      );
+      ctx.fillStyle = tc.muted;
+      ctx.font = "12px sans-serif";
+      ctx.fillText("Perturbation Ripple Test (ℓ = 2..16)", padL + 8, botTop + botH - 8);
+    }
+
+    function drawRealLab() {
+      const canvas = document.getElementById("realCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const sc = NB_DATA.fuzzy_scans[activePot];
+      const modInfo = NB_DATA.real_data.models.find(m => m.model_name === activePot);
+      const padL = 72, padR = 32, padT = 26, padB = 38;
+      const plotW = W * 0.56 - padL;
+      const plotH = H - padT - padB;
+
+      // Left half: Plot Classicality Wall & Normalized HH exponent -Re(S_E) vs log10(N_tot)
+      const okIdx = sc.ok.map((v, i) => v ? i : -1).filter(i => i >= 0 && sc.N_tot[i] > 0.5);
+      const nVals = okIdx.map(i => sc.N_tot[i]);
+      const seVals = okIdx.map(i => -sc.S_E[i]);
+      const seMin = Math.min(...seVals) * 0.90;
+      const seMax = Math.max(...seVals) * 1.08;
+      const xOfN = (n) => padL + (Math.log10(Math.max(1, n)) / Math.log10(200)) * plotW;
+      const yOfS = (s) => padT + (1 - (s - seMin) / Math.max(seMax - seMin, 1)) * plotH;
+
+      ctx.strokeStyle = tc.border;
+      ctx.strokeRect(padL, padT, plotW, plotH);
+
+      for (const nt of [1, 3, 10, 30, 58.5, 100]) {
+        const x = xOfN(nt);
+        ctx.strokeStyle = nt === 58.5 ? tc.warn : tc.border;
+        ctx.setLineDash(nt === 58.5 ? [5, 3] : []);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = nt === 58.5 ? tc.warn : tc.muted;
+        ctx.font = "12px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(nt === 58.5 ? "N=58.5" : `${nt}`, x, H - 12);
+      }
+
+      // Draw fuzzy instanton curve
+      ctx.strokeStyle = tc.c1;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i < nVals.length; i++) {
+        const x = xOfN(nVals[i]), y = yOfS(seVals[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        ctx.fillStyle = tc.c1;
+      }
+      ctx.stroke();
+      for (let i = 0; i < nVals.length; i++) {
+        ctx.fillStyle = i === nVals.length - 1 ? tc.err : tc.c1;
+        ctx.beginPath(); ctx.arc(xOfN(nVals[i]), yOfS(seVals[i]), i === nVals.length - 1 ? 5.5 : 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      if (nVals.length > 0) {
+        const lx = xOfN(nVals[nVals.length - 1]), ly = yOfS(seVals[nVals.length - 1]);
+        ctx.fillStyle = tc.err;
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`Classicality Wall (N=${sc.wall_N})`, lx + 8, Math.max(padT + 18, ly - 6));
+      }
+      ctx.fillStyle = tc.warn;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("DESI2 Flatness Wall (N ≥ 58.5)", xOfN(58.5) - 6, padT + 16);
+      ctx.fillStyle = tc.fg;
+      ctx.textAlign = "center";
+      ctx.fillText("Total Classical Inflation E-Folds (N_tot)", padL + plotW * 0.5, H - 24);
+
+      // Right half: Live Real-Telescope Scorecard Panel
+      const rx = W * 0.60, rw = W * 0.37;
+      ctx.fillStyle = tc.card;
+      ctx.strokeStyle = tc.border;
+      ctx.fillRect(rx, padT, rw, plotH);
+      ctx.strokeRect(rx, padT, rw, plotH);
+
+      ctx.fillStyle = tc.primary;
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`Real Data Verdict: ${activePot}`, rx + 14, padT + 24);
+
+      const rows = [
+        [`CMB Tilt n_s / Tensor r:`, `${modInfo.n_s.toFixed(4)} / ${modInfo.r_005.toFixed(4)}`, modInfo.r_005 < 0.035 ? tc.ok : tc.err],
+        [`SPA+BK18+DESI2 Δχ²:`, `${modInfo.dchi2_SPA_BK18_DESI2.toFixed(2)} ${modInfo.dchi2_SPA_BK18_DESI2 < 6 ? "(PASS!)" : modInfo.dchi2_SPA_BK18_DESI2 > 30 ? "(RULED OUT!)" : "(Tension)"}`, modInfo.dchi2_SPA_BK18_DESI2 < 6 ? tc.ok : (modInfo.dchi2_SPA_BK18_DESI2 > 30 ? tc.err : tc.warn)],
+        [`South-Pole Cap R_cap:`, `${fmtSci(modInfo.R_cap_lP)} ℓ_P (Safe!)`, tc.c1],
+        [`Entropy S_dS = ln P_HH:`, `${fmtSci(modInfo.log_P_HH_S_dS)}`, tc.c4],
+        [`Empty Pull (N=55 vs 85):`, `+${fmtSci(modInfo.delta_logP_HH_N55_vs_N85)} (Beats +90 Vol!)`, tc.err],
+        [`Classicality Wall:`, `φ₀ = ${sc.wall_phi0} (N_min = ${sc.wall_N})`, tc.fg],
+      ];
+      rows.forEach(([k, v, c], idx) => {
+        const yy = padT + 52 + idx * 25;
+        ctx.fillStyle = tc.muted;
+        ctx.font = "12px sans-serif";
+        ctx.fillText(k, rx + 14, yy);
+        ctx.fillStyle = c;
+        ctx.font = "bold 12px monospace";
+        ctx.fillText(v, rx + 178, yy);
+      });
+    }
+
+    function updateAll() {
+      const tc = themeColors();
+      const ws = getWalkState();
+      const modInfo = NB_DATA.real_data.models.find(m => m.model_name === activePot);
+      const scan = NB_DATA.flt.wick_scan;
+      const curPt = scan.reduce((best, p) => Math.abs(p.angle_deg - wickAngleDeg) < Math.abs(best.angle_deg - wickAngleDeg) ? p : best, scan[0]);
+      const isStable = curPt.ell2_Re_iS2 < 0;
+
+      // Update top label & cards
+      let stageTxt = "";
+      if (ws.f < 0.03) stageTxt = "South Pole (τ = 0, Smooth Cap Bottom!)";
+      else if (ws.f < 0.48) stageTxt = `Euclidean Cap (Imaginary Time τ/τ_eq = ${ws.s.toFixed(2)})`;
+      else if (ws.f <= 0.52) stageTxt = "Equator Seam (t = 0, Da/dt = Da/dτ = 0!)";
+      else stageTxt = `Lorentzian Inflation Flare (H t = ${ws.ht.toFixed(2)})`;
+      document.getElementById("walkLabel").textContent = stageTxt;
+
+      document.getElementById("statRadius").textContent = `${ws.aNorm.toFixed(2)} ×`;
+      document.getElementById("statRadiusSub").textContent = ws.isEuc ? "R < R_equator" : "Expanding!";
+
+      if (activeMode === "FLT_Lorentz") {
+        document.getElementById("statSig").textContent = "Real Lapse (-+++)";
+        document.getElementById("statSigSub").textContent = "FLT contour (+i)";
+      } else {
+        document.getElementById("statSig").textContent = ws.isEuc ? "4D Space (++++)" : "Spacetime (-+++)";
+        document.getElementById("statSigSub").textContent = ws.isEuc ? "Imaginary time τ" : "Real time t > 0";
+      }
+
+      document.getElementById("statCurv").textContent = alphaTip >= 0.995 ? "Finite 24H⁴" : "∞ BLOW-UP!";
+      document.getElementById("statCurvSub").textContent = alphaTip >= 0.995 ? "Zero singularity" : `K ∝ τ⁻⁴ at α=${alphaTip.toFixed(2)}`;
+
+      const sdsVal = bk18Real ? modInfo.log_P_HH_S_dS : NB_DATA.geom.S_dS;
+      const probSign = activeMode === "Vilenkin" ? "-" : "+";
+      document.getElementById("statProb").textContent = `${probSign}${fmtSci(sdsVal)}`;
+      document.getElementById("statProbSub").textContent = activeMode === "Vilenkin" ? "Tunneling (High V)" : "HH (Low V / Empty!)";
+
+      document.getElementById("statPert").textContent = isStable ? "Damped (−)" : "RUNAWAY (+)";
+      document.getElementById("statPertSub").textContent = isStable ? `Re(iS₂) = ${curPt.ell2_Re_iS2.toFixed(1)}` : `Re(iS₂) = +${curPt.ell2_Re_iS2.toFixed(1)}!`;
+
+      document.getElementById("statCap").textContent = bk18Real ? `${fmtSci(modInfo.R_cap_lP)} ℓ_P` : "5.01 ℓ_P";
+      document.getElementById("statCapSub").textContent = bk18Real ? "Safe from Planck foam" : "High-H toy scale";
+
+      const badge = document.getElementById("statusBadge");
+      const nEl = document.getElementById("narratorText");
+      const aEl = document.getElementById("alertBanner");
+      aEl.className = "hidden";
+
+      if (!isStable || activeMode === "FLT_Lorentz") {
+        badge.textContent = "FLT WRINKLE RUNAWAY!";
+        badge.style.color = tc.err;
+        nEl.innerHTML = `<strong>Red-Team Trap (Feldbrugge&ndash;Lehners&ndash;Turok 2017):</strong> When you force the path integral onto pure real Lorentzian lapse (Wick &theta;<sub>W</sub> = ${wickAngleDeg}&deg;), perturbations pick up a <strong>+${curPt.ell2_Re_iS2.toFixed(1)}</strong> inverse-Gaussian sign&mdash;meaning violent crumpled ripples are favored over smooth space! Hawking&rsquo;s Euclidean contour (&theta;<sub>W</sub> = 90&deg;) flips it to <strong>&minus;11.4</strong> (smooth universe!).`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--error)] text-[var(--error)]";
+        aEl.textContent = "SKEPTIC ALERT: Pure causal Lorentzian gravity cannot easily select the smooth Hartle-Hawking saddle without changing the integration contour or momentum BCs!";
+      } else if (alphaTip < 0.995) {
+        badge.textContent = "CONICAL SINGULARITY!";
+        badge.style.color = tc.err;
+        nEl.innerHTML = `<strong>Why Rounding Needs Exact &alpha; = 1.00:</strong> At &alpha; = ${alphaTip.toFixed(2)}, the bottom has a sharp conical pinch (<em>da/d&tau;</em> &ne; 1). Our 4D Riemann check proves curvature explodes as <strong><em>K</em> &prop; (1 &minus; &alpha;&sup2;)&sup2;/&tau;⁴ &rarr; &infin;</strong>! Only at &alpha; = 1.00 does the universe smooth into Earth&rsquo;s rounded South Pole.`;
+      } else if (ws.isEuc && ws.s < 0.08) {
+        badge.textContent = "SOUTH POLE (NO EDGE)";
+        badge.style.color = tc.c1;
+        nEl.innerHTML = `<strong>No &ldquo;Before&rdquo; &mdash; Just Like the South Pole:</strong> Near &tau; = 0, time has rotated 90&deg; into an ordinary fourth dimension of space (++++)! Asking &ldquo;what happened before &tau; = 0?&rdquo; is identical to asking &ldquo;what lies 1 mile south of Earth&rsquo;s South Pole?&rdquo; There is no edge, no wall, and finite curvature <em>K</em> = 24<em>H</em>⁴!`;
+      } else if (Math.abs(ws.f - 0.5) <= 0.03) {
+        badge.textContent = "EQUATOR SEAM (t = 0)";
+        badge.style.color = tc.primary;
+        nEl.innerHTML = `<strong>The Smooth Equator Handshake (Israel&ndash;Darmois Junction):</strong> At &tau; = &pi;/(2<em>H</em>), the universe reaches radius <em>a</em> = 1/<em>H</em> and momentarily stops changing (<em>da/d&tau;</em> = 0). That zero-slope pause lets Euclidean 4D space stitch seamlessly onto real-time Lorentzian inflation with zero kink!`;
+      } else if (ws.isEuc) {
+        badge.textContent = "EUCLIDEAN CAP (++++)";
+        badge.style.color = tc.c1;
+        nEl.innerHTML = `<strong>Inside the Quantum Tunneling Barrier:</strong> Classically, a closed universe smaller than 1/<em>H</em> cannot exist. In quantum mechanics, the Wheeler&ndash;DeWitt wavefunction &Psi;<sub>HH</sub>(<em>a</em>) smoothly tunnels through this rounded 4-sphere cap, amplifying by <strong>10<sup>23.9</sup></strong> (at <em>H</em>=0.85) or <strong>exp(+2.2&times;10¹¹)</strong> at real telescope scales!`;
+      } else {
+        badge.textContent = "LORENTZIAN INFLATION (-+++)";
+        badge.style.color = tc.ok;
+        nEl.innerHTML = `<strong>Birth of Classical Real Time:</strong> Beyond the Equator, space stretches exponentially as <em>a</em>(<em>t</em>) = <em>H</em>⁻¹ cosh(<em>Ht</em>) and the complex fuzzy instanton sheds its imaginary part (Im(&phi;) &rarr; 0)! Yet remember the Empty-Universe trap: Bare Hartle&ndash;Hawking pulls toward <em>N</em> &rarr; 0 by <strong>+${fmtSci(modInfo.delta_logP_HH_N55_vs_N85)}</strong> over +90 volume growth unless eternal inflation reaches <em>N</em> ~ 10⁶!`;
+      }
+
+      drawGeomLab(ws);
+      drawWdwLab(ws);
+      drawRealLab();
+    }
+
+    document.getElementById("walkSlider").addEventListener("input", (e) => {
+      if (playing) togglePlay();
+      walkVal = parseInt(e.target.value, 10);
+      updateAll();
+    });
+    document.getElementById("modeSelect").addEventListener("change", (e) => {
+      activeMode = e.target.value;
+      if (activeMode === "FLT_Lorentz") {
+        wickAngleDeg = 0;
+        document.getElementById("wickSlider").value = 0;
+        document.getElementById("wickVal").textContent = "0° (FLT Lorentzian)";
+      } else if (wickAngleDeg === 0) {
+        wickAngleDeg = 90;
+        document.getElementById("wickSlider").value = 90;
+        document.getElementById("wickVal").textContent = "90° (HH Euclidean)";
+      }
+      updateAll();
+    });
+    document.getElementById("toggleBK18").addEventListener("change", (e) => {
+      bk18Real = e.target.checked;
+      updateAll();
+    });
+    document.getElementById("potSelect").addEventListener("change", (e) => {
+      activePot = e.target.value;
+      updateAll();
+    });
+    document.getElementById("alphaSlider").addEventListener("input", (e) => {
+      alphaTip = parseInt(e.target.value, 10) / 100.0;
+      document.getElementById("alphaVal").textContent = alphaTip >= 0.995 ? "1.00 (S⁴ Bowl)" : `${alphaTip.toFixed(2)} (Sharp Cone)`;
+      updateAll();
+    });
+    document.getElementById("wickSlider").addEventListener("input", (e) => {
+      wickAngleDeg = parseInt(e.target.value, 10);
+      document.getElementById("wickVal").textContent = wickAngleDeg >= 80 ? `${wickAngleDeg}° (HH Euclidean)` : (wickAngleDeg <= 15 ? `${wickAngleDeg}° (FLT Lorentzian)` : `${wickAngleDeg}° (Complex Contour)`);
+      updateAll();
+    });
+
+    document.querySelectorAll(".jump-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (playing) togglePlay();
+        walkVal = parseInt(btn.dataset.val, 10);
+        document.getElementById("walkSlider").value = walkVal;
+        updateAll();
+      });
+    });
+
+    document.getElementById("btnResetPole").addEventListener("click", () => {
+      if (playing) togglePlay();
+      walkVal = 0;
+      document.getElementById("walkSlider").value = 0;
+      updateAll();
+    });
+
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById("btnPlay");
+      btn.innerHTML = playing ? "&#10074;&#10074; Pause Walk" : "&#9654; Walk From South Pole";
+      if (playing) {
+        if (walkVal >= 990) walkVal = 0;
+        const step = () => {
+          if (!playing) return;
+          animPhase += 1;
+          walkVal += 4;
+          if (walkVal >= 1000) {
+            walkVal = 1000;
+            document.getElementById("walkSlider").value = 1000;
+            updateAll();
+            togglePlay();
+            return;
+          }
+          document.getElementById("walkSlider").value = walkVal;
+          updateAll();
+          animId = requestAnimationFrame(step);
+        };
+        animId = requestAnimationFrame(step);
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+      }
+    }
+    document.getElementById("btnPlay").addEventListener("click", togglePlay);
+    document.getElementById("btnThemeStandalone")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : "light");
+      updateAll();
+    });
+    window.addEventListener("themechange", updateAll);
+    updateAll();
+  </script>
+</body>
+</html>
