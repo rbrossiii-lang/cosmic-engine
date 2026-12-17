@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 3 Simulator — Time Without a Beginning (Hawking's No-Boundary)</title>
+  <style>
+    :root {
+      --background: #0e1116; --card: #161b22; --foreground: #eef1f4;
+      --muted-foreground: #9aa4b2; --border: rgba(255,255,255,0.12);
+      --primary: #d99b38; --primary-foreground: #0e1116;
+      --secondary: #222a35; --secondary-foreground: #eef1f4;
+      --chart-1: #60a5fa; --chart-2: #f59e0b; --chart-3: #34d399; --chart-4: #a78bfa;
+      --warning: #f59e0b; --error: #ef4444; --success: #10b981;
+    }
+    [data-theme='light'] {
+      --background: #f6f4ef; --card: #ffffff; --foreground: #181a1f;
+      --muted-foreground: #535b66; --border: rgba(20,24,31,0.14);
+      --primary: #b07219; --primary-foreground: #ffffff;
+      --secondary: #e7e2d8; --secondary-foreground: #181a1f;
+      --chart-1: #2563eb; --chart-2: #d97706; --chart-3: #059669; --chart-4: #7c3aed;
+      --warning: #d97706; --error: #dc2626; --success: #059669;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--background); color: var(--foreground); padding: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .m-0 { margin: 0; } .max-w-6xl { max-width: 72rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 1rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .flex-wrap { flex-wrap: wrap; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; }
+    .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0,1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (min-width: 640px) { .sm\:p-5 { padding: 1.25rem; } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .sm\:text-2xl { font-size: 1.5rem; } .sm\:text-base { font-size: 1rem; } .sm\:text-sm { font-size: 0.875rem; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0,1fr)); } .lg\:col-span-7 { grid-column: span 7 / span 7; } .lg\:col-span-5 { grid-column: span 5 / span 5; } .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .hidden { display: none !important; } .block { display: block; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; } .h-auto { height: auto; } .select-none { user-select: none; }
+    .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-3 { padding-bottom: 0.75rem; } .pt-1 { padding-top: 0.25rem; } .pt-2 { padding-top: 0.5rem; } .mt-0\.5 { margin-top: 0.125rem; }
+    .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; }
+    .border { border: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); } .border-t { border-top: 1px solid var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--primary\)\] { background: var(--primary); } .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--chart-1\)\] { color: var(--chart-1); } .text-\[var\(--success\)\] { color: var(--success); }
+    .border-\[var\(--border\)\] { border-color: var(--border); } .border-\[var\(--error\)\] { border-color: var(--error); } .border-\[var\(--warning\)\] { border-color: var(--warning); } .border-\[var\(--chart-1\)\] { border-color: var(--chart-1); }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-base { font-size: 1rem; } .text-xl { font-size: 1.25rem; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; } .tracking-wider { letter-spacing: 0.05em; } .leading-relaxed { line-height: 1.625; }
+    .overflow-hidden { overflow: hidden; } .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; } .transition { transition: all 0.15s ease; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    input[type='range'], input[type='checkbox'] { accent-color: var(--primary); } select { color: var(--foreground); background: var(--background); }
+    button:hover { opacity: 0.92; }
+    .nav-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; }
+    .nav-link { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .pill-active { background: var(--primary) !important; color: var(--primary-foreground) !important; border-color: var(--primary) !important; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-6xl mx-auto nav-bar-top">
+    <a class="nav-link" href="../index.html">&larr; Back to Cosmic Origins App</a>
+    <button type="button" id="btnThemeStandalone" class="px-2.5 py-1 rounded-md border text-xs cursor-pointer" style="background:var(--card);color:var(--foreground);border-color:var(--border)">Switch Light / Dark</button>
+  </div>
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Cosmic Origin Mission Spine &middot; Stage 3 Interactive Simulator</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Time Without a Beginning: Hawking&rsquo;s Smooth &ldquo;South Pole&rdquo;</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Rotate time 90&deg; into imaginary space (<em>t</em> &rarr; &minus;<em>i</em>&tau;), deform the South Pole cap to test 4D curvature spikes, tunnel across the Wheeler&ndash;DeWitt barrier, and test quantum-ripple stability!
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnPlay" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer">
+          &#9654; Unfold Universe
+        </button>
+        <button id="btnSouthPole" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition cursor-pointer">
+          South Pole (&tau; = 0)
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="geomMode" class="text-xs font-semibold text-[var(--muted-foreground)]">Beginning Geometry:</label>
+          <select id="geomMode" class="text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="no_boundary">Hawking&ndash;Hartle No-Boundary (Smooth S&sup4; Cap, &alpha; = 1.00)</option>
+            <option value="cone_sandbox">Conical Pinch Sandbox (Pinch Tip Slope &alpha; &ne; 1)</option>
+            <option value="classical_cone">Classical Big Bang Cone (Sharp Tip, K &rarr; &infin;)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+            <input id="toggleGhostCone" type="checkbox" checked />
+            <span>Overlay Classical Singular Cone (Red Dashed)</span>
+          </label>
+          <span id="statusBadge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            SMOOTH EUCLIDEAN CAP
+          </span>
+        </div>
+      </div>
+
+      <!-- Conical Pinch Sandbox Controls -->
+      <div id="coneControlRow" class="hidden flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)] text-xs">
+        <label for="alphaSlider" class="font-semibold text-[var(--muted-foreground)] shrink-0">South-Pole Slope &alpha; = da/d&tau;|₀:</label>
+        <input id="alphaSlider" type="range" min="0.50" max="1.25" step="0.01" value="1.00" class="w-full sm:grid-cols-3 cursor-pointer" style="max-width:300px;" />
+        <span id="alphaVal" class="font-mono font-bold text-[var(--primary)] shrink-0">&alpha; = 1.00 (Smooth S&sup4;, 0&deg; deficit)</span>
+        <button type="button" id="btnSnapSmooth" class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-xs cursor-pointer">Snap to &alpha; = 1.00</button>
+      </div>
+
+      <!-- Master Journey Slider -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium">&larr; South Pole (&tau; = 0, a = 0)</span>
+          <span id="sliderLabel" class="font-mono font-bold text-sm text-[var(--primary)]">South Pole (&tau; = 0.00/H, H&middot;a = 0.000)</span>
+          <span class="text-[var(--muted-foreground)] font-medium">Real Inflation (H&middot;t = 1.7) &rarr;</span>
+        </div>
+        <input id="journeySlider" type="range" min="0" max="1000" value="0" class="w-full cursor-pointer" />
+      </div>
+
+      <!-- Epoch Quick-Jump Buttons -->
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-u="0">South Pole (&tau;=0, a=0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-u="225">Deep Imaginary Time (&tau;=&pi;/4H)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-u="450">Equator Seam (a=1/H, t=0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-u="700">Early Inflation (Ht=0.8)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-u="960">Classical Flare (Ht=1.6)</button>
+      </div>
+    </section>
+
+    <!-- 6 Live Telemetry Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Universe Radius (H&middot;a)</div>
+        <div id="statRadius" class="font-mono font-bold text-sm sm:text-base mt-0.5">0.000</div>
+        <div id="statRadiusSub" class="text-xs text-[var(--muted-foreground)]">South Pole point</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Time Dimension State</div>
+        <div id="statTimeKind" class="font-mono font-bold text-sm sm:text-base mt-0.5">100% Imaginary</div>
+        <div id="statTimeVals" class="text-xs text-[var(--muted-foreground)] font-mono">&tau; = 0.00, t = 0.00</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">4D Tidal Curvature</div>
+        <div id="statK" class="font-mono font-bold text-sm sm:text-base mt-0.5">1.00 &times; K_S4</div>
+        <div id="statKNote" class="text-xs text-[var(--muted-foreground)]">Finite 24 H&sup4; everywhere!</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Tip Smoothness</div>
+        <div id="statDeficit" class="font-mono font-bold text-sm sm:text-base mt-0.5">0.0&deg; Deficit</div>
+        <div id="statDeficitNote" class="text-xs text-[var(--muted-foreground)]">Smooth bowl floor</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Instanton Classicality</div>
+        <div id="statClass" class="font-mono font-bold text-sm sm:text-base mt-0.5">Fuzzy Quantum</div>
+        <div id="statClassSub" class="text-xs text-[var(--muted-foreground)] font-mono">&chi;₀ = -0.0110</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Real CMB + DESI2</div>
+        <div id="statCmb" class="font-mono font-bold text-sm sm:text-base mt-0.5">S_dS = 2.12e12</div>
+        <div id="statCmbSub" class="text-xs text-[var(--muted-foreground)]">Needs N &ge; 63.85 e-folds</div>
+      </div>
+    </section>
+
+    <!-- Narrator Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <p id="narratorText" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div id="alertStrip" class="hidden text-xs font-medium px-3 py-2 rounded-lg border"></div>
+    </section>
+
+    <!-- Lab 1: 3D Geometry + Wick-Rotation Compass -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 1: Sharp Big Bang Cone vs. Hawking&rsquo;s Smooth &ldquo;South Pole&rdquo;</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Drag horizontally/vertically to tilt the 3D universe! Each circle is a whole 3-sphere universe S&sup3;. Watch how imaginary time rounds off the tip like Earth&rsquo;s South Pole.
+            </p>
+          </div>
+          <button id="btnResetTilt" type="button" class="shrink-0 text-xs px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] cursor-pointer">Reset View</button>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="geomCanvas" width="640" height="360" class="w-full h-auto block cursor-grab"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Blue bowl = Imaginary Time S&sup4; Cap</span>
+          <span>Gold ring = Equator Seam (t = 0)</span>
+          <span>Green flare = Real Inflation</span>
+          <span>Red dashed = Singular Cone</span>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Wick Rotation &amp; 4D Riemann Curvature Audit</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Top: Complex time turns 90&deg; at the Equator Seam. Bottom: Brute-force 4D Riemann check proving why &alpha; = 1.00 is the unique non-singular cap!
+            </p>
+          </div>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="wickCanvas" width="460" height="360" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>4D S&sup4; verification error: 2.54&times;10⁻⁶</span>
+          <span>Even 1% pinch (&alpha;=0.99) triggers 94.3&times; tidal spike!</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lab 2: Wheeler-DeWitt Quantum Birth Barrier -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 2: The Quantum Birth Barrier (Wheeler&ndash;DeWitt Tunneling, 0 &lt; H&middot;a &lt; 1)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Exact DOP853 solutions of the Wheeler&ndash;DeWitt quantum-gravity equation! Below H&middot;a = 1, real-time expansion is classically forbidden&mdash;requiring quantum tunneling.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label for="sigmaSelect" class="text-[var(--muted-foreground)] font-semibold">Barrier &sigma;<sub>WDW</sub>:</label>
+          <select id="sigmaSelect" class="rounded-lg px-2 py-1 bg-[var(--background)] border border-[var(--border)]">
+            <option value="4.0">&sigma; = 4 (S_dS = 8, Ultra-High V)</option>
+            <option value="6.0" selected>&sigma; = 6 (S_dS = 12, Clear Tunnel)</option>
+            <option value="10.0">&sigma; = 10 (S_dS = 20, Steep Barrier)</option>
+            <option value="14.0">&sigma; = 14 (S_dS = 28, Semiclassical)</option>
+          </select>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button type="button" class="wdw-rule-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer pill-active" data-rule="both">Compare Both</button>
+            <button type="button" class="wdw-rule-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer" data-rule="hh">Hartle&ndash;Hawking (+S_dS)</button>
+            <button type="button" class="wdw-rule-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer" data-rule="tun">Vilenkin (&minus;S_dS)</button>
+          </div>
+        </div>
+      </div>
+      <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <canvas id="wdwCanvas" width="1080" height="270" class="w-full h-auto block"></canvas>
+      </div>
+      <div id="wdwInsight" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+    </section>
+
+    <!-- Lab 3: Red-Team Quantum Ripple Stability & Real CMB Instantons -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 3: Red-Team Stability War &mdash; Smooth Bunch&ndash;Davies vs. 2017 Picard&ndash;Lefschetz Runaway</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Test the famous 2017 Feldbrugge&ndash;Lehners&ndash;Turok challenge! Toggle which complex-time saddle rules the South Pole and pick real CMB-tested inflation potentials.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button type="button" class="saddle-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer pill-active" data-saddle="hh">Hawking Regular (N_+&minus;, Smooth!)</button>
+            <button type="button" class="saddle-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer" data-saddle="flt">FLT Dirichlet (N_++, Runaway!)</button>
+          </div>
+          <select id="potSelect" class="rounded-lg px-2 py-1 bg-[var(--background)] border border-[var(--border)]">
+            <option value="Starobinsky_5.35">Starobinsky R&sup2; (BK18 PASS, r=0.0036)</option>
+            <option value="SYM0_Arctan2_4.34">Cycle 5 SYM0 Arctan&sup2; (BK18 PASS, r=0.0107)</option>
+            <option value="Monomial_Phi2_14.8">&Phi;&sup2; Chaotic (BK18 KILLED, r=0.144)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="rippleCanvas" width="540" height="270" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="instCanvas" width="540" height="270" class="w-full h-auto block"></canvas>
+        </div>
+      </div>
+      <div id="redteamNote" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pb-2 flex flex-wrap justify-between gap-2">
+      <span>Verified via brute-force 4D Riemann tensors (2.54e-6), DOP853 WDW &amp; complex instantons (1e-16), and real SPA+BK18+DESI2 archives</span>
+      <span>Cosmic Engine Frontier Lab &middot; Stage 3</span>
+    </footer>
+  </div>
+
+  <script>
+    const STAGE3_DATA = {"geom":{"H_ref":0.8,"R_exact_S4":7.68,"K_exact_S4":9.8304,"cone_sweep":[{"alpha":0.5,"K_over_S4":1761565.6199,"deficit_deg":180.0},{"alpha":0.8,"K_over_S4":62216.8025,"deficit_deg":72.0},{"alpha":0.95,"K_over_S4":2350.5171,"deficit_deg":18.0},{"alpha":0.99,"K_over_S4":94.3012,"deficit_deg":3.6},{"alpha":1.0,"K_over_S4":1.0,"deficit_deg":0.0},{"alpha":1.05,"K_over_S4":1632.8515,"deficit_deg":-18.0},{"alpha":1.25,"K_over_S4":25115.3958,"deficit_deg":-90.0}]},"wdw_cases":{"4.0":{"sigma":4.0,"S_dS":8.0,"q":[0.0,0.0089,0.0178,0.0267,0.0356,0.0445,0.0534,0.0623,0.0712,0.0801,0.089,0.0979,0.1068,0.1157,0.1246,0.1335,0.1424,0.1513,0.1602,0.1691,0.178,0.1869,0.1958,0.2047,0.2136,0.2225,0.2314,0.2403,0.2492,0.2581,0.267,0.2759,0.2848,0.2937,0.3026,0.3115,0.3204,0.3293,0.3382,0.3471,0.356,0.3648,0.3737,0.3826,0.3915,0.4004,0.4093,0.4182,0.4271,0.436,0.4449,0.4538,0.4627,0.4716,0.4805,0.4894,0.4983,0.5072,0.5161,0.525,0.5339,0.5428,0.5517,0.5606,0.5695,0.5784,0.5873,0.5962,0.6051,0.614,0.6229,0.6318,0.6407,0.6496,0.6585,0.6674,0.6763,0.6852,0.6941,0.703,0.7119,0.7208,0.7297,0.7386,0.7475,0.7564,0.7653,0.7742,0.7831,0.792,0.8009,0.8098,0.8187,0.8276,0.8365,0.8454,0.8543,0.8632,0.8721,0.881,0.8899,0.8988,0.9077,0.9166,0.9255,0.9344,0.9433,0.9522,0.9611,0.97,0.9789,0.9878,0.9967,1.0056,1.0145,1.0234,1.0323,1.0412,1.0501,1.059,1.0679,1.0768,1.0857,1.0945,1.1034,1.1123,1.1212,1.1301,1.139,1.1479,1.1568,1.1657,1.1746,1.1835,1.1924,1.2013,1.2102,1.2191,1.228,1.2369,1.2458,1.2547,1.2636,1.2725,1.2814,1.2903,1.2992,1.3081,1.317,1.3259,1.3348,1.3437,1.3526,1.3615,1.3704,1.3793,1.3882,1.3971,1.406,1.4149,1.4238,1.4327,1.4416,1.4505,1.4594,1.4683,1.4772,1.4861,1.495,1.5039,1.5128,1.5217,1.5306,1.5395,1.5484,1.5573,1.5662,1.5751,1.584,1.5929,1.6018,1.6107,1.6196,1.6285,1.6374,1.6463,1.6552,1.6641,1.673,1.6819,1.6908,1.6997,1.7086,1.7175,1.7264,1.7353,1.7442,1.7531,1.762,1.7709,1.7798,1.7887,1.7976,1.8065,1.8154,1.8242,1.8331,1.842,1.8509,1.8598,1.8687,1.8776,1.8865,1.8954,1.9043,1.9132,1.9221,1.931,1.9399,1.9488,1.9577,1.9666,1.9755,1.9844,1.9933],"u_norm":[0.0,1e-05,3e-05,6e-05,0.00011,0.00016,0.00024,0.00032,0.00042,0.00053,0.00065,0.00079,0.00094,0.0011,0.00127,0.00146,0.00166,0.00186,0.00208,0.00231,0.00256,0.00281,0.00307,0.00334,0.00363,0.00392,0.00422,0.00453,0.00485,0.00518,0.00552,0.00586,0.00621,0.00657,0.00693,0.0073,0.00767,0.00805,0.00844,0.00883,0.00922,0.00962,0.01001,0.01042,0.01082,0.01122,0.01162,0.01203,0.01243,0.01283,0.01323,0.01363,0.01402,0.01441,0.0148,0.01518,0.01556,0.01592,0.01629,0.01664,0.01698,0.01732,0.01765,0.01796,0.01826,0.01855,0.01883,0.01909,0.01934,0.01957,0.01979,0.01999,0.02017,0.02033,0.02047,0.02059,0.02068,0.02076,0.02081,0.02083,0.02083,0.0208,0.02075,0.02066,0.02055,0.0204,0.02022,0.02001,0.01976,0.01948,0.01917,0.01881,0.01842,0.01798,0.01751,0.01699,0.01643,0.01583,0.01518,0.01448,0.01373,0.01294,0.01209,0.01119,0.01024,0.00924,0.00817,0.00705,0.00588,0.00464,0.00334,0.00198,0.00055,-0.00094,-0.0025,-0.00412,-0.00582,-0.00759,-0.00943,-0.01134,-0.01333,-0.0154,-0.01755,-0.01977,-0.02208,-0.02447,-0.02695,-0.02951,-0.03216,-0.0349,-0.03773,-0.04065,-0.04367,-0.04678,-0.04999,-0.0533,-0.05671,-0.06023,-0.06385,-0.06757,-0.07141,-0.07535,-0.07941,-0.08357,-0.08786,-0.09226,-0.09677,-0.10141,-0.10617,-0.11106,-0.11607,-0.12121,-0.12648,-0.13188,-0.13741,-0.14308,-0.14889,-0.15484,-0.16093,-0.16716,-0.17353,-0.18006,-0.18673,-0.19356,-0.20053,-0.20767,-0.21496,-0.22241,-0.23002,-0.2378,-0.24574,-0.25385,-0.26213,-0.27058,-0.27921,-0.28801,-0.297,-0.30616,-0.31551,-0.32504,-0.33476,-0.34467,-0.35477,-0.36507,-0.37556,-0.38625,-0.39715,-0.40825,-0.41955,-0.43106,-0.44279,-0.45472,-0.46688,-0.47925,-0.49184,-0.50465,-0.51769,-0.53095,-0.54445,-0.55818,-0.57214,-0.58634,-0.60079,-0.61547,-0.6304,-0.64558,-0.66101,-0.67669,-0.69262,-0.70882,-0.72527,-0.74199,-0.75897,-0.77623,-0.79375,-0.81155,-0.82963,-0.84798,-0.86662,-0.88554,-0.90475,-0.92425,-0.94404,-0.96413,-0.98451],"psi_hh":[1.0,1.0,1.0,1.0,1.0,1.0,1.0001,1.0002,1.0003,1.0005,1.0008,1.0011,1.0016,1.0021,1.0029,1.0038,1.0049,1.0062,1.0078,1.0097,1.0119,1.0145,1.0174,1.0208,1.0246,1.029,1.0339,1.0394,1.0455,1.0524,1.06,1.0684,1.0776,1.0878,1.0989,1.1111,1.1244,1.1388,1.1546,1.1716,1.1901,1.2101,1.2316,1.2549,1.2799,1.3069,1.3358,1.3669,1.4002,1.4359,1.4742,1.5151,1.5588,1.6055,1.6554,1.7086,1.7654,1.826,1.8905,1.9592,2.0324,2.1104,2.1933,2.2815,2.3753,2.4751,2.5812,2.6939,2.8136,2.9408,3.0759,3.2193,3.3715,3.533,3.7044,3.8861,4.0788,4.283,4.4994,4.7286,4.9713,5.2281,5.4998,5.7872,6.0909,6.4117,6.7505,7.1079,7.4847,7.8819,8.3,8.7399,9.2023,9.6878,10.1973,10.7311,11.2899,11.874,12.4839,13.1197,13.7815,14.4691,15.1824,15.9207,16.6834,17.4695,18.2776,19.1062,19.9531,20.8161,21.6922,22.5782,23.4703,24.3641,25.2547,26.1366,27.0037,27.8493,28.6658,29.4454,30.1791,30.8578,31.4714,32.0094,32.4608,32.814,33.0574,33.1789,33.1664,33.008,32.692,32.2073,31.5436,30.6915,29.6431,28.392,26.9341,25.2674,23.3927,21.3138,19.0383,16.577,13.9451,11.1622,8.2519,5.2428,2.1679,-0.9353,-4.0253,-7.0565,-9.9802,-12.7453,-15.299,-17.5879,-19.5597,-21.1639,-22.3543,-23.0898,-23.3369,-23.071,-22.2784,-20.958,-19.1224,-16.7996,-14.0332,-10.883,-7.4249,-3.7494,0.0392,3.8259,7.4878,10.898,13.9301,16.4634,18.3886,19.6131,20.0669,19.708,18.5264,16.5481,13.837,10.4952,6.6611,2.5058,-1.7731,-5.9603,-9.8328,-13.1724,-15.7788,-17.483,-18.1607,-17.7436,-16.2283,-13.6823,-10.2447,-6.1226,-1.5813,3.0699,7.498,11.3696,14.3772,16.2658,16.8575,16.0728,13.9444,10.6226,6.3707,1.5484,-3.4143,-8.0543,-11.9177,-14.6068,-15.8245,-15.4128,-13.3788,-9.9059,-5.3447,-0.1845,4.9948,9.5854,13.0244,14.8663,14.8473,12.9313,9.3292],"psi_tun_abs":[1.0,0.97977,0.95954,0.93932,0.9191,0.89889,0.87871,0.85855,0.83844,0.81837,0.79836,0.77842,0.75857,0.73881,0.71916,0.69964,0.68026,0.66104,0.64198,0.62311,0.60443,0.58596,0.56772,0.54972,0.53197,0.51449,0.49727,0.48035,0.46373,0.44741,0.43141,0.41573,0.40039,0.38539,0.37073,0.35643,0.34248,0.3289,0.31567,0.30281,0.29031,0.27818,0.26642,0.25502,0.24399,0.23331,0.223,0.21304,0.20343,0.19416,0.18524,0.17665,0.16839,0.16046,0.15284,0.14553,0.13852,0.13181,0.12538,0.11924,0.11336,0.10775,0.10239,0.09729,0.09242,0.08778,0.08336,0.07916,0.07517,0.07137,0.06777,0.06435,0.06111,0.05803,0.05512,0.05236,0.04975,0.04728,0.04494,0.04273,0.04065,0.03868,0.03682,0.03507,0.03341,0.03185,0.03038,0.029,0.0277,0.02647,0.02531,0.02422,0.0232,0.02224,0.02133,0.02048,0.01968,0.01892,0.01821,0.01754,0.01692,0.01633,0.01577,0.01524,0.01475,0.01429,0.01385,0.01343,0.01304,0.01268,0.01233,0.012,0.01169,0.01139,0.01112,0.01085,0.0106,0.01036,0.01014,0.00992,0.00972,0.00952,0.00934,0.00916,0.00899,0.00883,0.00868,0.00853,0.00839,0.00825,0.00812,0.008,0.00787,0.00776,0.00765,0.00754,0.00744,0.00733,0.00724,0.00714,0.00705,0.00697,0.00688,0.0068,0.00672,0.00664,0.00657,0.00649,0.00642,0.00635,0.00628,0.00622,0.00615,0.00609,0.00603,0.00597,0.00591,0.00586,0.0058,0.00575,0.00569,0.00564,0.00559,0.00554,0.0055,0.00545,0.0054,0.00536,0.00531,0.00527,0.00523,0.00518,0.00514,0.0051,0.00506,0.00502,0.00499,0.00495,0.00491,0.00488,0.00484,0.00481,0.00477,0.00474,0.0047,0.00467,0.00464,0.00461,0.00457,0.00454,0.00451,0.00448,0.00445,0.00443,0.0044,0.00437,0.00434,0.00431,0.00429,0.00426,0.00423,0.00421,0.00418,0.00416,0.00413,0.00411,0.00408,0.00406,0.00404,0.00401,0.00399,0.00397,0.00395,0.00392,0.0039,0.00388,0.00386,0.00384,0.00382,0.0038,0.00378,0.00376,0.00374,0.00372,0.0037],"psi_tun_re":[-0.92097,-0.90233,-0.8837,-0.86507,-0.84645,-0.82784,-0.80925,-0.79068,-0.77216,-0.75367,-0.73524,-0.71688,-0.69859,-0.68039,-0.6623,-0.64432,-0.62647,-0.60876,-0.59121,-0.57382,-0.55662,-0.53961,-0.52281,-0.50623,-0.48988,-0.47377,-0.45792,-0.44233,-0.42702,-0.41199,-0.39725,-0.38281,-0.36868,-0.35486,-0.34136,-0.32819,-0.31534,-0.30282,-0.29064,-0.27879,-0.26728,-0.25611,-0.24527,-0.23477,-0.2246,-0.21477,-0.20527,-0.19609,-0.18723,-0.1787,-0.17047,-0.16256,-0.15495,-0.14763,-0.14061,-0.13387,-0.12741,-0.12122,-0.1153,-0.10963,-0.10421,-0.09904,-0.0941,-0.08938,-0.08489,-0.08061,-0.07653,-0.07265,-0.06896,-0.06545,-0.06212,-0.05895,-0.05595,-0.0531,-0.0504,-0.04784,-0.04542,-0.04312,-0.04095,-0.03889,-0.03694,-0.0351,-0.03336,-0.03171,-0.03016,-0.02868,-0.02729,-0.02597,-0.02473,-0.02355,-0.02244,-0.02138,-0.02038,-0.01943,-0.01852,-0.01767,-0.01685,-0.01607,-0.01532,-0.01461,-0.01393,-0.01327,-0.01264,-0.01202,-0.01143,-0.01085,-0.01028,-0.00973,-0.00919,-0.00865,-0.00812,-0.00759,-0.00707,-0.00654,-0.00602,-0.00549,-0.00496,-0.00442,-0.00388,-0.00334,-0.00279,-0.00224,-0.00168,-0.00111,-0.00055,2e-05,0.00059,0.00115,0.00171,0.00227,0.00281,0.00334,0.00385,0.00433,0.00479,0.00522,0.0056,0.00595,0.00624,0.00648,0.00666,0.00678,0.00683,0.0068,0.00669,0.0065,0.00624,0.00589,0.00545,0.00494,0.00435,0.0037,0.00298,0.00221,0.00141,0.00057,-0.00027,-0.00111,-0.00193,-0.0027,-0.00341,-0.00404,-0.00458,-0.00499,-0.00527,-0.00541,-0.0054,-0.00522,-0.00489,-0.0044,-0.00378,-0.00302,-0.00216,-0.00122,-0.00024,0.00075,0.00171,0.0026,0.00338,0.00402,0.00448,0.00473,0.00477,0.00457,0.00414,0.0035,0.00268,0.00172,0.00065,-0.00044,-0.00152,-0.0025,-0.00332,-0.00394,-0.0043,-0.00437,-0.00414,-0.00361,-0.00283,-0.00184,-0.00071,0.00047,0.00162,0.00264,0.00343,0.00393,0.00408,0.00387,0.00331,0.00243,0.00132,8e-05,-0.00117,-0.0023,-0.00318,-0.00372,-0.00385,-0.00355,-0.00284,-0.0018,-0.00054,0.00078,0.00201,0.00298,0.00356],"hh_log10":2.32,"tun_log10":-4.57},"6.0":{"sigma":6.0,"S_dS":12.0,"q":[0.0,0.0089,0.0178,0.0267,0.0356,0.0445,0.0534,0.0623,0.0712,0.0801,0.089,0.0979,0.1068,0.1157,0.1246,0.1335,0.1424,0.1513,0.1602,0.1691,0.178,0.1869,0.1958,0.2047,0.2136,0.2225,0.2314,0.2403,0.2492,0.2581,0.267,0.2759,0.2848,0.2937,0.3026,0.3115,0.3204,0.3293,0.3382,0.3471,0.356,0.3648,0.3737,0.3826,0.3915,0.4004,0.4093,0.4182,0.4271,0.436,0.4449,0.4538,0.4627,0.4716,0.4805,0.4894,0.4983,0.5072,0.5161,0.525,0.5339,0.5428,0.5517,0.5606,0.5695,0.5784,0.5873,0.5962,0.6051,0.614,0.6229,0.6318,0.6407,0.6496,0.6585,0.6674,0.6763,0.6852,0.6941,0.703,0.7119,0.7208,0.7297,0.7386,0.7475,0.7564,0.7653,0.7742,0.7831,0.792,0.8009,0.8098,0.8187,0.8276,0.8365,0.8454,0.8543,0.8632,0.8721,0.881,0.8899,0.8988,0.9077,0.9166,0.9255,0.9344,0.9433,0.9522,0.9611,0.97,0.9789,0.9878,0.9967,1.0056,1.0145,1.0234,1.0323,1.0412,1.0501,1.059,1.0679,1.0768,1.0857,1.0945,1.1034,1.1123,1.1212,1.1301,1.139,1.1479,1.1568,1.1657,1.1746,1.1835,1.1924,1.2013,1.2102,1.2191,1.228,1.2369,1.2458,1.2547,1.2636,1.2725,1.2814,1.2903,1.2992,1.3081,1.317,1.3259,1.3348,1.3437,1.3526,1.3615,1.3704,1.3793,1.3882,1.3971,1.406,1.4149,1.4238,1.4327,1.4416,1.4505,1.4594,1.4683,1.4772,1.4861,1.495,1.5039,1.5128,1.5217,1.5306,1.5395,1.5484,1.5573,1.5662,1.5751,1.584,1.5929,1.6018,1.6107,1.6196,1.6285,1.6374,1.6463,1.6552,1.6641,1.673,1.6819,1.6908,1.6997,1.7086,1.7175,1.7264,1.7353,1.7442,1.7531,1.762,1.7709,1.7798,1.7887,1.7976,1.8065,1.8154,1.8242,1.8331,1.842,1.8509,1.8598,1.8687,1.8776,1.8865,1.8954,1.9043,1.9132,1.9221,1.931,1.9399,1.9488,1.9577,1.9666,1.9755,1.9844,1.9933],"u_norm":[0.0,1e-05,3e-05,6e-05,0.00011,0.00016,0.00024,0.00032,0.00042,0.00053,0.00065,0.00079,0.00094,0.0011,0.00127,0.00146,0.00166,0.00186,0.00208,0.00231,0.00256,0.00281,0.00307,0.00334,0.00363,0.00392,0.00422,0.00453,0.00485,0.00518,0.00552,0.00586,0.00621,0.00657,0.00693,0.0073,0.00767,0.00805,0.00844,0.00883,0.00922,0.00962,0.01001,0.01042,0.01082,0.01122,0.01162,0.01203,0.01243,0.01283,0.01323,0.01363,0.01402,0.01441,0.0148,0.01518,0.01556,0.01592,0.01629,0.01664,0.01698,0.01732,0.01765,0.01796,0.01826,0.01855,0.01883,0.01909,0.01934,0.01957,0.01979,0.01999,0.02017,0.02033,0.02047,0.02059,0.02068,0.02076,0.02081,0.02083,0.02083,0.0208,0.02075,0.02066,0.02055,0.0204,0.02022,0.02001,0.01976,0.01948,0.01917,0.01881,0.01842,0.01798,0.01751,0.01699,0.01643,0.01583,0.01518,0.01448,0.01373,0.01294,0.01209,0.01119,0.01024,0.00924,0.00817,0.00705,0.00588,0.00464,0.00334,0.00198,0.00055,-0.00094,-0.0025,-0.00412,-0.00582,-0.00759,-0.00943,-0.01134,-0.01333,-0.0154,-0.01755,-0.01977,-0.02208,-0.02447,-0.02695,-0.02951,-0.03216,-0.0349,-0.03773,-0.04065,-0.04367,-0.04678,-0.04999,-0.0533,-0.05671,-0.06023,-0.06385,-0.06757,-0.07141,-0.07535,-0.07941,-0.08357,-0.08786,-0.09226,-0.09677,-0.10141,-0.10617,-0.11106,-0.11607,-0.12121,-0.12648,-0.13188,-0.13741,-0.14308,-0.14889,-0.15484,-0.16093,-0.16716,-0.17353,-0.18006,-0.18673,-0.19356,-0.20053,-0.20767,-0.21496,-0.22241,-0.23002,-0.2378,-0.24574,-0.25385,-0.26213,-0.27058,-0.27921,-0.28801,-0.297,-0.30616,-0.31551,-0.32504,-0.33476,-0.34467,-0.35477,-0.36507,-0.37556,-0.38625,-0.39715,-0.40825,-0.41955,-0.43106,-0.44279,-0.45472,-0.46688,-0.47925,-0.49184,-0.50465,-0.51769,-0.53095,-0.54445,-0.55818,-0.57214,-0.58634,-0.60079,-0.61547,-0.6304,-0.64558,-0.66101,-0.67669,-0.69262,-0.70882,-0.72527,-0.74199,-0.75897,-0.77623,-0.79375,-0.81155,-0.82963,-0.84798,-0.86662,-0.88554,-0.90475,-0.92425,-0.94404,-0.96413,-0.98451],"psi_hh":[1.0,1.0,1.0,1.0,1.0,1.0001,1.0002,1.0004,1.0007,1.0011,1.0017,1.0025,1.0035,1.0048,1.0065,1.0085,1.011,1.0141,1.0177,1.0219,1.0269,1.0327,1.0394,1.0471,1.0558,1.0657,1.0769,1.0896,1.1037,1.1195,1.1371,1.1566,1.1782,1.202,1.2283,1.2572,1.2889,1.3237,1.3617,1.4033,1.4487,1.4983,1.5522,1.611,1.6749,1.7444,1.82,1.902,1.9911,2.0878,2.1928,2.3067,2.4303,2.5644,2.7099,2.8677,3.039,3.2248,3.4264,3.6453,3.8828,4.1406,4.4205,4.7244,5.0545,5.4131,5.8025,6.2256,6.6854,7.1849,7.7278,8.3178,8.9591,9.6559,10.4133,11.2362,12.1305,13.102,14.1572,15.3032,16.5474,17.8978,19.3628,20.9516,22.6736,24.5392,26.5589,28.744,31.1062,33.6578,36.4113,39.3796,42.5761,46.014,49.7067,53.6673,57.9086,62.4429,67.2813,72.434,77.9094,83.7141,89.852,96.3241,103.1279,110.2564,117.698,125.4353,133.4444,141.6942,150.1457,158.7508,167.4516,176.18,184.8563,193.3895,201.6761,209.6001,217.0334,223.8357,229.8555,234.931,238.892,241.5622,242.762,242.312,240.0371,235.7723,229.3673,220.6938,209.6523,196.1793,180.2553,161.9129,141.244,118.4072,93.6336,67.2317,39.5898,11.1761,-17.4642,-45.7155,-72.9025,-98.3051,-121.178,-140.7755,-156.3793,-167.3318,-173.0706,-173.1661,-167.3574,-155.5875,-138.0328,-115.1255,-87.5662,-56.3234,-22.6179,12.1102,46.2526,78.1021,105.9394,128.133,143.2492,150.1649,148.1747,137.0849,117.282,89.7683,56.1542,18.6005,-20.2913,-57.6417,-90.5011,-116.0926,-132.07,-136.7699,-129.4311,-110.3526,-80.9645,-43.791,-2.2908,39.4223,76.9682,106.1652,123.5277,126.7376,115.0262,89.4025,52.6765,9.2423,-35.3785,-75.2047,-104.6024,-119.129,-116.2884,-96.0665,-61.1286,-16.6031,30.5681,72.6547,102.4068,114.367,105.9877,78.3169,36.0648,-13.039,-59.5557,-94.123,-109.3976,-101.7512,-72.3153,-27.0614,24.2156,69.8998,99.1745,104.6854,84.5854,43.3645,-8.889,-58.7728,-92.9511,-101.8103,-82.3835,-39.6178,14.5689],"psi_tun_abs":[1.0,0.97494,0.94988,0.92483,0.8998,0.8748,0.84984,0.82495,0.80013,0.77542,0.75084,0.72641,0.70215,0.6781,0.65428,0.63071,0.60743,0.58446,0.56182,0.53954,0.51765,0.49617,0.47511,0.4545,0.43436,0.41471,0.39555,0.37691,0.3588,0.34122,0.32418,0.3077,0.29177,0.2764,0.26159,0.24733,0.23363,0.22049,0.20789,0.19582,0.1843,0.17329,0.1628,0.15281,0.14331,0.13429,0.12573,0.11762,0.10994,0.10269,0.09584,0.08939,0.0833,0.07758,0.0722,0.06715,0.06242,0.05798,0.05383,0.04995,0.04632,0.04294,0.03978,0.03685,0.03411,0.03157,0.0292,0.02701,0.02498,0.02309,0.02134,0.01973,0.01823,0.01685,0.01557,0.0144,0.01331,0.01231,0.01138,0.01053,0.00975,0.00903,0.00837,0.00776,0.0072,0.00669,0.00621,0.00578,0.00538,0.00502,0.00469,0.00438,0.0041,0.00384,0.00361,0.00339,0.00319,0.00301,0.00284,0.00269,0.00255,0.00242,0.0023,0.0022,0.0021,0.00201,0.00192,0.00184,0.00177,0.00171,0.00165,0.00159,0.00154,0.00149,0.00144,0.0014,0.00136,0.00132,0.00129,0.00126,0.00123,0.0012,0.00117,0.00115,0.00112,0.0011,0.00108,0.00106,0.00104,0.00102,0.00101,0.00099,0.00097,0.00096,0.00094,0.00093,0.00092,0.0009,0.00089,0.00088,0.00087,0.00086,0.00085,0.00083,0.00082,0.00081,0.00081,0.0008,0.00079,0.00078,0.00077,0.00076,0.00075,0.00075,0.00074,0.00073,0.00072,0.00072,0.00071,0.0007,0.0007,0.00069,0.00068,0.00068,0.00067,0.00067,0.00066,0.00066,0.00065,0.00064,0.00064,0.00063,0.00063,0.00062,0.00062,0.00061,0.00061,0.00061,0.0006,0.0006,0.00059,0.00059,0.00058,0.00058,0.00058,0.00057,0.00057,0.00056,0.00056,0.00056,0.00055,0.00055,0.00054,0.00054,0.00054,0.00053,0.00053,0.00053,0.00052,0.00052,0.00052,0.00051,0.00051,0.00051,0.00051,0.0005,0.0005,0.0005,0.00049,0.00049,0.00049,0.00049,0.00048,0.00048,0.00048,0.00047,0.00047,0.00047,0.00047,0.00046,0.00046,0.00046,0.00046,0.00045,0.00045],"psi_tun_re":[0.84735,0.82611,0.80488,0.78366,0.76245,0.74126,0.72011,0.69902,0.67799,0.65705,0.63622,0.61552,0.59497,0.57459,0.5544,0.53444,0.51471,0.49524,0.47606,0.45718,0.43863,0.42043,0.40258,0.38512,0.36806,0.3514,0.33517,0.31938,0.30403,0.28913,0.2747,0.26073,0.24723,0.23421,0.22166,0.20958,0.19797,0.18683,0.17615,0.16593,0.15617,0.14684,0.13795,0.12949,0.12144,0.11379,0.10654,0.09967,0.09316,0.08702,0.08122,0.07575,0.07059,0.06574,0.06119,0.05691,0.0529,0.04914,0.04562,0.04233,0.03926,0.03639,0.03372,0.03123,0.02892,0.02676,0.02476,0.0229,0.02118,0.01958,0.0181,0.01674,0.01547,0.0143,0.01322,0.01223,0.01131,0.01046,0.00968,0.00896,0.0083,0.00769,0.00714,0.00662,0.00615,0.00572,0.00533,0.00497,0.00464,0.00433,0.00406,0.0038,0.00357,0.00336,0.00317,0.00299,0.00283,0.00269,0.00256,0.00244,0.00233,0.00223,0.00214,0.00205,0.00198,0.00191,0.00185,0.00179,0.00173,0.00168,0.00163,0.00158,0.00153,0.00149,0.00144,0.00139,0.00134,0.00129,0.00123,0.00117,0.00111,0.00104,0.00097,0.00089,0.00081,0.00072,0.00063,0.00053,0.00042,0.00031,0.0002,9e-05,-3e-05,-0.00014,-0.00025,-0.00036,-0.00047,-0.00056,-0.00064,-0.00072,-0.00077,-0.00081,-0.00083,-0.00083,-0.00081,-0.00077,-0.00071,-0.00062,-0.00052,-0.00039,-0.00026,-0.00011,3e-05,0.00018,0.00032,0.00045,0.00055,0.00064,0.00069,0.0007,0.00068,0.00063,0.00054,0.00042,0.00027,0.00011,-6e-05,-0.00022,-0.00037,-0.0005,-0.00058,-0.00063,-0.00062,-0.00057,-0.00047,-0.00032,-0.00015,3e-05,0.00021,0.00037,0.0005,0.00057,0.00058,0.00053,0.00042,0.00027,8e-05,-0.00012,-0.0003,-0.00045,-0.00053,-0.00055,-0.00048,-0.00035,-0.00017,4e-05,0.00024,0.0004,0.0005,0.00052,0.00045,0.0003,9e-05,-0.00012,-0.00032,-0.00045,-0.0005,-0.00045,-0.0003,-9e-05,0.00014,0.00033,0.00046,0.00047,0.00038,0.0002,-4e-05,-0.00026,-0.00042,-0.00046,-0.00039,-0.00021,3e-05,0.00026,0.00041],"hh_log10":3.96,"tun_log10":-6.39},"10.0":{"sigma":10.0,"S_dS":20.0,"q":[0.0,0.0089,0.0178,0.0267,0.0356,0.0445,0.0534,0.0623,0.0712,0.0801,0.089,0.0979,0.1068,0.1157,0.1246,0.1335,0.1424,0.1513,0.1602,0.1691,0.178,0.1869,0.1958,0.2047,0.2136,0.2225,0.2314,0.2403,0.2492,0.2581,0.267,0.2759,0.2848,0.2937,0.3026,0.3115,0.3204,0.3293,0.3382,0.3471,0.356,0.3648,0.3737,0.3826,0.3915,0.4004,0.4093,0.4182,0.4271,0.436,0.4449,0.4538,0.4627,0.4716,0.4805,0.4894,0.4983,0.5072,0.5161,0.525,0.5339,0.5428,0.5517,0.5606,0.5695,0.5784,0.5873,0.5962,0.6051,0.614,0.6229,0.6318,0.6407,0.6496,0.6585,0.6674,0.6763,0.6852,0.6941,0.703,0.7119,0.7208,0.7297,0.7386,0.7475,0.7564,0.7653,0.7742,0.7831,0.792,0.8009,0.8098,0.8187,0.8276,0.8365,0.8454,0.8543,0.8632,0.8721,0.881,0.8899,0.8988,0.9077,0.9166,0.9255,0.9344,0.9433,0.9522,0.9611,0.97,0.9789,0.9878,0.9967,1.0056,1.0145,1.0234,1.0323,1.0412,1.0501,1.059,1.0679,1.0768,1.0857,1.0945,1.1034,1.1123,1.1212,1.1301,1.139,1.1479,1.1568,1.1657,1.1746,1.1835,1.1924,1.2013,1.2102,1.2191,1.228,1.2369,1.2458,1.2547,1.2636,1.2725,1.2814,1.2903,1.2992,1.3081,1.317,1.3259,1.3348,1.3437,1.3526,1.3615,1.3704,1.3793,1.3882,1.3971,1.406,1.4149,1.4238,1.4327,1.4416,1.4505,1.4594,1.4683,1.4772,1.4861,1.495,1.5039,1.5128,1.5217,1.5306,1.5395,1.5484,1.5573,1.5662,1.5751,1.584,1.5929,1.6018,1.6107,1.6196,1.6285,1.6374,1.6463,1.6552,1.6641,1.673,1.6819,1.6908,1.6997,1.7086,1.7175,1.7264,1.7353,1.7442,1.7531,1.762,1.7709,1.7798,1.7887,1.7976,1.8065,1.8154,1.8242,1.8331,1.842,1.8509,1.8598,1.8687,1.8776,1.8865,1.8954,1.9043,1.9132,1.9221,1.931,1.9399,1.9488,1.9577,1.9666,1.9755,1.9844,1.9933],"u_norm":[0.0,1e-05,3e-05,6e-05,0.00011,0.00016,0.00024,0.00032,0.00042,0.00053,0.00065,0.00079,0.00094,0.0011,0.00127,0.00146,0.00166,0.00186,0.00208,0.00231,0.00256,0.00281,0.00307,0.00334,0.00363,0.00392,0.00422,0.00453,0.00485,0.00518,0.00552,0.00586,0.00621,0.00657,0.00693,0.0073,0.00767,0.00805,0.00844,0.00883,0.00922,0.00962,0.01001,0.01042,0.01082,0.01122,0.01162,0.01203,0.01243,0.01283,0.01323,0.01363,0.01402,0.01441,0.0148,0.01518,0.01556,0.01592,0.01629,0.01664,0.01698,0.01732,0.01765,0.01796,0.01826,0.01855,0.01883,0.01909,0.01934,0.01957,0.01979,0.01999,0.02017,0.02033,0.02047,0.02059,0.02068,0.02076,0.02081,0.02083,0.02083,0.0208,0.02075,0.02066,0.02055,0.0204,0.02022,0.02001,0.01976,0.01948,0.01917,0.01881,0.01842,0.01798,0.01751,0.01699,0.01643,0.01583,0.01518,0.01448,0.01373,0.01294,0.01209,0.01119,0.01024,0.00924,0.00817,0.00705,0.00588,0.00464,0.00334,0.00198,0.00055,-0.00094,-0.0025,-0.00412,-0.00582,-0.00759,-0.00943,-0.01134,-0.01333,-0.0154,-0.01755,-0.01977,-0.02208,-0.02447,-0.02695,-0.02951,-0.03216,-0.0349,-0.03773,-0.04065,-0.04367,-0.04678,-0.04999,-0.0533,-0.05671,-0.06023,-0.06385,-0.06757,-0.07141,-0.07535,-0.07941,-0.08357,-0.08786,-0.09226,-0.09677,-0.10141,-0.10617,-0.11106,-0.11607,-0.12121,-0.12648,-0.13188,-0.13741,-0.14308,-0.14889,-0.15484,-0.16093,-0.16716,-0.17353,-0.18006,-0.18673,-0.19356,-0.20053,-0.20767,-0.21496,-0.22241,-0.23002,-0.2378,-0.24574,-0.25385,-0.26213,-0.27058,-0.27921,-0.28801,-0.297,-0.30616,-0.31551,-0.32504,-0.33476,-0.34467,-0.35477,-0.36507,-0.37556,-0.38625,-0.39715,-0.40825,-0.41955,-0.43106,-0.44279,-0.45472,-0.46688,-0.47925,-0.49184,-0.50465,-0.51769,-0.53095,-0.54445,-0.55818,-0.57214,-0.58634,-0.60079,-0.61547,-0.6304,-0.64558,-0.66101,-0.67669,-0.69262,-0.70882,-0.72527,-0.74199,-0.75897,-0.77623,-0.79375,-0.81155,-0.82963,-0.84798,-0.86662,-0.88554,-0.90475,-0.92425,-0.94404,-0.96413,-0.98451],"psi_hh":[1.0,1.0,1.0,1.0,1.0001,1.0003,1.0006,1.0011,1.0019,1.0031,1.0047,1.0069,1.0097,1.0134,1.018,1.0238,1.0308,1.0392,1.0494,1.0614,1.0755,1.0919,1.111,1.133,1.1583,1.1871,1.2199,1.2572,1.2993,1.3468,1.4003,1.4604,1.5278,1.6033,1.6879,1.7824,1.8882,2.0063,2.1382,2.2856,2.4503,2.6343,2.84,3.0701,3.3275,3.6158,3.9388,4.301,4.7076,5.1642,5.6776,6.2553,6.906,7.6397,8.4677,9.403,10.4606,11.6576,13.0135,14.551,16.2959,18.2778,20.5309,23.0943,26.013,29.3386,33.1304,37.4566,42.3954,48.0366,54.4831,61.8531,70.282,79.9249,90.9592,103.5881,118.0434,134.5898,153.5287,175.2033,200.0035,228.3715,260.8075,297.8769,340.2162,388.5407,443.6516,506.4435,577.9114,659.1575,751.3972,855.9638,974.3116,1108.0164,1258.7728,1428.3876,1618.7679,1831.9028,2069.8372,2334.6363,2628.3393,2952.9006,3310.1161,3701.5341,4128.3485,4591.2737,5090.4002,5625.0316,6193.5038,6792.9898,7419.293,8066.6367,8727.458,9392.2175,10049.239,10684.5977,11282.0759,11823.2116,12287.4637,12652.521,12894.781,12990.0225,12914.2879,12644.9872,12162.2183,11450.2836,10499.3634,9307.2777,7881.2429,6239.4993,4412.6554,2444.5711,392.5843,-1673.1192,-3671.1764,-5511.9102,-7101.4641,-8347.2007,-9164.2236,-9482.7332,-9255.7552,-8466.6074,-7135.3138,-5323.064,-3133.7786,-711.9077,1764.2058,4093.7182,6069.2488,7496.5977,8216.6972,8127.5678,7203.4707,5508.1176,3198.8547,519.3044,-2220.9178,-4679.1073,-6522.58,-7477.3021,-7375.2959,-6192.702,-4070.1683,-1308.5714,1663.8305,4352.0377,6276.231,7062.6617,6526.6354,4728.8088,1987.9835,-1159.9867,-4057.0494,-6058.4431,-6682.9747,-5743.3008,-3419.7752,-249.4243,2980.5287,5420.2384,6385.3366,5565.3415,3147.0196,-198.0147,-3477.8009,-5665.8529,-6031.1266,-4406.149,-1290.8328,2268.4258,5011.3996,5912.5339,4588.1562,1495.8328,-2182.7558,-4968.8806,-5683.1019,-3973.512,-531.8487,3140.8813,5366.8774,5070.0352,2338.3638,-1537.1521,-4630.7769,-5333.631,-3226.1994,613.9346,4106.9668,5279.3223,3410.5187,-459.6208,-4043.8331,-5136.0907,-3004.4733,1045.8125,4401.3032,4809.0767,1938.2728,-2272.5935,-4858.4648,-3918.7458,-87.1874,3798.5483,4754.088],"psi_tun_abs":[1.0,0.96739,0.9348,0.90222,0.86969,0.83724,0.8049,0.77273,0.74078,0.70909,0.67772,0.64673,0.61618,0.58612,0.55662,0.52772,0.49948,0.47194,0.44516,0.41917,0.39401,0.36971,0.3463,0.3238,0.30222,0.28158,0.26188,0.24313,0.22532,0.20845,0.1925,0.17746,0.1633,0.15002,0.13757,0.12594,0.1151,0.10501,0.09565,0.08697,0.07895,0.07156,0.06475,0.0585,0.05277,0.04752,0.04274,0.03838,0.03441,0.03081,0.02755,0.02459,0.02193,0.01953,0.01737,0.01543,0.01369,0.01213,0.01074,0.0095,0.00839,0.0074,0.00653,0.00575,0.00506,0.00445,0.00391,0.00343,0.00301,0.00264,0.00232,0.00203,0.00178,0.00156,0.00137,0.0012,0.00105,0.00092,0.0008,0.0007,0.00062,0.00054,0.00047,0.00042,0.00037,0.00032,0.00028,0.00025,0.00022,0.0002,0.00017,0.00015,0.00014,0.00012,0.00011,0.0001,9e-05,8e-05,7e-05,7e-05,6e-05,5e-05,5e-05,5e-05,4e-05,4e-05,4e-05,4e-05,3e-05,3e-05,3e-05,3e-05,3e-05,3e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05],"psi_tun_re":[-0.79477,-0.76886,-0.74295,-0.71706,-0.6912,-0.66541,-0.63972,-0.61415,-0.58875,-0.56356,-0.53863,-0.514,-0.48972,-0.46583,-0.44238,-0.41942,-0.39697,-0.37509,-0.3538,-0.33315,-0.31315,-0.29384,-0.27523,-0.25734,-0.2402,-0.22379,-0.20814,-0.19324,-0.17908,-0.16567,-0.15299,-0.14104,-0.12979,-0.11923,-0.10934,-0.10009,-0.09148,-0.08346,-0.07602,-0.06912,-0.06275,-0.05687,-0.05146,-0.04649,-0.04194,-0.03777,-0.03397,-0.0305,-0.02735,-0.02449,-0.02189,-0.01955,-0.01743,-0.01552,-0.0138,-0.01226,-0.01088,-0.00964,-0.00853,-0.00755,-0.00667,-0.00588,-0.00519,-0.00457,-0.00402,-0.00354,-0.00311,-0.00273,-0.0024,-0.0021,-0.00184,-0.00162,-0.00142,-0.00124,-0.00109,-0.00095,-0.00083,-0.00073,-0.00064,-0.00056,-0.00049,-0.00043,-0.00038,-0.00033,-0.00029,-0.00026,-0.00023,-0.0002,-0.00018,-0.00015,-0.00014,-0.00012,-0.00011,-0.0001,-9e-05,-8e-05,-7e-05,-6e-05,-6e-05,-5e-05,-5e-05,-4e-05,-4e-05,-3e-05,-3e-05,-3e-05,-2e-05,-2e-05,-2e-05,-2e-05,-2e-05,-1e-05,-1e-05,-1e-05,-1e-05,-0.0,-0.0,-0.0,0.0,0.0,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,2e-05,2e-05,2e-05,2e-05,2e-05,1e-05,1e-05,1e-05,1e-05,1e-05,0.0,-0.0,-0.0,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,1e-05,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-1e-05,-0.0,1e-05,1e-05,1e-05,0.0,-1e-05,-1e-05,-0.0,0.0,1e-05,1e-05,0.0,-0.0,-1e-05,-1e-05,-0.0,1e-05],"hh_log10":7.39,"tun_log10":-9.98},"14.0":{"sigma":14.0,"S_dS":28.0,"q":[0.0,0.0089,0.0178,0.0267,0.0356,0.0445,0.0534,0.0623,0.0712,0.0801,0.089,0.0979,0.1068,0.1157,0.1246,0.1335,0.1424,0.1513,0.1602,0.1691,0.178,0.1869,0.1958,0.2047,0.2136,0.2225,0.2314,0.2403,0.2492,0.2581,0.267,0.2759,0.2848,0.2937,0.3026,0.3115,0.3204,0.3293,0.3382,0.3471,0.356,0.3648,0.3737,0.3826,0.3915,0.4004,0.4093,0.4182,0.4271,0.436,0.4449,0.4538,0.4627,0.4716,0.4805,0.4894,0.4983,0.5072,0.5161,0.525,0.5339,0.5428,0.5517,0.5606,0.5695,0.5784,0.5873,0.5962,0.6051,0.614,0.6229,0.6318,0.6407,0.6496,0.6585,0.6674,0.6763,0.6852,0.6941,0.703,0.7119,0.7208,0.7297,0.7386,0.7475,0.7564,0.7653,0.7742,0.7831,0.792,0.8009,0.8098,0.8187,0.8276,0.8365,0.8454,0.8543,0.8632,0.8721,0.881,0.8899,0.8988,0.9077,0.9166,0.9255,0.9344,0.9433,0.9522,0.9611,0.97,0.9789,0.9878,0.9967,1.0056,1.0145,1.0234,1.0323,1.0412,1.0501,1.059,1.0679,1.0768,1.0857,1.0945,1.1034,1.1123,1.1212,1.1301,1.139,1.1479,1.1568,1.1657,1.1746,1.1835,1.1924,1.2013,1.2102,1.2191,1.228,1.2369,1.2458,1.2547,1.2636,1.2725,1.2814,1.2903,1.2992,1.3081,1.317,1.3259,1.3348,1.3437,1.3526,1.3615,1.3704,1.3793,1.3882,1.3971,1.406,1.4149,1.4238,1.4327,1.4416,1.4505,1.4594,1.4683,1.4772,1.4861,1.495,1.5039,1.5128,1.5217,1.5306,1.5395,1.5484,1.5573,1.5662,1.5751,1.584,1.5929,1.6018,1.6107,1.6196,1.6285,1.6374,1.6463,1.6552,1.6641,1.673,1.6819,1.6908,1.6997,1.7086,1.7175,1.7264,1.7353,1.7442,1.7531,1.762,1.7709,1.7798,1.7887,1.7976,1.8065,1.8154,1.8242,1.8331,1.842,1.8509,1.8598,1.8687,1.8776,1.8865,1.8954,1.9043,1.9132,1.9221,1.931,1.9399,1.9488,1.9577,1.9666,1.9755,1.9844,1.9933],"u_norm":[0.0,1e-05,3e-05,6e-05,0.00011,0.00016,0.00024,0.00032,0.00042,0.00053,0.00065,0.00079,0.00094,0.0011,0.00127,0.00146,0.00166,0.00186,0.00208,0.00231,0.00256,0.00281,0.00307,0.00334,0.00363,0.00392,0.00422,0.00453,0.00485,0.00518,0.00552,0.00586,0.00621,0.00657,0.00693,0.0073,0.00767,0.00805,0.00844,0.00883,0.00922,0.00962,0.01001,0.01042,0.01082,0.01122,0.01162,0.01203,0.01243,0.01283,0.01323,0.01363,0.01402,0.01441,0.0148,0.01518,0.01556,0.01592,0.01629,0.01664,0.01698,0.01732,0.01765,0.01796,0.01826,0.01855,0.01883,0.01909,0.01934,0.01957,0.01979,0.01999,0.02017,0.02033,0.02047,0.02059,0.02068,0.02076,0.02081,0.02083,0.02083,0.0208,0.02075,0.02066,0.02055,0.0204,0.02022,0.02001,0.01976,0.01948,0.01917,0.01881,0.01842,0.01798,0.01751,0.01699,0.01643,0.01583,0.01518,0.01448,0.01373,0.01294,0.01209,0.01119,0.01024,0.00924,0.00817,0.00705,0.00588,0.00464,0.00334,0.00198,0.00055,-0.00094,-0.0025,-0.00412,-0.00582,-0.00759,-0.00943,-0.01134,-0.01333,-0.0154,-0.01755,-0.01977,-0.02208,-0.02447,-0.02695,-0.02951,-0.03216,-0.0349,-0.03773,-0.04065,-0.04367,-0.04678,-0.04999,-0.0533,-0.05671,-0.06023,-0.06385,-0.06757,-0.07141,-0.07535,-0.07941,-0.08357,-0.08786,-0.09226,-0.09677,-0.10141,-0.10617,-0.11106,-0.11607,-0.12121,-0.12648,-0.13188,-0.13741,-0.14308,-0.14889,-0.15484,-0.16093,-0.16716,-0.17353,-0.18006,-0.18673,-0.19356,-0.20053,-0.20767,-0.21496,-0.22241,-0.23002,-0.2378,-0.24574,-0.25385,-0.26213,-0.27058,-0.27921,-0.28801,-0.297,-0.30616,-0.31551,-0.32504,-0.33476,-0.34467,-0.35477,-0.36507,-0.37556,-0.38625,-0.39715,-0.40825,-0.41955,-0.43106,-0.44279,-0.45472,-0.46688,-0.47925,-0.49184,-0.50465,-0.51769,-0.53095,-0.54445,-0.55818,-0.57214,-0.58634,-0.60079,-0.61547,-0.6304,-0.64558,-0.66101,-0.67669,-0.69262,-0.70882,-0.72527,-0.74199,-0.75897,-0.77623,-0.79375,-0.81155,-0.82963,-0.84798,-0.86662,-0.88554,-0.90475,-0.92425,-0.94404,-0.96413,-0.98451],"psi_hh":[1.0,1.0,1.0,1.0001,1.0002,1.0006,1.0012,1.0022,1.0038,1.006,1.0092,1.0135,1.0191,1.0263,1.0355,1.0468,1.0607,1.0775,1.0978,1.1218,1.1502,1.1836,1.2225,1.2677,1.32,1.3804,1.4499,1.5296,1.621,1.7256,1.8451,1.9818,2.138,2.3164,2.5205,2.7538,3.0209,3.3269,3.6779,4.0811,4.5448,5.0789,5.695,6.4069,7.231,8.1864,9.2962,10.5876,12.0929,13.8508,15.9073,18.3176,21.1474,24.4756,28.3968,33.0243,38.4944,44.9709,52.6513,61.773,72.6225,85.5456,100.9593,119.368,141.3807,167.7343,199.3198,237.2153,282.7255,337.4291,403.2368,482.4603,577.8958,692.9246,831.6332,998.9572,1200.853,1444.5022,1738.5544,2093.4135,2521.5756,3038.0249,3660.6954,4411.0068,5314.482,6401.4535,7707.8652,9276.1726,11156.3423,13406.9467,16096.3416,19303.9063,23121.3127,27653.7747,33021.2086,39359.2103,46819.7272,55571.2664,65798.4444,77700.6377,91489.4519,107384.6827,125608.4024,146376.7789,169889.2269,196314.5089,225773.467,258318.1827,293907.5502,332379.5237,373420.6752,416534.1875,461008.0107,505885.6173,549942.5743,591672.9661,629290.4584,660749.3853,683791.5162,696023.9317,695032.4996,678533.5781,644563.5942,591701.9217,519317.0137,427819.2115,318896.4951,195702.403,62959.5395,-73061.0687,-204723.3328,-323403.4943,-420078.0465,-486115.4086,-514233.1599,-499544.9867,-440581.6706,-340134.761,-205748.4376,-49684.1333,111786.9091,259839.069,375263.1565,441178.8262,445958.6037,385890.9733,267018.7848,105590.401,-73310.6869,-239120.3648,-360895.2982,-413452.419,-383393.4799,-273575.6324,-104597.105,87730.2605,259135.2046,366961.2737,381474.0325,295430.9385,128744.5978,-74155.7419,-254869.0775,-357587.1706,-347290.9797,-223615.6856,-24658.9366,182491.4562,323314.3387,343244.9031,230935.7573,27078.957,-187405.1718,-322090.2313,-315958.8713,-167814.4851,57665.1051,255051.9215,326681.5244,233041.9886,18515.1685,-205300.2229,-315612.7619,-247282.0155,-35605.8213,196648.8622,307756.7936,225045.9621,-2582.6642,-227741.0597,-297502.8889,-159884.1847,91371.3134,274873.4496,251647.3011,35262.691,-208027.2364,-282850.4427,-124216.1715,138568.14,280658.6651,174332.6976,-88969.2753,-268972.3249,-194288.1535,67492.4553,261534.0527,191279.4642,-75394.2831,-261574.6792,-166306.4758,110541.0022,262465.1102,114385.5461,-165934.2295,-247901.4172,-29537.7489,224029.8996,194480.9581,-84106.9282,-251219.4202,-83110.2935,196596.1472,203215.7345,-75810.8236],"psi_tun_abs":[1.0,0.9613,0.92261,0.88397,0.84541,0.80701,0.76883,0.73095,0.69347,0.65648,0.62007,0.58434,0.54939,0.5153,0.48216,0.45005,0.41904,0.38919,0.36056,0.33319,0.3071,0.28233,0.25889,0.23678,0.216,0.19653,0.17836,0.16144,0.14575,0.13124,0.11788,0.1056,0.09436,0.08411,0.07478,0.06631,0.05866,0.05177,0.04557,0.04002,0.03506,0.03064,0.02672,0.02324,0.02017,0.01747,0.0151,0.01302,0.0112,0.00962,0.00824,0.00705,0.00601,0.00512,0.00435,0.0037,0.00313,0.00265,0.00224,0.00189,0.00159,0.00133,0.00112,0.00094,0.00079,0.00066,0.00055,0.00046,0.00038,0.00032,0.00026,0.00022,0.00018,0.00015,0.00013,0.0001,9e-05,7e-05,6e-05,5e-05,4e-05,3e-05,3e-05,2e-05,2e-05,2e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"psi_tun_re":[-0.28617,-0.27509,-0.26402,-0.25296,-0.24193,-0.23094,-0.22001,-0.20918,-0.19845,-0.18786,-0.17744,-0.16722,-0.15722,-0.14746,-0.13798,-0.12879,-0.11992,-0.11138,-0.10318,-0.09535,-0.08788,-0.08079,-0.07409,-0.06776,-0.06181,-0.05624,-0.05104,-0.0462,-0.04171,-0.03756,-0.03373,-0.03022,-0.027,-0.02407,-0.0214,-0.01898,-0.01679,-0.01481,-0.01304,-0.01145,-0.01003,-0.00877,-0.00765,-0.00665,-0.00577,-0.005,-0.00432,-0.00372,-0.0032,-0.00275,-0.00236,-0.00202,-0.00172,-0.00147,-0.00125,-0.00106,-0.0009,-0.00076,-0.00064,-0.00054,-0.00045,-0.00038,-0.00032,-0.00027,-0.00022,-0.00019,-0.00016,-0.00013,-0.00011,-9e-05,-8e-05,-6e-05,-5e-05,-4e-05,-4e-05,-3e-05,-2e-05,-2e-05,-2e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-1e-05,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0,0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,-0.0,-0.0,0.0],"hh_log10":10.77,"tun_log10":-13.53}},"instantons":{"Starobinsky_5.35":{"potential":"Starobinsky_R2","phi_re_SP":5.35,"chi0_im_SP":-0.01096,"tau_turn":1.57079,"Re_SE_over_sig":-0.99987,"im_b_end":4.85e-16,"im_phi_end":2.47e-17,"tau_e":[0.0001,0.0397,0.0793,0.1189,0.1585,0.1981,0.2377,0.2773,0.3169,0.3565,0.3961,0.4357,0.4753,0.5149,0.5545,0.5941,0.6337,0.6733,0.7129,0.7524,0.792,0.8316,0.8712,0.9108,0.9504,0.99,1.0296,1.0692,1.1088,1.1484,1.188,1.2276,1.2672,1.3068,1.3464,1.386,1.4256,1.4652,1.5048,1.5444],"b_e_re":[0.0001,0.0397,0.0792,0.1186,0.1578,0.1968,0.2355,0.2737,0.3116,0.349,0.3858,0.422,0.4576,0.4924,0.5265,0.5597,0.5921,0.6235,0.654,0.6834,0.7118,0.739,0.7651,0.79,0.8137,0.836,0.8571,0.8768,0.8952,0.9121,0.9276,0.9417,0.9543,0.9653,0.9749,0.983,0.9895,0.9944,0.9978,0.9996],"b_e_im":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001],"p_e_re":[5.35,5.35,5.35,5.35,5.3501,5.3501,5.3501,5.3502,5.3503,5.3503,5.3504,5.3505,5.3506,5.3507,5.3508,5.351,5.3511,5.3512,5.3514,5.3516,5.3517,5.3519,5.3521,5.3523,5.3526,5.3528,5.3531,5.3533,5.3536,5.3539,5.3542,5.3545,5.3549,5.3553,5.3557,5.3561,5.3565,5.357,5.3574,5.358],"p_e_im":[-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.011,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109,-0.0109],"t_l":[0.0,0.1453,0.2905,0.4358,0.581,0.7263,0.8715,1.0168,1.162,1.3073,1.4525,1.5978,1.743,1.8883,2.0335,2.1788,2.324,2.4693,2.6145,2.7598,2.905,3.0503,3.1955,3.3408,3.486,3.6313,3.7765,3.9218,4.067,4.2123,4.3575,4.5028,4.648,4.7933,4.9385,5.0838,5.2291,5.3743,5.5196,5.6648,5.8101,5.9553,6.1006,6.2458,6.3911],"b_l_re":[1.0,1.0105,1.0424,1.0964,1.1735,1.2754,1.4043,1.5629,1.7545,1.9831,2.2537,2.5719,2.9445,3.3792,3.8854,4.4737,5.1565,5.9483,6.8657,7.9282,9.1582,10.5817,12.2288,14.1342,16.3382,18.8874,21.8356,25.2451,29.1878,33.7471,39.0193,45.1157,52.165,60.3162,69.7413,80.6395,93.2408,107.8113,124.6589,144.1391,166.6633,192.7072,222.8207,257.6395,297.8989],"b_l_im":[0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_l_re":[5.3583,5.3581,5.3574,5.3565,5.3552,5.3539,5.3525,5.351,5.3496,5.3483,5.347,5.3457,5.3445,5.3434,5.3423,5.3412,5.3401,5.339,5.3379,5.3369,5.3358,5.3348,5.3338,5.3327,5.3317,5.3307,5.3296,5.3286,5.3276,5.3265,5.3255,5.3245,5.3234,5.3224,5.3214,5.3203,5.3193,5.3182,5.3172,5.3162,5.3151,5.3141,5.313,5.312,5.3109],"p_l_im":[-0.0109,-0.0089,-0.007,-0.0053,-0.004,-0.0029,-0.002,-0.0014,-0.001,-0.0006,-0.0004,-0.0003,-0.0002,-0.0001,-0.0001,-0.0001,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]},"SYM0_Arctan2_4.34":{"potential":"SYM0_Arctan2","phi_re_SP":4.34,"chi0_im_SP":-0.03915,"tau_turn":1.57073,"Re_SE_over_sig":-0.99832,"im_b_end":2.29e-17,"im_phi_end":1.21e-16,"tau_e":[0.0001,0.0397,0.0793,0.1189,0.1585,0.1981,0.2377,0.2773,0.3169,0.3565,0.3961,0.4357,0.4752,0.5148,0.5544,0.594,0.6336,0.6732,0.7128,0.7524,0.792,0.8316,0.8712,0.9108,0.9504,0.99,1.0296,1.0692,1.1088,1.1484,1.188,1.2276,1.2672,1.3068,1.3464,1.3859,1.4255,1.4651,1.5047,1.5443],"b_e_re":[0.0001,0.0397,0.0792,0.1186,0.1578,0.1968,0.2354,0.2737,0.3116,0.349,0.3858,0.422,0.4576,0.4924,0.5265,0.5597,0.5921,0.6235,0.654,0.6834,0.7118,0.739,0.7651,0.79,0.8136,0.836,0.857,0.8767,0.8951,0.912,0.9275,0.9415,0.9541,0.9651,0.9747,0.9827,0.9892,0.9941,0.9974,0.9992],"b_e_im":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0003,0.0003,0.0003,0.0004,0.0004,0.0005,0.0005,0.0006,0.0006,0.0007,0.0008,0.0008,0.0009,0.001,0.0011,0.0011,0.0012,0.0013,0.0014],"p_e_re":[4.34,4.34,4.3401,4.3401,4.3402,4.3404,4.3405,4.3407,4.3409,4.3412,4.3415,4.3418,4.3422,4.3425,4.343,4.3434,4.3439,4.3444,4.345,4.3456,4.3462,4.3469,4.3476,4.3484,4.3492,4.35,4.3509,4.3519,4.3529,4.3539,4.3551,4.3562,4.3575,4.3588,4.3602,4.3617,4.3632,4.3649,4.3666,4.3684],"p_e_im":[-0.0392,-0.0392,-0.0392,-0.0392,-0.0392,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.0391,-0.039,-0.039,-0.039,-0.039,-0.039,-0.039,-0.039,-0.039,-0.0389,-0.0389,-0.0389,-0.0389,-0.0389,-0.0389,-0.0388,-0.0388,-0.0388,-0.0388,-0.0387],"t_l":[0.0,0.1453,0.2905,0.4358,0.581,0.7263,0.8715,1.0168,1.162,1.3073,1.4525,1.5978,1.743,1.8883,2.0335,2.1788,2.324,2.4693,2.6145,2.7598,2.905,3.0503,3.1955,3.3408,3.486,3.6313,3.7765,3.9218,4.067,4.2123,4.3575,4.5028,4.648,4.7933,4.9385,5.0838,5.2291,5.3743,5.5196,5.6648,5.8101,5.9553,6.1006,6.2458,6.3911],"b_l_re":[0.9995,1.0098,1.0415,1.0953,1.1723,1.2741,1.4029,1.5613,1.7526,1.981,2.2512,2.5689,2.9407,3.3746,3.8796,4.4663,5.1471,5.9364,6.8507,7.9091,9.1341,10.5512,12.1902,14.0855,16.2769,18.8104,21.739,25.1243,29.037,33.5592,38.7856,44.8257,51.8058,59.872,69.1931,79.9639,92.4096,106.7904,123.4067,142.6055,164.7878,190.4164,220.0262,254.2348,293.7556],"b_l_im":[0.0015,0.0012,0.001,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_l_re":[4.3697,4.3689,4.3665,4.363,4.3586,4.3537,4.3486,4.3435,4.3385,4.3337,4.329,4.3246,4.3203,4.3161,4.3121,4.3081,4.3042,4.3004,4.2965,4.2927,4.289,4.2852,4.2815,4.2777,4.274,4.2702,4.2665,4.2627,4.259,4.2552,4.2515,4.2477,4.2439,4.2401,4.2364,4.2326,4.2288,4.225,4.2212,4.2173,4.2135,4.2097,4.2059,4.202,4.1982],"p_l_im":[-0.0387,-0.0316,-0.0249,-0.019,-0.014,-0.0101,-0.0071,-0.0049,-0.0034,-0.0023,-0.0015,-0.001,-0.0007,-0.0004,-0.0003,-0.0002,-0.0001,-0.0001,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]},"Monomial_Phi2_14.8":{"potential":"Monomial_Phi2","phi_re_SP":14.8,"chi0_im_SP":-0.0709,"tau_turn":1.57054,"Re_SE_over_sig":-0.99442,"im_b_end":4e-16,"im_phi_end":5.4e-17,"tau_e":[0.0001,0.0397,0.0793,0.1189,0.1585,0.1981,0.2376,0.2772,0.3168,0.3564,0.396,0.4356,0.4752,0.5148,0.5544,0.594,0.6336,0.6731,0.7127,0.7523,0.7919,0.8315,0.8711,0.9107,0.9503,0.9899,1.0295,1.0691,1.1086,1.1482,1.1878,1.2274,1.267,1.3066,1.3462,1.3858,1.4254,1.465,1.5046,1.5441],"b_e_re":[0.0001,0.0397,0.0792,0.1186,0.1578,0.1968,0.2354,0.2737,0.3116,0.3489,0.3857,0.422,0.4575,0.4923,0.5264,0.5596,0.592,0.6234,0.6539,0.6833,0.7117,0.7389,0.765,0.7898,0.8135,0.8358,0.8568,0.8765,0.8948,0.9117,0.9272,0.9412,0.9537,0.9647,0.9741,0.9821,0.9885,0.9933,0.9965,0.9982],"b_e_im":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0003,0.0003,0.0004,0.0005,0.0005,0.0006,0.0007,0.0009,0.001,0.0011,0.0013,0.0014,0.0016,0.0017,0.0019,0.0021,0.0023,0.0025,0.0028,0.003,0.0032,0.0035,0.0038,0.004,0.0043,0.0046],"p_e_re":[14.8,14.8,14.8001,14.8002,14.8004,14.8007,14.801,14.8013,14.8017,14.8022,14.8027,14.8033,14.8039,14.8046,14.8053,14.8061,14.807,14.808,14.809,14.81,14.8112,14.8124,14.8137,14.8151,14.8165,14.8181,14.8197,14.8214,14.8233,14.8252,14.8272,14.8294,14.8316,14.834,14.8365,14.8392,14.842,14.845,14.8481,14.8515],"p_e_im":[-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.0709,-0.071,-0.071,-0.071,-0.071,-0.071,-0.071,-0.071,-0.071,-0.071,-0.071,-0.0711,-0.0711,-0.0711,-0.0711,-0.0711,-0.0711,-0.0712,-0.0712,-0.0712,-0.0713,-0.0713],"t_l":[0.0,0.1453,0.2905,0.4358,0.581,0.7263,0.8715,1.0168,1.162,1.3073,1.4525,1.5978,1.743,1.8883,2.0335,2.1788,2.324,2.4693,2.6145,2.7598,2.905,3.0503,3.1955,3.3408,3.486,3.6313,3.7765,3.9218,4.067,4.2123,4.3575,4.5028,4.648,4.7933,4.9385,5.0838,5.2291,5.3743,5.5196,5.6648,5.8101,5.9553,6.1006,6.2458,6.3911],"b_l_re":[0.9984,1.008,1.0392,1.0927,1.1694,1.2709,1.3994,1.5574,1.7482,1.9759,2.2451,2.5614,2.9316,3.3633,3.8654,4.4485,5.1247,5.9081,6.8148,7.8638,9.0767,10.4787,12.0988,13.9705,16.1324,18.6293,21.5125,24.8415,28.6847,33.1213,38.2423,44.1529,50.9744,58.8464,67.9301,78.4114,90.5044,104.456,120.5508,139.1169,160.5321,185.2322,213.7192,246.5714,284.4556],"b_l_im":[0.0048,0.0041,0.0033,0.0026,0.002,0.0015,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_l_re":[14.8538,14.8525,14.8486,14.8423,14.8345,14.8257,14.8165,14.8072,14.7982,14.7895,14.7811,14.7731,14.7654,14.7579,14.7506,14.7436,14.7366,14.7297,14.723,14.7162,14.7096,14.7029,14.6963,14.6897,14.6831,14.6765,14.67,14.6634,14.6569,14.6503,14.6438,14.6372,14.6307,14.6241,14.6176,14.6111,14.6045,14.598,14.5914,14.5849,14.5784,14.5718,14.5653,14.5587,14.5522],"p_l_im":[-0.0713,-0.0583,-0.046,-0.0351,-0.026,-0.0188,-0.0132,-0.0092,-0.0062,-0.0042,-0.0028,-0.0019,-0.0012,-0.0008,-0.0005,-0.0003,-0.0002,-0.0001,-0.0001,-0.0001,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]},"Monomial_Phi2_8.0":{"potential":"Monomial_Phi2","phi_re_SP":8.0,"chi0_im_SP":-0.13182,"tau_turn":1.56986,"Re_SE_over_sig":-0.98094,"im_b_end":4.83e-16,"im_phi_end":8.45e-17,"tau_e":[0.0001,0.0397,0.0792,0.1188,0.1584,0.198,0.2375,0.2771,0.3167,0.3563,0.3958,0.4354,0.475,0.5146,0.5541,0.5937,0.6333,0.6729,0.7124,0.752,0.7916,0.8311,0.8707,0.9103,0.9499,0.9894,1.029,1.0686,1.1082,1.1477,1.1873,1.2269,1.2665,1.306,1.3456,1.3852,1.4248,1.4643,1.5039,1.5435],"b_e_re":[0.0001,0.0397,0.0792,0.1185,0.1577,0.1967,0.2353,0.2736,0.3114,0.3488,0.3856,0.4218,0.4573,0.4921,0.5262,0.5594,0.5917,0.6232,0.6536,0.683,0.7113,0.7385,0.7645,0.7894,0.8129,0.8352,0.8562,0.8758,0.894,0.9107,0.9261,0.9399,0.9522,0.963,0.9723,0.98,0.986,0.9905,0.9934,0.9946],"b_e_im":[0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0002,0.0002,0.0003,0.0004,0.0006,0.0007,0.0009,0.0011,0.0013,0.0016,0.0019,0.0022,0.0026,0.0029,0.0034,0.0038,0.0043,0.0048,0.0054,0.006,0.0066,0.0073,0.008,0.0087,0.0095,0.0103,0.0112,0.0121,0.013,0.014,0.0149,0.0159],"p_e_re":[8.0,8.0,8.0002,8.0004,8.0008,8.0012,8.0018,8.0024,8.0032,8.004,8.005,8.006,8.0072,8.0085,8.0099,8.0114,8.013,8.0147,8.0166,8.0186,8.0207,8.023,8.0254,8.0279,8.0306,8.0335,8.0365,8.0397,8.0431,8.0466,8.0504,8.0544,8.0586,8.063,8.0677,8.0726,8.0779,8.0834,8.0893,8.0956],"p_e_im":[-0.1318,-0.1318,-0.1318,-0.1318,-0.1318,-0.1318,-0.1319,-0.1319,-0.1319,-0.1319,-0.1319,-0.1319,-0.1319,-0.132,-0.132,-0.132,-0.1321,-0.1321,-0.1321,-0.1322,-0.1322,-0.1322,-0.1323,-0.1324,-0.1324,-0.1325,-0.1325,-0.1326,-0.1327,-0.1328,-0.1329,-0.133,-0.1331,-0.1333,-0.1334,-0.1336,-0.1337,-0.1339,-0.1341,-0.1344],"t_l":[0.0,0.1453,0.2905,0.4358,0.581,0.7263,0.8715,1.0168,1.162,1.3073,1.4525,1.5978,1.743,1.8883,2.0335,2.1788,2.324,2.4693,2.6145,2.7598,2.905,3.0503,3.1955,3.3408,3.486,3.6313,3.7765,3.9218,4.067,4.2123,4.3575,4.5028,4.648,4.7933,4.9385,5.0838,5.2291,5.3743,5.5196,5.6648,5.8101,5.9553,6.1006,6.2458,6.3911],"b_l_re":[0.9946,1.0018,1.0312,1.0834,1.1591,1.2597,1.3871,1.5437,1.7327,1.9578,2.2236,2.5355,2.8998,3.3239,3.8162,4.3866,5.0467,5.8094,6.69,7.706,8.8775,10.2274,11.7823,13.5727,15.6334,18.0046,20.7323,23.869,27.4754,31.6205,36.3838,41.8562,48.1416,55.3592,63.6455,73.1564,84.0705,96.5919,110.9543,127.4245,146.3077,167.9527,192.7578,221.1781,253.7332],"b_l_im":[0.0166,0.0141,0.0114,0.0089,0.0068,0.0051,0.0038,0.0028,0.002,0.0015,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"p_l_re":[8.0999,8.0981,8.0911,8.0797,8.0651,8.0487,8.0315,8.0142,7.9974,7.9812,7.9656,7.9507,7.9364,7.9226,7.9091,7.896,7.8831,7.8704,7.8579,7.8454,7.8331,7.8208,7.8086,7.7964,7.7842,7.772,7.7599,7.7478,7.7357,7.7236,7.7115,7.6994,7.6873,7.6752,7.6631,7.651,7.6389,7.6269,7.6148,7.6027,7.5906,7.5785,7.5664,7.5544,7.5423],"p_l_im":[-0.1345,-0.1101,-0.0868,-0.0662,-0.0489,-0.0352,-0.0248,-0.0171,-0.0117,-0.0079,-0.0052,-0.0035,-0.0023,-0.0015,-0.001,-0.0006,-0.0004,-0.0003,-0.0002,-0.0001,-0.0001,-0.0001,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0]}},"cmb_models":[{"model":"Starobinsky_R2","phi_star_mpl":5.321309841346991,"n_star":55.0,"n_s":0.9648850934822492,"r_005":0.003549725186246377,"V_star_quarter_GeV":7922533348809640.0,"V_star_over_MPl4":1.1200309461250459e-10,"H_star_over_MPl":6.1104172219954e-06,"S_dS_star":2114856794320.2095,"S_dS_south_pole":2114562681815.7405,"logL_SPA_BK18_DESI2":-3.7850932002409854,"logL_Planck18_BK18":-1.6956201418165864,"passes_BK18_r95":1,"instanton_converged":1,"instanton_chi0_im":-0.011217622266120983,"instanton_Re_SE_over_sig":-0.9998609302978533,"N_tot_min_for_DESI_curvature":63.84803846510684},{"model":"SYM0_Arctan2","phi_star_mpl":6.104322010382921,"n_star":55.0,"n_s":0.9741341947877286,"r_005":0.010730409757732066,"V_star_quarter_GeV":1.0445847602381734e+16,"V_star_over_MPl4":3.384920400941549e-10,"H_star_over_MPl":1.0623388072633852e-05,"S_dS_star":699781612472.3545,"S_dS_south_pole":699489506358.5265,"logL_SPA_BK18_DESI2":-0.15694999557548694,"logL_Planck18_BK18":-0.8826247255884156,"passes_BK18_r95":1,"instanton_converged":1,"instanton_chi0_im":-0.019409593116218073,"instanton_Re_SE_over_sig":-0.9995825753226125,"N_tot_min_for_DESI_curvature":63.84803846510684},{"model":"PolyAlphaAttractor_k2","phi_star_mpl":4.446810612952239,"n_star":55.0,"n_s":0.9719289817622686,"r_005":0.0036392459478021147,"V_star_quarter_GeV":7971543296583520.0,"V_star_over_MPl4":1.1480038788388404e-10,"H_star_over_MPl":6.186255566690067e-06,"S_dS_star":2063324959021.3018,"S_dS_south_pole":2063032264717.999,"logL_SPA_BK18_DESI2":-0.342704897960326,"logL_Planck18_BK18":-0.7687759426547344,"passes_BK18_r95":1,"instanton_converged":1,"instanton_chi0_im":-0.011319083718310441,"instanton_Re_SE_over_sig":-0.9998581443499615,"N_tot_min_for_DESI_curvature":63.84803846510684},{"model":"Monomial_Phi2","phi_star_mpl":14.760156018871296,"n_star":55.0,"n_s":0.9633752678504695,"r_005":0.14405430278592185,"V_star_quarter_GeV":2.0002730753356876e+16,"V_star_over_MPl4":4.551251919187867e-09,"H_star_over_MPl":3.9009130634409234e-05,"S_dS_star":52045131720.24373,"S_dS_south_pole":51753319524.67554,"logL_SPA_BK18_DESI2":-52.22443755784951,"logL_Planck18_BK18":-46.96390169280249,"passes_BK18_r95":0,"instanton_converged":1,"instanton_chi0_im":-0.07109292036172334,"instanton_Re_SE_over_sig":-0.994393093341818,"N_tot_min_for_DESI_curvature":63.84803846510684}],"real_anchors":{"SPA_BK18_DESI2_n_s":[0.9727619104645682,0.002896689247942179],"SPA_BK18_DESI2_r95":0.034892230340149,"SPA_BK18_DESI2_A_s":2.1298066255166143e-09,"SPA_BK18_DESI2_H0":68.09832443630683,"exp10_DESI2_Planck_Omega_k_95_lower":-0.001,"k_pivot_over_H0":220.11735272605677},"picard_lefschetz":{"saddles":[{"name":"FLT_Vilenkin_N_++","N_re":0.7071067811865476,"N_im":1.0,"Re_iSL":-4.0,"Im_iSL":-1.4142135623730951,"d2_re":-4.0,"d2_im":5.65685424949238},{"name":"FLT_Mirror_N_-+","N_re":-0.7071067811865476,"N_im":1.0,"Re_iSL":-4.0,"Im_iSL":1.4142135623730951,"d2_re":-4.0,"d2_im":-5.65685424949238},{"name":"HartleHawking_N_+-","N_re":0.7071067811865476,"N_im":-1.0,"Re_iSL":4.0,"Im_iSL":-1.4142135623730951,"d2_re":4.0,"d2_im":5.65685424949238},{"name":"HH_Mirror_N_--","N_re":-0.7071067811865476,"N_im":-1.0,"Re_iSL":4.0,"Im_iSL":1.4142135623730951,"d2_re":4.0,"d2_im":-5.65685424949238}],"perturbations":[{"ell":2,"analytic_abs_Re_iS2":1.0,"FLT_N_++_Re_iS2":0.9999999999986331,"FLT_N_++_Im_iS2":-0.3535533905924958,"FLT_N_++_rel_err":1.3669065879184927e-12,"HH_N_+-_Re_iS2":-0.9999999999986331,"HH_N_+-_Im_iS2":-0.3535533905924958,"HH_N_+-_rel_err":1.3669065879184927e-12},{"ell":4,"analytic_abs_Re_iS2":2.727272727272727,"FLT_N_++_Re_iS2":2.7272727272729087,"FLT_N_++_Im_iS2":-0.4821182599007574,"FLT_N_++_rel_err":6.659857850384772e-14,"HH_N_+-_Re_iS2":-2.7272727272729087,"HH_N_+-_Im_iS2":-0.4821182599007574,"HH_N_+-_rel_err":6.659857850384772e-14},{"ell":8,"analytic_abs_Re_iS2":5.8604651162790695,"FLT_N_++_Re_iS2":5.86046511627932,"FLT_N_++_Im_iS2":-0.5179968280799971,"FLT_N_++_rel_err":4.273829967176079e-14,"HH_N_+-_Re_iS2":-5.86046511627932,"HH_N_+-_Im_iS2":-0.5179968280799971,"HH_N_+-_rel_err":4.273829967176079e-14},{"ell":12,"analytic_abs_Re_iS2":8.906574394463668,"FLT_N_++_Re_iS2":8.90657439446446,"FLT_N_++_Im_iS2":-0.5248249292903253,"FLT_N_++_rel_err":8.895172434252365e-14,"HH_N_+-_Re_iS2":-8.90657439446446,"HH_N_+-_Im_iS2":-0.5248249292903253,"HH_N_+-_rel_err":8.895172434252365e-14},{"ell":16,"analytic_abs_Re_iS2":11.929824561403509,"FLT_N_++_Re_iS2":11.929824561404597,"FLT_N_++_Im_iS2":-0.5272287403597966,"FLT_N_++_rel_err":9.12760063610061e-14,"HH_N_+-_Re_iS2":-11.929824561404597,"HH_N_+-_Im_iS2":-0.5272287403597966,"HH_N_+-_rel_err":9.12760063610061e-14}]}};
+
+    let geomMode = "no_boundary";
+    let ghostCone = true;
+    let alphaCone = 1.00;
+    let uJourney = 0; // 0..1000 (0..450 Euclidean, 450 Equator, 450..1000 Lorentzian)
+    let yaw = 0.45, pitch = 0.36;
+    let dragging = false, lastX = 0, lastY = 0;
+    let playing = false, animId = null, animPhase = 0;
+
+    let sigmaKey = "6.0";
+    let wdwRule = "both";
+    let saddleMode = "hh";
+    let potKey = "Starobinsky_5.35";
+
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = (v, fb) => cs.getPropertyValue(v).trim() || fb;
+      return {
+        bg: get("--background", "#0e1116"),
+        card: get("--card", "#161b22"),
+        fg: get("--foreground", "#eef1f4"),
+        muted: get("--muted-foreground", "#9aa4b2"),
+        border: get("--border", "rgba(255,255,255,0.14)"),
+        primary: get("--primary", "#d99b38"),
+        c1: get("--chart-1", "#60a5fa"),
+        c2: get("--chart-2", "#f59e0b"),
+        c3: get("--chart-3", "#34d399"),
+        c4: get("--chart-4", "#a78bfa"),
+        warn: get("--warning", "#f59e0b"),
+        err: get("--error", "#ef4444"),
+        ok: get("--success", "#10b981"),
+      };
+    }
+
+    function fmtSci(val, unit = "") {
+      if (val === 0) return "0" + (unit ? " " + unit : "");
+      const av = Math.abs(val);
+      if (av >= 0.01 && av < 10000) return val.toPrecision(3) + (unit ? " " + unit : "");
+      const exp = Math.floor(Math.log10(av));
+      const mant = (val / Math.pow(10, exp)).toFixed(2);
+      return `${mant}×10^${exp}${unit ? " " + unit : ""}`;
+    }
+
+    function getState() {
+      const u = uJourney / 1000.0;
+      const tauMax = Math.PI / 2.0;
+      const tMax = 1.65;
+      const alpha = geomMode === "cone_sandbox" ? alphaCone : 1.00;
+      let isEucl = u <= 0.45;
+      let tau = 0, tLor = 0, rad = 0, zHeight = -1.0;
+      if (isEucl) {
+        const f = u / 0.45;
+        tau = f * tauMax;
+        if (geomMode === "classical_cone") {
+          const z = -1.0 + f * 1.0;
+          zHeight = z;
+          rad = Math.sqrt(Math.max(0, f));
+        } else {
+          rad = alpha * Math.sin(tau);
+          zHeight = -Math.cos(tau);
+        }
+      } else {
+        const f = (u - 0.45) / 0.55;
+        tLor = f * tMax;
+        tau = tauMax;
+        if (geomMode === "classical_cone") {
+          zHeight = Math.sinh(tLor);
+          rad = Math.sqrt(1.0 + zHeight * 1.65);
+        } else {
+          rad = alpha * Math.cosh(tLor);
+          zHeight = Math.sinh(tLor);
+        }
+      }
+      // Compute 4D K / K_S4 at South Pole probe (tau=0.05) for deformed tip
+      let kRatio = 1.0;
+      if (geomMode === "classical_cone") {
+        kRatio = isEucl && tau < 0.15 ? 1e12 : 24414.1 * Math.pow(Math.max(0.05, rad), -4);
+      } else if (geomMode === "cone_sandbox" && Math.abs(alpha - 1.0) > 1e-4) {
+        const s0 = Math.sin(0.05), c0 = Math.cos(0.05);
+        const termSp = (alpha * alpha * c0 * c0 - 1.0) / Math.pow(alpha * s0, 2);
+        kRatio = 0.5 * (1.0 + termSp * termSp);
+      }
+      const deficitDeg = geomMode === "classical_cone" ? 180.0 : 360.0 * (1.0 - alpha);
+      return { u, isEucl, tau, tLor, rad, zHeight, alpha, kRatio, deficitDeg };
+    }
+
+    function project3D(x, y, z, cx, cy, scale) {
+      // Rotate around Y by yaw, then around X by pitch
+      const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cyaw + z * syaw;
+      const z1 = -x * syaw + z * cyaw;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const persp = 5.2 / (5.2 - z2 * 0.55);
+      return {
+        sx: cx + x1 * scale * persp,
+        sy: cy - y2 * scale * persp,
+        depth: z2,
+      };
+    }
+
+    function drawGeomLab(st) {
+      const canvas = document.getElementById("geomCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.50, cy = H * 0.55, scale = 68;
+      const alpha = st.alpha;
+      const nLatEucl = 10, nLatLor = 10, nLon = 24;
+
+      function surfacePoint(uFrac, phi, isCone = false) {
+        if (isCone) {
+          const zTop = Math.sinh(1.65);
+          const z = -1.0 + uFrac * (1.0 + zTop);
+          const rMax = Math.cosh(1.65);
+          const r = rMax * Math.sqrt(Math.max(0, uFrac));
+          return [r * Math.cos(phi), z, r * Math.sin(phi)];
+        }
+        if (uFrac <= 0.45) {
+          const f = uFrac / 0.45;
+          const tau = f * Math.PI * 0.5;
+          const r = alpha * Math.sin(tau);
+          const z = -Math.cos(tau);
+          return [r * Math.cos(phi), z, r * Math.sin(phi)];
+        }
+        const f = (uFrac - 0.45) / 0.55;
+        const t = f * 1.65;
+        const r = alpha * Math.cosh(t);
+        const z = Math.sinh(t);
+        return [r * Math.cos(phi), z, r * Math.sin(phi)];
+      }
+
+      // 1. Optional Ghost Classical Singular Cone (red dashed)
+      if (ghostCone || geomMode === "classical_cone") {
+        ctx.save();
+        ctx.strokeStyle = geomMode === "classical_cone" ? tc.err : "rgba(239,68,68,0.42)";
+        ctx.lineWidth = geomMode === "classical_cone" ? 2.0 : 1.2;
+        if (geomMode !== "classical_cone") ctx.setLineDash([4, 4]);
+        for (let k = 0; k <= 8; k++) {
+          const uf = k / 8;
+          ctx.beginPath();
+          for (let j = 0; j <= nLon; j++) {
+            const p = project3D(...surfacePoint(uf, (j / nLon) * Math.PI * 2, true), cx, cy, scale);
+            if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        for (let j = 0; j < 8; j++) {
+          const phi = (j / 8) * Math.PI * 2;
+          ctx.beginPath();
+          for (let k = 0; k <= 24; k++) {
+            const p = project3D(...surfacePoint(k / 24, phi, true), cx, cy, scale);
+            if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 2. Hawking-Hartle Smooth S^4 Cap + Lorentzian Flare (if not pure classical cone)
+      if (geomMode !== "classical_cone") {
+        // Meridians
+        for (let j = 0; j < 12; j++) {
+          const phi = (j / 12) * Math.PI * 2;
+          // Euclidean segment
+          ctx.strokeStyle = Math.abs(alpha - 1.0) > 0.03 ? "rgba(245,158,11,0.55)" : "rgba(96,165,250,0.48)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let k = 0; k <= 18; k++) {
+            const p = project3D(...surfacePoint((k / 18) * 0.45, phi, false), cx, cy, scale);
+            if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+          // Lorentzian segment
+          ctx.strokeStyle = "rgba(52,211,153,0.45)";
+          ctx.beginPath();
+          for (let k = 0; k <= 18; k++) {
+            const p = project3D(...surfacePoint(0.45 + (k / 18) * 0.55, phi, false), cx, cy, scale);
+            if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+
+        // Latitude S^3 universe rings
+        for (let k = 1; k <= nLatEucl; k++) {
+          const uf = (k / nLatEucl) * 0.45;
+          const isEq = k === nLatEucl;
+          ctx.strokeStyle = isEq ? tc.primary : (Math.abs(alpha - 1.0) > 0.03 ? tc.warn : tc.c1);
+          ctx.lineWidth = isEq ? 2.8 : 1.3;
+          ctx.beginPath();
+          for (let j = 0; j <= nLon; j++) {
+            const p = project3D(...surfacePoint(uf, (j / nLon) * Math.PI * 2, false), cx, cy, scale);
+            if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        for (let k = 1; k <= nLatLor; k++) {
+          const uf = 0.45 + (k / nLatLor) * 0.55;
+          ctx.strokeStyle = tc.ok;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let j = 0; j <= nLon; j++) {
+            const p = project3D(...surfacePoint(uf, (j / nLon) * Math.PI * 2, false), cx, cy, scale);
+            if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // 3. Active Current Time Slice Ring!
+      const isConeOnly = geomMode === "classical_cone";
+      ctx.save();
+      ctx.strokeStyle = tc.fg;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      for (let j = 0; j <= nLon; j++) {
+        const p = project3D(...surfacePoint(st.u, (j / nLon) * Math.PI * 2, isConeOnly), cx, cy, scale);
+        if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // South Pole marker
+      const sp = project3D(0, -1.0, 0, cx, cy, scale);
+      ctx.fillStyle = isConeOnly || Math.abs(alpha - 1.0) > 0.03 ? tc.err : tc.c1;
+      ctx.beginPath(); ctx.arc(sp.sx, sp.sy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = tc.fg; ctx.lineWidth = 1.4; ctx.stroke();
+
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = isConeOnly || Math.abs(alpha - 1.0) > 0.03 ? tc.err : tc.c1;
+      ctx.fillText(
+        isConeOnly ? "Sharp Singular Tip (K -> inf!)" : (Math.abs(alpha - 1.0) > 0.03 ? `Pinched Tip (α=${alpha.toFixed(2)}, Spike!)` : "Smooth South Pole (No Edge, K=24H⁴)"),
+        sp.sx + 12, sp.sy + 4
+      );
+
+      const eqP = project3D(alpha * 1.0, 0, 0, cx, cy, scale);
+      ctx.fillStyle = tc.primary;
+      ctx.fillText("Equator Seam (t=0, da/dt=0)", Math.min(W - 185, eqP.sx + 10), eqP.sy + 4);
+    }
+
+    function drawWickAndRiemann(st) {
+      const canvas = document.getElementById("wickCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top panel: Complex Time Compass (y in [14, 185])
+      const pxL = 58, pxR = W - 26, pyT = 26, pyB = 178;
+      const xOfRe = (t) => pxL + (t / 1.85) * (pxR - pxL);
+      const yOfIm = (im) => pyT + ((-im) / 1.85) * (pyB - pyT);
+
+      ctx.strokeStyle = tc.border;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pxL, pyT, pxR - pxL, pyB - pyT);
+
+      ctx.font = "bold 11.5px sans-serif";
+      ctx.fillStyle = tc.fg;
+      ctx.textAlign = "left";
+      ctx.fillText("Complex Time Plane: t -> -i tau -> Real t", pxL, 17);
+
+      // Draw Euclidean leg: t=0, im: 0 -> -pi/2
+      const x0 = xOfRe(0.08), yTop = yOfIm(0.0), yEq = yOfIm(-Math.PI * 0.5);
+      ctx.strokeStyle = tc.c1; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(x0, yTop); ctx.lineTo(x0, yEq); ctx.stroke();
+
+      // Draw Lorentzian leg: t: 0 -> 1.65 at im = -pi/2
+      const xEnd = xOfRe(1.65);
+      ctx.strokeStyle = tc.ok; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(x0, yEq); ctx.lineTo(xEnd, yEq); ctx.stroke();
+
+      // Equator turnaround dot
+      ctx.fillStyle = tc.primary;
+      ctx.beginPath(); ctx.arc(x0, yEq, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // Active cursor
+      const cxCur = st.isEucl ? x0 : xOfRe(0.08 + st.tLor);
+      const cyCur = st.isEucl ? yOfIm(-st.tau) : yEq;
+      ctx.fillStyle = tc.fg;
+      ctx.beginPath(); ctx.arc(cxCur, cyCur, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = tc.primary; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.font = "11px sans-serif";
+      ctx.fillStyle = tc.c1;
+      ctx.fillText("Imaginary Space-Time (-i tau)", x0 + 10, (yTop + yEq) * 0.5);
+      ctx.fillStyle = tc.ok;
+      ctx.fillText("Real Cosmic Time (t > 0) ->", (x0 + xEnd) * 0.45, yEq - 9);
+      ctx.fillStyle = tc.primary;
+      ctx.fillText("90° Wick Turn (-i π/2H)", x0 + 10, yEq + 16);
+
+      // Bottom panel: 4D Riemann K / K_S4 Conical Pinch Audit (y in [208, 344])
+      const rxL = 58, rxR = W - 26, ryT = 222, ryB = 336;
+      ctx.strokeStyle = tc.border;
+      ctx.strokeRect(rxL, ryT, rxR - rxL, ryB - ryT);
+      ctx.font = "bold 11.5px sans-serif";
+      ctx.fillStyle = tc.fg;
+      ctx.fillText("4D Riemann Audit: Tidal Curvature Spike vs. Tip Slope α", rxL, 212);
+
+      const sweep = STAGE3_DATA.geom.cone_sweep;
+      const aMin = 0.50, aMax = 1.25;
+      const xOfA = (a) => rxL + ((a - aMin) / (aMax - aMin)) * (rxR - rxL);
+      const yOfLogK = (k) => ryB - (Math.log10(Math.max(1.0, k)) / 6.6) * (ryB - ryT - 8) - 4;
+
+      ctx.strokeStyle = tc.err; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < sweep.length; i++) {
+        const x = xOfA(sweep[i].alpha), y = yOfLogK(sweep[i].K_over_S4);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      for (const r of sweep) {
+        const x = xOfA(r.alpha), y = yOfLogK(r.K_over_S4);
+        ctx.fillStyle = Math.abs(r.alpha - 1.0) < 0.005 ? tc.ok : tc.err;
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      // Active alpha marker
+      const curX = xOfA(st.alpha);
+      const curY = yOfLogK(Math.min(2e6, st.kRatio));
+      ctx.strokeStyle = tc.primary; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(curX, ryT); ctx.lineTo(curX, ryB); ctx.stroke();
+      ctx.fillStyle = tc.primary;
+      ctx.beginPath(); ctx.arc(curX, curY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = tc.muted;
+      ctx.font = "10.5px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("α=0.5 (1.76M×)", xOfA(0.58), ryB + 14);
+      ctx.fillStyle = tc.ok;
+      ctx.fillText("α=1.0 (1× Smooth!)", xOfA(1.0), ryB + 14);
+      ctx.fillStyle = tc.muted;
+      ctx.fillText("α=1.25", xOfA(1.22), ryB + 14);
+    }
+
+    function drawWdwLab(st) {
+      const canvas = document.getElementById("wdwCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const d = STAGE3_DATA.wdw_cases[sigmaKey];
+      const padL = 64, padR = 28, padT = 24, padB = 34;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const xOfQ = (q) => padL + (q / 2.0) * pW;
+
+      // Forbidden tunnel shading 0 < q < 1
+      ctx.fillStyle = "rgba(239,68,68,0.10)";
+      ctx.fillRect(padL, padT, xOfQ(1.0) - padL, pH);
+      ctx.strokeStyle = tc.fg; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xOfQ(1.0), padT); ctx.lineTo(xOfQ(1.0), padT + pH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Plot log10(|Psi / Psi(0)|) or normalized amplitude depending on view
+      const yMin = -Math.max(5.5, d.sigma * 0.48), yMax = Math.max(4.5, d.sigma * 0.45);
+      const yOfLog = (lv) => padT + (1.0 - (lv - yMin) / (yMax - yMin)) * pH;
+      const yZero = yOfLog(0.0);
+
+      ctx.strokeStyle = tc.border; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(padL + pW, yZero); ctx.stroke();
+
+      // Plot WDW potential shape faintly
+      ctx.strokeStyle = tc.muted; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < d.q.length; i++) {
+        const x = xOfQ(d.q[i]);
+        const y = yZero - d.u_norm[i] * (pH * 0.25);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (wdwRule === "both" || wdwRule === "hh") {
+        ctx.strokeStyle = tc.c1; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i < d.q.length; i++) {
+          const lv = Math.log10(Math.max(1e-12, Math.abs(d.psi_hh[i])));
+          const x = xOfQ(d.q[i]), y = Math.max(padT, Math.min(padT + pH, yOfLog(lv)));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      if (wdwRule === "both" || wdwRule === "tun") {
+        ctx.strokeStyle = tc.ok; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i < d.q.length; i++) {
+          const lv = Math.log10(Math.max(1e-12, d.psi_tun_abs[i]));
+          const x = xOfQ(d.q[i]), y = Math.max(padT, Math.min(padT + pH, yOfLog(lv)));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Current q = H*a cursor
+      const qCur = Math.min(2.0, st.rad);
+      const xCur = xOfQ(qCur);
+      ctx.strokeStyle = tc.primary; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(xCur, padT); ctx.lineTo(xCur, padT + pH); ctx.stroke();
+
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = tc.err;
+      ctx.fillText("FORBIDDEN QUANTUM TUNNEL (0 < H·a < 1)", padL + 10, padT + 16);
+      ctx.fillStyle = tc.fg;
+      ctx.fillText("CLASSICAL UNIVERSE EXPANDS (H·a > 1)", xOfQ(1.0) + 14, padT + 16);
+
+      ctx.font = "11.5px sans-serif";
+      ctx.fillStyle = tc.c1;
+      ctx.fillText(`● Hartle-Hawking: log10|Ψ| climbs to +${(d.hh_log10 * 0.5).toFixed(2)} (P ~ exp(+S_dS) -> loves calm low-V plateaus!)`, padL + 12, padT + 38);
+      ctx.fillStyle = tc.ok;
+      ctx.fillText(`● Vilenkin Tunneling: log10|Ψ| decays to ${(d.tun_log10 * 0.5).toFixed(2)} (P ~ exp(-S_dS) -> loves tiny high-V barriers!)`, padL + 12, padT + pH - 12);
+
+      ctx.fillStyle = tc.muted; ctx.textAlign = "center";
+      ctx.fillText("q = H·a = 0 (South Pole)", padL + 40, H - 10);
+      ctx.fillText("q = 1.0 (Equator)", xOfQ(1.0), H - 10);
+      ctx.fillText("q = 2.0", xOfQ(1.96), H - 10);
+
+      document.getElementById("wdwInsight").innerHTML =
+        `<strong>What the DOP853 Wheeler&ndash;DeWitt solver shows (&sigma; = ${d.sigma}, S<sub>dS</sub> = ${d.S_dS}):</strong> Below <em>H&middot;a</em> = 1, a classical real-time universe bounces and cannot shrink smaller. Quantum waves cross this barrier! Because gravity&rsquo;s Euclidean kinetic energy carries a minus sign, Hartle&ndash;Hawking&rsquo;s smooth cap amplifies across the barrier (<code>|&Psi;<sub>HH</sub>|&sup2; = 10<sup>+${d.hh_log10}</sup></code>), favoring low-energy plateaus like <strong>Starobinsky R&sup2;</strong> (<code>S<sub>dS</sub> = 2.12&times;10<sup>12</sup></code>) &mdash; though without volume weighting or inflation, raw <code>exp(+S<sub>dS</sub>)</code> even tries to skip inflation (<code>N &rarr; 0</code>)!`;
+    }
+
+    function drawRedTeamLab() {
+      // Canvas A: Live Vibrating S^3 Spatial Slice (Smooth Bunch-Davies vs FLT Runaway!)
+      const rCan = document.getElementById("rippleCanvas");
+      const rCtx = rCan.getContext("2d");
+      const W = rCan.width, H = rCan.height;
+      const tc = themeColors();
+      rCtx.clearRect(0, 0, W, H);
+      rCtx.fillStyle = tc.bg;
+      rCtx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.36, cy = H * 0.52, R0 = 76;
+      const perts = STAGE3_DATA.picard_lefschetz.perturbations;
+      const isFLT = saddleMode === "flt";
+
+      // Draw circular universe deformed by modes ell = 2, 4, 8, 12, 16
+      rCtx.strokeStyle = tc.border; rCtx.setLineDash([4, 4]); rCtx.lineWidth = 1.2;
+      rCtx.beginPath(); rCtx.arc(cx, cy, R0, 0, Math.PI * 2); rCtx.stroke();
+      rCtx.setLineDash([]);
+
+      rCtx.strokeStyle = isFLT ? tc.err : tc.c1;
+      rCtx.fillStyle = isFLT ? "rgba(239,68,68,0.16)" : "rgba(96,165,250,0.16)";
+      rCtx.lineWidth = 2.5;
+      rCtx.beginPath();
+      const nPts = 220;
+      for (let i = 0; i <= nPts; i++) {
+        const th = (i / nPts) * Math.PI * 2;
+        let dr = 0;
+        for (const p of perts) {
+          const amp = isFLT
+            ? 3.2 * Math.sqrt(p.FLT_N_pp_Re_iS2 || p["FLT_N_++_Re_iS2"])
+            : 5.5 / Math.sqrt(Math.abs(p["HH_N_+-_Re_iS2"]));
+          dr += amp * Math.sin(p.ell * th + animPhase * 0.04 * (p.ell * 0.3) + p.ell);
+        }
+        const rr = Math.max(12, R0 + dr);
+        const px = cx + rr * Math.cos(th), py = cy + rr * Math.sin(th);
+        if (i === 0) rCtx.moveTo(px, py); else rCtx.lineTo(px, py);
+      }
+      rCtx.closePath(); rCtx.fill(); rCtx.stroke();
+
+      rCtx.font = "bold 12px sans-serif";
+      rCtx.textAlign = "left";
+      rCtx.fillStyle = isFLT ? tc.err : tc.ok;
+      rCtx.fillText(
+        isFLT ? "FLT Dirichlet Saddle (N_++): RUNAWAY CHAOS!" : "Hawking Regular Saddle (N_+-): SMOOTH COSMOS!",
+        14, 20
+      );
+
+      // Right side mini bar list of Re(i S_2) across ell
+      const bx = W * 0.68;
+      rCtx.fillStyle = tc.fg; rCtx.font = "bold 11px sans-serif";
+      rCtx.fillText("Re(i S₂) Mode Weight:", bx, 44);
+      let by = 66;
+      for (const p of perts) {
+        const val = isFLT ? p["FLT_N_++_Re_iS2"] : p["HH_N_+-_Re_iS2"];
+        rCtx.font = "11px monospace";
+        rCtx.fillStyle = tc.muted;
+        rCtx.fillText(`ℓ=${String(p.ell).padStart(2, " ")}`, bx, by);
+        rCtx.fillStyle = val > 0 ? tc.err : tc.ok;
+        rCtx.fillText(`${val > 0 ? "+" : ""}${val.toFixed(2)}`, bx + 42, by);
+        by += 22;
+      }
+      rCtx.font = "10.5px sans-serif"; rCtx.fillStyle = tc.muted;
+      rCtx.fillText(isFLT ? "+ sign = exp(+|S₂| φ²) explodes!" : "− sign = exp(−|S₂| φ²) suppresses!", bx, H - 16);
+
+      // Canvas B: Complex Instanton Convergence (Im(b)/|b| and |Im(phi)| -> 10^-16)
+      const iCan = document.getElementById("instCanvas");
+      const iCtx = iCan.getContext("2d");
+      iCtx.clearRect(0, 0, W, H);
+      iCtx.fillStyle = tc.bg;
+      iCtx.fillRect(0, 0, W, H);
+
+      const inst = STAGE3_DATA.instantons[potKey];
+      const padL = 56, padR = 20, padT = 34, padB = 34;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const tArr = inst.t_l;
+      const tMax = tArr[tArr.length - 1];
+      const xOfT = (t) => padL + (t / tMax) * pW;
+      const yOfLog = (v) => {
+        const lv = Math.log10(Math.max(1e-17, Math.min(1.0, Math.abs(v))));
+        return padT + ((-lv) / 17.0) * pH;
+      };
+
+      iCtx.strokeStyle = tc.border; iCtx.strokeRect(padL, padT, pW, pH);
+      iCtx.font = "bold 12px sans-serif"; iCtx.fillStyle = tc.fg; iCtx.textAlign = "left";
+      iCtx.fillText(`Complex Fuzzy Instanton (${inst.potential}): Classicalization`, padL, 20);
+
+      // Im(b)/|b| curve
+      iCtx.strokeStyle = tc.c1; iCtx.lineWidth = 2.4;
+      iCtx.beginPath();
+      for (let i = 0; i < tArr.length; i++) {
+        const absB = Math.hypot(inst.b_l_re[i], inst.b_l_im[i]);
+        const frac = Math.abs(inst.b_l_im[i]) / Math.max(absB, 1e-12);
+        const x = xOfT(tArr[i]), y = yOfLog(frac);
+        if (i === 0) iCtx.moveTo(x, y); else iCtx.lineTo(x, y);
+      }
+      iCtx.stroke();
+
+      // |Im(phi)| curve
+      iCtx.strokeStyle = tc.c2; iCtx.lineWidth = 2.2; iCtx.setLineDash([5, 3]);
+      iCtx.beginPath();
+      for (let i = 0; i < tArr.length; i++) {
+        const x = xOfT(tArr[i]), y = yOfLog(inst.p_l_im[i]);
+        if (i === 0) iCtx.moveTo(x, y); else iCtx.lineTo(x, y);
+      }
+      iCtx.stroke();
+      iCtx.setLineDash([]);
+
+      iCtx.font = "11px sans-serif";
+      iCtx.fillStyle = tc.c1; iCtx.fillText(`● Im(b)/|b| -> ${inst.im_b_end.toExponential(1)}`, padL + 10, padT + pH - 28);
+      iCtx.fillStyle = tc.c2; iCtx.fillText(`-- |Im(φ)| -> ${inst.im_phi_end.toExponential(1)} (χ₀=${inst.chi0_im_SP})`, padL + 10, padT + pH - 10);
+      iCtx.fillStyle = tc.muted; iCtx.textAlign = "center";
+      iCtx.fillText("Lorentzian Time Along Real Axis  H₀·t ->", padL + pW * 0.5, H - 10);
+
+      const mRow = STAGE3_DATA.cmb_models.find(m => inst.potential.startsWith(m.model.slice(0, 6))) || STAGE3_DATA.cmb_models[0];
+      document.getElementById("redteamNote").innerHTML =
+        `<strong>Red-Team Audit:</strong> ` +
+        (isFLT
+          ? `<span style="color:var(--error);font-weight:600;">FLT Dirichlet Saddle (N_++):</span> Fixing naive zero-amplitude Dirichlet rules at the tip bends the Lorentzian path into N_++, flipping perturbation exponents <strong>positive</strong> (+1.00 at &ell;=2 to +11.93 at &ell;=16) so wild quantum wrinkles become exponentially <em>more</em> probable than smooth space!`
+          : `<span style="color:var(--success);font-weight:600;">Hartle&ndash;Hawking Regular Saddle (N_+&minus;):</span> Enforcing South-Pole smoothness puts perturbations in the stable Bunch&ndash;Davies vacuum (&minus;1.00 at &ell;=2 to &minus;11.93 at &ell;=16), matching real <strong>${mRow.model}</strong> CMB scales (n<sub>s</sub> = ${mRow.n_s.toFixed(4)}, r = ${mRow.r_005.toFixed(4)}, ${mRow.passes_BK18_r95 ? "PASSES BK18!" : "KILLED by BK18!"}) while complex fuzz vanishes to <code>10<sup>-16</sup></code>!`);
+    }
+
+    function updateNarrator(st) {
+      const nEl = document.getElementById("narratorText");
+      const aEl = document.getElementById("alertStrip");
+      const badge = document.getElementById("statusBadge");
+      const tc = themeColors();
+      aEl.className = "hidden";
+
+      if (geomMode === "classical_cone") {
+        nEl.innerHTML = `<strong>Classical Big Bang Cone (Stage 2 Wall):</strong> Without imaginary time, the universe crushes straight into a sharp needle point where 4D tidal curvature <em>K</em> blows up to infinity (<code>24,414&times;</code> even at <em>t</em> = 0.05) and asking &ldquo;what came before?&rdquo; slams into broken math.`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--error)] text-[var(--error)]";
+        aEl.textContent = "SINGULAR TIP: Infinite curvature! Switch back to Hawking-Hartle No-Boundary to round off the tip.";
+        badge.textContent = "SINGULAR CONE (K -> INF)"; badge.style.color = tc.err;
+      } else if (Math.abs(st.alpha - 1.0) > 0.02) {
+        nEl.innerHTML = `<strong>Conical Pinch Alert (&alpha; = ${st.alpha.toFixed(2)}):</strong> Even a tiny deviation from <em>da/d&tau;</em>|₀ = 1 creates a conical point with a <strong>${st.deficitDeg.toFixed(1)}&deg; deficit angle</strong>! Brute-force 4D Riemann tensors prove tidal curvature spikes <strong>${fmtSci(st.kRatio)}&times;</strong> higher near the tip. Click <em>Snap to &alpha; = 1.00</em> to restore the smooth South Pole!`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--warning)] text-[var(--warning)]";
+        aEl.textContent = "4D RIEMANN SPIKE: Only alpha = 1.000 cancels the 1/tau^4 curvature pole cleanly!";
+        badge.textContent = "CONICAL SPIKE"; badge.style.color = tc.warn;
+      } else if (st.u <= 0.05) {
+        nEl.innerHTML = `<strong>At Hawking&rsquo;s Smooth South Pole (&tau; = 0, a = 0):</strong> Notice there is <strong>no edge, no sharp spike, and no &ldquo;before&rdquo;</strong>! Just like Earth&rsquo;s South Pole (90&deg;S), every direction points north (forward in time). Asking &ldquo;what happened before the Big Bang?&rdquo; here is like asking &ldquo;what lies south of the South Pole?&rdquo;`;
+        badge.textContent = "SMOOTH SOUTH POLE"; badge.style.color = tc.c1;
+      } else if (st.isEucl) {
+        nEl.innerHTML = `<strong>Inside Imaginary Time (0 &lt; &tau; &lt; &pi;/2H):</strong> Because <em>t = &minus;i&tau;</em> flipped the sign in Einstein&rsquo;s equation, time behaves like a 4th spatial dimension! The universe forms a smooth 4-sphere bowl (<em>a = sin(H&tau;)/H</em>) with completely finite curvature <strong><em>K</em> = 24<em>H</em>&sup4;</strong> everywhere.`;
+        badge.textContent = "EUCLIDEAN S^4 CAP"; badge.style.color = tc.c1;
+      } else if (st.u < 0.48) {
+        nEl.innerHTML = `<strong>Crossing the Equator Seam (H&middot;a = 1.000, t = 0):</strong> The universe reaches the classical bounce size <em>a = 1/H</em> where radial speed momentarily hits zero (<em>da/d&tau; = 0 = da/dt</em>). Time cleanly turns 90&deg; in the complex plane into ordinary real cosmic time without any kink!`;
+        badge.textContent = "90° WICK SEAM"; badge.style.color = tc.primary;
+      } else {
+        nEl.innerHTML = `<strong>Real-Time Inflationary Expansion (t &gt; 0):</strong> Now running in normal Lorentzian time (<em>a = cosh(Ht)/H</em>), space stretches exponentially while tiny complex quantum fuzz (<em>&chi;</em>₀) decays by 10<sup>16</sup>&times; into our real classical cosmos! Need <strong>N &ge; 63.85 e-folds</strong> to match real DESI DR2 + Planck flatness.`;
+        badge.textContent = "CLASSICAL INFLATION"; badge.style.color = tc.ok;
+      }
+    }
+
+    function updateAll() {
+      const st = getState();
+      document.getElementById("sliderLabel").textContent = st.isEucl
+        ? `Imaginary Time: H·τ = ${st.tau.toFixed(3)}  (H·a = ${st.rad.toFixed(3)})`
+        : `Real Time: H·t = ${st.tLor.toFixed(3)}  (H·a = ${st.rad.toFixed(3)})`;
+      document.getElementById("statRadius").textContent = st.rad.toFixed(3);
+      document.getElementById("statRadiusSub").textContent = st.u < 0.03 ? "South Pole point" : (st.isEucl ? "Inside S^4 cap" : "Classical expansion");
+      document.getElementById("statTimeKind").textContent = st.isEucl ? (st.u > 0.43 ? "Wick Turn 90°" : "100% Imaginary") : "100% Real Time";
+      document.getElementById("statTimeVals").textContent = `τ=${st.tau.toFixed(2)}, t=${st.tLor.toFixed(2)}`;
+      document.getElementById("statK").textContent = geomMode === "classical_cone" ? "INF (Explodes!)" : `${fmtSci(st.kRatio)} ×`;
+      document.getElementById("statKNote").textContent = st.kRatio > 1.05 ? "Riemann 1/τ⁴ pole!" : "Finite 24 H⁴ everywhere!";
+      document.getElementById("statDeficit").textContent = `${st.deficitDeg.toFixed(1)}° Deficit`;
+      document.getElementById("statDeficitNote").textContent = Math.abs(st.deficitDeg) < 0.5 ? "Smooth bowl floor" : "Sharp cone tip!";
+
+      const inst = STAGE3_DATA.instantons[potKey];
+      document.getElementById("statClass").textContent = st.isEucl ? "Complex Fuzzy" : "10⁻¹⁶ Classical";
+      document.getElementById("statClassSub").textContent = `χ₀ = ${inst.chi0_im_SP}`;
+
+      updateNarrator(st);
+      drawGeomLab(st);
+      drawWickAndRiemann(st);
+      drawWdwLab(st);
+      drawRedTeamLab();
+    }
+
+    document.getElementById("journeySlider").addEventListener("input", (e) => {
+      if (playing) togglePlay();
+      uJourney = parseFloat(e.target.value);
+      updateAll();
+    });
+    document.getElementById("geomMode").addEventListener("change", (e) => {
+      geomMode = e.target.value;
+      document.getElementById("coneControlRow").classList.toggle("hidden", geomMode !== "cone_sandbox");
+      updateAll();
+    });
+    document.getElementById("alphaSlider").addEventListener("input", (e) => {
+      alphaCone = parseFloat(e.target.value);
+      const def = (360 * (1 - alphaCone)).toFixed(1);
+      document.getElementById("alphaVal").textContent = Math.abs(alphaCone - 1) < 0.005
+        ? "α = 1.00 (Smooth S⁴, 0° deficit)"
+        : `α = ${alphaCone.toFixed(2)} (Cone deficit ${def}°)`;
+      updateAll();
+    });
+    document.getElementById("btnSnapSmooth").addEventListener("click", () => {
+      alphaCone = 1.00;
+      document.getElementById("alphaSlider").value = 1.00;
+      document.getElementById("alphaVal").textContent = "α = 1.00 (Smooth S⁴, 0° deficit)";
+      updateAll();
+    });
+    document.getElementById("toggleGhostCone").addEventListener("change", (e) => {
+      ghostCone = e.target.checked;
+      updateAll();
+    });
+    document.querySelectorAll(".jump-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (playing) togglePlay();
+        uJourney = parseFloat(btn.dataset.u);
+        document.getElementById("journeySlider").value = uJourney;
+        updateAll();
+      });
+    });
+    document.getElementById("btnSouthPole").addEventListener("click", () => {
+      if (playing) togglePlay();
+      uJourney = 0;
+      document.getElementById("journeySlider").value = 0;
+      updateAll();
+    });
+    document.getElementById("sigmaSelect").addEventListener("change", (e) => {
+      sigmaKey = e.target.value;
+      updateAll();
+    });
+    document.querySelectorAll(".wdw-rule-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        wdwRule = btn.dataset.rule;
+        document.querySelectorAll(".wdw-rule-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
+        updateAll();
+      });
+    });
+    document.querySelectorAll(".saddle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        saddleMode = btn.dataset.saddle;
+        document.querySelectorAll(".saddle-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
+        updateAll();
+      });
+    });
+    document.getElementById("potSelect").addEventListener("change", (e) => {
+      potKey = e.target.value;
+      updateAll();
+    });
+
+    // 3D drag-to-tilt on geomCanvas
+    const gCan = document.getElementById("geomCanvas");
+    gCan.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      yaw += (e.clientX - lastX) * 0.01;
+      pitch = Math.max(-0.2, Math.min(1.15, pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+      updateAll();
+    });
+    document.getElementById("btnResetTilt").addEventListener("click", () => { yaw = 0.45; pitch = 0.36; updateAll(); });
+
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById("btnPlay");
+      btn.innerHTML = playing ? "&#10074;&#10074; Pause" : "&#9654; Unfold Universe";
+      if (playing) {
+        if (uJourney >= 995) uJourney = 0;
+        const step = () => {
+          if (!playing) return;
+          animPhase += 1;
+          uJourney = Math.min(1000, uJourney + 3.2);
+          document.getElementById("journeySlider").value = Math.round(uJourney);
+          updateAll();
+          if (uJourney >= 1000) {
+            togglePlay();
+            return;
+          }
+          animId = requestAnimationFrame(step);
+        };
+        animId = requestAnimationFrame(step);
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+      }
+    }
+    document.getElementById("btnPlay").addEventListener("click", togglePlay);
+
+    // Subtle idle ripple animation in Lab 3
+    setInterval(() => {
+      if (!playing) {
+        animPhase += 1;
+        drawRedTeamLab();
+      }
+    }, 60);
+
+    document.getElementById("btnThemeStandalone")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : "light");
+      updateAll();
+    });
+    window.addEventListener("themechange", updateAll);
+    updateAll();
+  </script>
+</body>
+</html>

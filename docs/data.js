@@ -1015,56 +1015,88 @@ export const GLOSSARY = [
     tag: 'Stage 2',
     analogy: 'Trying to outrun an endless expanding cosmic past still hits a mathematical starting line if you look backward along your own motion.',
     detail: 'Even though real BK18 + DESI2 bounds (r < 0.0349) cap our hot plasma at 1.74e-12 rho_Planck (t_re >= 7.06e-39 s), Earth\'s 370 km/s CMB motion gives <= 7.391 past e-folds before a past boundary!'
+  },
+  {
+    term: 'Wick Rotation (Imaginary Time t = -i tau)',
+    tag: 'Stage 3',
+    analogy: 'Multiplying time by i = sqrt(-1) flips Einstein\'s minus sign into a plus — turning time into a fourth spatial direction at cosmic birth.',
+    detail: 'On Hawking-Hartle\'s smooth S^4 Euclidean cap (a(tau) = sin(H tau)/H), tidal curvature stays finite (K = 24 H^4) right down to a = 0, then rotates 90° at the equator (H a = 1) into real cosmic inflation.'
+  },
+  {
+    term: 'Hartle–Hawking South Pole',
+    tag: 'Stage 3',
+    analogy: 'Asking what happened "before" the Big Bang is like standing at Earth\'s South Pole and asking what lies further south.',
+    detail: 'Only exact slope da/dtau|_0 = 1.000 cancels the 1/tau^4 conical pole (2.54e-6 4D Riemann precision). Even a 1% pinch (alpha = 0.99) triggers a 94.3x tidal spike (1.76M x at alpha = 0.50).'
+  },
+  {
+    term: 'Wheeler–DeWitt Quantum Tunneling',
+    tag: 'Stage 3',
+    analogy: 'A baby universe cannot shrink below radius 1/H in real time — so quantum waves tunnel across the forbidden gap from 0 to 1/H.',
+    detail: 'Because gravity\'s Euclidean kinetic term carries a minus sign, Hartle-Hawking amplifies across the barrier (P ~ exp(+S_dS), 10^+10.77 at sigma=14) while Vilenkin decays (exp(-S_dS), 10^-13.53).'
+  },
+  {
+    term: 'Picard–Lefschetz Ripple War',
+    tag: 'Stage 3',
+    analogy: 'Choosing the wrong boundary condition at birth flips quantum ripples from calm ocean waves into an exploding storm.',
+    detail: 'Our DOP853 test shows naive Dirichlet contours pick FLT saddle N_++ with runaway perturbation weights (+1.00..+11.93 at ell=2..16), whereas Hawking\'s smooth South Pole picks N_+- and locks in stable Bunch-Davies waves (-1.00..-11.93).'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 10 (Stage 2 Complete — Hitting the Singularity Wall): 5.73×10^245 Tidal Blow-Up, Kasner Shear Trap, 8 Quantum Walls & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)!',
+  headline: 'Cycle 11 (Stage 3 Complete — Hawking\'s "No-Boundary"): Smooth S⁴ South Pole (2.54e-6 Riemann), WDW Tunneling, Real SPA+BK18+DESI2 Instantons & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html)!',
   metrics: [
-    { label: '4D Tidal Blow-Up (K)', value: '5.73 × 10²⁴⁵ ×', sub: 'K hits 2.47e142 m^-4 (proton tide 2.43e72 m/s^2); Riemann check 9.56e-8; Milne K = 0' },
-    { label: '1st Quantum Wall Hits Early', value: '4.62 × 10⁻⁴³ s', sub: 'Horizon = Thermal Photon Wave (8.58 t_P, 924 bits) breaks 50x before rho = rho_Planck!' },
-    { label: 'Lumpiness Fails (0 Bounces)', value: '-4.04 Gyr Crunch', sub: 'Shear (sigma^2 ~ a^-6) & closed Omega_k never bounce; BBN-safe 1e-22 -> Weyl^2 1.16e139' },
-    { label: 'Real BK18 & BGV Bound', value: '1.74 × 10⁻¹² ρ_P', sub: 'SPA+BK18+DESI2 (r < 0.0349) caps t_re >= 7.06e-39 s; Earth BGV <= 7.391 e-folds' }
+    { label: 'South-Pole 4D Cap (K)', value: '1.00 × K_S4', sub: 'K = 24 H^4 down to tau=0 (2.54e-6 err); 1% cone pinch (0.99) spikes 94.3x (1.76Mx at 0.50)!' },
+    { label: 'WDW Birth Odds (HH vs Tun)', value: '10^+10.8 vs 10^-13.5', sub: 'Exact DOP853 at sigma=14 (WKB err 3.8e-16): HH exp(+S_dS) favors calm low-V plateaus' },
+    { label: 'Real CMB + DESI2 Gate', value: 'S_dS = 2.12 × 10¹²', sub: 'Starobinsky R^2 (r=0.0036) & SYM0 Arctan2 pass BK18; requires N >= 63.85 for DESI2 flatness' },
+    { label: '2017 Picard–Lefschetz War', value: '+11.93 vs -11.93', sub: 'FLT Dirichlet N_++ gives runaway waves; HH regular N_+- locks Bunch-Davies (Cauchy 1.47e-13)' }
   ],
   plots: [
     {
-      title: 'Stage 2: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
+      title: 'Stage 3: Sharp Big Bang Cone vs. Hawking\'s Smooth "South Pole" S⁴ Cap & 4D Riemann Audit',
+      cycle: 'Cycle 11 · exp12',
+      caption: '2D embedding cross-section showing imaginary-time rounding, 90° Wick turnaround at the equator (H a = 1), and brute-force 4D Riemann audit proving alpha = 1.000 uniquely cancels the 1/tau^4 pole.',
+      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig1_south_pole_geometry_and_riemann.png`
+    },
+    {
+      title: 'Stage 3: Wheeler–DeWitt Quantum Tunneling Across 0 < H*a < 1 (Hartle–Hawking vs. Vilenkin)',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Exact DOP853 solutions of the minisuperspace Wheeler-DeWitt ODE across sigma = 4..14 showing opposite signs: Hartle-Hawking grows (+S_dS/2) while Vilenkin outgoing waves decay (-S_dS/2).',
+      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig2_wheeler_dewitt_hh_vs_vilenkin.png`
+    },
+    {
+      title: 'Stage 3: Complex Hartle–Hawking–Hertog Instantons & Real SPA+BK18+DESI2 Confrontation',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Complex fuzz Im(b)/|b| decaying to 10^-16 into classical reality, real CMB A_s + BK18 setting S_dS = 2.12e12 on Starobinsky R^2, and exp10 DESI2 curvature bound requiring N >= 63.85 e-folds.',
+      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig3_complex_instantons_and_real_cmb.png`
+    },
+    {
+      title: 'Stage 3 Red-Team: Picard–Lefschetz Complex N-Plane Saddles, Ripple Runaway & N -> 0 Paradox',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Complex lapse N-plane saddles (Cauchy invariance 1.47e-13), DOP853 tensor perturbation runaway on FLT N_++ vs Bunch-Davies stability on HH N_+-, and the raw Short-Inflation Paradox (+2.70e12 lnP).',
+      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig4_redteam_picard_lefschetz_and_paradox.png`
+    },
+    {
+      title: 'Stage 2 Archive: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
       cycle: 'Cycle 10 · exp11',
       caption: 'Kretschmann invariant K and Ricci R vs scale factor a (verified to 9.56e-8 against brute-force 4D Riemann tensors), plus tidal pull tearing a 1.7m human, 1 AU orbit, and single proton.',
       src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png`
     },
     {
-      title: 'Stage 2: Raychaudhuri Gravity Funnel, SEC Turnaround (z = 0.668) & Kasner Shear Trap',
+      title: 'Stage 2 Archive: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
       cycle: 'Cycle 10 · exp11',
-      caption: 'Real-data SEC switchover, shear sigma^2 ~ a^-6 accelerating collapse by up to -4.04 Gyr (0 bounces), and even BBN-safe shear 1e-22 awakening Weyl^2 = 1.16e139 m^-4 at t_Planck.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png`
-    },
-    {
-      title: 'Stage 2: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Exact order of breakdown: Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P) -> 1-bit -> rho_P (9.31e-45 s).',
+      caption: 'Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s) -> 1-bit -> rho_P (9.31e-45 s), capped by real BK18 ceiling at 7.06e-39 s.',
       src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png`
-    },
-    {
-      title: 'Stage 2 Red-Team: Real BK18 Inflation Ceiling, BGV Boundary & Particle Zoo (g_*) Shift',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Four-pronged Red-Team: Ricci R=0 mirage vs Milne fake singularity, no-bounce shear/curvature, DESI2 MCMC invariance (0.00 Planck spread), and SPA+BK18 ceiling (rho_inf <= 1.74e-12 rho_P).',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png`
-    },
-    {
-      title: 'Stage 1 Archive: Rewinding a(t), H(t), True Stretch Speed da/dt & Thermal g_*(T)',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from 13.80 Gyr back to the Planck Wall, plus da/dt turnaround at 7.74 Gyr.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
-    },
-    {
-      title: 'Stage 1 Archive: Killing the "Fingertip Explosion" Myth (5.70e80 Causal Patches)',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Shrinking our 46.16 Gly observable sphere to 1 cm leaves 5.70e80 disconnected causal patches; DESI2+Planck bounds whole volume >= 4,390x our observable bubble.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 11 — 2026-12-17 (Mission Spine Stage 3: Hawking\'s "No-Boundary" & Interactive Visual Explorer)',
+      bullets: [
+        'Built Wick-rotated S^4 geometry, DOP853 Wheeler-DeWitt, complex HH instanton, and Picard-Lefschetz stability engine (src/no_boundary.py + exp12) + Interactive Stage 3 Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html): 4D Riemann audit confirms K = 24 H^4 down to tau = 0.05 (2.54e-6 err), while even a 1% cone pinch (0.99) triggers a 94.3x tidal spike (1.76Mx at 0.50).',
+        'Solved exact Wheeler-DeWitt tunneling across 0 < H*a < 1 (WKB err <= 3.81e-16, |Psi_HH|^2 = 10^+10.77 vs Vilenkin 10^-13.53 at sigma=14) and complex fuzzy instantons (Im(b)/|b| <= 4.85e-16) against real SPA_BK18_DESI2 archives: Starobinsky_R2 (S_dS = 2.12e12, r=0.0036) & SYM0_Arctan2 (7.00e11) pass BK18 while Phi^2 (r=0.144) fails, and exp10 DESI2 curvature requires N >= 63.85 e-folds.',
+        'Red-Team audited the 2017-2024 Picard-Lefschetz debate (Cauchy diff = 1.47e-13): DOP853 tensor modes (ell=2..16) prove FLT Dirichlet N_++ gives runaway +1.00..+11.93 while Hawking regular N_+- locks Bunch-Davies -1.00..-11.93 (1.37e-12 err), alongside quantifying the N -> 0 Short-Inflation Paradox (+2.70e12 ln P).'
+      ]
+    },
     {
       title: 'Cycle 10 — 2026-12-16 (Mission Spine Stage 2: Hitting the Singularity Wall & Interactive Simulator)',
       bullets: [

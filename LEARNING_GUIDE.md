@@ -346,3 +346,41 @@ When you rewind the Standard Model cosmos past `a = 10^-31`, **smooth General Re
 
 **Wait—Did Our Thermal Universe Even Reach That Wall?** Toggle **`Enforce Real BK18 Inflation Ceiling`** in our simulator! Real B-mode polarization limits from **BICEP/Keck `BK18` + `SPA` + `DESI DR2`** (`r_0.05 < 0.0349` at `95% CL`) prove our hot thermal Big Bang peaked no hotter than `T_re <= 5.76e15 GeV` (`t_re >= 7.06e-39 s`—**`130,894 × t_Planck`**) and energy density **`<= 1.74 × 10^-12 × rho_Planck`**. Before that, cosmic **inflation** stretched space nearly exponentially—yet the **Borde–Guth–Vilenkin (`BGV`) Theorem** shows that anyone moving through an expanding multiverse (even Earth moving at `370 km/s` relative to the CMB!) experiences at most **`7.391` proper e-folds** (`<= 1.04e-37 s`) looking backward before hitting a past origin boundary! To cross beyond $t = 0$, we *need* Quantum Gravity—starting in **Stage 3** with Hawking's "No-Boundary" proposal!
 
+
+---
+
+## Section 40 — Why "Before the Big Bang" Is Like "South of the South Pole" *(Cycle 11 — Stage 3)*
+
+Play with this live in our **[Interactive Stage 3 Hawking No-Boundary Simulator](docs/toys/stage3_no_boundary.html)**!
+
+At the end of Stage 2, Einstein's General Relativity smashed into a needle-sharp **singularity cone** at $t = 0$: tidal curvature $K$ shot up by $10^{245}\times$ toward infinity, and asking "what happened before $t = 0$?" hit a mathematical wall.
+
+In 1983, James Hartle and Stephen Hawking asked a bold question: **What if time itself behaves like space when the universe gets quantum-sized?**
+- **Wick Rotation ($t \to -i\tau$):** In Einstein's spacetime metric ($ds^2 = -c^2 dt^2 + dx^2$), time carries a **minus sign** while space carries **plus signs**. Multiplying time by $i = \sqrt{-1}$ ($t = -i\tau$) flips $dt^2 \to -d\tau^2$, turning that minus sign into a **plus**! Suddenly time becomes a fourth spatial direction!
+- **Rounding Off the Tip Into Earth's South Pole:** In real time, shrinking a closed spherical universe $S^3$ forces a sharp point where curvature blows up. In imaginary time, the universe follows $a(\tau) = \frac{1}{H}\sin(H\tau)$ — forming a perfectly smooth, rounded **4-dimensional hemisphere ($S^4$)**!
+  - At the bottom ($\tau = 0$, the **South Pole**), the universe starts at zero size $a = 0$ with **zero edge and zero spike**: our brute-force 4D Riemann calculator confirms curvature stays completely finite and constant ($K = 24 H^4$, `2.54e-6` precision).
+  - Pinching that bottom slope even `1%` away from `da/d\tau = 1.00` creates a sharp cone point that spikes tidal curvature **`94.3×`** (`1,761,566×` at slope `0.50`).
+  - Then at the **Equator** ($\tau = \frac{\pi}{2H}$, $a = 1/H$, where outward speed hits zero), imaginary time smoothly rotates $90^\circ$ into real cosmic time ($a(t) = \frac{1}{H}\cosh(Ht)$), launching exponential **inflation**!
+  - **The punchline:** Asking *"what existed before Hawking's South Pole?"* is literally meaningless — just like standing at Earth's South Pole ($90^\circ\text{S}$) and asking which direction is further south!
+
+---
+
+## Section 41 — Tunneling Across Nothing & Confronting Real Telescopes *(Cycle 11 — Stage 3)*
+
+Wait: in ordinary real time, an empty vacuum universe bounces back out at minimum radius $a = 1/H$ — it can **never** classically shrink below $H a < 1$. How did it cross the gap from $a = 0$ to $a = 1/H$?
+
+**Quantum Mechanics lets the universe tunnel through the forbidden wall ($0 < H a < 1$):**
+- Our `DOP853` solver integrates the exact **Wheeler–DeWitt equation** (quantum gravity's version of Schrödinger's wave equation for the whole cosmos) across the barrier:
+  - **Hartle–Hawking (`exp(+S_dS)`):** Because gravity's Euclidean kinetic energy carries a famous **minus sign**, the smooth South Pole boundary makes the quantum wave *grow* across the barrier (`10^+10.77` at $\sigma = 14$), exponentially favoring **calm, low-energy vacuum plateaus** over violent high-energy bangs!
+  - **Vilenkin Tunneling (`exp(-S_dS)`):** Demanding a strictly outgoing wave flips the sign (`10^-13.53`), exponentially favoring tiny high-energy barriers instead.
+- **Confronting Real Public Telescope Data (`SPA + BK18 + DESI2` & `exp10` $\Omega_k$):**
+  - Plugging real CMB amplitude (`logA = 3.0586`) into `Starobinsky_R2` ($r = 0.00355$), Cycle 5's `SYM0_Arctan2` ($r = 0.01073$), and `Phi^2` ($r = 0.144$, killed by `BK18`) sets the real de Sitter entropy exponent $S_{\rm dS} = 24\pi^2 M_{\rm Pl}^4 / V_* \approx 7.0\times 10^{11}$ to $2.12\times 10^{12}$!
+  - **How Imaginary Fuzz Becomes Classical Reality:** Solving the coupled complex ODEs (`Im(b)/|b| <= 4.85e-16`) shows the inflaton field starts at the South Pole with a tiny imaginary nudge ($\chi_0 = -0.0110$ for Starobinsky) that vanishes exponentially as inflation begins — leaving a real, classical universe that must stretch at least **$N_{\rm tot} \ge 63.85$ e-folds** to stay flatter than `exp10`'s real `DESI2 + Planck` curvature limit (`Omega_k >= -0.0010`).
+
+---
+
+## Section 42 — Red-Teaming Hawking: The Empty-Universe Paradox & 2017 Ripple War *(Cycle 11 — Stage 3)*
+
+Every great theory faces brutal challenges — and Stage 3's Red-Team Battery exposed the **two** deepest traps inside Hawking's No-Boundary Proposal:
+1. **The Short-Inflation / Empty-Universe Paradox (`D3`):** If Hartle–Hawking says $P \propto \exp(+24\pi^2 M_{\rm Pl}^4 / V)$, why didn't the universe start at the very bottom of the valley with **$N \to 0$ e-folds** of inflation (boosting raw $\ln P$ by **`+2.70 × 10^12`** on Starobinsky!), producing a tiny closed universe ($\Omega_{k,0} \approx -5.7\times 10^{47}$) that immediately re-collapses long before galaxies can form? To match our real flat sky, physicists must weight by the huge **cosmic volume ($e^{3N}$)** created by long inflation or condition on observers existing at all!
+2. **The 2017–2024 Picard–Lefschetz Quantum-Ripple War (`D2`):** In 2017, Feldbrugge, Lehners, & Turok argued that if you compute the real-time quantum path integral cleanly using **Picard–Lefschetz contour deformation** with naive zero-amplitude ("Dirichlet") rules at $a = 0$, the integral bends onto the *wrong* saddle ($N_{++}$)! Our exact `DOP853` perturbation integration proves why that's fatal: on $N_{++}$, gravitational-wave ripples $\phi_\ell$ get a **positive** exponent (`+1.00` at $\ell=2$ up to `+11.93` at $\ell=16$), meaning wildly jagged spacetime is exponentially *more* probable than smooth space! In response, Hartle, Hawking, Hertog & collaborators showed that enforcing **smooth regularity at the South Pole** bends onto $N_{+-}$, flipping every sign negative (`-1.00` down to `-11.93`) and locking in the calm **Bunch–Davies vacuum** that seeded real galaxies!

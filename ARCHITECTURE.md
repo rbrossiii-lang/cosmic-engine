@@ -80,6 +80,7 @@ flowchart TD
 | Layer / Module | Role & Physics Owned | Key Public Symbols | Speed Class | When to Use |
 | :--- | :--- | :--- | :--- | :--- |
 | **`src/physics_bridge.py`** | Unified cross-epoch orchestrator (`UniverseState` $\to$ 6 engines) | `UniverseState`, `evaluate_universe`, `run_inflation`, `run_bbn`, `run_cmb_and_background`, `run_halos`, `run_stellar_nuclear`, `run_chemistry` | `~1-5s` cached | End-to-end Phase 7/8 pipelines, cross-engine chaining, counterfactual tests |
+| `src/no_boundary.py` | Mission Spine Stage 3 Wick-rotated 4D $S^4$ geometry, `DOP853` Wheeler–DeWitt tunneling, complex HH instantons, `SPA+BK18+DESI2` amplitude check & Picard–Lefschetz stability | `verify_south_pole_geometry`, `solve_wdw_tunneling`, `solve_complex_no_boundary_instanton`, `confront_no_boundary_with_real_cmb`, `analyze_picard_lefschetz_stability`, `export_stage3_toy_payload` | `< 10 ms`–`2 s` | Imaginary-time South Pole geometry, WDW tunneling & quantum stability |
 | `src/singularity_wall.py` | Mission Spine Stage 2 4D Christoffel-Riemann curvature, Raychaudhuri focusing+shear, 8 quantum breakdown walls & BK18/BGV ceiling | `SingularityProfile`, `verify_4d_riemann_numerical`, `analyze_singularity_wall`, `integrate_raychaudhuri_with_shear`, `evaluate_inflation_singularity_bound`, `export_stage2_toy_payload` | `< 15 ms` | Curvature invariants (`K, R, Weyl^2`), Kasner shear & Planck breakdown sims |
 | `src/clock_rewind.py` | Mission Spine Stage 1 thermal SM FLRW clock rewind (`a=1 -> 1e-32`), real-data likelihood & JSON toy export | `CosmicRecipe`, `RewindTrajectory`, `rewind_universe`, `evaluate_recipe_against_real_data`, `export_toy_payload` | `< 5 ms` | Rewinding `t(a)`, `R_p(t)`, `g_*(T)`, age-crisis & singularity-wall sims |
 | `src/cosmology.py` | Flat FLRW expansion `E(z)`, BAO distances, CMB shift priors, GP spline `w(a)` | `E_flat_w0wa`, `E_flat_general`, `cmb_early_observables_exact`, `bao_predictions`, `hubble_predictions` | `< 0.5 ms` | Inside MCMC / Importance Sampling likelihoods |
@@ -171,8 +172,9 @@ flowchart TD
 | `experiments/exp09_quantum_to_cosmos_bridge.py` | Phase 9 ✅ | `varying_constants.py`, `physics_bridge.py`, `bbn.py`, `dark_sector.py`, `inference.py`, `camb`, `pyscf` | `results/exp09_quantum_to_cosmos_bridge/` |
 | `experiments/exp10_rewinding_the_clock.py` | **Spine Stage 1** ✅ | `clock_rewind.py`, `cosmology.py`, `datasets.py`, `likelihoods.py`, `inference.py`, `camb`, `external/PRyMordial` | `results/exp10_rewinding_the_clock/` |
 | `experiments/exp11_singularity_wall.py` | **Spine Stage 2** ✅ | `singularity_wall.py`, `clock_rewind.py`, `datasets.py`, `likelihoods.py`, `inference.py`, `inflation_arena.py` | `results/exp11_singularity_wall/` |
+| `experiments/exp12_hawking_no_boundary.py` | **Spine Stage 3** ✅ | `no_boundary.py`, `singularity_wall.py`, `inflation.py`, `inflation_arena.py` | `results/exp12_hawking_no_boundary/` |
 
-**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, `MISSION_SPINE.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`, plus interactive HTML simulators such as `docs/toys/stage1_rewinding_clock.html` and `docs/toys/stage2_singularity_wall.html`).
+**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, `MISSION_SPINE.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`, plus interactive HTML simulators such as `docs/toys/stage1_rewinding_clock.html`, `docs/toys/stage2_singularity_wall.html`, and `docs/toys/stage3_no_boundary.html`).
 
 ---
 
