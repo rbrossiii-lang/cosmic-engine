@@ -346,3 +346,32 @@ When you rewind the Standard Model cosmos past `a = 10^-31`, **smooth General Re
 
 **Wait—Did Our Thermal Universe Even Reach That Wall?** Toggle **`Enforce Real BK18 Inflation Ceiling`** in our simulator! Real B-mode polarization limits from **BICEP/Keck `BK18` + `SPA` + `DESI DR2`** (`r_0.05 < 0.0349` at `95% CL`) prove our hot thermal Big Bang peaked no hotter than `T_re <= 5.76e15 GeV` (`t_re >= 7.06e-39 s`—**`130,894 × t_Planck`**) and energy density **`<= 1.74 × 10^-12 × rho_Planck`**. Before that, cosmic **inflation** stretched space nearly exponentially—yet the **Borde–Guth–Vilenkin (`BGV`) Theorem** shows that anyone moving through an expanding multiverse (even Earth moving at `370 km/s` relative to the CMB!) experiences at most **`7.391` proper e-folds** (`<= 1.04e-37 s`) looking backward before hitting a past origin boundary! To cross beyond $t = 0$, we *need* Quantum Gravity—starting in **Stage 3** with Hawking's "No-Boundary" proposal!
 
+
+---
+
+## Section 40 — Walking South of the South Pole: How Imaginary Time Erases the Edge *(Cycle 11 — Stage 3)*
+
+Play with this live in our **[Interactive Stage 3 No-Boundary Simulator](docs/toys/stage3_no_boundary.html)**!
+
+In Stage 2, rewinding real clock time slammed us into a razor-sharp cone where tidal curvature $K$ exploded by **`10^{245}×`**. In 1983, James Hartle and Stephen Hawking asked a radical mathematical question: **what if time wasn't always "clock time" near the beginning?**
+- **Rotating Time 90° ($t = -i\tau$):** In Einstein's spacetime distance formula ($ds^2 = -c^2 dt^2 + dx^2$), time carries a minus sign while space carries a plus sign. Multiplying time by $i = \sqrt{-1}$ ($t \to -i\tau$) flips that minus sign to a plus sign ($ds^2 = +c^2 d\tau^2 + dx^2$), turning time into a **fourth spatial direction**!
+- **The Smooth South Pole ($S^4$ Cap):** On a classical cone, shrinking the radius to zero makes a sharp needle point. On a 4D Euclidean sphere ($a(\tau) = R_{\rm cap}\sin(\tau/R_{\rm cap})$), shrinking to zero at $\tau = 0$ creates a **perfectly smooth rounded bottom—just like the South Pole of Earth!** Asking *"what happened before $t = 0$?"* makes no more sense than asking *"what lies 10 miles south of the South Pole?"* Every direction from the South Pole points North (`da/d\tau|_{0} = +1`); there is no edge, no corner, and no "before."
+- **Taming the `10^{245}×` Monster:** Under real `BK18` telescope bounds ($H_{\rm inf} \le 4.66\times 10^{13}\text{ GeV}$), the South Pole cap has radius `R_cap = 261,769 Planck lengths` and **constant, finite curvature** `K_cap = 7.49e118 m^-4`—**`3.29 × 10^23 ×` calmer** than Stage 2's Planck Density Wall! And at the **Equator Seam** ($\tau = \pi R_{\rm cap}/2$), the sphere stops curving inward and glues onto our accelerating inflation trumpet with zero curvature jump (`6.6 × 10^-9` numerically!).
+
+---
+
+## Section 41 — Complex Instantons, Quantum Tunneling & Why Wrinkles Either Explode or Smooth Out *(Cycle 11 — Stage 3)*
+
+How does a fuzzy quantum dome turn into a real classical universe? And how did we try to break Hawking's idea?
+1. **Complex-Time Classicalization:** When you include a rolling inflation field $\phi$, starting smoothly at the South Pole requires a tiny imaginary phase ($\mathrm{Im}\,\phi \neq 0$). Solving the exact complex equations in Python (`exp12`) proves that as soon as the contour turns $90^\circ$ at the Equator into real clock time $t$, **`Im(a)` and `Im(phi)` automatically ring down to `~10^-14`**, while the real action freezes at `0.9996 S_dS` and rapid phase oscillations lock in a real classical universe!
+2. **Two Opposite Quantum Tunneling Laws (Wheeler–DeWitt):** Under the quantum barrier ($a < 1/H$), Alex Vilenkin's tunneling wavefunction decays exponentially ($\Psi_{\rm T} \propto e^{-|S_E|}$, favoring **high** energy $V$ and violent gravity waves $r$), whereas Hartle–Hawking grows ($\Psi_{\rm HH} \propto e^{+|S_E|}$, favoring **low** energy $V$ and smooth **low-$r$ plateaus**!). Real `SPA+BK18+DESI2` telescope data crush Vilenkin's $m^2\phi^2$ at `Δχ² = 104.45` (`>10σ` out!) while rewarding low-$r$ plateaus like `PolyAlphaAttractor_k2` (`Δχ² = 0.73`).
+3. **The 2017–2018 Wrinkle War (`FLT` vs. `DDHHJ`):** In 2017, Feldbrugge, Lehners & Turok integrated the exact Lorentzian path integral with Dirichlet boundary $a(0)=0$ and found it hits a different complex saddle (`Im N > 0`) where tiny ripples **explode exponentially** (`+61.3` at $\ell=12$)! Only switching to **Neumann momentum-fixed** boundary conditions (`DDHHJ 2018`) kills the unstable saddle and restores Hawking's smooth **Bunch–Davies** fluctuations (`-61.3`, exact `2.51e-13` ODE verification!).
+
+---
+
+## Section 42 — Three Reality Checks That Still Challenge Hawking's South Pole *(Cycle 11 — Stage 3)*
+
+Even after rescuing quantum ripples with Neumann boundaries, our Red-Team Battery uncovered three sharp observational & theoretical traps:
+- **Trap 1 — The Empty-Universe Catastrophe (`10^{122}` vs `10^{12}`):** Because $P_{\rm HH} \propto \exp(+24\pi^2 M_{\rm Pl}^4 / V)$, bare No-Boundary exponentially prefers an **almost-empty universe** dominated only by today's tiny Dark Energy ($|S_E| = 3.31 \times 10^{122}$) over inflation ($2.15\times 10^{12}$). Even adding **volume weighting** (`× e^{3N}`) fails at CMB amplitude $A_s = 2.1\times 10^{-9}$, because the action slope `|d|S_E|/dN| = 2/A_s ≈ 9.77 × 10^8` crushes `+3` per e-fold by **`326 million to 1`**! Hartle–Hawking *requires* top-down observer selection ("given galaxies and CMB fluctuations exist...").
+- **Trap 2 — Closed Geometry Squeeze (`DESI DR2 + Planck + CC + Pantheon+`):** Hawking's $S^4$ cap creates a **closed** 3-sphere ($\Omega_k < 0$). Yet real multi-probe data prefer $\Omega_k = +0.00278$ (`95% CI: [+0.00036, +0.00518]`), leaving only **`1.32%`** closed probability and bounding $\Omega_k \ge -0.00086$ (`>= 58.53` total e-folds—no "barely enough" inflation allowed!).
+- **Trap 3 — Conical Pinch Fragility:** Nudging South Pole slope away from exact `a'(0) = 1` by just `1%` (`c = 0.99`) immediately brings back a `448×` curvature spike ($\propto \tau^{-4}$). Next in **Stage 4**, we test **Theory B (The Quantum Bounce)**—where spacetime never closes or rotates to imaginary time at all, because quantum geometry turns gravity **repulsive**!

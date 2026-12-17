@@ -1015,56 +1015,88 @@ export const GLOSSARY = [
     tag: 'Stage 2',
     analogy: 'Trying to outrun an endless expanding cosmic past still hits a mathematical starting line if you look backward along your own motion.',
     detail: 'Even though real BK18 + DESI2 bounds (r < 0.0349) cap our hot plasma at 1.74e-12 rho_Planck (t_re >= 7.06e-39 s), Earth\'s 370 km/s CMB motion gives <= 7.391 past e-folds before a past boundary!'
+  },
+  {
+    term: 'Hawking No-Boundary South Pole Cap',
+    tag: 'Stage 3',
+    analogy: 'Asking what happened "before" the Big Bang is like asking what lies south of the South Pole — the tip rounds smoothly into a sphere with no edge.',
+    detail: 'Verified to 8.44e-7 in 4D Euclidean tensors: replacing the singular cone with a smooth S^4 cap keeps curvature finite (K_cap = 7.49e118 m^-4 at BK18, 3.29e23x calmer than Stage 2), though a 1% pinch (c=0.99) spikes K 448x.'
+  },
+  {
+    term: 'Imaginary / Euclidean Time (t = -i τ)',
+    tag: 'Stage 3',
+    analogy: 'Rotating Einstein\'s time axis 90 degrees so time temporarily behaves like a fourth spatial dimension — turning a sharp needle into a curved dome.',
+    detail: 'Complex Hartle-Hawking instantons across 6 real potentials (1.5e-10 precision) show quantum fuzziness Im(phi) ringing down to ~10^-14 in real clock time while Re(S_E) freezes at 0.9996 S_dS.'
+  },
+  {
+    term: 'Wheeler–DeWitt Tunneling (HH vs. Vilenkin)',
+    tag: 'Stage 3',
+    analogy: 'Quantumly crossing under an energy barrier: Hawking\'s wave grows exponentially inside the dome (favoring gentle low-r inflation), while Vilenkin\'s decays (favoring violent high-r).',
+    detail: 'Exact 1D WDW ODEs confirm HH/Vilenkin = 1.22e7 (flux err 3.85e-10). Real SPA+BK18+DESI2 data love Hawking\'s low-r plateaus (PolyAlpha_k2 dchi2 = 0.73) and crush Vilenkin\'s m^2 phi^2 (>10σ, dchi2 = 104.5).'
+  },
+  {
+    term: 'FLT Instability & DDHHJ Neumann Rescue',
+    tag: 'Stage 3',
+    analogy: 'Picking the wrong quantum path forces spacetime ripples to explode exponentially into a crumpled mess — until fixing initial momentum smoothly rescues them.',
+    detail: 'Exact complex perturbation ODEs (2.51e-13 check) prove Dirichlet Lorentzian paths land on FLT\'s +61.3 runaway instability at l=12, whereas DDHHJ Neumann (grad = 1.33e-9) isolates Hawking\'s smooth -61.3 Bunch-Davies damping.'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 10 (Stage 2 Complete — Hitting the Singularity Wall): 5.73×10^245 Tidal Blow-Up, Kasner Shear Trap, 8 Quantum Walls & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage2_singularity_wall.html)!',
+  headline: 'Cycle 11 (Stage 3 Complete — Hawking\'s "No-Boundary"): Smooth South Pole Cap (3.29×10^23× Calmer), Complex Instantons, Real BK18 Fit & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html)!',
   metrics: [
-    { label: '4D Tidal Blow-Up (K)', value: '5.73 × 10²⁴⁵ ×', sub: 'K hits 2.47e142 m^-4 (proton tide 2.43e72 m/s^2); Riemann check 9.56e-8; Milne K = 0' },
-    { label: '1st Quantum Wall Hits Early', value: '4.62 × 10⁻⁴³ s', sub: 'Horizon = Thermal Photon Wave (8.58 t_P, 924 bits) breaks 50x before rho = rho_Planck!' },
-    { label: 'Lumpiness Fails (0 Bounces)', value: '-4.04 Gyr Crunch', sub: 'Shear (sigma^2 ~ a^-6) & closed Omega_k never bounce; BBN-safe 1e-22 -> Weyl^2 1.16e139' },
-    { label: 'Real BK18 & BGV Bound', value: '1.74 × 10⁻¹² ρ_P', sub: 'SPA+BK18+DESI2 (r < 0.0349) caps t_re >= 7.06e-39 s; Earth BGV <= 7.391 e-folds' }
+    { label: 'Curvature Tamed (South Pole)', value: '3.29 × 10²³ ×', sub: 'K_cap = 7.49e118 m^-4 at BK18 (R_cap = 261,769 l_P); 4D Riemann err 8.44e-7, seam 6.6e-9' },
+    { label: 'Complex Instantons & WDW', value: 'Im → 10⁻¹⁴', sub: '6 real potentials converge (constr < 4.6e-10); WDW HH/Vil = 1.22e7 (flux err 3.85e-10)' },
+    { label: 'SPA+BK18+DESI2 & Closed S⁴', value: 'Δχ² = 0.73', sub: 'PolyAlpha_k2 fits 68% CL vs m^2 phi^2 104.5 (>10σ out); P(Omega_k <= 0) = 1.32% (N >= 58.5)' },
+    { label: 'Red-Team: FLT & Action Slope', value: '9.77 × 10⁸ / e-fold', sub: 'Action slope beats +3 volume 3.26e8:1; FLT +61.3 runaway vs HH -61.3 rescued by Neumann' }
   ],
   plots: [
     {
-      title: 'Stage 2: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
+      title: 'Stage 3: Sharp Singular Cone vs. Hawking Smooth South Pole Cap & 4D Curvature Relief',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Euclidean S^4 South Pole dome (t = -i tau) seamlessly gluing onto Lorentzian inflation, conical pinch c=0.99 blow-up (448x), and 26 orders of curvature relief below Planck K.',
+      src: `${REPO_RAW}/results/exp12_no_boundary_hawking/fig1_cone_vs_south_pole_and_4d_curvature.png`
+    },
+    {
+      title: 'Stage 3: Complex-Time Instanton Classicalization & 1D Wheeler–DeWitt Tunneling',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Quantum imaginary parts Im(a, phi) ringing down to ~10^-14 across the Equator seam while Re(S_E) freezes, plus exact 1D WDW ODE comparing Hartle-Hawking vs. Vilenkin.',
+      src: `${REPO_RAW}/results/exp12_no_boundary_hawking/fig2_complex_instanton_and_wheeler_dewitt.png`
+    },
+    {
+      title: 'Stage 3: Real SPA+BK18+DESI2, Closed-S^4 Curvature Bound & CAMB Low-ℓ CMB',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Hawking low-r plateaus hit the 68% SPA+BK18+DESI2 bullseye while m^2 phi^2 fails >10σ; DESI2+Planck+CC+PP bounds Omega_k >= -0.00086 (N_tot >= 58.5) alongside exact CAMB closed C_l.',
+      src: `${REPO_RAW}/results/exp12_no_boundary_hawking/fig3_real_data_bk18_curvature_and_camb.png`
+    },
+    {
+      title: 'Stage 3 Red-Team: FLT Picard–Lefschetz Thimbles, Wrinkle Instability & Volume Paradox',
+      cycle: 'Cycle 11 · exp12',
+      caption: 'Complex N-plane thimbles, l=2..12 perturbation ODEs (2.51e-13 check) contrasting FLT +61.3 runaway vs. HH -61.3 Bunch-Davies, and the 2/A_s ~ 10^9 action slope vs. +3 volume bonus.',
+      src: `${REPO_RAW}/results/exp12_no_boundary_hawking/fig4_redteam_flt_thimbles_and_empty_paradox.png`
+    },
+    {
+      title: 'Stage 2 Archive: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Across Protons',
       cycle: 'Cycle 10 · exp11',
       caption: 'Kretschmann invariant K and Ricci R vs scale factor a (verified to 9.56e-8 against brute-force 4D Riemann tensors), plus tidal pull tearing a 1.7m human, 1 AU orbit, and single proton.',
       src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png`
     },
     {
-      title: 'Stage 2: Raychaudhuri Gravity Funnel, SEC Turnaround (z = 0.668) & Kasner Shear Trap',
+      title: 'Stage 2 Archive: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
       cycle: 'Cycle 10 · exp11',
-      caption: 'Real-data SEC switchover, shear sigma^2 ~ a^-6 accelerating collapse by up to -4.04 Gyr (0 bounces), and even BBN-safe shear 1e-22 awakening Weyl^2 = 1.16e139 m^-4 at t_Planck.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig2_raychaudhuri_sec_and_shear_trap.png`
-    },
-    {
-      title: 'Stage 2: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Exact order of breakdown: Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P) -> 1-bit -> rho_P (9.31e-45 s).',
+      caption: 'Exact order of breakdown: Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s at sqrt(2)*l_P) -> rho_P (9.31e-45 s).',
       src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png`
-    },
-    {
-      title: 'Stage 2 Red-Team: Real BK18 Inflation Ceiling, BGV Boundary & Particle Zoo (g_*) Shift',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Four-pronged Red-Team: Ricci R=0 mirage vs Milne fake singularity, no-bounce shear/curvature, DESI2 MCMC invariance (0.00 Planck spread), and SPA+BK18 ceiling (rho_inf <= 1.74e-12 rho_P).',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig4_redteam_bk18_ceiling_and_particle_zoo.png`
-    },
-    {
-      title: 'Stage 1 Archive: Rewinding a(t), H(t), True Stretch Speed da/dt & Thermal g_*(T)',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'CAMB-verified (+0.0023% in t0, 0.234% vs PRyMordial BBN T(t)) FLRW clock from 13.80 Gyr back to the Planck Wall, plus da/dt turnaround at 7.74 Gyr.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig1_rewinding_cosmic_clock.png`
-    },
-    {
-      title: 'Stage 1 Archive: Killing the "Fingertip Explosion" Myth (5.70e80 Causal Patches)',
-      cycle: 'Cycle 9 · exp10',
-      caption: 'Shrinking our 46.16 Gly observable sphere to 1 cm leaves 5.70e80 disconnected causal patches; DESI2+Planck bounds whole volume >= 4,390x our observable bubble.',
-      src: `${REPO_RAW}/results/exp10_rewinding_the_clock/fig2_fingertip_myth_and_horizons.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 11 — 2026-12-17 (Mission Spine Stage 3: Hawking\'s "No-Boundary" & Interactive Simulator)',
+      bullets: [
+        'Built complex-time quantum cosmology engine (src/no_boundary.py + exp12) + Interactive Stage 3 HTML Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html): 4D Euclidean Riemann checks (8.44e-7 err, equator jump 6.63e-9) show the rounded S^4 South Pole caps curvature at K_cap = 7.49e118 m^-4 (3.29e23x calmer than Stage 2\'s Planck Wall), whereas a 1% conical pinch (c=0.99) spikes K 448x.',
+        'Solved complex instanton ODEs across 6 real potentials (max constr <= 4.6e-10, Im -> 10^-14, S_E/S_dS = 0.9996) and exact 1D Wheeler-DeWitt ODEs (HH/Vil = 1.22e7, flux err 3.85e-10). Real SPA+BK18+DESI2 data favor Hawking\'s low-r plateaus (PolyAlpha_k2 dchi2 = 0.73, SYM0_Arctan2 0.31) and crush Vilenkin\'s m^2 phi^2 (104.45, >10σ), while DESI2+Planck+CC+PP limits P(Omega_k <= 0) = 1.32% (N_tot >= 58.53).',
+        'Red-Team Battery verified FLT (2017) perturbation runaway (+61.3 at l=12) vs. Hawking\'s smooth Bunch-Davies damping (-61.3, 2.51e-13 match) rescued by DDHHJ Neumann (grad = 1.33e-9), and proved CMB A_s forces |d|S_E|/dN| = 9.77e8 >> 3 volume weighting toward empty Lambda (3.31e122).'
+      ]
+    },
     {
       title: 'Cycle 10 — 2026-12-16 (Mission Spine Stage 2: Hitting the Singularity Wall & Interactive Simulator)',
       bullets: [
