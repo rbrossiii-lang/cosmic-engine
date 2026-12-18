@@ -418,3 +418,37 @@ When we test Theory B directly against real **Planck + BICEP/Keck `BK18` + `DESI
 1. **Solving Hawking's Short-Inflation Paradox (Mostly!):** Stage 3's raw Hartle–Hawking probability favored `N -> 0` e-folds. In **LQC + `Starobinsky R^2`**, bouncing upward (`+vel`) anywhere above $\phi_B \ge -4.0\,M_{\rm Pl}$ coasts naturally onto the plateau and generates `137` to `364,522` e-folds—effortlessly beating `exp10`'s `DESI2+Planck` flatness gate ($N \ge 63.85$)—though Bonga & Gupt's `-vel` valley asymmetry fails below $\phi_B < +16$!
 2. **Bounce Ripples in Planck's Real Sky ($\ell = 7.5\text{–}33.6$):** Integrating exact **Mukhanov–Sasaki** quantum modes across the bounce (`Wronskian err 5.7e-10`) leaves an oscillatory fingerprint below the bounce wall $k < k_B$. If post-bounce inflation lasted **`N_inf = 67.5–69.0` e-folds**, that quantum bounce ring lands squarely inside **Planck's real low-$\ell$ CMB anomaly window ($\ell \lesssim 30$)**! Meanwhile, single-field Ekpyrotic predicts a steep blue tilt **$n_s = 3.11$** ($>700\sigma$ ruled out by `SPA+BK18+DESI2` $n_s = 0.9728$), forcing Ekpyrotic models to add a second entropic field.
 3. **Red-Team Traps — `24.8x` Barbero–Immirzi Sensitivity & Black-Hole Overlap:** Shifting LQG's unmeasured parameter $\gamma_{\rm BI}$ (`0.12 -> 0.35`) shifts $\rho_{\rm crit}$ by **`24.8×`**. Even sharper: without pre-bounce inflation or Ekpyrotic emptying, compressing our entire `46.2 Gly` sky to $\rho_{\rm crit}$ shrinks it to **`8.08 micrometers`**—**`1.10 billion ×` smaller than a single `3 M_sun` black hole (`8.86 km`)**! That proves a cyclic universe full of old stars and black holes cannot simply rebound at $\rho_{\rm crit}$; the pre-bounce cosmos *must* be either empty/cold (Ekpyrotic) or smooth!
+
+
+---
+
+## Section 46 — Can a Universe Cost Zero Energy & Tunnel Out of "Nothing"? *(Cycle 13 — Stage 5)*
+
+Play with this live in our **[Interactive Stage 5 Tunneling & Eternal Inflation Simulator](docs/toys/stage5_tunneling_eternal.html)**!
+
+Think of a **bank loan that buys an entire universe**:
+- **Positive energy** (empty-space vacuum energy, particles, stars, galaxies) is the **cash** in your pocket (`+E_matter`).
+- **Gravitational energy** (the negative pull binding space and mass together) is the **matching debt** (`-E_gravity`).
+- In a **closed 3-sphere universe ($k = +1$)**, Einstein's General Relativity forces the net account balance to be **EXACTLY `$0.00` (`E_mat + E_grav = 0`)** at every single instant! Our Python audit verified this to **`2.84 × 10^-14`** across 60 e-folds — even as total positive vacuum energy skyrocketed by **`10^78×`** — and independently to **`3.22 × 10^-8`** as vacuum energy transformed into kinetic motion and hot radiation during reheating!
+- **Honest Caveat (No Hype!):** A naive high-school Newtonian ball of mass only gets `-0.300 Mc^2` binding energy — NOT `-1.000`. The exact zero only appears inside closed GR's global Hamiltonian constraint!
+- **Vilenkin Tunneling vs. Hawking No-Boundary:** Just like a quantum particle leaking *through* a solid hill it lacks energy to climb, **Alexander Vilenkin** showed a tiny closed bubble can quantum-tunnel across the forbidden barrier $0 < H a < 1$ and pop out at $a = 1/H$ as an expanding universe! Requiring a *purely outgoing expanding wave* flips Hawking's sign: **Vilenkin gives `exp(-S_dS)` (slope `-1.961`)**, preferring **HIGH-energy** birth (automatically fixing Stage 3's empty-universe paradox!), while **Hawking gives `exp(+S_dS)` (slope `+2.041`)**, preferring **calm low-energy** birth!
+
+---
+
+## Section 47 — Bubble Universes Inside a False Vacuum (Coleman–De Luccia) *(Cycle 13 — Stage 5)*
+
+Imagine a pot of superheated water kept just barely from boiling (**false vacuum**): suddenly a tiny steam bubble (**true vacuum**) pops into existence and expands outward at nearly the speed of light!
+- **Gravity Makes Boiling Faster (`B_CDL`):** Our exact `O(4)` `DOP853` shooting solver verified that turning up gravitational coupling `g` (`0.0 -> 2.0`) *lowers* the Euclidean barrier action monotonically (`963.5 -> 516.8`, matching Coleman & De Luccia's analytic formula `B_0 / (1 + (R_0 H_F / 2)^2)^2`) — meaning gravity actually *helps* bubbles tunnel!
+- **Broad Barriers Flip to Hawking–Moss:** When a barrier gets too broad and flat (`beta_JS = |V''_top| / H_top^2 < 4`), sharp bubbles disappear completely and an entire horizon-sized patch thermally hops over the top at once (**Hawking–Moss**).
+- **Real Telescope Connection (`exp10` Open Curvature):** Every CDL bubble interior is mathematically **open ($k = -1, \Omega_k > 0$)**. Remarkably, our own real `exp10` `DESI2 + Planck + CC + Pantheon+` scan mildly prefers **`Omega_k = +0.0030` (`dchi2 = -4.13` vs flat)**, with 95% upper bound `+0.0050` — meaning if we live inside a tunneled bubble, slow-roll inflation inside our bubble had to last at least **`N_in >= 63.04` e-folds** (`63.30` sweet spot) to stretch it nearly flat!
+
+---
+
+## Section 48 — Quantum Dice, Eternal Fractals, the Measure Trap & BGV *(Cycle 13 — Stage 5)*
+
+During inflation, the inflaton field rolls smoothly *downhill* like a marble in honey — **but quantum uncertainty kicks it randomly *up* or *down* by `±H / (2 pi)` every Hubble tick!**
+- **Why Eternal Inflation Turns On at `R = 0.408` (Not `1.00`!):** Even when downhill rolling slightly beats quantum kicks on average (say `R = 0.50`), the lucky patches that bounce *up* get rewarded with **`e^{3N}` more volume**! Our Fokker–Planck eigenvalue solver (`grid_err = 1.45e-4`) and `12,000` random Langevin walkers (`7.3%` match) prove volume-weighted eternal inflation erupts whenever **`R > 1 / sqrt(6) = 0.408`**.
+- **Safe Below the Planck Wall on Real Data:** On real `SPA+BK18+DESI2`-normalized potentials, **`Starobinsky_R2`** crosses into eternal inflation at `phi_et = 17.54 M_Pl` — an energy density of just **`1.82 × 10^-13 rho_Planck`** (`SYM0_Arctan2`: `6.66 × 10^-13 rho_Planck`) — completely avoiding Stage 2's Planck quantum-gravity wall!
+- **Two Brutal Red-Team Traps:**
+  1. **The Measure Problem (Youngness Paradox):** In an infinite fractal multiverse, comparing "how many pockets are like ours?" means dividing `∞ / ∞`. Using a **proper-time (`t`) clock** lets a 25% faster vacuum swamp its neighbor by **`10^13.0×`** by `t = 40`, whereas a **scale-factor (`N`) clock** pins the ratio flat at **`1.0×`**!
+  2. **Future-Eternal, NOT Past-Eternal (`BGV`):** Even if eternal inflation keeps spawning pocket universes *forever into the future*, the **Borde–Guth–Vilenkin theorem** (anchored to Earth's real Planck CMB velocity `v/c = 0.001234`) proves any backward timeline still hits a finite past boundary in **`<= 7.391 e-folds` (`3.27 × 10^-37 s` at Starobinsky $H_*$)**!

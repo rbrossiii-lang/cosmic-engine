@@ -1063,47 +1063,71 @@ export const GLOSSARY = [
     tag: 'Stage 4',
     analogy: 'Squeezing slowly with ultra-stiff negative energy irons out cosmic lumpiness by 10^-100 — otherwise old black holes would swallow the bounce.',
     detail: 'Ekpyrotic super-stiff contraction (w = 11 for c_ek = 6) crushes shear by 1.7e-100 (whereas radiation/dust collapse into 1.000 BKL chaos). Without pre-bounce smoothing, our 46.2 Gly sky shrinks to 8.08 um at rho_crit — 1.1e9x smaller than a 3 M_sun black hole!'
+  },
+  {
+    term: 'Zero-Net-Energy Tunneling (Vilenkin)',
+    tag: 'Stage 5',
+    analogy: 'A universe bought on a perfect zero-interest loan: positive vacuum cash (+E) equals negative gravitational debt (-E), summing to exact $0.00.',
+    detail: 'Closed S^3 GR locks E_mat + E_grav = 0 to 2.84e-14 over 60 e-folds (10^78x growth). Requiring an outgoing expanding wave (J err 1.51e-7) yields exp(-S_dS) (slope -1.961) vs Hawking exp(+S_dS) (+2.041) — fixing N->0 while biasing birth toward the Planck wall!'
+  },
+  {
+    term: 'Coleman–De Luccia (CDL) Bubble',
+    tag: 'Stage 5',
+    analogy: 'Superheated water flashing into a steam bubble that expands at nearly light speed — and gravity actually makes the boiling faster!',
+    detail: 'Exact O(4) DOP853 shooting (f_err <= 8.3e-15, shoot_res 1.8e-7) drops B_CDL from 963.5 -> 516.8 as g goes 0 -> 2 before Hawking-Moss takes over past beta_JS = 4. Every CDL bubble is open (Omega_k > 0); real exp10 DESI2+Planck+CC+PP favors +0.0030, needing N_in >= 63.04 e-folds.'
+  },
+  {
+    term: 'Eternal Inflation & R_crit = 0.408',
+    tag: 'Stage 5',
+    analogy: 'Rolling downhill with quantum dice that occasionally bounce you higher — and every lucky upward jump gets rewarded with e^(3N) extra space!',
+    detail: 'Exact Fokker-Planck eigenvalues (grid err 1.45e-4) + 12,000 Langevin walkers (7.3% diff) trigger volume-eternal fractals at R = 1/sqrt(6) = 0.408. Real SPA+BK18+DESI2 puts Starobinsky_R2 at 1.82e-13 rho_Planck (safely sub-Planckian!).'
+  },
+  {
+    term: 'Measure Problem & BGV Past Limit',
+    tag: 'Stage 5',
+    analogy: 'Counting pockets inside an infinite fractal depends entirely on your clock — and even forever-forward inflation still hits a past starting line.',
+    detail: 'Proper-time cutoff swings pocket ratios by 10^13.0x by t = 40 (Youngness Paradox) vs 1.0x for scale-factor cutoff. Meanwhile, Earth\'s real CMB dipole caps past expansion at <= 7.391 e-folds (BGV theorem: future-eternal, NOT past-eternal!).'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 12 (Stage 4 Complete — Theory B: The Quantum Bounce): LQC Trampoline (0.409 ρ_Pl, 2.9e-7 Riemann), Bianchi-I & Ekpyrotic BKL Erasure, Real Planck/BK18/DESI2 Ripples & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage4_quantum_bounce.html)!',
+  headline: 'Cycle 13 (Stage 5 Complete — Theory C: Quantum Tunneling & Eternal Inflation): Zero-Energy Birth (2.8e-14), CDL Bubbles, Sub-Planckian Fractals & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage5_tunneling_eternal.html)!',
   metrics: [
-    { label: 'LQC Bounce Peak (K)', value: '1,269 l_P⁻⁴', sub: 'rho_crit = 0.409 rho_Pl (t_B = 9.7e-45 s); 4D Riemann err 2.92e-7 — zero singularity!' },
-    { label: 'Shear & BKL Battle', value: '50× Survives / 10⁻¹⁰⁰', sub: 'Bianchi-I LQC bounces at Sigma=50 (Weyl^2=147); Ekpyrotic c=6 (w=11) crushes shear 1.7e-100!' },
-    { label: 'Real CMB Bounce Scale', value: 'ℓ_LQC = 7.5 – 33.6', sub: 'LQC+Starobinsky (N=67.5-69) hits Planck low-ell window; 1-field Ekpyrotic n_s=3.11 fails!' },
-    { label: 'Red-Team Tolman BH Trap', value: '8.08 μm vs 8.86 km', sub: 'Without pre-bounce smoothing, one 3 M_sun BH swallows our bounce sky 1.10e9x over!' }
+    { label: 'Zero-Energy Ledger', value: 'err ≤ 2.8e⁻¹⁴', sub: 'Closed S^3 holds E_net=0 over 10^78x growth (dyn Raych 3.2e-8); Vilenkin slope -1.961!' },
+    { label: 'CDL Bubble Tunneling', value: '963 → 517', sub: 'Gravity cuts B_CDL (shoot_res 1.8e-7); exp10 open Ω_k=+0.0030 needs N_in ≥ 63.04!' },
+    { label: 'Sub-Planckian Eternal', value: '1.82e⁻¹³ ρ_Pl', sub: 'Starobinsky_R2 eternal at φ=17.5; 12k Langevin matches FP (7.3%, R_crit=0.408)!' },
+    { label: 'Red-Team Measure / BGV', value: '10¹³× / 7.39 e-folds', sub: 'Proper-time Youngness blow-up vs scale-factor 1.0x; Earth BGV caps past ≤ 7.39!' }
   ],
   plots: [
     {
-      title: 'Stage 4: LQC Modified-Friedmann Bounce (t < 0 -> 0 -> t > 0) & 4D Riemann Curvature Audit',
+      title: 'Stage 5: Zero-Net-Energy Ledger & Vilenkin Outgoing-Wave WDW Tunneling',
+      cycle: 'Cycle 13 · exp14',
+      caption: 'Closed S^3 balance over 60 e-folds (2.84e-14), dynamic Starobinsky reheating (3.22e-8), DOP853 WDW barrier wavefunctions (J err 1.51e-7), and exact WKB sign flip (-1.961 vs +2.041).',
+      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig1_zero_energy_and_vilenkin_wdw.png`
+    },
+    {
+      title: 'Stage 5: Coleman–De Luccia Bubbles & Hawking–Moss Crossover',
+      cycle: 'Cycle 13 · exp14',
+      caption: 'O(4) Euclidean wall profiles (1.80e-7 shoot_res), monotonic gravitational suppression matching analytic thin-wall B_0/(1+(R_0 H_F/2)^2)^2, and Jensen-Steinhardt beta_JS = 4 cutoff.',
+      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig2_coleman_de_luccia_and_hawking_moss.png`
+    },
+    {
+      title: 'Stage 5: Stochastic Eternal Inflation, Real SPA+BK18+DESI2 & Fractal Pockets',
+      cycle: 'Cycle 13 · exp14',
+      caption: 'R(phi)=sqrt(P_zeta) across 4 CMB-normalized potentials, sub-Planckian Starobinsky_R2/SYM0 vs BK18-killed Phi^2, 12k Langevin vs exact FP (7.3%), and 28x28 pocket-universe map.',
+      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig3_eternal_inflation_and_real_cmb.png`
+    },
+    {
+      title: 'Stage 5 Red-Team: Measure Problem, exp10 Open Bubble, Vilenkin Bias & BGV',
+      cycle: 'Cycle 13 · exp14',
+      caption: 'Proper-time Youngness Paradox (10^13.0x) vs scale-factor 1.0x, real exp10 Omega_k = +0.0030 open-bubble check, Vilenkin Planck-wall overshoot, and Earth BGV <= 7.391 e-folds.',
+      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig4_redteam_measure_openbubble_and_bgv.png`
+    },
+    {
+      title: 'Stage 4 Archive: LQC Modified-Friedmann Bounce & 4D Riemann Curvature Audit',
       cycle: 'Cycle 12 · exp13',
-      caption: 'Scale factor hourglass throat, repulsive flip (a\'\' > 0 at 0.40 rho_c) & super-inflation (H\' > 0 at 0.50 rho_c), and 4D Riemann verification confirming finite K_max = 1,269 l_P^-4 vs GR singularity.',
+      caption: 'Scale factor hourglass throat, repulsive flip (0.40 rho_c) & super-inflation (0.50 rho_c), and 4D Riemann verification confirming finite K_max = 1,269 l_P^-4 vs GR singularity.',
       src: `${REPO_RAW}/results/exp13_quantum_bounce/fig1_lqc_bounce_and_4d_riemann.png`
-    },
-    {
-      title: 'Stage 4: 3-Axis Anisotropic Bianchi-I LQC Bounce & Ekpyrotic BKL Shear Battle',
-      cycle: 'Cycle 12 · exp13',
-      caption: 'Asynchronous 3-axis bounces at Sigma=0.25, quantum Kasner direction flips at Sigma=5.0 (finite Weyl^2=146.7), and Ekpyrotic w > 1 (c > sqrt(6)) crushing shear to 10^-100 vs radiation/matter BKL collapse.',
-      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig2_bianchi1_shear_and_ekpyrotic_bkl.png`
-    },
-    {
-      title: 'Stage 4: Exact Mukhanov–Sasaki Bounce Modes & Real SPA+BK18+DESI2 Confrontation',
-      cycle: 'Cycle 12 · exp13',
-      caption: 'Exact MS bounce spectrum (Wronskian 5.7e-10), Bonga-Gupt LQC+Starobinsky e-folds solving Stage 3\'s N->0 paradox, and ell_LQC = 7.5..33.6 landing inside Planck\'s low-ell window.',
-      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig3_perturbations_and_real_cmb_bridge.png`
-    },
-    {
-      title: 'Stage 4 Red-Team: Barbero–Immirzi Sensitivity, Shear Suppression & Tolman BH Guillotine',
-      cycle: 'Cycle 12 · exp13',
-      caption: '24.8x shift in rho_crit across gamma_BI in [0.12, 0.35], 56.8x peak density suppression under Sigma=50 shear, and 1.10e9x BH size overlap if matter/BHs pre-exist the bounce.',
-      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig4_redteam_gamma_shear_and_tolman.png`
-    },
-    {
-      title: 'Stage 3 Archive: Sharp Big Bang Cone vs. Hawking\'s Smooth "South Pole" S⁴ Cap',
-      cycle: 'Cycle 11 · exp12',
-      caption: '2D embedding cross-section showing imaginary-time rounding, 90° Wick turnaround at the equator (H a = 1), and 4D Riemann audit proving alpha = 1.000 uniquely cancels the 1/tau^4 pole.',
-      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig1_south_pole_geometry_and_riemann.png`
     },
     {
       title: 'Stage 3 Archive: Red-Team Picard–Lefschetz Ripple War & N -> 0 Paradox',
@@ -1113,6 +1137,14 @@ export const LAB_HIGHLIGHTS = {
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 13 — 2026-12-18 (Mission Spine Stage 5: Theory C — Quantum Tunneling & Eternal Inflation & Interactive Simulator)',
+      bullets: [
+        'Built zero-net-energy Hamiltonian verifier, DOP853 Vilenkin outgoing-wave WDW solver, coupled O(4) Coleman-De Luccia shooting engine, and Fokker-Planck + 12k Langevin simulator (src/tunneling_eternal.py + exp14) + Interactive Stage 5 Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage5_tunneling_eternal.html).',
+        'Closed S^3 holds E_net = 0 to 2.84e-14 over 60 e-folds (3.22e-8 across dynamic Starobinsky reheating), Vilenkin flips Hawking odds (-1.961 vs +2.041, J err 1.51e-7), and gravitational CDL shooting (shoot_res 1.80e-7, f_err <= 8.3e-15) tracks monotonic B_CDL suppression 963.5 -> 516.8.',
+        'Real SPA+BK18+DESI2 puts Starobinsky_R2 eternal onset at 1.82e-13 rho_Pl (MC vs FP 7.3%, R_crit = 0.408); Red-Team flags 10^13.0x Youngness Paradox swing, real exp10 open Omega_k = +0.0030 (N_in >= 63.04), Vilenkin Planck bias 10^9.18e11x, and Earth BGV <= 7.391 e-folds (NOT past-eternal!).'
+      ]
+    },
     {
       title: 'Cycle 12 — 2026-12-18 (Mission Spine Stage 4: Theory B — The Quantum Bounce & Interactive Simulator)',
       bullets: [

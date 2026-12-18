@@ -370,3 +370,39 @@ A chronological record of every autonomous research cycle. Each entry records: *
 
 ### Publication Figures & Interactive Toy (`results/exp13_quantum_bounce/`)
 - [`fig1_lqc_bounce_and_4d_riemann.png`](results/exp13_quantum_bounce/fig1_lqc_bounce_and_4d_riemann.png) · [`fig2_bianchi1_shear_and_ekpyrotic_bkl.png`](results/exp13_quantum_bounce/fig2_bianchi1_shear_and_ekpyrotic_bkl.png) · [`fig3_perturbations_and_real_cmb_bridge.png`](results/exp13_quantum_bounce/fig3_perturbations_and_real_cmb_bridge.png) · [`fig4_redteam_gamma_shear_and_tolman.png`](results/exp13_quantum_bounce/fig4_redteam_gamma_shear_and_tolman.png) · [Interactive HTML Simulator](docs/toys/stage4_quantum_bounce.html)
+
+
+---
+
+## Cycle 13 — 2026-12-18 (Cosmic Origin Mission Spine — Stage 5: Theory C: Quantum Tunneling & Eternal Inflation)
+
+**Stage Goal (from [`MISSION_SPINE.md`](MISSION_SPINE.md)):** Model how a universe can tunnel out of a quantum vacuum state ("nothing" that isn't classical nothing) with zero net energy, nucleate open bubble universes inside a false vacuum, and undergo stochastic eternal inflation — while ruthlessly red-teaming every claim against real public telescope data ([`src/tunneling_eternal.py`](src/tunneling_eternal.py) · [`experiments/exp14_tunneling_eternal_inflation.py`](experiments/exp14_tunneling_eternal_inflation.py) · **[Interactive Stage 5 Simulator](docs/toys/stage5_tunneling_eternal.html)** / **[Online PWA Toy](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage5_tunneling_eternal.html)**).
+
+### Part A — Zero-Net-Energy Ledger & Vilenkin Outgoing-Wave WDW Tunneling
+- **Exact Closed-$S^3$ Hamiltonian Constraint (`E_mat + E_grav = 0`):** Verified analytically across **60 e-folds** of de Sitter expansion (`10^78.17×` volume growth, max relative residual **`2.84e-14`**) AND dynamically by independently evolving `H` via Raychaudhuri across **62.76 e-folds** of `Starobinsky_R2` slow-roll inflation + reheating into radiation (max independent Friedmann constraint error **`3.22e-8`**).
+- **Vilenkin Tunneling vs. Hartle–Hawking Standing Wave (`DOP853`):** Integrated the exact Wheeler–DeWitt ODE across the classically forbidden barrier `0 < H a < 1` (`sigma = 10`, `rtol = 1e-13`). Vilenkin's purely outgoing expanding wave conserves quantum probability current `J_q` to **`1.51e-7`** (vs `J_HH = 0` identically) and matches exact WKB sign-flip scaling across `sigma = 4..16`: **Vilenkin slope = `-1.961`** (`exp(-S_dS)`, favors *high* $V$!) vs **Hartle–Hawking slope = `+2.041`** (`exp(+S_dS)`, favors *low* $V$!).
+
+### Part B — Coleman–De Luccia (CDL) False-Vacuum Decay & Hawking–Moss Crossover
+- **Exact `O(4)` Coupled Einstein–Scalar Bounce Shooting (`DOP853`):**
+  - Flat-space Coleman (`g = 0`): `B_0 = 963.5` (analytic thin-wall `1,110.6`, `shoot_res = 2.35e-8`).
+  - Gravitational CDL (`g = 1`): `B_CDL = 689.8` (analytic thin-wall `847.1`, `B_HM = 15,744`, `shoot_res = 2.52e-3`, `friedmann_err = 8.30e-15`).
+  - Thick-wall visual bubble (`v = 0.40, eps = -0.028`): `B_CDL = 515.1` (`B_HM = 2,705`, **`shoot_res = 1.80e-7`**, `friedmann_err = 6.48e-14`).
+- **Gravitational Suppression Verified (`1/g^2` Dimensional Fix Caught & Audited):** Sweeping gravitational coupling `g = 0.0 -> 0.5 -> 1.0 -> 2.0` drops `B_CDL` monotonically **`963.5 -> 809.9 -> 689.8 -> 516.8`**, tracking analytic thin-wall `B_0 / (1 + (R_0 H_F / 2)^2)^2` (`1110.6 -> 965.5 -> 847.1 -> 667.3`) cleanly — confirming gravity helps bubbles tunnel *faster*!
+- **Jensen–Steinhardt Crossover (`beta_JS = |V''_top| / H_top^2`):** Sweeping `v = 0.40..1.90` confirms CDL exists at sharp barrier (`beta_JS = 41.8`, `B_CDL = 796.7 < B_HM = 4,362`) and yields to **Hawking–Moss thermal hopping** as the barrier broadens past `beta_JS = 4`.
+
+### Part C — Stochastic Eternal Inflation & Real `SPA+BK18+DESI2` Confrontation
+- Normalized all 4 candidate potentials directly to real `SPA+BK18+DESI2` (`A_s = 2.13e-9`, `R(phi_*) = 4.61e-5`, `r < 0.0349`):
+  - **`Starobinsky_R2` (`r = 0.00355`, PASS `BK18`):** `phi_et = 17.54 M_Pl`, **`V_et / rho_Pl = 1.82e-13`** (`V_et^(1/4) = 7.97e15 GeV`, `S_dS_star = 2.115e12` -> `S_dS_et = 2.060e12`).
+  - **`PolyAlphaAttractor_k2` (`r = 0.00364`, PASS `BK18`):** `phi_et = 125.61 M_Pl`, **`V_et / rho_Pl = 1.91e-13`**.
+  - **`SYM0_Arctan2` (`r = 0.01073`, PASS `BK18`):** `phi_et = 822.39 M_Pl`, **`V_et / rho_Pl = 6.66e-13`**.
+  - **`Monomial_Phi2` (`r = 0.14405`, KILLED by `BK18`):** `phi_et = 2,182.2 M_Pl`, `V_et / rho_Pl = 1.57e-7` (6 orders of magnitude hotter!).
+- **Exact Fokker–Planck Eigenvalue & 12,000-Walker Langevin Validation:** Self-adjoint Kramers tridiagonal eigenvalues (`grid_err = 1.45e-4` between `nx = 120` and `240`) confirm the **exact volume-weighted eternal phase transition at `R_crit = 1/sqrt(6) = 0.40825`** (`3 - lambda_0 = -2.57` at `R = 0.30`, `-0.01` at `0.40825`, `+0.82` at `0.48`, `+2.49` at `1.00`, `+2.91` at `2.50`). `12,000` stochastic Langevin walkers match FP to **`7.3%`** (`seeds = [0.472, 0.476]` vs `FP 0.509`), with `2.8%` of our `28×28` pocket-universe map still eternally inflating after 21 generations.
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (Measure Problem & Youngness Paradox):** Comparing two vacua (`H_A / H_B = 1.25`) shows a **proper-time (`t`) cutoff** inflates `N_A / N_B` to **`10^13.0×`** by `t = 40`, whereas a **scale-factor (`N`) cutoff** pins the ratio flat at **`1.0×`** — exposing severe gauge dependence in multiverse predictions.
+2. **D2 (Real `exp10` Open-Bubble Curvature, Vilenkin Planck Bias & TCC):** Every CDL bubble interior is open ($\Omega_k > 0$). Our real `exp10` `DESI2+Planck+CC+PP` scan favors **`Omega_k = +0.0030` (`dchi2 = -4.13` vs flat, 95% upper `+0.0050`)**, requiring **`N_in >= 63.04` e-folds** (`63.30` sweet spot) inside the bubble! Meanwhile, Vilenkin's `exp(-S_dS)` biases birth toward the Planck Wall over Starobinsky by **`10^(+9.18 × 10^11)×`**, and the Swampland TCC bound (`r <= 9.51e-53`) disagrees with `Starobinsky_R2` by `6.11e24×`.
+3. **D3 (Energy Honesty & BGV Past Boundary):** Closed $S^3$ GR constraint gives exact `0.000`, whereas the Newtonian sphere binding heuristic gives only **`-0.300 Mc^2`**. Along Earth's real Planck CMB dipole (`v/c = 0.001234`), the **Borde–Guth–Vilenkin theorem** caps eternal inflation's past at **`<= 7.391 e-folds` (`3.27e-37 s` at Starobinsky $H_*$)** — future-eternal, **NOT past-eternal**!
+4. **D4 (Numerical Audit):** `dS = 2.84e-14`, `dyn Raych = 3.22e-8`, `WDW J = 1.51e-7`, `CDL f_err <= 8.30e-15`, `thick-wall shoot_res = 1.80e-7`, `FP grid = 1.45e-4`, `MC vs FP = 7.3%`, `HTML JS syntax OK`.
+
+### Publication Figures & Interactive Toy (`results/exp14_tunneling_eternal_inflation/`)
+- [`fig1_zero_energy_and_vilenkin_wdw.png`](results/exp14_tunneling_eternal_inflation/fig1_zero_energy_and_vilenkin_wdw.png) · [`fig2_coleman_de_luccia_and_hawking_moss.png`](results/exp14_tunneling_eternal_inflation/fig2_coleman_de_luccia_and_hawking_moss.png) · [`fig3_eternal_inflation_and_real_cmb.png`](results/exp14_tunneling_eternal_inflation/fig3_eternal_inflation_and_real_cmb.png) · [`fig4_redteam_measure_openbubble_and_bgv.png`](results/exp14_tunneling_eternal_inflation/fig4_redteam_measure_openbubble_and_bgv.png) · [Interactive HTML Simulator](docs/toys/stage5_tunneling_eternal.html)
