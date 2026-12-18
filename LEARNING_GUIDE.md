@@ -384,3 +384,37 @@ Wait: in ordinary real time, an empty vacuum universe bounces back out at minimu
 Every great theory faces brutal challenges — and Stage 3's Red-Team Battery exposed the **two** deepest traps inside Hawking's No-Boundary Proposal:
 1. **The Short-Inflation / Empty-Universe Paradox (`D3`):** If Hartle–Hawking says $P \propto \exp(+24\pi^2 M_{\rm Pl}^4 / V)$, why didn't the universe start at the very bottom of the valley with **$N \to 0$ e-folds** of inflation (boosting raw $\ln P$ by **`+2.70 × 10^12`** on Starobinsky!), producing a tiny closed universe ($\Omega_{k,0} \approx -5.7\times 10^{47}$) that immediately re-collapses long before galaxies can form? To match our real flat sky, physicists must weight by the huge **cosmic volume ($e^{3N}$)** created by long inflation or condition on observers existing at all!
 2. **The 2017–2024 Picard–Lefschetz Quantum-Ripple War (`D2`):** In 2017, Feldbrugge, Lehners, & Turok argued that if you compute the real-time quantum path integral cleanly using **Picard–Lefschetz contour deformation** with naive zero-amplitude ("Dirichlet") rules at $a = 0$, the integral bends onto the *wrong* saddle ($N_{++}$)! Our exact `DOP853` perturbation integration proves why that's fatal: on $N_{++}$, gravitational-wave ripples $\phi_\ell$ get a **positive** exponent (`+1.00` at $\ell=2$ up to `+11.93` at $\ell=16$), meaning wildly jagged spacetime is exponentially *more* probable than smooth space! In response, Hartle, Hawking, Hertog & collaborators showed that enforcing **smooth regularity at the South Pole** bends onto $N_{+-}$, flipping every sign negative (`-1.00` down to `-11.93`) and locking in the calm **Bunch–Davies vacuum** that seeded real galaxies!
+
+
+---
+
+## Section 43 — How Quantum Geometry Turns Gravity Into a Trampoline *(Cycle 12 — Stage 4)*
+
+Play with this live in our **[Interactive Stage 4 Quantum Bounce Simulator](docs/toys/stage4_quantum_bounce.html)**!
+
+In Stage 3, Hawking tried to avoid $t = 0$ by curving time into a smooth Euclidean South Pole with no "before." **Theory B** takes the opposite route: **there *was* a universe collapsing before $t = 0$, and quantum gravity bounced it back out into our Big Bang!**
+
+- **Why Space Has a Minimum Tile Size (`Loop Quantum Cosmology`):** In Einstein's General Relativity, space is infinitely smooth, so gravity squeezes energy density $\rho$ all the way to $\infty$ at zero size $a = 0$. In **Loop Quantum Gravity**, space is woven out of tiny indivisible quantum loops—giving every patch of area a minimum possible "pixel" size ($\Delta = 4\sqrt{3}\pi\gamma\ell_{\rm Pl}^2 \approx 5.17\,\ell_{\rm Pl}^2$).
+- **The Repulsive Correction `(1 - rho / rho_crit)`:** Because you cannot cram infinite energy into a discrete quantum pixel of spacetime, LQC adds one extra factor to the Friedmann expansion equation:
+  $$H^2 = \frac{8\pi G}{3}\rho\left(1 - \frac{\rho}{\rho_{\rm crit}}\right)$$
+  - At ordinary densities today ($\rho \ll \rho_{\rm crit}$), the extra term is essentially zero (`10^-123`), so Einstein's classical gravity works perfectly.
+  - As a contracting universe squeezes toward **`rho_crit = 0.4092 * rho_Planck` (`2.11e96 kg/m^3`)**, that `(1 - rho / rho_crit)` factor flips gravity **repulsive** above `0.40 rho_crit` (`a'' > 0`) and launches **super-inflation** (`H' > 0`) above `0.50 rho_crit`!
+  - At exact $\rho = \rho_{\rm crit}$ ($t = 0$), contraction speed hits **`H = 0`** while scale factor stays safely finite ($a_B > 0$), and our brute-force 4D Riemann engine (`2.92e-7` error) proves tidal curvature peaks harmlessly at **`K = 1,269 l_P^-4`** (`1.86e142 m^-4`) before rebounding into our expanding cosmos!
+
+---
+
+## Section 44 — The Lumpiness Battle: Bianchi-I Shear vs. Ekpyrotic `w >> 1` *(Cycle 12 — Stage 4)*
+
+Remember Stage 2's brutal warning: real universes aren't perfectly round! Any tiny sideways stretching (**Kasner shear $\sigma^2 \propto a^{-6}$**) normally explodes faster than matter (`a^-3`) or radiation (`a^-4`), throwing a collapsing universe into violent **BKL Mixmaster chaos** where space stretches along one axis while collapsing along the other two. How do bounce theories survive lumpiness?
+
+1. **LQC's Answer — Quantum Bounds & Asynchronous Bounces (`Bianchi-I LQC`):** Integrating all 3 directional axes $(a_1, a_2, a_3)$ shows that discrete quantum geometry puts a strict ceiling on *both* density and shear (`H_constr <= 7.4e-11`, Weyl$^2$ finite at `146.7 l_P^-4`). At moderate shear ($\Sigma = 0.25$), the 3 axes bounce at **three different times** (`+0.58`, `-0.09`, `-0.21 t_Pl`); at extreme shear ($\Sigma = 50$), volume rebounds cleanly at `0.0176 rho_crit` by swapping Kasner directions across $t = 0$!
+2. **Ekpyrotic's Answer — Ultra-Slow Super-Stiff Collapse (`w >> 1`):** Instead of waiting for Planck density to stop shear, **Ekpyrotic theory** uses a steep negative potential $V(\phi) = -V_0 e^{-c\phi}$ so effective pressure shoots past energy density ($w = c^2/3 - 1 \gg 1$; $w = 11$ for $c = 6$)! That makes scalar energy scale as $a^{-36}$—crushing $a^{-6}$ shear by **$10^{-100}$** during ultra-slow contraction (`a` barely shrinks while Hubble grows!), ironing the entire universe flat and smooth *before* the bounce!
+
+---
+
+## Section 45 — Real Telescope Fingerprints & The Pre-Bounce Black-Hole Trap *(Cycle 12 — Stage 4)*
+
+When we test Theory B directly against real **Planck + BICEP/Keck `BK18` + `DESI DR2`** data, three dramatic verdicts emerge:
+1. **Solving Hawking's Short-Inflation Paradox (Mostly!):** Stage 3's raw Hartle–Hawking probability favored `N -> 0` e-folds. In **LQC + `Starobinsky R^2`**, bouncing upward (`+vel`) anywhere above $\phi_B \ge -4.0\,M_{\rm Pl}$ coasts naturally onto the plateau and generates `137` to `364,522` e-folds—effortlessly beating `exp10`'s `DESI2+Planck` flatness gate ($N \ge 63.85$)—though Bonga & Gupt's `-vel` valley asymmetry fails below $\phi_B < +16$!
+2. **Bounce Ripples in Planck's Real Sky ($\ell = 7.5\text{–}33.6$):** Integrating exact **Mukhanov–Sasaki** quantum modes across the bounce (`Wronskian err 5.7e-10`) leaves an oscillatory fingerprint below the bounce wall $k < k_B$. If post-bounce inflation lasted **`N_inf = 67.5–69.0` e-folds**, that quantum bounce ring lands squarely inside **Planck's real low-$\ell$ CMB anomaly window ($\ell \lesssim 30$)**! Meanwhile, single-field Ekpyrotic predicts a steep blue tilt **$n_s = 3.11$** ($>700\sigma$ ruled out by `SPA+BK18+DESI2` $n_s = 0.9728$), forcing Ekpyrotic models to add a second entropic field.
+3. **Red-Team Traps — `24.8x` Barbero–Immirzi Sensitivity & Black-Hole Overlap:** Shifting LQG's unmeasured parameter $\gamma_{\rm BI}$ (`0.12 -> 0.35`) shifts $\rho_{\rm crit}$ by **`24.8×`**. Even sharper: without pre-bounce inflation or Ekpyrotic emptying, compressing our entire `46.2 Gly` sky to $\rho_{\rm crit}$ shrinks it to **`8.08 micrometers`**—**`1.10 billion ×` smaller than a single `3 M_sun` black hole (`8.86 km`)**! That proves a cyclic universe full of old stars and black holes cannot simply rebound at $\rho_{\rm crit}$; the pre-bounce cosmos *must* be either empty/cold (Ekpyrotic) or smooth!

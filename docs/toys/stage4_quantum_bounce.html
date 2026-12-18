@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 4 Simulator — Theory B: The Quantum Bounce (LQC &amp; Ekpyrotic)</title>
+  <style>
+    :root {
+      --background: #0e1116; --card: #161b22; --foreground: #eef1f4;
+      --muted-foreground: #9aa4b2; --border: rgba(255,255,255,0.12);
+      --primary: #d99b38; --primary-foreground: #0e1116;
+      --secondary: #222a35; --secondary-foreground: #eef1f4;
+      --chart-1: #60a5fa; --chart-2: #f59e0b; --chart-3: #34d399; --chart-4: #a78bfa;
+      --warning: #f59e0b; --error: #ef4444; --success: #10b981;
+    }
+    [data-theme='light'] {
+      --background: #f6f4ef; --card: #ffffff; --foreground: #181a1f;
+      --muted-foreground: #535b66; --border: rgba(20,24,31,0.14);
+      --primary: #b07219; --primary-foreground: #ffffff;
+      --secondary: #e7e2d8; --secondary-foreground: #181a1f;
+      --chart-1: #2563eb; --chart-2: #d97706; --chart-3: #059669; --chart-4: #7c3aed;
+      --warning: #d97706; --error: #dc2626; --success: #059669;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--background); color: var(--foreground); padding: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .m-0 { margin: 0; } .max-w-6xl { max-width: 72rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 1rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .flex-wrap { flex-wrap: wrap; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .items-start { align-items: flex-start; } .justify-between { justify-content: space-between; }
+    .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0,1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (min-width: 640px) { .sm\:p-5 { padding: 1.25rem; } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .sm\:text-2xl { font-size: 1.5rem; } .sm\:text-base { font-size: 1rem; } .sm\:text-sm { font-size: 0.875rem; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0,1fr)); } .lg\:col-span-7 { grid-column: span 7 / span 7; } .lg\:col-span-5 { grid-column: span 5 / span 5; } .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .hidden { display: none !important; } .block { display: block; } .shrink-0 { flex-shrink: 0; } .w-full { width: 100%; } .h-auto { height: auto; } .select-none { user-select: none; }
+    .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-3 { padding-bottom: 0.75rem; } .pt-1 { padding-top: 0.25rem; } .pt-2 { padding-top: 0.5rem; } .mt-0\.5 { margin-top: 0.125rem; }
+    .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; }
+    .border { border: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); } .border-t { border-top: 1px solid var(--border); }
+    .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--primary\)\] { background: var(--primary); } .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); } .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); } .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--chart-1\)\] { color: var(--chart-1); } .text-\[var\(--success\)\] { color: var(--success); }
+    .border-\[var\(--border\)\] { border-color: var(--border); } .border-\[var\(--error\)\] { border-color: var(--error); } .border-\[var\(--warning\)\] { border-color: var(--warning); } .border-\[var\(--chart-1\)\] { border-color: var(--chart-1); }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-base { font-size: 1rem; } .text-xl { font-size: 1.25rem; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; } .tracking-wider { letter-spacing: 0.05em; } .leading-relaxed { line-height: 1.625; }
+    .overflow-hidden { overflow: hidden; } .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; } .transition { transition: all 0.15s ease; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    input[type='range'], input[type='checkbox'] { accent-color: var(--primary); } select { color: var(--foreground); background: var(--background); }
+    button:hover { opacity: 0.92; }
+    .nav-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; }
+    .nav-link { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .pill-active { background: var(--primary) !important; color: var(--primary-foreground) !important; border-color: var(--primary) !important; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-6xl mx-auto nav-bar-top">
+    <a class="nav-link" href="../index.html">&larr; Back to Cosmic Origins App</a>
+    <button type="button" id="btnThemeStandalone" class="px-2.5 py-1 rounded-md border text-xs cursor-pointer" style="background:var(--card);color:var(--foreground);border-color:var(--border)">Switch Light / Dark</button>
+  </div>
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Cosmic Origin Mission Spine &middot; Stage 4 Interactive Simulator</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Theory B: The Quantum Bounce (Loop Quantum Cosmology &amp; Ekpyrotic)</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Rewind past <em>t</em> = 0 into a collapsing cosmos before ours! Watch discrete quantum geometry flip gravity repulsive at 0.409&nbsp;&rho;<sub>Pl</sub>, test anisotropic lumpiness &amp; BKL chaos, and inspect bounce fingerprints in real Planck/DESI2 data.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnPlay" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer">
+          &#9654; Collapse &rarr; Bounce &rarr; Expand
+        </button>
+        <button id="btnJumpBounce" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition cursor-pointer">
+          Bounce Core (t = 0)
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="modelSelect" class="text-xs font-semibold text-[var(--muted-foreground)]">Pre-Bang Physics:</label>
+          <select id="modelSelect" class="text-xs sm:text-sm rounded-lg px-2.5 py-1.5 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="lqc_stiff">Loop Quantum Cosmology — Stiff Scalar (w = +1, &rho;_c = 0.409 &rho;_Pl)</option>
+            <option value="lqc_rad">Loop Quantum Cosmology — Hot Radiation (w = +1/3)</option>
+            <option value="ekpyrotic">Ekpyrotic Super-Stiff Contraction + Bounce (c = 6, w = +11)</option>
+            <option value="classical_gr">Classical General Relativity (Stage 2 Crash — No Bounce!)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+            <input id="toggleGhostGR" type="checkbox" checked />
+            <span>Overlay Classical GR Crash (Red Dashed)</span>
+          </label>
+          <span id="statusBadge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            QUANTUM BOUNCE CORE
+          </span>
+        </div>
+      </div>
+
+      <!-- Master Cosmic Time Slider across t < 0 -> t = 0 -> t > 0 -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium">&larr; Previous Universe Collapsing (t &lt; 0)</span>
+          <span id="sliderLabel" class="font-mono font-bold text-sm text-[var(--primary)]">t = +0.000 t_Planck (Bounce Throat: H = 0!)</span>
+          <span class="text-[var(--muted-foreground)] font-medium">Our Big Bang Expanding (t &gt; 0) &rarr;</span>
+        </div>
+        <input id="timeSlider" type="range" min="-3.5" max="3.5" step="0.01" value="0.0" class="w-full cursor-pointer" />
+      </div>
+
+      <!-- Quick-Jump Epoch Buttons -->
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-t="-2.50">Pre-Bounce Collapse (t = &minus;2.5 t_P)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-t="-0.21">Repulsion Flip (0.40 &rho;_c)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-t="0.00">Quantum Bounce Core (t = 0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-t="0.14">Super-Inflation (H&#x27; &gt; 0)</button>
+        <button type="button" class="jump-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer" data-t="2.50">Post-Bounce Expansion (t = +2.5 t_P)</button>
+      </div>
+    </section>
+
+    <!-- 6 Live Telemetry Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Scale Factor a(t)/a_B</div>
+        <div id="statA" class="font-mono font-bold text-sm sm:text-base mt-0.5">1.000</div>
+        <div id="statASub" class="text-xs text-[var(--muted-foreground)]">Minimum throat &gt; 0</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Density &rho; / &rho;_crit</div>
+        <div id="statRho" class="font-mono font-bold text-sm sm:text-base mt-0.5">1.000 &rho;_c</div>
+        <div id="statRhoSub" class="text-xs text-[var(--muted-foreground)] font-mono">0.409 &rho;_Pl (2.1e96 kg/m&sup3;)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Effective Gravity</div>
+        <div id="statGrav" class="font-mono font-bold text-sm sm:text-base mt-0.5">REPULSIVE!</div>
+        <div id="statGravSub" class="text-xs text-[var(--muted-foreground)]">a&#x27;&#x27; &gt; 0 &amp; Super-Inflation</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Hubble Rate H(t)</div>
+        <div id="statH" class="font-mono font-bold text-sm sm:text-base mt-0.5">+0.000 / t_P</div>
+        <div id="statHSub" class="text-xs text-[var(--muted-foreground)]">Bounce turnaround</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">4D Tidal Curvature K</div>
+        <div id="statK" class="font-mono font-bold text-sm sm:text-base mt-0.5">1,269 &ell;_P⁻⁴</div>
+        <div id="statKSub" class="text-xs text-[var(--muted-foreground)]">1.86e142 m⁻⁴ (Finite!)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">CMB &amp; DESI2 Gate</div>
+        <div id="statCMB" class="font-mono font-bold text-sm sm:text-base mt-0.5">N &ge; 63.85 PASS</div>
+        <div id="statCMBSub" class="text-xs text-[var(--muted-foreground)]">LQC+R&sup2; r=0.0036</div>
+      </div>
+    </section>
+
+    <!-- Narrator Strip -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <p id="narratorText" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+      <div id="alertStrip" class="hidden text-xs font-medium px-3 py-2 rounded-lg border"></div>
+    </section>
+
+    <!-- Lab 1: 3D Bounce Hourglass + Modified Friedmann Phase Plot -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Lab 1: The Quantum Bounce Throat vs. Classical Singularity Pinch</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Drag to tilt! Bottom = contracting past universe (<em>t</em> &lt; 0); Gold waist = minimum bounce radius (<em>a</em><sub>B</sub> &gt; 0); Top = expanding Big Bang (<em>t</em> &gt; 0).
+            </p>
+          </div>
+          <button id="btnResetTilt" type="button" class="shrink-0 text-xs px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] cursor-pointer">Reset View</button>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="hourglassCanvas" width="640" height="360" class="w-full h-auto block cursor-grab"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>Blue bottom = Collapsing Past</span>
+          <span>Gold waist = Quantum Bounce (t = 0)</span>
+          <span>Green top = Expanding Cosmos</span>
+          <span>Red dashed = GR Crash to Zero</span>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Modified Friedmann &amp; 4D Riemann Curvature</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Top: <em>H</em>(<em>t</em>) flips smoothly from negative to positive when &rho; hits &rho;<sub>crit</sub>. Bottom: 4D tidal curvature <em>K</em> peaks safely instead of hitting &infin;!
+          </p>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="phaseCanvas" width="460" height="360" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+          <span>H&sup2; = (8&pi;G/3)&rho;(1 &minus; &rho;/&rho;_crit)</span>
+          <span>4D Riemann check: 2.9&times;10⁻⁷ rel err</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lab 2: 3-Axis Bianchi-I LQC Shear & Ekpyrotic BKL Chaos Killer -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 2: The Lumpiness Torture Test &mdash; Bianchi-I Shear &amp; Ekpyrotic BKL Erasure</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            In Stage 2, lumpiness (Kasner shear &sigma;&sup2; &propto; <em>a</em>⁻⁶) crushed collapse sooner and triggered BKL chaos! Test how LQC and Ekpyrotic gravity survive it.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label for="shearSelect" class="font-semibold text-[var(--muted-foreground)]">LQC Shear &Sigma;_init:</label>
+          <select id="shearSelect" class="rounded-lg px-2 py-1 bg-[var(--background)] border border-[var(--border)]">
+            <option value="0.0">&Sigma; = 0.00 (Smooth Isotropic)</option>
+            <option value="0.25" selected>&Sigma; = 0.25 (3 Asynchronous Bounces!)</option>
+            <option value="1.0">&Sigma; = 1.00 (Kasner Axis Flip)</option>
+            <option value="5.0">&Sigma; = 5.00 (Strong Shear, 4D Weyl&sup2;=147)</option>
+            <option value="50.0">&Sigma; = 50.0 (50&times; Shear Domination!)</option>
+          </select>
+          <label for="ekSteepSelect" class="font-semibold text-[var(--muted-foreground)]">Ekpyrotic c_ek:</label>
+          <select id="ekSteepSelect" class="rounded-lg px-2 py-1 bg-[var(--background)] border border-[var(--border)]">
+            <option value="0">Radiation w=1/3 (BKL Crash!)</option>
+            <option value="2">Ekpyrotic c=2.0 (Stalls)</option>
+            <option value="3">Critical c=&radic;6 (Knife Edge)</option>
+            <option value="4">Ekpyrotic c=4.0 (w=4.3, Erases!)</option>
+            <option value="5" selected>Canonical c=6.0 (w=11, Crushes 10⁻¹⁰⁰!)</option>
+            <option value="6">Ultra-Stiff c=10.0 (w=32)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="bianchiCanvas" width="540" height="290" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="bklCanvas" width="540" height="290" class="w-full h-auto block"></canvas>
+        </div>
+      </div>
+      <div id="shearInsight" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+    </section>
+
+    <!-- Lab 3: Real CMB Fingerprints & Red-Team Traps -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Lab 3: Real Telescope Fingerprints (Planck + BK18 + DESI2) &amp; Red-Team Traps</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Slide total post-bounce Starobinsky inflation e-folds <em>N</em><sub>inf</sub> to see if bounce ripples land inside Planck&rsquo;s real sky, and inspect Red-Team traps!
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label for="ninfSlider" class="font-semibold text-[var(--muted-foreground)]">Post-Bounce E-Folds N_inf:</label>
+          <input id="ninfSlider" type="range" min="63.85" max="75.0" step="0.05" value="68.5" style="width:140px;" class="cursor-pointer" />
+          <span id="ninfVal" class="font-mono font-bold text-[var(--primary)]">68.50 (&ell;_LQC ~ 12)</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button type="button" class="rt-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer pill-active" data-rt="staro">Bonga&ndash;Gupt Starobinsky</button>
+            <button type="button" class="rt-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer" data-rt="tolman">Tolman BH Trap</button>
+            <button type="button" class="rt-btn px-2.5 py-1 bg-[var(--background)] cursor-pointer" data-rt="gamma">&gamma;_BI Uncertainty</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="msCanvas" width="540" height="275" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <canvas id="redteamCanvas" width="540" height="275" class="w-full h-auto block"></canvas>
+        </div>
+      </div>
+      <div id="cmbInsight" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pb-2 flex flex-wrap justify-between gap-2">
+      <span>Verified via DOP853 (2.1e-12), 4D Riemann tensors (2.9e-7), exact Bianchi-I LQC (7.4e-11), MS Wronskian (5.7e-10) &amp; SPA+BK18+DESI2</span>
+      <span>Cosmic Engine Frontier Lab &middot; Stage 4</span>
+    </footer>
+  </div>
+
+  <script>
+    const STAGE4_DATA = {"constants":{"gamma_bi":0.237532957,"delta_area_gap_lp2":5.170045516695285,"rho_crit_planck":0.40920344187612895,"rho_crit_mpl4":258.47526981641954,"rho_crit_kgm3":2.1093817511702973e+96,"t_bounce_stiff_tpl":0.18003204048381824,"t_bounce_stiff_s":9.705970985436842e-45,"t_bounce_rad_tpl":0.27004806072572735,"t_bounce_rad_s":1.4558956478155263e-44},"backgrounds":{"lqc_stiff":{"w_eos":1.0,"t_b":0.18003,"t_rep":0.22049,"t_si":0.18003,"K_max_lp4":1269.23,"K_max_SI":1.86e+142,"t":[-6.0,-5.94,-5.88,-5.82,-5.76,-5.7,-5.64,-5.58,-5.52,-5.46,-5.4,-5.34,-5.28,-5.22,-5.16,-5.1,-5.04,-4.98,-4.92,-4.86,-4.8,-4.74,-4.68,-4.62,-4.56,-4.5,-4.44,-4.38,-4.32,-4.26,-4.2,-4.14,-4.08,-4.02,-3.96,-3.9,-3.84,-3.78,-3.72,-3.66,-3.6,-3.54,-3.48,-3.42,-3.36,-3.3,-3.24,-3.18,-3.12,-3.06,-3.0,-2.94,-2.88,-2.82,-2.76,-2.7,-2.64,-2.58,-2.52,-2.46,-2.4,-2.34,-2.28,-2.22,-2.16,-2.1,-2.04,-1.98,-1.92,-1.86,-1.8,-1.74,-1.68,-1.62,-1.56,-1.5,-1.44,-1.38,-1.32,-1.26,-1.2,-1.14,-1.08,-1.02,-0.96,-0.9,-0.84,-0.78,-0.72,-0.66,-0.6,-0.54,-0.48,-0.42,-0.36,-0.3,-0.24,-0.18,-0.12,-0.06,0.0,0.06,0.12,0.18,0.24,0.3,0.36,0.42,0.48,0.54,0.6,0.66,0.72,0.78,0.84,0.9,0.96,1.02,1.08,1.14,1.2,1.26,1.32,1.38,1.44,1.5,1.56,1.62,1.68,1.74,1.8,1.86,1.92,1.98,2.04,2.1,2.16,2.22,2.28,2.34,2.4,2.46,2.52,2.58,2.64,2.7,2.76,2.82,2.88,2.94,3.0,3.06,3.12,3.18,3.24,3.3,3.36,3.42,3.48,3.54,3.6,3.66,3.72,3.78,3.84,3.9,3.96,4.02,4.08,4.14,4.2,4.26,4.32,4.38,4.44,4.5,4.56,4.62,4.68,4.74,4.8,4.86,4.92,4.98,5.04,5.1,5.16,5.22,5.28,5.34,5.4,5.46,5.52,5.58,5.64,5.7,5.76,5.82,5.88,5.94,6.0],"a":[3.2186,3.2078,3.197,3.1861,3.1751,3.1641,3.1529,3.1417,3.1304,3.1191,3.1076,3.0961,3.0845,3.0727,3.0609,3.049,3.0371,3.025,3.0128,3.0005,2.9881,2.9756,2.9631,2.9504,2.9375,2.9246,2.9116,2.8984,2.8852,2.8718,2.8582,2.8446,2.8308,2.8169,2.8028,2.7886,2.7743,2.7598,2.7452,2.7304,2.7154,2.7003,2.685,2.6695,2.6538,2.638,2.6219,2.6057,2.5893,2.5726,2.5557,2.5387,2.5213,2.5038,2.486,2.4679,2.4496,2.4309,2.412,2.3928,2.3733,2.3535,2.3333,2.3128,2.2919,2.2707,2.249,2.2269,2.2044,2.1814,2.1579,2.1339,2.1093,2.0842,2.0585,2.0321,2.0051,1.9773,1.9487,1.9193,1.889,1.8577,1.8253,1.7919,1.7572,1.7211,1.6836,1.6444,1.6034,1.5605,1.5153,1.4677,1.4174,1.3641,1.3076,1.2479,1.1856,1.1224,1.0632,1.0177,1.0,1.0177,1.0632,1.1224,1.1856,1.2479,1.3076,1.3641,1.4174,1.4677,1.5153,1.5605,1.6034,1.6444,1.6836,1.7211,1.7572,1.7919,1.8253,1.8577,1.889,1.9193,1.9487,1.9773,2.0051,2.0321,2.0585,2.0842,2.1093,2.1339,2.1579,2.1814,2.2044,2.2269,2.249,2.2707,2.2919,2.3128,2.3333,2.3535,2.3733,2.3928,2.412,2.4309,2.4496,2.4679,2.486,2.5038,2.5213,2.5387,2.5557,2.5726,2.5893,2.6057,2.6219,2.638,2.6538,2.6695,2.685,2.7003,2.7154,2.7304,2.7452,2.7598,2.7743,2.7886,2.8028,2.8169,2.8308,2.8446,2.8582,2.8718,2.8852,2.8984,2.9116,2.9246,2.9375,2.9504,2.9631,2.9756,2.9881,3.0005,3.0128,3.025,3.0371,3.049,3.0609,3.0727,3.0845,3.0961,3.1076,3.1191,3.1304,3.1417,3.1529,3.1641,3.1751,3.1861,3.197,3.2078,3.2186],"H":[-0.0555,-0.0561,-0.0566,-0.0572,-0.0578,-0.0584,-0.059,-0.0597,-0.0603,-0.061,-0.0617,-0.0624,-0.0631,-0.0638,-0.0645,-0.0653,-0.0661,-0.0668,-0.0677,-0.0685,-0.0693,-0.0702,-0.0711,-0.072,-0.073,-0.074,-0.075,-0.076,-0.077,-0.0781,-0.0792,-0.0804,-0.0815,-0.0828,-0.084,-0.0853,-0.0866,-0.088,-0.0894,-0.0909,-0.0924,-0.0939,-0.0955,-0.0972,-0.0989,-0.1007,-0.1026,-0.1045,-0.1065,-0.1086,-0.1107,-0.113,-0.1153,-0.1177,-0.1203,-0.1229,-0.1257,-0.1286,-0.1316,-0.1348,-0.1381,-0.1416,-0.1453,-0.1492,-0.1533,-0.1576,-0.1621,-0.167,-0.1721,-0.1775,-0.1834,-0.1895,-0.1962,-0.2033,-0.2109,-0.2191,-0.2279,-0.2375,-0.2479,-0.2593,-0.2717,-0.2853,-0.3003,-0.3169,-0.3354,-0.3561,-0.3794,-0.4057,-0.4357,-0.4701,-0.5097,-0.5555,-0.6088,-0.6705,-0.7407,-0.8169,-0.8888,-0.9258,-0.8545,-0.5554,0.0,0.5554,0.8545,0.9258,0.8888,0.8169,0.7407,0.6705,0.6088,0.5555,0.5097,0.4701,0.4357,0.4057,0.3794,0.3561,0.3354,0.3169,0.3003,0.2853,0.2717,0.2593,0.2479,0.2375,0.2279,0.2191,0.2109,0.2033,0.1962,0.1895,0.1834,0.1775,0.1721,0.167,0.1621,0.1576,0.1533,0.1492,0.1453,0.1416,0.1381,0.1348,0.1316,0.1286,0.1257,0.1229,0.1203,0.1177,0.1153,0.113,0.1107,0.1086,0.1065,0.1045,0.1026,0.1007,0.0989,0.0972,0.0955,0.0939,0.0924,0.0909,0.0894,0.088,0.0866,0.0853,0.084,0.0828,0.0815,0.0804,0.0792,0.0781,0.077,0.076,0.075,0.074,0.073,0.072,0.0711,0.0702,0.0693,0.0685,0.0677,0.0668,0.0661,0.0653,0.0645,0.0638,0.0631,0.0624,0.0617,0.061,0.0603,0.0597,0.059,0.0584,0.0578,0.0572,0.0566,0.0561,0.0555],"Hdot":[-0.0092,-0.0094,-0.0096,-0.0098,-0.01,-0.0102,-0.0104,-0.0107,-0.0109,-0.0111,-0.0114,-0.0116,-0.0119,-0.0122,-0.0125,-0.0128,-0.0131,-0.0134,-0.0137,-0.0141,-0.0144,-0.0148,-0.0152,-0.0155,-0.016,-0.0164,-0.0168,-0.0173,-0.0178,-0.0183,-0.0188,-0.0193,-0.0199,-0.0205,-0.0211,-0.0218,-0.0225,-0.0232,-0.0239,-0.0247,-0.0255,-0.0264,-0.0273,-0.0283,-0.0293,-0.0303,-0.0315,-0.0326,-0.0339,-0.0352,-0.0366,-0.0381,-0.0397,-0.0414,-0.0432,-0.0451,-0.0472,-0.0494,-0.0517,-0.0542,-0.0569,-0.0598,-0.0629,-0.0663,-0.07,-0.0739,-0.0782,-0.0829,-0.0881,-0.0937,-0.0998,-0.1066,-0.1141,-0.1224,-0.1316,-0.1419,-0.1534,-0.1663,-0.181,-0.1975,-0.2164,-0.2381,-0.263,-0.2919,-0.3257,-0.3652,-0.412,-0.4676,-0.5339,-0.6136,-0.7091,-0.823,-0.9555,-1.1008,-1.2342,-1.2811,-1.0363,0.0009,2.7398,7.4056,10.2844,7.4056,2.7398,0.0009,-1.0363,-1.2811,-1.2342,-1.1008,-0.9555,-0.823,-0.7091,-0.6136,-0.5339,-0.4676,-0.412,-0.3652,-0.3257,-0.2919,-0.263,-0.2381,-0.2164,-0.1975,-0.181,-0.1663,-0.1534,-0.1419,-0.1316,-0.1224,-0.1141,-0.1066,-0.0998,-0.0937,-0.0881,-0.0829,-0.0782,-0.0739,-0.07,-0.0663,-0.0629,-0.0598,-0.0569,-0.0542,-0.0517,-0.0494,-0.0472,-0.0451,-0.0432,-0.0414,-0.0397,-0.0381,-0.0366,-0.0352,-0.0339,-0.0326,-0.0315,-0.0303,-0.0293,-0.0283,-0.0273,-0.0264,-0.0255,-0.0247,-0.0239,-0.0232,-0.0225,-0.0218,-0.0211,-0.0205,-0.0199,-0.0193,-0.0188,-0.0183,-0.0178,-0.0173,-0.0168,-0.0164,-0.016,-0.0155,-0.0152,-0.0148,-0.0144,-0.0141,-0.0137,-0.0134,-0.0131,-0.0128,-0.0125,-0.0122,-0.0119,-0.0116,-0.0114,-0.0111,-0.0109,-0.0107,-0.0104,-0.0102,-0.01,-0.0098,-0.0096,-0.0094,-0.0092],"add":[-0.0062,-0.0063,-0.0064,-0.0065,-0.0067,-0.0068,-0.007,-0.0071,-0.0073,-0.0074,-0.0076,-0.0078,-0.0079,-0.0081,-0.0083,-0.0085,-0.0087,-0.0089,-0.0091,-0.0094,-0.0096,-0.0098,-0.0101,-0.0104,-0.0106,-0.0109,-0.0112,-0.0115,-0.0118,-0.0122,-0.0125,-0.0129,-0.0133,-0.0137,-0.0141,-0.0145,-0.015,-0.0154,-0.0159,-0.0164,-0.017,-0.0176,-0.0182,-0.0188,-0.0195,-0.0202,-0.0209,-0.0217,-0.0226,-0.0234,-0.0244,-0.0254,-0.0264,-0.0275,-0.0287,-0.03,-0.0314,-0.0328,-0.0344,-0.036,-0.0378,-0.0398,-0.0418,-0.0441,-0.0465,-0.0491,-0.052,-0.0551,-0.0585,-0.0622,-0.0662,-0.0707,-0.0756,-0.0811,-0.0872,-0.0939,-0.1015,-0.1099,-0.1195,-0.1303,-0.1426,-0.1567,-0.1728,-0.1915,-0.2132,-0.2384,-0.268,-0.3029,-0.3441,-0.3926,-0.4494,-0.5143,-0.5849,-0.6513,-0.6856,-0.6137,-0.2464,0.8579,3.47,7.7141,10.2844,7.7141,3.47,0.8579,-0.2464,-0.6137,-0.6856,-0.6513,-0.5849,-0.5143,-0.4494,-0.3926,-0.3441,-0.3029,-0.268,-0.2384,-0.2132,-0.1915,-0.1728,-0.1567,-0.1426,-0.1303,-0.1195,-0.1099,-0.1015,-0.0939,-0.0872,-0.0811,-0.0756,-0.0707,-0.0662,-0.0622,-0.0585,-0.0551,-0.052,-0.0491,-0.0465,-0.0441,-0.0418,-0.0398,-0.0378,-0.036,-0.0344,-0.0328,-0.0314,-0.03,-0.0287,-0.0275,-0.0264,-0.0254,-0.0244,-0.0234,-0.0226,-0.0217,-0.0209,-0.0202,-0.0195,-0.0188,-0.0182,-0.0176,-0.017,-0.0164,-0.0159,-0.0154,-0.015,-0.0145,-0.0141,-0.0137,-0.0133,-0.0129,-0.0125,-0.0122,-0.0118,-0.0115,-0.0112,-0.0109,-0.0106,-0.0104,-0.0101,-0.0098,-0.0096,-0.0094,-0.0091,-0.0089,-0.0087,-0.0085,-0.0083,-0.0081,-0.0079,-0.0078,-0.0076,-0.0074,-0.0073,-0.0071,-0.007,-0.0068,-0.0067,-0.0065,-0.0064,-0.0063,-0.0062],"rho_rc":[0.0009,0.00092,0.00094,0.00096,0.00098,0.001,0.00102,0.00104,0.00106,0.00109,0.00111,0.00114,0.00116,0.00119,0.00122,0.00124,0.00127,0.00131,0.00134,0.00137,0.0014,0.00144,0.00148,0.00152,0.00156,0.0016,0.00164,0.00169,0.00173,0.00178,0.00183,0.00189,0.00194,0.002,0.00206,0.00213,0.00219,0.00226,0.00234,0.00241,0.00249,0.00258,0.00267,0.00276,0.00286,0.00297,0.00308,0.00319,0.00332,0.00345,0.00359,0.00374,0.00389,0.00406,0.00424,0.00443,0.00463,0.00485,0.00508,0.00533,0.0056,0.00588,0.0062,0.00653,0.0069,0.0073,0.00773,0.0082,0.00872,0.00928,0.0099,0.01059,0.01135,0.0122,0.01314,0.0142,0.01539,0.01673,0.01826,0.02001,0.02201,0.02433,0.02704,0.03021,0.03397,0.03847,0.04392,0.05058,0.05884,0.06925,0.0826,0.10003,0.12333,0.15522,0.20006,0.26478,0.36008,0.50009,0.69238,0.90003,1.0,0.90003,0.69238,0.50009,0.36008,0.26478,0.20006,0.15522,0.12333,0.10003,0.0826,0.06925,0.05884,0.05058,0.04392,0.03847,0.03397,0.03021,0.02704,0.02433,0.02201,0.02001,0.01826,0.01673,0.01539,0.0142,0.01314,0.0122,0.01135,0.01059,0.0099,0.00928,0.00872,0.0082,0.00773,0.0073,0.0069,0.00653,0.0062,0.00588,0.0056,0.00533,0.00508,0.00485,0.00463,0.00443,0.00424,0.00406,0.00389,0.00374,0.00359,0.00345,0.00332,0.00319,0.00308,0.00297,0.00286,0.00276,0.00267,0.00258,0.00249,0.00241,0.00234,0.00226,0.00219,0.00213,0.00206,0.002,0.00194,0.00189,0.00183,0.00178,0.00173,0.00169,0.00164,0.0016,0.00156,0.00152,0.00148,0.00144,0.0014,0.00137,0.00134,0.00131,0.00127,0.00124,0.00122,0.00119,0.00116,0.00114,0.00111,0.00109,0.00106,0.00104,0.00102,0.001,0.00098,0.00096,0.00094,0.00092,0.0009],"K":[0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.003,0.003,0.003,0.003,0.003,0.004,0.004,0.004,0.004,0.005,0.005,0.005,0.006,0.006,0.007,0.007,0.008,0.008,0.009,0.01,0.011,0.011,0.012,0.014,0.015,0.016,0.018,0.02,0.022,0.024,0.026,0.029,0.033,0.036,0.041,0.046,0.052,0.058,0.066,0.075,0.086,0.099,0.115,0.133,0.156,0.183,0.217,0.258,0.309,0.374,0.456,0.561,0.697,0.875,1.111,1.426,1.853,2.436,3.233,4.317,5.753,7.514,9.253,9.864,8.216,17.647,150.887,715.225,1269.228,715.225,150.887,17.647,8.216,9.864,9.253,7.514,5.753,4.317,3.233,2.436,1.853,1.426,1.111,0.875,0.697,0.561,0.456,0.374,0.309,0.258,0.217,0.183,0.156,0.133,0.115,0.099,0.086,0.075,0.066,0.058,0.052,0.046,0.041,0.036,0.033,0.029,0.026,0.024,0.022,0.02,0.018,0.016,0.015,0.014,0.012,0.011,0.011,0.01,0.009,0.008,0.008,0.007,0.007,0.006,0.006,0.005,0.005,0.005,0.004,0.004,0.004,0.004,0.003,0.003,0.003,0.003,0.003,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.001]},"lqc_rad":{"w_eos":0.3333333333333333,"t_b":0.27005,"t_rep":0.38191,"t_si":0.27005,"K_max_lp4":564.1,"K_max_SI":8.266e+141,"t":[-6.0,-5.94,-5.88,-5.82,-5.76,-5.7,-5.64,-5.58,-5.52,-5.46,-5.4,-5.34,-5.28,-5.22,-5.16,-5.1,-5.04,-4.98,-4.92,-4.86,-4.8,-4.74,-4.68,-4.62,-4.56,-4.5,-4.44,-4.38,-4.32,-4.26,-4.2,-4.14,-4.08,-4.02,-3.96,-3.9,-3.84,-3.78,-3.72,-3.66,-3.6,-3.54,-3.48,-3.42,-3.36,-3.3,-3.24,-3.18,-3.12,-3.06,-3.0,-2.94,-2.88,-2.82,-2.76,-2.7,-2.64,-2.58,-2.52,-2.46,-2.4,-2.34,-2.28,-2.22,-2.16,-2.1,-2.04,-1.98,-1.92,-1.86,-1.8,-1.74,-1.68,-1.62,-1.56,-1.5,-1.44,-1.38,-1.32,-1.26,-1.2,-1.14,-1.08,-1.02,-0.96,-0.9,-0.84,-0.78,-0.72,-0.66,-0.6,-0.54,-0.48,-0.42,-0.36,-0.3,-0.24,-0.18,-0.12,-0.06,0.0,0.06,0.12,0.18,0.24,0.3,0.36,0.42,0.48,0.54,0.6,0.66,0.72,0.78,0.84,0.9,0.96,1.02,1.08,1.14,1.2,1.26,1.32,1.38,1.44,1.5,1.56,1.62,1.68,1.74,1.8,1.86,1.92,1.98,2.04,2.1,2.16,2.22,2.28,2.34,2.4,2.46,2.52,2.58,2.64,2.7,2.76,2.82,2.88,2.94,3.0,3.06,3.12,3.18,3.24,3.3,3.36,3.42,3.48,3.54,3.6,3.66,3.72,3.78,3.84,3.9,3.96,4.02,4.08,4.14,4.2,4.26,4.32,4.38,4.44,4.5,4.56,4.62,4.68,4.74,4.8,4.86,4.92,4.98,5.04,5.1,5.16,5.22,5.28,5.34,5.4,5.46,5.52,5.58,5.64,5.7,5.76,5.82,5.88,5.94,6.0],"a":[4.716,4.6924,4.6687,4.6449,4.6209,4.5968,4.5726,4.5483,4.5239,4.4993,4.4745,4.4497,4.4247,4.3995,4.3742,4.3488,4.3232,4.2975,4.2716,4.2455,4.2193,4.193,4.1664,4.1397,4.1128,4.0858,4.0586,4.0311,4.0035,3.9758,3.9478,3.9196,3.8912,3.8626,3.8338,3.8048,3.7756,3.7461,3.7164,3.6865,3.6563,3.6259,3.5952,3.5642,3.533,3.5016,3.4698,3.4377,3.4054,3.3727,3.3398,3.3065,3.2729,3.2389,3.2046,3.1699,3.1348,3.0994,3.0635,3.0272,2.9906,2.9534,2.9158,2.8777,2.8392,2.8001,2.7605,2.7203,2.6795,2.6382,2.5962,2.5535,2.5102,2.4661,2.4213,2.3757,2.3292,2.2819,2.2337,2.1844,2.1342,2.0829,2.0304,1.9767,1.9217,1.8654,1.8076,1.7483,1.6875,1.625,1.5609,1.4952,1.4281,1.3598,1.2909,1.2226,1.1567,1.0963,1.0461,1.0121,1.0,1.0121,1.0461,1.0963,1.1567,1.2226,1.2909,1.3598,1.4281,1.4952,1.5609,1.625,1.6875,1.7483,1.8076,1.8654,1.9217,1.9767,2.0304,2.0829,2.1342,2.1844,2.2337,2.2819,2.3292,2.3757,2.4213,2.4661,2.5102,2.5535,2.5962,2.6382,2.6795,2.7203,2.7605,2.8001,2.8392,2.8777,2.9158,2.9534,2.9906,3.0272,3.0635,3.0994,3.1348,3.1699,3.2046,3.2389,3.2729,3.3065,3.3398,3.3727,3.4054,3.4377,3.4698,3.5016,3.533,3.5642,3.5952,3.6259,3.6563,3.6865,3.7164,3.7461,3.7756,3.8048,3.8338,3.8626,3.8912,3.9196,3.9478,3.9758,4.0035,4.0311,4.0586,4.0858,4.1128,4.1397,4.1664,4.193,4.2193,4.2455,4.2716,4.2975,4.3232,4.3488,4.3742,4.3995,4.4247,4.4497,4.4745,4.4993,4.5239,4.5483,4.5726,4.5968,4.6209,4.6449,4.6687,4.6924,4.716],"H":[-0.0832,-0.084,-0.0849,-0.0857,-0.0866,-0.0875,-0.0884,-0.0894,-0.0904,-0.0914,-0.0924,-0.0934,-0.0944,-0.0955,-0.0966,-0.0978,-0.0989,-0.1001,-0.1013,-0.1026,-0.1038,-0.1051,-0.1065,-0.1079,-0.1093,-0.1107,-0.1122,-0.1137,-0.1153,-0.1169,-0.1186,-0.1203,-0.122,-0.1238,-0.1257,-0.1276,-0.1296,-0.1316,-0.1337,-0.1359,-0.1381,-0.1404,-0.1428,-0.1453,-0.1479,-0.1505,-0.1533,-0.1561,-0.1591,-0.1621,-0.1653,-0.1686,-0.1721,-0.1757,-0.1794,-0.1834,-0.1874,-0.1917,-0.1962,-0.2008,-0.2057,-0.2109,-0.2163,-0.2219,-0.2279,-0.2342,-0.2409,-0.2479,-0.2554,-0.2633,-0.2717,-0.2806,-0.2901,-0.3003,-0.3112,-0.3229,-0.3354,-0.349,-0.3636,-0.3794,-0.3966,-0.4153,-0.4357,-0.4581,-0.4826,-0.5097,-0.5395,-0.5724,-0.6088,-0.6489,-0.693,-0.7407,-0.7912,-0.8423,-0.8888,-0.9207,-0.9194,-0.8545,-0.6871,-0.392,0.0,0.392,0.6871,0.8545,0.9194,0.9207,0.8888,0.8423,0.7912,0.7407,0.693,0.6489,0.6088,0.5724,0.5395,0.5097,0.4826,0.4581,0.4357,0.4153,0.3966,0.3794,0.3636,0.349,0.3354,0.3229,0.3112,0.3003,0.2901,0.2806,0.2717,0.2633,0.2554,0.2479,0.2409,0.2342,0.2279,0.2219,0.2163,0.2109,0.2057,0.2008,0.1962,0.1917,0.1874,0.1834,0.1794,0.1757,0.1721,0.1686,0.1653,0.1621,0.1591,0.1561,0.1533,0.1505,0.1479,0.1453,0.1428,0.1404,0.1381,0.1359,0.1337,0.1316,0.1296,0.1276,0.1257,0.1238,0.122,0.1203,0.1186,0.1169,0.1153,0.1137,0.1122,0.1107,0.1093,0.1079,0.1065,0.1051,0.1038,0.1026,0.1013,0.1001,0.0989,0.0978,0.0966,0.0955,0.0944,0.0934,0.0924,0.0914,0.0904,0.0894,0.0884,0.0875,0.0866,0.0857,0.0849,0.084,0.0832],"Hdot":[-0.0138,-0.0141,-0.0144,-0.0147,-0.015,-0.0153,-0.0156,-0.0159,-0.0163,-0.0166,-0.017,-0.0174,-0.0178,-0.0182,-0.0186,-0.0191,-0.0195,-0.02,-0.0205,-0.021,-0.0215,-0.022,-0.0226,-0.0232,-0.0238,-0.0244,-0.0251,-0.0258,-0.0265,-0.0272,-0.028,-0.0288,-0.0296,-0.0305,-0.0314,-0.0324,-0.0334,-0.0345,-0.0356,-0.0367,-0.0379,-0.0392,-0.0405,-0.042,-0.0434,-0.045,-0.0466,-0.0484,-0.0502,-0.0522,-0.0542,-0.0564,-0.0587,-0.0612,-0.0638,-0.0666,-0.0695,-0.0727,-0.0761,-0.0797,-0.0836,-0.0877,-0.0922,-0.0971,-0.1023,-0.1079,-0.114,-0.1206,-0.1278,-0.1357,-0.1443,-0.1537,-0.164,-0.1753,-0.1879,-0.2017,-0.2171,-0.2342,-0.2533,-0.2747,-0.2986,-0.3256,-0.356,-0.3903,-0.429,-0.4728,-0.5219,-0.5768,-0.637,-0.7012,-0.7658,-0.8228,-0.8558,-0.8323,-0.6909,-0.3216,0.4498,1.8266,3.8374,5.919,6.8563,5.919,3.8374,1.8266,0.4498,-0.3216,-0.6909,-0.8323,-0.8558,-0.8228,-0.7658,-0.7012,-0.637,-0.5768,-0.5219,-0.4728,-0.429,-0.3903,-0.356,-0.3256,-0.2986,-0.2747,-0.2533,-0.2342,-0.2171,-0.2017,-0.1879,-0.1753,-0.164,-0.1537,-0.1443,-0.1357,-0.1278,-0.1206,-0.114,-0.1079,-0.1023,-0.0971,-0.0922,-0.0877,-0.0836,-0.0797,-0.0761,-0.0727,-0.0695,-0.0666,-0.0638,-0.0612,-0.0587,-0.0564,-0.0542,-0.0522,-0.0502,-0.0484,-0.0466,-0.045,-0.0434,-0.042,-0.0405,-0.0392,-0.0379,-0.0367,-0.0356,-0.0345,-0.0334,-0.0324,-0.0314,-0.0305,-0.0296,-0.0288,-0.028,-0.0272,-0.0265,-0.0258,-0.0251,-0.0244,-0.0238,-0.0232,-0.0226,-0.022,-0.0215,-0.021,-0.0205,-0.02,-0.0195,-0.0191,-0.0186,-0.0182,-0.0178,-0.0174,-0.017,-0.0166,-0.0163,-0.0159,-0.0156,-0.0153,-0.015,-0.0147,-0.0144,-0.0141,-0.0138],"add":[-0.0069,-0.007,-0.0072,-0.0073,-0.0075,-0.0076,-0.0078,-0.008,-0.0081,-0.0083,-0.0085,-0.0087,-0.0089,-0.0091,-0.0093,-0.0095,-0.0097,-0.01,-0.0102,-0.0105,-0.0107,-0.011,-0.0113,-0.0116,-0.0119,-0.0122,-0.0125,-0.0128,-0.0132,-0.0136,-0.0139,-0.0143,-0.0148,-0.0152,-0.0156,-0.0161,-0.0166,-0.0171,-0.0177,-0.0183,-0.0189,-0.0195,-0.0202,-0.0208,-0.0216,-0.0223,-0.0232,-0.024,-0.0249,-0.0259,-0.0269,-0.028,-0.0291,-0.0303,-0.0316,-0.0329,-0.0344,-0.0359,-0.0376,-0.0394,-0.0413,-0.0433,-0.0455,-0.0478,-0.0503,-0.053,-0.056,-0.0592,-0.0626,-0.0664,-0.0705,-0.0749,-0.0798,-0.0852,-0.091,-0.0975,-0.1046,-0.1124,-0.1211,-0.1307,-0.1413,-0.1531,-0.1661,-0.1804,-0.1961,-0.213,-0.2309,-0.2491,-0.2664,-0.2801,-0.2856,-0.2742,-0.2297,-0.1229,0.0991,0.526,1.295,2.5567,4.3094,6.0727,6.8563,6.0727,4.3094,2.5567,1.295,0.526,0.0991,-0.1229,-0.2297,-0.2742,-0.2856,-0.2801,-0.2664,-0.2491,-0.2309,-0.213,-0.1961,-0.1804,-0.1661,-0.1531,-0.1413,-0.1307,-0.1211,-0.1124,-0.1046,-0.0975,-0.091,-0.0852,-0.0798,-0.0749,-0.0705,-0.0664,-0.0626,-0.0592,-0.056,-0.053,-0.0503,-0.0478,-0.0455,-0.0433,-0.0413,-0.0394,-0.0376,-0.0359,-0.0344,-0.0329,-0.0316,-0.0303,-0.0291,-0.028,-0.0269,-0.0259,-0.0249,-0.024,-0.0232,-0.0223,-0.0216,-0.0208,-0.0202,-0.0195,-0.0189,-0.0183,-0.0177,-0.0171,-0.0166,-0.0161,-0.0156,-0.0152,-0.0148,-0.0143,-0.0139,-0.0136,-0.0132,-0.0128,-0.0125,-0.0122,-0.0119,-0.0116,-0.0113,-0.011,-0.0107,-0.0105,-0.0102,-0.01,-0.0097,-0.0095,-0.0093,-0.0091,-0.0089,-0.0087,-0.0085,-0.0083,-0.0081,-0.008,-0.0078,-0.0076,-0.0075,-0.0073,-0.0072,-0.007,-0.0069],"rho_rc":[0.00202,0.00206,0.0021,0.00215,0.00219,0.00224,0.00229,0.00234,0.00239,0.00244,0.00249,0.00255,0.00261,0.00267,0.00273,0.0028,0.00286,0.00293,0.003,0.00308,0.00316,0.00324,0.00332,0.0034,0.00349,0.00359,0.00369,0.00379,0.00389,0.004,0.00412,0.00424,0.00436,0.00449,0.00463,0.00477,0.00492,0.00508,0.00524,0.00541,0.0056,0.00579,0.00599,0.0062,0.00642,0.00665,0.0069,0.00716,0.00744,0.00773,0.00804,0.00837,0.00872,0.00909,0.00948,0.0099,0.01036,0.01084,0.01135,0.01191,0.0125,0.01314,0.01383,0.01458,0.01539,0.01627,0.01722,0.01826,0.0194,0.02064,0.02201,0.02352,0.02519,0.02704,0.02909,0.03139,0.03397,0.03688,0.04017,0.04392,0.0482,0.05313,0.05884,0.0655,0.07333,0.0826,0.09367,0.10704,0.12333,0.14341,0.16845,0.20006,0.24042,0.29249,0.36008,0.4476,0.55871,0.69238,0.8351,0.95296,1.0,0.95296,0.8351,0.69238,0.55871,0.4476,0.36008,0.29249,0.24042,0.20006,0.16845,0.14341,0.12333,0.10704,0.09367,0.0826,0.07333,0.0655,0.05884,0.05313,0.0482,0.04392,0.04017,0.03688,0.03397,0.03139,0.02909,0.02704,0.02519,0.02352,0.02201,0.02064,0.0194,0.01826,0.01722,0.01627,0.01539,0.01458,0.01383,0.01314,0.0125,0.01191,0.01135,0.01084,0.01036,0.0099,0.00948,0.00909,0.00872,0.00837,0.00804,0.00773,0.00744,0.00716,0.0069,0.00665,0.00642,0.0062,0.00599,0.00579,0.0056,0.00541,0.00524,0.00508,0.00492,0.00477,0.00463,0.00449,0.00436,0.00424,0.00412,0.004,0.00389,0.00379,0.00369,0.00359,0.00349,0.0034,0.00332,0.00324,0.00316,0.00308,0.003,0.00293,0.00286,0.0028,0.00273,0.00267,0.00261,0.00255,0.00249,0.00244,0.00239,0.00234,0.00229,0.00224,0.00219,0.00215,0.0021,0.00206,0.00202],"K":[0.001,0.001,0.001,0.001,0.001,0.001,0.001,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.004,0.004,0.004,0.004,0.004,0.005,0.005,0.005,0.006,0.006,0.006,0.007,0.007,0.008,0.008,0.009,0.009,0.01,0.011,0.011,0.012,0.013,0.014,0.015,0.016,0.018,0.019,0.021,0.022,0.024,0.027,0.029,0.032,0.035,0.038,0.042,0.046,0.051,0.057,0.063,0.07,0.078,0.087,0.098,0.111,0.125,0.142,0.161,0.185,0.212,0.244,0.283,0.33,0.386,0.454,0.537,0.638,0.764,0.919,1.113,1.354,1.656,2.033,2.5,3.07,3.746,4.514,5.336,6.22,7.605,11.942,28.697,84.839,225.529,442.813,564.101,442.813,225.529,84.839,28.697,11.942,7.605,6.22,5.336,4.514,3.746,3.07,2.5,2.033,1.656,1.354,1.113,0.919,0.764,0.638,0.537,0.454,0.386,0.33,0.283,0.244,0.212,0.185,0.161,0.142,0.125,0.111,0.098,0.087,0.078,0.07,0.063,0.057,0.051,0.046,0.042,0.038,0.035,0.032,0.029,0.027,0.024,0.022,0.021,0.019,0.018,0.016,0.015,0.014,0.013,0.012,0.011,0.011,0.01,0.009,0.009,0.008,0.008,0.007,0.007,0.006,0.006,0.006,0.005,0.005,0.005,0.004,0.004,0.004,0.004,0.004,0.003,0.003,0.003,0.003,0.003,0.003,0.003,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.001,0.001,0.001,0.001,0.001,0.001,0.001]},"ekpyrotic":{"w_eos":11.0,"K_max_lp4":0.84,"K_max_SI":1.224e+139,"t":[-6.0,-5.92,-5.84,-5.76,-5.68,-5.6,-5.52,-5.44,-5.36,-5.28,-5.2,-5.12,-5.04,-4.96,-4.88,-4.8,-4.72,-4.64,-4.56,-4.48,-4.4,-4.32,-4.24,-4.16,-4.08,-4.0,-3.92,-3.84,-3.76,-3.68,-3.6,-3.52,-3.44,-3.36,-3.28,-3.2,-3.12,-3.04,-2.96,-2.88,-2.8,-2.72,-2.64,-2.56,-2.48,-2.4,-2.32,-2.24,-2.16,-2.08,-2.0,-1.92,-1.84,-1.76,-1.68,-1.6,-1.52,-1.44,-1.36,-1.28,-1.2,-1.12,-1.04,-0.96,-0.88,-0.8,-0.72,-0.64,-0.56,-0.48,-0.4,-0.32,-0.24,-0.16,-0.08,0.0,0.08,0.16,0.24,0.32,0.4,0.48,0.56,0.64,0.72,0.8,0.88,0.96,1.04,1.12,1.2,1.28,1.36,1.44,1.52,1.6,1.68,1.76,1.84,1.92,2.0,2.08,2.16,2.24,2.32,2.4,2.48,2.56,2.64,2.72,2.8,2.88,2.96,3.04,3.12,3.2,3.28,3.36,3.44,3.52,3.6,3.68,3.76,3.84,3.92,4.0,4.08,4.16,4.24,4.32,4.4,4.48,4.56,4.64,4.72,4.8,4.88,4.96,5.04,5.12,5.2,5.28,5.36,5.44,5.52,5.6,5.68,5.76,5.84,5.92,6.0],"a":[1.1018,1.1011,1.1005,1.0999,1.0992,1.0986,1.0979,1.0973,1.0967,1.0961,1.0954,1.0948,1.0942,1.0936,1.0931,1.0925,1.0919,1.0914,1.0908,1.0903,1.0898,1.0893,1.0889,1.0884,1.088,1.0876,1.0872,1.0868,1.0865,1.0862,1.0859,1.0856,1.0854,1.0852,1.085,1.0848,1.0846,1.0845,1.0844,1.0843,1.0842,1.0841,1.084,1.0839,1.0838,1.0836,1.0834,1.0831,1.0827,1.0823,1.0817,1.081,1.0801,1.079,1.0777,1.0762,1.0744,1.0722,1.0697,1.0669,1.0637,1.06,1.056,1.0516,1.0468,1.0417,1.0364,1.0308,1.0253,1.0198,1.0146,1.0099,1.0059,1.0027,1.0007,1.0,1.0008,1.0031,1.0071,1.0128,1.0202,1.0292,1.0398,1.0519,1.0654,1.0801,1.096,1.1129,1.1308,1.1494,1.1689,1.1889,1.2096,1.2307,1.2522,1.2741,1.2963,1.3187,1.3413,1.364,1.3868,1.4097,1.4325,1.4554,1.4782,1.5009,1.5236,1.5462,1.5686,1.5908,1.613,1.6349,1.6567,1.6783,1.6997,1.721,1.742,1.7628,1.7834,1.8039,1.8241,1.8441,1.864,1.8836,1.903,1.9223,1.9414,1.9602,1.9789,1.9974,2.0158,2.0339,2.0519,2.0697,2.0874,2.1049,2.1222,2.1394,2.1565,2.1734,2.1902,2.2068,2.2233,2.2396,2.2559,2.272,2.2879,2.3038,2.3196,2.3352,2.3507],"H":[-0.0073,-0.0073,-0.0073,-0.0073,-0.0073,-0.0073,-0.0072,-0.0072,-0.0071,-0.0071,-0.007,-0.0069,-0.0068,-0.0067,-0.0066,-0.0065,-0.0064,-0.0062,-0.006,-0.0059,-0.0057,-0.0055,-0.0053,-0.0051,-0.0048,-0.0046,-0.0043,-0.004,-0.0038,-0.0035,-0.0032,-0.0029,-0.0026,-0.0023,-0.0021,-0.0018,-0.0016,-0.0014,-0.0012,-0.0011,-0.0011,-0.0011,-0.0012,-0.0014,-0.0017,-0.0022,-0.0028,-0.0037,-0.0047,-0.0059,-0.0074,-0.0092,-0.0113,-0.0137,-0.0165,-0.0196,-0.023,-0.0269,-0.031,-0.0355,-0.0402,-0.0451,-0.05,-0.0547,-0.0591,-0.063,-0.0659,-0.0676,-0.0676,-0.0657,-0.0615,-0.0546,-0.0449,-0.0325,-0.0174,0.0,0.0192,0.0395,0.0602,0.0809,0.1007,0.1194,0.1366,0.152,0.1655,0.1773,0.1872,0.1955,0.2022,0.2074,0.2114,0.2141,0.2159,0.2168,0.2168,0.2162,0.215,0.2133,0.2111,0.2086,0.2058,0.2028,0.1996,0.1962,0.1927,0.1891,0.1855,0.1818,0.1781,0.1745,0.1708,0.1672,0.1637,0.1602,0.1568,0.1534,0.1502,0.147,0.1439,0.1409,0.1379,0.1351,0.1323,0.1297,0.1271,0.1245,0.1221,0.1198,0.1175,0.1153,0.1131,0.1111,0.1091,0.1072,0.1053,0.1035,0.1017,0.1,0.0984,0.0968,0.0953,0.0938,0.0923,0.0909,0.0896,0.0883,0.087,0.0858,0.0845,0.0834,0.0822],"Hdot":[0.0,0.0001,0.0002,0.0002,0.0003,0.0004,0.0005,0.0006,0.0007,0.0008,0.0009,0.0011,0.0012,0.0013,0.0015,0.0016,0.0018,0.0019,0.0021,0.0022,0.0024,0.0026,0.0027,0.0029,0.003,0.0032,0.0033,0.0034,0.0035,0.0036,0.0036,0.0036,0.0036,0.0035,0.0033,0.003,0.0027,0.0023,0.0017,0.001,0.0002,-0.0008,-0.002,-0.0034,-0.005,-0.0068,-0.009,-0.0114,-0.0141,-0.0171,-0.0205,-0.0241,-0.0281,-0.0322,-0.0366,-0.0411,-0.0457,-0.05,-0.0541,-0.0575,-0.06,-0.0613,-0.0607,-0.0579,-0.0521,-0.0429,-0.0297,-0.0119,0.0106,0.0378,0.069,0.1031,0.1384,0.1729,0.204,0.2297,0.2482,0.2584,0.2602,0.2543,0.2419,0.2245,0.2039,0.1813,0.1582,0.1354,0.1135,0.093,0.0742,0.0571,0.0418,0.0281,0.0161,0.0055,-0.0037,-0.0116,-0.0185,-0.0243,-0.0292,-0.0333,-0.0366,-0.0393,-0.0415,-0.0431,-0.0444,-0.0452,-0.0457,-0.0459,-0.0459,-0.0456,-0.0452,-0.0446,-0.0439,-0.0431,-0.0423,-0.0413,-0.0403,-0.0393,-0.0383,-0.0372,-0.0361,-0.0351,-0.034,-0.033,-0.0319,-0.0309,-0.0299,-0.029,-0.028,-0.0271,-0.0262,-0.0254,-0.0245,-0.0237,-0.023,-0.0222,-0.0215,-0.0208,-0.0202,-0.0195,-0.0189,-0.0183,-0.0178,-0.0172,-0.0167,-0.0162,-0.0157,-0.0153,-0.0148,-0.0144,-0.014],"add":[0.0001,0.0002,0.0002,0.0003,0.0004,0.0005,0.0006,0.0007,0.0008,0.0009,0.001,0.0011,0.0012,0.0014,0.0015,0.0016,0.0018,0.0019,0.0021,0.0023,0.0024,0.0026,0.0027,0.0029,0.003,0.0032,0.0033,0.0034,0.0035,0.0036,0.0036,0.0036,0.0036,0.0035,0.0033,0.003,0.0027,0.0023,0.0017,0.001,0.0002,-0.0008,-0.002,-0.0034,-0.005,-0.0068,-0.009,-0.0114,-0.0141,-0.0171,-0.0204,-0.024,-0.0279,-0.0321,-0.0364,-0.0408,-0.0451,-0.0493,-0.0531,-0.0563,-0.0584,-0.0592,-0.0582,-0.0549,-0.0486,-0.039,-0.0253,-0.0073,0.0152,0.0421,0.0728,0.1061,0.1405,0.1739,0.2043,0.2297,0.2485,0.2599,0.2638,0.2608,0.252,0.2388,0.2225,0.2044,0.1856,0.1668,0.1486,0.1313,0.1151,0.1001,0.0865,0.074,0.0627,0.0525,0.0433,0.0351,0.0277,0.0212,0.0154,0.0103,0.0057,0.0018,-0.0017,-0.0047,-0.0072,-0.0094,-0.0113,-0.0128,-0.0141,-0.0152,-0.016,-0.0167,-0.0171,-0.0175,-0.0177,-0.0178,-0.0178,-0.0177,-0.0175,-0.0173,-0.0171,-0.0168,-0.0165,-0.0161,-0.0158,-0.0154,-0.015,-0.0146,-0.0142,-0.0138,-0.0134,-0.013,-0.0126,-0.0123,-0.0119,-0.0115,-0.0112,-0.0108,-0.0105,-0.0102,-0.0098,-0.0095,-0.0092,-0.009,-0.0087,-0.0084,-0.0082,-0.0079,-0.0077,-0.0075,-0.0072],"rho_rc":[2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,2e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,1e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1e-05,1e-05,2e-05,2e-05,4e-05,5e-05,8e-05,0.00011,0.00015,0.00021,0.00028,0.00037,0.00047,0.00059,0.00073,0.00087,0.00102,0.00116,0.00127,0.00133,0.00133,0.00126,0.0011,0.00087,0.00059,0.00031,9e-05,0.0,0.00011,0.00045,0.00106,0.00191,0.00296,0.00416,0.00544,0.00674,0.00799,0.00917,0.01023,0.01115,0.01192,0.01255,0.01303,0.01338,0.0136,0.01371,0.01371,0.01364,0.01348,0.01327,0.013,0.0127,0.01236,0.012,0.01162,0.01123,0.01083,0.01043,0.01003,0.00964,0.00925,0.00888,0.00851,0.00816,0.00782,0.00749,0.00717,0.00687,0.00658,0.0063,0.00604,0.00579,0.00555,0.00532,0.00511,0.0049,0.00471,0.00453,0.00435,0.00418,0.00403,0.00388,0.00373,0.0036,0.00347,0.00335,0.00323,0.00312,0.00302,0.00292,0.00282,0.00273,0.00265,0.00257,0.00249,0.00241,0.00234,0.00227,0.00221,0.00214,0.00209,0.00203,0.00197],"K":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.002,0.002,0.004,0.005,0.007,0.009,0.012,0.016,0.02,0.024,0.029,0.034,0.038,0.041,0.042,0.041,0.036,0.029,0.018,0.008,0.001,0.003,0.021,0.064,0.135,0.237,0.363,0.501,0.633,0.741,0.811,0.835,0.817,0.763,0.687,0.598,0.508,0.422,0.346,0.28,0.224,0.179,0.143,0.114,0.091,0.073,0.06,0.049,0.041,0.035,0.03,0.027,0.024,0.022,0.02,0.019,0.018,0.017,0.016,0.016,0.015,0.014,0.014,0.013,0.013,0.012,0.012,0.011,0.01,0.01,0.009,0.009,0.008,0.008,0.007,0.007,0.007,0.006,0.006,0.005,0.005,0.005,0.004,0.004,0.004,0.004,0.003,0.003,0.003,0.003,0.003,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.001,0.001,0.001,0.001,0.001]}},"bianchi1":{"0.0":{"sigma_init":0.0,"rho_peak_rc":1.0,"rho_bounce_rc":1.0,"sigma2_peak":0.0,"dir_bounces":[0.0,0.0,0.0],"p_pre":[0.3333,0.3333,0.3333],"p_post":[0.3333,0.3333,0.3333],"t":[-6.0,-5.91,-5.82,-5.73,-5.64,-5.55,-5.46,-5.37,-5.28,-5.19,-5.1,-5.01,-4.92,-4.83,-4.74,-4.65,-4.56,-4.47,-4.38,-4.29,-4.2,-4.11,-4.02,-3.93,-3.84,-3.75,-3.66,-3.57,-3.48,-3.39,-3.3,-3.21,-3.12,-3.03,-2.94,-2.85,-2.76,-2.67,-2.58,-2.49,-2.4,-2.31,-2.22,-2.13,-2.04,-1.95,-1.86,-1.77,-1.68,-1.59,-1.5,-1.41,-1.32,-1.23,-1.14,-1.05,-0.96,-0.87,-0.78,-0.69,-0.6,-0.51,-0.42,-0.33,-0.24,-0.15,-0.06,0.03,0.12,0.21,0.3,0.39,0.48,0.57,0.66,0.75,0.84,0.93,1.02,1.11,1.2,1.29,1.38,1.47,1.56,1.65,1.74,1.83,1.92,2.01,2.1,2.19,2.28,2.37,2.46,2.55,2.64,2.73,2.82,2.91,3.0,3.09,3.18,3.27,3.36,3.45,3.54,3.63,3.72,3.81,3.9,3.99,4.08,4.17,4.26,4.35,4.44,4.53,4.62,4.71,4.8,4.89,4.98,5.07,5.16,5.25,5.34,5.43,5.52,5.61,5.7,5.79,5.88,5.97],"a1":[3.2186,3.2024,3.1861,3.1696,3.1529,3.1361,3.1191,3.1019,3.0845,3.0669,3.049,3.031,3.0128,2.9943,2.9756,2.9567,2.9375,2.9181,2.8984,2.8785,2.8582,2.8377,2.8169,2.7958,2.7743,2.7525,2.7304,2.7078,2.685,2.6617,2.638,2.6138,2.5893,2.5642,2.5387,2.5126,2.486,2.4588,2.4309,2.4025,2.3733,2.3435,2.3128,2.2813,2.249,2.2157,2.1814,2.1459,2.1093,2.0714,2.0321,1.9913,1.9487,1.9042,1.8577,1.8087,1.7572,1.7025,1.6444,1.5822,1.5153,1.4429,1.3641,1.2781,1.1856,1.0918,1.0177,1.0046,1.0632,1.1539,1.2479,1.3362,1.4174,1.4918,1.5605,1.6241,1.6836,1.7393,1.7919,1.8416,1.889,1.9341,1.9773,2.0187,2.0585,2.0969,2.1339,2.1697,2.2044,2.238,2.2707,2.3024,2.3333,2.3635,2.3928,2.4215,2.4496,2.477,2.5038,2.53,2.5557,2.581,2.6057,2.63,2.6538,2.6772,2.7003,2.7229,2.7452,2.7671,2.7886,2.8099,2.8308,2.8514,2.8718,2.8918,2.9116,2.9311,2.9504,2.9694,2.9881,3.0067,3.025,3.0431,3.0609,3.0786,3.0961,3.1134,3.1304,3.1474,3.1641,3.1806,3.197,3.2132],"a2":[3.2186,3.2024,3.1861,3.1696,3.1529,3.1361,3.1191,3.1019,3.0845,3.0669,3.049,3.031,3.0128,2.9943,2.9756,2.9567,2.9375,2.9181,2.8984,2.8785,2.8582,2.8377,2.8169,2.7958,2.7743,2.7525,2.7304,2.7078,2.685,2.6617,2.638,2.6138,2.5893,2.5642,2.5387,2.5126,2.486,2.4588,2.4309,2.4025,2.3733,2.3435,2.3128,2.2813,2.249,2.2157,2.1814,2.1459,2.1093,2.0714,2.0321,1.9913,1.9487,1.9042,1.8577,1.8087,1.7572,1.7025,1.6444,1.5822,1.5153,1.4429,1.3641,1.2781,1.1856,1.0918,1.0177,1.0046,1.0632,1.1539,1.2479,1.3362,1.4174,1.4918,1.5605,1.6241,1.6836,1.7393,1.7919,1.8416,1.889,1.9341,1.9773,2.0187,2.0585,2.0969,2.1339,2.1697,2.2044,2.238,2.2707,2.3024,2.3333,2.3635,2.3928,2.4215,2.4496,2.477,2.5038,2.53,2.5557,2.581,2.6057,2.63,2.6538,2.6772,2.7003,2.7229,2.7452,2.7671,2.7886,2.8099,2.8308,2.8514,2.8718,2.8918,2.9116,2.9311,2.9504,2.9694,2.9881,3.0067,3.025,3.0431,3.0609,3.0786,3.0961,3.1134,3.1304,3.1474,3.1641,3.1806,3.197,3.2132],"a3":[3.2186,3.2024,3.1861,3.1696,3.1529,3.1361,3.1191,3.1019,3.0845,3.0669,3.049,3.031,3.0128,2.9943,2.9756,2.9567,2.9375,2.9181,2.8984,2.8785,2.8582,2.8377,2.8169,2.7958,2.7743,2.7525,2.7304,2.7078,2.685,2.6617,2.638,2.6138,2.5893,2.5642,2.5387,2.5126,2.486,2.4588,2.4309,2.4025,2.3733,2.3435,2.3128,2.2813,2.249,2.2157,2.1814,2.1459,2.1093,2.0714,2.0321,1.9913,1.9487,1.9042,1.8577,1.8087,1.7572,1.7025,1.6444,1.5822,1.5153,1.4429,1.3641,1.2781,1.1856,1.0918,1.0177,1.0046,1.0632,1.1539,1.2479,1.3362,1.4174,1.4918,1.5605,1.6241,1.6836,1.7393,1.7919,1.8416,1.889,1.9341,1.9773,2.0187,2.0585,2.0969,2.1339,2.1697,2.2044,2.238,2.2707,2.3024,2.3333,2.3635,2.3928,2.4215,2.4496,2.477,2.5038,2.53,2.5557,2.581,2.6057,2.63,2.6538,2.6772,2.7003,2.7229,2.7452,2.7671,2.7886,2.8099,2.8308,2.8514,2.8718,2.8918,2.9116,2.9311,2.9504,2.9694,2.9881,3.0067,3.025,3.0431,3.0609,3.0786,3.0961,3.1134,3.1304,3.1474,3.1641,3.1806,3.197,3.2132],"H1":[-0.0555,-0.0563,-0.0572,-0.0581,-0.059,-0.06,-0.061,-0.062,-0.0631,-0.0641,-0.0653,-0.0664,-0.0677,-0.0689,-0.0702,-0.0716,-0.073,-0.0745,-0.076,-0.0776,-0.0792,-0.0809,-0.0828,-0.0846,-0.0866,-0.0887,-0.0909,-0.0931,-0.0955,-0.0981,-0.1007,-0.1035,-0.1065,-0.1096,-0.113,-0.1165,-0.1203,-0.1243,-0.1286,-0.1332,-0.1381,-0.1434,-0.1492,-0.1554,-0.1621,-0.1695,-0.1775,-0.1864,-0.1962,-0.207,-0.2191,-0.2326,-0.2479,-0.2653,-0.2853,-0.3084,-0.3354,-0.3674,-0.4057,-0.4523,-0.5097,-0.5812,-0.6705,-0.7784,-0.8888,-0.9106,-0.5554,0.3002,0.8545,0.9149,0.8169,0.7046,0.6088,0.5317,0.4701,0.4202,0.3794,0.3455,0.3169,0.2926,0.2717,0.2535,0.2375,0.2234,0.2109,0.1996,0.1895,0.1804,0.1721,0.1645,0.1576,0.1512,0.1453,0.1398,0.1348,0.1301,0.1257,0.1216,0.1177,0.1141,0.1107,0.1075,0.1045,0.1016,0.0989,0.0964,0.0939,0.0916,0.0894,0.0873,0.0853,0.0834,0.0815,0.0798,0.0781,0.0765,0.075,0.0735,0.072,0.0707,0.0693,0.0681,0.0668,0.0657,0.0645,0.0634,0.0624,0.0613,0.0603,0.0594,0.0584,0.0575,0.0566,0.0558],"H2":[-0.0555,-0.0563,-0.0572,-0.0581,-0.059,-0.06,-0.061,-0.062,-0.0631,-0.0641,-0.0653,-0.0664,-0.0677,-0.0689,-0.0702,-0.0716,-0.073,-0.0745,-0.076,-0.0776,-0.0792,-0.0809,-0.0828,-0.0846,-0.0866,-0.0887,-0.0909,-0.0931,-0.0955,-0.0981,-0.1007,-0.1035,-0.1065,-0.1096,-0.113,-0.1165,-0.1203,-0.1243,-0.1286,-0.1332,-0.1381,-0.1434,-0.1492,-0.1554,-0.1621,-0.1695,-0.1775,-0.1864,-0.1962,-0.207,-0.2191,-0.2326,-0.2479,-0.2653,-0.2853,-0.3084,-0.3354,-0.3674,-0.4057,-0.4523,-0.5097,-0.5812,-0.6705,-0.7784,-0.8888,-0.9106,-0.5554,0.3002,0.8545,0.9149,0.8169,0.7046,0.6088,0.5317,0.4701,0.4202,0.3794,0.3455,0.3169,0.2926,0.2717,0.2535,0.2375,0.2234,0.2109,0.1996,0.1895,0.1804,0.1721,0.1645,0.1576,0.1512,0.1453,0.1398,0.1348,0.1301,0.1257,0.1216,0.1177,0.1141,0.1107,0.1075,0.1045,0.1016,0.0989,0.0964,0.0939,0.0916,0.0894,0.0873,0.0853,0.0834,0.0815,0.0798,0.0781,0.0765,0.075,0.0735,0.072,0.0707,0.0693,0.0681,0.0668,0.0657,0.0645,0.0634,0.0624,0.0613,0.0603,0.0594,0.0584,0.0575,0.0566,0.0558],"H3":[-0.0555,-0.0563,-0.0572,-0.0581,-0.059,-0.06,-0.061,-0.062,-0.0631,-0.0641,-0.0653,-0.0664,-0.0677,-0.0689,-0.0702,-0.0716,-0.073,-0.0745,-0.076,-0.0776,-0.0792,-0.0809,-0.0828,-0.0846,-0.0866,-0.0887,-0.0909,-0.0931,-0.0955,-0.0981,-0.1007,-0.1035,-0.1065,-0.1096,-0.113,-0.1165,-0.1203,-0.1243,-0.1286,-0.1332,-0.1381,-0.1434,-0.1492,-0.1554,-0.1621,-0.1695,-0.1775,-0.1864,-0.1962,-0.207,-0.2191,-0.2326,-0.2479,-0.2653,-0.2853,-0.3084,-0.3354,-0.3674,-0.4057,-0.4523,-0.5097,-0.5812,-0.6705,-0.7784,-0.8888,-0.9106,-0.5554,0.3002,0.8545,0.9149,0.8169,0.7046,0.6088,0.5317,0.4701,0.4202,0.3794,0.3455,0.3169,0.2926,0.2717,0.2535,0.2375,0.2234,0.2109,0.1996,0.1895,0.1804,0.1721,0.1645,0.1576,0.1512,0.1453,0.1398,0.1348,0.1301,0.1257,0.1216,0.1177,0.1141,0.1107,0.1075,0.1045,0.1016,0.0989,0.0964,0.0939,0.0916,0.0894,0.0873,0.0853,0.0834,0.0815,0.0798,0.0781,0.0765,0.075,0.0735,0.072,0.0707,0.0693,0.0681,0.0668,0.0657,0.0645,0.0634,0.0624,0.0613,0.0603,0.0594,0.0584,0.0575,0.0566,0.0558],"rho_rc":[0.0009,0.0009,0.001,0.001,0.001,0.0011,0.0011,0.0011,0.0012,0.0012,0.0012,0.0013,0.0013,0.0014,0.0014,0.0015,0.0016,0.0016,0.0017,0.0018,0.0018,0.0019,0.002,0.0021,0.0022,0.0023,0.0024,0.0025,0.0027,0.0028,0.003,0.0031,0.0033,0.0035,0.0037,0.004,0.0042,0.0045,0.0048,0.0052,0.0056,0.006,0.0065,0.0071,0.0077,0.0085,0.0093,0.0102,0.0114,0.0127,0.0142,0.016,0.0183,0.021,0.0243,0.0286,0.034,0.0411,0.0506,0.0637,0.0826,0.1108,0.1552,0.2294,0.3601,0.5903,0.9,0.973,0.6924,0.4236,0.2648,0.1757,0.1233,0.0907,0.0693,0.0545,0.0439,0.0361,0.0302,0.0256,0.022,0.0191,0.0167,0.0148,0.0131,0.0118,0.0106,0.0096,0.0087,0.008,0.0073,0.0067,0.0062,0.0057,0.0053,0.005,0.0046,0.0043,0.0041,0.0038,0.0036,0.0034,0.0032,0.003,0.0029,0.0027,0.0026,0.0025,0.0023,0.0022,0.0021,0.002,0.0019,0.0019,0.0018,0.0017,0.0016,0.0016,0.0015,0.0015,0.0014,0.0014,0.0013,0.0013,0.0012,0.0012,0.0011,0.0011,0.0011,0.001,0.001,0.001,0.0009,0.0009],"om_sig":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"0.25":{"sigma_init":0.25,"rho_peak_rc":0.6903,"rho_bounce_rc":0.6903,"sigma2_peak":4.5338,"dir_bounces":[0.5841,-0.0916,-0.2087],"p_pre":[0.6271,0.2305,0.1424],"p_post":[0.0396,0.4362,0.5243],"t":[-6.0,-5.91,-5.82,-5.73,-5.64,-5.55,-5.46,-5.37,-5.28,-5.19,-5.1,-5.01,-4.92,-4.83,-4.74,-4.65,-4.56,-4.47,-4.38,-4.29,-4.2,-4.11,-4.02,-3.93,-3.84,-3.75,-3.66,-3.57,-3.48,-3.39,-3.3,-3.21,-3.12,-3.03,-2.94,-2.85,-2.76,-2.67,-2.58,-2.49,-2.4,-2.31,-2.22,-2.13,-2.04,-1.95,-1.86,-1.77,-1.68,-1.59,-1.5,-1.41,-1.32,-1.23,-1.14,-1.05,-0.96,-0.87,-0.78,-0.69,-0.6,-0.51,-0.42,-0.33,-0.24,-0.15,-0.06,0.03,0.12,0.21,0.3,0.39,0.48,0.57,0.66,0.75,0.84,0.93,1.02,1.11,1.2,1.29,1.38,1.47,1.56,1.65,1.74,1.83,1.92,2.01,2.1,2.19,2.28,2.37,2.46,2.55,2.64,2.73,2.82,2.91,3.0,3.09,3.18,3.27,3.36,3.45,3.54,3.63,3.72,3.81,3.9,3.99,4.08,4.17,4.26,4.35,4.44,4.53,4.62,4.71,4.8,4.89,4.98,5.07,5.16,5.25,5.34,5.43,5.52,5.61,5.7,5.79,5.88,5.97],"a1":[1.6738,1.658,1.6421,1.6261,1.61,1.5939,1.5776,1.5612,1.5447,1.5282,1.5115,1.4947,1.4778,1.4607,1.4436,1.4263,1.4089,1.3914,1.3737,1.3559,1.338,1.3199,1.3017,1.2834,1.2648,1.2461,1.2273,1.2082,1.189,1.1696,1.15,1.1303,1.1103,1.0901,1.0696,1.049,1.028,1.0069,0.9855,0.9638,0.9418,0.9194,0.8968,0.8739,0.8505,0.8268,0.8027,0.7782,0.7532,0.7277,0.7017,0.6751,0.6479,0.62,0.5914,0.562,0.5317,0.5004,0.4681,0.4344,0.3994,0.3628,0.3245,0.2843,0.2423,0.1995,0.159,0.1273,0.1093,0.1013,0.0981,0.0967,0.0962,0.096,0.0961,0.0962,0.0964,0.0966,0.0968,0.0971,0.0973,0.0975,0.0977,0.0979,0.0981,0.0983,0.0985,0.0986,0.0988,0.099,0.0991,0.0993,0.0994,0.0996,0.0997,0.0998,0.1,0.1001,0.1002,0.1003,0.1004,0.1006,0.1007,0.1008,0.1009,0.101,0.1011,0.1012,0.1013,0.1014,0.1015,0.1016,0.1016,0.1017,0.1018,0.1019,0.102,0.1021,0.1021,0.1022,0.1023,0.1024,0.1024,0.1025,0.1026,0.1026,0.1027,0.1028,0.1028,0.1029,0.103,0.103,0.1031,0.1032],"a2":[3.9113,3.8976,3.8839,3.8699,3.8558,3.8416,3.8271,3.8125,3.7976,3.7826,3.7674,3.752,3.7363,3.7205,3.7044,3.688,3.6715,3.6546,3.6375,3.6202,3.6025,3.5846,3.5663,3.5478,3.5289,3.5097,3.4901,3.4701,3.4498,3.4291,3.4079,3.3863,3.3642,3.3416,3.3185,3.2949,3.2706,3.2458,3.2204,3.1942,3.1673,3.1397,3.1112,3.0818,3.0515,3.0202,2.9877,2.9541,2.9192,2.8828,2.8449,2.8053,2.7638,2.7201,2.6742,2.6256,2.574,2.519,2.4601,2.3967,2.3282,2.254,2.1735,2.0876,2.0004,1.9281,1.9163,2.0392,2.3011,2.6182,2.9324,3.2263,3.498,3.7496,3.9839,4.2033,4.4099,4.6055,4.7915,4.9689,5.1388,5.302,5.4591,5.6107,5.7573,5.8993,6.0371,6.171,6.3013,6.4282,6.5521,6.673,6.7911,6.9067,7.0199,7.1308,7.2395,7.3461,7.4508,7.5536,7.6547,7.7541,7.8518,7.948,8.0428,8.1361,8.2281,8.3188,8.4082,8.4964,8.5834,8.6693,8.7542,8.838,8.9207,9.0025,9.0834,9.1633,9.2424,9.3205,9.3979,9.4744,9.5502,9.6251,9.6994,9.7729,9.8457,9.9178,9.9892,10.06,10.1301,10.1997,10.2686,10.3369],"a3":[4.7232,4.7131,4.7028,4.6924,4.6819,4.6712,4.6603,4.6493,4.6381,4.6268,4.6153,4.6037,4.5918,4.5798,4.5675,4.5551,4.5425,4.5296,4.5166,4.5033,4.4897,4.4759,4.4619,4.4476,4.433,4.4181,4.4029,4.3874,4.3715,4.3553,4.3387,4.3218,4.3044,4.2866,4.2684,4.2497,4.2304,4.2107,4.1904,4.1695,4.1479,4.1256,4.1027,4.0789,4.0543,4.0288,4.0023,3.9748,3.946,3.9161,3.8847,3.8519,3.8173,3.7809,3.7425,3.7017,3.6584,3.6123,3.563,3.5103,3.4541,3.3947,3.3336,3.2757,3.2351,3.2518,3.4253,3.8939,4.6375,5.4801,6.3098,7.0929,7.8259,8.5131,9.1602,9.7727,10.355,10.9111,11.444,11.9563,12.4502,12.9276,13.3899,13.8386,14.2748,14.6994,15.1134,15.5175,15.9124,16.2988,16.6771,17.0479,17.4116,17.7685,18.1192,18.4638,18.8028,19.1363,19.4647,19.7882,20.1069,20.4212,20.7311,21.037,21.3388,21.6369,21.9313,22.2222,22.5097,22.7938,23.0749,23.3528,23.6278,23.9,24.1693,24.436,24.7001,24.9616,25.2207,25.4774,25.7317,25.9838,26.2338,26.4815,26.7272,26.9709,27.2126,27.4524,27.6902,27.9263,28.1605,28.393,28.6238,28.8529],"H1":[-0.1046,-0.1062,-0.1079,-0.1096,-0.1113,-0.1131,-0.115,-0.1169,-0.1189,-0.121,-0.1231,-0.1253,-0.1276,-0.13,-0.1324,-0.135,-0.1377,-0.1404,-0.1433,-0.1463,-0.1495,-0.1527,-0.1562,-0.1597,-0.1635,-0.1674,-0.1715,-0.1758,-0.1804,-0.1852,-0.1902,-0.1955,-0.2012,-0.2071,-0.2134,-0.2202,-0.2273,-0.235,-0.2431,-0.2519,-0.2613,-0.2714,-0.2824,-0.2943,-0.3071,-0.3212,-0.3366,-0.3536,-0.3723,-0.3931,-0.4164,-0.4425,-0.4721,-0.5058,-0.5447,-0.5898,-0.643,-0.7062,-0.7827,-0.8768,-0.9949,-1.1462,-1.3444,-1.6083,-1.9555,-2.3632,-2.6139,-2.1771,-1.2128,-0.543,-0.2313,-0.095,-0.0329,-0.0031,0.0118,0.0193,0.023,0.0246,0.0251,0.025,0.0245,0.0239,0.0231,0.0223,0.0215,0.0207,0.02,0.0193,0.0186,0.0179,0.0173,0.0167,0.0161,0.0156,0.0151,0.0147,0.0142,0.0138,0.0134,0.013,0.0127,0.0123,0.012,0.0117,0.0114,0.0111,0.0109,0.0106,0.0104,0.0101,0.0099,0.0097,0.0095,0.0093,0.0091,0.0089,0.0088,0.0086,0.0084,0.0083,0.0081,0.008,0.0078,0.0077,0.0076,0.0074,0.0073,0.0072,0.0071,0.007,0.0069,0.0068,0.0067,0.0066],"H2":[-0.0384,-0.039,-0.0396,-0.0402,-0.0409,-0.0415,-0.0422,-0.0429,-0.0437,-0.0444,-0.0452,-0.046,-0.0469,-0.0477,-0.0486,-0.0496,-0.0505,-0.0516,-0.0526,-0.0537,-0.0549,-0.0561,-0.0573,-0.0586,-0.06,-0.0614,-0.0629,-0.0645,-0.0662,-0.0679,-0.0697,-0.0717,-0.0737,-0.0759,-0.0782,-0.0807,-0.0833,-0.0861,-0.089,-0.0922,-0.0956,-0.0993,-0.1033,-0.1075,-0.1122,-0.1173,-0.1228,-0.1289,-0.1356,-0.143,-0.1513,-0.1605,-0.171,-0.1828,-0.1962,-0.2117,-0.2297,-0.2508,-0.2756,-0.3051,-0.3401,-0.3812,-0.4267,-0.4675,-0.4673,-0.3074,0.2566,1.1066,1.4669,1.3618,1.1559,0.9733,0.8297,0.7186,0.6316,0.5623,0.5061,0.4597,0.4209,0.388,0.3598,0.3354,0.314,0.2951,0.2784,0.2634,0.2499,0.2378,0.2267,0.2167,0.2075,0.199,0.1912,0.184,0.1773,0.171,0.1652,0.1598,0.1547,0.1499,0.1455,0.1412,0.1372,0.1335,0.1299,0.1265,0.1233,0.1203,0.1173,0.1146,0.1119,0.1094,0.107,0.1047,0.1025,0.1004,0.0983,0.0964,0.0945,0.0927,0.091,0.0893,0.0877,0.0861,0.0846,0.0832,0.0818,0.0804,0.0791,0.0778,0.0766,0.0754,0.0743,0.0731],"H3":[-0.0237,-0.0241,-0.0244,-0.0248,-0.0252,-0.0256,-0.026,-0.0265,-0.0269,-0.0274,-0.0279,-0.0284,-0.0289,-0.0294,-0.03,-0.0306,-0.0312,-0.0318,-0.0324,-0.0331,-0.0338,-0.0345,-0.0353,-0.0361,-0.037,-0.0378,-0.0388,-0.0397,-0.0407,-0.0418,-0.0429,-0.0441,-0.0454,-0.0467,-0.0481,-0.0496,-0.0512,-0.0529,-0.0547,-0.0566,-0.0587,-0.0609,-0.0633,-0.0658,-0.0686,-0.0717,-0.075,-0.0786,-0.0826,-0.0869,-0.0918,-0.0972,-0.1032,-0.1099,-0.1174,-0.126,-0.1357,-0.1466,-0.1589,-0.1724,-0.1864,-0.1986,-0.2025,-0.1795,-0.0764,0.2457,0.9821,1.8015,1.9671,1.7158,1.4235,1.1869,1.0068,0.8695,0.7629,0.6784,0.6102,0.554,0.507,0.4672,0.4332,0.4036,0.3778,0.3551,0.3349,0.3168,0.3006,0.286,0.2727,0.2606,0.2495,0.2393,0.2299,0.2212,0.2132,0.2057,0.1987,0.1921,0.186,0.1803,0.1749,0.1698,0.165,0.1605,0.1562,0.1521,0.1482,0.1446,0.1411,0.1378,0.1346,0.1315,0.1286,0.1259,0.1232,0.1207,0.1182,0.1159,0.1136,0.1114,0.1093,0.1073,0.1054,0.1035,0.1017,0.1,0.0983,0.0967,0.0951,0.0936,0.0921,0.0906,0.0893,0.0879],"rho_rc":[0.0007,0.0007,0.0008,0.0008,0.0008,0.0008,0.0009,0.0009,0.0009,0.001,0.001,0.001,0.0011,0.0011,0.0012,0.0012,0.0013,0.0013,0.0014,0.0014,0.0015,0.0015,0.0016,0.0017,0.0018,0.0018,0.0019,0.002,0.0021,0.0023,0.0024,0.0025,0.0027,0.0028,0.003,0.0032,0.0034,0.0036,0.0039,0.0042,0.0045,0.0049,0.0053,0.0057,0.0062,0.0068,0.0075,0.0083,0.0092,0.0102,0.0115,0.013,0.0148,0.017,0.0197,0.0231,0.0275,0.0333,0.041,0.0517,0.0669,0.0896,0.1249,0.1826,0.2807,0.441,0.6335,0.6752,0.5073,0.3265,0.2097,0.1409,0.0996,0.0734,0.0561,0.0442,0.0356,0.0293,0.0245,0.0208,0.0178,0.0155,0.0135,0.0119,0.0106,0.0095,0.0086,0.0077,0.007,0.0064,0.0059,0.0054,0.005,0.0046,0.0043,0.004,0.0037,0.0035,0.0033,0.0031,0.0029,0.0027,0.0026,0.0024,0.0023,0.0022,0.0021,0.002,0.0019,0.0018,0.0017,0.0016,0.0016,0.0015,0.0014,0.0014,0.0013,0.0013,0.0012,0.0012,0.0011,0.0011,0.001,0.001,0.001,0.0009,0.0009,0.0009,0.0009,0.0008,0.0008,0.0008,0.0008,0.0007],"om_sig":[0.2001,0.2001,0.2001,0.2001,0.2001,0.2001,0.2001,0.2001,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2002,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2004,0.2004,0.2004,0.2004,0.2005,0.2005,0.2005,0.2006,0.2006,0.2006,0.2007,0.2007,0.2008,0.2009,0.2009,0.201,0.2011,0.2012,0.2013,0.2015,0.2017,0.2019,0.2021,0.2024,0.2028,0.2032,0.2038,0.2045,0.2055,0.2068,0.2086,0.2113,0.2153,0.2218,0.2331,0.254,0.2941,0.3569,0.394,0.3591,0.3053,0.2679,0.2455,0.232,0.2236,0.218,0.2141,0.2114,0.2093,0.2078,0.2066,0.2057,0.2049,0.2043,0.2038,0.2034,0.203,0.2027,0.2025,0.2022,0.202,0.2019,0.2017,0.2016,0.2015,0.2014,0.2013,0.2012,0.2011,0.201,0.201,0.2009,0.2009,0.2008,0.2008,0.2007,0.2007,0.2007,0.2006,0.2006,0.2006,0.2005,0.2005,0.2005,0.2005,0.2005,0.2004,0.2004,0.2004,0.2004,0.2004,0.2004,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2003,0.2002,0.2002,0.2002]},"1.0":{"sigma_init":1.0,"rho_peak_rc":0.3905,"rho_bounce_rc":0.3905,"sigma2_peak":5.7263,"dir_bounces":[null,-0.1229,-0.5348],"p_pre":[0.7978,0.1708,0.0314],"p_post":[-0.1312,0.4959,0.6353],"t":[-6.0,-5.91,-5.82,-5.73,-5.64,-5.55,-5.46,-5.37,-5.28,-5.19,-5.1,-5.01,-4.92,-4.83,-4.74,-4.65,-4.56,-4.47,-4.38,-4.29,-4.2,-4.11,-4.02,-3.93,-3.84,-3.75,-3.66,-3.57,-3.48,-3.39,-3.3,-3.21,-3.12,-3.03,-2.94,-2.85,-2.76,-2.67,-2.58,-2.49,-2.4,-2.31,-2.22,-2.13,-2.04,-1.95,-1.86,-1.77,-1.68,-1.59,-1.5,-1.41,-1.32,-1.23,-1.14,-1.05,-0.96,-0.87,-0.78,-0.69,-0.6,-0.51,-0.42,-0.33,-0.24,-0.15,-0.06,0.03,0.12,0.21,0.3,0.39,0.48,0.57,0.66,0.75,0.84,0.93,1.02,1.11,1.2,1.29,1.38,1.47,1.56,1.65,1.74,1.83,1.92,2.01,2.1,2.19,2.28,2.37,2.46,2.55,2.64,2.73,2.82,2.91,3.0,3.09,3.18,3.27,3.36,3.45,3.54,3.63,3.72,3.81,3.9,3.99,4.08,4.17,4.26,4.35,4.44,4.53,4.62,4.71,4.8,4.89,4.98,5.07,5.16,5.25,5.34,5.43,5.52,5.61,5.7,5.79,5.88,5.97],"a1":[1.2661,1.2508,1.2354,1.22,1.2046,1.1891,1.1735,1.1579,1.1422,1.1265,1.1108,1.0949,1.079,1.0631,1.0471,1.031,1.0149,0.9987,0.9825,0.9661,0.9497,0.9333,0.9167,0.9001,0.8834,0.8667,0.8498,0.8329,0.8159,0.7988,0.7816,0.7643,0.7469,0.7294,0.7118,0.6941,0.6763,0.6583,0.6403,0.6221,0.6038,0.5854,0.5668,0.548,0.5292,0.5101,0.4909,0.4715,0.4519,0.4321,0.4121,0.3919,0.3714,0.3507,0.3298,0.3085,0.287,0.2652,0.243,0.2205,0.1978,0.1748,0.1518,0.1289,0.1068,0.0863,0.0684,0.0538,0.0438,0.038,0.0347,0.0327,0.0313,0.0303,0.0296,0.0289,0.0284,0.028,0.0276,0.0272,0.0269,0.0266,0.0264,0.0262,0.0259,0.0257,0.0255,0.0254,0.0252,0.025,0.0249,0.0247,0.0246,0.0245,0.0244,0.0242,0.0241,0.024,0.0239,0.0238,0.0237,0.0236,0.0235,0.0234,0.0233,0.0233,0.0232,0.0231,0.023,0.023,0.0229,0.0228,0.0227,0.0227,0.0226,0.0225,0.0225,0.0224,0.0224,0.0223,0.0223,0.0222,0.0221,0.0221,0.022,0.022,0.0219,0.0219,0.0218,0.0218,0.0218,0.0217,0.0217,0.0216],"a2":[4.2017,4.1908,4.1797,4.1685,4.1571,4.1456,4.134,4.1221,4.1102,4.098,4.0857,4.0731,4.0604,4.0475,4.0344,4.0211,4.0076,3.9938,3.9798,3.9656,3.9511,3.9363,3.9213,3.906,3.8904,3.8745,3.8583,3.8417,3.8248,3.8075,3.7898,3.7717,3.7532,3.7342,3.7148,3.6949,3.6744,3.6534,3.6317,3.6095,3.5865,3.5628,3.5384,3.5131,3.4869,3.4597,3.4315,3.4022,3.3716,3.3396,3.3061,3.2709,3.2339,3.1948,3.1534,3.1093,3.0622,3.0117,2.9573,2.8983,2.8342,2.7644,2.6889,2.6094,2.5329,2.4809,2.5056,2.6836,3.035,3.4866,3.9633,4.429,4.8717,5.2895,5.6836,6.0565,6.4105,6.7477,7.0702,7.3795,7.6769,7.9637,8.2409,8.5093,8.7696,9.0225,9.2687,9.5086,9.7426,9.9711,10.1945,10.4132,10.6273,10.8373,11.0432,11.2453,11.4439,11.6391,11.831,12.0198,12.2057,12.3888,12.5692,12.7471,12.9224,13.0954,13.2661,13.4346,13.6011,13.7654,13.9279,14.0884,14.2471,14.404,14.5592,14.7128,14.8647,15.0151,15.164,15.3115,15.4575,15.6021,15.7453,15.8873,16.028,16.1674,16.3057,16.4427,16.5786,16.7134,16.8471,16.9798,17.1114,17.2419],"a3":[5.4856,5.483,5.4803,5.4777,5.4749,5.4722,5.4693,5.4665,5.4636,5.4606,5.4576,5.4546,5.4515,5.4483,5.4451,5.4418,5.4385,5.4351,5.4316,5.4281,5.4245,5.4208,5.4171,5.4132,5.4093,5.4053,5.4012,5.397,5.3927,5.3883,5.3838,5.3792,5.3744,5.3696,5.3646,5.3594,5.3541,5.3486,5.343,5.3372,5.3312,5.325,5.3186,5.312,5.3051,5.2979,5.2905,5.2828,5.2748,5.2664,5.2577,5.2486,5.2392,5.2293,5.2191,5.2086,5.1979,5.1871,5.1767,5.1673,5.1604,5.1588,5.1686,5.2032,5.2942,5.5154,6.0156,6.9747,8.4012,10.1046,11.9078,13.7135,15.478,17.1853,18.8325,20.4216,21.9568,23.4425,24.8831,26.2826,27.6445,28.972,30.2679,31.5346,32.7743,33.989,35.1802,36.3496,37.4986,38.6283,39.7398,40.8343,41.9126,42.9756,44.0239,45.0585,46.0797,47.0884,48.085,49.0701,50.044,51.0074,51.9606,52.9039,53.8378,54.7625,55.6785,56.5859,57.4852,58.3765,59.2602,60.1364,61.0053,61.8673,62.7225,63.5711,64.4132,65.2492,66.079,66.903,67.7212,68.5338,69.3409,70.1427,70.9392,71.7307,72.5173,73.299,74.0759,74.8482,75.616,76.3794,77.1384,77.8931],"H1":[-0.1341,-0.1362,-0.1383,-0.1405,-0.1428,-0.1451,-0.1475,-0.15,-0.1526,-0.1553,-0.158,-0.1609,-0.1638,-0.1669,-0.1701,-0.1734,-0.1769,-0.1805,-0.1842,-0.1881,-0.1922,-0.1964,-0.2009,-0.2055,-0.2104,-0.2155,-0.2208,-0.2265,-0.2324,-0.2386,-0.2452,-0.2521,-0.2595,-0.2672,-0.2755,-0.2843,-0.2936,-0.3036,-0.3143,-0.3258,-0.3381,-0.3514,-0.3658,-0.3813,-0.3983,-0.4168,-0.437,-0.4594,-0.484,-0.5114,-0.5421,-0.5765,-0.6155,-0.6599,-0.711,-0.7702,-0.8395,-0.9217,-1.02,-1.1392,-1.2852,-1.465,-1.6853,-1.9469,-2.2318,-2.494,-2.6707,-2.5557,-1.9413,-1.2542,-0.8056,-0.5522,-0.4064,-0.317,-0.2585,-0.2177,-0.188,-0.1655,-0.1478,-0.1336,-0.1219,-0.1121,-0.1039,-0.0967,-0.0905,-0.0851,-0.0803,-0.076,-0.0722,-0.0687,-0.0655,-0.0627,-0.0601,-0.0576,-0.0554,-0.0534,-0.0515,-0.0497,-0.048,-0.0465,-0.045,-0.0437,-0.0424,-0.0412,-0.04,-0.039,-0.0379,-0.037,-0.0361,-0.0352,-0.0343,-0.0336,-0.0328,-0.0321,-0.0314,-0.0307,-0.0301,-0.0295,-0.0289,-0.0283,-0.0278,-0.0273,-0.0267,-0.0263,-0.0258,-0.0253,-0.0249,-0.0245,-0.0241,-0.0237,-0.0233,-0.0229,-0.0226,-0.0222],"H2":[-0.0287,-0.0291,-0.0296,-0.0301,-0.0305,-0.031,-0.0316,-0.0321,-0.0326,-0.0332,-0.0338,-0.0344,-0.035,-0.0357,-0.0364,-0.0371,-0.0378,-0.0386,-0.0394,-0.0402,-0.0411,-0.042,-0.043,-0.044,-0.045,-0.0461,-0.0472,-0.0484,-0.0497,-0.051,-0.0524,-0.0539,-0.0555,-0.0571,-0.0589,-0.0607,-0.0627,-0.0649,-0.0671,-0.0696,-0.0722,-0.075,-0.0781,-0.0814,-0.085,-0.0889,-0.0932,-0.0979,-0.1031,-0.1089,-0.1153,-0.1225,-0.1306,-0.1399,-0.1504,-0.1626,-0.1767,-0.1932,-0.2127,-0.2355,-0.2622,-0.2923,-0.3225,-0.3404,-0.3063,-0.1148,0.3968,1.1226,1.5266,1.5079,1.3304,1.1417,0.9811,0.852,0.7489,0.666,0.5985,0.5427,0.496,0.4564,0.4225,0.3932,0.3676,0.345,0.325,0.3072,0.2912,0.2768,0.2637,0.2518,0.2409,0.2309,0.2217,0.2131,0.2053,0.1979,0.1911,0.1847,0.1788,0.1732,0.1679,0.163,0.1583,0.1539,0.1497,0.1458,0.1421,0.1385,0.1351,0.1319,0.1288,0.1259,0.1231,0.1204,0.1178,0.1154,0.113,0.1107,0.1086,0.1065,0.1044,0.1025,0.1006,0.0988,0.0971,0.0954,0.0938,0.0922,0.0907,0.0892,0.0878,0.0864,0.0851,0.0838],"H3":[-0.0052,-0.0053,-0.0054,-0.0055,-0.0056,-0.0057,-0.0058,-0.0059,-0.006,-0.0061,-0.0062,-0.0063,-0.0064,-0.0065,-0.0066,-0.0067,-0.0069,-0.007,-0.0072,-0.0073,-0.0075,-0.0076,-0.0078,-0.008,-0.0081,-0.0083,-0.0085,-0.0087,-0.009,-0.0092,-0.0094,-0.0097,-0.0099,-0.0102,-0.0105,-0.0108,-0.0112,-0.0115,-0.0119,-0.0123,-0.0127,-0.0132,-0.0136,-0.0141,-0.0147,-0.0153,-0.0159,-0.0165,-0.0172,-0.018,-0.0188,-0.0196,-0.0205,-0.0213,-0.0221,-0.0227,-0.0231,-0.0229,-0.0216,-0.0182,-0.0105,0.0058,0.0407,0.1177,0.2906,0.6627,1.3038,1.9352,2.1177,1.9524,1.6938,1.4498,1.247,1.0844,0.9544,0.8495,0.764,0.6932,0.6338,0.5835,0.5403,0.5029,0.4702,0.4414,0.4159,0.3932,0.3727,0.3543,0.3375,0.3223,0.3084,0.2956,0.2838,0.2729,0.2628,0.2534,0.2447,0.2366,0.2289,0.2218,0.2151,0.2087,0.2028,0.1971,0.1918,0.1867,0.1819,0.1774,0.173,0.1689,0.165,0.1612,0.1576,0.1542,0.1509,0.1478,0.1447,0.1418,0.139,0.1364,0.1338,0.1313,0.1289,0.1266,0.1244,0.1222,0.1201,0.1181,0.1162,0.1143,0.1125,0.1107,0.109,0.1074],"rho_rc":[0.0005,0.0005,0.0005,0.0005,0.0005,0.0005,0.0006,0.0006,0.0006,0.0006,0.0006,0.0007,0.0007,0.0007,0.0007,0.0008,0.0008,0.0008,0.0009,0.0009,0.0009,0.001,0.001,0.0011,0.0011,0.0012,0.0012,0.0013,0.0014,0.0015,0.0015,0.0016,0.0017,0.0018,0.0019,0.0021,0.0022,0.0024,0.0025,0.0027,0.0029,0.0032,0.0034,0.0037,0.0041,0.0045,0.0049,0.0054,0.006,0.0068,0.0076,0.0086,0.0099,0.0114,0.0133,0.0156,0.0187,0.0228,0.0282,0.0358,0.0467,0.0628,0.0878,0.1275,0.1903,0.2799,0.3679,0.3846,0.3124,0.2176,0.1454,0.099,0.0699,0.0513,0.039,0.0305,0.0244,0.0199,0.0166,0.014,0.012,0.0103,0.009,0.0079,0.007,0.0063,0.0056,0.0051,0.0046,0.0042,0.0038,0.0035,0.0033,0.003,0.0028,0.0026,0.0024,0.0023,0.0021,0.002,0.0019,0.0018,0.0017,0.0016,0.0015,0.0014,0.0013,0.0013,0.0012,0.0011,0.0011,0.001,0.001,0.001,0.0009,0.0009,0.0008,0.0008,0.0008,0.0007,0.0007,0.0007,0.0007,0.0006,0.0006,0.0006,0.0006,0.0006,0.0005,0.0005,0.0005,0.0005,0.0005,0.0005],"om_sig":[0.4999,0.4999,0.4999,0.4999,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4998,0.4997,0.4997,0.4997,0.4997,0.4997,0.4997,0.4997,0.4997,0.4996,0.4996,0.4996,0.4996,0.4996,0.4995,0.4995,0.4995,0.4994,0.4994,0.4994,0.4993,0.4993,0.4992,0.4992,0.4991,0.499,0.499,0.4989,0.4988,0.4986,0.4985,0.4983,0.4982,0.498,0.4977,0.4974,0.497,0.4966,0.496,0.4953,0.4945,0.4933,0.4918,0.4898,0.4871,0.4834,0.4784,0.4727,0.4703,0.4844,0.5341,0.5914,0.5994,0.5742,0.5494,0.533,0.5229,0.5166,0.5125,0.5097,0.5077,0.5063,0.5052,0.5044,0.5037,0.5032,0.5028,0.5025,0.5022,0.5019,0.5017,0.5016,0.5014,0.5013,0.5012,0.5011,0.501,0.5009,0.5009,0.5008,0.5007,0.5007,0.5007,0.5006,0.5006,0.5005,0.5005,0.5005,0.5005,0.5004,0.5004,0.5004,0.5004,0.5004,0.5003,0.5003,0.5003,0.5003,0.5003,0.5003,0.5003,0.5003,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5002,0.5001]},"5.0":{"sigma_init":5.0,"rho_peak_rc":0.1335,"rho_bounce_rc":0.1335,"sigma2_peak":4.658,"dir_bounces":[null,-0.1173,null],"p_pre":[0.933,0.1235,-0.0565],"p_post":[-0.2664,0.5432,0.7231],"t":[-6.0,-5.91,-5.82,-5.73,-5.64,-5.55,-5.46,-5.37,-5.28,-5.19,-5.1,-5.01,-4.92,-4.83,-4.74,-4.65,-4.56,-4.47,-4.38,-4.29,-4.2,-4.11,-4.02,-3.93,-3.84,-3.75,-3.66,-3.57,-3.48,-3.39,-3.3,-3.21,-3.12,-3.03,-2.94,-2.85,-2.76,-2.67,-2.58,-2.49,-2.4,-2.31,-2.22,-2.13,-2.04,-1.95,-1.86,-1.77,-1.68,-1.59,-1.5,-1.41,-1.32,-1.23,-1.14,-1.05,-0.96,-0.87,-0.78,-0.69,-0.6,-0.51,-0.42,-0.33,-0.24,-0.15,-0.06,0.03,0.12,0.21,0.3,0.39,0.48,0.57,0.66,0.75,0.84,0.93,1.02,1.11,1.2,1.29,1.38,1.47,1.56,1.65,1.74,1.83,1.92,2.01,2.1,2.19,2.28,2.37,2.46,2.55,2.64,2.73,2.82,2.91,3.0,3.09,3.18,3.27,3.36,3.45,3.54,3.63,3.72,3.81,3.9,3.99,4.08,4.17,4.26,4.35,4.44,4.53,4.62,4.71,4.8,4.89,4.98,5.07,5.16,5.25,5.34,5.43,5.52,5.61,5.7,5.79,5.88,5.97],"a1":[1.3374,1.3181,1.2988,1.2794,1.2601,1.2407,1.2213,1.2019,1.1824,1.163,1.1435,1.124,1.1044,1.0849,1.0653,1.0457,1.0261,1.0064,0.9868,0.9671,0.9473,0.9276,0.9078,0.888,0.8681,0.8482,0.8283,0.8084,0.7884,0.7684,0.7484,0.7283,0.7082,0.6881,0.6679,0.6477,0.6275,0.6072,0.5869,0.5665,0.5461,0.5256,0.5051,0.4846,0.464,0.4434,0.4227,0.402,0.3813,0.3605,0.3397,0.3188,0.2979,0.277,0.2561,0.2353,0.2145,0.1938,0.1733,0.1531,0.1334,0.1145,0.0969,0.0811,0.0677,0.0568,0.0478,0.0398,0.0327,0.0273,0.0237,0.0212,0.0195,0.0182,0.0173,0.0165,0.0159,0.0154,0.0149,0.0145,0.0142,0.0138,0.0136,0.0133,0.0131,0.0128,0.0126,0.0124,0.0123,0.0121,0.012,0.0118,0.0117,0.0115,0.0114,0.0113,0.0112,0.0111,0.011,0.0109,0.0108,0.0107,0.0106,0.0105,0.0104,0.0104,0.0103,0.0102,0.0102,0.0101,0.01,0.01,0.0099,0.0098,0.0098,0.0097,0.0097,0.0096,0.0096,0.0095,0.0095,0.0094,0.0094,0.0093,0.0093,0.0092,0.0092,0.0091,0.0091,0.0091,0.009,0.009,0.0089,0.0089],"a2":[4.1047,4.0968,4.0888,4.0807,4.0725,4.0641,4.0557,4.0471,4.0383,4.0295,4.0205,4.0113,4.002,3.9926,3.9829,3.9732,3.9632,3.9531,3.9427,3.9322,3.9215,3.9105,3.8994,3.888,3.8764,3.8645,3.8524,3.8399,3.8272,3.8142,3.8009,3.7872,3.7732,3.7588,3.744,3.7287,3.7131,3.6969,3.6802,3.663,3.6452,3.6268,3.6076,3.5878,3.5671,3.5456,3.5232,3.4997,3.475,3.4491,3.4218,3.3929,3.3622,3.3295,3.2945,3.2569,3.2163,3.172,3.1236,3.0704,3.0115,2.9463,2.8751,2.8001,2.7296,2.683,2.696,2.818,3.0863,3.4909,3.9841,4.519,5.0637,5.6001,6.1198,6.6198,7.0996,7.5603,8.0031,8.4295,8.841,9.2388,9.6241,9.998,10.3613,10.7149,11.0596,11.3959,11.7244,12.0457,12.3602,12.6684,12.9706,13.2671,13.5584,13.8445,14.126,14.4029,14.6754,14.9439,15.2084,15.4692,15.7264,15.9801,16.2306,16.4779,16.7221,16.9635,17.202,17.4377,17.6709,17.9015,18.1297,18.3555,18.579,18.8003,19.0194,19.2365,19.4515,19.6646,19.8757,20.085,20.2925,20.4982,20.7022,20.9046,21.1053,21.3044,21.502,21.6981,21.8927,22.0859,22.2776,22.468],"a3":[5.267,5.2717,5.2764,5.2812,5.2861,5.291,5.2961,5.3013,5.3065,5.3119,5.3173,5.3229,5.3286,5.3344,5.3403,5.3463,5.3525,5.3588,5.3652,5.3718,5.3785,5.3854,5.3925,5.3998,5.4072,5.4149,5.4227,5.4308,5.4391,5.4476,5.4564,5.4655,5.4749,5.4845,5.4945,5.5049,5.5157,5.5268,5.5384,5.5505,5.563,5.5762,5.5899,5.6043,5.6195,5.6354,5.6523,5.6701,5.6891,5.7094,5.7311,5.7545,5.7798,5.8074,5.8378,5.8715,5.9093,5.9523,6.0021,6.0611,6.133,6.2244,6.3463,6.5194,6.7823,7.2024,7.8853,8.9606,10.5097,12.4964,14.8242,17.3952,20.1127,22.8952,25.6878,28.4586,31.1911,33.8778,36.5159,39.1055,41.6478,44.145,46.5992,49.0129,51.3882,53.7274,56.0325,58.3054,60.5478,62.7614,64.9476,67.1078,69.2433,71.3552,73.4447,75.5128,77.5603,79.5881,81.5971,83.588,85.5615,87.5183,89.4589,91.384,93.294,95.1896,97.0712,98.9392,100.7941,102.6362,104.466,106.2839,108.0901,109.885,111.6689,113.4422,115.205,116.9577,118.7006,120.4338,122.1576,123.8723,125.5781,127.2751,128.9636,130.6437,132.3157,133.9797,135.6359,137.2845,138.9256,140.5593,142.1859,143.8055],"H1":[-0.1602,-0.1627,-0.1653,-0.168,-0.1708,-0.1736,-0.1766,-0.1796,-0.1828,-0.186,-0.1894,-0.1929,-0.1966,-0.2004,-0.2043,-0.2084,-0.2127,-0.2171,-0.2217,-0.2265,-0.2316,-0.2368,-0.2424,-0.2481,-0.2542,-0.2605,-0.2672,-0.2742,-0.2816,-0.2894,-0.2977,-0.3064,-0.3156,-0.3255,-0.3359,-0.347,-0.3589,-0.3716,-0.3852,-0.3999,-0.4157,-0.4327,-0.4512,-0.4713,-0.4933,-0.5173,-0.5438,-0.5729,-0.6053,-0.6414,-0.6818,-0.7274,-0.7791,-0.8381,-0.906,-0.9844,-1.0756,-1.182,-1.3062,-1.4496,-1.6106,-1.7794,-1.929,-2.0115,-1.9888,-1.9178,-1.9566,-2.1254,-2.1363,-1.8219,-1.3999,-1.0573,-0.8194,-0.6576,-0.5449,-0.4634,-0.4024,-0.3551,-0.3176,-0.2872,-0.262,-0.2408,-0.2228,-0.2073,-0.1938,-0.1819,-0.1714,-0.1621,-0.1537,-0.1461,-0.1392,-0.133,-0.1273,-0.122,-0.1172,-0.1128,-0.1086,-0.1048,-0.1012,-0.0979,-0.0947,-0.0918,-0.089,-0.0864,-0.084,-0.0817,-0.0795,-0.0774,-0.0754,-0.0735,-0.0718,-0.0701,-0.0684,-0.0669,-0.0654,-0.064,-0.0627,-0.0614,-0.0601,-0.0589,-0.0578,-0.0567,-0.0556,-0.0546,-0.0536,-0.0526,-0.0517,-0.0508,-0.05,-0.0491,-0.0483,-0.0476,-0.0468,-0.0461],"H2":[-0.0212,-0.0215,-0.0219,-0.0222,-0.0226,-0.023,-0.0234,-0.0238,-0.0242,-0.0246,-0.0251,-0.0256,-0.026,-0.0265,-0.0271,-0.0276,-0.0282,-0.0288,-0.0294,-0.03,-0.0307,-0.0314,-0.0321,-0.0329,-0.0337,-0.0345,-0.0354,-0.0363,-0.0373,-0.0384,-0.0395,-0.0406,-0.0419,-0.0432,-0.0446,-0.046,-0.0476,-0.0493,-0.0511,-0.0531,-0.0552,-0.0575,-0.06,-0.0627,-0.0656,-0.0689,-0.0724,-0.0764,-0.0808,-0.0857,-0.0912,-0.0974,-0.1045,-0.1127,-0.1222,-0.1333,-0.1463,-0.1618,-0.1804,-0.2025,-0.2286,-0.2577,-0.2853,-0.2968,-0.2568,-0.1006,0.2431,0.7574,1.2336,1.4569,1.4522,1.3372,1.1906,1.0494,0.926,0.8221,0.7356,0.6636,0.6031,0.5519,0.5083,0.4707,0.438,0.4095,0.3843,0.3619,0.3419,0.324,0.3078,0.2932,0.2798,0.2676,0.2564,0.2461,0.2366,0.2277,0.2195,0.2119,0.2048,0.1981,0.1919,0.186,0.1805,0.1753,0.1704,0.1657,0.1613,0.1571,0.1532,0.1494,0.1458,0.1424,0.1391,0.136,0.133,0.1301,0.1274,0.1248,0.1223,0.1198,0.1175,0.1153,0.1131,0.111,0.109,0.1071,0.1053,0.1035,0.1017,0.1,0.0984,0.0968,0.0953,0.0938],"H3":[0.0097,0.0099,0.01,0.0102,0.0104,0.0105,0.0107,0.0109,0.0111,0.0113,0.0115,0.0117,0.0119,0.0122,0.0124,0.0127,0.0129,0.0132,0.0135,0.0138,0.0141,0.0144,0.0148,0.0151,0.0155,0.0159,0.0163,0.0167,0.0172,0.0177,0.0182,0.0187,0.0193,0.0199,0.0206,0.0213,0.022,0.0229,0.0237,0.0247,0.0257,0.0268,0.028,0.0293,0.0307,0.0323,0.0341,0.0361,0.0383,0.0408,0.0436,0.0469,0.0508,0.0553,0.0607,0.0673,0.0755,0.086,0.0998,0.1186,0.1455,0.1859,0.2503,0.3572,0.536,0.8188,1.209,1.6218,1.8847,1.9327,1.8482,1.699,1.5255,1.3562,1.2048,1.0751,0.9655,0.8733,0.7953,0.729,0.6721,0.623,0.5803,0.5427,0.5096,0.4802,0.4538,0.4302,0.4088,0.3894,0.3718,0.3556,0.3408,0.3271,0.3145,0.3028,0.2919,0.2818,0.2723,0.2635,0.2552,0.2474,0.2401,0.2331,0.2266,0.2204,0.2146,0.209,0.2038,0.1988,0.194,0.1894,0.1851,0.1809,0.177,0.1732,0.1695,0.166,0.1627,0.1595,0.1564,0.1534,0.1505,0.1478,0.1451,0.1425,0.1401,0.1377,0.1354,0.1331,0.131,0.1289,0.1268,0.1249],"rho_rc":[0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0004,0.0004,0.0004,0.0004,0.0004,0.0005,0.0005,0.0005,0.0006,0.0006,0.0006,0.0007,0.0007,0.0008,0.0008,0.0009,0.0009,0.001,0.0011,0.0012,0.0013,0.0014,0.0015,0.0017,0.0019,0.0021,0.0023,0.0026,0.003,0.0034,0.004,0.0047,0.0055,0.0066,0.008,0.01,0.0126,0.0164,0.022,0.0303,0.0427,0.0609,0.085,0.1109,0.1295,0.1325,0.1184,0.0938,0.0684,0.0481,0.0339,0.0244,0.0181,0.0138,0.0108,0.0086,0.007,0.0058,0.0049,0.0042,0.0036,0.0031,0.0028,0.0024,0.0022,0.002,0.0018,0.0016,0.0014,0.0013,0.0012,0.0011,0.001,0.001,0.0009,0.0008,0.0008,0.0007,0.0007,0.0006,0.0006,0.0006,0.0005,0.0005,0.0005,0.0005,0.0004,0.0004,0.0004,0.0004,0.0004,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0003,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002],"om_sig":[0.8331,0.8331,0.833,0.833,0.833,0.833,0.833,0.833,0.833,0.833,0.8329,0.8329,0.8329,0.8329,0.8329,0.8329,0.8328,0.8328,0.8328,0.8328,0.8328,0.8327,0.8327,0.8327,0.8326,0.8326,0.8326,0.8325,0.8325,0.8324,0.8324,0.8323,0.8322,0.8322,0.8321,0.832,0.8319,0.8318,0.8317,0.8316,0.8314,0.8312,0.8311,0.8308,0.8306,0.8303,0.83,0.8296,0.8291,0.8286,0.8279,0.8271,0.8262,0.8249,0.8234,0.8213,0.8186,0.8149,0.8098,0.8023,0.791,0.7735,0.746,0.7049,0.656,0.6297,0.664,0.7386,0.7928,0.8124,0.817,0.8194,0.822,0.8244,0.8263,0.8278,0.8289,0.8297,0.8304,0.8308,0.8312,0.8315,0.8318,0.832,0.8321,0.8323,0.8324,0.8325,0.8326,0.8326,0.8327,0.8328,0.8328,0.8328,0.8329,0.8329,0.8329,0.833,0.833,0.833,0.833,0.8331,0.8331,0.8331,0.8331,0.8331,0.8331,0.8331,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8332,0.8333,0.8333,0.8333,0.8333,0.8333,0.8333,0.8333,0.8333,0.8333]},"50.0":{"sigma_init":50.0,"rho_peak_rc":0.0176,"rho_bounce_rc":0.0176,"sigma2_peak":3.8678,"dir_bounces":[null,-0.0397,null],"p_pre":[0.9838,0.1058,-0.0895],"p_post":[-0.3174,0.5611,0.7562],"t":[-6.0,-5.91,-5.82,-5.73,-5.64,-5.55,-5.46,-5.37,-5.28,-5.19,-5.1,-5.01,-4.92,-4.83,-4.74,-4.65,-4.56,-4.47,-4.38,-4.29,-4.2,-4.11,-4.02,-3.93,-3.84,-3.75,-3.66,-3.57,-3.48,-3.39,-3.3,-3.21,-3.12,-3.03,-2.94,-2.85,-2.76,-2.67,-2.58,-2.49,-2.4,-2.31,-2.22,-2.13,-2.04,-1.95,-1.86,-1.77,-1.68,-1.59,-1.5,-1.41,-1.32,-1.23,-1.14,-1.05,-0.96,-0.87,-0.78,-0.69,-0.6,-0.51,-0.42,-0.33,-0.24,-0.15,-0.06,0.03,0.12,0.21,0.3,0.39,0.48,0.57,0.66,0.75,0.84,0.93,1.02,1.11,1.2,1.29,1.38,1.47,1.56,1.65,1.74,1.83,1.92,2.01,2.1,2.19,2.28,2.37,2.46,2.55,2.64,2.73,2.82,2.91,3.0,3.09,3.18,3.27,3.36,3.45,3.54,3.63,3.72,3.81,3.9,3.99,4.08,4.17,4.26,4.35,4.44,4.53,4.62,4.71,4.8,4.89,4.98,5.07,5.16,5.25,5.34,5.43,5.52,5.61,5.7,5.79,5.88,5.97],"a1":[2.4808,2.442,2.4032,2.3644,2.3256,2.2868,2.248,2.2091,2.1703,2.1314,2.0926,2.0537,2.0148,1.9759,1.937,1.8981,1.8592,1.8202,1.7813,1.7423,1.7034,1.6644,1.6254,1.5865,1.5475,1.5085,1.4695,1.4304,1.3914,1.3524,1.3133,1.2743,1.2352,1.1962,1.1571,1.1181,1.079,1.0399,1.0009,0.9618,0.9228,0.8837,0.8447,0.8057,0.7667,0.7277,0.6888,0.65,0.6112,0.5725,0.5339,0.4955,0.4572,0.4192,0.3816,0.3443,0.3078,0.272,0.2375,0.2047,0.1745,0.1476,0.1252,0.1078,0.0949,0.0854,0.0773,0.0694,0.0606,0.0516,0.0436,0.0375,0.033,0.0299,0.0275,0.0257,0.0243,0.0231,0.0222,0.0213,0.0206,0.02,0.0194,0.0189,0.0185,0.0181,0.0177,0.0174,0.017,0.0167,0.0165,0.0162,0.016,0.0157,0.0155,0.0153,0.0151,0.015,0.0148,0.0146,0.0145,0.0143,0.0142,0.014,0.0139,0.0138,0.0136,0.0135,0.0134,0.0133,0.0132,0.0131,0.013,0.0129,0.0128,0.0127,0.0126,0.0125,0.0124,0.0123,0.0123,0.0122,0.0121,0.012,0.012,0.0119,0.0118,0.0118,0.0117,0.0116,0.0116,0.0115,0.0114,0.0114],"a2":[3.3512,3.3456,3.3398,3.334,3.328,3.322,3.3159,3.3097,3.3034,3.297,3.2904,3.2838,3.2771,3.2702,3.2632,3.2561,3.2488,3.2414,3.2339,3.2262,3.2183,3.2103,3.2021,3.1938,3.1852,3.1765,3.1675,3.1583,3.1489,3.1393,3.1294,3.1192,3.1087,3.098,3.0869,3.0754,3.0636,3.0514,3.0388,3.0257,3.0122,2.9981,2.9834,2.9681,2.9521,2.9354,2.9178,2.8994,2.8799,2.8592,2.8373,2.8139,2.7889,2.7619,2.7326,2.7007,2.6657,2.6269,2.5836,2.535,2.48,2.4182,2.3499,2.2779,2.2083,2.1511,2.1206,2.1367,2.2241,2.4045,2.681,3.0352,3.4409,3.874,4.3155,4.7533,5.1807,5.5949,5.995,6.3812,6.7541,7.1147,7.4639,7.8024,8.1312,8.451,8.7624,9.0661,9.3626,9.6524,9.9359,10.2135,10.4856,10.7526,11.0146,11.2721,11.5251,11.7741,12.0191,12.2603,12.498,12.7323,12.9633,13.1912,13.4162,13.6382,13.8576,14.0743,14.2884,14.5001,14.7094,14.9165,15.1214,15.3241,15.5248,15.7235,15.9203,16.1152,16.3083,16.4996,16.6893,16.8773,17.0636,17.2484,17.4317,17.6135,17.7938,17.9728,18.1503,18.3266,18.5015,18.6751,18.8475,19.0187],"a3":[3.5831,3.5883,3.5935,3.5989,3.6043,3.6098,3.6155,3.6212,3.6271,3.6331,3.6391,3.6454,3.6517,3.6582,3.6649,3.6717,3.6786,3.6857,3.693,3.7004,3.7081,3.7159,3.724,3.7322,3.7407,3.7495,3.7584,3.7677,3.7772,3.7871,3.7972,3.8078,3.8186,3.8299,3.8415,3.8537,3.8663,3.8794,3.893,3.9073,3.9223,3.9379,3.9544,3.9717,3.99,4.0093,4.0299,4.0517,4.0751,4.1003,4.1273,4.1567,4.1888,4.224,4.2631,4.3068,4.3562,4.4129,4.4789,4.5573,4.6522,4.7699,4.9188,5.1105,5.3606,5.6915,6.1389,6.7589,7.6257,8.8014,10.2992,12.0977,14.167,16.4551,18.891,21.4081,23.9579,26.5096,29.0452,31.5548,34.0333,36.4784,38.8897,41.2676,43.613,45.927,48.2111,50.4666,52.6948,54.8969,57.0743,59.228,61.3592,63.4689,65.558,67.6275,69.6781,71.7106,73.7259,75.7245,77.707,79.6742,81.6265,83.5645,85.4887,87.3995,89.2974,91.1829,93.0562,94.9178,96.768,98.6072,100.4356,102.2537,104.0616,105.8597,107.6481,109.4273,111.1973,112.9585,114.711,116.455,118.1908,119.9186,121.6385,123.3507,125.0553,126.7526,128.4427,130.1258,131.8019,133.4713,135.1341,136.7903],"H1":[-0.1737,-0.1765,-0.1794,-0.1824,-0.1855,-0.1887,-0.192,-0.1954,-0.1989,-0.2026,-0.2064,-0.2104,-0.2145,-0.2187,-0.2232,-0.2278,-0.2326,-0.2377,-0.2429,-0.2484,-0.2541,-0.2602,-0.2665,-0.2731,-0.28,-0.2873,-0.295,-0.3031,-0.3117,-0.3207,-0.3303,-0.3405,-0.3513,-0.3628,-0.3751,-0.3882,-0.4023,-0.4174,-0.4336,-0.4512,-0.4702,-0.4908,-0.5133,-0.5378,-0.5648,-0.5944,-0.6272,-0.6637,-0.7044,-0.7501,-0.8016,-0.8601,-0.9267,-1.003,-1.0908,-1.1917,-1.3073,-1.4374,-1.5786,-1.7188,-1.8304,-1.8652,-1.7703,-1.5442,-1.2789,-1.1072,-1.1191,-1.3328,-1.6599,-1.8785,-1.8138,-1.547,-1.25,-1.0051,-0.8213,-0.6858,-0.5847,-0.5075,-0.4473,-0.3992,-0.3601,-0.3278,-0.3006,-0.2775,-0.2576,-0.2404,-0.2253,-0.2119,-0.2,-0.1894,-0.1798,-0.1712,-0.1633,-0.1561,-0.1495,-0.1435,-0.1379,-0.1327,-0.1279,-0.1235,-0.1193,-0.1154,-0.1118,-0.1083,-0.1051,-0.1021,-0.0992,-0.0965,-0.0939,-0.0915,-0.0892,-0.087,-0.0849,-0.0829,-0.081,-0.0792,-0.0775,-0.0758,-0.0742,-0.0727,-0.0712,-0.0698,-0.0684,-0.0671,-0.0659,-0.0647,-0.0635,-0.0624,-0.0613,-0.0603,-0.0592,-0.0583,-0.0573,-0.0564],"H2":[-0.0187,-0.019,-0.0193,-0.0196,-0.02,-0.0203,-0.0207,-0.021,-0.0214,-0.0218,-0.0222,-0.0226,-0.0231,-0.0235,-0.024,-0.0245,-0.025,-0.0256,-0.0262,-0.0268,-0.0274,-0.028,-0.0287,-0.0294,-0.0302,-0.031,-0.0318,-0.0327,-0.0336,-0.0346,-0.0356,-0.0368,-0.0379,-0.0392,-0.0405,-0.042,-0.0435,-0.0452,-0.047,-0.0489,-0.051,-0.0533,-0.0558,-0.0585,-0.0615,-0.0648,-0.0685,-0.0727,-0.0773,-0.0826,-0.0886,-0.0955,-0.1035,-0.1129,-0.124,-0.1373,-0.1534,-0.173,-0.197,-0.2264,-0.2614,-0.2999,-0.335,-0.352,-0.3292,-0.2407,-0.0574,0.2465,0.6561,1.063,1.3243,1.4069,1.3661,1.2616,1.1358,1.0129,0.9031,0.8086,0.7285,0.6607,0.6031,0.554,0.5117,0.475,0.443,0.4148,0.3899,0.3677,0.3478,0.3299,0.3137,0.299,0.2856,0.2733,0.262,0.2516,0.242,0.233,0.2247,0.217,0.2098,0.203,0.1967,0.1907,0.1851,0.1798,0.1748,0.1701,0.1656,0.1613,0.1573,0.1534,0.1497,0.1463,0.1429,0.1397,0.1367,0.1338,0.131,0.1283,0.1257,0.1232,0.1208,0.1185,0.1163,0.1142,0.1122,0.1102,0.1083,0.1064,0.1047,0.1029,0.1013,0.0997],"H3":[0.0158,0.0161,0.0163,0.0166,0.0169,0.0172,0.0175,0.0178,0.0181,0.0185,0.0188,0.0192,0.0196,0.0199,0.0204,0.0208,0.0212,0.0217,0.0222,0.0227,0.0232,0.0237,0.0243,0.0249,0.0256,0.0262,0.027,0.0277,0.0285,0.0293,0.0302,0.0312,0.0322,0.0332,0.0344,0.0356,0.0369,0.0383,0.0399,0.0415,0.0433,0.0453,0.0474,0.0498,0.0523,0.0552,0.0584,0.062,0.066,0.0706,0.0759,0.0819,0.089,0.0974,0.1074,0.1196,0.1346,0.1535,0.1776,0.2092,0.251,0.3066,0.3798,0.4738,0.5926,0.7451,0.9455,1.2009,1.4778,1.6903,1.7827,1.7819,1.7174,1.6032,1.4623,1.3183,1.1848,1.0671,0.9654,0.8784,0.8038,0.7396,0.6841,0.6358,0.5935,0.5562,0.5231,0.4935,0.467,0.4432,0.4215,0.4019,0.3839,0.3675,0.3524,0.3384,0.3255,0.3136,0.3024,0.2921,0.2824,0.2733,0.2648,0.2568,0.2492,0.2421,0.2354,0.229,0.223,0.2172,0.2118,0.2066,0.2017,0.197,0.1925,0.1882,0.1841,0.1802,0.1764,0.1728,0.1693,0.166,0.1628,0.1597,0.1567,0.1539,0.1511,0.1485,0.1459,0.1434,0.141,0.1387,0.1364,0.1343],"rho_rc":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0002,0.0002,0.0003,0.0003,0.0003,0.0004,0.0005,0.0005,0.0006,0.0007,0.0009,0.0011,0.0014,0.0018,0.0023,0.0031,0.0043,0.0061,0.0084,0.0112,0.0139,0.0161,0.0174,0.0175,0.0166,0.0148,0.0121,0.0093,0.0068,0.0049,0.0035,0.0026,0.0019,0.0015,0.0012,0.001,0.0008,0.0007,0.0006,0.0005,0.0004,0.0004,0.0003,0.0003,0.0002,0.0002,0.0002,0.0002,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"om_sig":[0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9802,0.9802,0.9802,0.9802,0.9802,0.9802,0.9802,0.9801,0.9801,0.9801,0.9801,0.98,0.98,0.9799,0.9799,0.9798,0.9798,0.9797,0.9796,0.9795,0.9793,0.9792,0.9789,0.9787,0.9783,0.9778,0.9772,0.9762,0.9749,0.9727,0.9693,0.9634,0.9526,0.9327,0.8995,0.8593,0.8382,0.8565,0.9007,0.9393,0.9599,0.9685,0.972,0.9741,0.9758,0.977,0.9778,0.9785,0.9789,0.9792,0.9794,0.9796,0.9798,0.9799,0.9799,0.98,0.9801,0.9801,0.9801,0.9802,0.9802,0.9802,0.9802,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9803,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804,0.9804]}},"ekpyrotic_bkl_sweep":[{"c_ek":0.0,"w_attractor":0.333,"beats_bkl":0,"om_sig_init":0.4,"om_sig_end":1.0,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.52712,0.65082,0.75707,0.83899,0.89705,0.93577,0.96057,0.97604,0.98553,0.99129,0.99478,0.99687,0.99812,0.99888,0.99933,0.9996,0.99976,0.99986,0.99991,0.99995,0.99997,0.99998,0.99999,0.99999,1.0,1.0,1.0,1.0,1.0,1.0,1.0]},{"c_ek":0.0,"w_attractor":0.0,"beats_bkl":0,"om_sig_init":0.4,"om_sig_end":1.0,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.5904,0.75707,0.87077,0.93577,0.96923,0.98553,0.99325,0.99687,0.99855,0.99933,0.99969,0.99986,0.99993,0.99997,0.99999,0.99999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0]},{"c_ek":2.0,"w_attractor":0.333,"beats_bkl":0,"om_sig_init":0.4,"om_sig_end":0.25418,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.3312,0.29835,0.28059,0.27035,0.26422,0.26046,0.25813,0.25668,0.25576,0.25518,0.25482,0.25458,0.25444,0.25434,0.25429,0.25425,0.25422,0.25421,0.2542,0.25419,0.25419,0.25419,0.25419,0.25418,0.25418,0.25418,0.25418,0.25418,0.25418,0.25418,0.25418]},{"c_ek":2.449489742783178,"w_attractor":1.0,"beats_bkl":0,"om_sig_init":0.4,"om_sig_end":0.14565,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.32397,0.27933,0.25,0.22931,0.214,0.20227,0.19304,0.18562,0.17957,0.17456,0.17038,0.16685,0.16385,0.16129,0.15909,0.15718,0.15553,0.1541,0.15285,0.15175,0.1508,0.14995,0.14921,0.14856,0.14798,0.14747,0.14702,0.14662,0.14627,0.14596,0.14568]},{"c_ek":4.0,"w_attractor":4.333,"beats_bkl":1,"om_sig_init":0.4,"om_sig_end":1.0769e-32,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.28896,0.16573,0.060681,0.011679,0.0013128,0.00011383,9.0321e-06,6.9818e-07,5.3572e-08,4.1023e-09,3.1395e-10,2.4023e-11,1.8381e-12,1.4064e-13,1.0761e-14,8.2338e-16,6.3e-17,4.8204e-18,3.6883e-19,2.822e-20,2.1593e-21,1.6521e-22,1.2641e-23,9.6723e-25,7.4006e-26,5.6625e-27,4.3326e-28,3.3151e-29,2.5365e-30,1.9408e-31,1.485e-32]},{"c_ek":6.0,"w_attractor":11.0,"beats_bkl":1,"om_sig_init":0.4,"om_sig_end":1.7163e-100,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.20478,0.0041866,2.6033e-06,1.1752e-09,5.2649e-13,2.3584e-16,1.0564e-19,4.7322e-23,2.1198e-26,9.4953e-30,4.2534e-33,1.9053e-36,8.5345e-40,3.823e-43,1.7125e-46,7.6709e-50,3.4361e-53,1.5392e-56,6.8947e-60,3.0885e-63,1.3835e-66,6.1971e-70,2.7759e-73,1.2435e-76,5.57e-80,2.4951e-83,1.1176e-86,5.0064e-90,2.2426e-93,1.0046e-96,4.4998e-100]},{"c_ek":10.0,"w_attractor":32.333,"beats_bkl":1,"om_sig_init":0.4,"om_sig_end":7.854e-320,"N":[0.0,0.257,0.514,0.771,1.028,1.285,1.542,1.799,2.056,2.313,2.57,2.827,3.084,3.341,3.598,3.855,4.112,4.369,4.627,4.884,5.141,5.398,5.655,5.912,6.169,6.426,6.683,6.94,7.197,7.454,7.711,7.968],"om_sig":[0.4,0.00083808,3.1542e-14,1.014e-24,3.26e-35,1.0481e-45,3.3694e-56,1.0832e-66,3.4825e-77,1.1196e-87,3.5993e-98,1.1571e-108,3.7201e-119,1.196e-129,3.8449e-140,1.2361e-150,3.9739e-161,1.2776e-171,4.1072e-182,1.3204e-192,4.245e-203,1.3647e-213,4.3875e-224,1.4105e-234,4.5347e-245,1.4578e-255,4.6868e-266,1.5068e-276,4.8441e-287,1.5573e-297,5.0066e-308,1.6096e-318]}],"perturbations":{"k_over_kB":[0.08,0.0963,0.116,0.1396,0.1681,0.2023,0.2436,0.2933,0.3531,0.4251,0.5117,0.6161,0.7417,0.893,1.0751,1.2943,1.5582,1.876,2.2585,2.719,3.2735,3.941,4.7446,5.7121,6.8769,8.2792,9.9675,12.0],"P_avg":[9.998,8.7747,7.6652,6.7068,5.8813,5.146,4.4652,3.8303,3.255,2.7485,2.3091,1.9397,1.641,1.411,1.2443,1.1325,1.0643,1.0273,1.0098,1.0029,1.0007,1.0001,1.0,1.0,1.0,1.0,1.0,1.0],"P_coh":[19.0787,14.0355,7.8846,2.3214,0.0949,3.0499,7.8106,6.1941,0.3684,3.5991,2.4249,2.1246,0.5805,1.9209,1.8893,1.3449,0.7007,1.2136,1.149,0.9673,1.0301,0.9858,0.9948,0.9995,1.0002,1.0,1.0,1.0],"P_min":[0.0501,0.0572,0.0655,0.075,0.0856,0.0981,0.1134,0.1328,0.1574,0.1884,0.2278,0.2776,0.3399,0.4156,0.5038,0.6009,0.6999,0.7921,0.8694,0.9267,0.964,0.9848,0.9946,0.9985,0.9997,0.9999,1.0,1.0],"P_max":[19.9459,17.4922,15.2648,13.3387,11.6769,10.1939,8.8169,7.5278,6.3525,5.3085,4.3904,3.6019,2.9422,2.4064,1.9849,1.6642,1.4287,1.2624,1.1503,1.0791,1.0374,1.0154,1.0054,1.0015,1.0003,1.0001,1.0,1.0],"ek_ns":3.107},"cmb_bridge":{"staro_pos":[{"phi_B":-8.0,"N_inf":0.0,"passes_64":0},{"phi_B":-6.0,"N_inf":9.35,"passes_64":0},{"phi_B":-4.0,"N_inf":137.1,"passes_64":1},{"phi_B":-2.0,"N_inf":779.13,"passes_64":1},{"phi_B":0.0,"N_inf":4064.42,"passes_64":1},{"phi_B":2.0,"N_inf":20900.59,"passes_64":1},{"phi_B":5.5,"N_inf":364521.97,"passes_64":1}],"staro_neg":[{"phi_B":-2.0,"N_inf":0.94,"passes_64":0},{"phi_B":0.0,"N_inf":0.96,"passes_64":0},{"phi_B":3.0,"N_inf":0.94,"passes_64":0},{"phi_B":6.0,"N_inf":0.51,"passes_64":0},{"phi_B":9.5,"N_inf":0.0,"passes_64":0},{"phi_B":11.0,"N_inf":0.0,"passes_64":0},{"phi_B":14.0,"N_inf":10.55,"passes_64":0},{"phi_B":17.5,"N_inf":217.54,"passes_64":1}],"k_lqc_window":[{"N_inf_slowroll":63.85,"Delta_N_extra_above_55":8.850000000000001,"k_LQC_invMpc":0.09328248605459945,"ell_LQC_approx":1293.8480813423046,"in_planck_low_ell_anomaly_window":0},{"N_inf_slowroll":65.0,"Delta_N_extra_above_55":10.0,"k_LQC_invMpc":0.029536665023974992,"ell_LQC_approx":409.6798765435143,"in_planck_low_ell_anomaly_window":0},{"N_inf_slowroll":67.5,"Delta_N_extra_above_55":12.5,"k_LQC_invMpc":0.0024245171078475514,"ell_LQC_approx":33.62857210231346,"in_planck_low_ell_anomaly_window":1},{"N_inf_slowroll":69.0,"Delta_N_extra_above_55":14.0,"k_LQC_invMpc":0.000540982890556632,"ell_LQC_approx":7.503548678752221,"in_planck_low_ell_anomaly_window":1},{"N_inf_slowroll":71.0,"Delta_N_extra_above_55":16.0,"k_LQC_invMpc":7.321407271964325e-05,"ell_LQC_approx":1.015494885718643,"in_planck_low_ell_anomaly_window":0},{"N_inf_slowroll":75.0,"Delta_N_extra_above_55":20.0,"k_LQC_invMpc":1.34096251750651e-06,"ell_LQC_approx":0.01859943762017905,"in_planck_low_ell_anomaly_window":0}],"theory_matrix":[{"theory":"LQC + Starobinsky R^2","n_s_pred":0.9648850934822492,"r_pred":0.003549725186246377,"passes_CMB_ns":1,"passes_BK18_r":1,"solves_singularity":1,"solves_N64_flatness":1},{"theory":"LQC + SYM0_Arctan2 (Cycle 5)","n_s_pred":0.9741341947877286,"r_pred":0.010730409757732066,"passes_CMB_ns":1,"passes_BK18_r":1,"solves_singularity":1,"solves_N64_flatness":1},{"theory":"LQC + Phi^2 (Ashtekar-Sloan 2011)","n_s_pred":0.9633752678504695,"r_pred":0.14405430278592185,"passes_CMB_ns":0,"passes_BK18_r":0,"solves_singularity":1,"solves_N64_flatness":1},{"theory":"Ekpyrotic (1-Field Adiabatic)","n_s_pred":3.118,"r_pred":1e-12,"passes_CMB_ns":0,"ns_tension_sigma":740.5827501377369,"passes_BK18_r":1,"solves_singularity":1,"solves_N64_flatness":1},{"theory":"New Ekpyrotic (2-Field Entropic)","n_s_pred":0.968,"r_pred":1e-12,"passes_CMB_ns":1,"passes_BK18_r":1,"solves_singularity":1,"solves_N64_flatness":1}]},"red_team":{"gamma_sweep":[{"gamma_bi":0.12,"rho_crit_planck":3.173709453695488,"rho_crit_kgm3":1.6359991437140563e+97,"t_bounce_stiff_tpl":0.06464513698025272},{"gamma_bi":0.237532957,"rho_crit_planck":0.40920344187612895,"rho_crit_kgm3":2.1093817511702973e+96,"t_bounce_stiff_tpl":0.18003204048381824},{"gamma_bi":0.35,"rho_crit_planck":0.12791066906089338,"rho_crit_kgm3":6.59360121361607e+95,"t_bounce_stiff_tpl":0.32200755217135735}],"tolman_pbh":{"R_obs_today_m":4.3672e+26,"a_bounce_rad_no_preinflation":1.8501689773809397e-32,"R_obs_at_rad_bounce_m":8.080057958018041e-06,"Rs_3Msun_BH_m":8860.018146200635,"BH_over_R_obs_bounce_ratio":1096529033.8553352}}};
+
+    let modelKey = "lqc_stiff";
+    let tCur = 0.0;
+    let ghostGR = true;
+    let shearKey = "0.25";
+    let ekIdx = 5;
+    let nInfUser = 68.5;
+    let rtTab = "staro";
+    let yaw = 0.42, pitch = 0.32;
+    let dragging = false, lastX = 0, lastY = 0;
+    let playing = false, animId = null;
+
+    function themeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v) => s.getPropertyValue(v).trim();
+      return {
+        bg: get("--background"), card: get("--card"), fg: get("--foreground"),
+        muted: get("--muted-foreground"), border: get("--border"),
+        primary: get("--primary"), c1: get("--chart-1"), c2: get("--chart-2"),
+        c3: get("--chart-3"), c4: get("--chart-4"), err: get("--error"),
+        warn: get("--warning"), ok: get("--success")
+      };
+    }
+
+    function interpArr(xs, ys, x) {
+      if (x <= xs[0]) return ys[0];
+      const n = xs.length;
+      if (x >= xs[n - 1]) return ys[n - 1];
+      let lo = 0, hi = n - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (xs[mid] <= x) lo = mid; else hi = mid;
+      }
+      const f = (x - xs[lo]) / Math.max(1e-12, xs[hi] - xs[lo]);
+      return ys[lo] + f * (ys[hi] - ys[lo]);
+    }
+
+    function getState() {
+      const isGR = modelKey === "classical_gr";
+      const bgKey = isGR ? "lqc_stiff" : modelKey;
+      const d = STAGE4_DATA.backgrounds[bgKey];
+      const t = tCur;
+
+      if (isGR) {
+        const tb = d.t_b;
+        const p = 1.0 / 3.0; // stiff w=1 classical a ~ |t|^{1/3}
+        const absT = Math.abs(t);
+        const crash = absT < 0.05;
+        const aVal = crash ? 0.0 : Math.pow(absT / tb, p);
+        const HVal = crash ? (t < 0 ? -999 : 999) : (p / t);
+        const KVal = crash ? 1e12 : 12.0 * p * p * (p * p + (p - 1) * (p - 1)) / Math.pow(absT, 4);
+        const rhoRc = crash ? 999 : Math.pow(tb / absT, 2);
+        return { isGR: true, crash, t, a: aVal, H: HVal, add: -999, Hdot: -999, rhoRc, K: KVal, d };
+      }
+
+      const a = interpArr(d.t, d.a, t);
+      const H = interpArr(d.t, d.H, t);
+      const Hdot = interpArr(d.t, d.Hdot, t);
+      const add = interpArr(d.t, d.add, t);
+      const rhoRc = interpArr(d.t, d.rho_rc, t);
+      const K = interpArr(d.t, d.K, t);
+      return { isGR: false, crash: false, t, a, H, add, Hdot, rhoRc, K, d };
+    }
+
+    function fmtNum(v) {
+      if (!isFinite(v) || Math.abs(v) > 1e8) return "INF!";
+      if (Math.abs(v) >= 1000) return v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      if (Math.abs(v) >= 10) return v.toFixed(1);
+      return v.toFixed(3);
+    }
+
+    // =========================================================================
+    // Lab 1A: 3D Quantum Bounce Hourglass vs Classical Singularity Pinch
+    // =========================================================================
+    function drawHourglass(st) {
+      const can = document.getElementById("hourglassCanvas");
+      const ctx = can.getContext("2d");
+      const W = can.width, H = can.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W * 0.50, cy = H * 0.52;
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      function proj(x, y, z) {
+        // y is vertical cosmic time axis (-3.5 .. +3.5)
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+        const scale = 128 / (4.4 + z2 * 0.25);
+        return [cx + x1 * scale, cy - y2 * scale, z2];
+      }
+
+      const d = st.d;
+      const tSamples = [];
+      for (let tt = -3.4; tt <= 3.401; tt += 0.28) tSamples.push(tt);
+      const nRing = 36;
+      const yScale = 0.72;
+      const rScale = 0.88;
+
+      // Classical GR dashed red crash cone (optional or active)
+      if (ghostGR || st.isGR) {
+        const tb = STAGE4_DATA.backgrounds.lqc_stiff.t_b;
+        const p = modelKey === "lqc_rad" ? 0.5 : (modelKey === "ekpyrotic" ? 0.056 : 1.0 / 3.0);
+        const col = st.isGR ? tc.err : "rgba(239,68,68,0.58)";
+        ctx.strokeStyle = col;
+        ctx.lineWidth = st.isGR ? 2.1 : 1.35;
+        ctx.setLineDash([4, 4]);
+        for (const side of [-1, 1]) {
+          for (const ang of [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5]) {
+            ctx.beginPath();
+            for (let k = 0; k <= 24; k++) {
+              const tv = side * (k / 24) * 3.4;
+              const rad = Math.pow(Math.abs(tv) / tb, p) * rScale * (modelKey === "lqc_rad" ? 0.55 : 0.78);
+              const pt = proj(rad * Math.cos(ang), tv * yScale, rad * Math.sin(ang));
+              if (k === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+            }
+            ctx.stroke();
+          }
+        }
+        ctx.setLineDash([]);
+      }
+
+      // Draw smooth Quantum Bounce funnel rings
+      if (!st.isGR) {
+        const rNorm = modelKey === "lqc_rad" ? 0.56 : (modelKey === "ekpyrotic" ? 1.05 : 0.85);
+        // Longitudinal meridians
+        for (let m = 0; m < 8; m++) {
+          const ang = (m / 8) * Math.PI * 2;
+          ctx.strokeStyle = "rgba(154,164,178,0.22)";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          for (let i = 0; i < tSamples.length; i++) {
+            const tv = tSamples[i];
+            const rad = interpArr(d.t, d.a, tv) * rNorm;
+            const pt = proj(rad * Math.cos(ang), tv * yScale, rad * Math.sin(ang));
+            if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.stroke();
+        }
+        // Horizontal constant-time S^3 rings
+        for (const tv of tSamples) {
+          const rad = interpArr(d.t, d.a, tv) * rNorm;
+          const isBounce = Math.abs(tv) < 0.16;
+          ctx.strokeStyle = isBounce ? tc.primary : (tv < 0 ? tc.c1 : tc.ok);
+          ctx.lineWidth = isBounce ? 2.8 : 1.5;
+          ctx.beginPath();
+          for (let j = 0; j <= nRing; j++) {
+            const ang = (j / nRing) * Math.PI * 2;
+            const pt = proj(rad * Math.cos(ang), tv * yScale, rad * Math.sin(ang));
+            if (j === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Highlight current time slice ring!
+      const rNormCur = st.isGR ? 0.78 : (modelKey === "lqc_rad" ? 0.56 : (modelKey === "ekpyrotic" ? 1.05 : 0.85));
+      const curR = Math.max(0.02, st.a * rNormCur);
+      ctx.strokeStyle = tc.primary;
+      ctx.fillStyle = st.isGR && st.crash ? "rgba(239,68,68,0.35)" : "rgba(217,155,56,0.24)";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      for (let j = 0; j <= nRing; j++) {
+        const ang = (j / nRing) * Math.PI * 2;
+        const pt = proj(curR * Math.cos(ang), st.t * yScale, curR * Math.sin(ang));
+        if (j === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Axis labels
+      ctx.font = "bold 11.5px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = tc.ok;
+      ctx.fillText("Post-Bounce Big Bang (t > 0)", 14, 22);
+      ctx.fillStyle = tc.c1;
+      ctx.fillText("Contracting Universe Before Ours (t < 0)", 14, H - 14);
+      ctx.textAlign = "right";
+      ctx.fillStyle = st.isGR ? tc.err : tc.primary;
+      ctx.fillText(st.isGR ? "Pinches to a=0 Singularity!" : "Minimum Bounce Throat a_B > 0!", W - 14, 22);
+    }
+
+    // =========================================================================
+    // Lab 1B: Modified Friedmann H(t) & 4D Riemann Curvature K(t)
+    // =========================================================================
+    function drawPhaseAndK(st) {
+      const can = document.getElementById("phaseCanvas");
+      const ctx = can.getContext("2d");
+      const W = can.width, H = can.height;
+      const tc = themeColors();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tc.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const d = st.d;
+      const padL = 50, padR = 18;
+      const xOfT = (t) => padL + ((t + 3.5) / 7.0) * (W - padL - padR);
+
+      // TOP PANEL: H(t) with repulsive/superinflation bands (y: 26 .. 176)
+      const yT1 = 26, yB1 = 176;
+      const yOfH = (hv) => yB1 - ((Math.max(-1.6, Math.min(1.6, hv)) + 1.6) / 3.2) * (yB1 - yT1);
+
+      if (modelKey !== "ekpyrotic" && !st.isGR) {
+        const tRep = d.t_rep || 0.22;
+        const tSi = d.t_si || 0.18;
+        ctx.fillStyle = "rgba(245,158,11,0.16)";
+        ctx.fillRect(xOfT(-tRep), yT1, xOfT(tRep) - xOfT(-tRep), yB1 - yT1);
+        ctx.fillStyle = "rgba(16,185,129,0.18)";
+        ctx.fillRect(xOfT(-tSi), yT1, xOfT(tSi) - xOfT(-tSi), yB1 - yT1);
+      }
+      ctx.strokeStyle = tc.border;
+      ctx.strokeRect(padL, yT1, W - padL - padR, yB1 - yT1);
+      ctx.beginPath(); ctx.moveTo(padL, yOfH(0)); ctx.lineTo(W - padR, yOfH(0)); ctx.stroke();
+
+      // Classical GR dashed curve in H(t)
+      if (ghostGR || st.isGR) {
+        const tb = STAGE4_DATA.backgrounds.lqc_stiff.t_b;
+        const p = modelKey === "lqc_rad" ? 0.5 : 1.0 / 3.0;
+        ctx.strokeStyle = "rgba(239,68,68,0.65)"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        for (const side of [-1, 1]) {
+          ctx.beginPath();
+          let started = false;
+          for (let k = 0; k < 80; k++) {
+            const tv = side * (0.08 + (k / 79) * 3.4);
+            const hv = p / tv;
+            if (Math.abs(hv) > 1.58) continue;
+            const px = xOfT(tv), py = yOfH(hv);
+            if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+
+      if (!st.isGR) {
+        ctx.strokeStyle = tc.c1; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < d.t.length; i++) {
+          if (Math.abs(d.t[i]) > 3.5) continue;
+          const px = xOfT(d.t[i]), py = yOfH(d.H[i]);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Cursor on top panel
+      const xC = xOfT(st.t);
+      ctx.strokeStyle = tc.primary; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(xC, yT1); ctx.lineTo(xC, yB1); ctx.stroke();
+      if (!st.crash) {
+        ctx.fillStyle = tc.primary;
+        ctx.beginPath(); ctx.arc(xC, yOfH(st.H), 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.font = "bold 11px sans-serif"; ctx.textAlign = "left";
+      ctx.fillStyle = tc.fg;
+      ctx.fillText("Hubble Speed H(t): Collapsing (<0) -> Bounce (0) -> Expanding (>0)", padL, 17);
+      ctx.font = "10.5px monospace"; ctx.fillStyle = tc.muted;
+      ctx.fillText("+1.5", 10, yT1 + 10);
+      ctx.fillText(" 0.0", 10, yOfH(0) + 4);
+      ctx.fillText("-1.5", 10, yB1 - 2);
+
+      // BOTTOM PANEL: log10(4D Kretschmann Curvature K) (y: 212 .. 340)
+      const yT2 = 212, yB2 = 340;
+      const yOfLogK = (kv) => {
+        const lk = Math.log10(Math.max(1e-2, Math.min(1e5, kv)));
+        return yB2 - ((lk + 2.0) / 7.0) * (yB2 - yT2);
+      };
+      ctx.strokeStyle = tc.border;
+      ctx.strokeRect(padL, yT2, W - padL - padR, yB2 - yT2);
+
+      if (ghostGR || st.isGR) {
+        const p = modelKey === "lqc_rad" ? 0.5 : 1.0 / 3.0;
+        const kfac = 12.0 * p * p * (p * p + (p - 1) * (p - 1));
+        ctx.strokeStyle = "rgba(239,68,68,0.65)"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        for (const side of [-1, 1]) {
+          ctx.beginPath();
+          let started = false;
+          for (let k = 0; k < 80; k++) {
+            const tv = side * (0.04 + (k / 79) * 3.4);
+            const kv = kfac / Math.pow(Math.abs(tv), 4);
+            const px = xOfT(tv), py = yOfLogK(kv);
+            if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+
+      if (!st.isGR) {
+        ctx.strokeStyle = tc.c3; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < d.t.length; i++) {
+          if (Math.abs(d.t[i]) > 3.5) continue;
+          const px = xOfT(d.t[i]), py = yOfLogK(d.K[i]);
+          if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = tc.primary; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(xC, yT2); ctx.lineTo(xC, yB2); ctx.stroke();
+      if (!st.crash) {
+        ctx.fillStyle = tc.primary;
+        ctx.beginPath(); ctx.arc(xC, yOfLogK(st.K), 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.font = "bold 11px sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = tc.fg;
+      ctx.fillText("4D Riemann Tidal Curvature log10(K / l_P⁻⁴)", padL, 202);
+      ctx.font = "10.5px monospace"; ctx.fillStyle = tc.muted;
+      ctx.fillText("10⁵", 14, yT2 + 10);
+      ctx.fillText("10¹", 14, yOfLogK(10) + 4);
+      ctx.fillText("10⁻²", 12, yB2 - 2);
+      ctx.textAlign = "center";
+      ctx.fillText("-3.5 t_P", padL + 16, H - 6);
+      ctx.fillText("t = 0 (Bounce)", xOfT(0), H - 6);
+      ctx.fillText("+3.5 t_P", W - padR - 20, H - 6);
+    }
+
+    // =========================================================================
+    // Lab 2: 3-Axis Bianchi-I LQC Shear & Ekpyrotic BKL Shear Battle
+    // =========================================================================
+    function drawShearLabs(st) {
+      const tc = themeColors();
+
+      // Canvas A: Bianchi-I 3-Axis Scale Factors a1, a2, a3
+      const bCan = document.getElementById("bianchiCanvas");
+      const bCtx = bCan.getContext("2d");
+      const W = bCan.width, H = bCan.height;
+      bCtx.clearRect(0, 0, W, H);
+      bCtx.fillStyle = tc.bg;
+      bCtx.fillRect(0, 0, W, H);
+
+      const b1 = STAGE4_DATA.bianchi1[shearKey];
+      const padL = 52, padR = 165, padT = 30, padB = 34;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const xOfT = (t) => padL + ((Math.max(-3.5, Math.min(3.5, t)) + 3.5) / 7.0) * pW;
+
+      const maxA = Math.max(3.5, ...b1.a1, ...b1.a2, ...b1.a3);
+      const logMax = Math.log10(Math.min(100.0, maxA));
+      const logMin = -1.3;
+      const yOfA = (av) => padT + (1.0 - (Math.log10(Math.max(0.05, av)) - logMin) / (logMax - logMin)) * pH;
+
+      bCtx.strokeStyle = tc.border;
+      bCtx.strokeRect(padL, padT, pW, pH);
+
+      const axSpecs = [
+        { arr: b1.a1, col: tc.err, lbl: "Axis 1 (a1)" },
+        { arr: b1.a2, col: tc.c1, lbl: "Axis 2 (a2)" },
+        { arr: b1.a3, col: tc.ok, lbl: "Axis 3 (a3)" },
+      ];
+      for (const spec of axSpecs) {
+        bCtx.strokeStyle = spec.col; bCtx.lineWidth = 2.3;
+        bCtx.beginPath();
+        let started = false;
+        for (let i = 0; i < b1.t.length; i++) {
+          if (Math.abs(b1.t[i]) > 3.5) continue;
+          const px = xOfT(b1.t[i]), py = Math.max(padT, Math.min(padT + pH, yOfA(spec.arr[i])));
+          if (!started) { bCtx.moveTo(px, py); started = true; } else bCtx.lineTo(px, py);
+        }
+        bCtx.stroke();
+      }
+      // Bounce time cursor
+      const xCur = xOfT(st.t);
+      bCtx.strokeStyle = tc.primary; bCtx.lineWidth = 1.8;
+      bCtx.beginPath(); bCtx.moveTo(xCur, padT); bCtx.lineTo(xCur, padT + pH); bCtx.stroke();
+
+      // Right-hand live 3D ellipsoid box showing instantaneous shape (a1, a2, a3) at t = st.t!
+      const curA1 = interpArr(b1.t, b1.a1, st.t);
+      const curA2 = interpArr(b1.t, b1.a2, st.t);
+      const curA3 = interpArr(b1.t, b1.a3, st.t);
+      const rx = 14 + Math.min(36, curA1 * 7.0);
+      const ry = 14 + Math.min(36, curA2 * 7.0);
+      const ex = W - 82, ey = padT + pH * 0.44;
+      bCtx.strokeStyle = tc.primary; bCtx.fillStyle = "rgba(217,155,56,0.16)"; bCtx.lineWidth = 2.0;
+      bCtx.beginPath(); bCtx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); bCtx.fill(); bCtx.stroke();
+      bCtx.font = "bold 10.5px sans-serif"; bCtx.fillStyle = tc.fg; bCtx.textAlign = "center";
+      bCtx.fillText("Cosmic Shape @ t", ex, padT + 14);
+      bCtx.font = "10.5px monospace"; bCtx.fillStyle = tc.muted;
+      bCtx.fillText(`a1=${curA1.toFixed(2)} a2=${curA2.toFixed(2)}`, ex, padT + pH - 22);
+      bCtx.fillText(`a3=${curA3.toFixed(2)}`, ex, padT + pH - 8);
+      bCtx.fillText(`rho_b/rho_c=${b1.rho_bounce_rc.toFixed(3)}`, ex, padT + pH + 16);
+
+      bCtx.font = "bold 11.5px sans-serif"; bCtx.textAlign = "left"; bCtx.fillStyle = tc.fg;
+      bCtx.fillText(`Bianchi-I LQC Axes (Sigma=${b1.sigma_init}): Zero Singularity!`, padL, 19);
+      bCtx.font = "10.5px sans-serif";
+      bCtx.fillStyle = tc.err; bCtx.fillText("● Axis 1", padL + 8, padT + 16);
+      bCtx.fillStyle = tc.c1; bCtx.fillText("● Axis 2", padL + 66, padT + 16);
+      bCtx.fillStyle = tc.ok; bCtx.fillText("● Axis 3", padL + 124, padT + 16);
+      bCtx.fillStyle = tc.muted; bCtx.textAlign = "center";
+      bCtx.fillText("Time t / t_Planck (-3.5 -> +3.5)", padL + pW * 0.5, H - 9);
+
+      // Canvas B: Ekpyrotic BKL Shear Battle
+      const kCan = document.getElementById("bklCanvas");
+      const kCtx = kCan.getContext("2d");
+      kCtx.clearRect(0, 0, W, H);
+      kCtx.fillStyle = tc.bg;
+      kCtx.fillRect(0, 0, W, H);
+
+      const padL2 = 54, padR2 = 24, pW2 = W - padL2 - padR2;
+      const xOfN = (nv) => padL2 + (nv / 8.0) * pW2;
+      const yOfOm = (om) => padT + (1.0 - (Math.log10(Math.max(1e-16, om)) + 16.0) / 16.4) * pH;
+
+      kCtx.strokeStyle = tc.border;
+      kCtx.strokeRect(padL2, padT, pW2, pH);
+
+      const ekList = STAGE4_DATA.ekpyrotic_bkl_sweep;
+      const pal = [tc.err, tc.warn, "#eab308", "#84cc16", "#06b6d4", tc.c1, tc.c4];
+      for (let idx = 0; idx < ekList.length; idx++) {
+        const row = ekList[idx];
+        const isSel = idx === ekIdx;
+        kCtx.strokeStyle = pal[idx % pal.length];
+        kCtx.lineWidth = isSel ? 3.5 : 1.4;
+        kCtx.globalAlpha = isSel ? 1.0 : 0.45;
+        kCtx.beginPath();
+        for (let i = 0; i < row.N.length; i++) {
+          const px = xOfN(row.N[i]);
+          const py = Math.max(padT, Math.min(padT + pH, yOfOm(row.om_sig[i])));
+          if (i === 0) kCtx.moveTo(px, py); else kCtx.lineTo(px, py);
+        }
+        kCtx.stroke();
+      }
+      kCtx.globalAlpha = 1.0;
+
+      const selEk = ekList[ekIdx];
+      kCtx.font = "bold 11.5px sans-serif"; kCtx.textAlign = "left"; kCtx.fillStyle = tc.fg;
+      kCtx.fillText("Ekpyrotic BKL Shear Battle: Only c_ek > sqrt(6) (w > 1) Crushes Shear!", padL2, 19);
+      kCtx.font = "11px monospace";
+      kCtx.fillStyle = selEk.beats_bkl ? tc.ok : tc.err;
+      kCtx.fillText(
+        `Selected: ${selEk.c_ek > 0 ? "c_ek=" + selEk.c_ek.toFixed(2) : "Fluid"} (w=${selEk.w_attractor.toFixed(2)}) -> Om_sig: 0.40 -> ${selEk.om_sig_end.toExponential(2)}`,
+        padL2 + 10, padT + pH - 12
+      );
+      kCtx.fillStyle = tc.muted; kCtx.font = "10.5px monospace";
+      kCtx.fillText("10⁰", 16, padT + 10);
+      kCtx.fillText("10⁻⁸", 14, padT + pH * 0.5);
+      kCtx.fillText("10⁻¹⁶", 10, padT + pH - 2);
+      kCtx.textAlign = "center"; kCtx.font = "10.5px sans-serif";
+      kCtx.fillText("Contracting E-Folds N_con = -ln(a/a_0)", padL2 + pW2 * 0.5, H - 9);
+
+      const dirTxt = b1.dir_bounces.map((v, i) => `Axis ${i+1}: ${v === null ? "Kasner-monotonic" : v.toFixed(2) + " t_P"}`).join(" | ");
+      document.getElementById("shearInsight").innerHTML =
+        `<strong>Bianchi-I LQC (&Sigma;_init = ${b1.sigma_init}):</strong> ${dirTxt}. Pre-bounce Kasner <code>[${b1.p_pre.join(", ")}]</code> flips across <em>t</em>=0 into <code>[${b1.p_post.join(", ")}]</code> while keeping curvature finite! Meanwhile in Ekpyrotic collapse, <code>${selEk.beats_bkl ? "w=" + selEk.w_attractor.toFixed(1) + " > 1 crushes shear to " + selEk.om_sig_end.toExponential(1) : "w=" + selEk.w_attractor.toFixed(2) + " <= 1 fails to erase shear (" + selEk.om_sig_end.toFixed(2) + ")"}</code>.`;
+    }
+
+    // =========================================================================
+    // Lab 3: Mukhanov-Sasaki Bounce Ripples + Real CMB / Red-Team Audit
+    // =========================================================================
+    function drawCMBLabs() {
+      const tc = themeColors();
+      const mCan = document.getElementById("msCanvas");
+      const mCtx = mCan.getContext("2d");
+      const W = mCan.width, H = mCan.height;
+      mCtx.clearRect(0, 0, W, H);
+      mCtx.fillStyle = tc.bg;
+      mCtx.fillRect(0, 0, W, H);
+
+      const pert = STAGE4_DATA.perturbations;
+      const padL = 52, padR = 20, padT = 30, padB = 34;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const lkMin = Math.log10(0.08), lkMax = Math.log10(12.0);
+      const xOfK = (k) => padL + ((Math.log10(k) - lkMin) / (lkMax - lkMin)) * pW;
+      const yOfP = (p) => padT + (1.0 - (Math.log10(Math.max(0.05, Math.min(25.0, p))) - Math.log10(0.05)) / (Math.log10(25.0) - Math.log10(0.05))) * pH;
+
+      mCtx.strokeStyle = tc.border;
+      mCtx.strokeRect(padL, padT, pW, pH);
+      // Standard BD = 1.0 line
+      mCtx.strokeStyle = tc.muted; mCtx.setLineDash([4, 3]); mCtx.lineWidth = 1.3;
+      mCtx.beginPath(); mCtx.moveTo(padL, yOfP(1.0)); mCtx.lineTo(padL + pW, yOfP(1.0)); mCtx.stroke();
+      // Bounce wall k = k_B
+      mCtx.strokeStyle = tc.warn;
+      mCtx.beginPath(); mCtx.moveTo(xOfK(1.0), padT); mCtx.lineTo(xOfK(1.0), padT + pH); mCtx.stroke();
+      mCtx.setLineDash([]);
+
+      // Envelope shading
+      mCtx.fillStyle = "rgba(96,165,250,0.18)";
+      mCtx.beginPath();
+      for (let i = 0; i < pert.k_over_kB.length; i++) {
+        const px = xOfK(pert.k_over_kB[i]), py = yOfP(pert.P_max[i]);
+        if (i === 0) mCtx.moveTo(px, py); else mCtx.lineTo(px, py);
+      }
+      for (let i = pert.k_over_kB.length - 1; i >= 0; i--) {
+        mCtx.lineTo(xOfK(pert.k_over_kB[i]), yOfP(pert.P_min[i]));
+      }
+      mCtx.closePath(); mCtx.fill();
+
+      // Avg & coherent curves
+      mCtx.strokeStyle = tc.c1; mCtx.lineWidth = 2.5;
+      mCtx.beginPath();
+      for (let i = 0; i < pert.k_over_kB.length; i++) {
+        const px = xOfK(pert.k_over_kB[i]), py = yOfP(pert.P_avg[i]);
+        if (i === 0) mCtx.moveTo(px, py); else mCtx.lineTo(px, py);
+      }
+      mCtx.stroke();
+
+      mCtx.strokeStyle = tc.ok; mCtx.lineWidth = 1.6;
+      mCtx.beginPath();
+      for (let i = 0; i < pert.k_over_kB.length; i++) {
+        const px = xOfK(pert.k_over_kB[i]), py = yOfP(pert.P_coh[i]);
+        if (i === 0) mCtx.moveTo(px, py); else mCtx.lineTo(px, py);
+      }
+      mCtx.stroke();
+
+      // Live k_CMB(ell = 15) marker projected from user's N_inf slider!
+      // At N_inf = 69.0 -> ell_LQC = 7.50, so k_ell15 / k_B = 15 / ell_LQC(N_inf)!
+      const ellLqc = 7.5035 * Math.exp(-(nInfUser - 69.0));
+      const kCmbAtEll15 = 15.0 / Math.max(1e-4, ellLqc);
+      if (kCmbAtEll15 >= 0.08 && kCmbAtEll15 <= 12.0) {
+        const xEll = xOfK(kCmbAtEll15);
+        mCtx.strokeStyle = tc.primary; mCtx.lineWidth = 2.2;
+        mCtx.beginPath(); mCtx.moveTo(xEll, padT); mCtx.lineTo(xEll, padT + pH); mCtx.stroke();
+        mCtx.fillStyle = tc.primary; mCtx.font = "bold 10.5px sans-serif";
+        mCtx.textAlign = xEll > padL + pW * 0.65 ? "right" : "left";
+        mCtx.fillText(`Planck ell=15 (N_inf=${nInfUser.toFixed(1)})`, xEll + (xEll > padL + pW * 0.65 ? -5 : 5), padT + 16);
+      }
+
+      mCtx.font = "bold 11.5px sans-serif"; mCtx.textAlign = "left"; mCtx.fillStyle = tc.fg;
+      mCtx.fillText("Exact Mukhanov-Sasaki Bounce Spectrum P(k) / P_BD(k)", padL, 19);
+      mCtx.font = "10.5px monospace"; mCtx.fillStyle = tc.muted;
+      mCtx.fillText("10x", 16, yOfP(10) + 4);
+      mCtx.fillText("1x", 22, yOfP(1) + 4);
+      mCtx.fillText("0.1x", 14, yOfP(0.1) + 4);
+      mCtx.textAlign = "center";
+      mCtx.fillText("k = k_B (Bounce Wall)", xOfK(1.0), H - 10);
+
+      // Right Canvas: Red-Team / Starobinsky Bonga-Gupt / Tolman / Gamma
+      const rCan = document.getElementById("redteamCanvas");
+      const rCtx = rCan.getContext("2d");
+      rCtx.clearRect(0, 0, W, H);
+      rCtx.fillStyle = tc.bg;
+      rCtx.fillRect(0, 0, W, H);
+
+      rCtx.strokeStyle = tc.border;
+      rCtx.strokeRect(padL, padT, pW, pH);
+
+      if (rtTab === "staro") {
+        const sp = STAGE4_DATA.cmb_bridge.staro_pos;
+        const sn = STAGE4_DATA.cmb_bridge.staro_neg;
+        const xOfPhi = (ph) => padL + ((ph + 9.0) / 28.0) * pW;
+        const yOfN = (nv) => padT + (1.0 - (Math.log10(Math.max(0.4, nv)) - Math.log10(0.4)) / (Math.log10(6e5) - Math.log10(0.4))) * pH;
+
+        rCtx.strokeStyle = tc.ok; rCtx.setLineDash([5, 4]); rCtx.lineWidth = 1.8;
+        rCtx.beginPath(); rCtx.moveTo(padL, yOfN(63.85)); rCtx.lineTo(padL + pW, yOfN(63.85)); rCtx.stroke();
+        rCtx.setLineDash([]);
+
+        rCtx.strokeStyle = tc.c1; rCtx.lineWidth = 2.4;
+        rCtx.beginPath();
+        sp.forEach((r, i) => {
+          const px = xOfPhi(r.phi_B), py = yOfN(r.N_inf);
+          if (i === 0) rCtx.moveTo(px, py); else rCtx.lineTo(px, py);
+        });
+        rCtx.stroke();
+
+        rCtx.strokeStyle = tc.err; rCtx.lineWidth = 2.2; rCtx.setLineDash([5, 3]);
+        rCtx.beginPath();
+        sn.forEach((r, i) => {
+          const px = xOfPhi(r.phi_B), py = yOfN(r.N_inf);
+          if (i === 0) rCtx.moveTo(px, py); else rCtx.lineTo(px, py);
+        });
+        rCtx.stroke();
+        rCtx.setLineDash([]);
+
+        rCtx.font = "bold 11.5px sans-serif"; rCtx.textAlign = "left"; rCtx.fillStyle = tc.fg;
+        rCtx.fillText("LQC + Starobinsky R^2: Solving Hawking's N -> 0 Paradox!", padL, 19);
+        rCtx.font = "10.5px sans-serif";
+        rCtx.fillStyle = tc.c1; rCtx.fillText("● +vel Bounce (phi_B >= -4 -> N=137..364k PASS!)", padL + 8, padT + 18);
+        rCtx.fillStyle = tc.err; rCtx.fillText("-- -vel Bounce (Bonga-Gupt valley trap until phi_B>=16)", padL + 8, padT + 34);
+        rCtx.fillStyle = tc.ok; rCtx.fillText("DESI2 Flatness N >= 63.85", padL + 8, yOfN(63.85) - 6);
+        rCtx.fillStyle = tc.muted; rCtx.textAlign = "center";
+        rCtx.fillText("Inflaton Position at Bounce  phi_B / M_Pl (-8 -> +18)", padL + pW * 0.5, H - 10);
+      } else if (rtTab === "tolman") {
+        const tm = STAGE4_DATA.red_team.tolman_pbh;
+        const bars = [
+          { lbl: "46.2 Gly Sky\n@ Bounce", val: tm.R_obs_at_rad_bounce_m, col: tc.c1, txt: `${(tm.R_obs_at_rad_bounce_m*1e6).toFixed(1)} um` },
+          { lbl: "1 M_sun BH", val: tm.Rs_3Msun_BH_m / 3, col: tc.warn, txt: `${(tm.Rs_3Msun_BH_m/3e3).toFixed(1)} km` },
+          { lbl: "3 M_sun BH", val: tm.Rs_3Msun_BH_m, col: tc.err, txt: `${(tm.Rs_3Msun_BH_m/1e3).toFixed(1)} km` },
+          { lbl: "100 M_sun BBH", val: tm.Rs_3Msun_BH_m * (100 / 3), col: tc.c4, txt: `${(tm.Rs_3Msun_BH_m*100/3e3).toFixed(0)} km` },
+        ];
+        const yOfM = (v) => padT + (1.0 - (Math.log10(v) + 7.0) / 14.0) * pH;
+        const bw = pW / 6;
+        bars.forEach((b, i) => {
+          const bx = padL + (i + 0.8) * (pW / 4.2);
+          const by = yOfM(b.val);
+          rCtx.fillStyle = b.col;
+          rCtx.fillRect(bx, by, bw, padT + pH - by);
+          rCtx.font = "bold 10.5px monospace"; rCtx.textAlign = "center"; rCtx.fillStyle = tc.fg;
+          rCtx.fillText(b.txt, bx + bw * 0.5, by - 5);
+          rCtx.font = "10px sans-serif"; rCtx.fillStyle = tc.muted;
+          rCtx.fillText(b.lbl.split("\n")[0], bx + bw * 0.5, H - 12);
+        });
+        rCtx.font = "bold 11.5px sans-serif"; rCtx.textAlign = "left"; rCtx.fillStyle = tc.fg;
+        rCtx.fillText("Red-Team D3: Pre-Bounce Black Hole Overlap Guillotine", padL, 19);
+      } else {
+        const gs = STAGE4_DATA.red_team.gamma_sweep;
+        const xOfG = (g) => padL + ((g - 0.10) / 0.28) * pW;
+        const yOfRc = (r) => padT + (1.0 - (Math.log10(r) + 1.0) / 1.7) * pH;
+        rCtx.strokeStyle = tc.c1; rCtx.lineWidth = 2.6;
+        rCtx.beginPath();
+        for (let k = 0; k <= 40; k++) {
+          const g = 0.12 + (k / 40) * 0.23;
+          const rc = Math.sqrt(3) / (32 * Math.PI * Math.PI * g * g * g);
+          const px = xOfG(g), py = yOfRc(rc);
+          if (k === 0) rCtx.moveTo(px, py); else rCtx.lineTo(px, py);
+        }
+        rCtx.stroke();
+        gs.forEach((pt) => {
+          rCtx.fillStyle = Math.abs(pt.gamma_bi - 0.2375) < 0.01 ? tc.ok : tc.primary;
+          rCtx.beginPath(); rCtx.arc(xOfG(pt.gamma_bi), yOfRc(pt.rho_crit_planck), 5.5, 0, Math.PI * 2); rCtx.fill();
+        });
+        rCtx.font = "bold 11.5px sans-serif"; rCtx.textAlign = "left"; rCtx.fillStyle = tc.fg;
+        rCtx.fillText("Red-Team D1: Barbero-Immirzi gamma Shifts rho_crit 24.8x", padL, 19);
+        rCtx.fillStyle = tc.muted; rCtx.textAlign = "center"; rCtx.font = "10.5px sans-serif";
+        rCtx.fillText("LQG Barbero-Immirzi Parameter gamma (0.12 -> 0.35)", padL + pW * 0.5, H - 10);
+      }
+
+      const inWin = ellLqc >= 1.5 && ellLqc <= 40.0;
+      document.getElementById("cmbInsight").innerHTML =
+        `<strong>Real Telescope Bridge:</strong> At <em>N</em><sub>inf</sub> = <code>${nInfUser.toFixed(2)}</code>, the LQC bounce scale sits at <strong>&ell;<sub>LQC</sub> &approx; ${ellLqc < 1 ? ellLqc.toFixed(2) : ellLqc.toFixed(1)}</strong> ${inWin ? "<span style='color:var(--success);font-weight:600;'>(Inside Planck&rsquo;s real low-&ell; anomaly window!)</span>" : (ellLqc > 40 ? "<span style='color:var(--error);font-weight:600;'>(Too large &ell;: already disfavored by Planck acoustic peaks!)</span>" : "(Diluted past cosmic horizon — matches smooth LCDM!)")}. Meanwhile single-field Ekpyrotic predicts blue tilt <code>n_s = ${pert.ek_ns}</code> (&gt;700&sigma; off real <code>SPA+BK18+DESI2 n_s = 0.9728</code>) unless rescued by a 2nd entropic field.`;
+    }
+
+    function updateNarrator(st) {
+      const nEl = document.getElementById("narratorText");
+      const aEl = document.getElementById("alertStrip");
+      const badge = document.getElementById("statusBadge");
+      const tc = themeColors();
+      aEl.className = "hidden";
+
+      if (st.isGR) {
+        nEl.innerHTML = st.crash
+          ? `<strong>SINGULARITY CRASH (Stage 2 Wall!):</strong> Without quantum geometry, gravity pulls inward all the way to <em>a</em> = 0 and infinite curvature. Switch back to <strong>Loop Quantum Cosmology</strong> or <strong>Ekpyrotic</strong> to watch the universe rebound!`
+          : `<strong>Classical Collapse / Expansion (No Bounce):</strong> In pure General Relativity, gravity never turns repulsive at high density—trajectories smash directly into a razor point at <em>t</em> = 0.`;
+        aEl.className = "text-xs font-medium px-3 py-2 rounded-lg border bg-[var(--background)] border-[var(--error)] text-[var(--error)]";
+        aEl.textContent = "CLASSICAL GR CRASH: Infinite curvature at t = 0! Select LQC or Ekpyrotic to bounce cleanly.";
+        badge.textContent = st.crash ? "SINGULARITY (INF!)" : "CLASSICAL GR"; badge.style.color = tc.err;
+        return;
+      }
+
+      if (modelKey === "ekpyrotic") {
+        nEl.innerHTML = Math.abs(st.t) < 0.8
+          ? `<strong>Ekpyrotic Ghost-Condensate Bounce Core (c = 6, w = +11):</strong> After contracting ultra-slowly for eons (crushing anisotropic shear by 10<sup>&minus;100</sup> so BKL chaos never starts!), a brief NEC-violating bounce reverses contraction into hot radiation expansion at finite curvature <em>K</em> = 0.84 &ell;<sub>P</sub>⁻⁴.`
+          : (st.t < 0
+            ? `<strong>Ekpyrotic Ultra-Slow Contraction (<em>t</em> &lt; 0, <em>w</em> = +11):</strong> Notice how flat the blue bottom funnel looks! Space barely shrinks (<em>a</em> &propto; (&minus;<em>t</em>)<sup>1/18</sup>) while negative potential energy makes pressure huge, wiping out cosmic lumpiness without inflation.`
+            : `<strong>Post-Ekpyrotic Radiation Big Bang (<em>t</em> &gt; 0):</strong> The brane/scalar bounce reheats into ordinary hot radiation expansion (<em>a</em> &propto; <em>t</em><sup>1/2</sup>)—passing BK18 (<em>r</em> &approx; 0), though needing a 2nd entropic field to match Planck&rsquo;s <em>n</em><sub>s</sub> = 0.973!`);
+        badge.textContent = Math.abs(st.t) < 0.8 ? "EKPYROTIC BOUNCE" : (st.t < 0 ? "ULTRA-SLOW COLLAPSE" : "HOT BIG BANG");
+        badge.style.color = Math.abs(st.t) < 0.8 ? tc.primary : (st.t < 0 ? tc.c1 : tc.ok);
+        return;
+      }
+
+      const isRep = st.add > 0;
+      const isSI = st.Hdot > 0;
+      if (Math.abs(st.t) < 0.04) {
+        nEl.innerHTML = `<strong>AT THE QUANTUM BOUNCE THROAT (<em>t</em> = 0.00, <em>H</em> = 0.000):</strong> Because Loop Quantum Gravity breaks space into discrete area tiles (&Delta; = 5.17 &ell;<sub>P</sub>&sup2;), gravity flips fiercely <strong>repulsive</strong> the instant energy density hits <strong>&rho;<sub>crit</sub> = 0.409 &rho;<sub>Pl</sub></strong>! Contraction halts at finite radius <em>a</em><sub>B</sub> &gt; 0 and finite tidal curvature <em>K</em> = ${fmtNum(st.K)} &ell;<sub>P</sub>⁻⁴, launching our Big Bang!`;
+        badge.textContent = "QUANTUM BOUNCE CORE"; badge.style.color = tc.primary;
+      } else if (isSI) {
+        nEl.innerHTML = `<strong>Inside Super-Inflation (<em>&rho;</em> &gt; 0.50 &rho;<sub>crit</sub>):</strong> Right around the bounce, <em>H&#x27;(t)</em> &gt; 0! Quantum geometry pushes the universe outward harder than Einstein&rsquo;s gravity can pull inward—reversing Hubble speed from negative collapse to positive expansion in ~0.36 Planck ticks!`;
+        badge.textContent = "SUPER-INFLATION (H' > 0)"; badge.style.color = tc.ok;
+      } else if (isRep) {
+        nEl.innerHTML = `<strong>Repulsive Anti-Gravity Brakes Turn On (<em>&rho;</em> &gt; ${modelKey === "lqc_rad" ? "0.33" : "0.40"} &rho;<sub>crit</sub>):</strong> Look at the quantum correction term <code>(1 &minus; &rho;/&rho;_crit)</code>! Gravity has officially switched from an inward crusher to an outward trampoline (<em>a&#x27;&#x27;</em> &gt; 0), slowing collapse right before the bounce!`;
+        badge.textContent = "GRAVITY REPELS (a'' > 0)"; badge.style.color = tc.warn;
+      } else if (st.t < 0) {
+        nEl.innerHTML = `<strong>Contracting Previous Universe (<em>t</em> &lt; 0):</strong> Long before <em>t</em> = 0, an earlier cosmos was collapsing under normal attractive gravity (<em>H</em> &lt; 0, &rho; &ll; &rho;<sub>crit</sub>). As density climbs toward 0.40 &rho;<sub>crit</sub>, quantum spacetime discreteness prepares to fire the bounce!`;
+        badge.textContent = "COLLAPSING PAST"; badge.style.color = tc.c1;
+      } else {
+        nEl.innerHTML = `<strong>Expanding Post-Bounce Big Bang (<em>t</em> &gt; 0):</strong> Safely past the bounce core! Density drops rapidly below &rho;<sub>crit</sub>, the quantum correction <code>&rho;/&rho;_crit</code> vanishes, and ordinary Einstein Friedmann expansion takes over—flowing straight into Starobinsky inflation (<em>N</em> &ge; 63.85 e-folds)!`;
+        badge.textContent = "EXPANDING BIG BANG"; badge.style.color = tc.ok;
+      }
+    }
+
+    function updateAll() {
+      const st = getState();
+      document.getElementById("sliderLabel").textContent = st.isGR && st.crash
+        ? `t = ${st.t.toFixed(2)} t_Planck — SINGULARITY CRASH!`
+        : `t = ${st.t >= 0 ? "+" : ""}${st.t.toFixed(2)} t_Planck  (${st.t < -0.02 ? "Collapsing Past" : (st.t > 0.02 ? "Expanding Future" : "Bounce Core")})`;
+
+      document.getElementById("statA").textContent = st.crash ? "0.000 (CRASH)" : st.a.toFixed(3);
+      document.getElementById("statASub").textContent = st.isGR ? "GR hits zero!" : "Minimum a_B = 1.000";
+      document.getElementById("statRho").textContent = st.crash ? "INF!" : `${st.rhoRc.toFixed(3)} ρ_c`;
+      const rhoPl = st.rhoRc * STAGE4_DATA.constants.rho_crit_planck;
+      document.getElementById("statRhoSub").textContent = st.crash ? "Unbounded blow-up" : `${rhoPl.toFixed(3)} ρ_Pl`;
+
+      const gravState = st.isGR ? "ATTRACTING!" : (st.Hdot > 0 ? "SUPER-INFLATION" : (st.add > 0 ? "REPULSIVE (a''>0)" : "Attractive GR"));
+      document.getElementById("statGrav").textContent = gravState;
+      document.getElementById("statGravSub").textContent = st.isGR ? "SEC focuses inward" : (st.add > 0 ? "Quantum bounce active!" : "Normal Friedmann");
+
+      document.getElementById("statH").textContent = st.crash ? "±INF!" : `${st.H >= 0 ? "+" : ""}${st.H.toFixed(3)} / t_P`;
+      document.getElementById("statHSub").textContent = Math.abs(st.H) < 0.03 && !st.isGR ? "Turnaround (H = 0)" : (st.H < 0 ? "Shrinking cosmos" : "Expanding cosmos");
+
+      document.getElementById("statK").textContent = st.crash ? "INF (Rips!)" : `${fmtNum(st.K)} l_P⁻⁴`;
+      document.getElementById("statKSub").textContent = st.isGR ? "Stage 2 Singularity!" : `Max K = ${fmtNum(st.d.K_max_lp4)} finite`;
+
+      if (modelKey === "ekpyrotic") {
+        document.getElementById("statCMB").textContent = "r~0 | 2-Field n_s";
+        document.getElementById("statCMBSub").textContent = "1-field n_s=3.11 fails!";
+      } else if (modelKey === "classical_gr") {
+        document.getElementById("statCMB").textContent = "Broken @ t = 0";
+        document.getElementById("statCMBSub").textContent = "Needs Quantum Bounce";
+      } else {
+        document.getElementById("statCMB").textContent = "N >= 63.85 PASS";
+        document.getElementById("statCMBSub").textContent = "LQC+R^2 r=0.0036";
+      }
+
+      updateNarrator(st);
+      drawHourglass(st);
+      drawPhaseAndK(st);
+      drawShearLabs(st);
+      drawCMBLabs();
+    }
+
+    document.getElementById("timeSlider").addEventListener("input", (e) => {
+      if (playing) togglePlay();
+      tCur = parseFloat(e.target.value);
+      updateAll();
+    });
+    document.getElementById("modelSelect").addEventListener("change", (e) => {
+      modelKey = e.target.value;
+      updateAll();
+    });
+    document.getElementById("toggleGhostGR").addEventListener("change", (e) => {
+      ghostGR = e.target.checked;
+      updateAll();
+    });
+    document.getElementById("shearSelect").addEventListener("change", (e) => {
+      shearKey = e.target.value;
+      updateAll();
+    });
+    document.getElementById("ekSteepSelect").addEventListener("change", (e) => {
+      ekIdx = parseInt(e.target.value, 10);
+      updateAll();
+    });
+    document.getElementById("ninfSlider").addEventListener("input", (e) => {
+      nInfUser = parseFloat(e.target.value);
+      const ell = 7.5035 * Math.exp(-(nInfUser - 69.0));
+      document.getElementById("ninfVal").textContent = `${nInfUser.toFixed(2)} (ℓ_LQC ~ ${ell < 1 ? ell.toFixed(2) : ell.toFixed(1)})`;
+      updateAll();
+    });
+    document.querySelectorAll(".jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (playing) togglePlay();
+        tCur = parseFloat(btn.dataset.t);
+        document.getElementById("timeSlider").value = tCur;
+        updateAll();
+      });
+    });
+    document.getElementById("btnJumpBounce").addEventListener("click", () => {
+      if (playing) togglePlay();
+      tCur = 0.0;
+      document.getElementById("timeSlider").value = 0.0;
+      updateAll();
+    });
+    document.querySelectorAll(".rt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rtTab = btn.dataset.rt;
+        document.querySelectorAll(".rt-btn").forEach((b) => b.classList.toggle("pill-active", b === btn));
+        updateAll();
+      });
+    });
+
+    const hCan = document.getElementById("hourglassCanvas");
+    hCan.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      yaw += (e.clientX - lastX) * 0.01;
+      pitch = Math.max(-0.5, Math.min(1.1, pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+      updateAll();
+    });
+    document.getElementById("btnResetTilt").addEventListener("click", () => { yaw = 0.42; pitch = 0.32; updateAll(); });
+
+    function togglePlay() {
+      playing = !playing;
+      const btn = document.getElementById("btnPlay");
+      btn.innerHTML = playing ? "&#10074;&#10074; Pause" : "&#9654; Collapse &rarr; Bounce &rarr; Expand";
+      if (playing) {
+        if (tCur >= 3.45) tCur = -3.5;
+        const step = () => {
+          if (!playing) return;
+          tCur = Math.min(3.5, tCur + 0.035);
+          document.getElementById("timeSlider").value = tCur.toFixed(2);
+          updateAll();
+          if (tCur >= 3.5) { togglePlay(); return; }
+          animId = requestAnimationFrame(step);
+        };
+        animId = requestAnimationFrame(step);
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+      }
+    }
+    document.getElementById("btnPlay").addEventListener("click", togglePlay);
+
+    document.getElementById("btnThemeStandalone")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : "light");
+      updateAll();
+    });
+    window.addEventListener("themechange", updateAll);
+    updateAll();
+  </script>
+</body>
+</html>

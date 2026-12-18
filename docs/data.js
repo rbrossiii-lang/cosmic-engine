@@ -1039,56 +1039,88 @@ export const GLOSSARY = [
     tag: 'Stage 3',
     analogy: 'Choosing the wrong boundary condition at birth flips quantum ripples from calm ocean waves into an exploding storm.',
     detail: 'Our DOP853 test shows naive Dirichlet contours pick FLT saddle N_++ with runaway perturbation weights (+1.00..+11.93 at ell=2..16), whereas Hawking\'s smooth South Pole picks N_+- and locks in stable Bunch-Davies waves (-1.00..-11.93).'
+  },
+  {
+    term: 'Loop Quantum Cosmology (LQC) Bounce',
+    tag: 'Stage 4',
+    analogy: 'Space is woven out of tiny indivisible quantum tiles — squeeze it to max tile density (0.409 rho_Planck) and gravity flips into a trampoline.',
+    detail: 'Modified Friedmann H^2 = (8*pi*G/3)*rho*(1 - rho/rho_crit) turns gravity repulsive above 0.40 rho_crit and triggers super-inflation above 0.50 rho_crit, rebounding at finite curvature K = 1,269 l_P^-4 (1.86e142 m^-4, 2.9e-7 4D Riemann err) instead of crashing to infinity.'
+  },
+  {
+    term: 'Barbero–Immirzi Area Gap',
+    tag: 'Stage 4',
+    analogy: 'The smallest non-zero pixel size of curved spacetime area in Loop Quantum Gravity, setting the exact ceiling where collapse bounces.',
+    detail: 'With black-hole entropy calibration gamma_BI = 0.23753, the area gap is 5.17 l_P^2 and rho_crit = 0.4092 rho_Planck. Red-Team D1 shows sweeping gamma in [0.12, 0.35] shifts rho_crit by 24.8x while preserving c_s^2 = +1 (no phantom ghost).'
+  },
+  {
+    term: 'Bianchi-I Quantum Kasner Shift',
+    tag: 'Stage 4',
+    analogy: 'When a lumpy collapsing universe bounces, its three axes rebound at different moments and swap stretch directions without ripping apart.',
+    detail: 'Exact Ashtekar-Wilson-Ewing 3-axis Bianchi-I LQC ODEs (H_constr <= 7.4e-11) show even 50x shear domination bounces with finite Weyl^2 (146.7 l_P^-4), cutting peak matter density 56.8x (1.000 -> 0.0176 rho_crit) while reversing volume cleanly.'
+  },
+  {
+    term: 'Ekpyrotic BKL Erasure & Tolman BH Trap',
+    tag: 'Stage 4',
+    analogy: 'Squeezing slowly with ultra-stiff negative energy irons out cosmic lumpiness by 10^-100 — otherwise old black holes would swallow the bounce.',
+    detail: 'Ekpyrotic super-stiff contraction (w = 11 for c_ek = 6) crushes shear by 1.7e-100 (whereas radiation/dust collapse into 1.000 BKL chaos). Without pre-bounce smoothing, our 46.2 Gly sky shrinks to 8.08 um at rho_crit — 1.1e9x smaller than a 3 M_sun black hole!'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 11 (Stage 3 Complete — Hawking\'s "No-Boundary"): Smooth S⁴ South Pole (2.54e-6 Riemann), WDW Tunneling, Real SPA+BK18+DESI2 Instantons & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage3_no_boundary.html)!',
+  headline: 'Cycle 12 (Stage 4 Complete — Theory B: The Quantum Bounce): LQC Trampoline (0.409 ρ_Pl, 2.9e-7 Riemann), Bianchi-I & Ekpyrotic BKL Erasure, Real Planck/BK18/DESI2 Ripples & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage4_quantum_bounce.html)!',
   metrics: [
-    { label: 'South-Pole 4D Cap (K)', value: '1.00 × K_S4', sub: 'K = 24 H^4 down to tau=0 (2.54e-6 err); 1% cone pinch (0.99) spikes 94.3x (1.76Mx at 0.50)!' },
-    { label: 'WDW Birth Odds (HH vs Tun)', value: '10^+10.8 vs 10^-13.5', sub: 'Exact DOP853 at sigma=14 (WKB err 3.8e-16): HH exp(+S_dS) favors calm low-V plateaus' },
-    { label: 'Real CMB + DESI2 Gate', value: 'S_dS = 2.12 × 10¹²', sub: 'Starobinsky R^2 (r=0.0036) & SYM0 Arctan2 pass BK18; requires N >= 63.85 for DESI2 flatness' },
-    { label: '2017 Picard–Lefschetz War', value: '+11.93 vs -11.93', sub: 'FLT Dirichlet N_++ gives runaway waves; HH regular N_+- locks Bunch-Davies (Cauchy 1.47e-13)' }
+    { label: 'LQC Bounce Peak (K)', value: '1,269 l_P⁻⁴', sub: 'rho_crit = 0.409 rho_Pl (t_B = 9.7e-45 s); 4D Riemann err 2.92e-7 — zero singularity!' },
+    { label: 'Shear & BKL Battle', value: '50× Survives / 10⁻¹⁰⁰', sub: 'Bianchi-I LQC bounces at Sigma=50 (Weyl^2=147); Ekpyrotic c=6 (w=11) crushes shear 1.7e-100!' },
+    { label: 'Real CMB Bounce Scale', value: 'ℓ_LQC = 7.5 – 33.6', sub: 'LQC+Starobinsky (N=67.5-69) hits Planck low-ell window; 1-field Ekpyrotic n_s=3.11 fails!' },
+    { label: 'Red-Team Tolman BH Trap', value: '8.08 μm vs 8.86 km', sub: 'Without pre-bounce smoothing, one 3 M_sun BH swallows our bounce sky 1.10e9x over!' }
   ],
   plots: [
     {
-      title: 'Stage 3: Sharp Big Bang Cone vs. Hawking\'s Smooth "South Pole" S⁴ Cap & 4D Riemann Audit',
+      title: 'Stage 4: LQC Modified-Friedmann Bounce (t < 0 -> 0 -> t > 0) & 4D Riemann Curvature Audit',
+      cycle: 'Cycle 12 · exp13',
+      caption: 'Scale factor hourglass throat, repulsive flip (a\'\' > 0 at 0.40 rho_c) & super-inflation (H\' > 0 at 0.50 rho_c), and 4D Riemann verification confirming finite K_max = 1,269 l_P^-4 vs GR singularity.',
+      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig1_lqc_bounce_and_4d_riemann.png`
+    },
+    {
+      title: 'Stage 4: 3-Axis Anisotropic Bianchi-I LQC Bounce & Ekpyrotic BKL Shear Battle',
+      cycle: 'Cycle 12 · exp13',
+      caption: 'Asynchronous 3-axis bounces at Sigma=0.25, quantum Kasner direction flips at Sigma=5.0 (finite Weyl^2=146.7), and Ekpyrotic w > 1 (c > sqrt(6)) crushing shear to 10^-100 vs radiation/matter BKL collapse.',
+      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig2_bianchi1_shear_and_ekpyrotic_bkl.png`
+    },
+    {
+      title: 'Stage 4: Exact Mukhanov–Sasaki Bounce Modes & Real SPA+BK18+DESI2 Confrontation',
+      cycle: 'Cycle 12 · exp13',
+      caption: 'Exact MS bounce spectrum (Wronskian 5.7e-10), Bonga-Gupt LQC+Starobinsky e-folds solving Stage 3\'s N->0 paradox, and ell_LQC = 7.5..33.6 landing inside Planck\'s low-ell window.',
+      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig3_perturbations_and_real_cmb_bridge.png`
+    },
+    {
+      title: 'Stage 4 Red-Team: Barbero–Immirzi Sensitivity, Shear Suppression & Tolman BH Guillotine',
+      cycle: 'Cycle 12 · exp13',
+      caption: '24.8x shift in rho_crit across gamma_BI in [0.12, 0.35], 56.8x peak density suppression under Sigma=50 shear, and 1.10e9x BH size overlap if matter/BHs pre-exist the bounce.',
+      src: `${REPO_RAW}/results/exp13_quantum_bounce/fig4_redteam_gamma_shear_and_tolman.png`
+    },
+    {
+      title: 'Stage 3 Archive: Sharp Big Bang Cone vs. Hawking\'s Smooth "South Pole" S⁴ Cap',
       cycle: 'Cycle 11 · exp12',
-      caption: '2D embedding cross-section showing imaginary-time rounding, 90° Wick turnaround at the equator (H a = 1), and brute-force 4D Riemann audit proving alpha = 1.000 uniquely cancels the 1/tau^4 pole.',
+      caption: '2D embedding cross-section showing imaginary-time rounding, 90° Wick turnaround at the equator (H a = 1), and 4D Riemann audit proving alpha = 1.000 uniquely cancels the 1/tau^4 pole.',
       src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig1_south_pole_geometry_and_riemann.png`
     },
     {
-      title: 'Stage 3: Wheeler–DeWitt Quantum Tunneling Across 0 < H*a < 1 (Hartle–Hawking vs. Vilenkin)',
+      title: 'Stage 3 Archive: Red-Team Picard–Lefschetz Ripple War & N -> 0 Paradox',
       cycle: 'Cycle 11 · exp12',
-      caption: 'Exact DOP853 solutions of the minisuperspace Wheeler-DeWitt ODE across sigma = 4..14 showing opposite signs: Hartle-Hawking grows (+S_dS/2) while Vilenkin outgoing waves decay (-S_dS/2).',
-      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig2_wheeler_dewitt_hh_vs_vilenkin.png`
-    },
-    {
-      title: 'Stage 3: Complex Hartle–Hawking–Hertog Instantons & Real SPA+BK18+DESI2 Confrontation',
-      cycle: 'Cycle 11 · exp12',
-      caption: 'Complex fuzz Im(b)/|b| decaying to 10^-16 into classical reality, real CMB A_s + BK18 setting S_dS = 2.12e12 on Starobinsky R^2, and exp10 DESI2 curvature bound requiring N >= 63.85 e-folds.',
-      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig3_complex_instantons_and_real_cmb.png`
-    },
-    {
-      title: 'Stage 3 Red-Team: Picard–Lefschetz Complex N-Plane Saddles, Ripple Runaway & N -> 0 Paradox',
-      cycle: 'Cycle 11 · exp12',
-      caption: 'Complex lapse N-plane saddles (Cauchy invariance 1.47e-13), DOP853 tensor perturbation runaway on FLT N_++ vs Bunch-Davies stability on HH N_+-, and the raw Short-Inflation Paradox (+2.70e12 lnP).',
+      caption: 'Complex lapse N-plane saddles (Cauchy invariance 1.47e-13), DOP853 tensor perturbation runaway on FLT N_++ vs Bunch-Davies stability on HH N_+-, and the raw Short-Inflation Paradox.',
       src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig4_redteam_picard_lefschetz_and_paradox.png`
-    },
-    {
-      title: 'Stage 2 Archive: 4D Curvature K (5.73e+245× Blow-Up) & Tidal Force Crossing Atoms and Protons',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Kretschmann invariant K and Ricci R vs scale factor a (verified to 9.56e-8 against brute-force 4D Riemann tensors), plus tidal pull tearing a 1.7m human, 1 AU orbit, and single proton.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig1_curvature_blowup_and_tidal_wall.png`
-    },
-    {
-      title: 'Stage 2 Archive: Collision of 4 Quantum Breakdown Walls (10⁻⁴⁵ s – 10⁻⁴² s)',
-      cycle: 'Cycle 10 · exp11',
-      caption: 'Horizon=Wave (4.62e-43 s) -> Curvature=l_P (5.97e-44 s) -> Action=1 hbar (3.81e-44 s) -> Heisenberg-BH (2.29e-44 s) -> 1-bit -> rho_P (9.31e-45 s), capped by real BK18 ceiling at 7.06e-39 s.',
-      src: `${REPO_RAW}/results/exp11_singularity_wall/fig3_four_quantum_walls_collision.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 12 — 2026-12-18 (Mission Spine Stage 4: Theory B — The Quantum Bounce & Interactive Simulator)',
+      bullets: [
+        'Built exact Loop Quantum Cosmology holonomy-modified Friedmann (rho_crit = 0.4092 rho_Pl, t_B = 9.71e-45 s), 3-axis Bianchi-I LQC, Ekpyrotic BKL erasure, and Mukhanov-Sasaki bounce engine (src/quantum_bounce.py + exp13) + Interactive Stage 4 Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage4_quantum_bounce.html): 4D Riemann audit confirms K_max = 1,269 l_P^-4 (2.92e-7 err) while gravity flips repulsive above 0.40 rho_crit.',
+        'Exact Ashtekar-Wilson-Ewing Bianchi-I LQC (H_constr <= 7.4e-11) proves even 50x shear domination bounces with finite Weyl^2 (146.7 l_P^-4, 56.8x peak matter drop & Kasner shift), while Ekpyrotic super-stiff contraction (c=6, w=11) crushes shear by 1.7e-100 against radiation/dust BKL collapse.',
+        'Confronted real SPA+BK18+DESI2 + exp10 curvature bounds: LQC+Starobinsky_R2 solves Stage 3\'s N->0 paradox for +vel phi_B >= -4 (placing ell_LQC = 7.5-33.6 in Planck\'s low-ell window at N_inf = 67.5-69), single-field Ekpyrotic fails at n_s = 3.11 without a 2nd field, and Red-Team D3 proves an 8.08 um radiation bounce sky is 1.10e9x smaller than one 3 M_sun black hole!'
+      ]
+    },
     {
       title: 'Cycle 11 — 2026-12-17 (Mission Spine Stage 3: Hawking\'s "No-Boundary" & Interactive Visual Explorer)',
       bullets: [
