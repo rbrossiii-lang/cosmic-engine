@@ -406,3 +406,50 @@ A chronological record of every autonomous research cycle. Each entry records: *
 
 ### Publication Figures & Interactive Toy (`results/exp14_tunneling_eternal_inflation/`)
 - [`fig1_zero_energy_and_vilenkin_wdw.png`](results/exp14_tunneling_eternal_inflation/fig1_zero_energy_and_vilenkin_wdw.png) · [`fig2_coleman_de_luccia_and_hawking_moss.png`](results/exp14_tunneling_eternal_inflation/fig2_coleman_de_luccia_and_hawking_moss.png) · [`fig3_eternal_inflation_and_real_cmb.png`](results/exp14_tunneling_eternal_inflation/fig3_eternal_inflation_and_real_cmb.png) · [`fig4_redteam_measure_openbubble_and_bgv.png`](results/exp14_tunneling_eternal_inflation/fig4_redteam_measure_openbubble_and_bgv.png) · [Interactive HTML Simulator](docs/toys/stage5_tunneling_eternal.html)
+
+
+---
+
+## Cycle 14 — 2026-12-19 (Cosmic Origin Mission Spine — Stage 6 FINALE: The Reality Check — Theories A vs. B vs. C)
+
+**Stage Goal (from [`MISSION_SPINE.md`](MISSION_SPINE.md)):** Unify ALL 5 prior Mission Spine stages into a single side-by-side observational showdown confronting **Theory A (Hawking–Hartle No-Boundary)**, **Theory B (LQC & Ekpyrotic Quantum Bounce)**, and **Theory C (Vilenkin Tunneling & Eternal Inflation)** against every real public CMB, B-mode, BAO, SN, CC, curvature, and non-Gaussianity dataset in this repository ([`src/origin_arena.py`](src/origin_arena.py) · [`experiments/exp15_stage6_reality_check.py`](experiments/exp15_stage6_reality_check.py) · **[Interactive Stage 6 Showdown Toy](docs/toys/stage6_reality_check.html)** / **[Online PWA Toy](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html)**). **Total runtime: `134.4 s`.**
+
+### Part A — Unified 14-Candidate Bayesian Evidence Matrix (9 Public Archives + `BK18` + `Planck 2018 IX` `f_NL`)
+- Integrated exact `ln Z` uniformly over $N_* \in [50, 60]$ (12-pt Gauss–Legendre) across all 9 archives in `data/inflation/inflation_archives.npz`, exact 1D `BK18_r_likelihood_20210607.txt`, running `P_ACT_LB_nrun`, and peer-reviewed **Planck 2018 IX** (`arXiv:1905.05697`: `f_NL^local = -0.9 ± 5.1`, `equil = -26 ± 47`, `ortho = -38 ± 24`):
+  - **5 Realizations Cleanly Killed by Real Data:**
+    - `B3_Ekpyrotic_1Field` ($n_s = 3.107$): `Δln Z(SPA+D2) = -271,342.3` (`>700σ` dead).
+    - `A5_FLT_Runaway_Npp` (2017 Dirichlet contour `N_++`): `Δln Z(SPA+D2) = -496.8` (runaway tensors).
+    - `A4 / B2 / C4 Monomial_Phi2` ($r = 0.14405$): `Δln Z(SPA+D2) = -40.73` (`P18+BK: -43.89`).
+    - `B4_Ekpyrotic_2Field_Classic` (`f_NL^local = +30`): **`ΔlogL(f_NL) = -18.34` (`~6σ` ruled out!)** despite fitting `(n_s, r)`.
+  - **The Survivors (Rigid $\Lambda$CDM):**
+    - `A2_HH_SYM0_Arctan2` & `C2_CDL_OpenBubble_SYM0` (`r = 0.01073, n_s = 0.97413`): **`+3.01 ln Z` (`SPA+D2`)**, **`+3.55 ln Z` (`P-ACT-LB`)**, `-0.79` (`SPA` CMB-only), `-1.23` (`Planck18+BK18`), `nrun = -0.99`.
+    - `A3 / C3 PolyAlphaAttractor_k2` (`r = 0.00364, n_s = 0.97193`): `+2.76 ln Z` (`SPA+D2`), `+2.93` (`P-ACT-LB`), `-0.16` (`SPA`), `-0.72` (`P18+BK`).
+    - `B5_Ekpyrotic_2Field_Kinetic` (`r ~ 0, f_NL = +5.0`): `+1.34 ln Z` (`SPA+D2`), `-0.65` (`f_NL` penalty).
+    - `A1 / B1 / C1 Starobinsky_R2` (`r = 0.00355, n_s = 0.96488, f_NL = +0.014`): `0.00` baseline (`#1` on pure CMB `Planck18+BK18`!).
+
+### Part B — Exact `CAMB 2.0.5` Full-Sky Fingerprints & Real `BK18` Bandpowers
+- Fed Stage 4's exact Mukhanov–Sasaki LQC bounce transfer function (`Wronskian = 5.72e-10`) directly into `CAMB 2.0.5` (`set_initial_power_function`, `NonLinear = NonLinear_none` for oscillatory quadrature stability, `lmax = 1500`):
+  - `k_B = 2.00e-3 Mpc^-1` (`ell ~ 27.7, N_inf ~ 67.7`): `TT_2 = 5.836× R²`, `SNR_CV = 19.69`.
+  - `k_B = 1.00e-3 Mpc^-1` (`ell ~ 13.9, N_inf ~ 68.4`): `TT_2 = 3.714× R²`, `SNR_CV = 8.15`.
+  - `k_B = 5.40e-4 Mpc^-1` (`ell ~ 7.5, N_inf ~ 69.0`): `TT_2 = 2.363× R²`, `SNR_CV = 3.20`.
+  - `k_B = 3.00e-4 Mpc^-1` (`ell ~ 4.2, N_inf ~ 69.6`): `TT_2 = 1.567× R²`, `SNR_CV = 1.09`.
+  - `k_B = 1.50e-4 Mpc^-1` (`ell ~ 2.1, N_inf ~ 70.3`): `TT_2 = 1.132× R²`, **`SNR_CV = 0.22`** (erased behind Cosmic Variance!).
+- Real `BK18_bandpowers_20210607.txt` (`B95×B95`, `BK150×BK150`) plotted honestly against `CAMB` lensed-scalar + primordial tensor `BB` (`R²`, `atan(φ)²`, `φ²`).
+- Curvature acoustic-peak shifts in exact `CAMB`: Flat `0.000` (`ell_1 = 220, 100θ* = 1.04098`), Closed `-0.001` (`ell_1 = 220, 1.04242`), Open `+0.003` (`ell_1 = 221, 1.03670`).
+
+### Part C — Live Multi-Survey Real Spatial Curvature Test (`Closed A < 0` vs. `Flat B` vs. `Open CDL C > 0`)
+- Profiled exact curved-space $S_k(\chi)$ likelihood (`src/clock_rewind.py`) across 4 real dataset combinations:
+  - `NoSN (DESI2 + Planck + 32 CC)`: **`Ω_k = +0.00231 ± 0.00120`**, `Δχ² = -3.62`, **`Δln Z(Open/Closed) = +3.56` (`97.2%` open)**
+  - `+ Pantheon+` (1,590 SNe): **`Ω_k = +0.00247 ± 0.00121`**, `Δχ² = -4.12`, **`Δln Z(Open/Closed) = +3.88` (`98.0%` open)**
+  - `+ DES-Dovekie` (1,820 SNe): **`Ω_k = +0.00252 ± 0.00121`**, `Δχ² = -4.32`, **`Δln Z(Open/Closed) = +3.98` (`98.2%` open)**
+  - `+ Union3` (22 nodes): **`Ω_k = +0.00246 ± 0.00121`**, `Δχ² = -4.06`, **`Δln Z(Open/Closed) = +3.85` (`97.9%` open)**
+- **The Great Attractor Tie (2026):** Pure telescope data cannot distinguish `A1`, `B1`, and `C1` inside `r ∈ [0.003, 0.004]`, `|f_NL| ≤ 1`, `|Ω_k| < 0.001`, `N_inf ≥ 71`.
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (Next-Gen Observatory Kill Timeline 2026 → 2035):** If Nature chose `Starobinsky R²` (`r = 0.00355`): `SO 3-SAT` (2028, `σ(r)=0.003`) hits `3.12σ` on `atan(φ)² Open`; **`SO Expanded SAT` (2033, `σ(r)=0.0012`, `σ(f_NL)=1.0`)** kills `atan(φ)² Open` (`6.69σ`), `atan(φ)² Flat` (`5.98σ`), `New Ekp.` (`5.80σ`), `Classic` (`30.1σ`); **`LiteBIRD + LSS` (2035, `δr=0.001`, `σ(f_NL)=0.5`)** hits **`8.36σ / 7.18σ / 10.59σ / 60.08σ`**. Conversely, if `SYM0 Open` is true, `LiteBIRD+LSS` kills `R²` at `8.36σ` and `New Ekp.` at `15.27σ`!
+2. **D2 (Dynamic Dark-Energy Rescue Check from Cycle 5 `exp06`):** Replacing rigid $\Lambda$CDM with `SR_Best_1p` pulls $n_s$ down across every SN suite — healing `R²` from **`2.76σ→1.64σ`** (`SPA+DESI2`, `+3.65 lnZ`), **`2.63σ→1.63σ`** (`Dovekie`, `+4.43 lnZ`), **`2.70σ→1.19σ`** (`Pantheon+`, `+3.42 lnZ`), and **`2.61σ→1.59σ`** (`Union3`, `+6.08 lnZ`).
+3. **D3 (2,000-Sky Exact Cosmic-Variance Wall, `ell = 2..30`):** Null `R²` skies produce `Δχ² ≥ 4` only `1.4%` (`≥ 9`: `0.1%`), while **true LQC** (`k_B = 5.4e-4`) hits `≥ 4` in **`62.1%`** and `≥ 9` in only **`31.5%`** — proving cosmic variance hides marginal bounces even on a perfect full-sky telescope.
+4. **D4 (Cross-Stage Precision & `Planck A_L` Caveat):** Verified Stage 3–5 solver precision (`S⁴ K`: `2.54e-6`, Cauchy: `1.47e-13`, LQC `K`: `2.92e-7`, MS Wronskian: `5.72e-10`, `dS E_net`: `2.84e-14`, FP grid: `1.45e-4`), and explicitly flagged that **uncombined Planck primary CMB alone prefers closed `Ω_k ~ -0.04` via its 2.8σ `A_L` lensing excess**; combining with DESI DR2 BAO breaks that degeneracy and shifts `Ω_k` to `+0.0025`.
+
+### Publication Figures & Interactive Toy (`results/exp15_stage6_reality_check/`)
+- [`fig1_unified_ns_r_and_bayes_matrix.png`](results/exp15_stage6_reality_check/fig1_unified_ns_r_and_bayes_matrix.png) · [`fig2_camb_sky_fingerprints_and_bk18.png`](results/exp15_stage6_reality_check/fig2_camb_sky_fingerprints_and_bk18.png) · [`fig3_multisurvey_curvature_and_origin_priors.png`](results/exp15_stage6_reality_check/fig3_multisurvey_curvature_and_origin_priors.png) · [`fig4_redteam_future_telescopes_de_and_cv.png`](results/exp15_stage6_reality_check/fig4_redteam_future_telescopes_de_and_cv.png) · [Interactive HTML Simulator](docs/toys/stage6_reality_check.html)
