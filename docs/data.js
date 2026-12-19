@@ -1087,56 +1087,82 @@ export const GLOSSARY = [
     tag: 'Stage 5',
     analogy: 'Counting pockets inside an infinite fractal depends entirely on your clock — and even forever-forward inflation still hits a past starting line.',
     detail: 'Proper-time cutoff swings pocket ratios by 10^13.0x by t = 40 (Youngness Paradox) vs 1.0x for scale-factor cutoff. Meanwhile, Earth\'s real CMB dipole caps past expansion at <= 7.391 e-folds (BGV theorem: future-eternal, NOT past-eternal!).'
+  },
+  {
+    term: 'Cosmic Variance Wall',
+    tag: 'Stage 6',
+    analogy: 'Trying to prove a die is loaded when the universe only lets you roll it 5 times — no better telescope can add more skies!',
+    detail: 'At multipole ell=2 (quadrupole), only 2*ell+1 = 5 independent patterns exist on the whole sky (63% error!). In 2,000 pure-LCDM nulls, Planck\'s 0.22x quadrupole happens 9.4% of the time and best IR cutoff (+0.37 lnL) is beaten 22.9% of the time.'
+  },
+  {
+    term: 'Primordial Non-Gaussianity (f_NL)',
+    tag: 'Stage 6',
+    analogy: 'Checking whether baby-universe ripples follow a pure symmetrical bell curve (inflation) or skewed 3-point triangles (colliding Ekpyrotic fields).',
+    detail: 'Planck 2018 IX measures f_NL^local = -0.9 +/- 5.1 (equil -26+/-47, ortho -38+/-24). Single-field inflation predicts +0.015; classic bending 2F Ekpyrotic loses -2.04 lnZ. Future SPHEREx/LSS (sigma ~ 1.0) nails f_NL=6 at 100% >=3 sigma!'
+  },
+  {
+    term: 'B-Modes & LiteBIRD Tie-Breaker',
+    tag: 'Stage 6',
+    analogy: 'Tiny curling swirl patterns in polarized Big Bang light — the smoking gun for gravitational waves from creation.',
+    detail: 'BK18 kills Chaotic Phi^2 (r=0.144, -42.54 lnZ). Next-gen Simons Observatory (sigma_r=0.003) catches SYM0 arctan^2 at >=3 sigma 72% of the time; LiteBIRD (0.001) nails SYM0 at 100% >=5 sigma and Starobinsky R^2 at 71% >=3 sigma!'
   }
 ];
 
 export const LAB_HIGHLIGHTS = {
-  headline: 'Cycle 13 (Stage 5 Complete — Theory C: Quantum Tunneling & Eternal Inflation): Zero-Energy Birth (2.8e-14), CDL Bubbles, Sub-Planckian Fractals & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage5_tunneling_eternal.html)!',
+  headline: 'Cycle 14 (ALL 6 SPINE STAGES COMPLETE — Stage 6: The Reality Check!): Exact CAMB vs Planck R3 (0.12%), A vs B vs C Showdown & [Interactive Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html)!',
   metrics: [
-    { label: 'Zero-Energy Ledger', value: 'err ≤ 2.8e⁻¹⁴', sub: 'Closed S^3 holds E_net=0 over 10^78x growth (dyn Raych 3.2e-8); Vilenkin slope -1.961!' },
-    { label: 'CDL Bubble Tunneling', value: '963 → 517', sub: 'Gravity cuts B_CDL (shoot_res 1.8e-7); exp10 open Ω_k=+0.0030 needs N_in ≥ 63.04!' },
-    { label: 'Sub-Planckian Eternal', value: '1.82e⁻¹³ ρ_Pl', sub: 'Starobinsky_R2 eternal at φ=17.5; 12k Langevin matches FP (7.3%, R_crit=0.408)!' },
-    { label: 'Red-Team Measure / BGV', value: '10¹³× / 7.39 e-folds', sub: 'Proper-time Youngness blow-up vs scale-factor 1.0x; Earth BGV caps past ≤ 7.39!' }
+    { label: 'CAMB vs Planck R3', value: '0.123% med', sub: 'Exact TT match (l=2..2000, max 0.495%)! Kills Phi^2 (-43), FLT N++ (-1000) & 1F Ekp (-285k).' },
+    { label: 'Obs Leader (Modern)', value: '+5.98 lnZ', sub: 'C2 CDL Open arctan^2 leads SPA+BK18+DESI2+Omega_k; PureCMB flips back to R^2 (+1.26 P18)!' },
+    { label: 'Low-l & Cosmic Luck', value: 'LEE p = 22.9%', sub: 'Stage 4 BD LQC hits D_2=2,418 uK^2 (10.7x Planck\'s 226); 2,000 nulls explain IR cutoff!' },
+    { label: 'LiteBIRD / LSS Verdict', value: '100% / 71%', sub: 'LiteBIRD nails SYM0 (>=5 sig) 100% & R^2 (>=3 sig) 71%; SPHEREx nails f_NL=6 at 100%!' }
   ],
   plots: [
     {
-      title: 'Stage 5: Zero-Net-Energy Ledger & Vilenkin Outgoing-Wave WDW Tunneling',
+      title: 'Stage 6: Exact CAMB Boltzmann Spectra vs. Real Planck 2018 R3 & BK18',
+      cycle: 'Cycle 14 · exp15',
+      caption: 'Low-ell Planck TT deficit vs Stage 4 LQC BD excess (2,418 uK^2), full acoustic peaks (0.123% med err, 1F Ekpyrotic clipped), real BK18 B95/150 bandpowers, and low-ell k-scale scan.',
+      src: `${REPO_RAW}/results/exp15_stage6_reality_check/fig1_planck_tt_and_bk18_bb.png`
+    },
+    {
+      title: 'Stage 6: Grand Unified Bayesian Evidence Showdown (Theories A vs B vs C)',
+      cycle: 'Cycle 14 · exp15',
+      caption: 'Stacked dln Z across SPA+BK18+DESI2, exp10 Omega_k, Planck IX f_NL, and low-ell Planck TT alongside the 6-archive heatmap exposing the pure-CMB vs DESI2 dichotomy.',
+      src: `${REPO_RAW}/results/exp15_stage6_reality_check/fig2_unified_bayesian_scoreboard.png`
+    },
+    {
+      title: 'Stage 6: Future Telescope Verdict (SO, LiteBIRD, SPHEREx & Cosmic Variance)',
+      cycle: 'Cycle 14 · exp15',
+      caption: 'BK18 vs SO/LiteBIRD r likelihoods, Planck 2018 IX f_NL^local (-0.9+/-5.1), 2,500-trial MC discovery odds heatmap, and the unbeatable sqrt(2/(2l+1)) Cosmic Variance wall.',
+      src: `${REPO_RAW}/results/exp15_stage6_reality_check/fig3_future_telescopes_and_fnl.png`
+    },
+    {
+      title: 'Stage 6 Red-Team: 2,000 Cosmic-Variance Nulls, Omega_k & Late-DE Rescue',
+      cycle: 'Cycle 14 · exp15',
+      caption: 'Look-Elsewhere CDF (real Planck +0.37 lnL, p=22.9%), real exp10 open Omega_k=+0.003 (-4.13 chi2), exp06 SR_Best_1p healing R^2 (2.64->1.63 sig), and pre-bounce trap audit.',
+      src: `${REPO_RAW}/results/exp15_stage6_reality_check/fig4_redteam_cv_nulls_and_de_rescue.png`
+    },
+    {
+      title: 'Stage 5 Archive: Zero-Net-Energy Ledger & Vilenkin Outgoing-Wave WDW',
       cycle: 'Cycle 13 · exp14',
-      caption: 'Closed S^3 balance over 60 e-folds (2.84e-14), dynamic Starobinsky reheating (3.22e-8), DOP853 WDW barrier wavefunctions (J err 1.51e-7), and exact WKB sign flip (-1.961 vs +2.041).',
+      caption: 'Closed S^3 balance over 60 e-folds (2.84e-14), dynamic Starobinsky reheating (3.22e-8), DOP853 WDW barrier wavefunctions (J err 1.51e-7), and exact WKB sign flip.',
       src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig1_zero_energy_and_vilenkin_wdw.png`
-    },
-    {
-      title: 'Stage 5: Coleman–De Luccia Bubbles & Hawking–Moss Crossover',
-      cycle: 'Cycle 13 · exp14',
-      caption: 'O(4) Euclidean wall profiles (1.80e-7 shoot_res), monotonic gravitational suppression matching analytic thin-wall B_0/(1+(R_0 H_F/2)^2)^2, and Jensen-Steinhardt beta_JS = 4 cutoff.',
-      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig2_coleman_de_luccia_and_hawking_moss.png`
-    },
-    {
-      title: 'Stage 5: Stochastic Eternal Inflation, Real SPA+BK18+DESI2 & Fractal Pockets',
-      cycle: 'Cycle 13 · exp14',
-      caption: 'R(phi)=sqrt(P_zeta) across 4 CMB-normalized potentials, sub-Planckian Starobinsky_R2/SYM0 vs BK18-killed Phi^2, 12k Langevin vs exact FP (7.3%), and 28x28 pocket-universe map.',
-      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig3_eternal_inflation_and_real_cmb.png`
-    },
-    {
-      title: 'Stage 5 Red-Team: Measure Problem, exp10 Open Bubble, Vilenkin Bias & BGV',
-      cycle: 'Cycle 13 · exp14',
-      caption: 'Proper-time Youngness Paradox (10^13.0x) vs scale-factor 1.0x, real exp10 Omega_k = +0.0030 open-bubble check, Vilenkin Planck-wall overshoot, and Earth BGV <= 7.391 e-folds.',
-      src: `${REPO_RAW}/results/exp14_tunneling_eternal_inflation/fig4_redteam_measure_openbubble_and_bgv.png`
     },
     {
       title: 'Stage 4 Archive: LQC Modified-Friedmann Bounce & 4D Riemann Curvature Audit',
       cycle: 'Cycle 12 · exp13',
       caption: 'Scale factor hourglass throat, repulsive flip (0.40 rho_c) & super-inflation (0.50 rho_c), and 4D Riemann verification confirming finite K_max = 1,269 l_P^-4 vs GR singularity.',
       src: `${REPO_RAW}/results/exp13_quantum_bounce/fig1_lqc_bounce_and_4d_riemann.png`
-    },
-    {
-      title: 'Stage 3 Archive: Red-Team Picard–Lefschetz Ripple War & N -> 0 Paradox',
-      cycle: 'Cycle 11 · exp12',
-      caption: 'Complex lapse N-plane saddles (Cauchy invariance 1.47e-13), DOP853 tensor perturbation runaway on FLT N_++ vs Bunch-Davies stability on HH N_+-, and the raw Short-Inflation Paradox.',
-      src: `${REPO_RAW}/results/exp12_hawking_no_boundary/fig4_redteam_picard_lefschetz_and_paradox.png`
     }
   ],
   fallbackCycles: [
+    {
+      title: 'Cycle 14 — 2026-12-19 (Mission Spine Stage 6 COMPLETE: The Reality Check — Theories A vs B vs C!)',
+      bullets: [
+        'Ingested official Planck 2018 R3 TT/TE/EE power spectra (data/planck_r3/, fetch_data.sh [9/9]) and built unified exact CAMB 2.0.5 showdown engine (src/origin_showdown.py + exp15) + Interactive Stage 6 Simulator (https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html): CAMB matches Planck R3 TT (l=2..2000) to 0.123% median / 0.495% max!',
+        'Kills Chaotic Phi^2 (-42.54 lnZ), unstable FLT N++ (-999.94), and 1-field Ekpyrotic (-284,827). On full SPA+BK18+DESI2+Omega_k+f_NL+Low-l, C2 CDL Open SYM0 leads (+5.98 lnZ, 397:1) over A2 HH SYM0 (+3.55), B2 LQC IR-cut (+3.33), C1 CDL Open R^2 (+2.44), & B4b 2F Ekpyrotic Smooth (+1.66) — while PureCMB flips back to R^2 (+1.26 P18, +0.82 SPA) and SR_Best_1p heals R^2 (2.64 -> 1.63 sigma at N_*=55)!',
+        'Honest Red-Team: Stage 4 BD LQC amplifies D_2 = 2,418 uK^2 (10.7x Planck\'s 226), 2,000 pure-LCDM nulls yield p_quad=9.4% & LEE p=22.9% (+0.37 vs 95% +1.52), and 2,500 MC forecasts prove LiteBIRD nails SYM0 (100% >=5 sig) & R^2 (71% >=3 sig) while SPHEREx/LSS catches f_NL=6 Ekpyrotic at 100%!'
+      ]
+    },
     {
       title: 'Cycle 13 — 2026-12-18 (Mission Spine Stage 5: Theory C — Quantum Tunneling & Eternal Inflation & Interactive Simulator)',
       bullets: [

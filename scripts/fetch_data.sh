@@ -62,7 +62,7 @@ curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-g
 curl -fsSL --max-time 30 "https://raw.githubusercontent.com/AparajeetS/fsigma8-growth-consistency/master/data/covariance_blocks/eboss_dr14_qso_fsigma8_covariance.csv" \
   -o "$ROOT_DIR/data/growth_rsd/eboss_dr14_qso_fsigma8_covariance.csv"
 
-echo "[8/8] Fetching Phase 6 Primordial Inflation & CMB/B-Mode Archives (Planck, ACT DR6, SPT-3G D1, BK18, DESI DR2)..."
+echo "[8/9] Fetching Phase 6 Primordial Inflation & CMB/B-Mode Archives (Planck, ACT DR6, SPT-3G D1, BK18, DESI DR2)..."
 mkdir -p "$ROOT_DIR/data/inflation/raw"
 curl -fsSL --max-time 60 "https://raw.githubusercontent.com/Lbalkenhol/r_ns_2025/main/chains/SPA_BK.zip" \
   -o "$ROOT_DIR/data/inflation/raw/SPA_BK.zip"
@@ -92,4 +92,16 @@ for fname in \
     -o "$ROOT_DIR/data/inflation/raw/$(basename "$fname")"
 done
 
-echo "All 8 public astrophysics dataset suites downloaded successfully!"
+echo "[9/9] Fetching Stage 6 Planck 2018 Release 3 Full & Binned TT/TE/EE Power Spectra (NASA/Caltech IRSA)..."
+mkdir -p "$ROOT_DIR/data/planck_r3"
+for pf in \
+  "COM_PowerSpect_CMB-TT-full_R3.01.txt" \
+  "COM_PowerSpect_CMB-TT-binned_R3.01.txt" \
+  "COM_PowerSpect_CMB-TE-binned_R3.02.txt" \
+  "COM_PowerSpect_CMB-EE-binned_R3.02.txt" \
+  "COM_PowerSpect_CMB-base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory_R3.01.txt"; do
+  curl -fsSL --max-time 30 "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/$pf" \
+    -o "$ROOT_DIR/data/planck_r3/$pf"
+done
+
+echo "All 9 public astrophysics dataset suites downloaded successfully!"

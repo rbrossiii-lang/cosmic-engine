@@ -452,3 +452,37 @@ During inflation, the inflaton field rolls smoothly *downhill* like a marble in 
 - **Two Brutal Red-Team Traps:**
   1. **The Measure Problem (Youngness Paradox):** In an infinite fractal multiverse, comparing "how many pockets are like ours?" means dividing `∞ / ∞`. Using a **proper-time (`t`) clock** lets a 25% faster vacuum swamp its neighbor by **`10^13.0×`** by `t = 40`, whereas a **scale-factor (`N`) clock** pins the ratio flat at **`1.0×`**!
   2. **Future-Eternal, NOT Past-Eternal (`BGV`):** Even if eternal inflation keeps spawning pocket universes *forever into the future*, the **Borde–Guth–Vilenkin theorem** (anchored to Earth's real Planck CMB velocity `v/c = 0.001234`) proves any backward timeline still hits a finite past boundary in **`<= 7.391 e-folds` (`3.27 × 10^-37 s` at Starobinsky $H_*$)**!
+
+---
+
+## Section 49 — The Ultimate Reality Check: Putting All 3 Theories on Trial *(Cycle 14 — Stage 6)*
+
+Play with the real satellite data yourself in our **[Interactive Stage 6 Reality Check Simulator](docs/toys/stage6_reality_check.html)**!
+
+Think of a courtroom trial where **real light from 13.8 billion years ago** (the Planck satellite's full-sky heat map + South Pole BICEP/Keck `BK18` polarization maps + `DESI DR2` galaxies) is the **unbribable referee**:
+- **Three versions were immediately thrown out of court:**
+  1. **Chaotic `Φ²` Inflation (`r = 0.144`):** Predicts big twisting polarization swirls in the sky that `BK18` simply did not see (**`-42.5 ln Z`**, dead at `>10σ`).
+  2. **Unstable `FLT N++` No-Boundary (Stage 3 control):** Sends quantum gravitational waves exploding off the chart (**`1.97 TRILLION μK²`**, **`-999.9 ln Z`**).
+  3. **Single-Field Ekpyrotic (Stage 4 control):** Produces wildly tilted tiny ripples (`n_s = 3.11`) instead of nearly equal ones (`0.97`), crushing the CMB peaks completely (**`-284,827 ln Z`**).
+- **The honest twist among the survivors:** On **modern combined data** (`SPA+BK18+DESI2 + exp10 Ω_k + Planck IX f_NL + Low-ℓ`), **Theory C (`CDL Open + SYM0 arctan²`)** leads at **`+5.98 ln Z` (`397:1`)** over `Theory A (HH Starobinsky R²)`, with `A2 · HH arctan²` (`+3.55`), `B2 · LQC IR-cut arctan²` (`+3.33`), `C1 · CDL Open R²` (`+2.44`), and `B4b · 2F Ekpyrotic Smooth` (`+1.66`) close behind!
+- **Why no scientist celebrates yet:** Switch to **pure CMB only** (drop `DESI2` and `Ω_k`) and **`Starobinsky R²` jumps right back to the top!** Even wilder: swap rigid Dark Energy (`Λ`) for our lab's evolving **`SR_Best_1p`** (`+4.43 ln Z`) and `Starobinsky R²` heals from **`2.64σ -> 1.63σ`** (`N_* = 55`). That means part of the "origin winner" depends on what Dark Energy is doing *today*!
+
+---
+
+## Section 50 — Cosmic Variance: Why Rolling 5 Dice Can't Prove a Loaded Casino *(Cycle 14 — Stage 6)*
+
+Look at the real Planck satellite map at the very largest angles (`ℓ = 2`, the **quadrupole**): it measures only **`225.9 μK²`** instead of standard cosmology's **`1,016.7 μK²`** — less than a quarter as big! Meanwhile Stage 4's pre-bounce Bunch–Davies **LQC Bounce** predicts **`2,418 μK²`** (`10.7×` too bright!).
+- So why don't astronomers declare the quadrupole anomaly a slam-dunk clue about before the Big Bang?
+- **Analogy — The One-Universe Sample Size:** For tiny ripples across the sky (`ℓ = 1000`), there are **2,001** independent patterns to average. For the giant quadrupole (`ℓ = 2`), there are only **`2ℓ + 1 = 5` patterns in the ENTIRE observable universe!** You can build an infinitely sharp telescope, and you STILL only get to roll those 5 dice *once*.
+- That irreducible limit — **`sqrt(2 / (2ℓ + 1))` = `63%` error bar at `ℓ = 2`!** — is called **Cosmic Variance**.
+- When our Red-Team generated **2,000 fake random standard universes**, **`9.4%`** naturally produced a quadrupole as low or lower than Planck's, and **`22.9%`** beat Planck's best IR-cutoff improvement (`+0.37 ln L`) purely by luck!
+
+---
+
+## Section 51 — How the Next Decade Breaks the Tie (`SO`, `LiteBIRD` & `SPHEREx`) *(Cycle 14 — Stage 6)*
+
+If giant temperature ripples are blurred by Cosmic Variance, how will humans *actually* discover whether our universe began as a smooth Hawking pole (A), a quantum bounce (B), or a tunneled bubble (C)?
+- **Two razor-sharp tie-breakers:**
+  1. **Primordial Gravitational Waves (`B`-modes, `r`):** Unlike temperature, faint curling `B`-modes directly fingerprint the *energy scale* of creation. **Simons Observatory (`σ_r = 0.003`)** catches `SYM0 arctan²` at `≥ 3σ` **`72%`** of the time; **LiteBIRD (`σ_r = 0.001`)** catches `SYM0` at **`≥ 5σ` (100%!)**, catches `Starobinsky R²` at **`≥ 3σ` (71%)**, and lets a zero-`r` **2-Field Ekpyrotic Bounce** kill `R²` (`93%` at `2σ`)!
+  2. **Three-Point Clumpiness (`f_NL^local`):** Single-field inflation (`A` & `C`) makes almost pure bell-curve ripples (`f_NL ≈ +0.015`). Classic **2-field Ekpyrotic** bends fields together into skewed triangles (`f_NL ±[5, 50]`), already squeezed by Planck IX (`-0.9 ± 5.1`) — and **SPHEREx / galaxy surveys (`σ_fNL ≈ 1.0`)** will nail `f_NL = 6` at **`≥ 3σ` 100% of the time!**
+

@@ -406,3 +406,42 @@ A chronological record of every autonomous research cycle. Each entry records: *
 
 ### Publication Figures & Interactive Toy (`results/exp14_tunneling_eternal_inflation/`)
 - [`fig1_zero_energy_and_vilenkin_wdw.png`](results/exp14_tunneling_eternal_inflation/fig1_zero_energy_and_vilenkin_wdw.png) · [`fig2_coleman_de_luccia_and_hawking_moss.png`](results/exp14_tunneling_eternal_inflation/fig2_coleman_de_luccia_and_hawking_moss.png) · [`fig3_eternal_inflation_and_real_cmb.png`](results/exp14_tunneling_eternal_inflation/fig3_eternal_inflation_and_real_cmb.png) · [`fig4_redteam_measure_openbubble_and_bgv.png`](results/exp14_tunneling_eternal_inflation/fig4_redteam_measure_openbubble_and_bgv.png) · [Interactive HTML Simulator](docs/toys/stage5_tunneling_eternal.html)
+
+
+---
+
+## Cycle 14 — 2026-12-19 (Cosmic Origin Mission Spine — Stage 6 COMPLETE: The Reality Check!)
+
+**Stage Goal (from [`MISSION_SPINE.md`](MISSION_SPINE.md)):** Build the unified side-by-side Bayesian & observational showdown confronting **Theory A (Hawking No-Boundary, Stage 3)**, **Theory B (LQC & Ekpyrotic Quantum Bounces, Stage 4)**, and **Theory C (Vilenkin CDL Open Bubbles & Eternal Inflation, Stage 5)** simultaneously against real telescope archives — adding **Archive Suite `[9/9]` (`data/planck_r3/` from NASA/Caltech IRSA)** alongside `BK18`, `ACT DR6`, `SPT-3G D1`, `DESI DR2`, `exp10` $\Omega_k$, and Planck 2018 IX (`arXiv:1905.05697`) $f_{\rm NL}$ ([`src/origin_showdown.py`](src/origin_showdown.py) · [`experiments/exp15_stage6_reality_check.py`](experiments/exp15_stage6_reality_check.py) · **[Interactive Stage 6 Simulator](docs/toys/stage6_reality_check.html)** / **[Online PWA Toy](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html)**).
+
+### Part A — Exact `CAMB 2.0.5` Full-Sky Spectra vs. Real Planck 2018 R3 + BK18
+- **Planck R3 Verification:** `CAMB 2.0.5` baseline matches Planck's official `minimum-theory_R3.01.txt` across $\ell = 2\text{–}2000$ to **`0.123%` median / `0.495%` max** relative error! Calibrated low-$\ell$ Wishart mask `f_sky_eff = 0.708` straight from Planck's published asymmetric error bars (`D_2 = 225.9 μK²`, `0.22×` theory; `l=20–25` dip `0.76×`; `l=2–29` mean `0.906×`).
+- **Real `SplinedInitialPower` LQC Bounce Injection (Honest Finding!):** Stage 4's exact `DOP853` Mukhanov–Sasaki Bunch–Davies transfer function (`k_B = 5.4e-4 Mpc^-1`) amplifies large-angle power to **`D_2 = 2,418.4 μK²`** (Phase-Avg, `dlnZ_lowl = -2.29`) and **`2,260.2 μK²`** (Coherent, `-2.67`) — going *opposite* Planck's low-$\ell$ deficit! By contrast, a generic IR cutoff `1 - exp(-(k/k_c)^2)` peaks at **`k_c = 2.44e-4 Mpc^-1` (`+0.372 ln L`)** (`D_2 = 698.6 μK²`).
+- **Falsified Controls:** `Control_Chaotic_Phi2` (`r = 0.144`): `BK18 logL = -35.67`, `dlnZ_lowl = -2.67`; `A4_FLT_Runaway` (Stage 3 `N_++` unstable contour): `D_20..25 = 1.97 × 10^12 μK²`, `dlnZ_lowl = -5,296.77`; `B3_Ekpyrotic_1Field` (`n_s = 3.107`): `D_2 = 0.5 μK²`, `dlnZ_lowl = -40,526.00`.
+
+### Part B — Grand Unified Bayesian Evidence Arena ($\Delta\ln Z$ vs. `A1 · HH Starobinsky R²`)
+- **Full Modern (`SPA+BK18+DESI2 + exp10 Ω_k + Planck IX f_NL + Low-ℓ TT`):**
+  1. `C2_CDL_Open_SYM0_Arctan2`: **`+5.984`** (`397:1`; `arch=+3.01, omk=+2.40, fnl=0.00, lowl=+0.57`, **`PureCMB = -0.248`**!)
+  2. `A2_HH_SYM0_Arctan2`: **`+3.545`** (`34.6:1`; `PureCMB = -0.284`)
+  3. `B2_LQC_SYM0_Arctan2`: **`+3.333`** (`28.0:1`; `PureCMB = -1.290`, marginal IR cutoff `lowl = -0.47`)
+  4. `C1_CDL_Open_Starobinsky`: **`+2.444`** (`11.5:1`; **`PureCMB = +0.041` — #1 pure CMB!**)
+  5. `B4b_Ekpyrotic_2F_Smooth`: **`+1.657`** (`5.2:1`; `fnl = -0.34`, `PureCMB = -1.349`)
+  6. `A1_HH_Starobinsky_R2`: **`0.000`** | `B4a_Ekpyrotic_2F_Classic`: **`-0.045`** (`fnl = -2.04` penalty!) | `B1_LQC_Staro_PhaseAvg`: **`-0.192`** | `B1b_LQC_Staro_Coherent`: **`-0.222`**
+  7. Falsified: `Control_Chaotic_Phi2` (**`-42.54`**), `A4_FLT_Dirichlet_Npp` (**`-999.94`**), `B3_Ekpyrotic_1Field` (**`-284,826.54`**).
+- **Curvature Evidence (`exp10` `DESI2+Planck+CC+PP`):** Open `[0, +0.005]` beats tight closed `[-0.001, 0]` by **`+2.403 ln Z`** (`+1.610` over flat `Ω_k = 0`).
+
+### Part C — Future Telescope Verdict (`2,500` MC Trials per Scenario)
+- `Simons Observatory` (`σ_r = 0.003`): `SYM0` `≥ 3σ` **`72%`** (`≥ 5σ` `7%`); `Starobinsky R²` `≥ 3σ` **`4%`**.
+- `LiteBIRD` (`σ_r = 0.001`): `SYM0` **`100% ≥ 5σ`**; `Starobinsky R²` **`71% ≥ 3σ` (`7% ≥ 5σ`)**; `2F Ekpyrotic (r=0)` excludes `R²` at `2σ` **`93%`** of the time!
+- `LiteBIRD + SPHEREx/LSS` (`σ_fNL = 1.0`): Detects `f_NL = 6` Ekpyrotic bending at **`100% ≥ 3σ`**!
+- **Cosmic Variance Wall:** Even a noiseless satellite hits an irreducible ceiling of `6.09σ` for a fixed 30% broadband drop across $\ell = 2\text{–}30$ (Planck's real 9.4% mean deficit is `~1.9σ`, quadrupole drop `~1.17σ`).
+
+### Part D — 4-Pronged Adversarial Red-Team Skeptic Verdict
+1. **D1 (`2,000` Pure-ΛCDM Low-ℓ Nulls & Look-Elsewhere):** Real quadrupole `0.22×` -> **`p = 9.4%`**; mean `2–29` `0.906×` -> **`p = 7.3%`**; post-hoc `20–25` dip `0.757×` -> **`p = 0.35%`**; best scanned IR cutoff **`+0.372 ln L`** is beaten by **`22.9%`** of pure random $\Lambda$CDM skies (95% null threshold **`+1.520`**)!
+2. **D2 (Archive Dichotomy & `exp06` Late-DE Rescue):** Pure `Planck18+BK18` (`R²` wins by `+1.26 ln Z`) and `SPA+BK18` (`+0.82`) **reverse** `SPA+BK18+DESI2` (`SYM0` `+3.01`) and `P_ACT_LB+BK18` (`+3.55`). Replacing rigid $\Lambda$ with Cycle 4's `SR_Best_1p` (`+4.43 ln Z` on `SPA+BK18+DESI2+Dovekie+CC+RSD`) lowers `n_s` from `0.9722 -> 0.9695` — healing `Starobinsky R²` (`N_*=55`) from **`2.64σ -> 1.63σ`** (`DS_Noon_Thawing`: `1.89σ`).
+3. **D3 (Pre-Bounce Fragility Audit):** `HH` (`N_min ≥ 63.85`, `+2.70e12 ln P` gap), `LQC` (`24.8× γ_BI`, `1.10e9×` BH overlap, BD excess), `Ekpyrotic` (1F dead, 2F `r~10^-16`), `CDL/Eternal` (`10^13×` measure swing, `10^9.18e11×` Vilenkin Planck bias, `BGV ≤ 7.391` e-folds).
+4. **D4 (Numerical Audit):** `CAMB` vs Planck `0.123%` median / `0.495%` max; Stage 3 `S^4` `2.54e-6`; Stage 4 Wronskian `5.72e-10`; Stage 5 zero-energy `2.84e-14`; CDL `shoot_res` `1.80e-7`; HTML JS syntax OK.
+
+### Publication Figures & Interactive Toy (`results/exp15_stage6_reality_check/`)
+- [`fig1_planck_tt_and_bk18_bb.png`](results/exp15_stage6_reality_check/fig1_planck_tt_and_bk18_bb.png) · [`fig2_unified_bayesian_scoreboard.png`](results/exp15_stage6_reality_check/fig2_unified_bayesian_scoreboard.png) · [`fig3_future_telescopes_and_fnl.png`](results/exp15_stage6_reality_check/fig3_future_telescopes_and_fnl.png) · [`fig4_redteam_cv_nulls_and_de_rescue.png`](results/exp15_stage6_reality_check/fig4_redteam_cv_nulls_and_de_rescue.png) · [Interactive HTML Simulator](docs/toys/stage6_reality_check.html)
+
