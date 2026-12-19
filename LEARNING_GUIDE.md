@@ -452,3 +452,36 @@ During inflation, the inflaton field rolls smoothly *downhill* like a marble in 
 - **Two Brutal Red-Team Traps:**
   1. **The Measure Problem (Youngness Paradox):** In an infinite fractal multiverse, comparing "how many pockets are like ours?" means dividing `∞ / ∞`. Using a **proper-time (`t`) clock** lets a 25% faster vacuum swamp its neighbor by **`10^13.0×`** by `t = 40`, whereas a **scale-factor (`N`) clock** pins the ratio flat at **`1.0×`**!
   2. **Future-Eternal, NOT Past-Eternal (`BGV`):** Even if eternal inflation keeps spawning pocket universes *forever into the future*, the **Borde–Guth–Vilenkin theorem** (anchored to Earth's real Planck CMB velocity `v/c = 0.001234`) proves any backward timeline still hits a finite past boundary in **`<= 7.391 e-folds` (`3.27 × 10^-37 s` at Starobinsky $H_*$)**!
+
+
+---
+
+## Section 49 — The Great Attractor Tie: Why Telescopes Killed 5 Models & Tied 3 *(Cycle 14 — Stage 6 Finale)*
+
+Play with all real data live in our **[Interactive Stage 6 Reality-Check Simulator](docs/toys/stage6_reality_check.html)**!
+
+Think of **three competing detective stories** explaining how a footprint got into wet concrete:
+- **Theory A (Hawking's No-Boundary):** Time curved smoothly like the bottom of a globe (no "before").
+- **Theory B (Quantum Bounce):** A previous universe squeezed down and rebounded like a trampoline.
+- **Theory C (Tunneling & Eternal Inflation):** A zero-net-energy bubble popped out of a quantum vacuum and spawned an eternal fractal.
+
+When we put **14 concrete versions** of A, B, and C on trial against **real Planck, ACT DR6, SPT-3G, BICEP/Keck BK18, DESI DR2, Pantheon+, DES-Dovekie, Union3, and 32 galaxy clocks**, the data played **no favorites**:
+- **5 versions got thrown out cleanly:** Chaotic `φ²` predicts too many gravitational waves (`r = 0.144`, `-40.7 ln Z`), Hawking's naive Dirichlet contour `N_++` explodes (`-496.8 ln Z`), 1-field Ekpyrotic predicts an absurdly spiky blue sky (`n_s = 3.107`, `-271,342 ln Z`), and Classic 2-field Ekpyrotic fails Planck's bell-curve test (`f_NL = +30`, `-18.3 ln L`).
+- **And why is there still a 3-way tie?** Because Theories A, B, and C can *all* launch into the **Starobinsky `R²` plateau** — leaving identical gravitational waves (`r = 0.0036`), near-Gaussian ripples (`f_NL = +0.014`), and almost-flat space! And notice one wild twist: when we let dark energy evolve (`SR_Best_1p`) instead of staying locked as a rigid constant `Λ`, **`R²`'s tension drops from `2.63σ → 1.63σ` (`1.19σ` on `Pantheon+`)** — proving part of `atan(φ)²`'s lead could actually be a dark-energy mirage!
+
+---
+
+## Section 50 — Primordial Bell Curves (`f_NL`), `B`-Modes & The Open-Bubble Hint *(Cycle 14 — Stage 6 Finale)*
+
+1. **Bell Curves vs. Lopsided Static (`f_NL`):** Think of plotting the temperature of a million random sky dots. Pure slow-roll inflation (A, B1, C) draws an almost *perfect* bell curve (`f_NL^local ≈ +0.014`). Classic Ekpyrotic squeezing twists two colliding fields hard enough to skew the curve (`f_NL ≈ +30`). **Planck 2018 IX (`arXiv:1905.05697`)** measured **`f_NL^local = -0.9 ± 5.1`** — slamming the door on `+30` at nearly `6σ`!
+2. **Real `B`-Mode Swirls (`BK18`):** Gravitational waves from the birth of time twist the polarization of Big Bang light into pinwheel shapes (**B-modes**). Our overlay of real **BICEP/Keck BK18** data points against exact **`CAMB 2.0.5`** curves shows why `φ²` (`r = 0.144`) shoots way too high — while `R²` (`0.0036`) hides quietly beneath ordinary foreground dust and lensing!
+3. **Closed vs. Flat vs. Open (`Ω_k`):** Remember every **CDL bubble universe (Theory C)** is slightly **saddle-shaped (`Ω_k > 0`)**. Running exact curved-space distances across **4 real datasets** (`No-SN`, `Pantheon+`, `DES-Dovekie`, `Union3`) gave **`Ω_k = +0.00231` to `+0.00252 ± 0.00121`** (`97.2%–98.2%` open vs. closed!). **Honest Red-Team check:** Planck's raw temperature map *alone* leans closed (`-0.04`) due to its famous `A_L` lensing-tail quirk — only *after* adding DESI DR2 galaxy rulers does the mild open hint appear!
+
+---
+
+## Section 51 — The Cosmic Variance Wall & The 2028–2035 Showdown *(Cycle 14 — Stage 6 Finale)*
+
+Why can't we just zoom in on the biggest ripples in the sky and spot an LQC Quantum Bounce *today*?
+- **We only get ONE sky!** Checking whether a coin is slightly rigged by flipping it 5 times is impossible — pure luck swamps the signal. On the biggest sky patterns (`ℓ = 2` quadrupole has only `2ℓ + 1 = 5` independent numbers!), random noise is huge (**Cosmic Variance**).
+- Feeding Stage 4's exact bounce physics directly into **`CAMB 2.0.5`**, a bounce occurring just **`N_inf ≈ 69.0`** e-folds before today swells the quadrupole `2.36×` (`SNR = 3.20`). Yet across **2,000 exact random skies**, even a *real* LQC bounce clears `3σ` (`Δχ² ≥ 9`) only **`31.5%`** of the time — and if inflation ran just 1.3 e-folds longer (`N_inf ≈ 70.3`), the signal vanishes (`SNR = 0.22`) forever!
+- **How We Break the Tie (2028 → 2035):** Starting with **Simons Observatory (`σ(r) = 0.003 → 0.0012`)** in Chile and **LiteBIRD (`δr = 0.001`)** in space paired with giant 3D galaxy maps (`σ(f_NL) = 0.5`), if Nature truly chose `Starobinsky R²`, `atan(φ)²` dies at **`7.2σ–8.4σ`**, New Ekpyrotic dies at **`10.6σ`**, and Classic Ekpyrotic dies at **`60.1σ`** — turning philosophy about "before the Big Bang" into precision experimental physics!
