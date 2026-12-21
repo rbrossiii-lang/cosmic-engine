@@ -32,23 +32,32 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 
 ---
 
-## Current Scoreboard (Cycle 14 — Cosmic Origin Mission Spine Stage 6 COMPLETE: The Reality Check!)
+## Current Scoreboard (Cycle 15 — Horizon III Phase 10 COMPLETE: Full-Sky Exact `CAMB` Boltzmann Arena!)
 
-We confronted **all three pre-Big-Bang paradigms** — Theory A (Hawking No-Boundary, Stage 3), Theory B (LQC & Ekpyrotic Quantum Bounces, Stage 4), and Theory C (Vilenkin CDL Open Bubbles & Eternal Inflation, Stage 5) — directly against **real Planck 2018 R3 full-sky `TT/TE/EE` (`data/planck_r3/`), BICEP/Keck `BK18` $B$-modes, `ACT DR6`/`SPT-3G`/`DESI DR2`, `exp10` $\Omega_k$, and Planck 2018 IX $f_{\rm NL}$** via exact `CAMB 2.0.5` radiative transfer (`0.123%` median / `0.495%` max match to Planck R3 across $\ell = 2\text{–}2000$!) + **[Interactive Stage 6 Reality Check Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html)** ([repo copy](docs/toys/stage6_reality_check.html)).
+We upgraded Cosmic Engine from 3-number compressed Planck distance priors to the **full 2,508-multipole sky** (`Planck 2018 plik_lite_v22` 613 exact `TT+TE+EE` bins, `low-ℓ` log-normal `TT+EE`, **`Planck PR4` NPIPE lensing $C_L^{\phi\phi}$**, & **`PR4` ISW-lensing $C_\ell^{T\phi}$** — verified to `1.7e-13` vs. Cobaya!) coupled jointly with `DESI DR2`, `32 CC`, `Pantheon+ / DES-Dovekie / Union3`, and `24 RSD` ([`src/full_cmb.py`](src/full_cmb.py) · [`exp16`](experiments/exp16_full_cmb_boltzmann_arena.py) · **[Interactive Phase 10 Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/phase10_full_sky_cmb.html)** / [repo copy](docs/toys/phase10_full_sky_cmb.html)).
 
-### 1. Unified Multi-Probe Showdown (`results/exp15_stage6_reality_check/`, $\Delta\ln Z$ vs. `A1 · HH Starobinsky R²`)
+### 1. Full-Sky Exact `CAMB` Arena (`results/exp16_full_cmb_boltzmann_arena/`, `DES-Dovekie` + 4-Way Sweep)
 
-| Test / Contender | Solver / Real Data | Key Quantitative Result | Core Verdict |
+| Model / Anomaly Test | Params / Probes | Key Quantitative Result | Core Verdict |
 | :--- | :--- | :--- | :--- |
-| **`C2 · Vilenkin CDL Open + SYM0 arctan²`** | `SPA+BK18+DESI2` + `exp10 Ω_k` + `f_NL` + Low-$\ell$ | **`+5.98 ln Z`** (`397:1`; `PureCMB = -0.25`) | #1 on full modern data (`Ω_k = +0.003`); Measure / BGV traps remain! |
-| **`A2 · HH arctan²` / `B2 · LQC IR-cut arctan²`** | Same 4-probe exact `CAMB` + GL arena | **`+3.55`** (`A2`) · **`+3.33`** (`B2`) | Close runners-up; `PureCMB` flips back to `Starobinsky R²`! |
-| **`C1 · CDL Open R²` / `B4b · 2F Ekpyrotic`** | Same 4-probe exact `CAMB` + GL arena | **`+2.44`** (`C1`) · **`+1.66`** (`B4b`, `f_NL` `-0.34`) | `B4a` Classic Bending loses `-2.04` on `Planck IX f_NL = -0.9±5.1`! |
-| **Falsified Controls (`Φ²`, `FLT N++`, `1F Ekp`)** | Real `BK18` + `Planck18 R3` `CAMB` | **`-42.54`** (`Φ²`) · **`-999.94`** (`N++`) · **`-284,827`** (`1F`) | Cleanly obliterated by real satellite & $B$-mode observations! |
-| **Red-Team D1/D2 (`2,000` Nulls & `DE` Rescue)** | Wishart low-$\ell$ + `exp06` `SR_Best_1p` | `LQC BD D_2 = 2,418 μK²` (`10.7×`!), **`LEE p = 22.9%`**, `R²: 2.64σ→1.63σ` | Low-$\ell$ dips fit cosmic luck; evolving DE heals `R²` (`N_*=55`)! |
-| **Future Verdict (`2,500` MC Skies)** | `SO` (`σ_r=0.003`) → `LiteBIRD` (`0.001`) + `LSS` | `SYM0`: **`72%` SO / `100% ≥5σ` LB**; `R²`: **`71% ≥3σ` LB**; `f_NL=6`: **`100%` LSS** | Cosmic variance blurs low-$\ell$ `TT`; **`B`-modes & `f_NL` break the tie!** |
+| **`SR_Best_1p` `((p₀/x))^x`** | 7p · Exact `CAMB` IS | **`Δln Z = +3.89 ± 0.13` (`49:1`!)**, `Δχ² = -12.24` (`n_s: 0.9702→0.9659`) | Sweeps **No SN (`+1.92`), PP (`+2.64`), Dovekie (`+3.89`), U3 (`+4.87`)** & `TE` (`-5.85`)! |
+| **`SR_Best_0p` `x^(exp(-x))`** | 6p (**0 DE knobs**) | **`Δln Z = +3.05 ± 0.14` (`21:1`)**, `Δχ² = -6.42`, best `RSD` (`14.86`) & `ISW` (`2.72`) | Beats $\Lambda$CDM with 0 knobs; leaves `n_s = 0.9715`, `low_ee = 6.12` |
+| **`DS_Noon_Thawing` (DM→DE)** | 7p · 0.0σ LIGO BBH | **`Δln Z = +1.97 ± 0.30` (`7.2:1`)**, best `PR4` lens (`8.42`, `A_L^pp = 1.007`) | `9.1%` DM→DE (`S₈_PPF = 0.817` vs. 2-fluid **`S₈ = 0.753`**!) |
+| **`w0waCDM`** / **`wCDM`** | 8p / 7p · Exact IS | `w0wa`: **`+1.04 ± 0.16`** (`Δχ²=-12.17`); `wCDM`: **`-2.88 ± 0.18`** | `w0wa` beats compressed `+0.31`; constant `w ≠ -1` excluded |
+| **Neutrino Mass Squeeze (`Σm_ν`)** | vs. `0.059 eV` NO | **`LCDM < 0.034 eV` (`0.0%` > NO)** → **`SR1 < 0.161 eV` (`54.2%` > NO!)** | `SR_Best_1p` **rescues Normal Ordering** (`+3.51 ln Z_IS` vs `LCDM_mnu`)! |
+| **Peak-Smoothing `A_L` & Red-Team** | 5 Splits + 5 `ℓ`-cuts | `LCDM` nolens `1.174 ± 0.070`; `SR1` **`1.113 ± 0.049`**; `TE` `A_L = 0.921` | Evolving DE softens `A_L` by ~25% (~75% independent!); high-acc `Δχ² ≤ 0.09` |
 
-### 2. Visual Atlas (`results/exp15_stage6_reality_check/`)
-[`fig1_planck_tt_and_bk18_bb.png`](results/exp15_stage6_reality_check/fig1_planck_tt_and_bk18_bb.png) · [`fig2_unified_bayesian_scoreboard.png`](results/exp15_stage6_reality_check/fig2_unified_bayesian_scoreboard.png) · [`fig3_future_telescopes_and_fnl.png`](results/exp15_stage6_reality_check/fig3_future_telescopes_and_fnl.png) · [`fig4_redteam_cv_nulls_and_de_rescue.png`](results/exp15_stage6_reality_check/fig4_redteam_cv_nulls_and_de_rescue.png)
+### 2. Visual Atlas (`results/exp16_full_cmb_boltzmann_arena/`)
+[`fig1_fullsky_tt_te_ee_and_lensing.png`](results/exp16_full_cmb_boltzmann_arena/fig1_fullsky_tt_te_ee_and_lensing.png) · [`fig2_bayesian_evidence_and_compressed_shift.png`](results/exp16_full_cmb_boltzmann_arena/fig2_bayesian_evidence_and_compressed_shift.png) · [`fig3_three_anomalies_AL_mnu_isw_S8.png`](results/exp16_full_cmb_boltzmann_arena/fig3_three_anomalies_AL_mnu_isw_S8.png) · [`fig4_redteam_splits_jackknife_and_cs2.png`](results/exp16_full_cmb_boltzmann_arena/fig4_redteam_splits_jackknife_and_cs2.png)
+
+---
+
+<details>
+<summary><b>Cycle 14 Archive (Cosmic Origin Mission Spine Stage 6: The Reality Check — A vs. B vs. C)</b></summary>
+
+- **Exact `CAMB 2.0.5` vs. Planck R3 (`0.123%` median / `0.495%` max):** Falsified `Φ²` (`-42.54 ln Z`), `FLT N++` (`-999.94`), and `1F Ekpyrotic` (`-284,827`); on full modern data `C2 · CDL Open SYM0` led (`+5.98 ln Z`, `397:1`) over `A2 · HH SYM0` (`+3.55`), `B2 · LQC IR-cut SYM0` (`+3.33`), `C1 · CDL Open R²` (`+2.44`), and `B4b · 2F Ekpyrotic` (`+1.66`), while pure CMB flipped back to `R²` and `2,000` random skies gave low-$\ell$ `LEE p = 22.9%`. ([Stage 6 Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/stage6_reality_check.html) · [`results/exp15_stage6_reality_check/`](results/exp15_stage6_reality_check/))
+
+</details>
 
 ---
 

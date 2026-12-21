@@ -93,14 +93,20 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
   - **5-Pronged Red-Team Battery:** `MICROSCOPE` WEP kills linear $|\zeta_\alpha| > 2.50\times 10^{-6}$, `Keck` vs. `VLT` shows a `4.69σ` calibration dipole erased by `ESPRESSO` (`-0.29 ± 0.57 ppm`, `LOQO max 1.63σ`), Oklo hits a QCD–EM blindness pole at $S - R = +0.11$, and `200` synthetic nulls verify `1.5%` Clean FP(`>2.5`) vs. **`69.0%`** Contaminated Legacy FP!
 - [x] **Compounding deliverable:** `src/varying_constants.py`, `experiments/exp09_quantum_to_cosmos_bridge.py`, `results/exp09_quantum_to_cosmos_bridge/` (5 publication figures + `scorecard.json`) + `LEARNING_GUIDE.md` Sections 30–33.
 
-## Phase 10 — Full-Sky CMB $C_\ell^{TT,TE,EE}$ & Exact Late-DE Joint MCMC *(NEXT FRONTIER)*
-- [ ] Upgrade from compressed Planck distance priors to direct `CAMB` Boltzmann CMB angular power spectra ($C_\ell^{TT,TE,EE}$, CMB lensing $C_\ell^{\phi\phi}$) coupled to `DESI DR2 + Pantheon+ / DES-SN5YR` to test whether Cycle 5's empirical `SR_Best_1p` floor or `DS_Noon_Thawing` relieves late-ISW and $S_8$ anomalies simultaneously.
+## Phase 10 — Full-Sky CMB $C_\ell^{TT,TE,EE,\phi\phi}$ & Exact Late-DE Joint MCMC ✅ *(DONE — Cycle 15 / Exp 16)*
+- [x] Upgraded from 3-number compressed Planck distance priors to exact `CAMB 2.0.5` full-sky Boltzmann radiative transfer across **official `Planck 2018 plik_lite_v22` (`TT+TE+EE`, 613 bins, exact $613\times 613$ cov, `-1.71e-13` match vs. Cobaya), `low-ℓ` log-normal `TT+EE`, `Planck PR4` NPIPE lensing $C_L^{\phi\phi}$, & `PR4` ISW-lensing $C_\ell^{T\phi}$** (`scripts/fetch_data.sh [10/10]`, [`src/full_cmb.py`](src/full_cmb.py), [`exp16`](experiments/exp16_full_cmb_boltzmann_arena.py), [Phase 10 Interactive Simulator](docs/toys/phase10_full_sky_cmb.html)):
+  - **`SR_Best_1p` (`((p₀/x))^x`) sweeps every survey** — `No SN` (`+1.92`), `Pantheon+` (`+2.64`), **`DES-Dovekie` (`+3.89 ± 0.13 ln Z_IS`, `49:1` vs. `+0.50` compressed!)**, `Union3` (`+4.87`, `131:1`!) — AND every Planck spectrum (`TT -10.90`, **`TE -5.85` at `A_L = 0.921`!**, `EE -7.86`, `TEEE -7.31`), snapping `n_s: 0.9702→0.9659` (healing **Starobinsky $R^2$**) and **rescuing Neutrino Normal Ordering** (`LCDM < 0.034 eV, 0.0% > 0.059 eV` → **`SR_Best_1p < 0.161 eV, 54.2% > 0.059 eV`, `+3.51 ln Z_IS`!**).
+  - **`SR_Best_0p` (0 extra knobs)** hits `+3.05 ± 0.14 ln Z_IS` (`21:1`, best `RSD_24 = 14.86` & `ISW_mTT = 2.72`); **`DS_Noon_Thawing`** hits `+1.97 ± 0.30` (best `PR4` lens `8.42`, `S₈_PPF = 0.817` vs. 2-fluid `0.753`); `w0waCDM` hits `+1.04 ± 0.16`.
+  - **Honest `A_L` Verdict:** `LCDM` nolens reproduces Planck `1.174 ± 0.070`; `SR_Best_1p` only softens `A_L` by ~25% (`1.132 → 1.113 ± 0.049`, ~75% independent!), and `c_s²` clustering drops `D₂^TT` (`1069 → 935 μK²`).
 
-## Phase 11 — Prebiotic Quantum Astrochemistry, Stellar $^{7}\mathrm{Li}$ Burning & GW Standard Sirens
+## Phase 11 — Prebiotic Quantum Astrochemistry, Stellar $^{7}\mathrm{Li}$ Burning & GW Standard Sirens *(NEXT FRONTIER)*
 - [ ] **Cross-Domain Bridge (Quantum Chemistry $\times$ Star Formation $\times$ Nuclear Physics $\times$ Gravitational Waves):**
   - Couple `PySCF X2C` + `ASE` to compute ab initio **liquid-water hydrogen-bond clusters** ($(\mathrm{H}_2\mathrm{O})_n$) and **interstellar prebiotic reaction barriers** ($\mathrm{CO} + \mathrm{H}_2 \to \mathrm{H}_2\mathrm{CO} / \mathrm{CH}_3\mathrm{OH}$, $\mathrm{HCN}$, glycine precursors) under cosmic-ray & varying-constant environments.
   - Couple `PRyMordial` + `pynucastro` stellar mixing to attack the **$10.8\sigma$ Cosmic Lithium Problem** at the bridge between Big Bang nuclear physics and stellar astrophysics.
   - Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a multi-messenger $H_0$ + CCBH $\kappa(z)$ test.
+
+## Phase 12 — Independent `PR4 CamSpec / HiLLiPoP` & `ACT DR6 + SPT-3G` Lensing + Physical Derivation of `SR_Best_1p` *(NEW FRONTIER)*
+- [ ] Cross-check Phase 10's `SR_Best_1p` (`+3.89 ln Z_IS`, `Σm_ν` rescue) and `A_L` (`1.174 → 1.113`) against **independent Planck PR4 `CamSpec`/`HiLLiPoP` + `ACT DR6` + `SPT-3G` lensing** (where `A_L` shrinks to `~1.04–1.08`), AND derive exact **scalar-field / modified-gravity Lagrangians** generating `X(z) = p₀^z (1+z)^{-(1+z)}` (plus coupled 2-fluid `CAMB` Boltzmann perturbations for `DS_Noon_Thawing` and clustering `c_s² → 0`!).
 
 ---
 

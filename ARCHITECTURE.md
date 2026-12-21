@@ -80,6 +80,7 @@ flowchart TD
 | Layer / Module | Role & Physics Owned | Key Public Symbols | Speed Class | When to Use |
 | :--- | :--- | :--- | :--- | :--- |
 | **`src/physics_bridge.py`** | Unified cross-epoch orchestrator (`UniverseState` $\to$ 6 engines) | `UniverseState`, `evaluate_universe`, `run_inflation`, `run_bbn`, `run_cmb_and_background`, `run_halos`, `run_stellar_nuclear`, `run_chemistry` | `~1-5s` cached | End-to-end Phase 7/8 pipelines, cross-engine chaining, counterfactual tests |
+| **`src/full_cmb.py`** | Phase 10 full-sky exact `CAMB 2.0.5` CMB (`plik_lite_v22` 613 bins, `low-ℓ` `TT+EE`, `PR4` lensing & ISW) + parallel GN/IS Bayesian engine | `PlanckPlikLite2018`, `PlanckLowPy2018`, `PlanckPR4Lensing`, `PlanckPR4ISWLensing`, `FullSkyJointLikelihood`, `run_full_cmb_inference` | `~0.8s/call` (4 workers) | Exact `TT/TE/EE/φφ/Tφ`, `A_L`, `Σm_ν` & DE Boltzmann inference |
 | `src/quantum_bounce.py` | Mission Spine Stage 4 LQC holonomy bounce, 3-axis Bianchi-I LQC, Ekpyrotic BKL erasure, Mukhanov–Sasaki bounce modes & `SPA+BK18+DESI2` bridge | `lqc_parameters`, `solve_lqc_background_and_riemann`, `solve_bianchi1_lqc_bounce`, `solve_ekpyrotic_anisotropic`, `solve_bounce_perturbations`, `solve_lqc_inflaton_dynamics`, `confront_bounces_with_real_cmb`, `export_stage4_toy_payload` | `< 20 ms`–`4 s` | LQC / Ekpyrotic bounce trajectories, shear BKL tests & bounce CMB ripples |
 | `src/no_boundary.py` | Mission Spine Stage 3 Wick-rotated 4D $S^4$ geometry, `DOP853` Wheeler–DeWitt tunneling, complex HH instantons, `SPA+BK18+DESI2` amplitude check & Picard–Lefschetz stability | `verify_south_pole_geometry`, `solve_wdw_tunneling`, `solve_complex_no_boundary_instanton`, `confront_no_boundary_with_real_cmb`, `analyze_picard_lefschetz_stability`, `export_stage3_toy_payload` | `< 10 ms`–`2 s` | Imaginary-time South Pole geometry, WDW tunneling & quantum stability |
 | `src/singularity_wall.py` | Mission Spine Stage 2 4D Christoffel-Riemann curvature, Raychaudhuri focusing+shear, 8 quantum breakdown walls & BK18/BGV ceiling | `SingularityProfile`, `verify_4d_riemann_numerical`, `analyze_singularity_wall`, `integrate_raychaudhuri_with_shear`, `evaluate_inflation_singularity_bound`, `export_stage2_toy_payload` | `< 15 ms` | Curvature invariants (`K, R, Weyl^2`), Kasner shear & Planck breakdown sims |
@@ -155,10 +156,12 @@ flowchart TD
 | `data/growth_rsd/` | 24 RSD `f*sigma8(z)` measurements (`primary_24`, `gold_17`) | `scripts/fetch_data.sh` | `src.datasets.load_growth_rsd` | `exp05`, `exp06` |
 | `data/ligo/` | 273 deduplicated GWTC-2.1–5.0 BBH mergers (`391` total) | `scripts/fetch_gwtc_catalogs.py` | `src.gwtc_ccbh.load_gwtc_bbh_catalog` | `exp04` |
 | `data/inflation/` | Planck18 / ACT DR6 / SPT-3G D1 / BK18 / DESI2 chains & 2D grids | `scripts/fetch_data.sh` + `scripts/extract_inflation_archives.py` | `src.inflation_arena.InflationArchive` | `exp06` |
+| `data/planck_r3/` | Planck 2018 R3 full/binned `TT/TE/EE` + minimum-theory spectra | `scripts/fetch_data.sh [9/9]` | `src.origin_showdown` | `exp15`, `exp16` |
+| `data/planck_full/` & `data/cmb_lensing/planck_pr4/` | Planck 2018 `plik_lite_v22` (613 bins, full cov), `low-ℓ` `TT+EE`, `PR4 NPIPE` lensing & ISW-lensing | `scripts/fetch_data.sh [10/10]` | `src.full_cmb` | `exp16` |
 
 ---
 
-## 5. Experiment Lineage & Horizon II Plug-In Map (`exp01`–`exp08`)
+## 5. Experiment Lineage & Horizon II/III Plug-In Map (`exp01`–`exp16`)
 
 | Experiment | Phase & Status | Core Modules / Engines Wired | Results Directory |
 | :--- | :--- | :--- | :--- |
@@ -175,8 +178,11 @@ flowchart TD
 | `experiments/exp11_singularity_wall.py` | **Spine Stage 2** ✅ | `singularity_wall.py`, `clock_rewind.py`, `datasets.py`, `likelihoods.py`, `inference.py`, `inflation_arena.py` | `results/exp11_singularity_wall/` |
 | `experiments/exp12_hawking_no_boundary.py` | **Spine Stage 3** ✅ | `no_boundary.py`, `singularity_wall.py`, `inflation.py`, `inflation_arena.py` | `results/exp12_hawking_no_boundary/` |
 | `experiments/exp13_quantum_bounce.py` | **Spine Stage 4** ✅ | `quantum_bounce.py`, `singularity_wall.py`, `clock_rewind.py`, `inflation.py`, `inflation_arena.py` | `results/exp13_quantum_bounce/` |
+| `experiments/exp14_tunneling_eternal_inflation.py` | **Spine Stage 5** ✅ | `tunneling_eternal.py`, `no_boundary.py`, `inflation.py`, `inflation_arena.py` | `results/exp14_tunneling_eternal_inflation/` |
+| `experiments/exp15_stage6_reality_check.py` | **Spine Stage 6** ✅ | `origin_showdown.py`, `camb`, `no_boundary.py`, `quantum_bounce.py`, `tunneling_eternal.py` | `results/exp15_stage6_reality_check/` |
+| `experiments/exp16_full_cmb_boltzmann_arena.py` | **Phase 10** ✅ | `full_cmb.py`, `dark_sector.py`, `growth.py`, `datasets.py`, `camb` (`plik_lite` + `PR4` lensing & ISW) | `results/exp16_full_cmb_boltzmann_arena/` |
 
-**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, `MISSION_SPINE.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`, plus interactive HTML simulators such as `docs/toys/stage1_rewinding_clock.html`, `docs/toys/stage2_singularity_wall.html`, `docs/toys/stage3_no_boundary.html`, and `docs/toys/stage4_quantum_bounce.html`).
+**Knowledge & Curriculum Outputs:** Every cycle updates `LAB_LOG.md`, `README.md`, `ROADMAP.md`, `LEARNING_GUIDE.md`, `CURRICULUM.md`, `MISSION_SPINE.md`, and the self-contained mobile study web app under `docs/` (`docs/index.html`, `docs/data.js`, `docs/app.js`, plus interactive HTML simulators in `docs/toys/` including `phase10_full_sky_cmb.html`).
 
 ---
 

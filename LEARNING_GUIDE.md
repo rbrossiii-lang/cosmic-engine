@@ -486,3 +486,33 @@ If giant temperature ripples are blurred by Cosmic Variance, how will humans *ac
   1. **Primordial Gravitational Waves (`B`-modes, `r`):** Unlike temperature, faint curling `B`-modes directly fingerprint the *energy scale* of creation. **Simons Observatory (`σ_r = 0.003`)** catches `SYM0 arctan²` at `≥ 3σ` **`72%`** of the time; **LiteBIRD (`σ_r = 0.001`)** catches `SYM0` at **`≥ 5σ` (100%!)**, catches `Starobinsky R²` at **`≥ 3σ` (71%)**, and lets a zero-`r` **2-Field Ekpyrotic Bounce** kill `R²` (`93%` at `2σ`)!
   2. **Three-Point Clumpiness (`f_NL^local`):** Single-field inflation (`A` & `C`) makes almost pure bell-curve ripples (`f_NL ≈ +0.015`). Classic **2-field Ekpyrotic** bends fields together into skewed triangles (`f_NL ±[5, 50]`), already squeezed by Planck IX (`-0.9 ± 5.1`) — and **SPHEREx / galaxy surveys (`σ_fNL ≈ 1.0`)** will nail `f_NL = 6` at **`≥ 3σ` 100% of the time!**
 
+
+---
+
+## Section 52 — Upgrading From 3 Summary Numbers to the Full 2,508-Note Cosmic Symphony *(Cycle 15 — Phase 10)*
+
+Play with all 613 real Planck `TT/TE/EE` points and 9 `PR4` gravitational lensing bins live in our **[Interactive Phase 10 Full-Sky CMB Simulator](docs/toys/phase10_full_sky_cmb.html)**!
+
+Before Phase 10, our lab summarized the entire baby-universe sky map with just **3 numbers** — like reviewing an entire orchestra concert by writing down only its *volume*, *tempo*, and *key*. Now `CAMB` simulates **all 2,508 sound-wave overtones** across temperature (`TT`), light polarization (`TE` & `EE`), and bent starlight (`PR4` gravitational lensing), matching official Planck/Cobaya code to **`1.7 × 10⁻¹³`**!
+- **What stunned us when we turned on the full symphony:** Under rigid `ΛCDM`, `DESI DR2` galaxies drag cosmic matter density down (`Ω_m = 0.303`), which quietly breaks Planck's baby-universe harmony — pushing `n_s` up to `0.9702` and reionization `τ` up to `0.0607`!
+- Our lab's 1-parameter discovered law **`SR_Best_1p` (`p₀^z (1+z)^{-(1+z)}`)** lets dark energy breathe gently, letting `n_s` snap right back to **`0.9659`** (right on top of Starobinsky $R^2$ inflation!), `τ` snap back to **`0.0505`**, improving **Planck high-ℓ `TT+TE+EE` by `-3.09`**, **low-ℓ `EE` by `-1.60`**, **DESI DR2 by `-3.88`**, and **DES-Dovekie by `-4.64`** — surging from `+0.50` to **`+3.89 ± 0.13 ln Z` (`49:1` odds vs. `ΛCDM`)**!
+- **Even without ANY supernovae on Earth**, `SR_Best_1p` beats `ΛCDM` by **`Δχ² = -7.75` (`+1.92 ln Z`)** — and beats `ΛCDM` across `Pantheon+` (`+2.64`), `DES-Dovekie` (`+3.89`), `Union3` (`+4.87`), AND **pure polarization `TE` (`-5.85`) / `EE` (`-7.86`)**!
+
+---
+
+## Section 53 — The `A_L` "Wavy Swimming Pool" Mystery *(Cycle 15 — Phase 10)*
+
+Imagine staring at sharp black-and-white mosaic tiles at the bottom of a swimming pool. When ripples cross the water surface, the crisp edges blur — bright tiles dim slightly and dark grout lines lighten up.
+- Light from the Big Bang travels 13.8 billion years past giant webs of dark matter that bend its path (**gravitational lensing**), slightly blurring the sharp sound-wave peaks and troughs in Planck's temperature map!
+- Astronomers multiply that blurring strength by a dial called **`A_L`** (`1.00` = normal Einstein gravity). Our exact `CAMB` fit to Planck 2018 CMB-only gives **`A_L = 1.174 ± 0.070` (`+2.48σ`)** — matching the famous official Planck anomaly (`1.180 ± 0.065`) to **`0.006`**!
+- **The honest test:** Did `SR_Best_1p` "kill" `A_L`? **No — only ~25%!** It softens `A_L` from `1.132 → 1.113 ± 0.049` (proving ~75% of the two anomalies are independent!), AND even inside pure `TE` polarization where **`A_L = 0.921 ± 0.167` (zero anomaly!)**, `SR_Best_1p` STILL beats `ΛCDM` by **`-5.85` in `χ²`**.
+
+---
+
+## Section 54 — The Neutrino Mass Squeeze (How Dark Energy Saves Ghost Particles) *(Cycle 15 — Phase 10)*
+
+Neutrinos are tiny, near-light-speed ghost particles streaming through your fingernail by the trillions every second. Because they move so fast, they refuse to sit still inside baby galaxies — **smearing out small cosmic clumps** and pulling the gravitational-lensing curve (`C_L^φφ`) downward!
+- Underground laboratory detectors prove the three neutrino species combined **must weigh at least `0.059 eV`** ("Normal Ordering").
+- Yet when we plug **rigid `ΛCDM`** into exact full-sky `CAMB` + `PR4` lensing + `DESI DR2` + `DES-Dovekie`, it **squeezes neutrinos straight against zero** — median **`0.012 eV`**, **`95% < 0.034 eV`**, giving **`0.00%` chance** of clearing the `0.059 eV` laboratory floor!
+- Swap in **`SR_Best_1p`**, and the vise pops right open: neutrino mass rebounds to median **`0.052 eV`**, **`95% < 0.161 eV`**, giving **`54.2%`** probability above `0.059 eV` — while beating `LCDM_mnu` by **`+3.51 ± 0.24 ln Z` (`33:1`)**! (Note: because `SR_Best_1p` was originally found among 341 symbolic laws, we stay strict skeptics and await independent `PR4 CamSpec/HiLLiPoP` + `ACT DR6` lensing + a true fundamental physics derivation!)
+

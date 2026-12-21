@@ -104,4 +104,40 @@ for pf in \
     -o "$ROOT_DIR/data/planck_r3/$pf"
 done
 
-echo "All 9 public astrophysics dataset suites downloaded successfully!"
+echo "[10/10] Fetching Phase 10 Full-Sky CMB (Planck 2018 plik_lite_v22, low-l TT+EE, PR4 NPIPE lensing & ISW-lensing)..."
+mkdir -p "$ROOT_DIR/data/planck_full/planck2018_plik_lite" "$ROOT_DIR/data/planck_full/planck2018_low_ell" "$ROOT_DIR/data/planck_full/planck_low_py" "$ROOT_DIR/data/cmb_lensing/planck_pr4/isw_lmax99"
+for f in blmax.dat blmin.dat bweight.dat c_matrix_plik_v22.dat cl_cmb_plik_v22.dat readme.txt; do
+  curl -fsSL --max-time 60 "https://raw.githubusercontent.com/heatherprince/planck-lite-py/master/data/planck2018_plik_lite/$f" \
+    -o "$ROOT_DIR/data/planck_full/planck2018_plik_lite/$f"
+done
+for f in CTT_bin_low_ell_2018.dat blmax_low_ell.dat blmin_low_ell.dat bweight_low_ell.dat plmin_low_ell.dat readme.txt; do
+  curl -fsSL --max-time 30 "https://raw.githubusercontent.com/heatherprince/planck-lite-py/master/data/planck2018_low_ell/$f" \
+    -o "$ROOT_DIR/data/planck_full/planck2018_low_ell/$f"
+done
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/heatherprince/planck-lite-py/master/data/Dl_planck2015fit.dat" \
+  -o "$ROOT_DIR/data/planck_full/Dl_planck2015fit.dat"
+for f in lognormal_fit_2bins_TT.txt lognormal_fit_3bins_EE.txt; do
+  curl -fsSL --max-time 30 "https://raw.githubusercontent.com/heatherprince/planck-low-py/master/data/$f" \
+    -o "$ROOT_DIR/data/planck_full/planck_low_py/$f"
+done
+PR4_RAW="https://raw.githubusercontent.com/carronj/planck_PR4_lensing/main/planckpr4lensing/data_pr4"
+PR4_PRE="pp_consext8_npipe_smicaed_TiPi_jTP_pre30T_kfilt_rdn0cov_PS1"
+for f in \
+  "${PR4_PRE}.dataset" "${PR4_PRE}_bandpowers.dat" "${PR4_PRE}_cov.dat" \
+  "${PR4_PRE}_lensing_fiducial_correction.dat" "${PR4_PRE}_CMBmarged.dataset" \
+  "${PR4_PRE}_CMBmarged_cov.dat" "${PR4_PRE}_CMBmarged_lensing_fiducial_correction.dat" \
+  "FFP10_wdipole_lensedCls.dat" "FFP10_wdipole_lenspotentialCls.dat"; do
+  curl -fsSL --max-time 30 "$PR4_RAW/$f" -o "$ROOT_DIR/data/cmb_lensing/planck_pr4/$f"
+done
+for sub in "${PR4_PRE}_window" "${PR4_PRE}_lens_delta_window"; do
+  mkdir -p "$ROOT_DIR/data/cmb_lensing/planck_pr4/$sub"
+  for i in $(seq 1 9); do
+    curl -fsSL --max-time 30 "$PR4_RAW/$sub/window${i}.dat" -o "$ROOT_DIR/data/cmb_lensing/planck_pr4/$sub/window${i}.dat"
+  done
+done
+for fn in meas.txt Dl_fids.txt cov.txt bmmcs.txt Rfid.txt binarr_tt.txt binarr_pt.txt binarr_pp.txt README.txt; do
+  curl -fsSL --max-time 30 "$PR4_RAW/iswliks/jtlik_data_lmax99_PR4_July25/$fn" \
+    -o "$ROOT_DIR/data/cmb_lensing/planck_pr4/isw_lmax99/$fn"
+done
+
+echo "All 10 public astrophysics dataset suites downloaded successfully!"
