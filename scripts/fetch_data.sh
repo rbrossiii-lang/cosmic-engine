@@ -140,4 +140,33 @@ for fn in meas.txt Dl_fids.txt cov.txt bmmcs.txt Rfid.txt binarr_tt.txt binarr_p
     -o "$ROOT_DIR/data/cmb_lensing/planck_pr4/isw_lmax99/$fn"
 done
 
-echo "All 10 public astrophysics dataset suites downloaded successfully!"
+echo "[11/11] Fetching Phase 12 CMB-SPA Multi-Telescope Archives (CamSpec-NPIPE-lite PR4, ACT DR6 lite, SPT-3G D1 lite, ACT+SPT+Planck lensing)..."
+mkdir -p "$ROOT_DIR/data/camspec_npipe_lite" "$ROOT_DIR/data/act_dr6_lite" "$ROOT_DIR/data/spt3g_d1_lite/windows" "$ROOT_DIR/data/cmb_lensing/act_dr6_spt/v1.2"
+curl -fsSL --max-time 120 "https://github.com/HTJense/camspec_npipe-lite/releases/download/v1.0/CamSpec_NPIPE_cmb_sacc.tar.gz" \
+  -o /tmp/camspec_npipe.tgz && tar -xzf /tmp/camspec_npipe.tgz -C "$ROOT_DIR/data/camspec_npipe_lite" && rm -f /tmp/camspec_npipe.tgz
+curl -fsSL --max-time 60 "https://raw.githubusercontent.com/ACTCollaboration/DR6-ACT-lite/main/act_dr6_cmbonly/data/act_dr6_cmb_sacc.fits" \
+  -o "$ROOT_DIR/data/act_dr6_lite/act_dr6_cmb_sacc.fits"
+for f in SPT3G_D1_TnE_lite.yaml SPT3G_D1_TnE_lite_bdp.txt SPT3G_D1_TnE_lite_cov.txt; do
+  curl -fsSL --max-time 30 "https://raw.githubusercontent.com/SouthPoleTelescope/spt_candl_data/main/spt_candl_data/SPT3G_D1_TnE_v0/lite/$f" \
+    -o "$ROOT_DIR/data/spt3g_d1_lite/$f"
+done
+for wf in TT_lxl_window_functions.txt TE_lxl_window_functions.txt EE_lxl_window_functions.txt; do
+  curl -fsSL --max-time 60 "https://raw.githubusercontent.com/SouthPoleTelescope/spt_candl_data/main/spt_candl_data/SPT3G_D1_TnE_v0/lite/windows/$wf" \
+    -o "$ROOT_DIR/data/spt3g_d1_lite/windows/$wf"
+done
+SPT_LENS_RAW="https://raw.githubusercontent.com/qujia7/spt_act_likelihood/main/act_dr6_spt_lenslike/data/v1.2"
+for f in README binning_matrix_act.txt binning_matrix_planck.txt clkk_bandpowers_act.txt clkk_bandpowers_planck.txt \
+  covmat_act.txt covmat_act_cmbmarg.txt covmat_actplanck.txt covmat_actplanck_cmbmarg.txt \
+  covmat_actplanckspt3g_analytic_offdiagonal.txt covmat_actplanckspt3g_analytic_offdiagonal_no_cmbmarg.txt \
+  covmat_actspt3g.txt covmat_actspt3g_no_cmbmarg.txt muse_likelihood.npz; do
+  curl -fsSL --max-time 30 "$SPT_LENS_RAW/$f" -o "$ROOT_DIR/data/cmb_lensing/act_dr6_spt/v1.2/$f"
+done
+if [ ! -f "$ROOT_DIR/data/cmb_lensing/act_dr6_spt/v1.2/act_planck_corr_cache.npz" ]; then
+  curl -fsSL --max-time 180 "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/likelihood/data/ACT_dr6_likelihood_v1.2.tgz" \
+    -o /tmp/act_dr6_lens.tgz && tar -xzf /tmp/act_dr6_lens.tgz -C "$ROOT_DIR/data/cmb_lensing/act_dr6_spt" && rm -f /tmp/act_dr6_lens.tgz
+fi
+if [ -x "/home/antigravity/.venv-cosmo/bin/python" ]; then
+  /home/antigravity/.venv-cosmo/bin/python "$ROOT_DIR/scripts/build_cmb_spa_caches.py"
+fi
+
+echo "All 11 public astrophysics dataset suites downloaded successfully!"

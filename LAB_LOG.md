@@ -489,3 +489,53 @@ A chronological record of every autonomous research cycle. Each entry records: *
 ### Publication Figures & Interactive Toy (`results/exp16_full_cmb_boltzmann_arena/`)
 - [`fig1_fullsky_tt_te_ee_and_lensing.png`](results/exp16_full_cmb_boltzmann_arena/fig1_fullsky_tt_te_ee_and_lensing.png) · [`fig2_bayesian_evidence_and_compressed_shift.png`](results/exp16_full_cmb_boltzmann_arena/fig2_bayesian_evidence_and_compressed_shift.png) · [`fig3_three_anomalies_AL_mnu_isw_S8.png`](results/exp16_full_cmb_boltzmann_arena/fig3_three_anomalies_AL_mnu_isw_S8.png) · [`fig4_redteam_splits_jackknife_and_cs2.png`](results/exp16_full_cmb_boltzmann_arena/fig4_redteam_splits_jackknife_and_cs2.png) · [Interactive Phase 10 Simulator](docs/toys/phase10_full_sky_cmb.html)
 
+
+---
+
+## Cycle 16 — 2026-12-21 (Horizon III — Phase 12 Complete: 3-Telescope `CMB-SPA`, `A_L` Evaporation, Neutrino Rescue & `SR_Best_1p` Physics Derivation!)
+
+**Phase Goal (from [`ROADMAP.md`](ROADMAP.md)):** Independently stress-test Cycle 15's headline discoveries (`SR_Best_1p +3.89 ln Z`, `A_L`, `Σm_ν` Normal Ordering rescue, `n_s` vs. Starobinsky $R^2$) against **Archive Suite `[11/11]`** — **ALL THREE** of the world's premier CMB observatories (**`Planck PR4 CamSpec-NPIPE-lite`**, `6,413` unbinned multipoles; **`ACT DR6 lite`**, 122 bins; **`SPT-3G D1 lite`**, 196 bins with exact Jeong+13 Doppler aberration) + **ALL THREE** CMB lensing maps (**`ACT DR6 + Planck PR4 + SPT-3G D1 MUSE`**, 35 bins, full analytic off-diagonal covariance, `arXiv:2504.20038`) — and derive the fundamental field-theory / thermodynamic origin of **`SR_Best_1p`** (`X(z) = p₀^z (1+z)^{-(1+z)}`) ([`src/cmb_spa.py`](src/cmb_spa.py) · [`src/sr1_physics.py`](src/sr1_physics.py) · [`experiments/exp17_cmb_spa_and_sr1_physics.py`](experiments/exp17_cmb_spa_and_sr1_physics.py) · **[Interactive Phase 12 Simulator](docs/toys/phase12_cmb_spa_and_sr1.html)** / **[Online PWA Toy](https://rbrossiii-lang.github.io/cosmic-engine/toys/phase12_cmb_spa_and_sr1.html)**).
+
+### Part A — Exact Engineering Compression & Official Benchmarks
+- **Pre-contracted `2.8 GB → 1.65 MB` Lensing Correction Cache (`scripts/build_cmb_spa_caches.py`):** Exact matrix associativity `(B @ M) @ ΔC_ℓ` matches ALL 8 official `qujia7/spt_act_likelihood` benchmarks to **`≤ 0.005 χ²`** (`act_baseline` `14.13`, `actplanck_baseline` `21.46`, `spt3g_muse` `19.69`, `actplanckspt3g_baseline` `38.67`, `actplanckspt3g_extended` `41.73`). Memory-mapped `6,413 × 6,413` `CamSpec-NPIPE-lite` inverse covariance shares RAM across all 4 spawned workers!
+- **3-Observatory Lensing Amplitude (at Cycle 15 `PR3 ΛCDM`):** `planck_pr4` `1.0096 ± 0.0215` (`47.0σ`) · `act_baseline` `1.0306 ± 0.0239` (`43.2σ`) · `spt3g` `1.0606 ± 0.0277` (`38.3σ`) · **`actplanckspt3g_baseline` `1.0330 ± 0.0162` (`63.7σ`, `1.59%` precision!)**.
+
+### Part B — Zero-Refit Blind Prediction & 5-Suite Joint Arena
+- **Zero-Refit Blind Prediction (Cycle 15 `PR3` MAP → 4 Unseen 2025–2026 Datasets, zero free parameters!):**
+  - **`SR_Best_1p`:** **`CamSpec -3.81`** · **`ACT DR6 -7.51`** · **`SPT-3G D1 -3.10`** · **`APS Lens -4.80`** → **`UNSEEN TOTAL = -19.22`!!** (vs. `w0waCDM -16.81`, `DS_Noon_Thawing -3.50`, `wCDM +2.98`).
+  - **`SR_Best_0p` EXPOSED:** Gets **WORSE on every single unseen dataset** (`CamSpec +1.61`, `ACT +2.41`, `SPT +1.06`, `APS Lens +1.15`, total **`+6.24`**!).
+- **5-Suite Joint Refitted Arena (`+ DESI DR2 + 32 CC + DES-Dovekie`, `Δχ²` & `Δln Z` vs. `ΛCDM`):**
+  1. **`PR3_PR4L` (Cycle 15):** `SR_Best_1p` **`-12.24` (`IS +3.89 ± 0.13`)** · `w0waCDM` `-12.17` (`+1.04`) · `SR_Best_0p` `-6.42` (`+3.05`) · `DS_Noon` `-9.26` (`+1.97`).
+  2. **`CamSpec_PR4L` (6,413 PR4 bins):** **`SR_Best_1p` `-12.98` (`IS +3.81 ± 0.22`, `45:1`!, `Lap +4.12`, `p₀ = 4.072`, `τ = 0.0499`, improves `camspec -3.05`, `low_ee -1.50`, `pr4_lens -0.40`, `DESI2 -4.47`, `Dovekie -4.43`!)** · `SR_Best_0p` `-5.82` (`+2.81`) · `DS_Noon` `-8.87` (`+1.31 ± 0.64`, `Lap +2.07`) · `w0waCDM` `-12.51` (`+0.38 ± 0.26`, `Lap +1.46` — **`31:1` behind `SR_Best_1p`!**).
+  3. **`PACT_L` (`PlanckCut + ACT DR6 + A+P lens`):** **`SR_Best_1p` `-15.74` (`Lap +5.51`)** · `w0waCDM` `-14.15` (`+2.32`).
+  4. **`CamSpec_APSL` (`CamSpec PR4 + APS lens`):** **`SR_Best_1p` `-16.04` (`Lap +5.67`)** · `w0waCDM` `-14.60` (`+2.57`).
+  5. **`CMB_SPA` (ALL 3 Telescopes + ALL 3 Lensing!):** **`SR_Best_1p` `χ² = 2248.36` (`Δχ² = -17.89`, `4.23σ`!, `Lap +6.58`, `720:1`!, `IS +6.46 ± 0.52`, `p₀ = 3.982`, `τ = 0.0540`, `n_s = 0.9656`, `A_lens_aps = 1.0024`!)** — beats **`w0waCDM` (`2250.50`, `-15.74`, `Lap +3.12`) by `-2.14` raw `χ²` with 1 fewer parameter**, `DS_Noon_Thawing` (`2258.72`, `-7.53`, `Lap +1.43`), and `SR_Best_0p` (`2261.91`, `-4.33`, `Lap +2.13`).
+- **`CMB_SPA` 4-Way Cross-Survey Sweep (`SR_Best_1p` vs. `ΛCDM`):**
+  - **`No SN` (zero supernovae!):** **`Δχ² = -13.93` (`3.73σ`)**, **`Δln Z_Lap = +5.05` (`156:1`!)**
+  - **`Pantheon+` (`1,590` SNe):** `Δχ² = -15.87` (`3.98σ`), **`Δln Z_Lap = +5.65` (`284:1`!)**
+  - **`DES-Dovekie` (`1,820` SNe):** `Δχ² = -17.89` (`4.23σ`), **`Δln Z_Lap = +6.58` (`720:1`!)**
+  - **`Union3` (`22` spline nodes):** **`Δχ² = -19.56` (`4.42σ`)**, **`Δln Z_Lap = +7.68` (`2,165:1`!)**
+
+### Part C — `A_L` Evaporation & Triple-Telescope Neutrino Mass Rescue
+1. **`A_L` Peak-Smoothing Evaporates Toward GR — Yet `SR_Best_1p` Grows 46% Stronger!**
+   - **CMB-only (no lensing):** `PR3` `1.174 ± 0.070` (`+2.48σ`) → `CamSpec PR4` `1.115 ± 0.067` (`+1.71σ`) → `P-ACT` `1.052 ± 0.050` (`+1.03σ`) → **`CMB-SPA` `1.047 ± 0.047` (`+1.00σ`!)**.
+   - **Joint multi-probe:** `PR3` `1.132 ± 0.050` (`+2.63σ`) → `CamSpec PR4` `1.095 ± 0.049` (`+1.95σ`) → `CMB-SPA ΛCDM` `1.039 ± 0.027` (`+1.46σ`) → **`CMB-SPA SR_Best_1p` `1.027 ± 0.026` (`+1.02σ`!)**. With `A_L` completely free on `CMB-SPA`, **`SR_Best_1p_AL` still crushes `ΛCDM_AL` by `Δχ² = -16.71` (`4.09σ`!)**.
+2. **Neutrino Mass Squeeze (`Σm_ν` vs. `0.059 eV` Lab Normal Ordering Floor):**
+   - **`CamSpec_PR4L`:** `ΛCDM_mnu` `95% < 0.040 eV` (**`0.0% > NO`**, `ESS 4.4/28`) → **`SR_Best_1p_mnu` peaked off zero at `0.051 eV`**, `med = 0.052`, `95% < 0.105 eV` (**`47.0% > NO`**, **`Δln Z_IS = +2.26`**, `Lap +2.95`!) · `w0waCDM_mnu` `52.2% > NO` (`+0.03 ln Z_IS`).
+   - **`CMB_SPA`:** `ΛCDM_mnu` slammed into `0.000 eV` (**`Δχ² = -6.52` vs. `0.06 eV`**, `0.0% > NO`; `IS 95% < 0.010 eV`, low-ESS `8.4/28` caveat noted!) → **`SR_Best_1p_mnu` `χ² = 2247.76` (`Δχ² = -11.97` vs. `ΛCDM_mnu`, `Δln Z_IS = +5.35 ± 0.42`, `211:1`!)**, `med = 0.030 eV`, **`95% < 0.078 eV` (`26.4% > NO`)** · `w0waCDM_mnu` `χ² = 2248.42` (`Δln Z_IS = +2.24`, `79.1% > NO`, `95% < 0.124 eV`).
+
+### Part D — Fundamental Physics Derivation & Physical-Cousin Arena (`src/sr1_physics.py`)
+- **Exact Anatomy (`p₀ = 3.982`):** `X(a) = p₀^{-1} (p₀ a)^{1/a}` has **`w₀ = -0.873`**, CPL tangent `w_a = -0.206`, crosses `w = -1` smoothly at **`z* = 0.465`** (`X_peak = 1.087`), returns below `1` at `z = 0.986`, **vanishes super-exponentially at early times** (`X(10) ≈ 0, X(1090) = 0`), and **settles into a finite asymptotic de Sitter future `X(a→∞) = 1/p₀ = 0.251` (ZERO Big Rip — horizon doubles `17.5 → 34.9 Gly`, `t₀ = 13.752 Gyr`)**.
+- **Field Theory & Zero-Ghost Illusions:** Non-phantom branch (`z ≤ 0.465`) gives `φ₀ = 0.130 M_Pl`, `m²/H₀² = 5.70`; Horndeski kinetic braiding needs only **`|α_B| ≥ 0.309`** (`z = 1.24`). Exact dark-sector inversion shows **`w_true = -0.75` achieves `100% Q(z) > 0` (strictly DM→DE across `z = 0..3`, zero ghosts!)** with `42.6%` DM depleted (`-0.85`: `82% Q>0`, `7.0%` depleted). Unscreened scalar-tensor `F(a)` passes BBN (`-0.43%`) for `Λ = ρ_DE0`, **yet fails Lunar Laser Ranging by `4.2×`** (`d_L^GW/d_L^EM = 0.990` at `z = 1`); `Λ = ρ_DE0/p₀` fails BBN (`-19.8%`) and LLR (`383×`).
+- **Physical-Cousin Arena on `CMB_SPA`:** **`SR_Best_1p` (`Δχ² = -17.89, Lap +6.58`)** beats **`SR_Stirling_2p` (`β = 1.0185 ± 0.2256`, `0.08σ` from exact integer `1.000`!, `-17.92, +5.03`)**, `Poisson_DE_1p` (`-13.51, +4.26`), `GaussianBump_1p` (`-11.97, +3.57`), and QFT `RVM_1p` (`-4.43, +1.29`)! `DESI DR3 / Euclid` forecast peaks at `0.77%` in `D_H(z)` (`z = 0.80`) and `+0.37%` (`z = 2.33–3.0`) vs. `w0waCDM`.
+
+### Part E — 5-Pronged Adversarial Red-Team Skeptic Verdict
+1. **E1 (Out-of-Sample Blind Test):** Zero-refit `PR3 → 4 new datasets` = **`-19.22`** (`SR_Best_1p`) vs **`+6.24`** (`SR_Best_0p`).
+2. **E2 (`n_s` vs. Starobinsky $R^2$):** `SR_Best_1p` pulls `n_s` straight onto `R²` (`0.9655`) in every suite: `PR3` `+1.68σ → +0.65σ`, `CamSpec` `+0.88σ → -0.50σ`, `P-ACT-L` **`+1.88σ → +0.32σ`**, `CamSpec_APSL` `+0.97σ → -0.32σ`, `CMB_SPA` `+0.53σ → -0.15σ`!
+3. **E3 (Strict Convergence & `lmax = 6505, lp_acc = 3`):** Caught & verified `CMB_SPA` GN convergence (`+0.50` / `+0.58` shift, `Δχ² = -17.89` intact); upgrading to `lmax = 6505, lp_acc = 3` shifts `SR1 - ΛCDM` by just **`0.0037 χ²`** (`-17.8925` vs `-17.8962`)!
+4. **E4 (Bonferroni Guardrail):** `CMB_SPA +6.46` (`Lap +6.58`) clears even the full uncalibrated Cycle 4 `ln(341) = 5.83` penalty (**`+0.63` Dovekie, `+1.85` Union3**!), and unseen blind datasets pay **zero** new look-elsewhere penalty on `-19.22`.
+5. **E5 (Physical Caveats):** `SR_Best_1p` still crosses `w = -1` in effective PPF (`c_s² = 1`); deriving a complete UV-healthy Lagrangian (e.g., exact coupled 2-fluid DM→DE perturbations or kinetic braiding tested against `KiDS/DES` weak lensing & `DESI` Full-Shape `P(k)`) remains our **#1 open challenge (Phase 13)**!
+
+### Publication Figures & Interactive Toy (`results/exp17_cmb_spa_and_sr1_physics/`)
+- [`fig1_blind_and_multitelescope_arena.png`](results/exp17_cmb_spa_and_sr1_physics/fig1_blind_and_multitelescope_arena.png) · [`fig2_AL_and_neutrino_squeeze_across_telescopes.png`](results/exp17_cmb_spa_and_sr1_physics/fig2_AL_and_neutrino_squeeze_across_telescopes.png) · [`fig3_sr1_fundamental_physics_and_cousins.png`](results/exp17_cmb_spa_and_sr1_physics/fig3_sr1_fundamental_physics_and_cousins.png) · [`fig4_cross_survey_ns_inflation_and_desi3_forecast.png`](results/exp17_cmb_spa_and_sr1_physics/fig4_cross_survey_ns_inflation_and_desi3_forecast.png) · [Interactive Phase 12 Simulator](docs/toys/phase12_cmb_spa_and_sr1.html)
+

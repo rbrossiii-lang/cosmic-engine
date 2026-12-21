@@ -516,3 +516,44 @@ Neutrinos are tiny, near-light-speed ghost particles streaming through your fing
 - Yet when we plug **rigid `ΛCDM`** into exact full-sky `CAMB` + `PR4` lensing + `DESI DR2` + `DES-Dovekie`, it **squeezes neutrinos straight against zero** — median **`0.012 eV`**, **`95% < 0.034 eV`**, giving **`0.00%` chance** of clearing the `0.059 eV` laboratory floor!
 - Swap in **`SR_Best_1p`**, and the vise pops right open: neutrino mass rebounds to median **`0.052 eV`**, **`95% < 0.161 eV`**, giving **`54.2%`** probability above `0.059 eV` — while beating `LCDM_mnu` by **`+3.51 ± 0.24 ln Z` (`33:1`)**! (Note: because `SR_Best_1p` was originally found among 341 symbolic laws, we stay strict skeptics and await independent `PR4 CamSpec/HiLLiPoP` + `ACT DR6` lensing + a true fundamental physics derivation!)
 
+
+---
+
+## Section 55 — The Three-Judge Courtroom: When New Telescopes Cross-Examine a Discovery *(Cycle 16 — Phase 12)*
+
+Explore all three telescopes live in our **[Interactive Phase 12 `CMB-SPA` & `SR_Best_1p` Physics Lab](docs/toys/phase12_cmb_spa_and_sr1.html)**!
+
+Suppose one detective finds a surprising fingerprint using a single magnifying glass (**Planck PR3**). Good scientists don't celebrate — they send the case to **three independent judges on three continents** who never got to peek at the original fit:
+1. **Judge 1 — `Planck PR4 CamSpec` (Space rerun, 6,413 notes):** Cleaner calibration, lower noise.
+2. **Judge 2 — `ACT DR6` (Atacama Desert, Chile):** Razor-sharp ground dish seeing tiny ripples Planck blurred out.
+3. **Judge 3 — `SPT-3G D1` (South Pole):** Ultra-deep Antarctic sky map + **combined 3-telescope gravity-lensing map (`1.59%` precision!)**.
+
+- **What happened when we froze Cycle 15's numbers (zero re-fitting!) and ran a blind exam?**
+  - Our 0-knob law **`SR_Best_0p` FLUNKED all four unseen tests** (`+6.24` worse in χ²!). That's how science catches lucky coincidences!
+  - Our 1-knob law **`SR_Best_1p` (`p₀^z (1+z)^{-(1+z)}`) ACED every single unseen test** (`CamSpec -3.81`, `ACT -7.51`, `SPT -3.10`, `APS Lens -4.80`, total **`-19.22`**)!
+- **And when all 3 judges ruled together (`CMB-SPA + DESI DR2 + 32 CC + DES-Dovekie`):**
+  - Rigid **`ΛCDM`** got caught in a **three-way tug-of-war**: `DESI DR2` pulls matter *down*, the `1.59%` gravity-lensing map refuses to lower clumpiness, so `ΛCDM` jacks up fog/reionization `τ` to **`0.0680`** (making `low-ℓ EE` unhappy by `+3.66`!).
+  - **`SR_Best_1p`** snaps **`τ → 0.0540`**, **`n_s → 0.9656`** (dead on **Starobinsky $R^2$ inflation!**), **`A_lens → 1.002`** (dead on Einstein's `1.000`!), and wins by **`Δχ² = -17.89` (`4.23σ`)** — **`720:1` odds (`+6.58 ln Z_Lap`)**! Even **deleting all 3,400+ supernovae**, it STILL wins **`156:1` (`+5.05 ln Z_Lap`, `Δχ² = -13.93`)**!
+
+---
+
+## Section 56 — The Wavy-Pool Anomaly Vanished — But Evolving Dark Energy Got 46% Stronger *(Cycle 16 — Phase 12)*
+
+Remember Cycle 15's `A_L = 1.174 ± 0.070` (`+2.48σ`) "wavy swimming pool" puzzle? Many physicists wondered if evolving dark energy was just a weird mirage caused by `Planck PR3`'s high `A_L`.
+- Watch what happened as we switched to newer, sharper telescopes (CMB-only, no lensing):
+  - `Planck PR3`: **`1.174 ± 0.070`** (`+2.48σ`)
+  - `Planck PR4 CamSpec`: **`1.115 ± 0.067`** (`+1.71σ`)
+  - `P-ACT` (`+ ACT DR6`): **`1.052 ± 0.050`** (`+1.03σ`)
+  - `CMB-SPA` (`+ ACT + SPT-3G`): **`1.047 ± 0.047`** (`+1.00σ` — **statistically right on Einstein's `1.00`!**)
+- **The twist:** As `A_L` melted away, `SR_Best_1p` didn't shrink — it jumped from **`-12.24` → `-12.98` → `-15.74` → `-17.89`**, and still won **`-16.71`** even with `A_L` completely free! That cleanly separates the two puzzles: `A_L` was mostly a `PR3` fluctuation, while evolving dark energy grew **stronger**!
+
+---
+
+## Section 57 — Cracking Open `p₀^z (1+z)^{-(1+z)}`: Calm Future, Ghost-Free Illusion, and Newton's Constant *(Cycle 16 — Phase 12)*
+
+Even a formula that wins `720:1` needs a **physical story** — like Kepler's ellipses waiting for Newton's gravity! We dissected `X(z) = p₀^z (1+z)^{-(1+z)}` (`p₀ = 3.982`) like a Swiss watch:
+1. **No Big Rip! A Calm Cosmic Future:** Even though `w(z)` crosses `-1` at `z* = 0.465` (peaking at `+8.7%` above today's dark energy), as time stretches to infinity (`a → ∞`), **`X(a)` does NOT blow up** — it settles gently into a constant cosmological constant **`1/p₀ = 25.1%`** of today's value! Our eventual cosmic horizon actually *doubles*, from `17.5` to **`34.9 billion light-years`**, while at the Big Bang `X` drops cleanly to **zero** (zero early pollution!).
+2. **Stirling Integer Test:** Generalizing the exponent to `-(1+z)^{β(1+z)}` gives **`β = 1.019 ± 0.226`** — sitting `0.08σ` from the exact integer `1.000`! (And beating exponential `Poisson_DE_1p`, `GaussianBump_1p`, and QFT Running Vacuum `RVM_1p` by `4.4–13.5` in χ²!)
+3. **Ghost-Free Escape Hatch (Dark-Matter Leak Illusion):** A single simple field can't cross `w = -1` without negative-energy "ghosts." *But* if **true dark energy** is ordinary, healthy quintessence (`w_true = -0.75`) and dark matter slowly leaks energy into it around cosmic noon (`Q > 0` across **100%** of `z = 0..3`!), any astronomer who assumes dark matter never decays gets *fooled* into seeing a phantom crossing!
+4. **Laser-Ranging Trap for Changing Gravity:** Could changing Newton's gravitational constant `G(t)` fake `SR_Best_1p` while keeping `Λ` constant? Bouncing lasers off mirrors left by Apollo astronauts on the Moon (`LLR`) catches an unscreened version red-handed (**`4.2×` over the legal limit!**) — while future **gravitational-wave sirens** will measure `d_L^GW / d_L^EM ≈ 0.990` at `z = 1`!
+

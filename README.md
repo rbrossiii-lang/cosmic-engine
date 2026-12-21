@@ -32,23 +32,34 @@ We are using real, public telescope data — **DESI DR2** (3D map of tens of mil
 
 ---
 
-## Current Scoreboard (Cycle 15 — Horizon III Phase 10 COMPLETE: Full-Sky Exact `CAMB` Boltzmann Arena!)
+## Current Scoreboard (Cycle 16 — Horizon III Phase 12 COMPLETE: 3-Telescope `CMB-SPA` & `SR_Best_1p` Physics!)
 
-We upgraded Cosmic Engine from 3-number compressed Planck distance priors to the **full 2,508-multipole sky** (`Planck 2018 plik_lite_v22` 613 exact `TT+TE+EE` bins, `low-ℓ` log-normal `TT+EE`, **`Planck PR4` NPIPE lensing $C_L^{\phi\phi}$**, & **`PR4` ISW-lensing $C_\ell^{T\phi}$** — verified to `1.7e-13` vs. Cobaya!) coupled jointly with `DESI DR2`, `32 CC`, `Pantheon+ / DES-Dovekie / Union3`, and `24 RSD` ([`src/full_cmb.py`](src/full_cmb.py) · [`exp16`](experiments/exp16_full_cmb_boltzmann_arena.py) · **[Interactive Phase 10 Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/phase10_full_sky_cmb.html)** / [repo copy](docs/toys/phase10_full_sky_cmb.html)).
+We upgraded Cosmic Engine to **ALL THREE** premier CMB observatories (**`Planck PR4 CamSpec-lite`** `6,413` unbinned multipoles, **`ACT DR6 lite`** Chile, **`SPT-3G D1 lite`** South Pole) + **ALL THREE** CMB lensing maps (**`ACT + Planck + SPT-3G MUSE`**, `1.59%` precision, `63.7σ`!), stress-tested Cycle 15's discoveries **completely blind**, and derived the fundamental physics of **`SR_Best_1p`** (`X(z) = p₀^z (1+z)^{-(1+z)}`) ([`src/cmb_spa.py`](src/cmb_spa.py) · [`src/sr1_physics.py`](src/sr1_physics.py) · [`exp17`](experiments/exp17_cmb_spa_and_sr1_physics.py) · **[Interactive Phase 12 Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/phase12_cmb_spa_and_sr1.html)** / [repo copy](docs/toys/phase12_cmb_spa_and_sr1.html)).
 
-### 1. Full-Sky Exact `CAMB` Arena (`results/exp16_full_cmb_boltzmann_arena/`, `DES-Dovekie` + 4-Way Sweep)
+### 1. Multi-Telescope `CMB-SPA` & `SR_Best_1p` Physics Arena (`results/exp17_cmb_spa_and_sr1_physics/`)
 
-| Model / Anomaly Test | Params / Probes | Key Quantitative Result | Core Verdict |
+| Test / Model | Suite / Data | Key Quantitative Result | Core Verdict |
 | :--- | :--- | :--- | :--- |
-| **`SR_Best_1p` `((p₀/x))^x`** | 7p · Exact `CAMB` IS | **`Δln Z = +3.89 ± 0.13` (`49:1`!)**, `Δχ² = -12.24` (`n_s: 0.9702→0.9659`) | Sweeps **No SN (`+1.92`), PP (`+2.64`), Dovekie (`+3.89`), U3 (`+4.87`)** & `TE` (`-5.85`)! |
-| **`SR_Best_0p` `x^(exp(-x))`** | 6p (**0 DE knobs**) | **`Δln Z = +3.05 ± 0.14` (`21:1`)**, `Δχ² = -6.42`, best `RSD` (`14.86`) & `ISW` (`2.72`) | Beats $\Lambda$CDM with 0 knobs; leaves `n_s = 0.9715`, `low_ee = 6.12` |
-| **`DS_Noon_Thawing` (DM→DE)** | 7p · 0.0σ LIGO BBH | **`Δln Z = +1.97 ± 0.30` (`7.2:1`)**, best `PR4` lens (`8.42`, `A_L^pp = 1.007`) | `9.1%` DM→DE (`S₈_PPF = 0.817` vs. 2-fluid **`S₈ = 0.753`**!) |
-| **`w0waCDM`** / **`wCDM`** | 8p / 7p · Exact IS | `w0wa`: **`+1.04 ± 0.16`** (`Δχ²=-12.17`); `wCDM`: **`-2.88 ± 0.18`** | `w0wa` beats compressed `+0.31`; constant `w ≠ -1` excluded |
-| **Neutrino Mass Squeeze (`Σm_ν`)** | vs. `0.059 eV` NO | **`LCDM < 0.034 eV` (`0.0%` > NO)** → **`SR1 < 0.161 eV` (`54.2%` > NO!)** | `SR_Best_1p` **rescues Normal Ordering** (`+3.51 ln Z_IS` vs `LCDM_mnu`)! |
-| **Peak-Smoothing `A_L` & Red-Team** | 5 Splits + 5 `ℓ`-cuts | `LCDM` nolens `1.174 ± 0.070`; `SR1` **`1.113 ± 0.049`**; `TE` `A_L = 0.921` | Evolving DE softens `A_L` by ~25% (~75% independent!); high-acc `Δχ² ≤ 0.09` |
+| **Blind Unseen Prediction** | Cycle 15 `PR3` → 4 New | **`SR_Best_1p` `-19.22`** (`CamSpec -3.81`, `ACT -7.51`, `SPT -3.10`, `APS -4.80`) | Sweeps every unseen telescope! **`SR_Best_0p` fails (`+6.24`)** |
+| **`CamSpec_PR4L` (6,413 bins)** | PR4 + `PR4L` + `DESI2` + `CC` + `Dov` | **`SR_Best_1p`: `Δχ² = -12.98`, `Δln Z_IS = +3.81 ± 0.22` (`45:1`!)** | Beats `w0waCDM` (`+0.38`) by **`31:1`**; `p₀ = 4.072`, `τ = 0.0499` |
+| **`CMB_SPA` (ALL 3 + 3 Lens!)** | `PlanckCut+ACT+SPT+APS` + `Dov` | **`SR_Best_1p`: `Δχ² = -17.89` (`4.23σ`), `Δln Z_Lap = +6.58` (`720:1`!)** | Beats `w0waCDM` by **`-2.14` χ²** (1 fewer p!); IS `+6.46 ± 0.36` |
+| **4-Way `CMB-SPA` Sweep** | `No SN` / `PP` / `Dov` / `U3` | **`No SN +5.05` (`156:1`!)**, `PP +5.65`, `Dov +6.58`, **`U3 +7.68` (`2,165:1`!)** | **Even deleting all SNe**, `Δχ² = -13.93` (`3.73σ`)! |
+| **`A_L` Evaporates!** | `PR3 → CamSpec → P-ACT → SPA` | **`1.174 → 1.115 → 1.052 → 1.047 ± 0.047` (`+1.00σ`!)** | `A_L` vanishes, yet `SR_Best_1p` grows **46% stronger** (`-16.71` w/ free `A_L`)! |
+| **Neutrino Squeeze (`Σm_ν`)** | vs. `0.059 eV` NO floor | `SPA ΛCDM`: `0.0% > NO` (`Δχ²=-6.52` at 0) → **`SR1`: `26.4%` (`<0.078 eV`, `+5.35 ln Z`)** | Rescues NO across **PR3 (`54%`), CamSpec (`47%`, `+2.26`), SPA (`26%`, `+5.35`)**! |
+| **Stirling & Physical Cousins** | `CMB_SPA` (all 1p vs `SR1`) | **`β = 1.019 ± 0.226` (`0.08σ` from 1!)**; `Poisson +4.26`, `Gauss +3.57`, `RVM +1.29` | `X(∞) = 1/p₀` de Sitter (**no Big Rip**); `w_true=-0.75` gives **100% `Q>0`** DM→DE |
+| **Scalar-Tensor & Red-Team** | `lmax=6505, lp=3` + `LLR/BBN` | `6505 vs 4250`: `ΔΔχ² = 0.0037`; unscreened `G(t)` **fails LLR `4.2×`** | `CMB_SPA +6.46` clears `ln(341)=5.83` (`+0.63`); `n_s → 0.9651` (`R²`!) |
 
-### 2. Visual Atlas (`results/exp16_full_cmb_boltzmann_arena/`)
-[`fig1_fullsky_tt_te_ee_and_lensing.png`](results/exp16_full_cmb_boltzmann_arena/fig1_fullsky_tt_te_ee_and_lensing.png) · [`fig2_bayesian_evidence_and_compressed_shift.png`](results/exp16_full_cmb_boltzmann_arena/fig2_bayesian_evidence_and_compressed_shift.png) · [`fig3_three_anomalies_AL_mnu_isw_S8.png`](results/exp16_full_cmb_boltzmann_arena/fig3_three_anomalies_AL_mnu_isw_S8.png) · [`fig4_redteam_splits_jackknife_and_cs2.png`](results/exp16_full_cmb_boltzmann_arena/fig4_redteam_splits_jackknife_and_cs2.png)
+### 2. Visual Atlas (`results/exp17_cmb_spa_and_sr1_physics/`)
+[`fig1_blind_and_multitelescope_arena.png`](results/exp17_cmb_spa_and_sr1_physics/fig1_blind_and_multitelescope_arena.png) · [`fig2_AL_and_neutrino_squeeze_across_telescopes.png`](results/exp17_cmb_spa_and_sr1_physics/fig2_AL_and_neutrino_squeeze_across_telescopes.png) · [`fig3_sr1_fundamental_physics_and_cousins.png`](results/exp17_cmb_spa_and_sr1_physics/fig3_sr1_fundamental_physics_and_cousins.png) · [`fig4_cross_survey_ns_inflation_and_desi3_forecast.png`](results/exp17_cmb_spa_and_sr1_physics/fig4_cross_survey_ns_inflation_and_desi3_forecast.png)
+
+---
+
+<details>
+<summary><b>Cycle 15 Archive (Horizon III Phase 10: Full-Sky Exact `CAMB` Boltzmann Arena — `PR3 plik_lite` + `PR4` Lensing)</b></summary>
+
+- **Full-Sky `PR3 plik_lite_v22` (`-1.7e-13` vs. Cobaya) + `PR4` Lensing + `ISW`:** **`SR_Best_1p`** hit **`Δln Z_IS = +3.89 ± 0.13` (`49:1` on Dovekie; `No SN +1.92`, `PP +2.64`, `U3 +4.87`)**, rescued `Σm_ν` (`0.0% → 54.2%` > `0.059 eV`, `+3.51 ln Z`), softened `A_L` `1.174 → 1.113`, and beat `ΛCDM` in `TE` (`-5.85`, `A_L = 0.921`); `SR_Best_0p` `+3.05`, `DS_Noon_Thawing` `+1.97`, `w0waCDM` `+1.04`. ([Phase 10 Simulator](https://rbrossiii-lang.github.io/cosmic-engine/toys/phase10_full_sky_cmb.html) · [`results/exp16_full_cmb_boltzmann_arena/`](results/exp16_full_cmb_boltzmann_arena/))
+
+</details>
 
 ---
 

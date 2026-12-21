@@ -21,3 +21,7 @@ results/**/cache/
 # Third-party physics repos (reproducible via scripts/setup_physics_stack.sh)
 external/
 
+# Phase 12 large CMB-SPA downloads & cached inverses (reproducible via scripts/fetch_data.sh)
+data/camspec_npipe_lite/*.npy
+data/cmb_lensing/act_dr6_spt/v1.2/like_corrs/
+data/spt3g_d1_lite/windows/
