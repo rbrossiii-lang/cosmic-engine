@@ -1,11 +1,11 @@
 # Cosmic Engine — Compounding Research Roadmap
 
-> **ACTIVE PRIORITY DIRECTIVE (Locked in by User on Dec 14, 2026 — SUPERSEDES PREVIOUS DARK-ENERGY/CCBH QUEUE):**
-> Read **[`MISSION_SPINE.md`](./MISSION_SPINE.md)** first and operate strictly under its **North Star**, **6-Stage Linear Spine**, and **Guardrails**:
-> - **North Star:** Understand how the math behaves as we rewind the universe to $t = 0$, why the Big Bang singularity happens, and what real physics says could be "before" the Big Bang.
-> - **Active Stage:** **ALL 6 STAGES OF `MISSION_SPINE.md` ✅ COMPLETED!** (`Stage 6 — The Reality Check` shipped in `exp15`, `src/origin_showdown.py`, and `docs/toys/stage6_reality_check.html`). Ready for next Horizon III frontier (**Phase 10**: Full-Sky `CAMB` $C_\ell^{TT,TE,EE,\phi\phi}$ Joint MCMC, **Phase 11**: Prebiotic Quantum Astrochemistry / $^7\mathrm{Li}$ / GW Standard Sirens, or a user-chosen Side Quest!).
-> - **No Jargon Without a Toy:** Deliver verified Python physics code + a self-contained interactive HTML simulator ("toy") + a clear plain-English explanation + a 3-bullet "What Clicked" summary.
-> - **Three Steering Buttons Only:** End every briefing with **Next**, **Zoom In**, or **Side Quest** (never open-ended questions).
+> **ACTIVE PRIORITY DIRECTIVE (Locked in by User on Dec 22, 2026 — SUPERSEDES ALL COSMOLOGY / CMB / DARK-ENERGY QUEUES):**
+> Read **[`MISSION_SPINE.md`](./MISSION_SPINE.md)** and run `/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py status` first. Operate **100% strictly** on **Mission Spine II: The Quantum Protocell Ladder** ([`state/protocell_state.json`](./state/protocell_state.json)):
+> - **Single Pointed Question:** Starting strictly from `up` and `down` quarks, protons/neutrons, and electrons (zero biology lookup tables, no quantum computer), what is the smallest self-copying chemical machine in water (`1 → 2` + tar resistance + bubble wall + simple memory) allowed by the real Schrödinger equation?
+> - **Two Never-Break Laws (Mechanically Enforced by `scripts/spine_guard.py`):**
+>   1. **Zero Jargon Soup:** Every 9 AM & 5 PM briefing MUST pass `scripts/spine_guard.py check-briefing state/latest_briefing.md` (plain everyday words + real clock time above `<details>`, technical receipts folded inside `<details>`).
+>   2. **Zero Unproductive Drift:** Stay 100% locked on `active_rung` in `state/protocell_state.json` and pass `scripts/spine_guard.py check-drift` before committing. All Horizon I–III cosmology phases below are **archived completed campaigns** — do NOT reopen them!
 
 ---
 
@@ -99,13 +99,10 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
   - **`SR_Best_0p` (0 extra knobs)** hits `+3.05 ± 0.14 ln Z_IS` (`21:1`, best `RSD_24 = 14.86` & `ISW_mTT = 2.72`); **`DS_Noon_Thawing`** hits `+1.97 ± 0.30` (best `PR4` lens `8.42`, `S₈_PPF = 0.817` vs. 2-fluid `0.753`); `w0waCDM` hits `+1.04 ± 0.16`.
   - **Honest `A_L` Verdict:** `LCDM` nolens reproduces Planck `1.174 ± 0.070`; `SR_Best_1p` only softens `A_L` by ~25% (`1.132 → 1.113 ± 0.049`, ~75% independent!), and `c_s²` clustering drops `D₂^TT` (`1069 → 935 μK²`).
 
-## Phase 11 — Prebiotic Quantum Astrochemistry, Stellar $^{7}\mathrm{Li}$ Burning & GW Standard Sirens *(NEXT FRONTIER)*
-- [ ] **Cross-Domain Bridge (Quantum Chemistry $\times$ Star Formation $\times$ Nuclear Physics $\times$ Gravitational Waves):**
-  - Couple `PySCF X2C` + `ASE` to compute ab initio **liquid-water hydrogen-bond clusters** ($(\mathrm{H}_2\mathrm{O})_n$) and **interstellar prebiotic reaction barriers** ($\mathrm{CO} + \mathrm{H}_2 \to \mathrm{H}_2\mathrm{CO} / \mathrm{CH}_3\mathrm{OH}$, $\mathrm{HCN}$, glycine precursors) under cosmic-ray & varying-constant environments.
-  - Couple `PRyMordial` + `pynucastro` stellar mixing to attack the **$10.8\sigma$ Cosmic Lithium Problem** at the bridge between Big Bang nuclear physics and stellar astrophysics.
-  - Cross-correlate `GWTC-3` / `GWTC-4` gravitational-wave spectral siren populations with DESI galaxy/BAO clustering for a multi-messenger $H_0$ + CCBH $\kappa(z)$ test.
+## Phase 11 — *(ARCHIVED / SUPERSEDED BY [`MISSION_SPINE.md`](./MISSION_SPINE.md) QUANTUM PROTOCELL LADDER)*
+- *Superseded on 2026-12-22:* All quantum chemistry & origin-of-life work is now consolidated under **Mission Spine II: The Quantum Protocell Ladder** ([`MISSION_SPINE.md`](./MISSION_SPINE.md)); unrelated Lithium-7 and GW side-quests are permanently parked to prevent multi-topic drift.
 
-## Phase 12 — Independent `PR4 CamSpec` + `ACT DR6` + `SPT-3G D1` Multi-Telescope `CMB-SPA` & Physical Derivation of `SR_Best_1p` ✅ *(DONE — Cycle 16 / Exp 17)*
+## Phase 12 — Independent `PR4 CamSpec` + `ACT DR6` + `SPT-3G D1` Multi-Telescope `CMB-SPA` & Physical Derivation of `SR_Best_1p` ✅ *(DONE — Cycle 16 / Exp 17 — Cosmology Campaign Concluded)*
 - [x] Upgraded Cosmic Engine to **Archive Suite `[11/11]`** ([`src/cmb_spa.py`](src/cmb_spa.py), [`src/sr1_physics.py`](src/sr1_physics.py), [`exp17`](experiments/exp17_cmb_spa_and_sr1_physics.py), [Phase 12 Interactive Simulator](docs/toys/phase12_cmb_spa_and_sr1.html)) uniting **`Planck PR4 CamSpec-lite` (6,413 unbinned multipoles)**, **`ACT DR6 lite` (122 bins)**, **`SPT-3G D1 lite` (196 bins)**, and **`ACT + Planck + SPT-3G D1 MUSE` joint lensing (35 bins, `1.59%` precision, `63.7σ`, pre-contracted `2.8 GB → 1.65 MB` exact to `≤0.005 χ²`)**:
   - **Blind Unseen Prediction (Cycle 15 `PR3` → 4 new datasets):** **`SR_Best_1p`** swept every unseen telescope (`CamSpec -3.81`, `ACT -7.51`, `SPT -3.10`, `APS Lens -4.80`, total **`-19.22`**), while **`SR_Best_0p` failed all four (`+6.24`)**!
   - **5-Suite Joint Sweep:** `SR_Best_1p` beat `ΛCDM` AND textbook `w0waCDM` (with 1 fewer param!) across **all 5 suites** — `PR3_PR4L` (`-12.24`), `CamSpec_PR4L` (`-12.98`, **`+3.81 ± 0.22 ln Z_IS`**, `31:1` over `w0wa`!), `PACT_L` (`-15.74`, `Lap +5.51`), `CamSpec_APSL` (`-16.04`, `Lap +5.67`), and **`CMB_SPA` (`-17.89`, `4.23σ`, `Δln Z_Lap = +6.58`, `720:1`!; IS `+6.46 ± 0.36`, `-2.14` χ² better than `w0waCDM`!)**.
@@ -113,9 +110,6 @@ With Horizon I dark-energy equation discovery & multi-messenger black-hole/growt
   - **Neutrino Normal Ordering Rescued on All 3 Telescopes:** `CamSpec ΛCDM_mnu` `0.0% > 0.059 eV` (`<0.040 eV`) → **`SR1 47.0%` (`<0.105 eV`, `+2.26 ln Z_IS`)**; `CMB_SPA ΛCDM_mnu` slammed into `0` (`Δχ²=-6.52`, `0.0% > NO`) → **`SR1 26.4%` (`<0.078 eV`, `+5.35 ln Z_IS`, `211:1`!)**.
   - **Fundamental Physics Derivation & Cousins:** `SR_Stirling_2p` hits **`β = 1.019 ± 0.226` (`0.08σ` from exact integer `1.000`!)**; `SR_Best_1p` beats `Poisson_DE_1p` (`+4.26`), `GaussianBump_1p` (`+3.57`), and `RVM_1p` (`+1.29`); `X(a→∞) = 1/p₀ = 0.251` (**no Big Rip** — horizon doubles `17.5 → 34.9 Gly`); `w_true = -0.75` yields **100% `Q > 0` DM→DE** (zero ghosts!); unscreened scalar-tensor `F(a)` fails **Lunar Laser Ranging by `4.2×`** (`d_L^GW/d_L^EM = 0.990` at `z = 1`).
   - **High-Accuracy Convergence:** `lmax = 6505, lp_acc = 3` matches `lmax = 4250` to **`ΔΔχ² = 0.0037`**, and `CMB_SPA +6.46` clears Cycle 4's full uncalibrated `ln(341) = 5.83` Bonferroni penalty (`+0.63`; **`Union3 +1.85`**!).
-
-## Phase 13 — Full Coupled 2-Fluid Boltzmann `CAMB`/`CLASS` Perturbations, `DESI` Full-Shape `P(k)` & `Euclid/DESI DR3` Forecast *(NEW FRONTIER)*
-- [ ] Implement **exact coupled 2-fluid DM→DE perturbations** (`w_true = -0.75.. -0.85`, `Q(z) > 0` mimicking `SR_Best_1p`!) inside `CMB-SPA` + `KiDS/DES Y3` weak-lensing `S₈` + `24 RSD` + **exact `P(k)` / Full-Shape BAO** (and `HiLLiPoP`/`LoLLiPoP` PR4 cross-check + **Phase 11** prebiotic astrochemistry / $^{7}\mathrm{Li}$ / GW standard sirens!).
 
 ---
 

@@ -22,6 +22,6 @@ numdifftools
 pyscf
 ase
 
-# Symbolic algebra for equation discovery
+# Symbolic algebra & reaction-network graph discovery
 sympy
-
+networkx

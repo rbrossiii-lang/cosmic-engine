@@ -1,12 +1,16 @@
-# Cosmic Engine 🌌🕳️
+# Cosmic Engine 🧬⚛️
 
-**An autonomous, compounding open-data cosmology & black-hole research lab.**
+**Active Mission (Locked Dec 22, 2026) — [`MISSION_SPINE.md`](MISSION_SPINE.md): The Quantum Protocell Ladder**
 
-> 📱 **Mobile & iPad Study App:** Watch the full 6-stage video curriculum, check off lessons, save study notes, and follow live telescope discoveries at **[rbrossiii-lang.github.io/cosmic-engine](https://rbrossiii-lang.github.io/cosmic-engine/)** (tap *Share → Add to Home Screen* on iPhone/iPad).
+> **Our Single Pointed Problem:** Starting strictly from `up` and `down` quarks, protons, neutrons, and electrons—with **no quantum computer** and **zero biology lookup tables**—what is the **smallest chemical machine in liquid water** that grabs raw food atoms, **copies itself (`1 → 2`)** faster than side-hills turn it into tar, wraps itself in a **bubble wall**, and passes down **simple memory**?
+>
+> **Protected by Two Executable Guardrails ([`scripts/spine_guard.py`](scripts/spine_guard.py) + [`state/protocell_state.json`](state/protocell_state.json)):**
+> 1. **Zero Jargon Soup:** Every 9:00 AM & 5:00 PM summary is mechanically linted to stay in plain everyday English (atoms, electron clouds, energy hills translated into real clock time, `1 → 2` copies, tar, and bubble walls) with heavy math tucked inside a collapsible `<details>` drawer.
+> 2. **Zero Unproductive Drift:** Runs are locked strictly onto the active rung (`Rung 1 → Rung 6`), blocking off-topic cosmology drift, repeated dead ends, and silent wheel-spinning (with a 3-strike stall circuit breaker).
 
-We are using real, public telescope data — **DESI DR2** (3D map of tens of millions of galaxies), **Pantheon+**, **DES-Dovekie / DES-SN5YR**, & **Union3** (thousands of exploding stars), **Planck** (the Big Bang's afterglow), **Cosmic Chronometers** (32 direct galaxy-clock expansion measurements), and **LIGO/Virgo/KAGRA GWTC-2.1–5.0** (273 colliding binary black holes) — to investigate the biggest unsolved mystery in modern physics:
+> 📱 **Mobile & iPad Study App:** Watch the free video curriculum (now including **Stage 7: Quarks & Electron Clouds to the First Protocell** in [`CURRICULUM.md`](CURRICULUM.md)) and try our interactive 3D simulators at **[rbrossiii-lang.github.io/cosmic-engine](https://rbrossiii-lang.github.io/cosmic-engine/)**.
 
-> **What is powering the accelerating expansion of the universe, how did quantum fluctuations in the first fraction of a second create stars, galaxies, and us, and what makes a cosmos capable of life? Is dark energy dying over time, a subtle measurement illusion, or part of a deeper origin law?**
+*(Archived below: Completed Horizon I–III Cosmology & Big Bang Spine campaigns `exp01`–`exp17`.)*
 
 ---
 

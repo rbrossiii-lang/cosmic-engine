@@ -118,3 +118,19 @@ A **100% free, video-first self-study curriculum** designed for someone with a h
   - [ ] Katie Mack at The Royal Institution — [How the Universe Ends](https://www.youtube.com/watch?v=HF0SRWdnMb0)
 - [x] **`cosmic-engine` Lab Tie-In (Horizon II Finale — Phase 8 ✅):** Executed in [`src/habitability.py`](src/habitability.py), [`experiments/exp08_counterfactual_habitability.py`](experiments/exp08_counterfactual_habitability.py), and [`results/exp08_counterfactual_habitability/`](results/exp08_counterfactual_habitability/) (plain-English guide in [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) Sections 26–29 — uniting all 6 engines to map Weinberg's anthropic bound, the 2,025-universe $(\Lambda, Q_{\rm prim})$ Habitable Island, self-regulated Hoyle carbon/oxygen forging, and relativistic `X2C` water chemistry across 3,000 counterfactual universes).
 - [x] **`cosmic-engine` Lab Tie-In (Horizon III — Phase 9 ✅):** Executed in [`src/varying_constants.py`](src/varying_constants.py), [`experiments/exp09_quantum_to_cosmos_bridge.py`](experiments/exp09_quantum_to_cosmos_bridge.py), and [`results/exp09_quantum_to_cosmos_bridge/`](results/exp09_quantum_to_cosmos_bridge/) (plain-English guide in [`LEARNING_GUIDE.md`](LEARNING_GUIDE.md) Sections 30–33 — bridging `PySCF X2C` atomic clocks & `NH3`/`CH3OH` quantum tunneling, `MICROSCOPE` gravity, `ESPRESSO` quasars, Peebles+`CAMB` Hubble-tension recombination, and `PRyMordial` BBN across 13.8 billion years).
+
+---
+
+## Stage 7: Active Mission — From Quarks & Electron Clouds to the First Living Protocell
+*Visual, zero-jargon videos mapped directly to the 6 Rungs of **[`MISSION_SPINE.md`](MISSION_SPINE.md)** so you can picture every step our computer is running.*
+
+- [ ] **Rung 1 (Quarks → Atomic Cores & Electron Clouds):**
+  - [ ] Kurzgesagt — [What Are You? / Elementary Particles & Quarks](https://www.youtube.com/watch?v=ehHoOYqAT_U) (visual intro to `up`/`down` quarks building protons & neutrons)
+  - [ ] Crash Course Chemistry #25 — [Orbitals: Crash Course Chemistry](https://www.youtube.com/watch?v=cPDptc0wUYI) (10 mins — why electrons form 3D fuzzy clouds with open "LEGO slots" for bonding)
+- [ ] **Rung 2 & 3 (Water, Chemical Valleys & Reaction Energy Hills):**
+  - [ ] Crash Course Chemistry #17 — [Polarity & Why Water Is Liquid Magic](https://www.youtube.com/watch?v=PVL24HAesnc) (10 mins — why water's lopsided electron cloud pulls molecules together)
+  - [ ] TED-Ed — [How to Speed Up Chemical Reactions (Energy Hills & Collisions)](https://www.youtube.com/watch?v=OttRV5ykP7A) (5 mins — the exact "energy hill = clock time" picture our Rung 3 Referee measures!)
+- [ ] **Rung 4, 5 & 6 (Self-Copying Loops, Tar Traps & Minimal Protocells):**
+  - [ ] Nick Lane at The Royal Institution — [How Life Began: From Deep-Sea Rocks & CO2 + H2 to Living Cells](https://www.youtube.com/watch?v=gb7pZyks_2zk) (why simple food atoms like `CO2` and `H2` want to react, but get stuck behind tall energy hills without a shortcut)
+  - [ ] Stated Clearly — [What Is Chemical Evolution? (Self-Copying Molecules & Bubble Walls)](https://www.youtube.com/watch?v=mRzxTzKIsp8) (9 mins — visual tour of how non-living molecules cross into self-copying bubbles)
+- [ ] **`cosmic-engine` Lab Tie-In:** Follow our live 6-rung Subway Map in [`MISSION_SPINE.md`](MISSION_SPINE.md) and [`state/protocell_state.json`](state/protocell_state.json).

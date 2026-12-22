@@ -1,0 +1,75 @@
+{
+  "mission_id": "quantum_protocell_ladder_v1",
+  "mission_title": "The Quantum Protocell Ladder: From Quarks & Electrons to the Smallest Self-Copying Organism",
+  "locked_on": "2026-12-22",
+  "core_question": "Without a quantum computer and with zero biology lookup tables, starting strictly from up/down quarks, protons/neutrons, and electrons governed by the real Schrodinger equation, what is the smallest chemical machine in water that copies itself (1 -> 2), resists turning into tar, wraps itself in a bubble wall, and passes down simple memory?",
+  "active_rung": 1,
+  "max_consecutive_non_advance_before_alert": 3,
+  "rungs": [
+    {
+      "rung": 1,
+      "short_name": "Quarks -> Atoms",
+      "plain_goal": "Prove from up/down quarks, nuclear binding, and quantum electron clouds why the core atoms of life (H, C, N, O, P, S + metal helpers Fe, Mg, Ni) are stable and how many bonds each forms.",
+      "status": "IN_PROGRESS",
+      "required_scorecard": "results/rung1_quarks_to_atoms/scorecard.json",
+      "required_toy": "docs/toys/rung1_quarks_to_atoms.html",
+      "exit_gate": "Derive proton/neutron and light-element stability from quark/nuclear inputs + compute ab initio PySCF electron clouds for H, C, N, O, P, S matching NIST atomic ionization energies within 0.25 eV with zero chemistry lookup tables + ship playable 3D HTML toy."
+    },
+    {
+      "rung": 2,
+      "short_name": "Atoms -> Water & Food",
+      "plain_goal": "Drop raw atoms into quantum water and prove our computer finds the true 3D shapes and stability of liquid water and raw primordial food molecules (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH) from scrambled starting coordinates.",
+      "status": "LOCKED",
+      "required_scorecard": "results/rung2_water_and_food/scorecard.json",
+      "required_toy": "docs/toys/rung2_water_and_food.html",
+      "exit_gate": "Relax all 9 primordial feedstock molecules in PySCF aqueous solvent from perturbed coordinates, verify 0 imaginary vibrations (true energy valleys), and benchmark bond energies against gold-standard CCSD(T) + ship playable 3D HTML toy."
+    },
+    {
+      "rung": 3,
+      "short_name": "Quantum Hill Referee",
+      "plain_goal": "Build the automated Quantum Hill-Height Referee that measures the exact energy hill between colliding molecules in water (including quantum proton tunneling) and converts every hill into real clock time (seconds vs. thousands of years).",
+      "status": "LOCKED",
+      "required_scorecard": "results/rung3_quantum_hill_referee/scorecard.json",
+      "required_toy": "docs/toys/rung3_quantum_hill_referee.html",
+      "exit_gate": "Automated PySCF saddle-point finder locates verified 1-imaginary-vibration transition states connecting reactants to products and computes ab initio clock times on 3+ benchmark prebiotic reactions with zero fitted rate constants + ship playable 3D HTML toy."
+    },
+    {
+      "rung": 4,
+      "short_name": "Self-Copying Loop (1 -> 2)",
+      "plain_goal": "Unleash the AI Inventor + PySCF Hill Referee + Red-Team Tar-Hunter to discover the smallest ring of molecules in water that grabs raw food atoms and builds a second copy of itself (1 -> 2) faster than side-hills turn it into tar.",
+      "status": "LOCKED",
+      "required_scorecard": "results/rung4_self_copying_loop/scorecard.json",
+      "required_toy": "docs/toys/rung4_self_copying_loop.html",
+      "exit_gate": "Every step in the closed loop has a PySCF-verified energy hill fast enough to run without enzymes, net replication beats decay + Red-Team parasitic side reactions (gain > 1.0), and playable 3D HTML toy shows 1 -> 2 vs tar live."
+    },
+    {
+      "rung": 5,
+      "short_name": "Bubble Wall + Memory",
+      "plain_goal": "Turn the self-copying loop into a minimal Quantum Protocell by coupling it to a self-assembling bubble wall (so parts don't float away) and at least 2 distinct copyable states (so natural selection can begin).",
+      "status": "LOCKED",
+      "required_scorecard": "results/rung5_quantum_protocell/scorecard.json",
+      "required_toy": "docs/toys/rung5_quantum_protocell.html",
+      "exit_gate": "Quantum-verified amphiphilic boundary self-assembly in water + coupled divide-and-copy dynamics supporting >= 2 heritable states with replication fidelity > cross-mutation + playable 3D HTML protocell toy."
+    },
+    {
+      "rung": 6,
+      "short_name": "Smaller & Tougher Arena",
+      "plain_goal": "Continuous open-ended discovery loop: compress our working organism to even fewer total atoms/electrons, upgrade quantum precision to gold-standard wavefunctions, and attack it with tougher Red-Team side-reaction traps.",
+      "status": "LOCKED",
+      "required_scorecard": "results/rung6_compression_arena/scorecard.json",
+      "required_toy": "docs/toys/rung6_compression_arena.html",
+      "exit_gate": "Open-ended leaderboard: every cycle must either shrink atom count, speed up the slowest clock-time hill, upgrade wavefunction accuracy, or falsify a weak link via Red-Team side reactions."
+    }
+  ],
+  "scoreboard": {
+    "verified_life_atoms": 0,
+    "verified_food_molecules": 0,
+    "verified_reaction_hills": 0,
+    "smallest_self_copying_loop_atoms": null,
+    "smallest_full_protocell_atoms": null,
+    "slowest_step_clock_time": null,
+    "plain_status_line": "Locked onto Rung 1 (Quarks -> Atoms): ready to build our first-principles bridge from up/down quarks to stable atomic cores and electron clouds."
+  },
+  "dead_ends": [],
+  "cycle_history": []
+}
