@@ -1,0 +1,2878 @@
+{
+  "schema_version": "1.0",
+  "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
+  "rung": 1,
+  "sprint": 2,
+  "subagent": "2A",
+  "module": "src/valence_and_silicon_redteam.py",
+  "title": "Blind Quantum Bond-Slot Saturation Proof & Carbon-vs-Silicon Liquid-Water Red-Team",
+  "execution_metadata": {
+    "pyscf_version": "2.15.1",
+    "numpy_version": "2.5.5",
+    "threads_used": 2,
+    "dft_method": "DF-B3LYP / def2-TZVP (analytical gradients + analytical Hessians + Eckart projection)",
+    "gold_standard_promotion_method": "UCCSD(T) / aug-cc-pVTZ",
+    "solvent_model": "ddCOSMO liquid water (eps = 78.4) with analytical nuclear gradients",
+    "thermochemistry_T_K": 298.15,
+    "total_wall_time_s": 1836.37,
+    "anti_cheat_zero_lookup_tables": true
+  },
+  "summary_verdict": {
+    "all_scientific_gates_passed": true,
+    "all_17_equilibrium_molecules_N_imag_zero": true,
+    "part_A_promotion_payback_passed": true,
+    "part_A_all_7_hydrides_N_imag_zero": true,
+    "part_A_overbonding_and_noble_gas_rejection_passed": true,
+    "part_B_kill1_backbone_CC_gt_SiSi_passed": true,
+    "part_B_kill2_water_hydrolysis_trap_passed": true,
+    "part_B_kill3_quartz_polymerization_trap_passed": true
+  },
+  "part_A_valence_and_bond_slots": {
+    "carbon_promotion_paradox": {
+      "description": "Carbon's 2 -> 4 slot promotion paradox: isolated C (2S=2) needs Delta_E_prom (~4.08 eV in UCCSD(T)) to unpair 2s^2 -> 2s^1 2p^3 (2S=4), but forming 4 C-H bonds in CH4 releases ~18.23 eV net (~22.31 eV intrinsic from promoted C), paying back > 4.4x (5.47x intrinsic) the promotion investment.",
+      "b3lyp_def2_tzvp": {
+        "E_C_spin2_Ha": -37.85948155915683,
+        "E_C_spin4_Ha": -37.68784269125819,
+        "Delta_E_prom_eV": 4.67053,
+        "CH2_spin2_AE_elec_eV": 8.30972,
+        "CH2_spin2_AE_0K_eV": 7.84063,
+        "CH4_spin0_AE_net_from_triplet_C_elec_eV": 18.21549,
+        "CH4_spin0_AE_net_from_triplet_C_0K_eV": 16.99892,
+        "CH4_spin0_AE_intrinsic_from_quintet_C_elec_eV": 22.88602,
+        "extra_AE_gained_CH2_to_CH4_elec_eV": 9.90577,
+        "extra_AE_gained_CH2_to_CH4_0K_eV": 9.15829,
+        "payback_ratio_4bonds_intrinsic_over_prom": 4.9001,
+        "payback_ratio_4bonds_net_elec_over_prom": 3.9001,
+        "payback_ratio_CH2_to_CH4_extra_2bonds_over_prom": 2.1209
+      },
+      "uccsdt_aug_cc_pvtz": {
+        "E_C_spin2_Ha": -37.79107027562656,
+        "E_C_spin4_Ha": -37.641106067240415,
+        "E_CH2_spin2_Ha": -39.09677713804509,
+        "E_CH4_spin0_Ha": -40.46034614807717,
+        "Delta_E_prom_eV": 4.08073,
+        "CH2_spin2_AE_elec_eV": 8.32844,
+        "CH2_spin2_AE_0K_eV": 7.85935,
+        "CH4_spin0_AE_net_from_triplet_C_elec_eV": 18.23139,
+        "CH4_spin0_AE_net_from_triplet_C_0K_eV": 17.01482,
+        "CH4_spin0_AE_intrinsic_from_quintet_C_elec_eV": 22.31212,
+        "extra_AE_gained_CH2_to_CH4_elec_eV": 9.90295,
+        "extra_AE_gained_CH2_to_CH4_0K_eV": 9.15546,
+        "payback_ratio_4bonds_intrinsic_over_prom": 5.4677,
+        "payback_ratio_4bonds_net_elec_over_prom": 4.4677,
+        "payback_ratio_4bonds_net_0K_over_prom": 4.1695,
+        "payback_ratio_CH2_to_CH4_extra_2bonds_over_prom": 2.4268
+      },
+      "passes_4x_promotion_payback": true
+    },
+    "core_hydrides_and_rivals": {
+      "H2": {
+        "bond_slots": 1,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 4.77076,
+        "atomization_energy_0K_eV": 4.49651,
+        "bond_energy_elec_per_slot_eV": 4.77076,
+        "bond_energy_0K_per_slot_eV": 4.49651,
+        "ZPVE_eV": 0.274256,
+        "dipole_Debye": 0.0,
+        "frequencies_cm1": [
+          4424.04
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.009461,
+            -0.019461,
+            -0.376184
+          ],
+          [
+            -0.019461,
+            0.009461,
+            0.366184
+          ]
+        ]
+      },
+      "CH4": {
+        "bond_slots": 4,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 18.21549,
+        "atomization_energy_0K_eV": 16.99892,
+        "bond_energy_elec_per_slot_eV": 4.55387,
+        "bond_energy_0K_per_slot_eV": 4.24973,
+        "ZPVE_eV": 1.21657,
+        "dipole_Debye": 0.00013,
+        "frequencies_cm1": [
+          1352.3,
+          1352.44,
+          1352.5,
+          1557.01,
+          1557.21,
+          3034.13,
+          3139.51,
+          3139.73,
+          3139.77
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.003941,
+            -0.002056,
+            0.00599
+          ],
+          [
+            0.635268,
+            0.618893,
+            0.639749
+          ],
+          [
+            -0.612209,
+            -0.648124,
+            0.629541
+          ],
+          [
+            -0.637259,
+            0.63385,
+            -0.602539
+          ],
+          [
+            0.630179,
+            -0.612625,
+            -0.642735
+          ]
+        ]
+      },
+      "NH3": {
+        "bond_slots": 3,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 12.93064,
+        "atomization_energy_0K_eV": 11.99508,
+        "bond_energy_elec_per_slot_eV": 4.31021,
+        "bond_energy_0K_per_slot_eV": 3.99836,
+        "ZPVE_eV": 0.935561,
+        "dipole_Debye": 1.69602,
+        "frequencies_cm1": [
+          1057.21,
+          1674.67,
+          1675.03,
+          3481.62,
+          3601.49,
+          3601.6
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.006307,
+            0.001352,
+            0.115786
+          ],
+          [
+            0.943539,
+            0.007175,
+            -0.266541
+          ],
+          [
+            -0.462871,
+            0.823897,
+            -0.241872
+          ],
+          [
+            -0.467139,
+            -0.802258,
+            -0.27749
+          ]
+        ]
+      },
+      "H2O": {
+        "bond_slots": 2,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 9.86105,
+        "atomization_energy_0K_eV": 9.28478,
+        "bond_energy_elec_per_slot_eV": 4.93052,
+        "bond_energy_0K_per_slot_eV": 4.64239,
+        "ZPVE_eV": 0.576272,
+        "dipole_Debye": 2.06311,
+        "frequencies_cm1": [
+          1607.98,
+          3791.92,
+          3895.98
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.006269,
+            -0.020627,
+            0.115167
+          ],
+          [
+            0.776261,
+            0.030127,
+            -0.459398
+          ],
+          [
+            -0.752354,
+            -0.010248,
+            -0.476403
+          ]
+        ]
+      },
+      "PH3": {
+        "bond_slots": 3,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 10.5935,
+        "atomization_energy_0K_eV": 9.93682,
+        "bond_energy_elec_per_slot_eV": 3.53117,
+        "bond_energy_0K_per_slot_eV": 3.31227,
+        "ZPVE_eV": 0.65668,
+        "dipole_Debye": 0.62119,
+        "frequencies_cm1": [
+          1074.42,
+          1153.52,
+          1155.59,
+          2395.64,
+          2406.75,
+          2407.05
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.007428,
+            0.002728,
+            0.33081
+          ],
+          [
+            1.197659,
+            -0.011552,
+            -0.441533
+          ],
+          [
+            -0.574905,
+            1.052329,
+            -0.425876
+          ],
+          [
+            -0.6097,
+            -1.013675,
+            -0.443268
+          ]
+        ]
+      },
+      "H2S": {
+        "bond_slots": 2,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 7.85344,
+        "atomization_energy_0K_eV": 7.44191,
+        "bond_energy_elec_per_slot_eV": 3.92672,
+        "bond_energy_0K_per_slot_eV": 3.72095,
+        "ZPVE_eV": 0.411531,
+        "dipole_Debye": 1.11152,
+        "frequencies_cm1": [
+          1238.12,
+          2692.67,
+          2707.64
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            0.007807,
+            -0.009928,
+            0.158461
+          ],
+          [
+            0.986501,
+            0.019944,
+            -0.760081
+          ],
+          [
+            -0.954357,
+            -0.020185,
+            -0.777804
+          ]
+        ]
+      },
+      "SiH4": {
+        "bond_slots": 4,
+        "N_imag": 0,
+        "verified_true_valley": true,
+        "atomization_energy_elec_eV": 14.03211,
+        "atomization_energy_0K_eV": 13.16918,
+        "bond_energy_elec_per_slot_eV": 3.50803,
+        "bond_energy_0K_per_slot_eV": 3.29229,
+        "ZPVE_eV": 0.862931,
+        "dipole_Debye": 0.00043,
+        "frequencies_cm1": [
+          974.57,
+          974.57,
+          985.6,
+          985.67,
+          985.69,
+          2237.25,
+          2258.59,
+          2259.01,
+          2259.06
+        ],
+        "optimized_gas_coords_angstrom": [
+          [
+            -0.001979,
+            -0.004013,
+            -0.005968
+          ],
+          [
+            0.852617,
+            0.850812,
+            0.848654
+          ],
+          [
+            -0.856703,
+            -0.858583,
+            0.848765
+          ],
+          [
+            -0.856724,
+            0.850716,
+            -0.860735
+          ],
+          [
+            0.852755,
+            -0.858655,
+            -0.860649
+          ]
+        ]
+      }
+    },
+    "overbonding_and_noble_gas_rejection": {
+      "HeH_scan": {
+        "reaction": "He + H -> HeH",
+        "spin_2S": 1,
+        "scan_curve": [
+          {
+            "R_angstrom": 0.7,
+            "E_Ha": -3.2372525432936747,
+            "Delta_E_eV": 4.843243
+          },
+          {
+            "R_angstrom": 0.8,
+            "E_Ha": -3.284787252636364,
+            "Delta_E_eV": 3.549758
+          },
+          {
+            "R_angstrom": 0.9,
+            "E_Ha": -3.3187059923269877,
+            "Delta_E_eV": 2.626782
+          },
+          {
+            "R_angstrom": 1.0,
+            "E_Ha": -3.343567164720537,
+            "Delta_E_eV": 1.950275
+          },
+          {
+            "R_angstrom": 1.2,
+            "E_Ha": -3.375734087974009,
+            "Delta_E_eV": 1.074968
+          },
+          {
+            "R_angstrom": 1.4,
+            "E_Ha": -3.3937152609043553,
+            "Delta_E_eV": 0.585676
+          },
+          {
+            "R_angstrom": 1.6,
+            "E_Ha": -3.4037689745438757,
+            "Delta_E_eV": 0.3121
+          },
+          {
+            "R_angstrom": 1.8,
+            "E_Ha": -3.40928961396646,
+            "Delta_E_eV": 0.161876
+          },
+          {
+            "R_angstrom": 2.0,
+            "E_Ha": -3.4122380988440852,
+            "Delta_E_eV": 0.081644
+          },
+          {
+            "R_angstrom": 2.2,
+            "E_Ha": -3.4137603481964462,
+            "Delta_E_eV": 0.040221
+          },
+          {
+            "R_angstrom": 2.5,
+            "E_Ha": -3.41474058053595,
+            "Delta_E_eV": 0.013548
+          }
+        ],
+        "Delta_E_at_1_0_A_eV": 1.950275,
+        "min_Delta_E_across_scan_eV": 0.013548,
+        "max_binding_energy_eV": 0.0,
+        "H2_reference_bond_depth_eV": 4.7708,
+        "is_repulsive_or_unbound_below_0_01_eV": true,
+        "wall_time_s": 2.59
+      },
+      "NeH_scan": {
+        "reaction": "Ne + H -> NeH",
+        "spin_2S": 1,
+        "scan_curve": [
+          {
+            "R_angstrom": 0.8,
+            "E_Ha": -129.2374898349273,
+            "Delta_E_eV": 6.468861
+          },
+          {
+            "R_angstrom": 0.9,
+            "E_Ha": -129.301512967168,
+            "Delta_E_eV": 4.726703
+          },
+          {
+            "R_angstrom": 1.0,
+            "E_Ha": -129.3461348171773,
+            "Delta_E_eV": 3.512481
+          },
+          {
+            "R_angstrom": 1.1,
+            "E_Ha": -129.3793892244139,
+            "Delta_E_eV": 2.607582
+          },
+          {
+            "R_angstrom": 1.3,
+            "E_Ha": -129.42323890520925,
+            "Delta_E_eV": 1.414372
+          },
+          {
+            "R_angstrom": 1.5,
+            "E_Ha": -129.44763394139682,
+            "Delta_E_eV": 0.750549
+          },
+          {
+            "R_angstrom": 1.7,
+            "E_Ha": -129.46095422039832,
+            "Delta_E_eV": 0.388086
+          },
+          {
+            "R_angstrom": 1.9,
+            "E_Ha": -129.46808009222622,
+            "Delta_E_eV": 0.194181
+          },
+          {
+            "R_angstrom": 2.1,
+            "E_Ha": -129.4717810338431,
+            "Delta_E_eV": 0.093473
+          },
+          {
+            "R_angstrom": 2.3,
+            "E_Ha": -129.47363674381816,
+            "Delta_E_eV": 0.042977
+          },
+          {
+            "R_angstrom": 2.5,
+            "E_Ha": -129.4745296101442,
+            "Delta_E_eV": 0.01868
+          }
+        ],
+        "Delta_E_at_1_0_A_eV": 3.512481,
+        "min_Delta_E_across_scan_eV": 0.01868,
+        "max_binding_energy_eV": 0.0,
+        "H2_reference_bond_depth_eV": 4.7708,
+        "is_repulsive_or_unbound_below_0_01_eV": true,
+        "wall_time_s": 5.22
+      },
+      "CH5_overbonding": {
+        "reaction": "CH4 + H -> CH5",
+        "spin_2S": 1,
+        "hypervalent_5coord_D3h": {
+          "R_eq_angstrom": 1.0861,
+          "R_ax_angstrom": 1.3518,
+          "E_Ha": -40.98717207234984,
+          "Delta_E_elec_eV": 1.43127,
+          "Delta_E_0K_eV": 1.41857,
+          "N_imag": 1,
+          "frequencies_cm1": [
+            -1688.2,
+            854.07,
+            854.1,
+            1339.39,
+            1342.64,
+            1342.68,
+            1403.09,
+            1403.11,
+            1530.89,
+            2997.65,
+            3176.08,
+            3176.08
+          ]
+        },
+        "unconstrained_3d_expulsion_test": {
+          "initial_5th_H_distance_angstrom": 1.32,
+          "initial_Delta_E_elec_eV": 2.67321,
+          "relaxed_steps": 12,
+          "max_CH_distance_after_relaxation_angstrom": 3.2748,
+          "Delta_E_after_relaxation_eV": 0.00922,
+          "spontaneously_expels_5th_H": true
+        },
+        "is_uphill_endothermic": true,
+        "wall_time_s": 144.94
+      },
+      "H3O_neutral_radical_overbonding": {
+        "reaction": "H2O + H -> H3O",
+        "spin_2S": 1,
+        "optimized_coords_angstrom": [
+          [
+            0.001885,
+            -0.003217,
+            -0.004227
+          ],
+          [
+            0.991331,
+            0.000302,
+            -0.334564
+          ],
+          [
+            -0.493857,
+            0.855222,
+            -0.327185
+          ],
+          [
+            -0.492136,
+            -0.8583,
+            -0.338571
+          ]
+        ],
+        "OH_distances_angstrom": [
+          1.0431,
+          1.0426,
+          1.0426
+        ],
+        "max_grad_Ha_Bohr": 0.0001473,
+        "E_Ha": -76.93630963355284,
+        "Delta_E_elec_eV": 0.78617,
+        "Delta_E_0K_eV": 0.76125,
+        "N_imag": 0,
+        "frequencies_cm1": [
+          658.46,
+          1007.55,
+          1011.0,
+          1740.66,
+          1750.88,
+          2725.44
+        ],
+        "is_uphill_endothermic": true,
+        "wall_time_s": 47.85
+      }
+    }
+  },
+  "part_B_carbon_vs_silicon_water_redteam": {
+    "kill_1_backbone_chain_fragility": {
+      "reaction_carbon": "C2H6 -> 2 CH3 (spin=1)",
+      "reaction_silicon": "Si2H6 -> 2 SiH3 (spin=1)",
+      "all_species_N_imag_zero": true,
+      "BDE_CC_gas_elec_eV": 3.98555,
+      "BDE_CC_water_ddCOSMO_elec_eV": 3.95853,
+      "BDE_CC_gas_0K_ZPVE_eV": 3.57461,
+      "BDE_CC_water_ddCOSMO_0K_ZPVE_eV": 3.5476,
+      "BDE_CC_gas_298K_eV": 3.67012,
+      "BDE_CC_water_ddCOSMO_298K_eV": 3.64311,
+      "BDE_SiSi_gas_elec_eV": 3.19559,
+      "BDE_SiSi_water_ddCOSMO_elec_eV": 3.20263,
+      "BDE_SiSi_gas_0K_ZPVE_eV": 2.94705,
+      "BDE_SiSi_water_ddCOSMO_0K_ZPVE_eV": 2.95409,
+      "BDE_SiSi_gas_298K_eV": 3.01351,
+      "BDE_SiSi_water_ddCOSMO_298K_eV": 3.02055,
+      "CC_advantage_over_SiSi_gas_elec_eV": 0.78996,
+      "CC_advantage_over_SiSi_water_elec_eV": 0.7559,
+      "CC_advantage_over_SiSi_gas_0K_eV": 0.62756,
+      "CC_advantage_over_SiSi_water_0K_eV": 0.59351,
+      "CC_advantage_over_SiSi_gas_298K_eV": 0.65661,
+      "CC_advantage_over_SiSi_water_298K_eV": 0.62256,
+      "passes_CC_exceeds_SiSi_by_gt_0_6_eV": true
+    },
+    "kill_2_spontaneous_water_hydrolysis_trap": {
+      "water_dielectric_eps": 78.4,
+      "temperature_K": 298.15,
+      "all_species_N_imag_zero": true,
+      "carbon_hydrolysis": {
+        "reaction": "CH4(aq) + 2 H2O(l) -> CO2(aq) + 4 H2(aq/g)",
+        "Delta_E_aq_elec_eV": 2.36663,
+        "Delta_E_aq_0K_ZPVE_eV": 1.41148,
+        "Delta_H_aq_298K_ZPVE_RT_eV": 1.5578,
+        "passes_uphill_gt_plus_1_3_eV": true
+      },
+      "silicon_hydrolysis": {
+        "reaction": "SiH4(aq) + 4 H2O(l) -> Si(OH)4(aq) + 4 H2(aq/g)",
+        "Delta_E_aq_elec_eV": -3.24054,
+        "Delta_E_aq_0K_ZPVE_eV": -3.7548,
+        "Delta_H_aq_298K_ZPVE_RT_eV": -3.69118,
+        "passes_downhill_lt_minus_2_5_eV": true
+      },
+      "thermodynamic_selectivity_swing_eV": 5.24898
+    },
+    "kill_3_soluble_CO2_vs_quartz_SiO2_polymerization": {
+      "all_species_N_imag_zero": true,
+      "carbon_dioxide_dimerization": {
+        "reaction": "2 CO2 -> C2O4 (1,3-dioxetanedione 4-membered ring)",
+        "Delta_E_gas_0K_ZPVE_eV": 2.21663,
+        "Delta_E_water_ddCOSMO_0K_ZPVE_eV": 2.20883,
+        "Delta_H_water_ddCOSMO_298K_eV": 2.16071,
+        "Delta_G_gas_298K_eV": 2.62116,
+        "Delta_G_water_ddCOSMO_1M_298K_eV": 2.53121,
+        "passes_uphill_gt_plus_2_5_eV": true
+      },
+      "silicon_dioxide_dimerization": {
+        "reaction": "2 SiO2 -> Si2O4 (cyclic silica 4-membered ring)",
+        "Delta_E_gas_0K_ZPVE_eV": -4.08097,
+        "Delta_E_water_ddCOSMO_0K_ZPVE_eV": -4.01611,
+        "Delta_H_water_ddCOSMO_298K_eV": -4.04863,
+        "Delta_G_gas_298K_eV": -3.68078,
+        "Delta_G_water_ddCOSMO_1M_298K_eV": -3.69807,
+        "passes_downhill_lt_minus_1_8_eV": true
+      },
+      "dimerization_0K_preference_swing_eV": 6.22495,
+      "dimerization_298K_free_energy_swing_eV": 6.22928
+    }
+  },
+  "atomic_reference_states": {
+    "H_s1": {
+      "symbol": "H",
+      "Z": 1,
+      "spin_2S": 1,
+      "E_b3lyp_def2tzvp_df_Ha": -0.5021763509070909,
+      "E_b3lyp_def2tzvp_4c_Ha": -0.5021542241074692,
+      "E_uhf_augccpvtz_Ha": -0.4998211760239594,
+      "E_uccsd_augccpvtz_Ha": -0.4998211760239594,
+      "E_uccsdt_augccpvtz_Ha": -0.4998211760239594
+    },
+    "He_s0": {
+      "symbol": "He",
+      "Z": 2,
+      "spin_2S": 0,
+      "E_b3lyp_def2tzvp_df_Ha": -2.913062095109668,
+      "E_b3lyp_def2tzvp_4c_Ha": -2.91302753629883
+    },
+    "C_s2": {
+      "symbol": "C",
+      "Z": 6,
+      "spin_2S": 2,
+      "E_b3lyp_def2tzvp_df_Ha": -37.85948155915683,
+      "E_b3lyp_def2tzvp_4c_Ha": -37.859478079263326,
+      "E_uhf_augccpvtz_Ha": -37.69181131152418,
+      "E_uccsd_augccpvtz_Ha": -37.788752560699955,
+      "E_uccsdt_augccpvtz_Ha": -37.79107027562656
+    },
+    "C_s4": {
+      "symbol": "C",
+      "Z": 6,
+      "spin_2S": 4,
+      "E_b3lyp_def2tzvp_df_Ha": -37.68784269125819,
+      "E_b3lyp_def2tzvp_4c_Ha": -37.68783943511819,
+      "E_uhf_augccpvtz_Ha": -37.596797438803065,
+      "E_uccsd_augccpvtz_Ha": -37.64070339129868,
+      "E_uccsdt_augccpvtz_Ha": -37.641106067240415
+    },
+    "N_s3": {
+      "symbol": "N",
+      "Z": 7,
+      "spin_2S": 3,
+      "E_b3lyp_def2tzvp_df_Ha": -54.603981417428855,
+      "E_b3lyp_def2tzvp_4c_Ha": -54.603977385640626
+    },
+    "O_s2": {
+      "symbol": "O",
+      "Z": 8,
+      "spin_2S": 2,
+      "E_b3lyp_def2tzvp_df_Ha": -75.0962848882872,
+      "E_b3lyp_def2tzvp_4c_Ha": -75.09627509173092
+    },
+    "Ne_s0": {
+      "symbol": "Ne",
+      "Z": 10,
+      "spin_2S": 0,
+      "E_b3lyp_def2tzvp_df_Ha": -128.97303975426152,
+      "E_b3lyp_def2tzvp_4c_Ha": -128.9730303759317
+    },
+    "Si_s2": {
+      "symbol": "Si",
+      "Z": 14,
+      "spin_2S": 2,
+      "E_b3lyp_def2tzvp_df_Ha": -289.39207262247226,
+      "E_b3lyp_def2tzvp_4c_Ha": -289.3920555420609
+    },
+    "P_s3": {
+      "symbol": "P",
+      "Z": 15,
+      "spin_2S": 3,
+      "E_b3lyp_def2tzvp_df_Ha": -341.28064942954916,
+      "E_b3lyp_def2tzvp_4c_Ha": -341.2805910341451
+    },
+    "S_s2": {
+      "symbol": "S",
+      "Z": 16,
+      "spin_2S": 2,
+      "E_b3lyp_def2tzvp_df_Ha": -398.13240827926165,
+      "E_b3lyp_def2tzvp_4c_Ha": -398.1323742256719
+    }
+  },
+  "molecular_quantum_receipts": {
+    "H2": {
+      "name": "H2",
+      "formula": "HH",
+      "n_atoms": 2,
+      "spin_2S": 0,
+      "is_linear": true,
+      "symbols": [
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.02,
+          -0.39
+        ],
+        [
+          -0.02,
+          0.01,
+          0.38
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.009461,
+          -0.019461,
+          -0.376184
+        ],
+        [
+          -0.019461,
+          0.009461,
+          0.366184
+        ]
+      ],
+      "svp_prerelax_steps": 1,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0002047,
+      "E_gas_elec_Ha": -1.17967495295439,
+      "ZPVE_Ha": 0.010078704449270023,
+      "ZPVE_eV": 0.274256,
+      "E_gas_0K_Ha": -1.16959624850512,
+      "H_gas_298K_Ha": -1.1662916025478967,
+      "G_gas_298K_Ha": -1.1810857282535523,
+      "thermal_E_corr_298K_Ha": 0.012439165850367084,
+      "thermal_H_corr_298K_Ha": 0.0133833504064933,
+      "thermal_G_corr_298K_Ha": -0.0014107752991623368,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        4424.04
+      ],
+      "min_frequency_cm1": 4424.04,
+      "max_frequency_cm1": 4424.04,
+      "dipole_vector_Debye": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "dipole_Debye": 0.0,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.009461,
+          -0.019461,
+          -0.376184
+        ],
+        [
+          -0.019461,
+          0.009461,
+          0.366184
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "max_grad_aq_Ha_Bohr": 0.0004876,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -1.1798278466504324,
+      "solvation_shift_eV": -0.00416,
+      "E_aq_0K_Ha": -1.1697491422011623,
+      "E_aq_thermal_298K_Ha": -1.1673886808000653,
+      "H_aq_298K_Ha": -1.166444496243939,
+      "G_aq_1M_298K_Ha": -1.1782198175581704,
+      "dipole_aq_Debye": 0.0,
+      "wall_time_s": 0.99
+    },
+    "CH2_triplet": {
+      "name": "CH2_triplet",
+      "formula": "CHH",
+      "n_atoms": 3,
+      "spin_2S": 2,
+      "is_linear": false,
+      "symbols": [
+        "C",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          0.11
+        ],
+        [
+          0.98,
+          0.03,
+          -0.32
+        ],
+        [
+          -0.96,
+          -0.02,
+          -0.35
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.006202,
+          -0.009318,
+          0.087452
+        ],
+        [
+          1.00774,
+          0.030393,
+          -0.309263
+        ],
+        [
+          -0.984108,
+          -0.021037,
+          -0.338219
+        ]
+      ],
+      "svp_prerelax_steps": 6,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0001985,
+      "E_gas_elec_Ha": -39.16921069089725,
+      "ZPVE_Ha": 0.017238595206879235,
+      "ZPVE_eV": 0.469086,
+      "E_gas_0K_Ha": -39.151972095690375,
+      "H_gas_298K_Ha": -39.14816696918047,
+      "G_gas_298K_Ha": -39.170322023867534,
+      "thermal_E_corr_298K_Ha": 0.020099537160653824,
+      "thermal_H_corr_298K_Ha": 0.021043721716779373,
+      "thermal_G_corr_298K_Ha": -0.0011113329702823194,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1067.04,
+        3129.41,
+        3370.42
+      ],
+      "min_frequency_cm1": 1067.04,
+      "max_frequency_cm1": 3370.42,
+      "dipole_vector_Debye": [
+        0.00888,
+        0.02213,
+        -0.6502
+      ],
+      "dipole_Debye": 0.65064,
+      "wall_time_s": 9.04
+    },
+    "CH4": {
+      "name": "CH4",
+      "formula": "CHHHH",
+      "n_atoms": 5,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.02,
+          -0.01,
+          0.01
+        ],
+        [
+          0.64,
+          0.62,
+          0.65
+        ],
+        [
+          -0.61,
+          -0.64,
+          0.62
+        ],
+        [
+          -0.65,
+          0.63,
+          -0.61
+        ],
+        [
+          0.62,
+          -0.61,
+          -0.64
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.003941,
+          -0.002056,
+          0.00599
+        ],
+        [
+          0.635268,
+          0.618893,
+          0.639749
+        ],
+        [
+          -0.612209,
+          -0.648124,
+          0.629541
+        ],
+        [
+          -0.637259,
+          0.63385,
+          -0.602539
+        ],
+        [
+          0.630179,
+          -0.612625,
+          -0.642735
+        ]
+      ],
+      "svp_prerelax_steps": 6,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0001199,
+      "E_gas_elec_Ha": -40.5375938899715,
+      "ZPVE_Ha": 0.044708104931157434,
+      "ZPVE_eV": 1.21657,
+      "E_gas_0K_Ha": -40.492885785040336,
+      "H_gas_298K_Ha": -40.4890741765589,
+      "G_gas_298K_Ha": -40.51254581769379,
+      "thermal_E_corr_298K_Ha": 0.04757552885646987,
+      "thermal_H_corr_298K_Ha": 0.04851971341259542,
+      "thermal_G_corr_298K_Ha": 0.025048072277705558,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1352.3,
+        1352.44,
+        1352.5,
+        1557.01,
+        1557.21,
+        3034.13,
+        3139.51,
+        3139.73,
+        3139.77
+      ],
+      "min_frequency_cm1": 1352.3,
+      "max_frequency_cm1": 3139.77,
+      "dipole_vector_Debye": [
+        9e-05,
+        9e-05,
+        1e-05
+      ],
+      "dipole_Debye": 0.00013,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.003941,
+          -0.002056,
+          0.00599
+        ],
+        [
+          0.635268,
+          0.618893,
+          0.639749
+        ],
+        [
+          -0.612209,
+          -0.648124,
+          0.629541
+        ],
+        [
+          -0.637259,
+          0.63385,
+          -0.602539
+        ],
+        [
+          0.630179,
+          -0.612625,
+          -0.642735
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "max_grad_aq_Ha_Bohr": 0.0001989,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -40.53777143775805,
+      "solvation_shift_eV": -0.00483,
+      "E_aq_0K_Ha": -40.49306333282689,
+      "E_aq_thermal_298K_Ha": -40.49019590890158,
+      "H_aq_298K_Ha": -40.48925172434546,
+      "G_aq_1M_298K_Ha": -40.509704561088924,
+      "dipole_aq_Debye": 0.00011,
+      "wall_time_s": 14.33
+    },
+    "NH3": {
+      "name": "NH3",
+      "formula": "NHHH",
+      "n_atoms": 4,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          0.13
+        ],
+        [
+          0.95,
+          0.02,
+          -0.27
+        ],
+        [
+          -0.46,
+          0.82,
+          -0.25
+        ],
+        [
+          -0.48,
+          -0.8,
+          -0.28
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.006307,
+          0.001352,
+          0.115786
+        ],
+        [
+          0.943539,
+          0.007175,
+          -0.266541
+        ],
+        [
+          -0.462871,
+          0.823897,
+          -0.241872
+        ],
+        [
+          -0.467139,
+          -0.802258,
+          -0.27749
+        ]
+      ],
+      "svp_prerelax_steps": 5,
+      "tzvp_scipy_bfgs_nit": 4,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0016926,
+      "E_gas_elec_Ha": -56.585702703458225,
+      "ZPVE_Ha": 0.03438122930791441,
+      "ZPVE_eV": 0.935561,
+      "E_gas_0K_Ha": -56.55132147415031,
+      "H_gas_298K_Ha": -56.54751052148849,
+      "G_gas_298K_Ha": -56.57038312304797,
+      "thermal_E_corr_298K_Ha": 0.0372479974136084,
+      "thermal_H_corr_298K_Ha": 0.03819218196973395,
+      "thermal_G_corr_298K_Ha": 0.015319580410256606,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1057.21,
+        1674.67,
+        1675.03,
+        3481.62,
+        3601.49,
+        3601.6
+      ],
+      "min_frequency_cm1": 1057.21,
+      "max_frequency_cm1": 3601.6,
+      "dipole_vector_Debye": [
+        -0.00811,
+        0.03709,
+        -1.6956
+      ],
+      "dipole_Debye": 1.69602,
+      "wall_time_s": 9.01
+    },
+    "H2O": {
+      "name": "H2O",
+      "formula": "OHH",
+      "n_atoms": 3,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.02,
+          0.12
+        ],
+        [
+          0.77,
+          0.03,
+          -0.46
+        ],
+        [
+          -0.75,
+          -0.01,
+          -0.48
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.006269,
+          -0.020627,
+          0.115167
+        ],
+        [
+          0.776261,
+          0.030127,
+          -0.459398
+        ],
+        [
+          -0.752354,
+          -0.010248,
+          -0.476403
+        ]
+      ],
+      "svp_prerelax_steps": 5,
+      "tzvp_scipy_bfgs_nit": 4,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.000736,
+      "E_gas_elec_Ha": -76.46302445687162,
+      "ZPVE_Ha": 0.021177588233451825,
+      "ZPVE_eV": 0.576272,
+      "E_gas_0K_Ha": -76.44184686863817,
+      "H_gas_298K_Ha": -76.43806700311897,
+      "G_gas_298K_Ha": -76.46014368300177,
+      "thermal_E_corr_298K_Ha": 0.024013269196530018,
+      "thermal_H_corr_298K_Ha": 0.024957453752648462,
+      "thermal_G_corr_298K_Ha": 0.0028807738698475305,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1607.98,
+        3791.92,
+        3895.98
+      ],
+      "min_frequency_cm1": 1607.98,
+      "max_frequency_cm1": 3895.98,
+      "dipole_vector_Debye": [
+        0.02008,
+        0.108,
+        -2.06018
+      ],
+      "dipole_Debye": 2.06311,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.006242,
+          -0.021007,
+          0.119258
+        ],
+        [
+          0.77493,
+          0.030293,
+          -0.461468
+        ],
+        [
+          -0.751007,
+          -0.010046,
+          -0.478389
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 3,
+      "max_grad_aq_Ha_Bohr": 0.0006412,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -76.47050521104063,
+      "solvation_shift_eV": -0.20356,
+      "E_aq_0K_Ha": -76.44932762280717,
+      "E_aq_thermal_298K_Ha": -76.4464919418441,
+      "H_aq_298K_Ha": -76.44554775728798,
+      "G_aq_1M_298K_Ha": -76.46460563277935,
+      "dipole_aq_Debye": 2.32348,
+      "wall_time_s": 10.94
+    },
+    "PH3": {
+      "name": "PH3",
+      "formula": "PHHH",
+      "n_atoms": 4,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "P",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          0.02,
+          0.3
+        ],
+        [
+          1.2,
+          -0.02,
+          -0.43
+        ],
+        [
+          -0.58,
+          1.04,
+          -0.41
+        ],
+        [
+          -0.61,
+          -1.01,
+          -0.44
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.007428,
+          0.002728,
+          0.33081
+        ],
+        [
+          1.197659,
+          -0.011552,
+          -0.441533
+        ],
+        [
+          -0.574905,
+          1.052329,
+          -0.425876
+        ],
+        [
+          -0.6097,
+          -1.013675,
+          -0.443268
+        ]
+      ],
+      "svp_prerelax_steps": 7,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.000254,
+      "E_gas_elec_Ha": -343.1764823653761,
+      "ZPVE_Ha": 0.02413255458725307,
+      "ZPVE_eV": 0.65668,
+      "E_gas_0K_Ha": -343.15234981078885,
+      "H_gas_298K_Ha": -343.14850501366595,
+      "G_gas_298K_Ha": -343.17338296714183,
+      "thermal_E_corr_298K_Ha": 0.027033167154002058,
+      "thermal_H_corr_298K_Ha": 0.027977351710148923,
+      "thermal_G_corr_298K_Ha": 0.0030993982342693016,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1074.42,
+        1153.52,
+        1155.59,
+        2395.64,
+        2406.75,
+        2407.05
+      ],
+      "min_frequency_cm1": 1074.42,
+      "max_frequency_cm1": 2407.05,
+      "dipole_vector_Debye": [
+        -0.00221,
+        0.00538,
+        -0.62116
+      ],
+      "dipole_Debye": 0.62119,
+      "wall_time_s": 10.51
+    },
+    "H2S": {
+      "name": "H2S",
+      "formula": "SHH",
+      "n_atoms": 3,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "S",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          0.18
+        ],
+        [
+          0.98,
+          0.02,
+          -0.77
+        ],
+        [
+          -0.95,
+          -0.02,
+          -0.79
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.007807,
+          -0.009928,
+          0.158461
+        ],
+        [
+          0.986501,
+          0.019944,
+          -0.760081
+        ],
+        [
+          -0.954357,
+          -0.020185,
+          -0.777804
+        ]
+      ],
+      "svp_prerelax_steps": 6,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0001209,
+      "E_gas_elec_Ha": -399.42536946026405,
+      "ZPVE_Ha": 0.01512346763385952,
+      "ZPVE_eV": 0.411531,
+      "E_gas_0K_Ha": -399.41024599263017,
+      "H_gas_298K_Ha": -399.40645482345076,
+      "G_gas_298K_Ha": -399.4298035284526,
+      "thermal_E_corr_298K_Ha": 0.017970452257145553,
+      "thermal_H_corr_298K_Ha": 0.018914636813292418,
+      "thermal_G_corr_298K_Ha": -0.004434068188572837,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        1238.12,
+        2692.67,
+        2707.64
+      ],
+      "min_frequency_cm1": 1238.12,
+      "max_frequency_cm1": 2707.64,
+      "dipole_vector_Debye": [
+        0.0099,
+        0.01175,
+        -1.11141
+      ],
+      "dipole_Debye": 1.11152,
+      "wall_time_s": 6.96
+    },
+    "SiH4": {
+      "name": "SiH4",
+      "formula": "SiHHHH",
+      "n_atoms": 5,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "Si",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          -0.01,
+          0.02,
+          -0.01
+        ],
+        [
+          0.87,
+          0.85,
+          0.86
+        ],
+        [
+          -0.85,
+          -0.87,
+          0.84
+        ],
+        [
+          -0.86,
+          0.84,
+          -0.87
+        ],
+        [
+          0.84,
+          -0.86,
+          -0.85
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          -0.001979,
+          -0.004013,
+          -0.005968
+        ],
+        [
+          0.852617,
+          0.850812,
+          0.848654
+        ],
+        [
+          -0.856703,
+          -0.858583,
+          0.848765
+        ],
+        [
+          -0.856724,
+          0.850716,
+          -0.860735
+        ],
+        [
+          0.852755,
+          -0.858655,
+          -0.860649
+        ]
+      ],
+      "svp_prerelax_steps": 9,
+      "tzvp_scipy_bfgs_nit": 2,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 3.6e-05,
+      "E_gas_elec_Ha": -291.91644841475875,
+      "ZPVE_Ha": 0.03171211130967176,
+      "ZPVE_eV": 0.862931,
+      "E_gas_0K_Ha": -291.8847363034491,
+      "H_gas_298K_Ha": -291.88076069524124,
+      "G_gas_298K_Ha": -291.90628575739964,
+      "thermal_E_corr_298K_Ha": 0.03474353496136473,
+      "thermal_H_corr_298K_Ha": 0.035687719517511596,
+      "thermal_G_corr_298K_Ha": 0.010162657359103378,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        974.57,
+        974.57,
+        985.6,
+        985.67,
+        985.69,
+        2237.25,
+        2258.59,
+        2259.01,
+        2259.06
+      ],
+      "min_frequency_cm1": 974.57,
+      "max_frequency_cm1": 2259.06,
+      "dipole_vector_Debye": [
+        0.00016,
+        -0.00038,
+        0.00012
+      ],
+      "dipole_Debye": 0.00043,
+      "optimized_aq_coords_angstrom": [
+        [
+          -0.001979,
+          -0.004013,
+          -0.005968
+        ],
+        [
+          0.852617,
+          0.850812,
+          0.848654
+        ],
+        [
+          -0.856703,
+          -0.858583,
+          0.848765
+        ],
+        [
+          -0.856724,
+          0.850716,
+          -0.860735
+        ],
+        [
+          0.852755,
+          -0.858655,
+          -0.860649
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "max_grad_aq_Ha_Bohr": 3.46e-05,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -291.91693525521873,
+      "solvation_shift_eV": -0.01325,
+      "E_aq_0K_Ha": -291.88522314390906,
+      "E_aq_thermal_298K_Ha": -291.88219172025737,
+      "H_aq_298K_Ha": -291.8812475357012,
+      "G_aq_1M_298K_Ha": -291.9037537934682,
+      "dipole_aq_Debye": 0.00057,
+      "wall_time_s": 20.64
+    },
+    "CH3": {
+      "name": "CH3",
+      "formula": "CHHH",
+      "n_atoms": 4,
+      "spin_2S": 1,
+      "is_linear": false,
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          0.06
+        ],
+        [
+          1.08,
+          0.02,
+          -0.02
+        ],
+        [
+          -0.53,
+          0.94,
+          -0.01
+        ],
+        [
+          -0.55,
+          -0.92,
+          -0.03
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.002123,
+          0.007543,
+          -0.000984
+        ],
+        [
+          1.080727,
+          0.005109,
+          -0.000282
+        ],
+        [
+          -0.535066,
+          0.942844,
+          0.011156
+        ],
+        [
+          -0.539268,
+          -0.925318,
+          -0.010171
+        ]
+      ],
+      "svp_prerelax_steps": 11,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0001941,
+      "E_gas_elec_Ha": -39.858799095019435,
+      "ZPVE_Ha": 0.029858054870864473,
+      "ZPVE_eV": 0.812479,
+      "E_gas_0K_Ha": -39.82894104014857,
+      "H_gas_298K_Ha": -39.8249726101222,
+      "G_gas_298K_Ha": -39.84870843682235,
+      "thermal_E_corr_298K_Ha": 0.032882300341107396,
+      "thermal_H_corr_298K_Ha": 0.033826484897232945,
+      "thermal_G_corr_298K_Ha": 0.0100906581970861,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        569.19,
+        1415.35,
+        1415.43,
+        3115.97,
+        3294.96,
+        3295.26
+      ],
+      "min_frequency_cm1": 569.19,
+      "max_frequency_cm1": 3295.26,
+      "dipole_vector_Debye": [
+        2e-05,
+        -4e-05,
+        0.00267
+      ],
+      "dipole_Debye": 0.00267,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.002123,
+          0.007543,
+          -0.000984
+        ],
+        [
+          1.080727,
+          0.005109,
+          -0.000282
+        ],
+        [
+          -0.535066,
+          0.942844,
+          0.011156
+        ],
+        [
+          -0.539268,
+          -0.925318,
+          -0.010171
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -39.859384059669615,
+      "solvation_shift_eV": -0.01592,
+      "E_aq_0K_Ha": -39.82952600479875,
+      "E_aq_thermal_298K_Ha": -39.82650175932851,
+      "H_aq_298K_Ha": -39.82555757477238,
+      "G_aq_1M_298K_Ha": -39.846274597081106,
+      "dipole_aq_Debye": 0.00317,
+      "wall_time_s": 16.44
+    },
+    "SiH3": {
+      "name": "SiH3",
+      "formula": "SiHHH",
+      "n_atoms": 4,
+      "spin_2S": 1,
+      "is_linear": false,
+      "symbols": [
+        "Si",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          0.24
+        ],
+        [
+          1.41,
+          0.02,
+          -0.25
+        ],
+        [
+          -0.69,
+          1.22,
+          -0.23
+        ],
+        [
+          -0.71,
+          -1.2,
+          -0.26
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.006246,
+          0.00207,
+          0.211613
+        ],
+        [
+          1.418218,
+          0.007806,
+          -0.241479
+        ],
+        [
+          -0.69918,
+          1.233439,
+          -0.217675
+        ],
+        [
+          -0.705217,
+          -1.213346,
+          -0.252879
+        ]
+      ],
+      "svp_prerelax_steps": 8,
+      "tzvp_scipy_bfgs_nit": 3,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0005983,
+      "E_gas_elec_Ha": -291.2625770564405,
+      "ZPVE_Ha": 0.021581449941569724,
+      "ZPVE_eV": 0.587261,
+      "E_gas_0K_Ha": -291.2409956064989,
+      "H_gas_298K_Ha": -291.2370685877169,
+      "G_gas_298K_Ha": -291.26268543652895,
+      "thermal_E_corr_298K_Ha": 0.024564284167411188,
+      "thermal_H_corr_298K_Ha": 0.025508468723558053,
+      "thermal_G_corr_298K_Ha": -0.00010838008847713354,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        849.18,
+        964.44,
+        965.71,
+        2195.72,
+        2248.7,
+        2249.41
+      ],
+      "min_frequency_cm1": 849.18,
+      "max_frequency_cm1": 2249.41,
+      "dipole_vector_Debye": [
+        0.00111,
+        -0.00309,
+        0.06952
+      ],
+      "dipole_Debye": 0.0696,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.006246,
+          0.00207,
+          0.211613
+        ],
+        [
+          1.418218,
+          0.007806,
+          -0.241479
+        ],
+        [
+          -0.69918,
+          1.233439,
+          -0.217675
+        ],
+        [
+          -0.705217,
+          -1.213346,
+          -0.252879
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -291.2629184919112,
+      "solvation_shift_eV": -0.00929,
+      "E_aq_0K_Ha": -291.24133704196964,
+      "E_aq_thermal_298K_Ha": -291.2383542077438,
+      "H_aq_298K_Ha": -291.23741002318764,
+      "G_aq_1M_298K_Ha": -291.2600080676082,
+      "dipole_aq_Debye": 0.1008,
+      "wall_time_s": 23.71
+    },
+    "C2H6": {
+      "name": "C2H6",
+      "formula": "CCHHHHHH",
+      "n_atoms": 8,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "C",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          -0.76
+        ],
+        [
+          -0.01,
+          0.02,
+          0.77
+        ],
+        [
+          1.03,
+          0.01,
+          -1.15
+        ],
+        [
+          -0.5,
+          0.89,
+          -1.16
+        ],
+        [
+          -0.52,
+          -0.88,
+          -1.14
+        ],
+        [
+          -1.02,
+          -0.01,
+          1.16
+        ],
+        [
+          0.51,
+          -0.88,
+          1.15
+        ],
+        [
+          0.52,
+          0.89,
+          1.17
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.00333,
+          0.004592,
+          -0.759184
+        ],
+        [
+          0.001578,
+          0.004475,
+          0.76918
+        ],
+        [
+          1.019693,
+          -0.000396,
+          -1.15766
+        ],
+        [
+          -0.501049,
+          0.885194,
+          -1.161778
+        ],
+        [
+          -0.506967,
+          -0.874393,
+          -1.157585
+        ],
+        [
+          -1.014676,
+          0.001926,
+          1.167966
+        ],
+        [
+          0.510603,
+          -0.875476,
+          1.167105
+        ],
+        [
+          0.507494,
+          0.884083,
+          1.171957
+        ]
+      ],
+      "svp_prerelax_steps": 9,
+      "tzvp_scipy_bfgs_nit": 3,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0004369,
+      "E_gas_elec_Ha": -79.86406435442785,
+      "ZPVE_Ha": 0.07481776226324355,
+      "ZPVE_eV": 2.035895,
+      "E_gas_0K_Ha": -79.78924659216462,
+      "H_gas_298K_Ha": -79.78481962916241,
+      "G_gas_298K_Ha": -79.81237006174788,
+      "thermal_E_corr_298K_Ha": 0.07830054070932135,
+      "thermal_H_corr_298K_Ha": 0.0792447252654398,
+      "thermal_G_corr_298K_Ha": 0.05169429267996861,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        298.75,
+        831.29,
+        831.68,
+        1061.87,
+        1246.67,
+        1247.01,
+        1424.28,
+        1439.16,
+        1503.37,
+        1503.61,
+        1509.46,
+        1509.74,
+        3033.78,
+        3034.79,
+        3078.81,
+        3078.89,
+        3103.98,
+        3104.06
+      ],
+      "min_frequency_cm1": 298.75,
+      "max_frequency_cm1": 3104.06,
+      "dipole_vector_Debye": [
+        9e-05,
+        -0.00143,
+        0.0
+      ],
+      "dipole_Debye": 0.00144,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.00333,
+          0.004592,
+          -0.759184
+        ],
+        [
+          0.001578,
+          0.004475,
+          0.76918
+        ],
+        [
+          1.019693,
+          -0.000396,
+          -1.15766
+        ],
+        [
+          -0.501049,
+          0.885194,
+          -1.161778
+        ],
+        [
+          -0.506967,
+          -0.874393,
+          -1.157585
+        ],
+        [
+          -1.014676,
+          0.001926,
+          1.167966
+        ],
+        [
+          0.510603,
+          -0.875476,
+          1.167105
+        ],
+        [
+          0.507494,
+          0.884083,
+          1.171957
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -79.86424159482738,
+      "solvation_shift_eV": -0.00482,
+      "E_aq_0K_Ha": -79.78942383256414,
+      "E_aq_thermal_298K_Ha": -79.78594105411806,
+      "H_aq_298K_Ha": -79.78499686956194,
+      "G_aq_1M_298K_Ha": -79.80952849775598,
+      "dipole_aq_Debye": 0.00203,
+      "wall_time_s": 74.89
+    },
+    "Si2H6": {
+      "name": "Si2H6",
+      "formula": "SiSiHHHHHH",
+      "n_atoms": 8,
+      "spin_2S": 0,
+      "is_linear": false,
+      "symbols": [
+        "Si",
+        "Si",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.01,
+          -0.01,
+          -1.17
+        ],
+        [
+          -0.01,
+          0.01,
+          1.16
+        ],
+        [
+          1.4,
+          0.02,
+          -1.68
+        ],
+        [
+          -0.69,
+          1.21,
+          -1.69
+        ],
+        [
+          -0.71,
+          -1.2,
+          -1.67
+        ],
+        [
+          -1.39,
+          -0.01,
+          1.68
+        ],
+        [
+          0.7,
+          -1.21,
+          1.67
+        ],
+        [
+          0.69,
+          1.22,
+          1.69
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.000991,
+          0.007183,
+          -1.180744
+        ],
+        [
+          -0.001377,
+          0.004073,
+          1.178454
+        ],
+        [
+          1.396604,
+          0.003549,
+          -1.693146
+        ],
+        [
+          -0.695471,
+          1.214135,
+          -1.699881
+        ],
+        [
+          -0.695283,
+          -1.203042,
+          -1.691469
+        ],
+        [
+          -1.396953,
+          -0.006308,
+          1.690465
+        ],
+        [
+          0.702368,
+          -1.202774,
+          1.686843
+        ],
+        [
+          0.68908,
+          1.213081,
+          1.699501
+        ]
+      ],
+      "svp_prerelax_steps": 13,
+      "tzvp_scipy_bfgs_nit": 4,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0013647,
+      "E_gas_elec_Ha": -582.6425899405189,
+      "ZPVE_Ha": 0.05229670550549633,
+      "ZPVE_eV": 1.423066,
+      "E_gas_0K_Ha": -582.5902932350134,
+      "H_gas_298K_Ha": -582.5848814595967,
+      "G_gas_298K_Ha": -582.6166943434979,
+      "thermal_E_corr_298K_Ha": 0.05676429636605462,
+      "thermal_H_corr_298K_Ha": 0.05770848092220149,
+      "thermal_G_corr_298K_Ha": 0.02589559702096267,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        161.06,
+        421.24,
+        426.83,
+        797.3,
+        800.09,
+        868.62,
+        931.18,
+        972.0,
+        973.01,
+        984.65,
+        985.41,
+        1336.66,
+        2197.64,
+        2208.42,
+        2217.67,
+        2218.32,
+        2227.43,
+        2228.07
+      ],
+      "min_frequency_cm1": 161.06,
+      "max_frequency_cm1": 2228.07,
+      "dipole_vector_Debye": [
+        -0.00133,
+        0.00865,
+        0.00129
+      ],
+      "dipole_Debye": 0.00884,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.000991,
+          0.007183,
+          -1.180744
+        ],
+        [
+          -0.001377,
+          0.004073,
+          1.178454
+        ],
+        [
+          1.396604,
+          0.003549,
+          -1.693146
+        ],
+        [
+          -0.695471,
+          1.214135,
+          -1.699881
+        ],
+        [
+          -0.695283,
+          -1.203042,
+          -1.691469
+        ],
+        [
+          -1.396953,
+          -0.006308,
+          1.690465
+        ],
+        [
+          0.702368,
+          -1.202774,
+          1.686843
+        ],
+        [
+          0.68908,
+          1.213081,
+          1.699501
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -582.6435315847755,
+      "solvation_shift_eV": -0.02562,
+      "E_aq_0K_Ha": -582.59123487927,
+      "E_aq_thermal_298K_Ha": -582.5867672884094,
+      "H_aq_298K_Ha": -582.5858231038533,
+      "G_aq_1M_298K_Ha": -582.6146171833631,
+      "dipole_aq_Debye": 0.01241,
+      "wall_time_s": 111.74
+    },
+    "CO2": {
+      "name": "CO2",
+      "formula": "COO",
+      "n_atoms": 3,
+      "spin_2S": 0,
+      "is_linear": true,
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.02,
+          -0.03,
+          0.01
+        ],
+        [
+          -0.01,
+          0.02,
+          1.17
+        ],
+        [
+          -0.01,
+          0.01,
+          -1.16
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          2.4e-05,
+          -3.7e-05,
+          0.00672
+        ],
+        [
+          -7.5e-05,
+          0.005077,
+          1.166371
+        ],
+        [
+          0.000123,
+          -0.005153,
+          -1.1531
+        ]
+      ],
+      "svp_prerelax_steps": 5,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0003112,
+      "E_gas_elec_Ha": -188.6699380063847,
+      "ZPVE_Ha": 0.011647266712913705,
+      "ZPVE_eV": 0.316938,
+      "E_gas_0K_Ha": -188.6582907396718,
+      "H_gas_298K_Ha": -188.65476070575147,
+      "G_gas_298K_Ha": -188.67962266927992,
+      "thermal_E_corr_298K_Ha": 0.014233116077122077,
+      "thermal_H_corr_298K_Ha": 0.01517730063324052,
+      "thermal_G_corr_298K_Ha": -0.00968466289521075,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        717.08,
+        717.09,
+        1256.64,
+        2421.75
+      ],
+      "min_frequency_cm1": 717.08,
+      "max_frequency_cm1": 2421.75,
+      "dipole_vector_Debye": [
+        -0.0,
+        0.0,
+        0.00098
+      ],
+      "dipole_Debye": 0.00098,
+      "optimized_aq_coords_angstrom": [
+        [
+          2.4e-05,
+          -3.8e-05,
+          0.006563
+        ],
+        [
+          -7.5e-05,
+          0.005077,
+          1.166124
+        ],
+        [
+          0.000123,
+          -0.005152,
+          -1.152695
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "max_grad_aq_Ha_Bohr": 0.0005317,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -188.67249844861777,
+      "solvation_shift_eV": -0.06967,
+      "E_aq_0K_Ha": -188.66085118190486,
+      "E_aq_thermal_298K_Ha": -188.65826533254065,
+      "H_aq_298K_Ha": -188.65732114798453,
+      "G_aq_1M_298K_Ha": -188.67916430712157,
+      "dipole_aq_Debye": 0.00221,
+      "wall_time_s": 48.72
+    },
+    "SiO2": {
+      "name": "SiO2",
+      "formula": "SiOO",
+      "n_atoms": 3,
+      "spin_2S": 0,
+      "is_linear": true,
+      "symbols": [
+        "Si",
+        "O",
+        "O"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.02,
+          -0.02,
+          0.01
+        ],
+        [
+          -0.01,
+          0.01,
+          1.52
+        ],
+        [
+          -0.01,
+          0.02,
+          -1.51
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          -0.000398,
+          0.003779,
+          0.006704
+        ],
+        [
+          -0.000396,
+          -0.001307,
+          1.516722
+        ],
+        [
+          -0.0004,
+          0.008865,
+          -1.503398
+        ]
+      ],
+      "svp_prerelax_steps": 6,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0002824,
+      "E_gas_elec_Ha": -440.0446000679418,
+      "ZPVE_Ha": 0.007205927397832339,
+      "ZPVE_eV": 0.196083,
+      "E_gas_0K_Ha": -440.037394140544,
+      "H_gas_298K_Ha": -440.03333445907805,
+      "G_gas_298K_Ha": -440.05998667745166,
+      "thermal_E_corr_298K_Ha": 0.010321424307619509,
+      "thermal_H_corr_298K_Ha": 0.011265608863766374,
+      "thermal_G_corr_298K_Ha": -0.015386609509846494,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        355.26,
+        355.26,
+        990.06,
+        1462.45
+      ],
+      "min_frequency_cm1": 355.26,
+      "max_frequency_cm1": 1462.45,
+      "dipole_vector_Debye": [
+        -1e-05,
+        1e-05,
+        9e-05
+      ],
+      "dipole_Debye": 9e-05,
+      "optimized_aq_coords_angstrom": [
+        [
+          -0.000398,
+          0.003779,
+          0.006704
+        ],
+        [
+          -0.000396,
+          -0.001307,
+          1.516722
+        ],
+        [
+          -0.0004,
+          0.008865,
+          -1.503398
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -440.0563079179374,
+      "solvation_shift_eV": -0.31859,
+      "E_aq_0K_Ha": -440.04910199053955,
+      "E_aq_thermal_298K_Ha": -440.04598649362975,
+      "H_aq_298K_Ha": -440.0450423090736,
+      "G_aq_1M_298K_Ha": -440.0686757230558,
+      "dipole_aq_Debye": 0.00033,
+      "wall_time_s": 65.25
+    },
+    "C2O4": {
+      "name": "C2O4",
+      "formula": "CCOOOO",
+      "n_atoms": 6,
+      "spin_2S": 0,
+      "is_linear": false,
+      "energy_basis": "def2-tzvp",
+      "hessian_basis": "def2-svp",
+      "symbols": [
+        "C",
+        "C",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          -0.955,
+          0.015,
+          0.012
+        ],
+        [
+          0.952,
+          -0.012,
+          -0.01
+        ],
+        [
+          0.01,
+          0.982,
+          0.014
+        ],
+        [
+          -0.012,
+          -0.978,
+          -0.011
+        ],
+        [
+          -2.118,
+          -0.01,
+          0.005
+        ],
+        [
+          2.115,
+          0.014,
+          -0.008
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          -0.955513,
+          0.001752,
+          0.005008
+        ],
+        [
+          0.952846,
+          0.001893,
+          -0.003733
+        ],
+        [
+          -0.001633,
+          1.016321,
+          0.014442
+        ],
+        [
+          -0.001026,
+          -1.012711,
+          -0.011706
+        ],
+        [
+          -2.121459,
+          0.001438,
+          0.008555
+        ],
+        [
+          2.118785,
+          0.002305,
+          -0.010568
+        ]
+      ],
+      "svp_prerelax_steps": 7,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0006193,
+      "E_gas_elec_Ha": -377.2617019836532,
+      "ZPVE_Ha": 0.026580272945769326,
+      "ZPVE_eV": 0.723286,
+      "E_gas_0K_Ha": -377.23512171070746,
+      "H_gas_298K_Ha": -377.22983007151106,
+      "G_gas_298K_Ha": -377.26291962243255,
+      "thermal_E_corr_298K_Ha": 0.03092772758600404,
+      "thermal_H_corr_298K_Ha": 0.031871912142150904,
+      "thermal_G_corr_298K_Ha": -0.0012176387793374488,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        184.44,
+        409.92,
+        649.07,
+        672.93,
+        674.88,
+        752.5,
+        831.48,
+        930.12,
+        1101.49,
+        1314.36,
+        1995.65,
+        2150.55
+      ],
+      "min_frequency_cm1": 184.44,
+      "max_frequency_cm1": 2150.55,
+      "dipole_vector_Debye": [
+        4e-05,
+        -9e-05,
+        0.00381
+      ],
+      "dipole_Debye": 0.00381,
+      "optimized_aq_coords_angstrom": [
+        [
+          -0.955513,
+          0.001752,
+          0.005008
+        ],
+        [
+          0.952846,
+          0.001893,
+          -0.003733
+        ],
+        [
+          -0.001633,
+          1.016321,
+          0.014442
+        ],
+        [
+          -0.001026,
+          -1.012711,
+          -0.011706
+        ],
+        [
+          -2.121459,
+          0.001438,
+          0.008555
+        ],
+        [
+          2.118785,
+          0.002305,
+          -0.010568
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -377.26710951238124,
+      "solvation_shift_eV": -0.14715,
+      "E_aq_0K_Ha": -377.2405292394355,
+      "E_aq_thermal_298K_Ha": -377.23618178479524,
+      "H_aq_298K_Ha": -377.2352376002391,
+      "G_aq_1M_298K_Ha": -377.26530834676913,
+      "dipole_aq_Debye": 0.00457,
+      "wall_time_s": 183.27
+    },
+    "Si2O4": {
+      "name": "Si2O4",
+      "formula": "SiSiOOOO",
+      "n_atoms": 6,
+      "spin_2S": 0,
+      "is_linear": false,
+      "energy_basis": "def2-tzvp",
+      "hessian_basis": "def2-svp",
+      "symbols": [
+        "Si",
+        "Si",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          -1.208,
+          0.014,
+          0.012
+        ],
+        [
+          1.205,
+          -0.011,
+          -0.01
+        ],
+        [
+          0.012,
+          1.206,
+          0.015
+        ],
+        [
+          -0.01,
+          -1.202,
+          -0.014
+        ],
+        [
+          -2.718,
+          -0.012,
+          0.006
+        ],
+        [
+          2.714,
+          0.01,
+          -0.007
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          -1.193148,
+          0.000988,
+          0.004515
+        ],
+        [
+          1.191495,
+          0.001067,
+          -0.003582
+        ],
+        [
+          -0.000853,
+          1.165588,
+          0.0161
+        ],
+        [
+          -0.000831,
+          -1.163365,
+          -0.014673
+        ],
+        [
+          -2.69768,
+          -0.000269,
+          0.009366
+        ],
+        [
+          2.696023,
+          0.001002,
+          -0.009698
+        ]
+      ],
+      "svp_prerelax_steps": 9,
+      "tzvp_scipy_bfgs_nit": 3,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0038015,
+      "E_gas_elec_Ha": -880.2418690976197,
+      "ZPVE_Ha": 0.01710787291461851,
+      "ZPVE_eV": 0.465529,
+      "E_gas_0K_Ha": -880.224761224705,
+      "H_gas_298K_Ha": -880.2178366696472,
+      "G_gas_298K_Ha": -880.2552395085534,
+      "thermal_E_corr_298K_Ha": 0.02308824341628224,
+      "thermal_H_corr_298K_Ha": 0.024032427972429105,
+      "thermal_G_corr_298K_Ha": -0.01337041093370317,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        102.43,
+        215.19,
+        245.09,
+        253.1,
+        418.61,
+        454.38,
+        675.99,
+        777.16,
+        846.73,
+        877.7,
+        1302.56,
+        1340.56
+      ],
+      "min_frequency_cm1": 102.43,
+      "max_frequency_cm1": 1340.56,
+      "dipole_vector_Debye": [
+        0.00022,
+        0.00338,
+        0.00292
+      ],
+      "dipole_Debye": 0.00447,
+      "optimized_aq_coords_angstrom": [
+        [
+          -1.193148,
+          0.000988,
+          0.004515
+        ],
+        [
+          1.191495,
+          0.001067,
+          -0.003582
+        ],
+        [
+          -0.000853,
+          1.165588,
+          0.0161
+        ],
+        [
+          -0.000831,
+          -1.163365,
+          -0.014673
+        ],
+        [
+          -2.69768,
+          -0.000269,
+          0.009366
+        ],
+        [
+          2.696023,
+          0.001002,
+          -0.009698
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 0,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "sp",
+      "E_aq_elec_Ha": -880.2629012722809,
+      "solvation_shift_eV": -0.57231,
+      "E_aq_0K_Ha": -880.2457933993663,
+      "E_aq_thermal_298K_Ha": -880.2398130288647,
+      "H_aq_298K_Ha": -880.2388688443085,
+      "G_aq_1M_298K_Ha": -880.2732528788232,
+      "dipole_aq_Debye": 0.00581,
+      "wall_time_s": 262.52
+    },
+    "Si(OH)4": {
+      "name": "Si(OH)4",
+      "formula": "SiOOOOHHHH",
+      "n_atoms": 9,
+      "spin_2S": 0,
+      "is_linear": false,
+      "energy_basis": "def2-tzvp",
+      "hessian_basis": "def2-svp",
+      "symbols": [
+        "Si",
+        "O",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_perturbed_coords_angstrom": [
+        [
+          0.014696,
+          -0.00916,
+          0.00145
+        ],
+        [
+          1.350933,
+          -0.001249,
+          0.93623
+        ],
+        [
+          -1.343786,
+          0.013722,
+          0.950908
+        ],
+        [
+          0.009646,
+          1.351711,
+          -0.947404
+        ],
+        [
+          0.014386,
+          -1.325079,
+          -0.930312
+        ],
+        [
+          1.579042,
+          0.886272,
+          0.697543
+        ],
+        [
+          -1.5934,
+          -0.89139,
+          0.723078
+        ],
+        [
+          -0.901409,
+          1.57302,
+          -0.695367
+        ],
+        [
+          0.88191,
+          -1.595988,
+          -0.696631
+        ]
+      ],
+      "optimized_gas_coords_angstrom": [
+        [
+          0.001669,
+          0.001284,
+          0.006014
+        ],
+        [
+          1.390578,
+          0.035756,
+          0.869802
+        ],
+        [
+          -1.382129,
+          -0.026608,
+          0.877942
+        ],
+        [
+          -0.028893,
+          1.381003,
+          -0.872112
+        ],
+        [
+          0.027986,
+          -1.391439,
+          -0.851631
+        ],
+        [
+          1.695125,
+          0.895221,
+          1.172008
+        ],
+        [
+          -1.680393,
+          -0.887784,
+          1.182057
+        ],
+        [
+          -0.887007,
+          1.693818,
+          -1.169581
+        ],
+        [
+          0.882776,
+          -1.689074,
+          -1.173077
+        ]
+      ],
+      "svp_prerelax_steps": 30,
+      "tzvp_scipy_bfgs_nit": 1,
+      "saddle_escapes": 0,
+      "max_grad_gas_Ha_Bohr": 0.0004078,
+      "E_gas_elec_Ha": -593.1869330434977,
+      "ZPVE_Ha": 0.05720894207295397,
+      "ZPVE_eV": 1.556735,
+      "E_gas_0K_Ha": -593.1297241014247,
+      "H_gas_298K_Ha": -593.1215097602445,
+      "G_gas_298K_Ha": -593.1598864662378,
+      "thermal_E_corr_298K_Ha": 0.06447909869700652,
+      "thermal_H_corr_298K_Ha": 0.06542328325315339,
+      "thermal_G_corr_298K_Ha": 0.02704657725985271,
+      "N_imag": 0,
+      "frequencies_cm1": [
+        190.51,
+        191.34,
+        261.62,
+        262.74,
+        279.57,
+        342.49,
+        353.37,
+        354.93,
+        394.74,
+        758.72,
+        814.24,
+        821.25,
+        824.56,
+        829.77,
+        929.06,
+        990.89,
+        992.98,
+        3877.27,
+        3878.12,
+        3880.52,
+        3883.12
+      ],
+      "min_frequency_cm1": 190.51,
+      "max_frequency_cm1": 3883.12,
+      "dipole_vector_Debye": [
+        0.00218,
+        0.0351,
+        -0.02295
+      ],
+      "dipole_Debye": 0.04199,
+      "optimized_aq_coords_angstrom": [
+        [
+          0.001939,
+          0.001347,
+          0.005534
+        ],
+        [
+          1.391062,
+          0.034914,
+          0.871565
+        ],
+        [
+          -1.382333,
+          -0.025968,
+          0.879685
+        ],
+        [
+          -0.027899,
+          1.382034,
+          -0.873378
+        ],
+        [
+          0.027249,
+          -1.39193,
+          -0.853897
+        ],
+        [
+          1.696638,
+          0.896273,
+          1.174575
+        ],
+        [
+          -1.682669,
+          -0.888435,
+          1.185269
+        ],
+        [
+          -0.888123,
+          1.694725,
+          -1.172127
+        ],
+        [
+          0.883992,
+          -1.690917,
+          -1.175795
+        ]
+      ],
+      "tzvp_ddcosmo_bfgs_nit": 3,
+      "max_grad_aq_Ha_Bohr": 0.0007082,
+      "ddcosmo_water_eps": 78.4,
+      "ddcosmo_mode": "opt",
+      "E_aq_elec_Ha": -593.1987323383382,
+      "solvation_shift_eV": -0.32108,
+      "E_aq_0K_Ha": -593.1415233962653,
+      "E_aq_thermal_298K_Ha": -593.1342532396412,
+      "H_aq_298K_Ha": -593.1333090550851,
+      "G_aq_1M_298K_Ha": -593.1686669566869,
+      "dipole_aq_Debye": 0.05081,
+      "wall_time_s": 541.57
+    }
+  }
+}

@@ -26,11 +26,11 @@ Every 9:00 AM and 5:00 PM run MUST start with `python scripts/spine_guard.py sta
 
 ## The 6-Rung Quantum Protocell Ladder
 
-- [ ] **Rung 1 — Quarks → Atoms (`IN_PROGRESS`)**
+- [x] **Rung 1 — Quarks → Atoms (`COMPLETED 2026-12-22` — [`src/quark_nuclear_ladder.py`](src/quark_nuclear_ladder.py) · [`src/protocell_atoms.py`](src/protocell_atoms.py) · [`src/valence_and_silicon_redteam.py`](src/valence_and_silicon_redteam.py) · [`exp18`](experiments/exp18_rung1_quarks_to_atoms.py) · [Playable 3D Toy](docs/toys/rung1_quarks_to_atoms.html))**
   - **Plain Question:** Why do `up` and `down` quarks build stable protons and neutrons that lock into the core atoms of life (`H, C, N, O, P, S` + metal helpers `Fe, Mg, Ni`), and can our quantum electron solver predict how many bonds each atom forms with zero chemistry lookup tables?
-  - **Exit Gate:** Derive proton/neutron & light-element stability from quark/nuclear inputs + compute `PySCF` electron clouds matching real atomic ionization benchmarks within `0.25 eV` + ship playable 3D HTML toy (`docs/toys/rung1_quarks_to_atoms.html`).
+  - **Exit Gate:** ✅ Passed (`20/20` atomic spins & all LEGO bond slots discovered blind, Core-6 lab ionization match `2.7×` sharper than gate, Silicon falsified in water, playable 3D HTML toy live).
 
-- [ ] **Rung 2 — Atoms → Liquid Water & Raw Food (`LOCKED`)**
+- [ ] **Rung 2 — Atoms → Liquid Water & Raw Food (`IN_PROGRESS`)**
   - **Plain Question:** When we drop those atoms into simulated liquid water from scrambled 3D positions, do they automatically snap into real water and raw food molecules (`H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH`)?
   - **Exit Gate:** Relax all 9 feedstock molecules in `PySCF` water from scrambled coordinates, verify true energy valleys (`0` imaginary vibrations), benchmark against gold-standard quantum checks + ship playable 3D HTML toy (`docs/toys/rung2_water_and_food.html`).
 
@@ -53,7 +53,11 @@ Every 9:00 AM and 5:00 PM run MUST start with `python scripts/spine_guard.py sta
 ---
 
 ## "What Clicked" Progress Log (Mission Spine II)
-- **2026-12-22:** Locked Cosmic Engine onto **Mission Spine II: The Quantum Protocell Ladder** with executable anti-jargon and anti-drift enforcement ([`scripts/spine_guard.py`](scripts/spine_guard.py), [`state/protocell_state.json`](state/protocell_state.json)). Queued **Rung 1 (Quarks → Atoms)** for the next autonomous run.
+- **2026-12-22:** Locked Cosmic Engine onto **Mission Spine II: The Quantum Protocell Ladder** with executable anti-jargon and anti-drift enforcement ([`scripts/spine_guard.py`](scripts/spine_guard.py), [`state/protocell_state.json`](state/protocell_state.json)).
+- **2026-12-22 — Rung 1 Completed (`Quarks → Atoms` — [`exp18`](experiments/exp18_rung1_quarks_to_atoms.py) · [Playable 3D Toy](docs/toys/rung1_quarks_to_atoms.html) · [Live App](https://rbrossiii-lang.github.io/cosmic-engine/toys/rung1_quarks_to_atoms.html)):**
+  - **Hydrogen & water walk a quark razor's edge:** `99%` of every proton's weight comes from trapped glue-field energy, yet if the `down` quark weren't slightly heavier than the `up` quark (at least `69%` of its real gap), every hydrogen atom in the universe would swallow its own orbiting electron and collapse into a dead neutron—leaving zero water.
+  - **Electron clouds invent the LEGO rules of chemistry completely blind:** Given *only* nuclear proton counts (`1` through `18`, plus iron and nickel) with zero chemistry lookup tables, our quantum solver rediscovered `20/20` ground states, matched real laboratory atoms `2.7×` sharper than our gate, and showed why popping Carbon open from `2` to `4` bonding slots pays back more than `4×` its energy cost while Neon bounces incoming atoms right off.
+  - **Why liquid water kills Silicon life:** Even though Silicon sits right below Carbon with `4` bond slots, dropping Silicon chains into simulated liquid water causes them to self-destruct downhill into hydrogen bubbles and solid quartz rock—whereas Carbon chains stay protected and carbon dioxide swims freely as dissolved food.
 
 ---
 

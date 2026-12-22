@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
+  "rung": 1,
+  "rung_name": "Quarks -> Atoms",
+  "experiment": "experiments/exp18_rung1_quarks_to_atoms.py",
+  "zero_biology_or_chemistry_lookup_tables": true,
+  "exit_gate_passed": true,
+  "all_physics_and_figure_gates_passed": true,
+  "gate_checks": {
+    "gate1_quark_nucleon_and_hydrogen_stability_derived": true,
+    "gate2_blind_quantum_electron_clouds_zero_lookup_tables": true,
+    "gate3_core6_ionization_within_0_25_eV_of_nist": true,
+    "gate4_ab_initio_lego_valence_and_silicon_redteam": true,
+    "gate5_x2c_relativistic_fine_structure_redteam": true,
+    "gate6_publication_figures_fig1_to_fig4_on_disk": true,
+    "playable_3d_html_toy_on_disk": true
+  },
+  "headline_metrics": {
+    "quark_mass_split_sm_mev": 2.51,
+    "neutron_proton_split_Q_mev": 1.293332,
+    "free_neutron_lifetime_s": 878.4,
+    "habitable_quark_split_window_mev": [
+      1.7308,
+      3.0979
+    ],
+    "habitable_alpha_em_ratio_window": [
+      0.5099,
+      1.6378
+    ],
+    "primordial_bbn_water_hydrogen_X_H": 0.7531,
+    "primordial_bbn_helium_Y_p": 0.2469,
+    "stellar_he_core_C12_mass_fraction": 0.856,
+    "stellar_he_core_O16_mass_fraction": 0.139,
+    "stellar_cno_N14_share": 0.9877,
+    "blind_ground_spin_2S_match_rate": "20/20",
+    "core_life_6_IE1_mae_eV": 0.0927,
+    "core_life_6_IE1_max_abs_err_eV": 0.2221,
+    "Z_1_to_18_IE1_mae_eV": 0.0938,
+    "rung1_exit_gate_IE1_threshold_eV": 0.25,
+    "discovered_lego_bond_slots": {
+      "H": 1,
+      "C": 4,
+      "N": 3,
+      "O": 2,
+      "P": 3,
+      "S": 2,
+      "Si": 4,
+      "He": 0,
+      "Ne": 0
+    },
+    "x2c_rel_IE1_shift_at_alpha_SM_eV": {
+      "C": -0.0048,
+      "O": -0.0108,
+      "Fe": 0.2681
+    }
+  },
+  "sprint_artifacts": {
+    "sprint1_quark_nuclear": "results/rung1_quarks_to_atoms/sprint1_quark_nuclear.json",
+    "sprint1_atomic_clouds": "results/rung1_quarks_to_atoms/sprint1_atomic_clouds.json",
+    "sprint2_valence_and_redteam": "results/rung1_quarks_to_atoms/sprint2_valence_and_redteam.json",
+    "sprint2_x2c_redteam": "results/rung1_quarks_to_atoms/sprint2_x2c_redteam.json",
+    "figures": [
+      "results/rung1_quarks_to_atoms/fig1_quark_to_hydrogen_and_bbn_window.png",
+      "results/rung1_quarks_to_atoms/fig2_blind_quantum_atoms_vs_nist.png",
+      "results/rung1_quarks_to_atoms/fig3_radial_electron_clouds_and_shells.png",
+      "results/rung1_quarks_to_atoms/fig4_lego_bond_slots_and_silicon_water_trap.png"
+    ],
+    "interactive_3d_toy": "docs/toys/rung1_quarks_to_atoms.html"
+  }
+}
