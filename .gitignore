@@ -25,3 +25,7 @@ external/
 data/camspec_npipe_lite/*.npy
 data/cmb_lensing/act_dr6_spt/v1.2/like_corrs/
 data/spt3g_d1_lite/windows/
+
+# Ephemeral marathon loop runtime state
+state/cycle_state.json
+.scratch_*

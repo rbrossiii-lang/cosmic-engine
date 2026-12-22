@@ -1,6 +1,6 @@
-# 2x/Day Autonomous Research Prompt (9:00 AM & 5:00 PM ET)
+# 6x/Day Autonomous Marathon Research Prompt (Every 4 Hours: 1 AM, 5 AM, 9 AM, 1 PM, 5 PM, 9 PM ET)
 
-Scheduled via recurring triggers (`0 9 * * *` and `0 17 * * *`, `America/New_York`) to run autonomously twice daily.
+Scheduled via recurring triggers (`0 9 * * *`, `0 17 * * *`, and `0 1,5,13,21 * * *` `America/New_York`) — each run executes a **55–75 minute, 4+ sprint parallel 4-core marathon** enforced by `cycle_graph.py` and `.agents/hooks/enforce_spine.py`.
 
 ---
 

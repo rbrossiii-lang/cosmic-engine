@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Antigravity Lifecycle Hook Handler (`.agents/hooks/enforce_spine.py`)
-Enforces the User's Two Never-Break Laws at the runtime hook level:
+Enforces the User's Two Never-Break Laws + Multi-Sprint Marathon Mode at runtime:
   1. `PreToolUse` on `run_command` (`git commit` / `git push`):
      Hard-denies (`"decision": "deny"`) any commit or push that fails
      `spine_guard.py check-drift` OR has jargon soup in `state/latest_briefing.md`.
-  2. `Stop` on autonomous runs:
-     Blocks premature turn exit (`"decision": "continue"`) if an autonomous
-     `cycle_graph.py` run was left `IN_PROGRESS` without passing the anti-jargon
-     briefing linter and completing cleanly.
+  2. `Stop` on autonomous marathon runs:
+     Blocks premature "5-minute" exits (`"decision": "continue"`, up to 8 continuations
+     or 85 elapsed minutes) whenever `state/cycle_state.json` is still `IN_PROGRESS`
+     and the 55-75 minute / 4+ sprint marathon has not finished `cycle_graph.py complete`.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import argparse
 import io
 import json
 import sys
+import time
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -67,8 +68,10 @@ def handle_pre_tool_use(payload: dict) -> dict:
 
 
 def handle_stop(payload: dict) -> dict:
-    # Never loop more than once or interrupt non-normal stops
-    if payload.get("continuationActive") or payload.get("terminationReason") != "NO_TOOL_CALL":
+    # Only intercept normal NO_TOOL_CALL stops; cap at 8 continuations as a hard safety valve
+    if payload.get("terminationReason") != "NO_TOOL_CALL":
+        return {"decision": "allow"}
+    if int(payload.get("executionNum") or 0) >= 8:
         return {"decision": "allow"}
 
     if CYCLE_STATE_PATH.exists():
@@ -77,15 +80,21 @@ def handle_stop(payload: dict) -> dict:
         except Exception:
             cstate = {}
         if cstate.get("status") == "IN_PROGRESS":
-            return {
-                "decision": "continue",
-                "reason": (
-                    f"Autonomous cycle '{cstate.get('cycle_id')}' is still IN_PROGRESS at step '{cstate.get('step')}'. "
-                    "Finish advancing cycle_graph.py (passing scripts/spine_guard.py check-drift and "
-                    "check-briefing state/latest_briefing.md), run `cycle_graph.py complete`, push to main, "
-                    "and output the verified plain-English briefing."
-                ),
-            }
+            started = float(cstate.get("started_at_epoch") or time.time())
+            elapsed_min = max(0.0, (time.time() - started) / 60.0)
+            if elapsed_min < 85.0:
+                sp_done = int(cstate.get("sprints_completed") or 0)
+                sp_cur = int(cstate.get("current_sprint") or 1)
+                return {
+                    "decision": "continue",
+                    "reason": (
+                        f"MARATHON STILL IN PROGRESS: '{cstate.get('cycle_id')}' is at step '{cstate.get('step')}' "
+                        f"(Sprint #{sp_cur}, {sp_done}/4 sprints completed, {elapsed_min:.1f}/55.0 min elapsed). "
+                        "Do NOT stop after a 5-minute run! Keep stepping `cycle_graph.py` with fresh parallel `self` "
+                        "subagents across all 4 CPU cores until `SYNTHESIS -> READY_TO_COMMIT -> complete` unlocks, "
+                        "push to main, and output your jargon-free `state/latest_briefing.md`."
+                    ),
+                }
 
     return {"decision": "allow"}
 

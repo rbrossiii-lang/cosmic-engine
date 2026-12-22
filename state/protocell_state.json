@@ -5,6 +5,13 @@
   "core_question": "Without a quantum computer and with zero biology lookup tables, starting strictly from up/down quarks, protons/neutrons, and electrons governed by the real Schrodinger equation, what is the smallest chemical machine in water that copies itself (1 -> 2), resists turning into tar, wraps itself in a bubble wall, and passes down simple memory?",
   "active_rung": 1,
   "max_consecutive_non_advance_before_alert": 3,
+  "marathon_config": {
+    "min_sprints_per_run": 4,
+    "min_active_minutes": 55,
+    "wrapup_cap_minutes": 75,
+    "parallel_cpu_workers": 4,
+    "auto_advance_rungs_mid_run": true
+  },
   "rungs": [
     {
       "rung": 1,

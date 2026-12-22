@@ -1,79 +1,71 @@
 ---
 name: cosmic-research-loop
-description: Execute one anti-drift, jargon-free autonomous research cycle on Mission Spine II (The Quantum Protocell Ladder) using cycle_graph.py and spine_guard.py.
+description: Execute a 55-75 minute, 4+ sprint parallel marathon on Mission Spine II (The Quantum Protocell Ladder) using cycle_graph.py and spine_guard.py.
 ---
-# Quantum Protocell Ladder Autonomous Research Loop (`cosmic-research-loop`)
+# Quantum Protocell Ladder — Multi-Sprint Marathon Loop (`cosmic-research-loop`)
 
 > **CRITICAL OVERRIDE (LOCKED BY USER ON DEC 22, 2026):**
-> Ignore any legacy cosmology/CMB/dark-energy ideas and ignore corporate "KPI Receipt / Earned Reward" wording in old trigger prompts. 100% of runs execute **Mission Spine II: The Quantum Protocell Ladder** ([`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`state/protocell_state.json`](../../../state/protocell_state.json)) under the user's **Two Never-Break Laws**:
-> 1. **Zero Jargon Soup** in Layer A of the user briefing (`scripts/spine_guard.py check-briefing state/latest_briefing.md`).
-> 2. **Zero Unproductive Drift** off the active Rung (`scripts/spine_guard.py check-drift`).
+> 1. **100% Mission Focus:** Execute **Mission Spine II: The Quantum Protocell Ladder** ([`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`state/protocell_state.json`](../../../state/protocell_state.json)). Ignore legacy cosmology/CMB/dark-energy topics and corporate "KPI / Earned Reward" fluff.
+> 2. **NO 5-MINUTE RUNS — DEEP MARATHON MODE (`55–75` Minutes, `4+` Sprints, `4` CPU Cores):**
+>    `cycle_graph.py` and `.agents/hooks/enforce_spine.py` **mechanically block** wrapping up early! You are the **Lab Director** on a 4-CPU, 15-GB RAM VM: delegate heavy quantum work across **waves of fresh parallel `self` subagents** (`Workspace: "inherit"`) so your main coordinator context never bloats, checkpoint commits to GitHub after each sprint, and **if a Rung Exit Gate finishes mid-run, promote `active_rung` and keep climbing straight into the NEXT Rung inside the same session!**
+> 3. **Two Never-Break Laws:**
+>    - **Zero Jargon Soup** in Layer A (`scripts/spine_guard.py check-briefing state/latest_briefing.md`).
+>    - **Zero Unproductive Drift** (`scripts/spine_guard.py check-drift`).
 
-## Workflow Steps (Driven by `cycle_graph.py`)
+---
+
+## Multi-Sprint Marathon Execution Playbook
 
 Always use `/home/antigravity/.venv-cosmo/bin/python`:
 
-1. **Check Status & Active Rung Gate:**
-   ```bash
-   /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py status
-   ```
-   Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and inspect `active_rung`, `exit_gate`, and `dead_ends[]` (never repeat a dead end!). Also call `lookup_skill` on `quantum-chemistry-habitability` (and `bbn-nuclear-physics` on Rung 1).
+### 1. Sync & Inspect Active Rung (`status`)
+```bash
+/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py status
+```
+Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md), inspect `active_rung`, `exit_gate`, and `dead_ends[]` (never repeat a dead end!), and call `lookup_skill` on `quantum-chemistry-habitability` (plus `bbn-nuclear-physics` on Rung 1).
 
-2. **Initialize Cycle on the Active Rung (`THESIS -> PLAN`):**
-   Pick a sharp, concrete step that advances **only** the `active_rung` (e.g., `exp18_rung1_quarks_to_atoms`):
-   ```bash
-   /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py init --cycle-id <expNN_rungK_slug>
-   ```
-   *(Note: `cycle_graph.py init` automatically blocks any cosmology/CMB/dark-energy cycle IDs!)*
+### 2. Initialize Marathon (`init` -> `PLAN` -> `BUILD_OR_FIX`)
+```bash
+/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py init --cycle-id <expNN_rungK_marathon_slug>
+/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
+```
 
-3. **Build & Execute Real Quantum Calculations (`PLAN -> BUILD_OR_FIX`):**
-   - Advance to `BUILD_OR_FIX` with `cycle_graph.py advance`.
-   - Write clean solver code in `src/` and experiment script `experiments/<cycle_id>.py` using `PySCF` + `ASE` (and nuclear inputs on Rung 1).
-   - Save real computed results to `results/<dir>/scorecard.json` (+ plots) and, when completing the Rung Exit Gate, build the required self-contained playable 3D HTML visual toy (`docs/toys/rungN_<slug>.html`).
-   - Advance to `DUAL_VETO_AUDIT` with `cycle_graph.py advance`.
+### 3. Execute 4+ Deep Sprints Across Parallel Subagents (`BUILD_OR_FIX <-> DUAL_VETO_AUDIT`)
+Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` sprints AND `>= 55` active minutes, wrap-up ceiling `75` min):
 
-4. **Dual Verification (`DUAL_VETO_AUDIT -> SYNTHESIS`):**
-   - Spawn two focused `self` subagents (`Workspace: "inherit"`, never branched/shared) or run two independent verification passes:
-     - **`[3A] Numerical Quantum Verifier`:** Confirms every number comes from real `PySCF`/nuclear execution (zero hardcoded biology lookup tables, `0` imaginary vibrations for valleys, `1` imaginary vibration for Rung 3+ hilltops).
-     - **`[3B] Adversarial Red-Team Skeptic`:** Tests how the result could fail (basis/water sensitivity, parameter perturbation, or faster parasitic side-hills turning molecules into tar).
-   - Record the cycle result in `state/protocell_state.json` (`scoreboard`, `cycle_history` with outcome `ADVANCE` | `FALSIFIED` | `INFRASTRUCTURE`, `dead_ends` if falsified, and increment `active_rung` ONLY if both `required_scorecard` and `required_toy` exist on disk and pass the Rung Exit Gate).
-   - Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`.
-   - Advance to `SYNTHESIS` with `cycle_graph.py advance`.
+- **In `BUILD_OR_FIX` (Sprint `#k`):**
+  - Spawn **2–3 parallel `self` subagents** (`Workspace: "inherit"`, `Model: "inherit"`) and use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger (`PySCF` + `ASE`) & nuclear calculations—NOT trivial 10-second toy scripts!
+  - Examples of high-value multi-sprint progression inside a single 60-minute marathon:
+    - **Sprint 1:** Core `PySCF` / nuclear solver + first full molecule/atom batch (`src/`, `experiments/`, `results/.../scorecard.json`).
+    - **Sprint 2:** Accuracy & water-solvation escalation (upgrading basis sets / `CCSD(T)` or `MP2` spot-checks, explicit water molecules, `PySCF` analytical Hessian vibration verification: `0` imaginary frequencies for valleys, `1` imaginary frequency for hilltops).
+    - **Sprint 3:** Adversarial Red-Team Tar & Dead-End Sweep (testing perturbed parameters, competing side-hills into tar, and building the playable 3D HTML visual toy `docs/toys/rungN_<slug>.html`).
+    - **Sprint 4+:** If the current Rung Exit Gate is now satisfied, mark it `COMPLETED` and increment `active_rung` in `state/protocell_state.json`, `git commit && git push` a mid-marathon checkpoint, and **immediately start Sprint 4 on the NEXT Rung!** Otherwise, test the next wave of candidate molecules/reaction rings on the current Rung.
+  - Once fresh files are written under `results/` (or `docs/toys/`), run:
+    ```bash
+    /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
+    ```
+- **In `DUAL_VETO_AUDIT` (Sprint `#k`):**
+  - Verify **Numerical Quantum Honesty** (`0` lookup-table cheats, real `PySCF` execution, exact imaginary-vibration counts) and **Red-Team Skeptic Audit**.
+  - Update `state/protocell_state.json` (`scoreboard`, `cycle_history`, `dead_ends` if falsified, and `active_rung` if Exit Gate passed) and commit/push an intermediate checkpoint when a Rung completes.
+  - Run:
+    ```bash
+    /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
+    ```
+  - If `< 4` sprints or `< 55` minutes have elapsed, `cycle_graph.py` automatically loops you into **`BUILD_OR_FIX` for Sprint `#(k+1)`**—keep going! Once the marathon budget is met, it advances to **`SYNTHESIS`**.
 
-5. **Write Jargon-Free Two-Layer Briefing & Pass Hard Gates (`SYNTHESIS -> READY_TO_COMMIT`):**
-   Write `state/latest_briefing.md` using this exact template:
-   ```markdown
-   **Subway Map:** `📍 Rung N: <Name> (YOU ARE HERE)` → ...
-   **Scoreboard:** <1 plain-English sentence on where our organism ladder stands right now>
+### 4. Write ONE Unified Jargon-Free Briefing & Pass Ring-0 Gates (`SYNTHESIS -> READY_TO_COMMIT`)
+Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, then write `state/latest_briefing.md` summarizing the **entire marathon** in under 230 plain-English words above `<details>`:
+- Open with the **`📍 YOU ARE HERE` 6-Rung Subway Map** + **1-line plain Scoreboard**.
+- Use **ONLY everyday words**: atoms, electron clouds, valleys, energy hills in **real clock time in warm water** (seconds / minutes / years), `1 → 2` copies, tar, and bubble walls.
+- **ZERO** banned acronyms or raw energy units (`B3LYP`, `def2-SVP`, `DFT`, `CCSD(T)`, `ddCOSMO`, `Hessian`, `kcal/mol`, `eV`, `Hartree`, `ΔG`, `autocatalytic`, `amphiphilic`, `KPI`, `ln Z`, `χ²`) in Layer A!
+- Put the full multi-sprint technical table, `PySCF` energies/vibrations, and clickable GitHub links inside `<details><summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>...</details>`.
+- Run:
+  ```bash
+  /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
+  ```
+  (Must exit `0` and unlock `READY_TO_COMMIT`!)
 
-   ### What We Tested & What Nature Said
-   <Plain high-school-friendly English ONLY: atoms, electron clouds, valleys, energy hills translated into real clock time (seconds/minutes/years in warm water), 1 -> 2 copies, tar, bubble walls. NO acronyms like B3LYP, DFT, ddCOSMO, Hessian, kcal/mol, eV, Hartree, ΔG, autocatalytic, KPI!>
-
-   ### 1-Minute Visual Takeaway
-   <Vivid everyday analogy + link to today's playable 3D HTML toy or Stage 7 video in CURRICULUM.md>
-
-   ### How Red Team Tried to Break It
-   <1-2 plain sentences on what trap or tar leak we tested and what survived>
-
-   ### Next Run
-   <1 crisp sentence on the exact next step on this rung (or next rung if unlocked)>
-
-   <details>
-   <summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>
-
-   | Metric | Value | Verdict |
-   | :--- | :--- | :--- |
-   | ... | ... | ... |
-
-   - Code & Receipts: [`src/...`](https://github.com/rbrossiii-lang/cosmic-engine/blob/main/src/...) · [`experiments/...`](https://github.com/rbrossiii-lang/cosmic-engine/blob/main/experiments/...) · [`results/.../scorecard.json`](https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/.../scorecard.json)
-   </details>
-   ```
-   Then run:
-   ```bash
-   /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
-   ```
-   `cycle_graph.py advance` automatically runs `scripts/spine_guard.py check-drift` AND `scripts/spine_guard.py check-briefing state/latest_briefing.md`. If either fails, fix every reported violation and re-run `advance` until `READY_TO_COMMIT` unlocks!
-
-6. **Commit, Complete & Output:**
-   - Finalize `cycle_graph.py complete` (resets `state/cycle_state.json` cleanly to `IDLE`), `git add`, `git commit`, and `git push origin main`.
-   - Output the exact verified contents of `state/latest_briefing.md` to the user!
+### 5. Finalize, Push & Report (`complete`)
+- Run `/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py complete`
+- Clean temporary files, `git add`, `git commit`, and `git push origin main`
+- Output the exact verified contents of `state/latest_briefing.md` to the user.
