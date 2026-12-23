@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 624px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .page {
+    padding: 36px 48px 34px 48px;
+    width: 960px;
+    height: 624px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .lead {
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #575B5F;
+    max-width: 840px;
+  }
+  .art-wrap {
+    margin-top: 10px;
+    position: relative;
+    width: 864px;
+    height: 292px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .art-wrap img {
+    width: 590px;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .cols {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #D8DCE0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+  .col h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 5px;
+  }
+  .col h2.teal { color: #0F6278; }
+  .metric {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+    color: #111111;
+  }
+  .metric span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #575B5F;
+    margin-left: 4px;
+  }
+  .col p {
+    font-size: 12.2px;
+    line-height: 1.48;
+    color: #575B5F;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Liquid water strongly stabilizes polar ingredients while isolating plain gases</h1>
+  <p class="lead">Every living system operates in water, so Step 2 tested whether the same 9 raw molecules behave differently in simulated water than in empty air. Water amplifies the electric pull of polar molecules, keeping them dissolved and reactive.</p>
+
+  <div class="art-wrap">
+    <img src="04_water_solvation_raw.jpg" alt="Polar molecule surrounded by oriented water shell versus nonpolar gas in a cavity" />
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h2 class="teal">Polar molecules (H₂O, HCN, NH₃, CH₂O)</h2>
+      <div class="metric">−5.4 kcal/mol <span>avg. stabilization (PCM)</span></div>
+      <p>Surrounding water molecules orient inward and amplify internal electric polarity by <strong>+16% to +29%</strong> (H₂O: 2.06 → 2.40 D; HCN: 3.03 → 3.83 D; NH₃: 1.67 → 2.09 D; CH₂O: 2.33 → 3.01 D). These stay readily available in solution.</p>
+    </div>
+    <div class="col">
+      <h2>Nonpolar gases (H₂, CO, CO₂)</h2>
+      <div class="metric">−0.85 kcal/mol <span>avg. stabilization (PCM)</span></div>
+      <p>Weakly polar or symmetric gases cannot form strong electrostatic grips with water and pay a cavity penalty (up to +6.4 kcal/mol on CO in the SMD check). That limits how easily raw carbon and hydrogen gases dissolve without pressure or surfaces.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

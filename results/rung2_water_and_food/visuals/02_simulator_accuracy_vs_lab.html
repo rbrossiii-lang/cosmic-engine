@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 612px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .page {
+    padding: 36px 48px 34px 48px;
+    width: 960px;
+    height: 612px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #111111;
+  }
+  .lead {
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #575B5F;
+    max-width: 840px;
+  }
+  .section-label {
+    margin-top: 22px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111111;
+  }
+  .hr {
+    height: 1px;
+    background: #D8DCE0;
+    margin: 20px 0 14px 0;
+  }
+  .note {
+    margin-top: 8px;
+    font-size: 11.8px;
+    line-height: 1.45;
+    color: #575B5F;
+    max-width: 840px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>All 9 building-block molecules recovered their lab shapes from scrambled starts</h1>
+  <p class="lead">To verify the simulator was not relying on stored answers, each molecule started deliberately bent or stretched out of shape (at least 0.35 Å away). Errors below compare the final relaxed geometry and polarity against published lab measurements used only for grading.</p>
+
+  <!-- Aligned small-multiple pass-limit bars -->
+  <div class="section-label">Average error across the 9 test molecules vs. pre-set passing limit (lower is better)</div>
+  <svg width="864" height="148" viewBox="0 0 864 148" xmlns="http://www.w3.org/2000/svg" style="margin-top:10px;">
+    <!-- Row 1: Bond length -->
+    <text x="0" y="25" font-size="12.5" font-weight="600" fill="#111111">Bond length</text>
+    <text x="0" y="41" font-size="11" fill="#575B5F">10 bonds measured</text>
+    <line x1="185" y1="26" x2="645" y2="26" stroke="#ECEFF2" stroke-width="10" stroke-linecap="butt" />
+    <!-- Scale: 0 -> 185, limit 0.025 A -> 555 (width = 370) -->
+    <!-- Measured avg 0.00370 -> 370 * 0.00370 / 0.025 = 54.8 px -->
+    <rect x="185" y="21" width="54.8" height="10" fill="#0F6278" />
+    <!-- Limit tick -->
+    <line x1="555" y1="12" x2="555" y2="40" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="555" y="53" text-anchor="middle" font-size="10.5" fill="#575B5F">Limit: 0.025 Å</text>
+    <text x="249" y="30" font-size="12" font-weight="600" fill="#0F6278">0.0037 Å</text>
+    <text x="665" y="30" font-size="12" fill="#575B5F">6.8× tighter than limit</text>
+
+    <!-- Row 2: Bond angle -->
+    <text x="0" y="79" font-size="12.5" font-weight="600" fill="#111111">Bond angle</text>
+    <text x="0" y="95" font-size="11" fill="#575B5F">6 angles measured</text>
+    <line x1="185" y1="80" x2="645" y2="80" stroke="#ECEFF2" stroke-width="10" />
+    <!-- Scale: limit 3.0 deg -> 555; avg 0.378 -> 370 * 0.378 / 3.0 = 46.6 px -->
+    <rect x="185" y="75" width="46.6" height="10" fill="#0F6278" />
+    <line x1="555" y1="66" x2="555" y2="94" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="555" y="107" text-anchor="middle" font-size="10.5" fill="#575B5F">Limit: 3.0°</text>
+    <text x="241" y="84" font-size="12" font-weight="600" fill="#0F6278">0.38°</text>
+    <text x="665" y="84" font-size="12" fill="#575B5F">7.9× tighter than limit</text>
+
+    <!-- Row 3: Electric polarity (dipole) -->
+    <text x="0" y="131" font-size="12.5" font-weight="600" fill="#111111">Electric polarity</text>
+    <text x="0" y="145" font-size="11" fill="#575B5F">9 molecules (Debye)</text>
+    <line x1="185" y1="132" x2="645" y2="132" stroke="#ECEFF2" stroke-width="10" />
+    <!-- Scale: limit 0.25 D -> 555; avg 0.0803 -> 370 * 0.0803 / 0.25 = 118.8 px -->
+    <rect x="185" y="127" width="118.8" height="10" fill="#0F6278" />
+    <line x1="555" y1="118" x2="555" y2="146" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="665" y="136" font-size="12" fill="#575B5F">3.1× tighter than limit</text>
+    <text x="313" y="136" font-size="12" font-weight="600" fill="#0F6278">0.080 D</text>
+  </svg>
+
+  <div class="hr"></div>
+
+  <!-- Predicted vs measured polarity across all 9 molecules -->
+  <div class="section-label" style="margin-top:0;">Predicted vs. measured electric polarity by molecule (Debye; 0 = symmetric, higher = stronger pull in water)</div>
+  <svg width="864" height="196" viewBox="0 0 864 196" xmlns="http://www.w3.org/2000/svg" style="margin-top:8px;">
+    <!-- Uniform axis y=156, x: 0 D -> 42, 3.2 D -> 810 (scale 240 px/D) -->
+    <!-- Grid ticks -->
+    <line x1="42" y1="156" x2="810" y2="156" stroke="#D8DCE0" stroke-width="1" />
+    <line x1="42" y1="14" x2="42" y2="156" stroke="#D8DCE0" stroke-width="1" />
+    <line x1="282" y1="14" x2="282" y2="156" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="522" y1="14" x2="522" y2="156" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="762" y1="14" x2="762" y2="156" stroke="#F0F2F4" stroke-width="1" />
+
+    <!-- Sorted ascending by lab dipole, plotted as horizontal dumbbell? Better: vertical bars? No, clean vertical columns along uniform molecule slots! -->
+    <!-- 9 molecules evenly spaced x = 86, 174, 262, 350, 438, 526, 614, 702, 790 -->
+    <!-- y_base = 152, scale = 37 px per Debye (3.2 D -> 118.4 px, top y=33.6) -->
+    <!-- Horizontal gridlines: 0, 1, 2, 3 D -->
+    <line x1="42" y1="152" x2="834" y2="152" stroke="#111111" stroke-width="1" />
+    <line x1="42" y1="115" x2="834" y2="115" stroke="#ECEFF2" stroke-width="1" />
+    <line x1="42" y1="78" x2="834" y2="78" stroke="#ECEFF2" stroke-width="1" />
+    <line x1="42" y1="41" x2="834" y2="41" stroke="#ECEFF2" stroke-width="1" />
+    <text x="34" y="156" text-anchor="end" font-size="10.5" fill="#575B5F">0</text>
+    <text x="34" y="119" text-anchor="end" font-size="10.5" fill="#575B5F">1</text>
+    <text x="34" y="82" text-anchor="end" font-size="10.5" fill="#575B5F">2</text>
+    <text x="34" y="45" text-anchor="end" font-size="10.5" fill="#575B5F">3 D</text>
+
+    <!-- Legend (inline top-left, no box) -->
+    <rect x="46" y="10" width="11" height="11" fill="#C4CCD4" />
+    <text x="62" y="20" font-size="11" fill="#575B5F">Lab measurement (NIST)</text>
+    <rect x="206" y="10" width="11" height="11" fill="#0F6278" />
+    <text x="222" y="20" font-size="11" fill="#111111" font-weight="600">Physics simulator (blind)</text>
+
+    <!-- H2: 0.00 / 0.00 -->
+    <text x="86" y="147" text-anchor="middle" font-size="10" fill="#575B5F">0.00</text>
+    <text x="86" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">H₂</text>
+    <text x="86" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Hydrogen</text>
+
+    <!-- CO2: 0.00 / 0.00 -->
+    <text x="174" y="147" text-anchor="middle" font-size="10" fill="#575B5F">0.00</text>
+    <text x="174" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">CO₂</text>
+    <text x="174" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Carbon diox.</text>
+
+    <!-- CO: 0.110 / 0.107 -->
+    <rect x="247" y="147.9" width="14" height="4.1" fill="#C4CCD4" />
+    <rect x="263" y="148.0" width="14" height="4.0" fill="#0F6278" />
+    <text x="262" y="142" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">0.11</text>
+    <text x="262" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">CO</text>
+    <text x="262" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Carbon monox.</text>
+
+    <!-- H2S: 0.970 / 1.111 -->
+    <rect x="335" y="116.1" width="14" height="35.9" fill="#C4CCD4" />
+    <rect x="351" y="110.9" width="14" height="41.1" fill="#0F6278" />
+    <text x="350" y="105" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">1.11</text>
+    <text x="350" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">H₂S</text>
+    <text x="350" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Hydr. sulfide</text>
+
+    <!-- HCOOH: 1.410 / 1.526 -->
+    <rect x="423" y="99.8" width="14" height="52.2" fill="#C4CCD4" />
+    <rect x="439" y="95.5" width="14" height="56.5" fill="#0F6278" />
+    <text x="438" y="90" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">1.53</text>
+    <text x="438" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">HCOOH</text>
+    <text x="438" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Formic acid</text>
+
+    <!-- NH3: 1.470 / 1.674 -->
+    <rect x="511" y="97.6" width="14" height="54.4" fill="#C4CCD4" />
+    <rect x="527" y="90.1" width="14" height="61.9" fill="#0F6278" />
+    <text x="526" y="84" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">1.67</text>
+    <text x="526" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">NH₃</text>
+    <text x="526" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Ammonia</text>
+
+    <!-- H2O: 1.855 / 2.064 -->
+    <rect x="599" y="83.4" width="14" height="68.6" fill="#C4CCD4" />
+    <rect x="615" y="75.6" width="14" height="76.4" fill="#0F6278" />
+    <text x="614" y="70" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">2.06</text>
+    <text x="614" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">H₂O</text>
+    <text x="614" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Water</text>
+
+    <!-- CH2O: 2.330 / 2.330 -->
+    <rect x="687" y="65.8" width="14" height="86.2" fill="#C4CCD4" />
+    <rect x="703" y="65.8" width="14" height="86.2" fill="#0F6278" />
+    <text x="702" y="60" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">2.33</text>
+    <text x="702" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">CH₂O</text>
+    <text x="702" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Formaldehyde</text>
+
+    <!-- HCN: 2.980 / 3.030 -->
+    <rect x="775" y="41.7" width="14" height="110.3" fill="#C4CCD4" />
+    <rect x="791" y="39.9" width="14" height="112.1" fill="#0F6278" />
+    <text x="790" y="34" text-anchor="middle" font-size="10" fill="#0F6278" font-weight="600">3.03</text>
+    <text x="790" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">HCN</text>
+    <text x="790" y="185" text-anchor="middle" font-size="9.8" fill="#575B5F">Hydr. cyanide</text>
+  </svg>
+
+  <p class="note">Why include H₂S next to H₂O? It is a standard solver sanity check: the two formulas look almost identical, yet swapping oxygen for sulfur drops the bond angle from 105.2° to 92.6° and halves polarity (2.06 vs. 1.11 D). Getting both right confirms the simulator captures real quantum bonding.</p>
+</div>
+</body>
+</html>

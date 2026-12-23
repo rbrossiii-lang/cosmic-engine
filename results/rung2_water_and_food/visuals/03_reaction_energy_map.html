@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 656px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .page {
+    padding: 36px 48px 32px 48px;
+    width: 960px;
+    height: 656px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .lead {
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #575B5F;
+    max-width: 850px;
+  }
+  .legend {
+    margin-top: 16px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 11.5px;
+    color: #575B5F;
+  }
+  .leg-item { display: flex; align-items: center; gap: 7px; }
+  .swatch-teal { width: 12px; height: 10px; background: #0F6278; display: inline-block; }
+  .swatch-coral { width: 12px; height: 10px; background: #B54B3E; display: inline-block; }
+  .swatch-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.8px solid #111111; background: #FFFFFF; display: inline-block; }
+  .note {
+    margin-top: 10px;
+    font-size: 11.8px;
+    line-height: 1.48;
+    color: #575B5F;
+    max-width: 860px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Without reaction barriers, carbon drains into methane and cyanide breaks down</h1>
+  <p class="lead">Energy change (ΔG, kcal/mol) for 12 balanced reactions in water at 25 °C. Negative values release energy and run downhill if unblocked; positive values require an energy boost or coupling to another step.</p>
+
+  <div class="legend">
+    <span class="leg-item"><span class="swatch-coral"></span>Downhill (0.1 M dilute water, 55.5 M H₂O)</span>
+    <span class="leg-item"><span class="swatch-teal"></span>Uphill (needs energy input)</span>
+    <span class="leg-item"><span class="swatch-dot"></span>Standard 1 M lab reference</span>
+  </div>
+
+  <!-- SVG diverging bar chart: x domain [-35, +18], x_zero = 610 px, scale = 9.0 px per kcal/mol
+       wait: -31.4 * 9 = -282.6 -> x=327.4 (leaves 320px left label room!)
+       +14 * 9 = +126 -> x=736 (leaves plenty of right label room up to 864!) -->
+  <svg width="864" height="404" viewBox="0 0 864 404" xmlns="http://www.w3.org/2000/svg" style="margin-top:12px;">
+    <!-- Axis ticks: -30, -20, -10, 0, +10 -->
+    <!-- x(-30)=340, x(-20)=430, x(-10)=520, x(0)=610, x(+10)=700 -->
+    <line x1="340" y1="8" x2="340" y2="372" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="430" y1="8" x2="430" y2="372" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="520" y1="8" x2="520" y2="372" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="700" y1="8" x2="700" y2="372" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="610" y1="6" x2="610" y2="374" stroke="#111111" stroke-width="1.2" />
+
+    <!-- Direction headers -->
+    <text x="602" y="16" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B3E">← Releases energy (downhill)</text>
+    <text x="618" y="16" text-anchor="start" font-size="10.5" font-weight="600" fill="#0F6278">Needs energy (uphill) →</text>
+
+    <!-- 12 rows, y = 38 + i*28 (bar height 13, centered at y) -->
+    <!-- 1. R06: 0.1M = -21.22 (w=191.0, x=419.0), 1M = -31.43 (x=327.1) -->
+    <text x="308" y="42" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">CO₂ + 4 H₂ → CH₄ + 2 H₂O</text>
+    <text x="308" y="54" text-anchor="end" font-size="9.8" fill="#575B5F">Dead-end methane gas</text>
+    <rect x="419.0" y="34" width="191.0" height="13" fill="#B54B3E" />
+    <line x1="327.1" y1="40.5" x2="419.0" y2="40.5" stroke="#B54B3E" stroke-width="1" stroke-dasharray="2 2" />
+    <circle cx="327.1" cy="40.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="426" y="44.2" text-anchor="start" font-size="9.8" font-weight="600" fill="#FFFFFF">−21.2</text>
+    <text x="323" y="29" text-anchor="start" font-size="9.3" fill="#575B5F">1 M: −31.4</text>
+
+    <!-- 2. R08: 0.1M = -16.36 (x=462.8, w=147.2), 1M = -13.98 (x=484.2) -->
+    <text x="308" y="70" text-anchor="end" font-size="11.5" fill="#111111">HCN + H₂O → HCONH₂</text>
+    <text x="308" y="82" text-anchor="end" font-size="9.8" fill="#575B5F">Cyanide → formamide</text>
+    <rect x="462.8" y="62" width="147.2" height="13" fill="#B54B3E" opacity="0.88" />
+    <circle cx="484.2" cy="68.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="456" y="72.5" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B3E">−16.4</text>
+
+    <!-- 3. R09: 0.1M = -14.37 (x=480.7, w=129.3), 1M = -8.25 (x=535.8) [Step 3 priority] -->
+    <text x="308" y="98" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">HCN + 2 H₂O → HCOOH + NH₃</text>
+    <text x="308" y="110" text-anchor="end" font-size="9.8" fill="#0F6278">Cyanide breakdown · Step 3 #1</text>
+    <rect x="480.7" y="90" width="129.3" height="13" fill="#B54B3E" opacity="0.82" />
+    <circle cx="535.8" cy="96.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="474" y="100.5" text-anchor="end" font-size="10.5" font-weight="600" fill="#B54B3E">−14.4</text>
+
+    <!-- 4. R20: 0.1M = -7.41 (x=543.3, w=66.7), 1M = -8.77 (x=531.0) -->
+    <text x="308" y="126" text-anchor="end" font-size="11.5" fill="#111111">CO + NH₃ → HCONH₂</text>
+    <text x="308" y="138" text-anchor="end" font-size="9.8" fill="#575B5F">CO + ammonia → formamide</text>
+    <rect x="543.3" y="118" width="66.7" height="13" fill="#B54B3E" opacity="0.72" />
+    <circle cx="531.0" cy="124.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="524" y="128.5" text-anchor="end" font-size="10.5" fill="#B54B3E">−7.4</text>
+
+    <!-- 5. R02: 0.1M = -5.42 (x=561.2, w=48.8), 1M = -3.04 (x=582.6) *sign flip -->
+    <text x="308" y="154" text-anchor="end" font-size="11.5" fill="#111111">CO + H₂O → HCOOH *</text>
+    <text x="308" y="166" text-anchor="end" font-size="9.8" fill="#575B5F">CO hydration → formic acid</text>
+    <rect x="561.2" y="146" width="48.8" height="13" fill="#B54B3E" opacity="0.62" />
+    <circle cx="582.6" cy="152.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="554" y="156.5" text-anchor="end" font-size="10.5" fill="#B54B3E">−5.4</text>
+
+    <!-- 6. R10: 0.1M = +1.37 (w=12.3), 1M = +3.75 (x=643.8) *sign flip [Step 3 priority] -->
+    <text x="308" y="182" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">CH₂O + H₂O → CH₂(OH)₂ *</text>
+    <text x="308" y="194" text-anchor="end" font-size="9.8" fill="#0F6278">Formaldehyde masking · Step 3 #3</text>
+    <rect x="610" y="174" width="12.3" height="13" fill="#0F6278" opacity="0.65" />
+    <circle cx="643.8" cy="180.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="652" y="184.5" text-anchor="start" font-size="10.5" fill="#0F6278">+1.4</text>
+
+    <!-- 7. R04: 0.1M = +1.73 (w=15.6), 1M = +0.37 (x=613.3) *sign flip -->
+    <text x="308" y="210" text-anchor="end" font-size="11.5" fill="#111111">CO + H₂ → CH₂O *</text>
+    <text x="308" y="222" text-anchor="end" font-size="9.8" fill="#575B5F">CO reduction → formaldehyde</text>
+    <rect x="610" y="202" width="15.6" height="13" fill="#0F6278" opacity="0.65" />
+    <circle cx="613.3" cy="208.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="633" y="212.5" text-anchor="start" font-size="10.5" fill="#0F6278">+1.7</text>
+
+    <!-- 8. R16: 0.1M = +1.99 (w=17.9), 1M = +5.73 (x=661.6) -->
+    <text x="308" y="238" text-anchor="end" font-size="11.5" fill="#111111">HCONH₂ + H₂O → HCOOH + NH₃</text>
+    <text x="308" y="250" text-anchor="end" font-size="9.8" fill="#575B5F">Formamide breakdown</text>
+    <rect x="610" y="230" width="17.9" height="13" fill="#0F6278" opacity="0.72" />
+    <circle cx="661.6" cy="236.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="670" y="240.5" text-anchor="start" font-size="10.5" fill="#0F6278">+2.0</text>
+
+    <!-- 9. R18: 0.1M = +7.16 (w=64.4), 1M = +3.41 (x=640.7) -->
+    <text x="308" y="266" text-anchor="end" font-size="11.5" fill="#111111">HCOOH + H₂ → CH₂O + H₂O</text>
+    <text x="308" y="278" text-anchor="end" font-size="9.8" fill="#575B5F">Formic acid → formaldehyde</text>
+    <rect x="610" y="258" width="64.4" height="13" fill="#0F6278" opacity="0.80" />
+    <circle cx="640.7" cy="264.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="681" y="268.5" text-anchor="start" font-size="10.5" fill="#0F6278">+7.2</text>
+
+    <!-- 10. R01: 0.1M = +8.17 (w=73.5), 1M = +6.81 (x=671.3) [Step 3 priority] -->
+    <text x="308" y="294" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">CO₂ + H₂ → HCOOH</text>
+    <text x="308" y="306" text-anchor="end" font-size="9.8" fill="#0F6278">Carbon fixation · Step 3 #2</text>
+    <rect x="610" y="286" width="73.5" height="13" fill="#0F6278" opacity="0.86" />
+    <circle cx="671.3" cy="292.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="690" y="296.5" text-anchor="start" font-size="10.5" font-weight="600" fill="#0F6278">+8.2</text>
+
+    <!-- 11. R07: 0.1M = +11.31 (w=101.8), 1M = +13.69 (x=733.2) [Step 3 priority] -->
+    <text x="308" y="322" text-anchor="end" font-size="11.5" font-weight="600" fill="#111111">CO₂ + H₂O → H₂CO₃</text>
+    <text x="308" y="334" text-anchor="end" font-size="9.8" fill="#0F6278">CO₂ hydration · Step 3 #4</text>
+    <rect x="610" y="314" width="101.8" height="13" fill="#0F6278" opacity="0.93" />
+    <circle cx="733.2" cy="320.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="741" y="324.5" text-anchor="start" font-size="10.5" font-weight="600" fill="#0F6278">+11.3</text>
+
+    <!-- 12. R03: 0.1M = +13.60 (w=122.4), 1M = +9.85 (x=698.7) -->
+    <text x="308" y="350" text-anchor="end" font-size="11.5" fill="#111111">CO₂ + H₂ → CO + H₂O</text>
+    <text x="308" y="362" text-anchor="end" font-size="9.8" fill="#575B5F">Water-gas shift</text>
+    <rect x="610" y="342" width="122.4" height="13" fill="#0F6278" />
+    <circle cx="698.7" cy="348.5" r="3.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <text x="739" y="352.5" text-anchor="start" font-size="10.5" font-weight="600" fill="#0F6278">+13.6</text>
+
+    <!-- Bottom axis labels -->
+    <line x1="320" y1="372" x2="770" y2="372" stroke="#D8DCE0" stroke-width="1" />
+    <text x="340" y="388" text-anchor="middle" font-size="10.5" fill="#575B5F">−30</text>
+    <text x="430" y="388" text-anchor="middle" font-size="10.5" fill="#575B5F">−20</text>
+    <text x="520" y="388" text-anchor="middle" font-size="10.5" fill="#575B5F">−10</text>
+    <text x="610" y="388" text-anchor="middle" font-size="10.5" fill="#111111">0</text>
+    <text x="700" y="388" text-anchor="middle" font-size="10.5" fill="#575B5F">+10 kcal/mol</text>
+  </svg>
+
+  <p class="note">Why this matters for the project: if every reaction ran instantly, all carbon would lock into methane gas. Step 3 computes the activation barriers for the four labeled bottleneck reactions first to determine real reaction times in warm water. * Three borderline reactions flip sign across quantum methods (B3LYP vs. PBE0 vs. MP2) and are queued for higher-accuracy checks in Step 3. Neutral species only; pH 7 ions are deferred to Step 3.</p>
+</div>
+</body>
+</html>

@@ -64,13 +64,13 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
 
-### 4. Synthesize via Swarm — Visual-First Digest on Morning & Evening Runs ONLY (`SYNTHESIS -> READY_TO_COMMIT`)
+### 4. Synthesize With `research-visuals` on Morning & Evening Runs ONLY (`SYNTHESIS -> READY_TO_COMMIT`)
 - **Reporting Cadence (User Override Dec 23, 2026):**
-  - **Morning (`9:00 AM ET`) & Evening (`5:00 PM ET`) ONLY:** Spawn **`[SME-6] visual_video_storyteller`** (`.agents/experts/media_storyteller.md`) to generate 4–6 **Nano Banana** illustrations (`generate_image`), write plain-English `results/<rung_dir>/digest/storyboard.json`, and run `scripts/build_video_digest.py` producing **`summary_video.mp4` + `visual_storyboard.png`**. **Do NOT rely on wordy HTML files to explain science to the user!**
-  - **Off-hour runs (`1 AM`, `5 AM`, `1 PM`, `9 PM ET`):** Run in **Silent Lab-Only Mode** — update `MISSION_SPINE.md`, `LAB_LOG.md`, `state/protocell_state.json`, and GitHub cleanly without generating repetitive user-facing reports.
-- Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, and write `state/latest_briefing.md` (`<= 230` plain-English words above `<details>`, linking the visual storyboard & MP4 video when it is a Morning/Evening run):
+  - **Morning (`9:00 AM ET`) & Evening (`5:00 PM ET`) ONLY:** Spawn **`[SME-6] research_visuals_reporter`** (`.agents/experts/media_storyteller.md`) following `.agents/skills/research-visuals/SKILL.md` to render **2–4 subtractive pure-`#FFFFFF` PNG visuals** (2× HTML/SVG charts/roadmap via `google-chrome --headless=new`, plus restrained *Nature / Quanta*-style Nano Banana illustrations on `#FFFFFF` when helpful) and one compact native Markdown table. **No kids-book cartoons, no dense HTML toys, and no assumed context** — always open with (1) The Big Goal, (2) What We Did Today & Why, (3) What We Found, (4) What's Next & Why.
+  - **Off-hour runs (`1 AM`, `5 AM`, `1 PM`, `9 PM ET`):** Run in **Silent Lab-Only Mode** — update `MISSION_SPINE.md`, `LAB_LOG.md`, `state/protocell_state.json`, and GitHub cleanly without posting verbose reports.
+- Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, and write `state/latest_briefing.md` (`<= 230` plain-English words above `<details>`):
 - Open with the **`📍 YOU ARE HERE` 6-Rung Subway Map** + **1-line plain Scoreboard**.
-- Use **ONLY everyday words**: atoms, electron clouds, valleys, energy hills in **real clock time in warm water** (seconds / minutes / years), `1 → 2` copies, tar, and bubble walls.
+- Use **plain everyday explanations with full context** — never drop uncontextualized trivia without saying why we ran the check.
 - **ZERO** banned acronyms or raw energy units (`B3LYP`, `def2-SVP`, `DFT`, `CCSD(T)`, `ddCOSMO`, `Hessian`, `kcal/mol`, `eV`, `Hartree`, `ΔG`, `autocatalytic`, `amphiphilic`, `KPI`, `ln Z`, `χ²`) in Layer A!
 - Put the multi-sprint technical table, SME & Safdi blind-audit receipts, `PySCF` energies/vibrations, and clickable links inside `<details><summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>...</details>`.
 - Run:
@@ -81,4 +81,4 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
 ### 5. Finalize, Rebase-Push & Report (`complete`)
 - Run `/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py complete`
 - Clean temporary files, `git add`, `git commit`, and `git pull --rebase origin main && git push origin main`
-- On Morning & Evening runs, deliver the **Nano Banana visual storyboard + narrated MP4 video** alongside the concise `state/latest_briefing.md`. On off-hour runs, post at most a 1-line silent checkpoint note.
+- On Morning & Evening runs, deliver the clean `research-visuals` progress report artifact (`results/<rung_dir>/visuals/report.md` + 2–4 crisp PNGs) alongside `state/latest_briefing.md`. On off-hour runs, post at most a 1-line silent checkpoint note.

@@ -15,8 +15,8 @@
   "reporting_policy": {
     "updated_on": "2026-12-23",
     "user_facing_schedule_et": [
-      "09:00 (Morning Visual + Video Recap)",
-      "17:00 (Evening Visual + Video Recap)"
+      "09:00 (Morning Progress Brief)",
+      "17:00 (Evening Progress Brief)"
     ],
     "silent_lab_only_runs_et": [
       "01:00",
@@ -24,10 +24,13 @@
       "13:00",
       "21:00"
     ],
-    "preferred_format": "nano_banana_illustrations_plus_narrated_mp4_video",
-    "avoid_wordy_html_explanations": true,
-    "video_digest_builder": "scripts/build_video_digest.py",
-    "storyteller_sme_card": ".agents/experts/media_storyteller.md"
+    "preferred_format": "research_visuals_subtractive_white_png_plus_native_table",
+    "visual_skill": ".agents/skills/research-visuals/SKILL.md",
+    "source_repo": "https://github.com/google-gemini/demolab",
+    "audience_framing": "newcomer_first_goal_direction_daily_progress_and_why",
+    "no_kids_book_cartoons": true,
+    "no_wordy_html_explanations": true,
+    "reporter_sme_card": ".agents/experts/media_storyteller.md"
   },
   "rungs": [
     {
