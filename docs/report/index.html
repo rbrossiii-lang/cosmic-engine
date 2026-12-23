@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Progress Report" />
+  <title>Daily Progress Report — Step 2 Completed</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111111;
+      --muted: #575B5F;
+      --line: #D8DCE0;
+      --accent: #0F6278;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px 0;
+      font-weight: 650;
+    }
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 34px 0 10px 0;
+      font-weight: 600;
+    }
+    p, li {
+      color: #22262A;
+      margin: 0 0 14px 0;
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin: 0 0 18px 0;
+    }
+    li { margin-bottom: 8px; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 28px 0;
+    }
+    figure {
+      margin: 24px 0 26px 0;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      border: 1px solid #EEF1F4;
+      background: #FFFFFF;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 18px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.45;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 14px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.88em;
+      color: var(--ink);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .note {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    /* Tap-to-zoom fullscreen image viewer for iPad */
+    #zoom-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.98);
+      z-index: 999;
+      padding: 20px;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    #zoom-overlay.open { display: flex; }
+    #zoom-overlay img {
+      max-width: 98vw;
+      max-height: 94vh;
+      width: auto;
+      height: auto;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="meta">December 23, 2026 &nbsp;·&nbsp; Tap any chart to view full screen</div>
+    <h1>Step 2 completed — raw molecules verified in water</h1>
+
+    <h2>The big goal</h2>
+    <p>We are using physics simulations — without borrowing rules from biology textbooks — to find the smallest set of chemicals in liquid water that can build copies of itself, hold together inside a boundary, and pass down simple memory.</p>
+
+    <figure>
+      <img src="01_project_roadmap.png" alt="Project roadmap showing Step 1 and Step 2 completed and Step 3 next" />
+      <figcaption>Sources: state/protocell_state.json and MISSION_SPINE.md.</figcaption>
+    </figure>
+
+    <h2>What we did today and why</h2>
+    <p>Before we can simulate chemical reactions (or ask whether molecules copy themselves), we have to verify that our simulator predicts the actual 3D shapes, stability, and electrical behavior of the starting ingredients on its own.</p>
+    <p>We ran three checks on nine basic molecules (<code>H₂</code>, <code>H₂O</code>, <code>CO</code>, <code>CO₂</code>, <code>NH₃</code>, <code>HCN</code>, <code>H₂S</code>, <code>CH₂O</code>, <code>HCOOH</code>) plus two alternate forms (<code>HNC</code>, <code>cis-HCOOH</code>):</p>
+    <ol>
+      <li><strong>Blind shape recovery:</strong> Deliberately bent, twisted, or stretched each molecule away from its real shape, then let physics forces settle it to confirm it returned to the true laboratory geometry without stored answers.</li>
+      <li><strong>Water vs. air comparison:</strong> Placed the same molecules into simulated liquid water to see which ones stay dissolved and active versus which gases resist dissolving.</li>
+      <li><strong>Reaction energy survey:</strong> Mapped 12 balanced chemical reactions between these ingredients to identify which ones run downhill on their own, which ones lead to dead ends, and which bottlenecks must be timed next.</li>
+    </ol>
+
+    <figure>
+      <img src="02_simulator_accuracy_vs_lab.png" alt="Average error versus passing limit and predicted versus measured polarity across all 9 molecules" />
+      <figcaption>Sources: results/rung2_water_and_food/sprint1_quantum_chemist.json (blind vs. NIST CCCBDB reference values).</figcaption>
+    </figure>
+
+    <h2>Summary of verified results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Measured result</th>
+            <th>Pre-set limit</th>
+            <th>Why it matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Blind starting distortion</td>
+            <td>≥ 0.35 Å (gas) · 15/15 random seeds agreed</td>
+            <td>≥ 0.30 Å</td>
+            <td>Confirms the solver was not handed textbook shapes</td>
+          </tr>
+          <tr>
+            <td>Bond length accuracy</td>
+            <td>0.0037 Å avg error</td>
+            <td>≤ 0.025 Å</td>
+            <td>6.8× tighter than required</td>
+          </tr>
+          <tr>
+            <td>Bond angle accuracy</td>
+            <td>0.38° avg error</td>
+            <td>≤ 3.0°</td>
+            <td>7.9× tighter than required</td>
+          </tr>
+          <tr>
+            <td>Electric polarity accuracy</td>
+            <td>0.080 D avg error</td>
+            <td>≤ 0.25 D</td>
+            <td>3.1× tighter than required</td>
+          </tr>
+          <tr>
+            <td>Independent quantum check</td>
+            <td>0.092 eV (<code>CBS(DZ,TZ)</code>)</td>
+            <td>≤ 0.25 eV</td>
+            <td>Agrees with a higher-accuracy method</td>
+          </tr>
+          <tr>
+            <td>Stability (zero wobble)</td>
+            <td>32/32 geometries passed</td>
+            <td>0 imaginary modes</td>
+            <td>Every starting molecule is a real stable valley</td>
+          </tr>
+          <tr>
+            <td>Balanced reactions</td>
+            <td>22/22 balanced (12 mapped)</td>
+            <td>100% conserved</td>
+            <td>Prevents impossible "free atom" errors</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Why test <code>H₂S</code> beside <code>H₂O</code>? It is a solver sanity check: the two formulas look almost identical yet differ sharply in angle (92.6° vs. 105.2°) and polarity (1.11 D vs. 2.06 D). Getting both right confirms real quantum bonding rather than rough averages.</p>
+
+    <figure>
+      <img src="04_water_solvation.png" alt="Polar molecule surrounded by oriented water molecules versus nonpolar gas inside a cavity" />
+      <figcaption>Sources: results/rung2_water_and_food/sprint1_water_solvation.json (IEF-PCM, ddCOSMO, and SMD at 25 °C).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="03_reaction_energy_map.png" alt="Energy change across 12 balanced reactions in water showing methane drain and uphill bottlenecks" />
+      <figcaption>Sources: results/rung2_water_and_food/sprint1_food_network_thermo.json (B3LYP/def2-TZVP IEF-PCM; PBE0 and MP2 checks flagged with *).</figcaption>
+    </figure>
+
+    <h2>What we learned and open caveats</h2>
+    <ul>
+      <li><strong>Polar ingredients stay active in water; plain gases resist dissolving.</strong> Water boosts the electric pull of <code>H₂O</code>, <code>HCN</code>, <code>NH₃</code>, and <code>CH₂O</code> by 16% to 29%, stabilizing them by −5.4 kcal/mol on average versus −0.85 kcal/mol for <code>H₂</code>, <code>CO</code>, and <code>CO₂</code>.</li>
+      <li><strong>Energy direction alone does not explain life.</strong> Methane sits at the bottom of the landscape (−21.2 kcal/mol at 0.1 M), and cyanide breaks down into formamide and formic acid. Self-copying only works if useful reactions cross lower barriers than dead-end sinks.</li>
+      <li><strong>Queued from independent audit:</strong> Explicit 1–2 water bridge clusters, a higher-distortion re-check of formic acid in water (0.22 Å RMS start in one solver vs. ≥ 0.30 Å target), pH 7 ions, and higher-accuracy checks on the three borderline reactions (<code>R02</code>, <code>R04</code>, <code>R10</code>).</li>
+    </ul>
+
+    <h2>What’s next and why</h2>
+    <p><strong>Step 3 — Reaction speed.</strong> Right now we know the starting and ending energy of each reaction, but not the height of the barrier in between. Step 3 locates those exact barrier peaks (including quantum proton tunneling) and converts them into real clock times in warm water — seconds versus centuries — starting with the four bottleneck reactions marked above.</p>
+
+    <footer>
+      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung2_water_and_food/visuals/report.md">Markdown source</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung2_water_and_food/scorecard.json">Raw scorecard</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung2_water_and_food/expert_board/sprint1_safdi_blind_auditor.json">Independent audit</a>
+    </footer>
+  </main>
+
+  <div id="zoom-overlay" onclick="this.classList.remove('open')">
+    <img id="zoom-img" src="" alt="" />
+  </div>
+  <script>
+    document.querySelectorAll('figure img').forEach(img => {
+      img.addEventListener('click', () => {
+        const z = document.getElementById('zoom-img');
+        z.src = img.src;
+        z.alt = img.alt;
+        document.getElementById('zoom-overlay').classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

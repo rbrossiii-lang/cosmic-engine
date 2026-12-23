@@ -23,4 +23,4 @@ Every brief must answer these four questions cleanly, in order:
 - **Mandatory Audit:** Open every rendered PNG via `view_file` to verify zero clipping, zero text collisions, exact units, and verbatim match against `results/<rung_dir>/scorecard.json`.
 
 ## File Output
-Save HTML sources and final PNGs directly in `results/<rung_dir>/visuals/`, plus a brief `expert_board/sprint<k>_research_visuals_reporter.json` receipt (`verdict`, `visuals[]`, `checks_passed`).
+Save HTML sources and final PNGs directly in `results/<rung_dir>/visuals/`, copy the final PNGs and update the calm, single-column `docs/report/index.html` reader page (full-screen iPad friendly at `https://rbrossiii-lang.github.io/cosmic-engine/report/`, zero toy clutter), and post the concise brief **directly inline in chat** (not trapped in a side-panel `.md` artifact). File a brief `expert_board/sprint<k>_research_visuals_reporter.json` receipt (`verdict`, `visuals[]`, `checks_passed`).

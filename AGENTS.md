@@ -18,6 +18,8 @@ Treat the reader as smart, curious, and **not tracking internal lab context**. D
 - **Use `.agents/skills/research-visuals` (`google-gemini/demolab`) for Every Progress Brief:**
   - **2–4 subtractive pure-`#FFFFFF` visuals** (rendered at 2× via `google-chrome --headless=new` for HTML/SVG charts/timelines, plus clean *Nature / Quanta*-style adult editorial illustrations on `#FFFFFF` via Nano Banana when helpful).
   - Zero card boxes, drop shadows, dark sci-fi backdrops, decorative pills, all-caps kickers, or cartoon faces; keep tables **native Markdown**.
+- **iPad / Full-Width Delivery (No Narrow Side-Panel Artifacts):**
+  - Never put the user's daily report *only* inside a side-panel `.md` artifact! Put the readable brief **directly inline in the main chat**, AND mirror it + the PNGs to `docs/report/index.html` (minimal pure-`#FFFFFF` reader page, tap-to-zoom images, **not** an interactive toy!) so it opens **full-screen in Safari/iPad** at `https://rbrossiii-lang.github.io/cosmic-engine/report/`.
 - **Required 4-Part Newcomer Narrative (every Morning & Evening brief):**
   1. **The Big Goal (1–2 sentences):** Remind the reader plainly what the overall project is trying to prove.
   2. **What We Did Today & Why (Direction):** Explain what exact step ran, why it had to come before the next step, and how it moves toward the goal.
