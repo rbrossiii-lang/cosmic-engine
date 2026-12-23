@@ -28,4 +28,6 @@ data/spt3g_d1_lite/windows/
 
 # Ephemeral marathon loop runtime state
 state/cycle_state.json
+state/locked_rubric.json
+state/.marathon_owner.json
 .scratch_*

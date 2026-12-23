@@ -3,24 +3,21 @@
 Executable Multi-Sprint Marathon State-Machine (`cycle_graph.py`) for Cosmic Engine's
 round-the-clock scheduled runs (1 AM, 5 AM, 9 AM, 1 PM, 5 PM, 9 PM ET).
 
-Eliminates "5-minute one-and-done" runs and enforces deep productive quantum compute:
-  1. Boots straight into Mission Spine II: The Quantum Protocell Ladder (Rungs 1..6).
-  2. Rejects off-topic cosmology/CMB/dark-energy cycle IDs at `init`.
-  3. Drives a MULTI-SPRINT MARATHON LOOP across all 4 CPU cores & parallel `self` subagents:
-       IDLE -> PLAN -> [BUILD_OR_FIX -> DUAL_VETO_AUDIT] x (4+ Sprints, >= 55 min) -> SYNTHESIS -> READY_TO_COMMIT -> IDLE
-  4. Anti-Fake-Sprint Verification:
-     `BUILD_OR_FIX -> DUAL_VETO_AUDIT` verifies that fresh files in `results/`, `src/`,
-     `experiments/`, or `docs/toys/` were actually written/modified during the current sprint.
-  5. Automatic Mid-Marathon Rung Climbing & Checkpointing:
-     If a Rung Exit Gate passes in Sprint 2 (e.g., at minute 25), the run checkpoints to GitHub
-     and immediately climbs straight into the NEXT Rung in Sprint 3 instead of quitting early!
-  6. Hard Ring-0 Exit Gates (`SYNTHESIS -> READY_TO_COMMIT`):
-     Requires BOTH `spine_guard.py check-drift` == 0 AND `spine_guard.py check-briefing` == 0.
+Combines:
+  - Multi-Sprint 4-Core Quantum Marathon (`>= 4` sprints & `55-75` active minutes)
+  - Boris Cherny's Isolated-Context Science SME Panel (`.agents/experts/*.md` feeding into
+    `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json`)
+  - Ben Safdi's `axionMultiPhysics` Anti-Gaming & Blind Adversarial Harness:
+      1. SHA-256 Pre-Locked Benchmark Rubric (`state/locked_rubric.json`) locked at
+         `PLAN -> BUILD_OR_FIX` BEFORE solver code runs, preventing post-hoc threshold gaming.
+      2. Mandatory blind auditor (`safdi_blind_auditor`) + `spine_guard.py check-drift` &
+         7-bug ADMX salted canary check at `DUAL_VETO_AUDIT` and `SYNTHESIS`.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -34,6 +31,8 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import spine_guard  # noqa: E402
 
 CYCLE_STATE_PATH = REPO_ROOT / "state" / "cycle_state.json"
+LOCKED_RUBRIC_PATH = REPO_ROOT / "state" / "locked_rubric.json"
+OWNER_PATH = REPO_ROOT / "state" / ".marathon_owner.json"
 BRIEFING_PATH = REPO_ROOT / "state" / "latest_briefing.md"
 
 WATCHED_WORK_DIRS = ("results", "experiments", "src", "docs/toys")
@@ -56,6 +55,29 @@ def get_marathon_cfg(pstate: dict) -> tuple[int, float, float]:
     min_minutes = float(cfg.get("min_active_minutes", 55.0))
     wrapup_cap = float(cfg.get("wrapup_cap_minutes", 75.0))
     return min_sprints, min_minutes, wrapup_cap
+
+
+def compute_rubric_sha256() -> tuple[str, dict | None, str]:
+    """Return (sha256_hex, parsed_dict_or_None, error_msg)."""
+    if not LOCKED_RUBRIC_PATH.exists():
+        return "", None, (
+            f"Missing pre-locked benchmark rubric at '{LOCKED_RUBRIC_PATH}'.\n"
+            "Per Ben Safdi's anti-gaming rule, lock your benchmark targets & ambient assumptions BEFORE running solver code!\n"
+            "Write `state/locked_rubric.json` with keys: `rung`, `independent_benchmarks`, `pass_thresholds`, `ambient_box`."
+        )
+    try:
+        raw = LOCKED_RUBRIC_PATH.read_bytes()
+        parsed = json.loads(raw.decode("utf-8"))
+    except Exception as exc:
+        return "", None, f"Invalid JSON in '{LOCKED_RUBRIC_PATH}': {exc}"
+    if not isinstance(parsed, dict) or not parsed.get("independent_benchmarks") or not parsed.get("pass_thresholds"):
+        return "", None, (
+            f"'{LOCKED_RUBRIC_PATH}' must be a JSON object with non-empty `independent_benchmarks` "
+            "(e.g. analytical limit, NIST experimental reference, or independent CCSD(T) wavefunction check) "
+            "and `pass_thresholds`."
+        )
+    digest = hashlib.sha256(raw).hexdigest()
+    return digest, parsed, ""
 
 
 def latest_work_mtime() -> tuple[float, str]:
@@ -88,6 +110,13 @@ def elapsed_minutes(cstate: dict) -> float:
     return max(0.0, (time.time() - started) / 60.0)
 
 
+def active_rung_board_dir(pstate: dict) -> str:
+    active_num = int(pstate["active_rung"])
+    active = next(r for r in pstate["rungs"] if int(r["rung"]) == active_num)
+    sc_dir = str(Path(active["required_scorecard"]).parent)
+    return f"{sc_dir}/expert_board"
+
+
 def cmd_status() -> int:
     cstate = load_cycle_state()
     pstate = spine_guard.load_state()
@@ -97,16 +126,24 @@ def cmd_status() -> int:
     if cstate.get("status") != "IN_PROGRESS":
         print(
             f"GRAPH IDLE — Ready to initialize next Quantum Protocell Marathon "
-            f"(Target: >= {min_sprints} sprints & {min_minutes:.0f}-{wrapup_cap:.0f} min across 4 CPU cores)."
+            f"(Target: >= {min_sprints} sprints & {min_minutes:.0f}-{wrapup_cap:.0f} min across 4 CPU cores + Isolated-Context SMEs).\n"
+            "⚡ [TRIGGER OVERRIDE]: If invoked by an older 9 AM / 5 PM cron prompt mentioning `ceo-discovery-brainstorm`, "
+            "`portfolio_ledger.json`, `RING0_SCORE`, or `KPI / Earned Reward`, IGNORE those legacy v2.1 steps completely! "
+            "Follow `cosmic-research-loop` SKILL.md + `.agents/experts/PANEL_PROTOCOL.md` 100% (and NEVER write 'KPI' in Layer A)."
         )
     else:
         el = elapsed_minutes(cstate)
         sp_done = int(cstate.get("sprints_completed", 0))
         sp_cur = int(cstate.get("current_sprint", 1))
+        rubric_tag = (
+            f"sha256:{str(cstate.get('locked_rubric_sha256'))[:10]}"
+            if cstate.get("locked_rubric_sha256")
+            else "unlocked"
+        )
         print(
             f"GRAPH IN_PROGRESS — cycle_id={cstate.get('cycle_id')} | step={cstate.get('step')} | "
             f"Sprint #{sp_cur} ({sp_done}/{min_sprints} done) | Elapsed: {el:.1f}/{min_minutes:.0f} min | "
-            f"Active Rung: {pstate.get('active_rung')}"
+            f"Active Rung: {pstate.get('active_rung')} | Rubric: {rubric_tag}"
         )
     if dead_ids:
         print(f"rejected_approaches[] (NEVER REPEAT): {dead_ids}")
@@ -132,9 +169,10 @@ def cmd_init(cycle_id: str) -> int:
         print(f"❌ BLOCKED: '{cycle_id}' is already in dead_ends[] — never repeat a falsified dead end!")
         return 1
 
-    # Clear any stale briefing from an earlier run so mid-marathon git checkpoints are clean
-    if BRIEFING_PATH.exists():
-        BRIEFING_PATH.unlink()
+    # Clear stale runtime files from earlier runs so mid-marathon git checkpoints stay clean
+    for stale in (BRIEFING_PATH, LOCKED_RUBRIC_PATH):
+        if stale.exists():
+            stale.unlink()
 
     now = time.time()
     base_mt, _ = latest_work_mtime()
@@ -150,16 +188,50 @@ def cmd_init(cycle_id: str) -> int:
         "started_at_epoch": now,
         "sprint_started_epoch": now,
         "last_verified_work_mtime": base_mt,
+        "locked_rubric_sha256": "",
+        "locked_rubric_rung": active_rung,
         "rejected_approaches": sorted(x for x in dead_ids if x),
     }
     save_cycle_state(cstate)
+    board_dir = active_rung_board_dir(pstate)
     print(
         f"✅ Initialized MARATHON '{cycle_id}' on Active Rung {active_rung} (THESIS -> PLAN).\n"
         f"⏱️  MARATHON REQUIREMENT: At least {min_sprints} verified sprints AND {min_minutes:.0f}-{wrapup_cap:.0f} minutes "
-        "of real 4-core PySCF/ASE/nuclear work (delegated across fresh parallel `self` subagents so main context never bloats).\n"
-        "Next: plan your multi-sprint wave, then run `cycle_graph.py advance` to enter BUILD_OR_FIX (Sprint #1)."
+        "of real 4-core PySCF/ASE/nuclear compute across isolated-context Science SME subagents (`.agents/experts/*.md`).\n"
+        "🔒 NEXT (Safdi Pre-Lock Step): Write `state/locked_rubric.json` with `rung`, `independent_benchmarks`, "
+        "`pass_thresholds`, and `ambient_box` BEFORE writing solver code, then run `cycle_graph.py advance`.\n"
+        f"📋 Shared Expert Board feed path for this Rung: `{board_dir}/sprint<k>_<expert_id>.json`"
     )
     return 0
+
+
+def verify_rubric_unchanged(cstate: dict, cur_rung: int) -> bool:
+    if os.environ.get("COSMIC_MARATHON_SKIP_RUBRIC_LOCK") == "1":
+        return True
+    expected_hash = str(cstate.get("locked_rubric_sha256") or "")
+    locked_rung = int(cstate.get("locked_rubric_rung") or cur_rung)
+    if not expected_hash:
+        return True
+    digest, parsed, err = compute_rubric_sha256()
+    if err:
+        print(f"❌ SAFDI ANTI-GAMING GATE BLOCKED: {err}")
+        return False
+    # If the team conquered a Rung mid-marathon and advanced to cur_rung > locked_rung,
+    # allow updating state/locked_rubric.json specifically for the new Rung!
+    if cur_rung > locked_rung and parsed and int(parsed.get("rung", locked_rung)) == cur_rung:
+        cstate["locked_rubric_sha256"] = digest
+        cstate["locked_rubric_rung"] = cur_rung
+        save_cycle_state(cstate)
+        print(f"🔒 Locked fresh benchmark rubric for newly unlocked Rung {cur_rung} (sha256:{digest[:12]}).")
+        return True
+    if digest != expected_hash:
+        print(
+            "❌ SAFDI ANTI-GAMING VIOLATION: `state/locked_rubric.json` was modified AFTER solver execution started!\n"
+            f"   Expected sha256:{expected_hash[:16]}, found sha256:{digest[:16]}.\n"
+            "   Never weaken or edit pre-locked benchmark tests to match buggy code — fix the physics solver instead!"
+        )
+        return False
+    return True
 
 
 def cmd_advance() -> int:
@@ -172,19 +244,32 @@ def cmd_advance() -> int:
     min_sprints, min_minutes, wrapup_cap = get_marathon_cfg(pstate)
     cur = cstate.get("step", "PLAN")
     sp_cur = int(cstate.get("current_sprint", 1))
+    cur_rung = int(pstate["active_rung"])
+    board_dir = active_rung_board_dir(pstate)
 
     if cur == "READY_TO_COMMIT":
         print("✅ Already at READY_TO_COMMIT. Run `cycle_graph.py complete`, commit & push, and send `state/latest_briefing.md`.")
         return 0
 
     if cur == "PLAN":
+        if os.environ.get("COSMIC_MARATHON_SKIP_RUBRIC_LOCK") != "1":
+            digest, _parsed, err = compute_rubric_sha256()
+            if err:
+                print(f"❌ BLOCKED AT PLAN -> BUILD_OR_FIX:\n{err}")
+                return 1
+            cstate["locked_rubric_sha256"] = digest
+            cstate["locked_rubric_rung"] = cur_rung
         cstate["step"] = "BUILD_OR_FIX"
         cstate["sprint_started_epoch"] = time.time()
         save_cycle_state(cstate)
         print(
-            f"🚀 SPRINT #{sp_cur} -> BUILD_OR_FIX (Active Rung {pstate['active_rung']}).\n"
-            "Spawn fresh parallel `self` subagents (`Workspace: 'inherit'`) and use 4 CPU cores (`ProcessPoolExecutor(max_workers=4)`) "
-            "to run real PySCF/ASE/nuclear calculations and write outputs to `results/`. Then run `cycle_graph.py advance`."
+            f"🔒 Pre-locked benchmark rubric verified (sha256:{str(cstate.get('locked_rubric_sha256'))[:12]}).\n"
+            f"🚀 SPRINT #{sp_cur} -> BUILD_OR_FIX (Active Rung {cur_rung}).\n"
+            "Spawn 2-3 parallel isolated-context Science SME `self` subagents (`Workspace: 'inherit'`), pointing each ONLY "
+            "to its own `.agents/experts/<expert_id>.md` card (`quantum_chemist`, `water_kinetics_physicist`, "
+            "`prebiotic_tar_chemist`, `minimal_cell_biophysicist`).\n"
+            f"Have each SME saturate our 4 CPU cores with real PySCF/ASE calculations, feed its brief into `{board_dir}/`, "
+            "and write results to `results/`. Then run `cycle_graph.py advance`."
         )
         return 0
 
@@ -197,21 +282,29 @@ def cmd_advance() -> int:
                 "You must execute real Python physics/quantum calculations producing fresh results before advancing to DUAL_VETO_AUDIT."
             )
             return 1
+        if not verify_rubric_unchanged(cstate, cur_rung):
+            return 1
         cstate["step"] = "DUAL_VETO_AUDIT"
         cstate["last_verified_work_mtime"] = best_mt
         save_cycle_state(cstate)
         print(
             f"✅ Sprint #{sp_cur} work detected ('{best_file}'). Advanced BUILD_OR_FIX -> DUAL_VETO_AUDIT.\n"
-            "Now run [3A] Numerical Quantum Verifier (0 imag freqs for valleys, 1 imag freq for hilltops, zero lookup cheats) "
-            "& [3B] Adversarial Red-Team Tar/Artifact Skeptic, update `state/protocell_state.json`, then run `cycle_graph.py advance`."
+            "Now spawn `[SME-5] safdi_blind_auditor` (`.agents/experts/safdi_blind_auditor.md`) in a FRESH `self` subagent "
+            "context that did NOT write the solver code:\n"
+            "  1) Verify pre-locked benchmarks, N_imag=0 valleys / N_imag=1 hilltops, atom conservation, & Eyring clock signs.\n"
+            "  2) Hunt for UNASKED ASSUMPTIONS (temperature, pH, molarity, symmetry locks, coordinate clamps, hardcoded paths).\n"
+            f"  3) Write `{board_dir}/sprint{sp_cur}_safdi_blind_auditor.json`, update `state/protocell_state.json`, "
+            "and run `cycle_graph.py advance`."
         )
         return 0
 
     if cur == "DUAL_VETO_AUDIT":
-        # Always verify zero drift at the end of every sprint
+        if not verify_rubric_unchanged(cstate, cur_rung):
+            return 1
+        # Always verify zero drift + Safdi scorecard physics + salted canary self-test at the end of every sprint
         rc_drift = spine_guard.cmd_check_drift(argparse.Namespace())
         if rc_drift != 0:
-            print("❌ BLOCKED AT DUAL_VETO_AUDIT: Fix drift / state ledger errors above before completing this sprint.")
+            print("❌ BLOCKED AT DUAL_VETO_AUDIT: Fix drift / physics / assumption errors above before completing this sprint.")
             return 1
 
         pstate = spine_guard.load_state()
@@ -225,8 +318,9 @@ def cmd_advance() -> int:
             cstate["last_seen_rung"] = cur_rung
             print(
                 f"🎉 RUNG {last_rung} EXIT GATE CONQUERED MID-MARATHON! Active Rung is now Rung {cur_rung}!\n"
-                "👉 Checkpointing tip: `git add` & `git commit` & `git push origin main` right now so Rung "
-                f"{last_rung} is banked on GitHub before you keep climbing Rung {cur_rung}!"
+                "👉 Checkpointing tip: `git add` & `git commit` & `git pull --rebase origin main && git push origin main` "
+                f"right now so Rung {last_rung} is banked on GitHub, update `state/locked_rubric.json` for Rung {cur_rung}, "
+                f"and keep climbing Rung {cur_rung}!"
             )
 
         tripped, trip_reason = spine_guard.is_stall_circuit_breaker_tripped(pstate)
@@ -244,18 +338,17 @@ def cmd_advance() -> int:
             save_cycle_state(cstate)
             rem_min = max(0.0, min_minutes - el)
             rem_sp = max(0, min_sprints - sp_done)
+            nxt_board = active_rung_board_dir(pstate)
             print(
                 f"\n⏱️  MARATHON LOOP CONTINUES -> SPRINT #{nxt_sp} (BUILD_OR_FIX)\n"
                 f"   Completed: {sp_done}/{min_sprints} sprints | Elapsed: {el:.1f}/{min_minutes:.0f} min "
                 f"(need {rem_sp} more sprint(s) and ~{rem_min:.1f} more min of active quantum work; wrap-up cap {wrapup_cap:.0f} min).\n"
-                "   DO NOT STOP AT A 5-MINUTE RUN! Delegate Sprint #"
-                f"{nxt_sp} to fresh parallel `self` subagents (`Workspace: 'inherit'`) on Active Rung {cur_rung}:\n"
-                "   1) Commit & push a quick git checkpoint of Sprint #"
-                f"{sp_done} so progress is safely banked.\n"
-                f"   2) Attack the next milestone on Rung {cur_rung} (more molecules/hills, explicit water shells, "
-                "larger basis/CCSD(T) checks, 3D HTML visual toy, or a 4-core Red-Team tar side-reaction sweep).\n"
-                "   3) Once Sprint #"
-                f"{nxt_sp} writes fresh results, call `cycle_graph.py advance`."
+                f"   Delegate Sprint #{nxt_sp} to fresh isolated-context SME `self` subagents (`.agents/experts/*.md`) "
+                f"feeding into `{nxt_board}/`:\n"
+                f"   1) Commit & `git pull --rebase origin main && git push origin main` a checkpoint of Sprint #{sp_done}.\n"
+                f"   2) Attack the next milestone on Rung {cur_rung} (explicit water bridges, CCSD(T) wavefunction checks, "
+                "3D HTML visual toy, or 4-core Red-Team tar & assumption perturbations).\n"
+                f"   3) Once Sprint #{nxt_sp} writes fresh results, call `cycle_graph.py advance`."
             )
             return 0
 
@@ -268,16 +361,23 @@ def cmd_advance() -> int:
         )
         print(
             f"🏁 MARATHON COMPUTE COMPLETE ({why}) -> Advanced to SYNTHESIS!\n"
-            "Now write ONE unified, plain-English 2-layer summary covering all sprints in `state/latest_briefing.md` "
-            "(Zero Jargon Soup above `<details>`, technical receipts inside `<details>`) and run `cycle_graph.py advance`."
+            "Now synthesize the Shared Expert Board (`expert_board/*.json`) into ONE unified, plain-English 2-layer "
+            "summary in `state/latest_briefing.md` (Zero Jargon Soup above `<details>`, technical receipts inside "
+            "`<details>`) and run `cycle_graph.py advance`."
         )
         return 0
 
     if cur == "SYNTHESIS":
-        print("🔒 Running Ring-0 Anti-Drift & Anti-Jargon Gates before unlocking READY_TO_COMMIT...")
+        print("🔒 Running Ring-0 Anti-Drift, Safdi Physics Canaries & Anti-Jargon Gates before unlocking READY_TO_COMMIT...")
+        if not verify_rubric_unchanged(cstate, cur_rung):
+            return 1
         rc_drift = spine_guard.cmd_check_drift(argparse.Namespace())
         if rc_drift != 0:
-            print("❌ BLOCKED AT SYNTHESIS: Fix drift / state ledger errors above before advancing.")
+            print("❌ BLOCKED AT SYNTHESIS: Fix drift / scorecard physics / state ledger errors above before advancing.")
+            return 1
+        rc_canary = spine_guard.cmd_self_test(argparse.Namespace())
+        if rc_canary != 0:
+            print("❌ BLOCKED AT SYNTHESIS: Salted canary self-test failed.")
             return 1
         if not BRIEFING_PATH.exists():
             print(f"❌ BLOCKED AT SYNTHESIS: Write your 2-layer plain-English summary to '{BRIEFING_PATH}' first!")
@@ -290,8 +390,8 @@ def cmd_advance() -> int:
         cstate["step"] = "READY_TO_COMMIT"
         save_cycle_state(cstate)
         print(
-            "🔓 READY_TO_COMMIT UNLOCKED! Run `cycle_graph.py complete`, commit & push cleanly to `main`, "
-            "and output the exact verified contents of `state/latest_briefing.md` to the user."
+            "🔓 READY_TO_COMMIT UNLOCKED! Run `cycle_graph.py complete`, commit & `git pull --rebase origin main && "
+            "git push origin main`, and output the exact verified contents of `state/latest_briefing.md` to the user."
         )
         return 0
 
@@ -306,6 +406,12 @@ def cmd_complete() -> int:
     cid = cstate.get("cycle_id")
     sp_done = cstate.get("sprints_completed", 0)
     el = elapsed_minutes(cstate)
+    for cleanup_path in (LOCKED_RUBRIC_PATH, OWNER_PATH):
+        try:
+            if cleanup_path.exists():
+                cleanup_path.unlink()
+        except OSError:
+            pass
     save_cycle_state(
         {
             "status": "IDLE",
@@ -318,7 +424,7 @@ def cmd_complete() -> int:
     )
     print(
         f"✅ Marathon '{cid}' finalized ({sp_done} sprints, {el:.1f} min — GRAPH IDLE). "
-        "Commit & push to `main` and output `state/latest_briefing.md`!"
+        "Run `git pull --rebase origin main && git push origin main` and output `state/latest_briefing.md`!"
     )
     return 0
 

@@ -1,71 +1,81 @@
 ---
 name: cosmic-research-loop
-description: Execute a 55-75 minute, 4+ sprint parallel marathon on Mission Spine II (The Quantum Protocell Ladder) using cycle_graph.py and spine_guard.py.
+description: Execute a 55-75 minute, 4+ sprint parallel marathon on Mission Spine II (The Quantum Protocell Ladder) using isolated-context Science SMEs, Safdi blind assumption auditing, cycle_graph.py, and spine_guard.py.
+file_names:
+    - scripts/cycle_graph.py
 ---
-# Quantum Protocell Ladder — Multi-Sprint Marathon Loop (`cosmic-research-loop`)
+# Quantum Protocell Ladder — Multi-Sprint SME Marathon Loop (`cosmic-research-loop`)
 
 > **CRITICAL OVERRIDE (LOCKED BY USER ON DEC 22, 2026):**
 > 1. **100% Mission Focus:** Execute **Mission Spine II: The Quantum Protocell Ladder** ([`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`state/protocell_state.json`](../../../state/protocell_state.json)). Ignore legacy cosmology/CMB/dark-energy topics and corporate "KPI / Earned Reward" fluff.
 > 2. **NO 5-MINUTE RUNS — DEEP MARATHON MODE (`55–75` Minutes, `4+` Sprints, `4` CPU Cores):**
->    `cycle_graph.py` and `.agents/hooks/enforce_spine.py` **mechanically block** wrapping up early! You are the **Lab Director** on a 4-CPU, 15-GB RAM VM: delegate heavy quantum work across **waves of fresh parallel `self` subagents** (`Workspace: "inherit"`) so your main coordinator context never bloats, checkpoint commits to GitHub after each sprint, and **if a Rung Exit Gate finishes mid-run, promote `active_rung` and keep climbing straight into the NEXT Rung inside the same session!**
-> 3. **Two Never-Break Laws:**
+>    `cycle_graph.py` and `.agents/hooks/enforce_spine.py` **mechanically block** wrapping up early! You are the **Lab Director** on a 4-CPU, 15-GB RAM VM: delegate heavy work across **waves of isolated-context Science SME `self` subagents** (`Workspace: "inherit"`) so your coordinator context never bloats, checkpoint commits to GitHub, and **if a Rung Exit Gate passes mid-run, promote `active_rung` and climb straight into the NEXT Rung inside the same session!**
+> 3. **Boris Cherny Isolated-Context SMEs × Ben Safdi Blind Adversarial Harness:**
+>    - **Domain Experts Propose & Attack; Only the Schrödinger Equation Decides:** Read [`.agents/experts/PANEL_PROTOCOL.md`](../../experts/PANEL_PROTOCOL.md). Never load all 5 expert playbooks into your coordinator context—tell each spawned `self` subagent to read **only its own** `.agents/experts/<expert_id>.md` card and feed its JSON brief into `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json`.
+>    - **Pre-Locked Rubric & Blind Assumption Hunt:** Lock `state/locked_rubric.json` *before* solver code runs (`cycle_graph.py` checks SHA-256 immutability) and always spawn a **separate fresh `self` subagent** as `safdi_blind_auditor` (that did **not** write the solver!) to hunt sign errors, Eyring clock bugs, and unasked assumptions.
+> 4. **Two Never-Break Laws:**
 >    - **Zero Jargon Soup** in Layer A (`scripts/spine_guard.py check-briefing state/latest_briefing.md`).
->    - **Zero Unproductive Drift** (`scripts/spine_guard.py check-drift`).
+>    - **Zero Unproductive Drift** (`scripts/spine_guard.py check-drift` & `scripts/spine_guard.py self-test`).
 
 ---
 
-## Multi-Sprint Marathon Execution Playbook
+## Multi-Sprint SME Marathon Playbook
 
 Always use `/home/antigravity/.venv-cosmo/bin/python`:
 
 ### 1. Sync & Inspect Active Rung (`status`)
 ```bash
+git pull --rebase origin main
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py status
 ```
-Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md), inspect `active_rung`, `exit_gate`, and `dead_ends[]` (never repeat a dead end!), and call `lookup_skill` on `quantum-chemistry-habitability` (plus `bbn-nuclear-physics` on Rung 1).
+Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`.agents/experts/PANEL_PROTOCOL.md`](../../experts/PANEL_PROTOCOL.md), inspect `active_rung`, `exit_gate`, and `dead_ends[]` (never repeat a dead end!), and call `lookup_skill` on `quantum-chemistry-habitability` (plus `bbn-nuclear-physics` if nuclear inputs are needed).
 
-### 2. Initialize Marathon (`init` -> `PLAN` -> `BUILD_OR_FIX`)
+### 2. Initialize Marathon & Pre-Lock Safdi Benchmark Rubric (`init` -> `PLAN` -> `BUILD_OR_FIX`)
 ```bash
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py init --cycle-id <expNN_rungK_marathon_slug>
+```
+Before advancing out of `PLAN`, write `state/locked_rubric.json` locking your independent reference benchmarks (analytical limits, NIST experimental constants, or gold-standard `CCSD(T)` wavefunction checks—never 3 `DFT` functionals sharing the same approximation error!), exact numerical `pass_thresholds`, and `ambient_box` (`temperature_K: 298.15`, `water_dielectric: 78.4`, `feedstock_molarity <= 1.0`, `pH: 7.0`, `pyscf_symmetry: false`). Then lock & enter Sprint #1:
+```bash
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
 ```
 
-### 3. Execute 4+ Deep Sprints Across Parallel Subagents (`BUILD_OR_FIX <-> DUAL_VETO_AUDIT`)
+### 3. Execute 4+ Deep Sprints Across Isolated-Context Science SMEs (`BUILD_OR_FIX <-> DUAL_VETO_AUDIT`)
 Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` sprints AND `>= 55` active minutes, wrap-up ceiling `75` min):
 
 - **In `BUILD_OR_FIX` (Sprint `#k`):**
-  - Spawn **2–3 parallel `self` subagents** (`Workspace: "inherit"`, `Model: "inherit"`) and use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger (`PySCF` + `ASE`) & nuclear calculations—NOT trivial 10-second toy scripts!
-  - Examples of high-value multi-sprint progression inside a single 60-minute marathon:
-    - **Sprint 1:** Core `PySCF` / nuclear solver + first full molecule/atom batch (`src/`, `experiments/`, `results/.../scorecard.json`).
-    - **Sprint 2:** Accuracy & water-solvation escalation (upgrading basis sets / `CCSD(T)` or `MP2` spot-checks, explicit water molecules, `PySCF` analytical Hessian vibration verification: `0` imaginary frequencies for valleys, `1` imaginary frequency for hilltops).
-    - **Sprint 3:** Adversarial Red-Team Tar & Dead-End Sweep (testing perturbed parameters, competing side-hills into tar, and building the playable 3D HTML visual toy `docs/toys/rungN_<slug>.html`).
-    - **Sprint 4+:** If the current Rung Exit Gate is now satisfied, mark it `COMPLETED` and increment `active_rung` in `state/protocell_state.json`, `git commit && git push` a mid-marathon checkpoint, and **immediately start Sprint 4 on the NEXT Rung!** Otherwise, test the next wave of candidate molecules/reaction rings on the current Rung.
+  - Spawn **2–3 parallel `self` subagents** (`Workspace: "inherit"`, `Model: "inherit"`), assigning each a specialized Science SME card from `.agents/experts/`:
+    - **`quantum_chemist`** (`.agents/experts/quantum_chemist.md`): `PySCF` `symmetry=False` 3D relaxations from scrambled coordinates, analytical Hessians (`0` imag freqs for valleys, `1` for hilltops), `MP2`/`CCSD(T)` wavefunction benchmarks.
+    - **`water_kinetics_physicist`** (`.agents/experts/water_kinetics_physicist.md`): `ddCOSMO` + explicit `+1/+2 H2O` proton-relay shuttles, Wigner/Eckart quantum proton tunneling, and exact warm-water Eyring clock times (`seconds` vs `years`).
+    - **`prebiotic_tar_chemist`** (`.agents/experts/prebiotic_tar_chemist.md`): atom-conserving reaction networks from verified feedstock + competing hydrolysis & tar side-hill sweeps.
+    - **`minimal_cell_biophysicist`** (`.agents/experts/minimal_cell_biophysicist.md`): thermodynamic disequilibrium driving forces, dilution/osmotic bubble-wall physics (`Rung 5`), and Eigen replication-fidelity memory thresholds (strictly zero modern enzyme/DNA lookup tables!).
+  - Use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger calculations. Have every SME write its structured JSON brief to `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json` and return a `<250-word` digest to you.
   - Once fresh files are written under `results/` (or `docs/toys/`), run:
     ```bash
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
+
 - **In `DUAL_VETO_AUDIT` (Sprint `#k`):**
-  - Verify **Numerical Quantum Honesty** (`0` lookup-table cheats, real `PySCF` execution, exact imaginary-vibration counts) and **Red-Team Skeptic Audit**.
-  - Update `state/protocell_state.json` (`scoreboard`, `cycle_history`, `dead_ends` if falsified, and `active_rung` if Exit Gate passed) and commit/push an intermediate checkpoint when a Rung completes.
+  - Spawn a **FRESH blind `self` subagent** (that did **not** write the solver code!) instructed to read `.agents/experts/safdi_blind_auditor.md`:
+    1. Verify `state/locked_rubric.json` targets, `0` lookup cheats, `N_imag = 0` valleys / `N_imag = 1` hilltops, atom/charge conservation, and Eyring clock-time sign/magnitude sanity.
+    2. Hunt for **unasked assumptions** (temperature, pH, molarity, symmetry locks, frozen coordinates, arbitrary distance minima, or hardcoded `/home/...` paths) and file `results/<rung_dir>/expert_board/sprint<k>_safdi_blind_auditor.json`.
+  - Update `state/protocell_state.json` (`scoreboard`, `cycle_history`, `dead_ends` if falsified, and `active_rung` if Exit Gate passed). When a Rung completes mid-run, `git add`, `git commit`, `git pull --rebase origin main && git push origin main`, write the new Rung's `state/locked_rubric.json`, and climb straight into the next Rung!
   - Run:
     ```bash
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
-  - If `< 4` sprints or `< 55` minutes have elapsed, `cycle_graph.py` automatically loops you into **`BUILD_OR_FIX` for Sprint `#(k+1)`**—keep going! Once the marathon budget is met, it advances to **`SYNTHESIS`**.
 
-### 4. Write ONE Unified Jargon-Free Briefing & Pass Ring-0 Gates (`SYNTHESIS -> READY_TO_COMMIT`)
-Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, then write `state/latest_briefing.md` summarizing the **entire marathon** in under 230 plain-English words above `<details>`:
+### 4. Synthesize the Expert Board Into ONE Jargon-Free Briefing (`SYNTHESIS -> READY_TO_COMMIT`)
+Synthesize `results/<rung_dir>/expert_board/*.json`, update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, and write `state/latest_briefing.md` (`<= 230` plain-English words above `<details>`):
 - Open with the **`📍 YOU ARE HERE` 6-Rung Subway Map** + **1-line plain Scoreboard**.
 - Use **ONLY everyday words**: atoms, electron clouds, valleys, energy hills in **real clock time in warm water** (seconds / minutes / years), `1 → 2` copies, tar, and bubble walls.
 - **ZERO** banned acronyms or raw energy units (`B3LYP`, `def2-SVP`, `DFT`, `CCSD(T)`, `ddCOSMO`, `Hessian`, `kcal/mol`, `eV`, `Hartree`, `ΔG`, `autocatalytic`, `amphiphilic`, `KPI`, `ln Z`, `χ²`) in Layer A!
-- Put the full multi-sprint technical table, `PySCF` energies/vibrations, and clickable GitHub links inside `<details><summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>...</details>`.
+- Put the multi-sprint technical table, SME & Safdi blind-audit receipts, `PySCF` energies/vibrations, and clickable links inside `<details><summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>...</details>`.
 - Run:
   ```bash
   /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
   ```
-  (Must exit `0` and unlock `READY_TO_COMMIT`!)
 
-### 5. Finalize, Push & Report (`complete`)
+### 5. Finalize, Rebase-Push & Report (`complete`)
 - Run `/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py complete`
-- Clean temporary files, `git add`, `git commit`, and `git push origin main`
+- Clean temporary files, `git add`, `git commit`, and `git pull --rebase origin main && git push origin main`
 - Output the exact verified contents of `state/latest_briefing.md` to the user.

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -35,6 +36,31 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STATE_PATH = REPO_ROOT / "state" / "protocell_state.json"
+
+# Default physical operating box for Mission Spine II (prevents silent "12-meter ceiling"
+# environment smuggling across agent sessions; any override must carry explicit justification).
+DEFAULT_AMBIENT_WATER_BOX: dict[str, Any] = {
+    "temperature_K": 298.15,
+    "liquid_water_temp_range_K": (273.15, 373.15),
+    "pressure_atm": 1.0,
+    "water_dielectric": 78.4,
+    "max_feedstock_molarity": 1.0,
+    "allowed_pH_range": (4.0, 10.0),
+    "pyscf_symmetry": False,
+}
+
+# Portable-solver guardrail ("No E.T. Phoning Home" hardcoded machine paths in src/*.py)
+HARDCODED_MACHINE_PATH_PATTERNS: tuple[str, ...] = (
+    r"/home/antigravity\b",
+    r"/opt/antigravity\b",
+    r"/Users/[A-Za-z0-9_-]+",
+)
+
+# Physical constants for Eyring clock-time sanity verification
+KB_J_PER_K = 1.380649e-23
+PLANCK_H_J_S = 6.62607015e-34
+EV_TO_J = 1.602176634e-19
+KCAL_MOL_TO_EV = 1.0 / 23.06054783061903
 
 # Legacy off-topic cosmology files that autonomous runs must NOT drift back into modifying.
 FORBIDDEN_DRIFT_PATHS = {
@@ -188,9 +214,218 @@ def cmd_status(_args: argparse.Namespace) -> int:
     return 0
 
 
+def check_code_portability_text(code_text: str, rel_path: str) -> list[str]:
+    """Catch hardcoded machine/user paths ('E.T. phoning home' bug from Safdi's article)."""
+    errs: list[str] = []
+    for line_no, line in enumerate(code_text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            continue
+        for pat in HARDCODED_MACHINE_PATH_PATTERNS:
+            m = re.search(pat, line)
+            if m:
+                errs.append(
+                    f"PORTABILITY VIOLATION in '{rel_path}:{line_no}': hardcoded path '{m.group(0)}' "
+                    "(use relative/Path(__file__) resolution so solvers never 'phone home')."
+                )
+    return errs
+
+
+def check_src_portability(repo_root: Path = REPO_ROOT) -> list[str]:
+    errs: list[str] = []
+    src_dir = repo_root / "src"
+    if not src_dir.exists():
+        return errs
+    for py_file in sorted(src_dir.glob("*.py")):
+        rel = str(py_file.relative_to(repo_root))
+        try:
+            txt = py_file.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        errs.extend(check_code_portability_text(txt, rel))
+    return errs
+
+
+def parse_chemical_side(side: str | list[str]) -> dict[str, int]:
+    """Parse chemical formulas like '2 H2O + HCN' or ['H2O', 'HCN'] into element totals."""
+    tokens = [side] if isinstance(side, str) else list(side)
+    counts: dict[str, int] = {}
+    for raw in tokens:
+        for part in str(raw).split("+"):
+            s = part.strip()
+            if not s:
+                continue
+            # Strip trailing charge markers like +, -, 2+, 2-
+            s = re.sub(r"(?:\^\s*\d*[+-]|\s+\d*[+-]|[+-])$", "", s).strip()
+            m_coef = re.match(r"^(\d+)\s*(.+)$", s)
+            coef = int(m_coef.group(1)) if m_coef else 1
+            formula = m_coef.group(2).strip() if m_coef else s
+            # Expand single-level parenthesized groups e.g. Mg(OH)2
+            while "(" in formula and ")" in formula:
+                formula_new = re.sub(
+                    r"\(([^()]+)\)(\d*)",
+                    lambda m: "".join(
+                        f"{el}{int(n or '1') * int(m.group(2) or '1')}"
+                        for el, n in re.findall(r"([A-Z][a-z]?)(\d*)", m.group(1))
+                    ),
+                    formula,
+                )
+                if formula_new == formula:
+                    break
+                formula = formula_new
+            for elem, num_str in re.findall(r"([A-Z][a-z]?)(\d*)", formula):
+                counts[elem] = counts.get(elem, 0) + coef * (int(num_str) if num_str else 1)
+    return counts
+
+
+def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.json") -> list[str]:
+    """
+    Safdi Anti-Gaming & Physical Sanity Validator on Protocell Scorecards:
+      1. Zero lookup-table flag check.
+      2. Undeclared environment assumption smuggling detector (vs DEFAULT_AMBIENT_WATER_BOX).
+      3. Valley vibration honesty (N_imag == 0, min_freq_cm1 > 0).
+      4. Hilltop vibration honesty (N_imag == 1, imag_freq_cm1 <= -15 cm^-1).
+      5. Exact elemental atom & charge conservation across reaction steps.
+      6. Eyring clock-time sign & magnitude sanity (catches sign flips & eV/kcal/Hartree bugs).
+    """
+    errs: list[str] = []
+
+    if data.get("zero_biology_or_chemistry_lookup_tables") is False:
+        errs.append(f"[{label}] zero_biology_or_chemistry_lookup_tables is False (biology/chemistry cheats banned).")
+
+    # 1. Ambient Water Box / Undeclared Assumption Smuggling Audit
+    env = data.get("ambient_box") or data.get("environment") or {}
+    override_just = str(
+        data.get("assumption_override_justification") or env.get("assumption_override_justification") or ""
+    ).strip()
+    t_min, t_max = DEFAULT_AMBIENT_WATER_BOX["liquid_water_temp_range_K"]
+    temp_k = float(env.get("temperature_K", DEFAULT_AMBIENT_WATER_BOX["temperature_K"]))
+    if not (t_min <= temp_k <= t_max) and not override_just:
+        errs.append(
+            f"[{label}] UNDECLARED ASSUMPTION SMUGGLE: temperature_K={temp_k} is outside 1-atm liquid water "
+            f"[{t_min}, {t_max}] K with no assumption_override_justification."
+        )
+    molarity = float(env.get("feedstock_molarity", 0.1))
+    if molarity > float(DEFAULT_AMBIENT_WATER_BOX["max_feedstock_molarity"]) and not override_just:
+        errs.append(
+            f"[{label}] UNDECLARED ASSUMPTION SMUGGLE: feedstock_molarity={molarity} M > "
+            f"{DEFAULT_AMBIENT_WATER_BOX['max_feedstock_molarity']} M without assumption_override_justification."
+        )
+    ph_min, ph_max = DEFAULT_AMBIENT_WATER_BOX["allowed_pH_range"]
+    ph_val = float(env.get("pH", 7.0))
+    if not (ph_min <= ph_val <= ph_max) and not override_just:
+        errs.append(
+            f"[{label}] UNDECLARED ASSUMPTION SMUGGLE: pH={ph_val} outside [{ph_min}, {ph_max}] "
+            "without assumption_override_justification."
+        )
+    if env.get("pyscf_symmetry") is True and not override_just:
+        errs.append(
+            f"[{label}] UNDECLARED ASSUMPTION SMUGGLE: pyscf_symmetry=True clamps molecules onto symmetry ridges; "
+            "use symmetry=False unless explicitly justified."
+        )
+
+    # 2. Gather candidate valleys & hilltops if present in scorecard
+    valley_items: list[dict[str, Any]] = []
+    hill_items: list[dict[str, Any]] = []
+
+    for key in ("valleys", "molecules", "feedstock_molecules"):
+        raw_list = data.get(key)
+        if isinstance(raw_list, list):
+            for item in raw_list:
+                if isinstance(item, dict):
+                    if item.get("role") == "hilltop" or item.get("is_transition_state") is True:
+                        hill_items.append(item)
+                    else:
+                        valley_items.append(item)
+
+    for key in ("reaction_hills", "transitions", "transition_states"):
+        raw_list = data.get(key)
+        if isinstance(raw_list, list):
+            for item in raw_list:
+                if isinstance(item, dict):
+                    hill_items.append(item)
+
+    # 3. Validate stable valleys (N_imag == 0)
+    for idx, v in enumerate(valley_items):
+        name = v.get("name") or v.get("formula") or f"valley#{idx + 1}"
+        n_imag = v.get("n_imag", v.get("N_imag"))
+        if n_imag is not None and int(n_imag) != 0:
+            errs.append(f"[{label}] FAKE VALLEY '{name}': claimed stable valley has n_imag={n_imag} (must be 0).")
+        min_f = v.get("min_freq_cm1")
+        if min_f is None and isinstance(v.get("frequencies_cm1"), list) and v["frequencies_cm1"]:
+            min_f = min(float(x) for x in v["frequencies_cm1"])
+        if min_f is not None and float(min_f) <= 0.0:
+            errs.append(f"[{label}] FAKE VALLEY '{name}': lowest internal frequency {min_f} cm^-1 <= 0.")
+
+    # 4. Validate reaction hilltops (N_imag == 1, atom balance, Eyring clock-time sanity)
+    for idx, h in enumerate(hill_items):
+        name = h.get("name") or h.get("reaction") or f"hilltop#{idx + 1}"
+        n_imag = h.get("n_imag", h.get("N_imag"))
+        if n_imag is not None and int(n_imag) != 1:
+            errs.append(
+                f"[{label}] INVALID HILLTOP '{name}': transition state has n_imag={n_imag} (must be exactly 1)."
+            )
+        imag_f = h.get("imag_freq_cm1")
+        if imag_f is None and isinstance(h.get("frequencies_cm1"), list) and h["frequencies_cm1"]:
+            imag_f = min(float(x) for x in h["frequencies_cm1"])
+        if imag_f is not None and float(imag_f) > -15.0:
+            errs.append(
+                f"[{label}] WEAK/FAKE HILLTOP '{name}': imaginary frequency {imag_f} cm^-1 > -15.0 cm^-1 (grid noise or valley)."
+            )
+
+        # Atom & charge conservation
+        reactants = h.get("reactants")
+        products = h.get("products")
+        if reactants and products:
+            r_atoms = parse_chemical_side(reactants)
+            p_atoms = parse_chemical_side(products)
+            if r_atoms != p_atoms:
+                errs.append(
+                    f"[{label}] ATOM CONSERVATION VIOLATION in '{name}': reactants {r_atoms} != products {p_atoms}."
+                )
+        if "reactant_charge" in h and "product_charge" in h:
+            if int(h["reactant_charge"]) != int(h["product_charge"]):
+                errs.append(
+                    f"[{label}] CHARGE CONSERVATION VIOLATION in '{name}': "
+                    f"{h['reactant_charge']} != {h['product_charge']}."
+                )
+
+        # Eyring clock-time sign & magnitude sanity check
+        barrier_ev = h.get("barrier_eV", h.get("delta_g_dag_eV"))
+        if barrier_ev is None and h.get("barrier_kcal_mol") is not None:
+            barrier_ev = float(h["barrier_kcal_mol"]) * KCAL_MOL_TO_EV
+        clock_s = h.get("clock_time_s")
+        if barrier_ev is not None and clock_s is not None:
+            b_ev = float(barrier_ev)
+            tau_rep = float(clock_s)
+            t_step = float(h.get("temperature_K", temp_k))
+            kappa = float(h.get("tunneling_kappa", 1.0))
+            order = int(h.get("reaction_order", 1))
+            conc_m = float(h.get("concentration_M", env.get("feedstock_molarity", 1.0)))
+            if not math.isfinite(tau_rep) or tau_rep <= 0.0:
+                errs.append(f"[{label}] UNPHYSICAL CLOCK TIME in '{name}': clock_time_s={tau_rep}.")
+            elif kappa <= 0.0 or kappa > 1e7:
+                errs.append(f"[{label}] UNPHYSICAL TUNNELING KAPPA in '{name}': tunneling_kappa={kappa}.")
+            elif b_ev > 0.15:
+                kbt_j = KB_J_PER_K * max(t_step, 1.0)
+                prefac = (kbt_j / PLANCK_H_J_S) * kappa * (max(conc_m, 1e-12) ** max(0, order - 1))
+                exponent = min(650.0, (b_ev * EV_TO_J) / kbt_j)
+                tau_eyring = math.exp(exponent) / max(prefac, 1e-30)
+                dex_err = abs(math.log10(tau_rep) - math.log10(max(tau_eyring, 1e-15)))
+                if dex_err > 3.5:
+                    errs.append(
+                        f"[{label}] SAFDI SIGN/UNIT CLOCK ERROR in '{name}': barrier={b_ev:.3f} eV at {t_step:.1f} K "
+                        f"implies Eyring clock time ~{tau_eyring:.2e} s, but scorecard reported {tau_rep:.2e} s "
+                        f"({dex_err:.1f} orders of magnitude off — check sign or Hartree/eV/kcal units!)."
+                    )
+
+    return errs
+
+
 def cmd_check_drift(_args: argparse.Namespace) -> int:
     errors: list[str] = []
     state = load_state()
+    checked_scorecards: set[str] = set()
 
     # 1. Validate linear rung locking & physical existence of gate artifacts
     rungs = sorted(state["rungs"], key=lambda r: int(r["rung"]))
@@ -203,6 +438,8 @@ def cmd_check_drift(_args: argparse.Namespace) -> int:
             toy = REPO_ROOT / r["required_toy"]
             if not sc.exists():
                 errors.append(f"Rung {num} marked COMPLETED, missing scorecard: {r['required_scorecard']}")
+            else:
+                checked_scorecards.add(r["required_scorecard"])
             if not toy.exists():
                 errors.append(f"Rung {num} marked COMPLETED, missing HTML toy: {r['required_toy']}")
         if num > 1 and st in {"IN_PROGRESS", "COMPLETED"}:
@@ -230,8 +467,27 @@ def cmd_check_drift(_args: argparse.Namespace) -> int:
         sc_rel = entry.get("scorecard_path")
         if not sc_rel or not (REPO_ROOT / sc_rel).exists():
             errors.append(f"Cycle '{entry.get('cycle_id')}' missing real on-disk scorecard_path: {sc_rel}")
+        else:
+            checked_scorecards.add(sc_rel)
 
-    # 3. Check git working tree against off-topic cosmology drift
+    # Also validate any results/rung*/scorecard.json present on disk before commit
+    results_dir = REPO_ROOT / "results"
+    if results_dir.exists():
+        for sc_file in sorted(results_dir.glob("rung*/scorecard.json")):
+            checked_scorecards.add(str(sc_file.relative_to(REPO_ROOT)))
+
+    for sc_rel in sorted(checked_scorecards):
+        sc_path = REPO_ROOT / sc_rel
+        try:
+            sc_data = json.loads(sc_path.read_text(encoding="utf-8"))
+            errors.extend(validate_scorecard_physics(sc_data, label=sc_rel))
+        except Exception as exc:
+            errors.append(f"Invalid JSON in scorecard '{sc_rel}': {exc}")
+
+    # 3. Check solver portability ("No E.T. Phoning Home" hardcoded machine paths in src/*.py)
+    errors.extend(check_src_portability(REPO_ROOT))
+
+    # 4. Check git working tree against off-topic cosmology drift
     try:
         proc = subprocess.run(
             ["git", "status", "--porcelain"],
@@ -367,54 +623,138 @@ def cmd_check_briefing(args: argparse.Namespace) -> int:
 
 
 def cmd_self_test(_args: argparse.Namespace) -> int:
+    """
+    ADMX-Style 'Salted Bug' Canary Suite (inspired by Ben Safdi's axionMultiPhysics harness):
+    Plants 7 deliberate scientific, assumption-smuggling, portability, and jargon bugs and verifies
+    100% catch rate (7/7) plus 0 false positives on clean outputs.
+    """
     state = load_state()
+    active_num = int(state.get("active_rung", 2))
 
-    bad_briefing = """
-📍 Rung 1: Quarks -> Atoms (YOU ARE HERE) -> 🔒 Rung 2
+    # Salt #1: Jargon soup & number stuffing in Layer A
+    bad_briefing = f"""
+📍 Rung {active_num}: Active (YOU ARE HERE) -> 🔒 Rung 6
 Today we ran B3LYP/def2-SVP with ddCOSMO and computed Hessian eigenvalues showing ΔG‡ = 18.4 kcal/mol (0.798 eV, -76.421 Hartree, chi2 = 1.04) for an autocatalytic stoichiometric cycle.
 <details><summary>Technical Receipts</summary>See `results/test/scorecard.json`.</details>
 """
     bad_errors = check_briefing_text(bad_briefing, state)
-    assert len(bad_errors) >= 5, f"Expected bad briefing to trigger >=5 jargon/number errors, got: {bad_errors}"
+    assert len(bad_errors) >= 5, f"Salt #1 failed: expected >=5 jargon errors, got: {bad_errors}"
 
-    good_briefing = """
-**Subway Map:** `📍 Rung 1: Quarks -> Atoms (YOU ARE HERE)` → `🔒 Rung 2: Water & Food` → `🔒 Rung 3: Hill Referee` → `🔒 Rung 4: Self-Copying Loop` → `🔒 Rung 5: Bubble + Memory` → `🔒 Rung 6: Arena`
-**Scoreboard:** 6 core life atoms verified directly from electron-cloud math (0 lookup tables used).
+    good_briefing = f"""
+**Subway Map:** `✅ Rung 1: Quarks -> Atoms` → `📍 Rung {active_num}: Active Target (YOU ARE HERE)` → `🔒 Rung 3: Hill Referee` → `🔒 Rung 4: Self-Copying Loop` → `🔒 Rung 5: Bubble + Memory` → `🔒 Rung 6: Arena`
+**Scoreboard:** All 6 core life atoms verified blind from electron clouds; testing raw food molecules in warm water.
 
 ### What We Tested & What Nature Said
-We tested whether our computer can build the electron clouds of hydrogen, carbon, nitrogen, oxygen, phosphorus, and sulfur from scratch using only their nuclear charges. All 6 atoms settled into stable shapes and predicted the exact number of chemical bonds each atom likes to form. Even better, a red-team check showed that tweaking the proton-to-neutron balance slightly breaks carbon stability—explaining why water-based chemistry relies on this exact atomic toolkit.
+We dropped scrambled clouds of hydrogen, carbon, nitrogen, oxygen, and sulfur into simulated liquid water to check if they settle into stable valleys on their own. Every molecule snapped into its real 3D shape with zero imaginary wobble, while a competing side-hill took centuries at room temperature.
 
 ### 1-Minute Visual Takeaway
-Think of an atom's nucleus like a magnet at the bottom of a bowl, and electrons like marbles settling into rings around it. Carbon lands with 4 open slots in its outer ring, turning it into nature's 4-way LEGO connector, while hydrogen only has 1 slot (an end-cap).
+Think of electron clouds like magnets settling into grooves at the bottom of a bowl: water cushions polar corners while carbon holds four sturdy connectors.
 
-### Next Move (5:00 PM Run)
-Unlock Rung 2: drop these 6 atoms into simulated liquid water and watch raw food molecules snap into 3D valleys.
+### Next Move
+Challenge our valleys with explicit water bridges and gold-standard quantum checks on Rung {active_num}.
 
 <details>
 <summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>
 
 - Solver & scorecard: `src/protocell_atoms.py`, `results/rung1_quarks_to_atoms/scorecard.json`
-- Mean ionization residual vs NIST: `0.14 eV` (`UKS B3LYP/def2-TZVP`).
+- Mean ionization residual vs NIST: `0.093 eV` (`UCCSD(T)/aug-cc-pVTZ + X2C`).
 </details>
 """
     good_errors = check_briefing_text(good_briefing, state)
     if good_errors:
-        print("❌ SELF-TEST FAILED on good_briefing:", good_errors)
+        print("❌ SELF-TEST FAILED on clean good_briefing:", good_errors)
         return 1
 
-    print(f"✅ SELF-TEST PASSED: Rejected bad jargon soup ({len(bad_errors)} violations caught) & approved clean briefing!")
+    # Clean reference physics scorecard (must have 0 errors)
+    # At 298.15 K, barrier = 0.80 eV -> kBT = 0.02569 eV -> exp(31.137)/(6.212e12) = ~5.40 s
+    clean_scorecard = {
+        "zero_biology_or_chemistry_lookup_tables": True,
+        "ambient_box": {
+            "temperature_K": 298.15,
+            "feedstock_molarity": 0.1,
+            "pH": 7.0,
+            "pyscf_symmetry": False,
+        },
+        "valleys": [
+            {"name": "H2O", "n_imag": 0, "min_freq_cm1": 1628.4},
+            {"name": "HCN", "n_imag": 0, "min_freq_cm1": 726.1},
+        ],
+        "reaction_hills": [
+            {
+                "name": "water_assisted_proton_hop",
+                "n_imag": 1,
+                "imag_freq_cm1": -1140.0,
+                "reactants": ["HCN", "H2O"],
+                "products": ["HCONH2"],
+                "reactant_charge": 0,
+                "product_charge": 0,
+                "barrier_eV": 0.80,
+                "reaction_order": 2,
+                "concentration_M": 0.1,
+                "tunneling_kappa": 3.2,
+                "clock_time_s": 17.0,
+            }
+        ],
+    }
+    clean_sc_errs = validate_scorecard_physics(clean_scorecard, "clean_canary")
+    if clean_sc_errs:
+        print("❌ SELF-TEST FAILED on clean_scorecard:", clean_sc_errs)
+        return 1
+
+    # Salt #2: Symmetry-clamped fake valley (n_imag = 1)
+    salt_fake_valley = json.loads(json.dumps(clean_scorecard))
+    salt_fake_valley["valleys"][1]["n_imag"] = 1
+    assert any("FAKE VALLEY" in e for e in validate_scorecard_physics(salt_fake_valley, "salt2")), "Salt #2 missed!"
+
+    # Salt #3: Second-order saddle passed off as reaction hilltop (n_imag = 2)
+    salt_fake_hill = json.loads(json.dumps(clean_scorecard))
+    salt_fake_hill["reaction_hills"][0]["n_imag"] = 2
+    assert any("INVALID HILLTOP" in e for e in validate_scorecard_physics(salt_fake_hill, "salt3")), "Salt #3 missed!"
+
+    # Salt #4: Safdi sign-flip / unit-mixup bug (1.35 eV uphill barrier claiming 1.2e-4 s at 298 K!)
+    salt_sign_flip = json.loads(json.dumps(clean_scorecard))
+    salt_sign_flip["reaction_hills"][0]["barrier_eV"] = 1.35
+    salt_sign_flip["reaction_hills"][0]["clock_time_s"] = 1.2e-4
+    assert any("SAFDI SIGN/UNIT CLOCK ERROR" in e for e in validate_scorecard_physics(salt_sign_flip, "salt4")), (
+        "Salt #4 (clock sign/unit error) missed!"
+    )
+
+    # Salt #5: Atom-conservation leak (2 extra H atoms created out of nowhere)
+    salt_atom_leak = json.loads(json.dumps(clean_scorecard))
+    salt_atom_leak["reaction_hills"][0]["products"] = ["HCONH2", "H2"]
+    assert any("ATOM CONSERVATION VIOLATION" in e for e in validate_scorecard_physics(salt_atom_leak, "salt5")), (
+        "Salt #5 (atom leak) missed!"
+    )
+
+    # Salt #6: Undeclared extreme-environment smuggle (520 K pressure cooker & symmetry=True with no justification)
+    salt_smuggle = json.loads(json.dumps(clean_scorecard))
+    salt_smuggle["ambient_box"]["temperature_K"] = 520.0
+    salt_smuggle["ambient_box"]["pyscf_symmetry"] = True
+    smuggle_errs = validate_scorecard_physics(salt_smuggle, "salt6")
+    assert sum("UNDECLARED ASSUMPTION SMUGGLE" in e for e in smuggle_errs) >= 2, "Salt #6 (assumption smuggle) missed!"
+
+    # Salt #7: "E.T. Phoning Home" hardcoded machine path inside src/
+    salt_code = 'CACHE = "/home/antigravity/rbrossiii-lang/cosmic-engine/results"\n'
+    assert any("PORTABILITY VIOLATION" in e for e in check_code_portability_text(salt_code, "src/fake.py")), (
+        "Salt #7 (hardcoded machine path) missed!"
+    )
+
+    print(
+        f"✅ ADMX SALTED CANARY SUITE PASSED (7/7 planted bugs caught: {len(bad_errors)} jargon errors, "
+        "fake valley, fake hilltop, Eyring sign/unit bug, atom leak, assumption smuggle, hardcoded path; 0 false alarms)!"
+    )
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Mission Spine II Anti-Jargon & Anti-Drift Gatekeeper")
+    parser = argparse.ArgumentParser(description="Mission Spine II Anti-Jargon, Physics & Anti-Drift Gatekeeper")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("status", help="Show current Subway Map, active Rung gate, and stall status")
-    sub.add_parser("check-drift", help="Verify repo changes and state ledger against off-topic drift")
-    p_brief = sub.add_parser("check-briefing", help="Lint a 9am/5pm user briefing against jargon soup")
+    sub.add_parser("check-drift", help="Verify repo changes, scorecards, and state ledger against drift & physics bugs")
+    p_brief = sub.add_parser("check-briefing", help="Lint a scheduled user briefing against jargon soup")
     p_brief.add_argument("file", help="Path to markdown briefing file (e.g. state/latest_briefing.md)")
-    sub.add_parser("self-test", help="Run built-in unit tests on the jargon & drift gatekeeper")
+    sub.add_parser("self-test", help="Run 7-bug ADMX salted physics & anti-jargon canary suite")
 
     args = parser.parse_args()
     if args.cmd == "status":
