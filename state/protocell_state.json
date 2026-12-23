@@ -12,6 +12,23 @@
     "parallel_cpu_workers": 4,
     "auto_advance_rungs_mid_run": true
   },
+  "reporting_policy": {
+    "updated_on": "2026-12-23",
+    "user_facing_schedule_et": [
+      "09:00 (Morning Visual + Video Recap)",
+      "17:00 (Evening Visual + Video Recap)"
+    ],
+    "silent_lab_only_runs_et": [
+      "01:00",
+      "05:00",
+      "13:00",
+      "21:00"
+    ],
+    "preferred_format": "nano_banana_illustrations_plus_narrated_mp4_video",
+    "avoid_wordy_html_explanations": true,
+    "video_digest_builder": "scripts/build_video_digest.py",
+    "storyteller_sme_card": ".agents/experts/media_storyteller.md"
+  },
   "rungs": [
     {
       "rung": 1,

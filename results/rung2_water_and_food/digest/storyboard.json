@@ -1,0 +1,64 @@
+{
+  "title": "From Quarks to Food in Water — Rung 2 Recap",
+  "subtitle": "How scrambled atoms snap into real shapes, love water, and dodge swamp-gas traps",
+  "output_video": "rung2_video_summary.mp4",
+  "output_poster": "rung2_visual_storyboard.png",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "summary_card_kicker": "WHERE WE ARE NOW",
+  "summary_card_title": "Rungs 1 & 2 Complete — Next Up: Rung 3!",
+  "summary_card_bullets": [
+    "All 6 life atoms & 9 raw food molecules passed blind checks.",
+    "Next: measure real clock-time hills in warm water (seconds vs years).",
+    "Reports now: Morning & Night only, with pictures + short video!"
+  ],
+  "footer": "Quantum Protocell Ladder · Plain-English Visual & Video Digest · Morning & Evening Recap",
+  "scenes": [
+    {
+      "image": "scene1_trail.jpg",
+      "step_label": "Step 2 of 6",
+      "title": "Where We Are on the Trail",
+      "motion": "in",
+      "caption": "Step 1 proved why life's atoms exist. Step 2 just proved those atoms build real water and food.",
+      "poster_caption": "Step 1 built life's atoms. Step 2 just built real water and food in liquid water.",
+      "narration": "Quick update on our quest to find the smallest self-copying molecule in water. Think of it as six stepping stones. On step one, we proved quarks make stable atoms. Today, we cleared step two: proving those atoms actually form real water and raw food molecules on their own."
+    },
+    {
+      "image": "scene2_valleys.jpg",
+      "step_label": "Blind Test",
+      "title": "Scrambled Atoms Roll Home",
+      "motion": "pan_right",
+      "caption": "We twisted nine raw food molecules out of shape. All nine rolled straight back to their real lab shapes.",
+      "poster_caption": "Twisted starting shapes rolled straight into real lab bowls with zero wobble.",
+      "narration": "To make sure our computer was not cheating from a textbook, we bent and twisted nine food molecules completely out of shape, then let go. Every single one rolled straight back down into its real-world valley: bent water, straight carbon dioxide, and pyramid ammonia, matching real lab measurements almost perfectly."
+    },
+    {
+      "image": "scene3_water_sulfur.jpg",
+      "step_label": "Big Clue",
+      "title": "Why Water Hugs While Sulfur Slips",
+      "motion": "out",
+      "caption": "Oxygen opens water's arms wide like a magnet. Sulfur squeezes its arms shut and barely sticks.",
+      "poster_caption": "Water opens wide and hugs neighbors; smelly sulfur gas squeezes tight and slips away.",
+      "narration": "Even cooler, the simulation nailed a tiny twist that explains why oceans exist. Oxygen holds its two hydrogens open wide, turning water into a sticky little magnet that hugs its neighbors. Rotten-egg sulfur gas sits right below oxygen, yet its arms squeeze tighter together, so it drifts away instead."
+    },
+    {
+      "image": "scene4_magnets.jpg",
+      "step_label": "In Water",
+      "title": "Water Supercharges Food Magnets",
+      "motion": "pan_left",
+      "caption": "Inside liquid water, sticky food gets up to a third stronger. Plain gas marbles get pushed aside.",
+      "poster_caption": "Water boosts sticky food magnets by up to a third, while nonpolar gases stay isolated.",
+      "narration": "Next, we dropped the molecules into simulated liquid water. Crowds of water droplets lined up around sticky food like ammonia and formaldehyde, supercharging their electric pull by up to a third so they stay happily dissolved. Meanwhile, plain gases like hydrogen and carbon monoxide barely connect and sit pushed aside in tiny pockets."
+    },
+    {
+      "image": "scene5_hills_sink.jpg",
+      "step_label": "Next: Step 3",
+      "title": "Dodging the Swamp-Gas Pit",
+      "motion": "in",
+      "caption": "Methane sits in a dead-end pit. Next, our Hill Referee measures which paths run fast vs. take ages.",
+      "poster_caption": "Methane traps carbon forever; next we time the hills blocking collapse in warm water.",
+      "narration": "Finally, we mapped which way reactions want to slide. Methane swamp gas sits at the very bottom of a deep canyon, trapping carbon forever, and cyanide leaks slowly downhill. Life only works because energy hills block fast collapse. On step three, our Hill Referee will start measuring those hills in real warm-water clock time. See you tonight!"
+    }
+  ]
+}

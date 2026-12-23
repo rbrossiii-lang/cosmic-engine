@@ -64,8 +64,11 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
 
-### 4. Synthesize the Expert Board Into ONE Jargon-Free Briefing (`SYNTHESIS -> READY_TO_COMMIT`)
-Synthesize `results/<rung_dir>/expert_board/*.json`, update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, and write `state/latest_briefing.md` (`<= 230` plain-English words above `<details>`):
+### 4. Synthesize via Swarm — Visual-First Digest on Morning & Evening Runs ONLY (`SYNTHESIS -> READY_TO_COMMIT`)
+- **Reporting Cadence (User Override Dec 23, 2026):**
+  - **Morning (`9:00 AM ET`) & Evening (`5:00 PM ET`) ONLY:** Spawn **`[SME-6] visual_video_storyteller`** (`.agents/experts/media_storyteller.md`) to generate 4–6 **Nano Banana** illustrations (`generate_image`), write plain-English `results/<rung_dir>/digest/storyboard.json`, and run `scripts/build_video_digest.py` producing **`summary_video.mp4` + `visual_storyboard.png`**. **Do NOT rely on wordy HTML files to explain science to the user!**
+  - **Off-hour runs (`1 AM`, `5 AM`, `1 PM`, `9 PM ET`):** Run in **Silent Lab-Only Mode** — update `MISSION_SPINE.md`, `LAB_LOG.md`, `state/protocell_state.json`, and GitHub cleanly without generating repetitive user-facing reports.
+- Update `MISSION_SPINE.md`, `LAB_LOG.md`, and `LEARNING_GUIDE.md`, and write `state/latest_briefing.md` (`<= 230` plain-English words above `<details>`, linking the visual storyboard & MP4 video when it is a Morning/Evening run):
 - Open with the **`📍 YOU ARE HERE` 6-Rung Subway Map** + **1-line plain Scoreboard**.
 - Use **ONLY everyday words**: atoms, electron clouds, valleys, energy hills in **real clock time in warm water** (seconds / minutes / years), `1 → 2` copies, tar, and bubble walls.
 - **ZERO** banned acronyms or raw energy units (`B3LYP`, `def2-SVP`, `DFT`, `CCSD(T)`, `ddCOSMO`, `Hessian`, `kcal/mol`, `eV`, `Hartree`, `ΔG`, `autocatalytic`, `amphiphilic`, `KPI`, `ln Z`, `χ²`) in Layer A!
@@ -78,4 +81,4 @@ Synthesize `results/<rung_dir>/expert_board/*.json`, update `MISSION_SPINE.md`, 
 ### 5. Finalize, Rebase-Push & Report (`complete`)
 - Run `/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py complete`
 - Clean temporary files, `git add`, `git commit`, and `git pull --rebase origin main && git push origin main`
-- Output the exact verified contents of `state/latest_briefing.md` to the user.
+- On Morning & Evening runs, deliver the **Nano Banana visual storyboard + narrated MP4 video** alongside the concise `state/latest_briefing.md`. On off-hour runs, post at most a 1-line silent checkpoint note.

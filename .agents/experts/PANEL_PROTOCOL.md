@@ -27,6 +27,8 @@
 | **Rung 5 (`Bubble Wall + Memory`)** | `minimal_cell_biophysicist` + `quantum_chemist` + `water_kinetics_physicist` + `prebiotic_tar_chemist` | `safdi_blind_auditor` |
 | **Rung 6 (`Smaller & Tougher Arena`)** | All 4 Domain SMEs competing to shrink atom count & speed slowest hill | `safdi_blind_auditor` |
 
+**Morning & Evening User Recaps ONLY (`9:00 AM` & `5:00 PM ET`):** After `safdi_blind_auditor` signs off, dispatch **`[SME-6] visual_video_storyteller`** (`.agents/experts/media_storyteller.md`) to turn the verified findings into **4–6 Nano Banana illustrations + a ~60–90 s plain-English narrated MP4 video** (`scripts/build_video_digest.py`) — replacing wordy HTML explanations! Off-hour runs (`1 AM`, `5 AM`, `1 PM`, `9 PM ET`) skip `[SME-6]` and log silently.
+
 ---
 
 ## Shared Expert Board Feed Schema (`results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json`)
