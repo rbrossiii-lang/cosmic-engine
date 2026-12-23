@@ -1,0 +1,2147 @@
+{
+  "schema_version": "1.0",
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "prebiotic_tar_chemist",
+  "generated_utc": "2026-12-23T15:16:31.966725+00:00",
+  "software": {
+    "pyscf": "2.15.1",
+    "primary_method": "B3LYP/def2-TZVP (IEF-PCM, eps=78.4, leb=29, grid=4)",
+    "hessian_methods": {
+      "n_heavy_le_1_plus_CH2O": "B3LYP/def2-TZVP (C-PCM, eps=78.4, leb=11, grid=2)",
+      "n_heavy_ge_2_other": "B3LYP/def2-SVP (C-PCM, eps=78.4, leb=11, grid=2)"
+    },
+    "sensitivity_methods": [
+      "PBE0/def2-TZVP (IEF-PCM, eps=78.4, leb=29, grid=4)",
+      "MP2/def2-TZVP (PCM-PTE, frozen core)",
+      "MP2/def2-TZVP (gas) + B3LYP ddE_solv",
+      "B3LYP/def2-TZVP (gas, grid=4)"
+    ],
+    "dft_grid_level": 4,
+    "scf_conv_tol": 1e-10,
+    "scramble_seed": 20261223
+  },
+  "standard_state_corrections_kcal_mol": {
+    "T_K": 298.15,
+    "V_m_1atm_L_mol": 24.4654,
+    "dG_1atm_to_1M_per_mol": 1.8943,
+    "dG_1M_to_01M_per_mol": -1.3642,
+    "dG_1M_to_55p5M_H2O_per_mol": 2.3796
+  },
+  "verification_checks": {
+    "total_molecules": 13,
+    "core_feedstock_count": 9,
+    "tar_seed_and_hydration_count": 4,
+    "deferred_molecules": [
+      "HOCH2CN",
+      "HOCH2CHO",
+      "CH3OH",
+      "COS",
+      "HCSNH2",
+      "NH2COOH"
+    ],
+    "reactions_mapped_count": 12,
+    "deferred_reactions": [
+      "R05_co_overreduction_ch3oh",
+      "R11_hcn_ch2o_glycolonitrile",
+      "R12_ch2o_formose_glycolaldehyde",
+      "R13_co_h2s_cos",
+      "R14_hcn_h2s_thioformamide",
+      "R15_co2_nh3_carbamic_acid",
+      "R17_co2_hydrogenation_ch3oh",
+      "R19_ch2o_overreduction_ch3oh",
+      "R21_cos_hydrolysis_drain",
+      "R22_thioformamide_hydrolysis"
+    ],
+    "all_molecules_n_imag_zero": true,
+    "all_connectivities_preserved": true,
+    "all_22_reactions_atom_and_charge_balanced": true,
+    "max_abs_rrho_vs_pyscf_thermo_kcal": 9e-05,
+    "max_abs_ief_minus_cpcm_opt_kcal": 0.1845,
+    "ch2o_svp_vs_tzvp_G_corr_1M_diff_kcal": -0.0276,
+    "mean_c1_functional_mp2_spread_kcal": 7.308,
+    "max_c1_functional_mp2_spread_kcal": 10.871,
+    "hcooh_trans_verified": true
+  },
+  "molecules": {
+    "H2": {
+      "name": "H2",
+      "formula": "H2",
+      "group": "core_feedstock",
+      "role": "Primary electron/hydrogen donor (vent reducing power)",
+      "n_atoms": 2,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "D_inf_h homonuclear diatomic",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "D_inf_h singlet"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.22,
+      "opt_pre_steps_svp": 5,
+      "opt_final_steps_tzvp": 2,
+      "retried_tight": false,
+      "max_force_eV_A": 0.001215278294275984,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -1.1799602781053484,
+        "B3LYP_def2_TZVP_CPCM_leb17": -1.1799549084350116,
+        "B3LYP_def2_TZVP_gas": -1.1796486856579826,
+        "PBE0_def2_TZVP_PCM": -1.168529781444862,
+        "RHF_def2_TZVP_PCM": -1.132848687733715,
+        "MP2_def2_TZVP_PCM_PTE": -1.1605834506315453,
+        "MP2_def2_TZVP_gas": -1.1602638892818724,
+        "mp2_frozen_core_orbitals": 0
+      },
+      "dE_solv_B3LYP_kcal": -0.1955272127685365,
+      "ief_minus_cpcm_leb17_kcal": -0.0034,
+      "dipole_PCM_D": 1.575575961237089e-14,
+      "dipole_gas_D": 1.0076900674102789e-14,
+      "freqs_cm": [
+        4410.107
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": true,
+        "inertia_ratio_I0_over_I2": -3.274293406181266e-17,
+        "n_vib_modes": 1,
+        "n_imag": 0,
+        "min_freq_cm": 4410.107135289812,
+        "max_freq_cm": 4410.107135289812,
+        "ZPVE_kcal": 6.304564659338343,
+        "E_vib_thermal_kcal": 7.213219869023471e-09,
+        "E_rot_kcal": 0.5924849497137639,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 8.378261990549737,
+        "S_trans_cal_molK": 28.080597158134243,
+        "S_rot_cal_molK": 3.0619879345554923,
+        "S_vib_rrho_cal_molK": 2.533006457247439e-08,
+        "S_vib_qrrho_cal_molK": -2.1809131125362306e-07,
+        "S_tot_rrho_cal_molK": 31.142585118019802,
+        "TS_rrho_kcal": 9.285161752937604,
+        "G_corr_1atm_rrho_ha": -0.001445236765137147,
+        "G_corr_1atm_rrho_kcal": -0.9068997623878671,
+        "G_corr_1atm_qrrho_ha": -0.0014452366494797947,
+        "G_corr_1M_rrho_ha": 0.0015735677689656458,
+        "G_corr_1M_qrrho_ha": 0.001573567884622998,
+        "G_corr_1M_rrho_kcal": 0.9874286831062781,
+        "G_1atm_rrho_ha": -1.1814055148704856,
+        "G_1M_rrho_ha": -1.1783867103363828,
+        "G_1M_qrrho_ha": -1.1783867102207253,
+        "G_corr_1atm_sigma1_ha": -0.0020996958440721056,
+        "qrrho_minus_rrho_kcal": 7.257608428150486e-08,
+        "pyscf_sym_number_detected": 2
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 8.50884694990085e-05,
+      "coords_relaxed_A": [
+        [
+          "H",
+          -0.159677,
+          0.089161,
+          -0.324297
+        ],
+        [
+          "H",
+          0.159677,
+          -0.089161,
+          0.324297
+        ]
+      ],
+      "wall_time_s": 1.85,
+      "hess_wall_time_s": 0.21
+    },
+    "H2O": {
+      "name": "H2O",
+      "formula": "H2O",
+      "group": "core_feedstock",
+      "role": "Bulk solvent (55.5 M) and proton/oxygen donor-acceptor",
+      "n_atoms": 3,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "C_2v two-fold rotation axis",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_2v bent"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2606,
+      "opt_pre_steps_svp": 9,
+      "opt_final_steps_tzvp": 5,
+      "retried_tight": false,
+      "max_force_eV_A": 0.002237577658809108,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -76.47363788107683,
+        "B3LYP_def2_TZVP_CPCM_leb17": -76.47347744942785,
+        "B3LYP_def2_TZVP_gas": -76.46297296696874,
+        "PBE0_def2_TZVP_PCM": -76.38797075404484,
+        "RHF_def2_TZVP_PCM": -76.06979270501158,
+        "MP2_def2_TZVP_PCM_PTE": -76.32409232457519,
+        "MP2_def2_TZVP_gas": -76.31304050878101,
+        "mp2_frozen_core_orbitals": 1
+      },
+      "dE_solv_B3LYP_kcal": -6.692334642896183,
+      "ief_minus_cpcm_leb17_kcal": -0.1007,
+      "dipole_PCM_D": 2.4052922727095636,
+      "dipole_gas_D": 2.0772471251309725,
+      "freqs_cm": [
+        1599.975,
+        3766.704,
+        3850.901
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.3479764452873642,
+        "n_vib_modes": 3,
+        "n_imag": 0,
+        "min_freq_cm": 1599.9751287740726,
+        "max_freq_cm": 3850.901001770951,
+        "ZPVE_kcal": 13.177192214960124,
+        "E_vib_thermal_kcal": 0.002029628532059717,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 15.54916164234724,
+        "S_trans_cal_molK": 34.60905337731252,
+        "S_rot_cal_molK": 10.49614197989222,
+        "S_vib_rrho_cal_molK": 0.007688831605796991,
+        "S_vib_qrrho_cal_molK": 0.007689369574018318,
+        "S_tot_rrho_cal_molK": 45.11288418881054,
+        "TS_rrho_kcal": 13.450406420893861,
+        "G_corr_1atm_rrho_ha": 0.003344579338163642,
+        "G_corr_1atm_rrho_kcal": 2.098755221453378,
+        "G_corr_1atm_qrrho_ha": 0.003344579082557578,
+        "G_corr_1M_rrho_ha": 0.006363383872266435,
+        "G_corr_1M_qrrho_ha": 0.006363383616660371,
+        "G_corr_1M_rrho_kcal": 3.9930836669475234,
+        "G_1atm_rrho_ha": -76.47029330173866,
+        "G_1M_rrho_ha": -76.46727449720456,
+        "G_1M_qrrho_ha": -76.46727449746017,
+        "G_corr_1atm_sigma1_ha": 0.0026901202592286835,
+        "qrrho_minus_rrho_kcal": -1.6039522672690856e-07,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 3.071270942119261e-05,
+      "coords_relaxed_A": [
+        [
+          "O",
+          0.115469,
+          0.021077,
+          0.015075
+        ],
+        [
+          "H",
+          -0.096452,
+          0.750521,
+          0.610523
+        ],
+        [
+          "H",
+          -0.01898,
+          -0.771841,
+          0.548614
+        ]
+      ],
+      "wall_time_s": 19.38,
+      "hess_wall_time_s": 5.21
+    },
+    "CO": {
+      "name": "CO",
+      "formula": "CO",
+      "group": "core_feedstock",
+      "role": "High-energy C1 feedstock gas (triple-bonded carbon)",
+      "n_atoms": 2,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 1,
+      "sigma_reason": "C_inf_v heteronuclear diatomic",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_inf_v linear"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.22,
+      "opt_pre_steps_svp": 6,
+      "opt_final_steps_tzvp": 3,
+      "retried_tight": false,
+      "max_force_eV_A": 0.002880203121475202,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -113.36335543634067,
+        "B3LYP_def2_TZVP_CPCM_leb17": -113.36336149606686,
+        "B3LYP_def2_TZVP_gas": -113.36252558160956,
+        "PBE0_def2_TZVP_PCM": -113.23177574375521,
+        "RHF_def2_TZVP_PCM": -112.78705490531365,
+        "MP2_def2_TZVP_PCM_PTE": -113.13889428703558,
+        "MP2_def2_TZVP_gas": -113.138462905321,
+        "mp2_frozen_core_orbitals": 2
+      },
+      "dE_solv_B3LYP_kcal": -0.5207417058666863,
+      "ief_minus_cpcm_leb17_kcal": 0.0038,
+      "dipole_PCM_D": 0.12244493953398645,
+      "dipole_gas_D": 0.1077758498727094,
+      "freqs_cm": [
+        2240.573
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 1,
+        "is_linear": true,
+        "inertia_ratio_I0_over_I2": -1.1695466847564693e-16,
+        "n_vib_modes": 1,
+        "n_imag": 0,
+        "min_freq_cm": 2240.5728502611996,
+        "max_freq_cm": 2240.5728502611996,
+        "ZPVE_kcal": 3.2030596933562836,
+        "E_vib_thermal_kcal": 0.0001290879438195959,
+        "E_rot_kcal": 0.5924849497137639,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 5.276886105298276,
+        "S_trans_cal_molK": 35.924616993259434,
+        "S_rot_cal_molK": 11.28612581181961,
+        "S_vib_rrho_cal_molK": 0.00047300628623471425,
+        "S_vib_qrrho_cal_molK": 0.00047207077223716614,
+        "S_tot_rrho_cal_molK": 47.21121581136527,
+        "TS_rrho_kcal": 14.076023994158556,
+        "G_corr_1atm_rrho_ha": -0.014022318789684874,
+        "G_corr_1atm_rrho_kcal": -8.79913788886028,
+        "G_corr_1atm_qrrho_ha": -0.014022318345191985,
+        "G_corr_1M_rrho_ha": -0.01100351425558208,
+        "G_corr_1M_qrrho_ha": -0.011003513811089192,
+        "G_corr_1M_rrho_kcal": -6.904809443366134,
+        "G_1atm_rrho_ha": -113.37737775513035,
+        "G_1M_rrho_ha": -113.37435895059625,
+        "G_1M_qrrho_ha": -113.37435895015176,
+        "G_corr_1atm_sigma1_ha": -0.014022318789684874,
+        "qrrho_minus_rrho_kcal": 2.7892349777457414e-07,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -5.7304399537043865e-06,
+      "coords_relaxed_A": [
+        [
+          "C",
+          0.169074,
+          0.079122,
+          -0.530325
+        ],
+        [
+          "O",
+          -0.169177,
+          -0.079206,
+          0.53051
+        ]
+      ],
+      "wall_time_s": 22.76,
+      "hess_wall_time_s": 3.76
+    },
+    "CO2": {
+      "name": "CO2",
+      "formula": "CO2",
+      "group": "core_feedstock",
+      "role": "Oxidized C1 carbon source (baseline greenhouse gas)",
+      "n_atoms": 3,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "D_inf_h symmetric linear triatomic",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "D_inf_h linear"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2622,
+      "opt_pre_steps_svp": 9,
+      "opt_final_steps_tzvp": 2,
+      "retried_tight": false,
+      "max_force_eV_A": 0.00369180602949087,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -188.67292339049988,
+        "B3LYP_def2_TZVP_CPCM_leb17": -188.67289451987062,
+        "B3LYP_def2_TZVP_gas": -188.669936461132,
+        "PBE0_def2_TZVP_PCM": -188.46935338899922,
+        "RHF_def2_TZVP_PCM": -187.7205711982497,
+        "MP2_def2_TZVP_PCM_PTE": -188.3168855987303,
+        "MP2_def2_TZVP_gas": -188.31445465902476,
+        "mp2_frozen_core_orbitals": 3
+      },
+      "dE_solv_B3LYP_kcal": -1.874326476692203,
+      "ief_minus_cpcm_leb17_kcal": -0.0181,
+      "dipole_PCM_D": 0.000135610695326148,
+      "dipole_gas_D": 0.00010638000797368933,
+      "freqs_cm": [
+        646.392,
+        646.63,
+        1389.657,
+        2437.053
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": true,
+        "inertia_ratio_I0_over_I2": 3.8762967252256327e-13,
+        "n_vib_modes": 4,
+        "n_imag": 0,
+        "min_freq_cm": 646.391814802482,
+        "max_freq_cm": 2437.053401518195,
+        "ZPVE_kcal": 7.319023998035541,
+        "E_vib_thermal_kcal": 0.17573519821981812,
+        "E_rot_kcal": 0.5924849497137639,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 9.568456520253534,
+        "S_trans_cal_molK": 37.27146562553566,
+        "S_rot_cal_molK": 13.082809751313572,
+        "S_vib_rrho_cal_molK": 0.7713851621149611,
+        "S_vib_qrrho_cal_molK": 0.7721037747082784,
+        "S_tot_rrho_cal_molK": 51.1256605389642,
+        "TS_rrho_kcal": 15.243115689692175,
+        "G_corr_1atm_rrho_ha": -0.009043145010537353,
+        "G_corr_1atm_rrho_kcal": -5.674659169438642,
+        "G_corr_1atm_qrrho_ha": -0.009043486446569084,
+        "G_corr_1M_rrho_ha": -0.00602434047643456,
+        "G_corr_1M_qrrho_ha": -0.0060246819124662905,
+        "G_corr_1M_rrho_kcal": -3.7803307239444965,
+        "G_1atm_rrho_ha": -188.6819665355104,
+        "G_1M_rrho_ha": -188.67894773097632,
+        "G_1M_qrrho_ha": -188.67894807241234,
+        "G_corr_1atm_sigma1_ha": -0.00969760408947231,
+        "qrrho_minus_rrho_kcal": -0.00021425434469744424,
+        "pyscf_sym_number_detected": 2
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -2.995849859352971e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          3e-06,
+          2.5e-05,
+          1.9e-05
+        ],
+        [
+          "O",
+          0.009729,
+          -0.020385,
+          1.159224
+        ],
+        [
+          "O",
+          -0.009724,
+          0.020434,
+          -1.159204
+        ]
+      ],
+      "wall_time_s": 81.85,
+      "hess_wall_time_s": 17.03
+    },
+    "NH3": {
+      "name": "NH3",
+      "formula": "NH3",
+      "group": "core_feedstock",
+      "role": "Reduced nitrogen source (base/nucleophile; NH4+ at pH 7)",
+      "n_atoms": 4,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 3,
+      "sigma_reason": "C_3v three-fold rotation axis",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_3v trigonal pyramidal"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2858,
+      "opt_pre_steps_svp": 12,
+      "opt_final_steps_tzvp": 20,
+      "retried_tight": false,
+      "max_force_eV_A": 0.00044583668045188605,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -56.59376437426821,
+        "B3LYP_def2_TZVP_CPCM_leb17": -56.59369279968545,
+        "B3LYP_def2_TZVP_gas": -56.585626278545014,
+        "PBE0_def2_TZVP_PCM": -56.52127994987094,
+        "RHF_def2_TZVP_PCM": -56.2264860142867,
+        "MP2_def2_TZVP_PCM_PTE": -56.45216011630278,
+        "MP2_def2_TZVP_gas": -56.4436862786187,
+        "mp2_frozen_core_orbitals": 1
+      },
+      "dE_solv_B3LYP_kcal": -5.106732167138592,
+      "ief_minus_cpcm_leb17_kcal": -0.0449,
+      "dipole_PCM_D": 2.0957213256055534,
+      "dipole_gas_D": 1.7272294194486078,
+      "freqs_cm": [
+        1081.858,
+        1639.941,
+        1641.074,
+        3451.835,
+        3558.612,
+        3558.834
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 3,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.6408296944918735,
+        "n_vib_modes": 6,
+        "n_imag": 0,
+        "min_freq_cm": 1081.8580011002678,
+        "max_freq_cm": 3558.833516536804,
+        "ZPVE_kcal": 21.346584072041953,
+        "E_vib_thermal_kcal": 0.0202282581614781,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 23.736752129058484,
+        "S_trans_cal_molK": 34.441492538411126,
+        "S_rot_cal_molK": 11.44906305645932,
+        "S_vib_rrho_cal_molK": 0.08006275586394665,
+        "S_vib_qrrho_cal_molK": 0.08009339787005221,
+        "S_tot_rrho_cal_molK": 45.97061835073439,
+        "TS_rrho_kcal": 13.706139861271458,
+        "G_corr_1atm_rrho_ha": 0.015984798130359995,
+        "G_corr_1atm_rrho_kcal": 10.030612267787026,
+        "G_corr_1atm_qrrho_ha": 0.01598478357135412,
+        "G_corr_1M_rrho_ha": 0.019003602664462788,
+        "G_corr_1M_qrrho_ha": 0.019003588105456912,
+        "G_corr_1M_rrho_kcal": 11.92494071328117,
+        "G_1atm_rrho_ha": -56.57777957613785,
+        "G_1M_rrho_ha": -56.57476077160375,
+        "G_1M_qrrho_ha": -56.574760786162756,
+        "G_corr_1atm_sigma1_ha": 0.01494750503199158,
+        "qrrho_minus_rrho_kcal": -9.135914121437386e-06,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 7.229707850743702e-05,
+      "coords_relaxed_A": [
+        [
+          "N",
+          0.00484,
+          -0.044327,
+          0.122317
+        ],
+        [
+          "H",
+          0.023078,
+          0.940721,
+          -0.12432
+        ],
+        [
+          "H",
+          0.799922,
+          -0.469885,
+          -0.34476
+        ],
+        [
+          "H",
+          -0.824767,
+          -0.432701,
+          -0.316251
+        ]
+      ],
+      "wall_time_s": 60.68,
+      "hess_wall_time_s": 16.95
+    },
+    "HCN": {
+      "name": "HCN",
+      "formula": "HCN",
+      "group": "core_feedstock",
+      "role": "Energized C-N feedstock (nucleobase/amino-acid/tar precursor)",
+      "n_atoms": 3,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 1,
+      "sigma_reason": "C_inf_v linear asymmetric",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_inf_v linear (lower than HNC)"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2642,
+      "opt_pre_steps_svp": 11,
+      "opt_final_steps_tzvp": 4,
+      "retried_tight": false,
+      "max_force_eV_A": 0.0018854985038735882,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -93.47363450189896,
+        "B3LYP_def2_TZVP_CPCM_leb17": -93.47347564901904,
+        "B3LYP_def2_TZVP_gas": -93.46422046977139,
+        "PBE0_def2_TZVP_PCM": -93.35485892538098,
+        "RHF_def2_TZVP_PCM": -92.92329587331827,
+        "MP2_def2_TZVP_PCM_PTE": -93.26168490994066,
+        "MP2_def2_TZVP_gas": -93.25259648903112,
+        "mp2_frozen_core_orbitals": 2
+      },
+      "dE_solv_B3LYP_kcal": -5.907394349182051,
+      "ief_minus_cpcm_leb17_kcal": -0.0997,
+      "dipole_PCM_D": 3.849877419952424,
+      "dipole_gas_D": 3.0363837925343367,
+      "freqs_cm": [
+        791.304,
+        797.503,
+        2215.305,
+        3408.921
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 1,
+        "is_linear": true,
+        "inertia_ratio_I0_over_I2": 2.4199535791072262e-08,
+        "n_vib_modes": 4,
+        "n_imag": 0,
+        "min_freq_cm": 791.3039220011833,
+        "max_freq_cm": 3408.921229306511,
+        "ZPVE_kcal": 10.311548976190458,
+        "E_vib_thermal_kcal": 0.10059407639974512,
+        "E_rot_kcal": 0.5924849497137639,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 12.485840376588376,
+        "S_trans_cal_molK": 35.81793329167312,
+        "S_rot_cal_molK": 11.818624841235199,
+        "S_vib_rrho_cal_molK": 0.42437128188406326,
+        "S_vib_qrrho_cal_molK": 0.4246621542788797,
+        "S_tot_rrho_cal_molK": 48.06092941479238,
+        "TS_rrho_kcal": 14.329366105020348,
+        "G_corr_1atm_rrho_ha": -0.0029378452511564694,
+        "G_corr_1atm_rrho_kcal": -1.8435257284319722,
+        "G_corr_1atm_qrrho_ha": -0.0029379834540173007,
+        "G_corr_1M_rrho_ha": 8.09592829463233e-05,
+        "G_corr_1M_qrrho_ha": 8.082108008549208e-05,
+        "G_corr_1M_rrho_kcal": 0.050802717062172986,
+        "G_1atm_rrho_ha": -93.47657234715011,
+        "G_1M_rrho_ha": -93.473553542616,
+        "G_1M_qrrho_ha": -93.47355368081887,
+        "G_corr_1atm_sigma1_ha": -0.0029378452511564694,
+        "qrrho_minus_rrho_kcal": -8.67236045141595e-05,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 3.568359699709907e-05,
+      "coords_relaxed_A": [
+        [
+          "H",
+          -0.019219,
+          -0.143118,
+          -1.057631
+        ],
+        [
+          "C",
+          -0.000496,
+          -0.003511,
+          0.00476
+        ],
+        [
+          "N",
+          0.019619,
+          0.146516,
+          1.140839
+        ]
+      ],
+      "wall_time_s": 51.77,
+      "hess_wall_time_s": 14.81
+    },
+    "H2S": {
+      "name": "H2S",
+      "formula": "H2S",
+      "group": "core_feedstock",
+      "role": "Sulfur source and soft reductant (~50% HS- at pH 7)",
+      "n_atoms": 3,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "C_2v two-fold rotation axis",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=17, grid=3)",
+      "conformer_check": {
+        "note": "C_2v bent (~92 deg)"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2819,
+      "opt_pre_steps_svp": 9,
+      "opt_final_steps_tzvp": 4,
+      "retried_tight": false,
+      "max_force_eV_A": 0.002941532349817212,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -399.4298797458351,
+        "B3LYP_def2_TZVP_CPCM_leb17": -399.4298668272307,
+        "B3LYP_def2_TZVP_gas": -399.4253374839388,
+        "PBE0_def2_TZVP_PCM": -399.26596077153795,
+        "RHF_def2_TZVP_PCM": -398.7113711050204,
+        "MP2_def2_TZVP_PCM_PTE": -398.89282314029117,
+        "MP2_def2_TZVP_gas": -398.88797656697756,
+        "mp2_frozen_core_orbitals": 5
+      },
+      "dE_solv_B3LYP_kcal": -2.850312373597958,
+      "ief_minus_cpcm_leb17_kcal": -0.0081,
+      "dipole_PCM_D": 1.4953196492916194,
+      "dipole_gas_D": 1.1116650905275556,
+      "freqs_cm": [
+        1189.125,
+        2679.12,
+        2691.973
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.457095094300848,
+        "n_vib_modes": 3,
+        "n_imag": 0,
+        "min_freq_cm": 1189.1246366017253,
+        "max_freq_cm": 2691.9732085411497,
+        "ZPVE_kcal": 9.378301705494922,
+        "E_vib_thermal_kcal": 0.01101954196897271,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 11.75926104631895,
+        "S_trans_cal_molK": 36.50936584762393,
+        "S_rot_cal_molK": 12.600391734239475,
+        "S_vib_rrho_cal_molK": 0.04337844536923648,
+        "S_vib_qrrho_cal_molK": 0.04339411735179979,
+        "S_tot_rrho_cal_molK": 49.15313602723265,
+        "TS_rrho_kcal": 14.65500750651941,
+        "G_corr_1atm_rrho_ha": -0.004614665722017888,
+        "G_corr_1atm_rrho_kcal": -2.8957464602004603,
+        "G_corr_1atm_qrrho_ha": -0.004614673168282519,
+        "G_corr_1M_rrho_ha": -0.001595861187915095,
+        "G_corr_1M_qrrho_ha": -0.001595868634179726,
+        "G_corr_1M_rrho_kcal": -1.0014180147063152,
+        "G_1atm_rrho_ha": -399.4344944115571,
+        "G_1M_rrho_ha": -399.431475607023,
+        "G_1M_qrrho_ha": -399.43147561446926,
+        "G_corr_1atm_sigma1_ha": -0.005269124800952847,
+        "qrrho_minus_rrho_kcal": -4.672601602123035e-06,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -8.48571673921312e-05,
+      "coords_relaxed_A": [
+        [
+          "S",
+          -0.142236,
+          0.03726,
+          0.020986
+        ],
+        [
+          "H",
+          0.138868,
+          0.953986,
+          0.962055
+        ],
+        [
+          "H",
+          0.003368,
+          -0.991234,
+          0.872975
+        ]
+      ],
+      "wall_time_s": 71.7,
+      "hess_wall_time_s": 44.86
+    },
+    "CH2O": {
+      "name": "CH2O",
+      "formula": "CH2O",
+      "group": "core_feedstock",
+      "role": "Reactive C1 aldehyde (formose sugar & tar-branching hub)",
+      "n_atoms": 4,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "C_2v two-fold rotation axis",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_2v planar",
+        "svp_vs_tzvp_G_corr_1M_diff_kcal": -0.0276
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.3477,
+      "opt_pre_steps_svp": 8,
+      "opt_final_steps_tzvp": 5,
+      "retried_tight": false,
+      "max_force_eV_A": 0.0009877125390282812,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -114.56084173395823,
+        "B3LYP_def2_TZVP_CPCM_leb17": -114.56081713379774,
+        "B3LYP_def2_TZVP_gas": -114.55416886105127,
+        "PBE0_def2_TZVP_PCM": -114.42512113002587,
+        "RHF_def2_TZVP_PCM": -113.92541904773162,
+        "MP2_def2_TZVP_PCM_PTE": -114.31091077367645,
+        "MP2_def2_TZVP_gas": -114.3048939960516,
+        "mp2_frozen_core_orbitals": 2
+      },
+      "dE_solv_B3LYP_kcal": -4.187290968336973,
+      "ief_minus_cpcm_leb17_kcal": -0.0154,
+      "dipole_PCM_D": 3.020464553100362,
+      "dipole_gas_D": 2.3673499652498915,
+      "freqs_cm": [
+        1220.943,
+        1264.955,
+        1527.308,
+        1781.9,
+        2920.401,
+        2991.876
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.11991320385241175,
+        "n_vib_modes": 6,
+        "n_imag": 0,
+        "min_freq_cm": 1220.9431308135397,
+        "max_freq_cm": 2991.875800122793,
+        "ZPVE_kcal": 16.736543724062912,
+        "E_vib_thermal_kcal": 0.021464411471687077,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 19.127947934389656,
+        "S_trans_cal_molK": 36.13177662098138,
+        "S_rot_cal_molK": 16.015140469539485,
+        "S_vib_rrho_cal_molK": 0.083551354509657,
+        "S_vib_qrrho_cal_molK": 0.08357888907525549,
+        "S_tot_rrho_cal_molK": 52.23046844503052,
+        "TS_rrho_kcal": 15.572514166885846,
+        "G_corr_1atm_rrho_ha": 0.005665944363329708,
+        "G_corr_1atm_rrho_kcal": 3.555433767503811,
+        "G_corr_1atm_qrrho_ha": 0.005665931280769089,
+        "G_corr_1M_rrho_ha": 0.0086847488974325,
+        "G_corr_1M_qrrho_ha": 0.008684735814871882,
+        "G_corr_1M_rrho_kcal": 5.449762212997956,
+        "G_1atm_rrho_ha": -114.5551757895949,
+        "G_1M_rrho_ha": -114.55215698506079,
+        "G_1M_qrrho_ha": -114.55215699814335,
+        "G_corr_1atm_sigma1_ha": 0.005011485284394752,
+        "qrrho_minus_rrho_kcal": -8.209430733365634e-06,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 2.071511997506395e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          -0.000896,
+          0.001405,
+          -0.000854
+        ],
+        [
+          "O",
+          0.110951,
+          -0.148784,
+          1.190597
+        ],
+        [
+          "H",
+          -0.149208,
+          0.998514,
+          -0.449823
+        ],
+        [
+          "H",
+          0.039293,
+          -0.850839,
+          -0.701009
+        ]
+      ],
+      "wall_time_s": 172.39,
+      "hess_wall_time_s": 105.09
+    },
+    "HCOOH": {
+      "name": "HCOOH",
+      "formula": "HCOOH",
+      "group": "core_feedstock",
+      "role": "Formic acid (CO2 hydrogenation product & HCN hydrolysis drain)",
+      "n_atoms": 5,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 1,
+      "sigma_reason": "C_s planar asymmetric",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "trans/syn (O=C-O-H ~ 0 deg, global minimum)",
+        "dihedral_O_eq_C_O_H_deg": 0.04,
+        "is_trans_global_min": true
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.252,
+      "opt_pre_steps_svp": 22,
+      "opt_final_steps_tzvp": 10,
+      "retried_tight": false,
+      "max_force_eV_A": 0.002876079633979595,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -189.8591786429738,
+        "B3LYP_def2_TZVP_CPCM_leb17": -189.85888469961316,
+        "B3LYP_def2_TZVP_gas": -189.84842760755868,
+        "PBE0_def2_TZVP_PCM": -189.65059971351076,
+        "RHF_def2_TZVP_PCM": -188.86111047402233,
+        "MP2_def2_TZVP_PCM_PTE": -189.48007958601204,
+        "MP2_def2_TZVP_gas": -189.4698086648804,
+        "mp2_frozen_core_orbitals": 3
+      },
+      "dE_solv_B3LYP_kcal": -6.746376578979414,
+      "ief_minus_cpcm_leb17_kcal": -0.1845,
+      "dipole_PCM_D": 2.105305481955028,
+      "dipole_gas_D": 1.6504940906232681,
+      "freqs_cm": [
+        634.074,
+        676.219,
+        1068.609,
+        1149.453,
+        1312.07,
+        1413.519,
+        1822.496,
+        3055.259,
+        3685.239
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 1,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.13496424566752716,
+        "n_vib_modes": 9,
+        "n_imag": 0,
+        "min_freq_cm": 634.073626849563,
+        "max_freq_cm": 3685.238624768205,
+        "ZPVE_kcal": 21.1818744609716,
+        "E_vib_thermal_kcal": 0.20858399133661634,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 23.760398251163274,
+        "S_trans_cal_molK": 37.40496838362189,
+        "S_rot_cal_molK": 21.022643449483105,
+        "S_vib_rrho_cal_molK": 0.8978273589949743,
+        "S_vib_qrrho_cal_molK": 0.8985767445333436,
+        "S_tot_rrho_cal_molK": 59.32543919209997,
+        "TS_rrho_kcal": 17.687879695124604,
+        "G_corr_1atm_rrho_ha": 0.00967717430100193,
+        "G_corr_1atm_rrho_kcal": 6.072518556038669,
+        "G_corr_1atm_qrrho_ha": 0.009676818243751,
+        "G_corr_1M_rrho_ha": 0.012695978835104723,
+        "G_corr_1M_qrrho_ha": 0.012695622777853794,
+        "G_corr_1M_rrho_kcal": 7.966847001532814,
+        "G_1atm_rrho_ha": -189.8495014686728,
+        "G_1M_rrho_ha": -189.8464826641387,
+        "G_1M_qrrho_ha": -189.84648302019596,
+        "G_corr_1atm_sigma1_ha": 0.00967717430100193,
+        "qrrho_minus_rrho_kcal": -0.00022342929826682878,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -1.35100019815779e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          -0.014859,
+          0.051962,
+          -0.00603
+        ],
+        [
+          "O",
+          -0.037553,
+          1.256019,
+          0.006368
+        ],
+        [
+          "O",
+          1.09041,
+          -0.695504,
+          0.003776
+        ],
+        [
+          "H",
+          -0.904482,
+          -0.587878,
+          -0.026943
+        ],
+        [
+          "H",
+          1.873963,
+          -0.116056,
+          0.023054
+        ]
+      ],
+      "wall_time_s": 285.84,
+      "hess_wall_time_s": 24.65
+    },
+    "H2CO3": {
+      "name": "H2CO3",
+      "formula": "CH2O3",
+      "group": "hydration_or_tar_seed",
+      "role": "Carbonic acid (CO2 hydration trap; carbonate buffer precursor)",
+      "n_atoms": 6,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "C_2v two-fold rotation axis (syn-syn)",
+      "geom_basis": "def2-SVP",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "syn-syn (cis-cis) C_2v global minimum"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.3142,
+      "opt_pre_steps_svp": 23,
+      "opt_final_steps_tzvp": 0,
+      "retried_tight": false,
+      "max_force_eV_A": 0.003962827132416357,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -265.141599352989,
+        "B3LYP_def2_TZVP_CPCM_leb17": null,
+        "B3LYP_def2_TZVP_gas": -265.1265649010949,
+        "PBE0_def2_TZVP_PCM": -264.8609190727866,
+        "RHF_def2_TZVP_PCM": -263.78647366812817,
+        "MP2_def2_TZVP_PCM_PTE": -264.63460208220135,
+        "MP2_def2_TZVP_gas": -264.6196962144536,
+        "mp2_frozen_core_orbitals": 4
+      },
+      "dE_solv_B3LYP_kcal": -9.434261000864073,
+      "ief_minus_cpcm_leb17_kcal": null,
+      "dipole_PCM_D": 0.42642657583254934,
+      "dipole_gas_D": 0.3354323820742956,
+      "freqs_cm": [
+        498.045,
+        568.153,
+        578.571,
+        606.317,
+        798.007,
+        1009.196,
+        1142.176,
+        1270.761,
+        1470.298,
+        1831.672,
+        3759.932,
+        3765.091
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.48556010090600704,
+        "n_vib_modes": 12,
+        "n_imag": 0,
+        "min_freq_cm": 498.0451181279263,
+        "max_freq_cm": 3765.0912565081435,
+        "ZPVE_kcal": 24.729043796600536,
+        "E_vib_thermal_kcal": 0.5569677527926673,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 27.655951348248255,
+        "S_trans_cal_molK": 38.294265139670735,
+        "S_rot_cal_molK": 22.146824609026677,
+        "S_vib_rrho_cal_molK": 2.4963219908817558,
+        "S_vib_qrrho_cal_molK": 2.4991260535274495,
+        "S_tot_rrho_cal_molK": 62.93741173957916,
+        "TS_rrho_kcal": 18.764789310155525,
+        "G_corr_1atm_rrho_ha": 0.014168968606199348,
+        "G_corr_1atm_rrho_kcal": 8.891162038092729,
+        "G_corr_1atm_qrrho_ha": 0.014167636305553108,
+        "G_corr_1M_rrho_ha": 0.01718777314030214,
+        "G_corr_1M_qrrho_ha": 0.0171864408396559,
+        "G_corr_1M_rrho_kcal": 10.785490483586873,
+        "G_1atm_rrho_ha": -265.12743038438276,
+        "G_1M_rrho_ha": -265.12441157984864,
+        "G_1M_qrrho_ha": -265.1244129121493,
+        "G_corr_1atm_sigma1_ha": 0.013514509527264391,
+        "qrrho_minus_rrho_kcal": -0.0008360312778162583,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -3.3708659155940425e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          -0.006865,
+          0.078162,
+          0.00653
+        ],
+        [
+          "O",
+          -0.068664,
+          1.283836,
+          0.072445
+        ],
+        [
+          "O",
+          1.113888,
+          -0.643086,
+          0.033708
+        ],
+        [
+          "O",
+          -1.047702,
+          -0.746955,
+          -0.105292
+        ],
+        [
+          "H",
+          1.865893,
+          -0.031642,
+          0.11584
+        ],
+        [
+          "H",
+          -1.859329,
+          -0.211027,
+          -0.122823
+        ]
+      ],
+      "wall_time_s": 334.93,
+      "hess_wall_time_s": 76.13
+    },
+    "HCONH2": {
+      "name": "HCONH2",
+      "formula": "CH3NO",
+      "group": "hydration_or_tar_seed",
+      "role": "Formamide (HCN first hydration product & amide backbone seed)",
+      "n_atoms": 6,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 1,
+      "sigma_reason": "C_s asymmetric amide",
+      "geom_basis": "def2-SVP",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "C_s planar amide"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.31,
+      "opt_pre_steps_svp": 27,
+      "opt_final_steps_tzvp": 0,
+      "retried_tight": false,
+      "max_force_eV_A": 0.004304155470081185,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -169.9872235971846,
+        "B3LYP_def2_TZVP_CPCM_leb17": null,
+        "B3LYP_def2_TZVP_gas": -169.97139559571838,
+        "PBE0_def2_TZVP_PCM": -169.79234581534428,
+        "RHF_def2_TZVP_PCM": -169.02384127477558,
+        "MP2_def2_TZVP_PCM_PTE": -169.6156118099221,
+        "MP2_def2_TZVP_gas": -169.60041471561368,
+        "mp2_frozen_core_orbitals": 3
+      },
+      "dE_solv_B3LYP_kcal": -9.932220875536565,
+      "ief_minus_cpcm_leb17_kcal": null,
+      "dipole_PCM_D": 5.3372375574770885,
+      "dipole_gas_D": 4.1193500375205705,
+      "freqs_cm": [
+        326.167,
+        577.004,
+        666.319,
+        1061.93,
+        1066.325,
+        1290.681,
+        1422.004,
+        1568.708,
+        1789.619,
+        2955.433,
+        3550.834,
+        3686.121
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 1,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.1326399921764049,
+        "n_vib_modes": 12,
+        "n_imag": 0,
+        "min_freq_cm": 326.16652886147455,
+        "max_freq_cm": 3686.120597509538,
+        "ZPVE_kcal": 28.53588677411226,
+        "E_vib_thermal_kcal": 0.48283387750206047,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 31.388660450469377,
+        "S_trans_cal_molK": 37.34049880499092,
+        "S_rot_cal_molK": 21.20323900664184,
+        "S_vib_rrho_cal_molK": 2.319826741389427,
+        "S_vib_qrrho_cal_molK": 2.324281326629618,
+        "S_tot_rrho_cal_molK": 60.863564553022194,
+        "TS_rrho_kcal": 18.146471771483565,
+        "G_corr_1atm_rrho_ha": 0.02110277091633875,
+        "G_corr_1atm_rrho_kcal": 13.242188678985814,
+        "G_corr_1atm_qrrho_ha": 0.021100654399147763,
+        "G_corr_1M_rrho_ha": 0.024121575450441544,
+        "G_corr_1M_qrrho_ha": 0.024119458933250557,
+        "G_corr_1M_rrho_kcal": 15.136517124479958,
+        "G_1atm_rrho_ha": -169.96612082626825,
+        "G_1M_rrho_ha": -169.96310202173416,
+        "G_1M_qrrho_ha": -169.96310413825137,
+        "G_corr_1atm_sigma1_ha": 0.02110277091633875,
+        "qrrho_minus_rrho_kcal": -0.0013281345893630843,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 1.7189910904650165e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          0.033699,
+          0.060429,
+          0.048298
+        ],
+        [
+          "O",
+          0.047639,
+          1.283326,
+          0.055127
+        ],
+        [
+          "N",
+          1.115427,
+          -0.734567,
+          -0.050007
+        ],
+        [
+          "H",
+          -0.913699,
+          -0.524602,
+          0.126559
+        ],
+        [
+          "H",
+          1.023896,
+          -1.744554,
+          -0.050805
+        ],
+        [
+          "H",
+          2.044311,
+          -0.329239,
+          -0.128996
+        ]
+      ],
+      "wall_time_s": 217.7,
+      "hess_wall_time_s": 33.56
+    },
+    "CH2(OH)2": {
+      "name": "CH2(OH)2",
+      "formula": "CH4O2",
+      "group": "hydration_or_tar_seed",
+      "role": "Methanediol (formaldehyde gem-diol hydration trap in 55.5 M water)",
+      "n_atoms": 7,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 2,
+      "sigma_reason": "C_2 two-fold rotation axis (gauche-gauche)",
+      "geom_basis": "def2-SVP",
+      "hessian_level": "B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "gauche-gauche C_2 anomeric global minimum"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.3124,
+      "opt_pre_steps_svp": 27,
+      "opt_final_steps_tzvp": 0,
+      "retried_tight": false,
+      "max_force_eV_A": 0.004882882345019181,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -191.0490151570594,
+        "B3LYP_def2_TZVP_CPCM_leb17": null,
+        "B3LYP_def2_TZVP_gas": -191.03758171418895,
+        "PBE0_def2_TZVP_PCM": -190.83641731723196,
+        "RHF_def2_TZVP_PCM": -190.005685780921,
+        "MP2_def2_TZVP_PCM_PTE": -190.65259157182365,
+        "MP2_def2_TZVP_gas": -190.64068445274924,
+        "mp2_frozen_core_orbitals": 3
+      },
+      "dE_solv_B3LYP_kcal": -7.174593722360941,
+      "ief_minus_cpcm_leb17_kcal": null,
+      "dipole_PCM_D": 0.20637815204092877,
+      "dipole_gas_D": 0.17488426175858215,
+      "freqs_cm": [
+        336.614,
+        391.154,
+        560.817,
+        1015.272,
+        1052.677,
+        1076.797,
+        1206.778,
+        1369.02,
+        1390.117,
+        1444.465,
+        1497.602,
+        3006.057,
+        3059.556,
+        3766.499,
+        3768.052
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 2,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.2152788316739929,
+        "n_vib_modes": 15,
+        "n_imag": 0,
+        "min_freq_cm": 336.613930826406,
+        "max_freq_cm": 3768.0515277091426,
+        "ZPVE_kcal": 35.655631332903184,
+        "E_vib_thermal_kcal": 0.6356583186384273,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 38.66122945039667,
+        "S_trans_cal_molK": 37.53274733104929,
+        "S_rot_cal_molK": 20.57050017246269,
+        "S_vib_rrho_cal_molK": 3.0843607023560544,
+        "S_vib_qrrho_cal_molK": 3.0905092361944124,
+        "S_tot_rrho_cal_molK": 61.18760820586804,
+        "TS_rrho_kcal": 18.24308538657955,
+        "G_corr_1atm_rrho_ha": 0.032538383734050116,
+        "G_corr_1atm_rrho_kcal": 20.418144063817117,
+        "G_corr_1atm_qrrho_ha": 0.03253546236721873,
+        "G_corr_1M_rrho_ha": 0.035557188268152906,
+        "G_corr_1M_qrrho_ha": 0.03555426690132152,
+        "G_corr_1M_rrho_kcal": 22.312472509311263,
+        "G_1atm_rrho_ha": -191.01647677332534,
+        "G_1M_rrho_ha": -191.01345796879124,
+        "G_1M_qrrho_ha": -191.0134608901581,
+        "G_corr_1atm_sigma1_ha": 0.03188392465511515,
+        "qrrho_minus_rrho_kcal": -0.0018331853639097714,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": -7.880275662639761e-06,
+      "coords_relaxed_A": [
+        [
+          "C",
+          -0.032326,
+          0.007785,
+          0.034231
+        ],
+        [
+          "O",
+          0.006696,
+          1.161552,
+          0.828459
+        ],
+        [
+          "O",
+          0.051534,
+          -1.178417,
+          0.774927
+        ],
+        [
+          "H",
+          0.811067,
+          -0.028014,
+          -0.679776
+        ],
+        [
+          "H",
+          -0.978777,
+          0.071497,
+          -0.533815
+        ],
+        [
+          "H",
+          0.870503,
+          1.188446,
+          1.269316
+        ],
+        [
+          "H",
+          -0.731006,
+          -1.226104,
+          1.346238
+        ]
+      ],
+      "wall_time_s": 278.43,
+      "hess_wall_time_s": 49.55
+    },
+    "CH4": {
+      "name": "CH4",
+      "formula": "CH4",
+      "group": "hydration_or_tar_seed",
+      "role": "Methane (rock-bottom CO2 + 4 H2 dead-end thermodynamic sink)",
+      "n_atoms": 5,
+      "charge": 0,
+      "spin": 0,
+      "sigma_rot": 12,
+      "sigma_reason": "T_d tetrahedral symmetry number = 12",
+      "hessian_level": "B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "conformer_check": {
+        "note": "T_d tetrahedral"
+      },
+      "scramble_rms_A": 0.22,
+      "scramble_max_A": 0.2662,
+      "opt_pre_steps_svp": 13,
+      "opt_final_steps_tzvp": 3,
+      "retried_tight": false,
+      "max_force_eV_A": 0.0014186724775390935,
+      "connectivity_verified": true,
+      "energies_ha": {
+        "B3LYP_def2_TZVP_PCM": -40.53807663365121,
+        "B3LYP_def2_TZVP_CPCM_leb17": -40.53808059085687,
+        "B3LYP_def2_TZVP_gas": -40.5375249600087,
+        "PBE0_def2_TZVP_PCM": -40.474746875264366,
+        "RHF_def2_TZVP_PCM": -40.21352101034644,
+        "MP2_def2_TZVP_PCM_PTE": -40.400927037447374,
+        "MP2_def2_TZVP_gas": -40.40031982660329,
+        "mp2_frozen_core_orbitals": 1
+      },
+      "dE_solv_B3LYP_kcal": -0.34618043726283704,
+      "ief_minus_cpcm_leb17_kcal": 0.0025,
+      "dipole_PCM_D": 0.00011665665464927236,
+      "dipole_gas_D": 0.00010775439026444068,
+      "freqs_cm": [
+        1327.123,
+        1327.265,
+        1327.971,
+        1535.119,
+        1535.806,
+        3025.328,
+        3127.32,
+        3127.487,
+        3127.59
+      ],
+      "rrho_298K": {
+        "T_K": 298.15,
+        "P_Pa": 101325.0,
+        "sigma_rot": 12,
+        "is_linear": false,
+        "inertia_ratio_I0_over_I2": 0.9998746889763024,
+        "n_vib_modes": 9,
+        "n_imag": 0,
+        "min_freq_cm": 1327.1226004509183,
+        "max_freq_cm": 3127.589652527742,
+        "ZPVE_kcal": 27.82090750587908,
+        "E_vib_thermal_kcal": 0.024169261170422583,
+        "E_rot_kcal": 0.8887274245706458,
+        "H_trans_kcal": 1.4812123742844099,
+        "H_corr_kcal": 30.21501656590456,
+        "S_trans_cal_molK": 34.263335489692544,
+        "S_rot_cal_molK": 10.118710412234977,
+        "S_vib_rrho_cal_molK": 0.09332922844214085,
+        "S_vib_qrrho_cal_molK": 0.09335626480797465,
+        "S_tot_rrho_cal_molK": 44.47537513036966,
+        "TS_rrho_kcal": 13.260333095119714,
+        "G_corr_1atm_rrho_ha": 0.02701900795378261,
+        "G_corr_1atm_rrho_kcal": 16.954683470784843,
+        "G_corr_1atm_qrrho_ha": 0.02701899510793278,
+        "G_corr_1M_rrho_ha": 0.030037812487885403,
+        "G_corr_1M_qrrho_ha": 0.030037799642035574,
+        "G_corr_1M_rrho_kcal": 18.84901191627899,
+        "G_1atm_rrho_ha": -40.511057625697426,
+        "G_1M_rrho_ha": -40.508038821163325,
+        "G_1M_qrrho_ha": -40.50803883400918,
+        "G_corr_1atm_sigma1_ha": 0.024672796697544283,
+        "qrrho_minus_rrho_kcal": -8.060892470814039e-06,
+        "pyscf_sym_number_detected": 1
+      },
+      "rrho_sigma1_vs_pyscf_thermo_kcal": 7.791343757486864e-05,
+      "coords_relaxed_A": [
+        [
+          "C",
+          6.4e-05,
+          4e-06,
+          5.4e-05
+        ],
+        [
+          "H",
+          0.576595,
+          0.747931,
+          0.543901
+        ],
+        [
+          "H",
+          0.677618,
+          -0.646644,
+          -0.557062
+        ],
+        [
+          "H",
+          -0.678668,
+          0.497387,
+          -0.692385
+        ],
+        [
+          "H",
+          -0.575523,
+          -0.598728,
+          0.705611
+        ]
+      ],
+      "wall_time_s": 60.09,
+      "hess_wall_time_s": 28.37
+    }
+  },
+  "reactions": [
+    {
+      "id": "R01_co2_hydrogenation_hcooh",
+      "category": "carbon_fixation",
+      "equation": "CO2 + H2 -> HCOOH",
+      "reactants": {
+        "CO2": 1,
+        "H2": 1
+      },
+      "products": {
+        "HCOOH": 1
+      },
+      "atom_balance": {
+        "id": "R01_co2_hydrogenation_hcooh",
+        "atoms": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": -1,
+        "delta_n_water": 0,
+        "balanced": true
+      },
+      "notes": "Key alkaline-vent carbon fixation step; strongly boosted by pH 7 deprotonation to HCOO-.",
+      "dE_elec_B3LYP_PCM_kcal": -3.95,
+      "dE_elec_B3LYP_gas_kcal": 0.726,
+      "ddE_solv_PCM_kcal": -4.677,
+      "dG_1atm_kcal": 8.704,
+      "dG_1M_kcal": 6.81,
+      "dG_1M_eV": 0.2953,
+      "dG_1M_qrrho_kcal": 6.81,
+      "dG_01M_solutes_1M_h2o_kcal": 8.174,
+      "dG_1M_solutes_55p5M_h2o_kcal": 6.81,
+      "dG_01M_solutes_55p5M_h2o_kcal": 8.174,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.3545,
+      "log10_K_eq_1M": -4.99,
+      "K_eq_1M": 1.0198438996545366e-05,
+      "log10_K_eq_1M_55p5H2O": -4.99,
+      "log10_Q_ratio_01M_55p5H2O": -5.99,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 6.81,
+        "dG_1M_PBE0_kcal": 2.78,
+        "dG_1M_MP2_PCM_PTE_kcal": 9.122,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 9.164,
+        "spread_B3LYP_PBE0_MP2_kcal": 6.342,
+        "spread_B3LYP_PBE0_MP2_eV": 0.275,
+        "qrrho_minus_rrho_kcal": -0.0
+      }
+    },
+    {
+      "id": "R02_co_hydration_hcooh",
+      "category": "carbon_fixation",
+      "equation": "CO + H2O -> HCOOH",
+      "reactants": {
+        "CO": 1,
+        "H2O": 1
+      },
+      "products": {
+        "HCOOH": 1
+      },
+      "atom_balance": {
+        "id": "R02_co_hydration_hcooh",
+        "atoms": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": 0,
+        "delta_n_water": -1,
+        "balanced": true
+      },
+      "notes": "Direct CO carbonylation of water; boosted by 55.5 M H2O and pH 7 HCOO-.",
+      "dE_elec_B3LYP_PCM_kcal": -13.922,
+      "dE_elec_B3LYP_gas_kcal": -14.388,
+      "ddE_solv_PCM_kcal": 0.467,
+      "dG_1atm_kcal": -1.149,
+      "dG_1M_kcal": -3.043,
+      "dG_1M_eV": -0.132,
+      "dG_1M_qrrho_kcal": -3.043,
+      "dG_01M_solutes_1M_h2o_kcal": -3.043,
+      "dG_1M_solutes_55p5M_h2o_kcal": -5.423,
+      "dG_01M_solutes_55p5M_h2o_kcal": -5.423,
+      "dG_01M_solutes_55p5M_h2o_eV": -0.2351,
+      "log10_K_eq_1M": 2.23,
+      "K_eq_1M": 170.0131747948831,
+      "log10_K_eq_1M_55p5H2O": 3.97,
+      "log10_Q_ratio_01M_55p5H2O": 3.97,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": -3.043,
+        "dG_1M_PBE0_kcal": -8.482,
+        "dG_1M_MP2_PCM_PTE_kcal": 0.153,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": -0.141,
+        "spread_B3LYP_PBE0_MP2_kcal": 8.635,
+        "spread_B3LYP_PBE0_MP2_eV": 0.3744,
+        "qrrho_minus_rrho_kcal": -0.0
+      }
+    },
+    {
+      "id": "R03_water_gas_shift",
+      "category": "redox_equilibrium",
+      "equation": "CO2 + H2 -> CO + H2O",
+      "reactants": {
+        "CO2": 1,
+        "H2": 1
+      },
+      "products": {
+        "CO": 1,
+        "H2O": 1
+      },
+      "atom_balance": {
+        "id": "R03_water_gas_shift",
+        "atoms": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": 0,
+        "delta_n_nonwater": -1,
+        "delta_n_water": 1,
+        "balanced": true
+      },
+      "notes": "Equilibrates CO2+H2 vs high-energy CO gas; shifted toward CO+H2O or reverse by 55.5 M H2O.",
+      "dE_elec_B3LYP_PCM_kcal": 9.971,
+      "dE_elec_B3LYP_gas_kcal": 15.115,
+      "ddE_solv_PCM_kcal": -5.143,
+      "dG_1atm_kcal": 9.853,
+      "dG_1M_kcal": 9.853,
+      "dG_1M_eV": 0.4272,
+      "dG_1M_qrrho_kcal": 9.853,
+      "dG_01M_solutes_1M_h2o_kcal": 11.217,
+      "dG_1M_solutes_55p5M_h2o_kcal": 12.232,
+      "dG_01M_solutes_55p5M_h2o_kcal": 13.596,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.5896,
+      "log10_K_eq_1M": -7.22,
+      "K_eq_1M": 5.998616877103515e-08,
+      "log10_K_eq_1M_55p5H2O": -8.97,
+      "log10_Q_ratio_01M_55p5H2O": -9.97,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 9.853,
+        "dG_1M_PBE0_kcal": 11.262,
+        "dG_1M_MP2_PCM_PTE_kcal": 8.969,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 9.306,
+        "spread_B3LYP_PBE0_MP2_kcal": 2.293,
+        "spread_B3LYP_PBE0_MP2_eV": 0.0994,
+        "qrrho_minus_rrho_kcal": 0.0
+      }
+    },
+    {
+      "id": "R04_co_hydrogenation_ch2o",
+      "category": "carbon_fixation",
+      "equation": "CO + H2 -> CH2O",
+      "reactants": {
+        "CO": 1,
+        "H2": 1
+      },
+      "products": {
+        "CH2O": 1
+      },
+      "atom_balance": {
+        "id": "R04_co_hydrogenation_ch2o",
+        "atoms": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": -1,
+        "delta_n_water": 0,
+        "balanced": true
+      },
+      "notes": "Gateway to formaldehyde, sugars, and tar; competing over-reduction gives CH3OH.",
+      "dE_elec_B3LYP_PCM_kcal": -10.998,
+      "dE_elec_B3LYP_gas_kcal": -7.527,
+      "ddE_solv_PCM_kcal": -3.471,
+      "dG_1atm_kcal": 2.264,
+      "dG_1M_kcal": 0.369,
+      "dG_1M_eV": 0.016,
+      "dG_1M_qrrho_kcal": 0.369,
+      "dG_01M_solutes_1M_h2o_kcal": 1.734,
+      "dG_1M_solutes_55p5M_h2o_kcal": 0.369,
+      "dG_01M_solutes_55p5M_h2o_kcal": 1.734,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.0752,
+      "log10_K_eq_1M": -0.27,
+      "K_eq_1M": 0.5360782048434475,
+      "log10_K_eq_1M_55p5H2O": -0.27,
+      "log10_Q_ratio_01M_55p5H2O": -1.27,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 0.369,
+        "dG_1M_PBE0_kcal": -4.205,
+        "dG_1M_MP2_PCM_PTE_kcal": 4.193,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 4.026,
+        "spread_B3LYP_PBE0_MP2_kcal": 8.398,
+        "spread_B3LYP_PBE0_MP2_eV": 0.3642,
+        "qrrho_minus_rrho_kcal": -0.0
+      }
+    },
+    {
+      "id": "R06_co2_methanogenesis_ch4",
+      "category": "dead_end_sink",
+      "equation": "CO2 + 4 H2 -> CH4 + 2 H2O",
+      "reactants": {
+        "CO2": 1,
+        "H2": 4
+      },
+      "products": {
+        "CH4": 1,
+        "H2O": 2
+      },
+      "atom_balance": {
+        "id": "R06_co2_methanogenesis_ch4",
+        "atoms": {
+          "C": 1,
+          "H": 8,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": -2,
+        "delta_n_nonwater": -4,
+        "delta_n_water": 2,
+        "balanced": true
+      },
+      "notes": "Rock-bottom thermodynamic dead-end sink (methanogenesis); life harvests this drop by stalling it kinetically!",
+      "dE_elec_B3LYP_PCM_kcal": -58.1,
+      "dE_elec_B3LYP_gas_kcal": -47.025,
+      "ddE_solv_PCM_kcal": -11.074,
+      "dG_1atm_kcal": -27.645,
+      "dG_1M_kcal": -31.434,
+      "dG_1M_eV": -1.3631,
+      "dG_1M_qrrho_kcal": -31.434,
+      "dG_01M_solutes_1M_h2o_kcal": -25.977,
+      "dG_1M_solutes_55p5M_h2o_kcal": -26.675,
+      "dG_01M_solutes_55p5M_h2o_kcal": -21.218,
+      "dG_01M_solutes_55p5M_h2o_eV": -0.9201,
+      "log10_K_eq_1M": 23.04,
+      "K_eq_1M": 1.0996910690501318e+23,
+      "log10_K_eq_1M_55p5H2O": 19.55,
+      "log10_Q_ratio_01M_55p5H2O": 15.55,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": -31.434,
+        "dG_1M_PBE0_kcal": -40.613,
+        "dG_1M_MP2_PCM_PTE_kcal": -29.742,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": -28.893,
+        "spread_B3LYP_PBE0_MP2_kcal": 10.871,
+        "spread_B3LYP_PBE0_MP2_eV": 0.4714,
+        "qrrho_minus_rrho_kcal": 0.0
+      }
+    },
+    {
+      "id": "R07_co2_hydration_h2co3",
+      "category": "hydration_trap",
+      "equation": "CO2 + H2O -> H2CO3",
+      "reactants": {
+        "CO2": 1,
+        "H2O": 1
+      },
+      "products": {
+        "H2CO3": 1
+      },
+      "atom_balance": {
+        "id": "R07_co2_hydration_h2co3",
+        "atoms": {
+          "C": 1,
+          "H": 2,
+          "O": 3
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": 0,
+        "delta_n_water": -1,
+        "balanced": true
+      },
+      "notes": "CO2 hydration trap; slow uncatalyzed in water (biology invented carbonic anhydrase to accelerate it).",
+      "dE_elec_B3LYP_PCM_kcal": 3.114,
+      "dE_elec_B3LYP_gas_kcal": 3.981,
+      "ddE_solv_PCM_kcal": -0.868,
+      "dG_1atm_kcal": 15.581,
+      "dG_1M_kcal": 13.686,
+      "dG_1M_eV": 0.5935,
+      "dG_1M_qrrho_kcal": 13.686,
+      "dG_01M_solutes_1M_h2o_kcal": 13.686,
+      "dG_1M_solutes_55p5M_h2o_kcal": 11.307,
+      "dG_01M_solutes_55p5M_h2o_kcal": 11.307,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.4903,
+      "log10_K_eq_1M": -10.03,
+      "K_eq_1M": 9.285550110802362e-11,
+      "log10_K_eq_1M_55p5H2O": -8.29,
+      "log10_Q_ratio_01M_55p5H2O": -8.29,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 13.686,
+        "dG_1M_PBE0_kcal": 8.317,
+        "dG_1M_MP2_PCM_PTE_kcal": 14.574,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 14.599,
+        "spread_B3LYP_PBE0_MP2_kcal": 6.257,
+        "spread_B3LYP_PBE0_MP2_eV": 0.2713,
+        "qrrho_minus_rrho_kcal": -0.001
+      }
+    },
+    {
+      "id": "R08_hcn_hydration_formamide",
+      "category": "hydration_trap",
+      "equation": "HCN + H2O -> HCONH2",
+      "reactants": {
+        "HCN": 1,
+        "H2O": 1
+      },
+      "products": {
+        "HCONH2": 1
+      },
+      "atom_balance": {
+        "id": "R08_hcn_hydration_formamide",
+        "atoms": {
+          "C": 1,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": 0,
+        "delta_n_water": -1,
+        "balanced": true
+      },
+      "notes": "First HCN hydration step; creates polar amide HCONH2 (protects or drains HCN depending on next hill).",
+      "dE_elec_B3LYP_PCM_kcal": -25.07,
+      "dE_elec_B3LYP_gas_kcal": -27.737,
+      "ddE_solv_PCM_kcal": 2.668,
+      "dG_1atm_kcal": -12.083,
+      "dG_1M_kcal": -13.977,
+      "dG_1M_eV": -0.6061,
+      "dG_1M_qrrho_kcal": -13.978,
+      "dG_01M_solutes_1M_h2o_kcal": -13.977,
+      "dG_1M_solutes_55p5M_h2o_kcal": -16.357,
+      "dG_01M_solutes_55p5M_h2o_kcal": -16.357,
+      "dG_01M_solutes_55p5M_h2o_eV": -0.7093,
+      "log10_K_eq_1M": 10.25,
+      "K_eq_1M": 17591821682.971645,
+      "log10_K_eq_1M_55p5H2O": 11.99,
+      "log10_Q_ratio_01M_55p5H2O": 11.99,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": -13.977,
+        "dG_1M_PBE0_kcal": -19.979,
+        "dG_1M_MP2_PCM_PTE_kcal": -7.629,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": -8.063,
+        "spread_B3LYP_PBE0_MP2_kcal": 12.35,
+        "spread_B3LYP_PBE0_MP2_eV": 0.5356,
+        "qrrho_minus_rrho_kcal": -0.001
+      }
+    },
+    {
+      "id": "R09_hcn_hydrolysis_drain",
+      "category": "hydrolysis_drain",
+      "equation": "HCN + 2 H2O -> HCOOH + NH3",
+      "reactants": {
+        "HCN": 1,
+        "H2O": 2
+      },
+      "products": {
+        "HCOOH": 1,
+        "NH3": 1
+      },
+      "atom_balance": {
+        "id": "R09_hcn_hydrolysis_drain",
+        "atoms": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": 1,
+        "delta_n_water": -2,
+        "balanced": true
+      },
+      "notes": "Complete HCN hydrolysis drain in 55.5 M water back into formate + ammonia.",
+      "dE_elec_B3LYP_PCM_kcal": -20.101,
+      "dE_elec_B3LYP_gas_kcal": -27.54,
+      "ddE_solv_PCM_kcal": 7.439,
+      "dG_1atm_kcal": -6.352,
+      "dG_1M_kcal": -8.246,
+      "dG_1M_eV": -0.3576,
+      "dG_1M_qrrho_kcal": -8.246,
+      "dG_01M_solutes_1M_h2o_kcal": -9.61,
+      "dG_1M_solutes_55p5M_h2o_kcal": -13.005,
+      "dG_01M_solutes_55p5M_h2o_kcal": -14.37,
+      "dG_01M_solutes_55p5M_h2o_eV": -0.6231,
+      "log10_K_eq_1M": 6.04,
+      "K_eq_1M": 1107613.2012782672,
+      "log10_K_eq_1M_55p5H2O": 9.53,
+      "log10_Q_ratio_01M_55p5H2O": 10.53,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": -8.246,
+        "dG_1M_PBE0_kcal": -13.923,
+        "dG_1M_MP2_PCM_PTE_kcal": -2.183,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": -2.554,
+        "spread_B3LYP_PBE0_MP2_kcal": 11.74,
+        "spread_B3LYP_PBE0_MP2_eV": 0.5091,
+        "qrrho_minus_rrho_kcal": -0.0
+      }
+    },
+    {
+      "id": "R10_ch2o_hydration_methanediol",
+      "category": "hydration_trap",
+      "equation": "CH2O + H2O -> CH2(OH)2",
+      "reactants": {
+        "CH2O": 1,
+        "H2O": 1
+      },
+      "products": {
+        "CH2(OH)2": 1
+      },
+      "atom_balance": {
+        "id": "R10_ch2o_hydration_methanediol",
+        "atoms": {
+          "C": 1,
+          "H": 4,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": 0,
+        "delta_n_water": -1,
+        "balanced": true
+      },
+      "notes": "Gem-diol hydration trap that masks free CH2O carbonyl in 55.5 M water.",
+      "dE_elec_B3LYP_PCM_kcal": -9.121,
+      "dE_elec_B3LYP_gas_kcal": -12.826,
+      "ddE_solv_PCM_kcal": 3.705,
+      "dG_1atm_kcal": 5.643,
+      "dG_1M_kcal": 3.748,
+      "dG_1M_eV": 0.1625,
+      "dG_1M_qrrho_kcal": 3.747,
+      "dG_01M_solutes_1M_h2o_kcal": 3.748,
+      "dG_1M_solutes_55p5M_h2o_kcal": 1.369,
+      "dG_01M_solutes_55p5M_h2o_kcal": 1.369,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.0594,
+      "log10_K_eq_1M": -2.75,
+      "K_eq_1M": 0.0017880395724899501,
+      "log10_K_eq_1M_55p5H2O": -1.0,
+      "log10_Q_ratio_01M_55p5H2O": -1.0,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 3.748,
+        "dG_1M_PBE0_kcal": -1.767,
+        "dG_1M_MP2_PCM_PTE_kcal": 1.833,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 2.299,
+        "spread_B3LYP_PBE0_MP2_kcal": 5.516,
+        "spread_B3LYP_PBE0_MP2_eV": 0.2392,
+        "qrrho_minus_rrho_kcal": -0.002
+      }
+    },
+    {
+      "id": "R16_formamide_hydrolysis_drain",
+      "category": "hydrolysis_drain",
+      "equation": "HCONH2 + H2O -> HCOOH + NH3",
+      "reactants": {
+        "HCONH2": 1,
+        "H2O": 1
+      },
+      "products": {
+        "HCOOH": 1,
+        "NH3": 1
+      },
+      "atom_balance": {
+        "id": "R16_formamide_hydrolysis_drain",
+        "atoms": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": 0,
+        "delta_n_nonwater": 1,
+        "delta_n_water": -1,
+        "balanced": true
+      },
+      "notes": "Second half of HCN hydrolysis drain: tests kinetic survival of the amide bond in 55.5 M water.",
+      "dE_elec_B3LYP_PCM_kcal": 4.969,
+      "dE_elec_B3LYP_gas_kcal": 0.197,
+      "ddE_solv_PCM_kcal": 4.771,
+      "dG_1atm_kcal": 5.731,
+      "dG_1M_kcal": 5.731,
+      "dG_1M_eV": 0.2485,
+      "dG_1M_qrrho_kcal": 5.732,
+      "dG_01M_solutes_1M_h2o_kcal": 4.367,
+      "dG_1M_solutes_55p5M_h2o_kcal": 3.351,
+      "dG_01M_solutes_55p5M_h2o_kcal": 1.987,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.0862,
+      "log10_K_eq_1M": -4.2,
+      "K_eq_1M": 6.296182517302363e-05,
+      "log10_K_eq_1M_55p5H2O": -2.46,
+      "log10_Q_ratio_01M_55p5H2O": -1.46,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 5.731,
+        "dG_1M_PBE0_kcal": 6.056,
+        "dG_1M_MP2_PCM_PTE_kcal": 5.446,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 5.509,
+        "spread_B3LYP_PBE0_MP2_kcal": 0.61,
+        "spread_B3LYP_PBE0_MP2_eV": 0.0265,
+        "qrrho_minus_rrho_kcal": 0.001
+      }
+    },
+    {
+      "id": "R18_hcooh_reduction_ch2o",
+      "category": "carbon_fixation",
+      "equation": "HCOOH + H2 -> CH2O + H2O",
+      "reactants": {
+        "HCOOH": 1,
+        "H2": 1
+      },
+      "products": {
+        "CH2O": 1,
+        "H2O": 1
+      },
+      "atom_balance": {
+        "id": "R18_hcooh_reduction_ch2o",
+        "atoms": {
+          "C": 1,
+          "H": 4,
+          "O": 2
+        },
+        "net_charge": 0,
+        "delta_n_total": 0,
+        "delta_n_nonwater": -1,
+        "delta_n_water": 1,
+        "balanced": true
+      },
+      "notes": "Connects formate pool to reactive aldehyde/sugar pool.",
+      "dE_elec_B3LYP_PCM_kcal": 2.924,
+      "dE_elec_B3LYP_gas_kcal": 6.861,
+      "ddE_solv_PCM_kcal": -3.938,
+      "dG_1atm_kcal": 3.412,
+      "dG_1M_kcal": 3.412,
+      "dG_1M_eV": 0.148,
+      "dG_1M_qrrho_kcal": 3.413,
+      "dG_01M_solutes_1M_h2o_kcal": 4.777,
+      "dG_1M_solutes_55p5M_h2o_kcal": 5.792,
+      "dG_01M_solutes_55p5M_h2o_kcal": 7.156,
+      "dG_01M_solutes_55p5M_h2o_eV": 0.3103,
+      "log10_K_eq_1M": -2.5,
+      "K_eq_1M": 0.003153156839033486,
+      "log10_K_eq_1M_55p5H2O": -4.25,
+      "log10_Q_ratio_01M_55p5H2O": -5.25,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": 3.412,
+        "dG_1M_PBE0_kcal": 4.277,
+        "dG_1M_MP2_PCM_PTE_kcal": 4.04,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": 4.168,
+        "spread_B3LYP_PBE0_MP2_kcal": 0.865,
+        "spread_B3LYP_PBE0_MP2_eV": 0.0375,
+        "qrrho_minus_rrho_kcal": 0.0
+      }
+    },
+    {
+      "id": "R20_co_nh3_formamide",
+      "category": "coupling_seed",
+      "equation": "CO + NH3 -> HCONH2",
+      "reactants": {
+        "CO": 1,
+        "NH3": 1
+      },
+      "products": {
+        "HCONH2": 1
+      },
+      "atom_balance": {
+        "id": "R20_co_nh3_formamide",
+        "atoms": {
+          "C": 1,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "net_charge": 0,
+        "delta_n_total": -1,
+        "delta_n_nonwater": -1,
+        "delta_n_water": 0,
+        "balanced": true
+      },
+      "notes": "Direct carbonylation of ammonia to formamide (competing with CO + H2O -> HCOOH).",
+      "dE_elec_B3LYP_PCM_kcal": -18.89,
+      "dE_elec_B3LYP_gas_kcal": -14.586,
+      "ddE_solv_PCM_kcal": -4.305,
+      "dG_1atm_kcal": -6.88,
+      "dG_1M_kcal": -8.774,
+      "dG_1M_eV": -0.3805,
+      "dG_1M_qrrho_kcal": -8.775,
+      "dG_01M_solutes_1M_h2o_kcal": -7.41,
+      "dG_1M_solutes_55p5M_h2o_kcal": -8.774,
+      "dG_01M_solutes_55p5M_h2o_kcal": -7.41,
+      "dG_01M_solutes_55p5M_h2o_eV": -0.3213,
+      "log10_K_eq_1M": 6.43,
+      "K_eq_1M": 2700258.04264768,
+      "log10_K_eq_1M_55p5H2O": 6.43,
+      "log10_Q_ratio_01M_55p5H2O": 5.43,
+      "sensitivity": {
+        "dG_1M_B3LYP_kcal": -8.774,
+        "dG_1M_PBE0_kcal": -14.539,
+        "dG_1M_MP2_PCM_PTE_kcal": -5.294,
+        "dG_1M_MP2_gas_plus_B3LYPsolv_kcal": -5.65,
+        "spread_B3LYP_PBE0_MP2_kcal": 9.245,
+        "spread_B3LYP_PBE0_MP2_eV": 0.4009,
+        "qrrho_minus_rrho_kcal": -0.001
+      }
+    }
+  ],
+  "top4_rung3_priority_reactions": [
+    {
+      "rank": 1,
+      "id": "R09_hcn_hydrolysis_drain",
+      "equation": "HCN + 2 H2O -> HCOOH + NH3",
+      "dG_1M_kcal": -8.246,
+      "dG_1M_eV": -0.3576,
+      "dG_01M_solutes_55p5M_h2o_kcal": -14.37,
+      "dG_1M_MP2_PCM_PTE_kcal": -2.183,
+      "why_rung3_needs_hill": "Major hydrolysis drain in 55.5 M water (compare step 1 R08 HCN+H2O->HCONH2 vs R11/R14) \u2014 decides HCN lifetime at 298 K!"
+    },
+    {
+      "rank": 2,
+      "id": "R01_co2_hydrogenation_hcooh",
+      "equation": "CO2 + H2 -> HCOOH",
+      "dG_1M_kcal": 6.81,
+      "dG_1M_eV": 0.2953,
+      "dG_01M_solutes_55p5M_h2o_kcal": 8.174,
+      "dG_1M_MP2_PCM_PTE_kcal": 9.122,
+      "why_rung3_needs_hill": "Core alkaline-vent carbon fixation entry (compare uncatalyzed H-H cleavage hill vs Rung 1 Fe2+/Ni2+/Mg2+ metal helpers); also benchmark against methanogenesis sink R06."
+    },
+    {
+      "rank": 3,
+      "id": "R10_ch2o_hydration_methanediol",
+      "equation": "CH2O + H2O -> CH2(OH)2",
+      "dG_1M_kcal": 3.748,
+      "dG_1M_eV": 0.1625,
+      "dG_01M_solutes_55p5M_h2o_kcal": 1.369,
+      "dG_1M_MP2_PCM_PTE_kcal": 1.833,
+      "why_rung3_needs_hill": "Gem-diol hydration trap competing directly with Strecker C-C (R11) and formose C-C (R12) in 55.5 M water."
+    },
+    {
+      "rank": 4,
+      "id": "R07_co2_hydration_h2co3",
+      "equation": "CO2 + H2O -> H2CO3",
+      "dG_1M_kcal": 13.686,
+      "dG_1M_eV": 0.5935,
+      "dG_01M_solutes_55p5M_h2o_kcal": 11.307,
+      "dG_1M_MP2_PCM_PTE_kcal": 14.574,
+      "why_rung3_needs_hill": "CO2 hydration bottleneck in neutral water (requires explicit H2O proton shuttle / metal helper)."
+    }
+  ],
+  "declared_assumptions": [
+    "PySCF 2.15.1, symmetry=False, closed-shell neutral singlets (charge=0, spin=0).",
+    "Geometry bases explicitly tracked: 10 molecules (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH, CH4) relaxed at B3LYP/def2-TZVP C-PCM (eps=78.4); 3 tar-seed/hydration molecules (H2CO3, HCONH2, CH2(OH)2) relaxed at B3LYP/def2-SVP C-PCM (N_imag==0) with TZVP single points directly on the verified SVP C-PCM minimum (standard TZVP//SVP composite). Production electronic energies use B3LYP/def2-TZVP IEF-PCM (eps=78.4, lebedev_order=29, grids.level=4, conv_tol=1e-10).",
+    "Two-tier analytical aqueous C-PCM Hessians (verifying N_imag == 0 at the matching stationary point): n_heavy <= 1 plus CH2O use B3LYP/def2-TZVP (leb=11 or 17 for S); remaining molecules use B3LYP/def2-SVP (leb=11 or 17 for S). CH2O SVP-vs-TZVP G_corr(1M) audit diff = -0.0276 kcal/mol.",
+    "C-PCM (opt cavity) vs IEF-PCM (leb=29, grid=4) max |E_diff| across the 10 TZVP-optimized molecules = 0.1845 kcal/mol.",
+    "No empirical dispersion correction (DFT-D3BJ package not installed); London dispersion & XC sensitivity quantified directly via PBE0/def2-TZVP and frozen-core MP2/def2-TZVP single points.",
+    "MP2/def2-TZVP (PCM-PTE) evaluates MP2 correlation on IEF-PCM-polarized RHF orbitals without MP2 solvent-response density; gas-phase MP2 + B3LYP ddE_solv is reported alongside for cross-check.",
+    "Continuum IEF-PCM captures electrostatic solvation only (no explicit H-bond shell, cavitation, or dispersion); explicit +1/+2 H2O microsolvation belongs to [SME-2].",
+    "RRHO thermochemistry at T=298.15 K, P=1 atm (101325 Pa), V_m=24.4654 L/mol; explicit symmetry numbers sigma declared per molecule; Grimme qRRHO (omega_0=100 cm^-1) sensitivity reported alongside.",
+    "Standard states explicitly separated: 1 atm ideal-gas -> 1 M aqueous adds +1.894 kcal/mol (+0.0821 eV) per species; 1 M -> 0.1 M feedstock adds -1.364 kcal/mol; 1 M -> 55.5 M liquid H2O adds +2.380 kcal/mol.",
+    "pH 7.0 protonation/deprotonation is NOT empirically hard-coded (zero lookup tables): reported dG values are strictly neutral closed-shell species. At pH 7, ionizable species (HCOOH -> HCOO-, H2CO3 -> HCO3-, NH3 -> NH4+, H2S <-> HS-, NH2COOH <-> carbamate) require dedicated charged-species PySCF pKa calculations in a follow-up sprint.",
+    "Internal methyl rotor (if CH3OH included) is treated in the rigid-rotor harmonic-oscillator approximation (sigma=1); hindered-rotor entropy uncertainty (~0.2-0.5 kcal/mol) noted explicitly.",
+    "CH2O, HCN, CO, and H2S reactivity in real vents depends strongly on kinetic barriers and metal catalysts (Fe2+, Ni2+, Mg2+, FeS) \u2014 thermodynamic downhill dG does NOT imply fast spontaneous reaction.",
+    "Marathon wrap-up cap (~70/75 min): 6 optional secondary molecules deferred cleanly to Sprint 2: ['HOCH2CN', 'HOCH2CHO', 'CH3OH', 'COS', 'HCSNH2', 'NH2COOH'] (leaving 10 secondary reactions deferred: ['R05_co_overreduction_ch3oh', 'R11_hcn_ch2o_glycolonitrile', 'R12_ch2o_formose_glycolaldehyde', 'R13_co_h2s_cos', 'R14_hcn_h2s_thioformamide', 'R15_co2_nh3_carbamic_acid', 'R17_co2_hydrogenation_ch3oh', 'R19_ch2o_overreduction_ch3oh', 'R21_cos_hydrolysis_drain', 'R22_thioformamide_hydrolysis']). All 9 core feedstock molecules and all core hydration/hydrolysis/methanogenesis reactions are verified."
+  ],
+  "total_wall_time_s": 1659.37
+}

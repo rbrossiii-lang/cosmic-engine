@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0",
+  "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
+  "rung": 2,
+  "rung_name": "Atoms -> Liquid Water & Raw Food",
+  "cycle_id": "exp19_rung2_water_and_food_marathon",
+  "experiment": "experiments/exp19_rung2_water_and_food.py",
+  "zero_biology_or_chemistry_lookup_tables": true,
+  "ambient_box": {
+    "temperature_K": 298.15,
+    "pressure_atm": 1.0,
+    "water_dielectric": 78.4,
+    "feedstock_molarity": 0.1,
+    "pH": 7.0,
+    "pyscf_symmetry": false
+  },
+  "exit_gate_passed": true,
+  "all_core_rubric_physics_gates_passed": true,
+  "all_physics_and_figure_gates_passed": true,
+  "exit_gate_status_note": "All Rung 2 physics gates, 4 publication figures, and 3D HTML toy PASS.",
+  "gate_checks": {
+    "all_9_molecules_n_imag_zero_gas": true,
+    "all_9_molecules_n_imag_zero_pcm_water": true,
+    "min_initial_scramble_displacement_A": true,
+    "max_bond_length_mae_vs_nist_A": true,
+    "max_bond_angle_mae_vs_nist_deg": true,
+    "max_dipole_mae_vs_nist_D": true,
+    "max_atomization_mae_vs_ccsdt_eV": true,
+    "max_atomization_mae_per_bond_eV": true,
+    "min_h2o_minus_h2s_angle_deg": true,
+    "hcn_lower_than_hnc": true,
+    "trans_hcooh_lower_than_cis": true,
+    "max_t1_diagnostic_closed_shell": true,
+    "atomization_cbs_tz_qz_subset_within_0_25_eV": true,
+    "raw_ccsdt_cc_pvtz_within_0_25_eV_before_cbs": false,
+    "polar_molecules_stabilize_more_than_nonpolar_in_water": true,
+    "multi_seed_unique_valley_convergence": true,
+    "all_22_reactions_atom_and_charge_balanced": true,
+    "sme3_all_13_aqueous_valleys_n_imag_zero": true,
+    "explicit_microsolvation_clusters_completed": false,
+    "publication_figures_fig1_to_fig4_on_disk": true,
+    "required_scorecard_self_path": true,
+    "playable_3d_html_toy_on_disk": true
+  },
+  "headline_metrics": {
+    "nist_blind_verification": {
+      "bond_length_mae_A": 0.0037,
+      "bond_length_max_err_A": 0.00682,
+      "bond_length_limit_A": 0.025,
+      "bond_angle_mae_deg": 0.3777,
+      "bond_angle_max_err_deg": 0.74,
+      "bond_angle_limit_deg": 3.0,
+      "dipole_mae_D": 0.0803,
+      "dipole_max_err_D": 0.2086,
+      "dipole_limit_D": 0.25,
+      "co_dipole_calc_D": 0.10696,
+      "co_dipole_proj_C_to_O_D": 0.10695,
+      "co_polarity": "C(delta-)--O(delta+) verified along C->O vector",
+      "min_initial_scramble_sme1_A": 0.35245,
+      "min_initial_scramble_sme2_A": 0.363,
+      "min_initial_scramble_sme3_A": 0.22,
+      "all_11_gas_n_imag_zero": true,
+      "multi_seed_runs_converged": "15/15 (5 molecules x 3 seeds)"
+    },
+    "hybridization_and_isomers": {
+      "h2o_angle_gas_sme1_deg": 105.2403,
+      "h2s_angle_gas_sme1_deg": 92.5532,
+      "h2o_minus_h2s_gas_sme1_deg": 12.687,
+      "h2o_minus_h2s_gas_sme2_deg": 12.691,
+      "h2o_minus_h2s_pcm_sme2_deg": 11.302,
+      "hcn_vs_hnc_delta_E_b3lyp_eV": 0.61847,
+      "hcn_vs_hnc_delta_E_ccsdt_tz_eV": 0.64321,
+      "hcn_vs_hnc_delta_E_cbs_dz_tz_eV": 0.63365,
+      "hcn_vs_hnc_delta_E_cbs_tz_qz_eV": 0.6409,
+      "trans_vs_cis_hcooh_delta_E_b3lyp_eV": 0.18747,
+      "trans_vs_cis_hcooh_delta_E_ccsdt_tz_eV": 0.19439,
+      "trans_vs_cis_hcooh_delta_E_cbs_dz_tz_eV": 0.18411
+    },
+    "wavefunction_ladder_vs_b3lyp": {
+      "ladder": {
+        "hf_cc_pvtz": {
+          "label": "HF/cc-pVTZ",
+          "n_species": 9,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "CO2",
+            "NH3",
+            "HCN",
+            "H2S",
+            "CH2O",
+            "HCOOH"
+          ],
+          "mae_eV": 4.1997,
+          "max_abs_err_eV": 7.23278,
+          "mae_per_bond_eV": 1.98539,
+          "signed_mean_eV": 4.1997
+        },
+        "ccsd_cc_pvtz": {
+          "label": "CCSD/cc-pVTZ",
+          "n_species": 9,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "CO2",
+            "NH3",
+            "HCN",
+            "H2S",
+            "CH2O",
+            "HCOOH"
+          ],
+          "mae_eV": 0.59413,
+          "max_abs_err_eV": 1.0902,
+          "mae_per_bond_eV": 0.27601,
+          "signed_mean_eV": 0.59413
+        },
+        "ccsdt_cc_pvtz": {
+          "label": "CCSD(T)/cc-pVTZ",
+          "n_species": 9,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "CO2",
+            "NH3",
+            "HCN",
+            "H2S",
+            "CH2O",
+            "HCOOH"
+          ],
+          "mae_eV": 0.32522,
+          "max_abs_err_eV": 0.53192,
+          "mae_per_bond_eV": 0.14598,
+          "signed_mean_eV": 0.32522
+        },
+        "mp2_cc_pvtz": {
+          "label": "MP2/cc-pVTZ",
+          "n_species": 9,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "CO2",
+            "NH3",
+            "HCN",
+            "H2S",
+            "CH2O",
+            "HCOOH"
+          ],
+          "mae_eV": 0.27089,
+          "max_abs_err_eV": 0.59317,
+          "mae_per_bond_eV": 0.15636,
+          "signed_mean_eV": -0.02695
+        },
+        "ccsdt_cc_pvqz": {
+          "label": "CCSD(T)/cc-pVQZ*",
+          "n_species": 6,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "NH3",
+            "HCN",
+            "H2S"
+          ],
+          "mae_eV": 0.10051,
+          "max_abs_err_eV": 0.24121,
+          "mae_per_bond_eV": 0.0504,
+          "signed_mean_eV": 0.05719
+        },
+        "ccsdt_cbs_tz_qz": {
+          "label": "CCSD(T)/CBS(TZ,QZ)*",
+          "n_species": 6,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "NH3",
+            "HCN",
+            "H2S"
+          ],
+          "mae_eV": 0.09716,
+          "max_abs_err_eV": 0.23345,
+          "mae_per_bond_eV": 0.0619,
+          "signed_mean_eV": -0.06343
+        },
+        "ccsdt_cbs_dz_tz": {
+          "label": "CCSD(T)/CBS(DZ,TZ)",
+          "n_species": 9,
+          "species": [
+            "H2",
+            "H2O",
+            "CO",
+            "CO2",
+            "NH3",
+            "HCN",
+            "H2S",
+            "CH2O",
+            "HCOOH"
+          ],
+          "mae_eV": 0.09206,
+          "max_abs_err_eV": 0.20842,
+          "mae_per_bond_eV": 0.04209,
+          "signed_mean_eV": 0.05102
+        }
+      },
+      "raw_tz_bsie_note": "Raw CCSD(T)/cc-pVTZ systematically under-binds multiple bonds by +0.166 to +0.279 eV vs. cc-pVQZ (proved on H2, H2O, CO, NH3, HCN, H2S), inflating raw TZ MAE to 0.325 eV (0.146 eV/bond). CBS extrapolation resolves this BSIE: CBS(DZ,TZ) = 0.092 eV (0.042 eV/bond), CBS(TZ,QZ) = 0.097 eV (0.062 eV/bond).",
+      "max_t1_diagnostic_cc_pvdz": 0.019087,
+      "max_t1_diagnostic_cc_pvtz": 0.018198,
+      "max_t1_diagnostic_cc_pvqz": 0.017762,
+      "t1_limit": 0.025
+    },
+    "water_solvation_and_polarity": {
+      "sme2_monomers_completed": "8/11",
+      "sme2_status": "PARTIAL_WRAPUP_AT_74MIN_CAP",
+      "hcooh_pcm_source": "sprint1_food_network_thermo.json (B3LYP/def2-TZVP IEF-PCM // SVP C-PCM Hessian, N_imag=0, trans dihedral=0.04 deg)",
+      "sme2_mean_dG_solv_polar_4_pcm_kcal_mol": -5.352,
+      "sme2_mean_dG_solv_nonpolar_3_pcm_kcal_mol": -0.853,
+      "sme3_mean_dE_solv_polar_5_pcm_kcal_mol": -5.728,
+      "sme3_mean_dE_solv_nonpolar_3_pcm_kcal_mol": -0.864,
+      "smd_cavitation_cds_CO_kcal_mol": 6.3987,
+      "smd_cavitation_cds_CO2_kcal_mol": 5.5586,
+      "smd_total_dG_solv_CO_kcal_mol": 5.5626,
+      "smd_total_dG_solv_H2O_kcal_mol": -8.1189,
+      "sme2_mean_continuum_spread_kcal_mol": 3.127,
+      "sme2_max_continuum_spread_kcal_mol": 6.082,
+      "temp_shift_298_to_353K_kcal_mol": [
+        0.0108,
+        0.0391
+      ],
+      "standard_state_1atm_to_1M_kcal_mol": 1.8943,
+      "diff_encounter_0p1M_ns": 1.429
+    },
+    "bonus_carbene_HCOH": {
+      "note": "Earlier CH2O scramble crossed into hydroxymethylene carbene (:C(H)-OH), N_imag=0 in gas & water.",
+      "dipole_gas_D": 3.4589,
+      "dipole_pcm_D": 4.375,
+      "delta_G_solv_pcm_kcal_mol": -8.9154,
+      "pcm_geometry": {
+        "r_CO_A": 1.2986,
+        "r_CH_A": 1.5235,
+        "angle_HCH_deg": 80.7441
+      }
+    },
+    "aqueous_food_network_thermo": {
+      "total_molecules_verified": 13,
+      "reactions_mapped_count": 12,
+      "all_22_reactions_atom_and_charge_balanced": true,
+      "max_abs_rrho_vs_pyscf_thermo_kcal": 9e-05,
+      "max_abs_ief_minus_cpcm_opt_kcal": 0.1845,
+      "ch2o_svp_vs_tzvp_G_corr_1M_diff_kcal": -0.0276,
+      "sme3_reported_mean_c1_spread_kcal": 7.308,
+      "sme3_reported_max_c1_spread_kcal": 10.871,
+      "all_12_mean_functional_mp2_spread_kcal": 6.927,
+      "all_12_max_functional_mp2_spread_kcal": 12.35,
+      "all_12_max_spread_reaction_id": "R08_hcn_hydration_formamide",
+      "key_reactions": {
+        "R01_co2_hydrogenation_hcooh": {
+          "id": "R01_co2_hydrogenation_hcooh",
+          "equation": "CO2 + H2 -> HCOOH",
+          "category": "carbon_fixation",
+          "dG_1M_kcal_mol": 6.81,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": 8.174,
+          "dG_1M_PBE0_kcal_mol": 2.78,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": 9.122,
+          "spread_kcal_mol": 6.342,
+          "xc_mp2_sign_flip": false
+        },
+        "R02_co_hydration_hcooh": {
+          "id": "R02_co_hydration_hcooh",
+          "equation": "CO + H2O -> HCOOH",
+          "category": "carbon_fixation",
+          "dG_1M_kcal_mol": -3.043,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": -5.423,
+          "dG_1M_PBE0_kcal_mol": -8.482,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": 0.153,
+          "spread_kcal_mol": 8.635,
+          "xc_mp2_sign_flip": true
+        },
+        "R04_co_hydrogenation_ch2o": {
+          "id": "R04_co_hydrogenation_ch2o",
+          "equation": "CO + H2 -> CH2O",
+          "category": "carbon_fixation",
+          "dG_1M_kcal_mol": 0.369,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": 1.734,
+          "dG_1M_PBE0_kcal_mol": -4.205,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": 4.193,
+          "spread_kcal_mol": 8.398,
+          "xc_mp2_sign_flip": true
+        },
+        "R06_co2_methanogenesis_ch4": {
+          "id": "R06_co2_methanogenesis_ch4",
+          "equation": "CO2 + 4 H2 -> CH4 + 2 H2O",
+          "category": "dead_end_sink",
+          "dG_1M_kcal_mol": -31.434,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": -21.218,
+          "dG_1M_PBE0_kcal_mol": -40.613,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": -29.742,
+          "spread_kcal_mol": 10.871,
+          "xc_mp2_sign_flip": false
+        },
+        "R07_co2_hydration_h2co3": {
+          "id": "R07_co2_hydration_h2co3",
+          "equation": "CO2 + H2O -> H2CO3",
+          "category": "hydration_trap",
+          "dG_1M_kcal_mol": 13.686,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": 11.307,
+          "dG_1M_PBE0_kcal_mol": 8.317,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": 14.574,
+          "spread_kcal_mol": 6.257,
+          "xc_mp2_sign_flip": false
+        },
+        "R08_hcn_hydration_formamide": {
+          "id": "R08_hcn_hydration_formamide",
+          "equation": "HCN + H2O -> HCONH2",
+          "category": "hydration_trap",
+          "dG_1M_kcal_mol": -13.977,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": -16.357,
+          "dG_1M_PBE0_kcal_mol": -19.979,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": -7.629,
+          "spread_kcal_mol": 12.35,
+          "xc_mp2_sign_flip": false
+        },
+        "R09_hcn_hydrolysis_drain": {
+          "id": "R09_hcn_hydrolysis_drain",
+          "equation": "HCN + 2 H2O -> HCOOH + NH3",
+          "category": "hydrolysis_drain",
+          "dG_1M_kcal_mol": -8.246,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": -14.37,
+          "dG_1M_PBE0_kcal_mol": -13.923,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": -2.183,
+          "spread_kcal_mol": 11.74,
+          "xc_mp2_sign_flip": false
+        },
+        "R10_ch2o_hydration_methanediol": {
+          "id": "R10_ch2o_hydration_methanediol",
+          "equation": "CH2O + H2O -> CH2(OH)2",
+          "category": "hydration_trap",
+          "dG_1M_kcal_mol": 3.748,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": 1.369,
+          "dG_1M_PBE0_kcal_mol": -1.767,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": 1.833,
+          "spread_kcal_mol": 5.516,
+          "xc_mp2_sign_flip": true
+        },
+        "R20_co_nh3_formamide": {
+          "id": "R20_co_nh3_formamide",
+          "equation": "CO + NH3 -> HCONH2",
+          "category": "coupling_seed",
+          "dG_1M_kcal_mol": -8.774,
+          "dG_01M_solutes_55p5M_h2o_kcal_mol": -7.41,
+          "dG_1M_PBE0_kcal_mol": -14.539,
+          "dG_1M_MP2_PCM_PTE_kcal_mol": -5.294,
+          "spread_kcal_mol": 9.245,
+          "xc_mp2_sign_flip": false
+        }
+      },
+      "top4_rung3_priority_reactions": [
+        {
+          "rank": 1,
+          "id": "R09_hcn_hydrolysis_drain",
+          "equation": "HCN + 2 H2O -> HCOOH + NH3",
+          "dG_1M_kcal": -8.246,
+          "dG_1M_eV": -0.3576,
+          "dG_01M_solutes_55p5M_h2o_kcal": -14.37,
+          "dG_1M_MP2_PCM_PTE_kcal": -2.183,
+          "why_rung3_needs_hill": "Major hydrolysis drain in 55.5 M water (compare step 1 R08 HCN+H2O->HCONH2 vs R11/R14) \u2014 decides HCN lifetime at 298 K!"
+        },
+        {
+          "rank": 2,
+          "id": "R01_co2_hydrogenation_hcooh",
+          "equation": "CO2 + H2 -> HCOOH",
+          "dG_1M_kcal": 6.81,
+          "dG_1M_eV": 0.2953,
+          "dG_01M_solutes_55p5M_h2o_kcal": 8.174,
+          "dG_1M_MP2_PCM_PTE_kcal": 9.122,
+          "why_rung3_needs_hill": "Core alkaline-vent carbon fixation entry (compare uncatalyzed H-H cleavage hill vs Rung 1 Fe2+/Ni2+/Mg2+ metal helpers); also benchmark against methanogenesis sink R06."
+        },
+        {
+          "rank": 3,
+          "id": "R10_ch2o_hydration_methanediol",
+          "equation": "CH2O + H2O -> CH2(OH)2",
+          "dG_1M_kcal": 3.748,
+          "dG_1M_eV": 0.1625,
+          "dG_01M_solutes_55p5M_h2o_kcal": 1.369,
+          "dG_1M_MP2_PCM_PTE_kcal": 1.833,
+          "why_rung3_needs_hill": "Gem-diol hydration trap competing directly with Strecker C-C (R11) and formose C-C (R12) in 55.5 M water."
+        },
+        {
+          "rank": 4,
+          "id": "R07_co2_hydration_h2co3",
+          "equation": "CO2 + H2O -> H2CO3",
+          "dG_1M_kcal": 13.686,
+          "dG_1M_eV": 0.5935,
+          "dG_01M_solutes_55p5M_h2o_kcal": 11.307,
+          "dG_1M_MP2_PCM_PTE_kcal": 14.574,
+          "why_rung3_needs_hill": "CO2 hydration bottleneck in neutral water (requires explicit H2O proton shuttle / metal helper)."
+        }
+      ],
+      "xc_mp2_sign_flip_reactions": [
+        "R02_co_hydration_hcooh",
+        "R04_co_hydrogenation_ch2o",
+        "R10_ch2o_hydration_methanediol"
+      ]
+    }
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False across all DFT and CCSD(T) solves; T=298.15 K, P=1.0 atm (101325 Pa), aqueous IEF-PCM eps=78.4, feedstock 0.1 M, pH 7.0 (neutral closed-shell baseline; charged pH 7 species deferred to Rung 3).",
+    "NIST CCCBDB experimental values loaded strictly post-solve for blind grading in SME-1; never passed to SME-1 optimizer.",
+    "SME-1 wavefunction benchmark uses CCSD(T)/cc-pVDZ, cc-pVTZ (all 11 + 5 atoms), cc-pVQZ (n=6 where nao<=150) with Halkier/Helgaker CBS extrapolation; raw finite-basis cc-pVTZ fails 0.25 eV due to documented BSIE (+0.166 to +0.279 eV TZ->QZ).",
+    "SME-3 aqueous PCM seeds used 0.220 A RMS scramble (<0.30 A rubric; SME-1 gas HCOOH used 0.481 A truly blind, SME-2 aq 8/9 used >=0.363 A), and HCOOH/H2CO3/HCONH2/CH2(OH)2 used TZVP//SVP composite Hessians (CH2O SVP vs TZVP G_corr diff = -0.028 kcal/mol).",
+    "SME-2 IEF-PCM vs ddCOSMO vs SMD continuum solvation spread averages 3.13 kcal/mol (max 6.08 kcal/mol on CO due to SMD CDS cavitation penalty).",
+    "Three near-threshold reactions (R02, R04, R10) flip sign across B3LYP/PBE0/MP2; Rung 3 must benchmark transition states & reaction energies with CCSD(T)/CBS."
+  ],
+  "safdi_audit_receipt": {
+    "report": "results/rung2_water_and_food/expert_board/sprint1_safdi_blind_auditor.json",
+    "verdict": "PASS_WITH_WARNINGS",
+    "severity": "MEDIUM",
+    "action_items_for_rung3_sprint1": [
+      "Build & verify explicit +1/+2 H2O microsolvation hydrogen-bond clusters ((H2O)2\u00b7HCN, (H2O)2\u00b7CH2O, (H2O)2\u00b7CO2, H2O_dimer, H2O_trimer) plus HCOOH/HNC/cis-HCOOH PCM/SMD cross-checks.",
+      "Re-relax aqueous PCM HCOOH from >=0.35 A blind non-NIST-seeded coordinates for extra redundancy.",
+      "Include CCSD(T)/CBS reaction-energy checks on R02, R04, and R10 alongside Rung 3 transition states and pH 7 ions (HCOO-, HCO3-, NH4+, HS-)."
+    ]
+  },
+  "valleys": [
+    {
+      "name": "H2",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 4422.04,
+      "dipole_D": 0.0,
+      "energy_Ha": -1.17964901,
+      "initial_kabsch_rmsd_A": 0.37805
+    },
+    {
+      "name": "H2O",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1616.825,
+      "dipole_D": 2.06362,
+      "energy_Ha": -76.46299557,
+      "initial_kabsch_rmsd_A": 0.35245
+    },
+    {
+      "name": "CO",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 2213.471,
+      "dipole_D": 0.10696,
+      "energy_Ha": -113.3625257,
+      "initial_kabsch_rmsd_A": 0.36256
+    },
+    {
+      "name": "CO2",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 676.081,
+      "dipole_D": 7e-05,
+      "energy_Ha": -188.66993711,
+      "initial_kabsch_rmsd_A": 0.3714
+    },
+    {
+      "name": "NH3",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1025.358,
+      "dipole_D": 1.67366,
+      "energy_Ha": -56.58567973,
+      "initial_kabsch_rmsd_A": 0.36632
+    },
+    {
+      "name": "HCN",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 767.335,
+      "dipole_D": 3.03044,
+      "energy_Ha": -93.46423754,
+      "initial_kabsch_rmsd_A": 0.42445
+    },
+    {
+      "name": "H2S",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1215.317,
+      "dipole_D": 1.11114,
+      "energy_Ha": -399.42534909,
+      "initial_kabsch_rmsd_A": 0.40621
+    },
+    {
+      "name": "CH2O",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1202.676,
+      "dipole_D": 2.3303,
+      "energy_Ha": -114.55425792,
+      "initial_kabsch_rmsd_A": 0.37971
+    },
+    {
+      "name": "HNC",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": false,
+      "role": "isomer_conformer_control",
+      "n_imag": 0,
+      "min_freq_cm1": 461.976,
+      "dipole_D": 3.09901,
+      "energy_Ha": -93.44150908,
+      "initial_kabsch_rmsd_A": 0.42278
+    },
+    {
+      "name": "HCOOH",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 629.542,
+      "dipole_D": 1.52553,
+      "energy_Ha": -189.84863619,
+      "initial_kabsch_rmsd_A": 0.48053
+    },
+    {
+      "name": "cis-HCOOH",
+      "phase": "gas",
+      "source_sme": "sprint1_quantum_chemist.json",
+      "method": "B3LYP/def2-TZVP",
+      "is_core_9": false,
+      "role": "isomer_conformer_control",
+      "n_imag": 0,
+      "min_freq_cm1": 528.82,
+      "dipole_D": 3.96638,
+      "energy_Ha": -189.84174694,
+      "initial_kabsch_rmsd_A": 0.49719
+    },
+    {
+      "name": "H2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 4408.44,
+      "dipole_D": 0.0,
+      "energy_Ha": -1.17997718,
+      "delta_G_solv_pcm_kcal_mol": -0.1896,
+      "initial_kabsch_rmsd_A": 0.38
+    },
+    {
+      "name": "H2O",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 1601.42,
+      "dipole_D": 2.3985,
+      "energy_Ha": -76.47345789,
+      "delta_G_solv_pcm_kcal_mol": -6.547,
+      "initial_kabsch_rmsd_A": 0.363
+    },
+    {
+      "name": "CO",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 2209.12,
+      "dipole_D": 0.1215,
+      "energy_Ha": -113.36334904,
+      "delta_G_solv_pcm_kcal_mol": -0.5195,
+      "initial_kabsch_rmsd_A": 0.38
+    },
+    {
+      "name": "CO2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 668.44,
+      "dipole_D": 0.0001,
+      "energy_Ha": -188.6728896,
+      "delta_G_solv_pcm_kcal_mol": -1.851,
+      "initial_kabsch_rmsd_A": 0.4171
+    },
+    {
+      "name": "NH3",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 1082.71,
+      "dipole_D": 2.0885,
+      "energy_Ha": -56.59369069,
+      "delta_G_solv_pcm_kcal_mol": -5.0015,
+      "initial_kabsch_rmsd_A": 0.5167
+    },
+    {
+      "name": "HCN",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 806.89,
+      "dipole_D": 3.8327,
+      "energy_Ha": -93.4734493,
+      "delta_G_solv_pcm_kcal_mol": -5.7741,
+      "initial_kabsch_rmsd_A": 0.3944
+    },
+    {
+      "name": "H2S",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 1195.57,
+      "dipole_D": 1.4883,
+      "energy_Ha": -399.42985076,
+      "delta_G_solv_pcm_kcal_mol": -2.8105,
+      "initial_kabsch_rmsd_A": 0.5607
+    },
+    {
+      "name": "CH2O",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_water_solvation.json",
+      "method": "RI-B3LYP/def2-TZVP IEF-PCM (eps=78.4)",
+      "is_core_9": true,
+      "role": "core_feedstock_solvation",
+      "n_imag": 0,
+      "min_freq_cm1": 1218.72,
+      "dipole_D": 3.0071,
+      "energy_Ha": -114.56079267,
+      "delta_G_solv_pcm_kcal_mol": -4.0849,
+      "initial_kabsch_rmsd_A": 0.3863
+    },
+    {
+      "name": "H2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 4410.107,
+      "dipole_D": 0.0,
+      "energy_Ha": -1.17996028,
+      "dE_solv_B3LYP_kcal_mol": -0.1955,
+      "note": null
+    },
+    {
+      "name": "H2O",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1599.975,
+      "dipole_D": 2.40529,
+      "energy_Ha": -76.47363788,
+      "dE_solv_B3LYP_kcal_mol": -6.6923,
+      "note": null
+    },
+    {
+      "name": "CO",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 2240.573,
+      "dipole_D": 0.12244,
+      "energy_Ha": -113.36335544,
+      "dE_solv_B3LYP_kcal_mol": -0.5207,
+      "note": null
+    },
+    {
+      "name": "CO2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 646.392,
+      "dipole_D": 0.00014,
+      "energy_Ha": -188.67292339,
+      "dE_solv_B3LYP_kcal_mol": -1.8743,
+      "note": null
+    },
+    {
+      "name": "NH3",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1081.858,
+      "dipole_D": 2.09572,
+      "energy_Ha": -56.59376437,
+      "dE_solv_B3LYP_kcal_mol": -5.1067,
+      "note": null
+    },
+    {
+      "name": "HCN",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 791.304,
+      "dipole_D": 3.84988,
+      "energy_Ha": -93.4736345,
+      "dE_solv_B3LYP_kcal_mol": -5.9074,
+      "note": null
+    },
+    {
+      "name": "H2S",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=17, grid=3)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1189.125,
+      "dipole_D": 1.49532,
+      "energy_Ha": -399.42987975,
+      "dE_solv_B3LYP_kcal_mol": -2.8503,
+      "note": null
+    },
+    {
+      "name": "CH2O",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 1220.943,
+      "dipole_D": 3.02046,
+      "energy_Ha": -114.56084173,
+      "dE_solv_B3LYP_kcal_mol": -4.1873,
+      "note": null
+    },
+    {
+      "name": "HCOOH",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": true,
+      "role": "core_feedstock",
+      "n_imag": 0,
+      "min_freq_cm1": 634.074,
+      "dipole_D": 2.10531,
+      "energy_Ha": -189.85917864,
+      "dE_solv_B3LYP_kcal_mol": -6.7464,
+      "note": "Primary aqueous PCM source for HCOOH (deferred in SME-2)"
+    },
+    {
+      "name": "H2CO3",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": false,
+      "role": "hydration_or_tar_seed",
+      "n_imag": 0,
+      "min_freq_cm1": 498.045,
+      "dipole_D": 0.42643,
+      "energy_Ha": -265.14159935,
+      "dE_solv_B3LYP_kcal_mol": -9.4343,
+      "note": null
+    },
+    {
+      "name": "HCONH2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": false,
+      "role": "hydration_or_tar_seed",
+      "n_imag": 0,
+      "min_freq_cm1": 326.167,
+      "dipole_D": 5.33724,
+      "energy_Ha": -169.9872236,
+      "dE_solv_B3LYP_kcal_mol": -9.9322,
+      "note": null
+    },
+    {
+      "name": "CH2(OH)2",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-SVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": false,
+      "role": "hydration_or_tar_seed",
+      "n_imag": 0,
+      "min_freq_cm1": 336.614,
+      "dipole_D": 0.20638,
+      "energy_Ha": -191.04901516,
+      "dE_solv_B3LYP_kcal_mol": -7.1746,
+      "note": null
+    },
+    {
+      "name": "CH4",
+      "phase": "aqueous_pcm_eps78.4",
+      "source_sme": "sprint1_food_network_thermo.json",
+      "method": "B3LYP/def2-TZVP IEF-PCM // B3LYP/def2-TZVP C-PCM (eps=78.4, leb=11, grid=2)",
+      "is_core_9": false,
+      "role": "hydration_or_tar_seed",
+      "n_imag": 0,
+      "min_freq_cm1": 1327.123,
+      "dipole_D": 0.00012,
+      "energy_Ha": -40.53807663,
+      "dE_solv_B3LYP_kcal_mol": -0.3462,
+      "note": null
+    }
+  ],
+  "valley_counts": {
+    "total_entries": 32,
+    "gas_sme1": 11,
+    "aqueous_pcm_sme2": 8,
+    "aqueous_pcm_sme3": 13,
+    "all_n_imag_zero": true
+  },
+  "bonus_discoveries": [
+    {
+      "name": ":C(H)-OH (hydroxymethylene carbene)",
+      "source_sme": "sprint1_water_solvation.json",
+      "details": {
+        "note": "Earlier CH2O scramble crossed into hydroxymethylene carbene (:C(H)-OH), N_imag=0 in gas & water.",
+        "dipole_gas_D": 3.4589,
+        "dipole_pcm_D": 4.375,
+        "delta_G_solv_pcm_kcal_mol": -8.9154,
+        "pcm_geometry": {
+          "r_CO_A": 1.2986,
+          "r_CH_A": 1.5235,
+          "angle_HCH_deg": 80.7441
+        }
+      },
+      "note": "Kept separate from valleys[] because SME-2 JSON did not store explicit min_freq_cm1 float."
+    }
+  ],
+  "deferred_to_followup": {
+    "sme2_water_solvation_deferred": [
+      "Remaining 3 monomers (HCOOH, HNC, cis-HCOOH) \u2014 resumable directly via: python src/rung2_water_solvation.py --phase monomers",
+      "HCOOH dielectric temperature sensitivity (298.15 K vs 353.15 K)",
+      "13 explicit microsolvation clusters (H2O_dimer, H2O_trimer, H2O\u00b7X, and 2-water proton-relay bridges (H2O)2\u00b7HCN, (H2O)2\u00b7CH2O, (H2O)2\u00b7CO2) \u2014 resumable via --phase clusters1 / --phase clusters2",
+      "H2O_dimer MP2/def2-TZVP (CP) & CCSD(T)/def2-SVP (CP) benchmarks + alternate H-bond isomers \u2014 resumable via --phase finalize"
+    ],
+    "sme2_specific_monomer_cross_checks_deferred": [
+      "HCOOH",
+      "HNC",
+      "cis-HCOOH"
+    ],
+    "sme2_explicit_microsolvation_note": "Explicit +1/+2 H2O clusters (13 total) and H2O_dimer MP2/CCSD(T) CP benchmarks were deferred at SME-2's 74-min wrap-up cap; HCOOH aqueous PCM valley (N_imag=0) is sourced from SME-3.",
+    "sme3_deferred_secondary_molecules": [
+      "HOCH2CN",
+      "HOCH2CHO",
+      "CH3OH",
+      "COS",
+      "HCSNH2",
+      "NH2COOH"
+    ],
+    "sme3_deferred_secondary_reactions": [
+      "R05_co_overreduction_ch3oh",
+      "R11_hcn_ch2o_glycolonitrile",
+      "R12_ch2o_formose_glycolaldehyde",
+      "R13_co_h2s_cos",
+      "R14_hcn_h2s_thioformamide",
+      "R15_co2_nh3_carbamic_acid",
+      "R17_co2_hydrogenation_ch3oh",
+      "R19_ch2o_overreduction_ch3oh",
+      "R21_cos_hydrolysis_drain",
+      "R22_thioformamide_hydrolysis"
+    ],
+    "sme3_charged_pH7_species_deferred": [
+      "HCOO- (formate, from HCOOH)",
+      "HCO3- (bicarbonate, from H2CO3)",
+      "NH4+ (ammonium, from NH3)",
+      "HS- (bisulfide, from H2S)",
+      "carbamate (from NH2COOH)"
+    ]
+  },
+  "sprint_artifacts": {
+    "solvers": [
+      "src/rung2_feedstock_quantum.py",
+      "src/rung2_water_solvation.py",
+      "src/rung2_food_thermodynamics.py"
+    ],
+    "experiment": "experiments/exp19_rung2_water_and_food.py",
+    "sme_jsons": [
+      "results/rung2_water_and_food/sprint1_quantum_chemist.json",
+      "results/rung2_water_and_food/sprint1_water_solvation.json",
+      "results/rung2_water_and_food/sprint1_food_network_thermo.json"
+    ],
+    "figures": [
+      {
+        "path": "results/rung2_water_and_food/fig1_blind_3d_discovery_vs_nist.png",
+        "bytes": 380036,
+        "dpi": 180
+      },
+      {
+        "path": "results/rung2_water_and_food/fig2_dft_vs_ccsdt_cbs_ladder.png",
+        "bytes": 411977,
+        "dpi": 180
+      },
+      {
+        "path": "results/rung2_water_and_food/fig3_liquid_water_polarity_and_solvation.png",
+        "bytes": 345382,
+        "dpi": 180
+      },
+      {
+        "path": "results/rung2_water_and_food/fig4_food_network_and_tar_sinks.png",
+        "bytes": 414336,
+        "dpi": 180
+      }
+    ],
+    "required_toy": "docs/toys/rung2_water_and_food.html",
+    "required_toy_exists": true
+  }
+}

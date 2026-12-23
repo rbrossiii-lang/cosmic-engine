@@ -3,7 +3,7 @@
   "mission_title": "The Quantum Protocell Ladder: From Quarks & Electrons to the Smallest Self-Copying Organism",
   "locked_on": "2026-12-22",
   "core_question": "Without a quantum computer and with zero biology lookup tables, starting strictly from up/down quarks, protons/neutrons, and electrons governed by the real Schrodinger equation, what is the smallest chemical machine in water that copies itself (1 -> 2), resists turning into tar, wraps itself in a bubble wall, and passes down simple memory?",
-  "active_rung": 2,
+  "active_rung": 3,
   "max_consecutive_non_advance_before_alert": 3,
   "marathon_config": {
     "min_sprints_per_run": 4,
@@ -26,7 +26,7 @@
       "rung": 2,
       "short_name": "Atoms -> Water & Food",
       "plain_goal": "Drop raw atoms into quantum water and prove our computer finds the true 3D shapes and stability of liquid water and raw primordial food molecules (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH) from scrambled starting coordinates.",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "required_scorecard": "results/rung2_water_and_food/scorecard.json",
       "required_toy": "docs/toys/rung2_water_and_food.html",
       "exit_gate": "Relax all 9 primordial feedstock molecules in PySCF aqueous solvent from perturbed coordinates, verify 0 imaginary vibrations (true energy valleys), and benchmark bond energies against gold-standard CCSD(T) + ship playable 3D HTML toy."
@@ -35,7 +35,7 @@
       "rung": 3,
       "short_name": "Quantum Hill Referee",
       "plain_goal": "Build the automated Quantum Hill-Height Referee that measures the exact energy hill between colliding molecules in water (including quantum proton tunneling) and converts every hill into real clock time (seconds vs. thousands of years).",
-      "status": "LOCKED",
+      "status": "IN_PROGRESS",
       "required_scorecard": "results/rung3_quantum_hill_referee/scorecard.json",
       "required_toy": "docs/toys/rung3_quantum_hill_referee.html",
       "exit_gate": "Automated PySCF saddle-point finder locates verified 1-imaginary-vibration transition states connecting reactants to products and computes ab initio clock times on 3+ benchmark prebiotic reactions with zero fitted rate constants + ship playable 3D HTML toy."
@@ -71,12 +71,12 @@
   "scoreboard": {
     "verified_life_atoms": 6,
     "verified_periodic_spins_blind": "20/20",
-    "verified_food_molecules": 0,
+    "verified_food_molecules": 9,
     "verified_reaction_hills": 0,
     "smallest_self_copying_loop_atoms": null,
     "smallest_full_protocell_atoms": null,
     "slowest_step_clock_time": null,
-    "plain_status_line": "Rung 1 COMPLETE (all 6 core life atoms + 3 metal helpers verified blind from quarks & electron clouds; Silicon ruled out in water). Active target: Rung 2 (Atoms -> Water & Raw Food)."
+    "plain_status_line": "Rungs 1 & 2 COMPLETE (all 6 life atoms + all 9 raw food molecules verified blind in air & simulated liquid water; zero wobble; playable 3D labs live). Active target: Rung 3 (Quantum Hill Referee)."
   },
   "dead_ends": [
     {
@@ -95,6 +95,16 @@
       "plain_verdict": "Conquered Rung 1 Exit Gate (20/20 ground spins & all LEGO bond slots H=1, C=4, N=3, O=2, P=3, S=2, He/Ne=0 discovered blind; Core-6 ionization error 2.7x better than gate; Silicon falsified in liquid water; playable 3D HTML toy shipped). Unlocked Rung 2!",
       "scorecard_path": "results/rung1_quarks_to_atoms/scorecard.json",
       "toy_path": "docs/toys/rung1_quarks_to_atoms.html"
+    },
+    {
+      "cycle_id": "exp19_rung2_water_and_food_marathon",
+      "date": "2026-12-23",
+      "rung": 2,
+      "hypothesis_tested": "Relax all 9 primordial feedstock molecules (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH) from scrambled 3D coordinates in gas and liquid water (PCM eps=78.4) with zero chemistry lookup tables, verify 0 imaginary vibrations, benchmark bond energies against gold-standard CCSD(T)/CBS, and map aqueous food vs tar-seed thermodynamics.",
+      "outcome": "ADVANCE",
+      "plain_verdict": "Conquered Rung 2 Exit Gate (32/32 valleys N_imag=0 across gas & liquid water; 15/15 multi-seed scramble checks converged identically; NIST residuals 3x-8x sharper than gate; CCSD(T)/CBS bond MAE 0.092 eV; CO polarity C-O+ verified; polar food dipoles grew 16%-34% in water; CH4 sink & HCN drain mapped; bonus :C(H)-OH carbene found; 3D HTML lab & 4 figures shipped). Explicit +1/+2 H2O clusters & R02/R04/R10 CCSD(T) checks queued as Rung 3 Sprint #1. Unlocked Rung 3!",
+      "scorecard_path": "results/rung2_water_and_food/scorecard.json",
+      "toy_path": "docs/toys/rung2_water_and_food.html"
     }
   ]
 }

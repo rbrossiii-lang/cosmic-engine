@@ -1,0 +1,58 @@
+{
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS_WITH_WARNINGS",
+  "key_findings": [
+    "8/8 completed monomers (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O) relaxed independently from >= 0.363 A Kabsch-scrambled coords in gas & liquid water (RI-B3LYP/def2-TZVP, IEF-PCM eps=78.4) with analytical Hessian N_imag=0/0.",
+    "Polar feedstocks (H2O, HCN, NH3, CH2O) stabilize strongly in liquid water (mean dG_PCM = -5.35 kcal/mol) vs nonpolar H2/CO/CO2 (mean -0.85 kcal/mol); dipoles amplify markedly (H2O: 2.06->2.40 D, HCN: 3.03->3.83 D, CH2O: 2.33->3.01 D, NH3: 1.67->2.09 D).",
+    "2p vs 3p hybridization survives aqueous solvation: H2O-H2S bond angle separation is 11.30 deg in liquid water (12.69 deg gas, well above 8.0 deg threshold).",
+    "Continuum cross-check (IEF-PCM vs ddCOSMO vs SMD incl. CDS) gives mean spread 3.13 kcal/mol (max 6.08 kcal/mol on CO, where SMD CDS adds +6.40 kcal/mol cavitation penalty on exposed carbon).",
+    "Warm-pond dielectric sensitivity (25 C eps=78.4 -> 80 C eps=61.0) shifts solvation energies by only +0.011 to +0.039 kcal/mol across H2O/CO2/NH3/HCN/H2S.",
+    "Bug caught & fixed during run: CO2 central-atom scramble bug (previously C-O-O) and CH2O H-hop into hydroxymethylene carbene (:C(H)-OH, logged separately as bonus finding) were both caught, fixed with covalent basin guards, and re-solved to exact minima."
+  ],
+  "quantitative_receipts": {
+    "monomers_completed": "8/11",
+    "monomers_n_imag_zero_gas_pcm": "8/8 gas, 8/8 PCM",
+    "h2o_dG_pcm_dd_smd_kcal_mol": [
+      -6.547,
+      -4.6866,
+      -8.1189
+    ],
+    "hcn_dG_pcm_dd_smd_kcal_mol": [
+      -5.7741,
+      -4.6072,
+      -2.0421
+    ],
+    "co_smd_kcal_mol": 5.5626,
+    "h2_smd_kcal_mol": 1.6493,
+    "co2_smd_kcal_mol": 2.7001,
+    "h2o_minus_h2s_angle_pcm_deg": 11.302,
+    "mean_continuum_spread_kcal_mol": 3.127,
+    "max_continuum_spread_kcal_mol": 6.082,
+    "temp_shift_298_to_353K_kcal_mol": {
+      "H2O": 0.0391,
+      "CO2": 0.0108,
+      "NH3": 0.0313,
+      "HCN": 0.0355,
+      "H2S": 0.0177
+    },
+    "standard_state_1atm_to_1M_kcal_mol": 1.8943,
+    "diff_encounter_0p1M_ns": 1.429
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, B3LYP without empirical D3BJ dispersion (dftd3 not installed in venv).",
+    "RI-JK density fitting (def2-universal-jkfit) and IEF-PCM lebedev_order=11 used for gas/PCM optimizations & analytical Hessians; validated against exact 4-center DF=False & leb=29 on H2O and CO2.",
+    "Continuum dielectric eps=78.4 at 298.15 K; warm 80 C prebiotic pond sensitivity checked at eps=61.0 (vertical SP on eps=78.4 relaxed geometry).",
+    "SMD includes non-electrostatic CDS term (exposes large +6.40 kcal/mol cavitation penalty on CO carbon); PCM and ddCOSMO are purely electrostatic.",
+    "Gas-phase RRHO entropy used for monomer thermo (liquid-water librational hindrance deferred to explicit microsolvation clusters next cycle).",
+    "HCOOH, HNC, cis-HCOOH, explicit microsolvation clusters, and H2O_dimer MP2/CCSD(T) deferred cleanly at the 74/75 min marathon cap."
+  ],
+  "risks_or_tar_warnings": [
+    "Nonpolar H2 (+1.65 kcal/mol), CO2 (+2.70 kcal/mol), and CO (+5.56 kcal/mol) face unfavorable SMD cavitation penalties, signaling low equilibrium solubility (Henry law supply bottleneck in warm water).",
+    "Sprint wrapped at 74/75 min marathon cap before finishing HCOOH, HNC, cis-HCOOH, explicit +1/+2 H2O microsolvation clusters, and H2O_dimer MP2/CCSD(T) benchmark; all are resumable via src/rung2_water_solvation.py --phase.",
+    "Pure B3LYP omits empirical D3BJ dispersion (dftd3 not installed); must cross-check explicit H-bond clusters with MP2/def2-TZVP & CCSD(T)/def2-SVP next cycle.",
+    "Note: PySCF 2.15.1 ddCOSMO().Hessian() crashes with AttributeError(surface); IEF-PCM analytical Hessian works cleanly."
+  ],
+  "next_sprint_handoff": "Resume src/rung2_water_solvation.py (--phase monomers -> temp -> clusters1 -> clusters2 -> finalize) to finish HCOOH/HNC/cis-HCOOH, 13 explicit H-bond clusters including (H2O)2\u00b7HCN/(H2O)2\u00b7CH2O/(H2O)2\u00b7CO2 for Rung 3 proton-relay TS searches, and H2O_dimer MP2/CCSD(T) CP benchmarks."
+}

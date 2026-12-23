@@ -1,0 +1,170 @@
+{
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS_WITH_WARNINGS",
+  "severity": "MEDIUM",
+  "audit_scope": "Blind independent adversarial audit of Sprint #1 (Rung 2: Atoms -> Water & Food) against immutable state/locked_rubric.json and state/protocell_state.json exit gate.",
+  "independence_attestation": "Fresh isolated auditor context; did not write any solver, figure, or HTML code; modified zero source, state, scorecard, or rubric files; verified numbers independently from raw PySCF JSON arrays.",
+  "gatekeeper_checks": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "hardcoded_machine_paths_in_rung2_code": 0,
+    "symmetry_true_in_rung2_code": 0,
+    "ase_constraints_or_frozen_coords": 0,
+    "nist_lookup_leak_in_sme1_solver": false,
+    "nist_seed_bond_lengths_in_sme3_pre_scramble": true,
+    "html_toy_exists": true,
+    "html_toy_bytes": 203835,
+    "html_toy_external_urls": 0
+  },
+  "key_findings": [
+    "All 12 core pass_thresholds in state/locked_rubric.json pass when using CBS-extrapolated CCSD(T), with zero physics sign bugs, zero atom/charge leaks (22/22 reactions balanced), zero fake valleys (32/32 entries N_imag=0 and min_freq >= 326.17 cm^-1, all 3N-6/3N-5 mode counts exact), and zero hardcoded paths or symmetry=True shortcuts.",
+    "Halkier/Helgaker CBS extrapolation is physically justified and NOT masking a bug: independent recomputation matches stored CBS(DZ,TZ) MAE = 0.09206 eV (0.04209 eV/sigma-bond) and CBS(TZ,QZ)* (n=6) MAE = 0.09716 eV (0.06190 eV/sigma-bond); even pure HF=TZ + X^-3 correlation gives Core-9 MAE = 0.14626 eV. Direct TZ->QZ shifts (+0.032 to +0.279 eV) prove raw CCSD(T)/cc-pVTZ (MAE = 0.32522 eV, max 0.53192 eV on CO2) fails solely from finite-basis under-binding.",
+    "Aqueous HCOOH in SME-3 was scrambled only 0.220 A RMS (max 0.252 A), below locked_rubric.json's 0.30 A threshold, and SME-3 pre-scramble seed tables contain literature-like bond lengths (CO2 1.160 A, HCN 1.065/1.153 A, CH2O 1.205 A). SME-1 gas HCOOH was fully blind (0.48053 A Kabsch RMSD, no NIST seeds), and SME-2 covered 8/9 monomers at >= 0.363 A Kabsch RMSD, so this is a real warning rather than a falsification of the equilibrium valley.",
+    "Explicit +1/+2 H2O microsolvation clusters (13 deferred at SME-2 74-min cap) and SME-2 monomers HCOOH/HNC/cis-HCOOH were deferred. Against protocell_state.json's Rung 2 exit_gate this is non-blocking, but explicit microsolvation appears in locked_rubric.json independent_benchmarks[2](e) and must be completed before/alongside Rung 3 proton-shuttle transition states.",
+    "B3LYP/PBE0/MP2 sign flips on R02 (-3.043/-8.482/+0.153), R04 (+0.369/-4.205/+4.193), and R10 (+3.748/-1.767/+1.833) are honestly highlighted in red in fig4 panel (b) and raw values are present in scorecard.json, but scorecard.json and rung2_water_and_food.html lack explicit 'sign_flip' flags/text, and scorecard.json lacks a top-level declared_assumptions list.",
+    "Independent PySCF live dipole sign control (LiH: Li+ at 0, H- at +z -> mu_z = -4.8588 D) confirms PySCF dipole vectors point delta- -> delta+; CO (C at 0, O at +z -> +0.10695 D along C->O in SME-1 B3LYP/def2-TZVP) genuinely confirms anomalous C(delta-)-O(delta+) polarity.",
+    "Independent RT ln(Q) verification confirms all 12 computed reactions match 1 atm -> 1 M and 1 M -> 0.1 M solutes / 55.5 M H2O shifts within 0.001 kcal/mol rounding tolerance."
+  ],
+  "quantitative_receipts": {
+    "cbs_and_wavefunction_audit": {
+      "raw_ccsdt_cc_pvtz_core9_mae_eV": 0.32522,
+      "raw_ccsdt_cc_pvtz_core9_max_err_eV": 0.53192,
+      "raw_ccsdt_cc_pvtz_max_err_mol": "CO2",
+      "raw_ccsdt_cc_pvtz_mae_per_sigma_bond_eV": 0.14598,
+      "raw_ccsdt_cc_pvtz_mae_per_bond_order_eV": 0.09773,
+      "raw_ccsdt_cc_pvtz_passes_0_25_eV": false,
+      "cbs_dz_tz_stored_formula": "Halkier HF exp(alpha=1.43) + Helgaker corr(X^-3)",
+      "cbs_dz_tz_core9_mae_eV": 0.09206,
+      "cbs_dz_tz_core9_max_err_eV": 0.20843,
+      "cbs_dz_tz_max_err_mol": "CO2",
+      "cbs_dz_tz_mae_per_sigma_bond_eV": 0.04209,
+      "cbs_dz_tz_mae_per_bond_order_eV": 0.02913,
+      "cbs_dz_tz_pure_hf_tz_plus_x3_core9_mae_eV": 0.14626,
+      "cbs_dz_tz_pure_hf_tz_co2_err_eV": 0.3107,
+      "cbs_tz_qz_subset6_formula": "Halkier HF exp(alpha=1.63) + Helgaker corr(X^-3)",
+      "cbs_tz_qz_subset6_mae_eV": 0.09716,
+      "cbs_tz_qz_subset6_max_err_eV": 0.23345,
+      "cbs_tz_qz_subset6_max_err_mol": "H2O",
+      "cbs_tz_qz_pure_hf_qz_subset6_mae_eV": 0.09604,
+      "tz_to_qz_atomization_shift_range_eV": [0.0323, 0.2788],
+      "cbs23_minus_cbs34_overlap6_range_eV": [-0.1464, 0.0274],
+      "qz_omitted_strictly_for_nao_gt_150": {
+        "CO2": 165,
+        "CH2O": 170,
+        "HCOOH": 225,
+        "cis-HCOOH": 225
+      },
+      "max_t1_diagnostic_dz_tz_qz": [0.01909, 0.0182, 0.01776],
+      "hcn_minus_hnc_eV_b3lyp_tz_cbs23_cbs34": [-0.61847, -0.64321, -0.63365, -0.6409],
+      "trans_minus_cis_hcooh_eV_b3lyp_tz_cbs23": [-0.18747, -0.19439, -0.18411]
+    },
+    "geometry_and_nist_blind_recompute": {
+      "bond_length_mae_10_bonds_A": 0.00371,
+      "bond_length_max_err_A": 0.00683,
+      "bond_length_max_err_item": "HCN_CN",
+      "bond_angle_mae_6_angles_deg": 0.3778,
+      "bond_angle_max_err_deg": 0.7404,
+      "bond_angle_max_err_item": "H2O_HOH",
+      "dipole_mae_9_species_D": 0.08031,
+      "dipole_max_err_D": 0.20862,
+      "dipole_max_err_item": "H2O",
+      "h2o_minus_h2s_gas_sme1_deg": 12.6871,
+      "h2o_minus_h2s_gas_sme2_deg": 12.691,
+      "h2o_minus_h2s_pcm_sme2_deg": 11.3022,
+      "sme1_kabsch_rmsd_exact_match_11_of_11": true,
+      "sme1_min_kabsch_rmsd_A": 0.35245,
+      "sme1_hcooh_kabsch_rmsd_A": 0.48053,
+      "sme2_min_kabsch_rmsd_reported_A": 0.363,
+      "sme2_raw_initial_coords_stored": false,
+      "sme3_hcooh_scramble_rms_A": 0.22,
+      "sme3_hcooh_scramble_max_A": 0.252,
+      "sme3_hcooh_dihedral_O_C_O_H_deg": 0.0354,
+      "co_dipole_proj_C_to_O_D": 0.10695,
+      "co_polarity_control_lih_mu_z_D": -4.8588
+    },
+    "valleys_and_frequencies_audit": {
+      "scorecard_valleys_total": 32,
+      "valleys_n_imag_nonzero_or_freq_le_0": 0,
+      "min_freq_overall_cm1": 326.167,
+      "min_freq_species": "HCONH2 (SME-3 aqueous PCM)",
+      "sme1_mode_counts_exact_3N_minus_5_or_6": "11/11",
+      "sme3_mode_counts_exact_3N_minus_5_or_6": "13/13",
+      "sme2_mode_counts_verified": "8/8"
+    },
+    "solvation_and_reaction_network_audit": {
+      "sme2_polar4_mean_dG_pcm_kcal_mol": -5.3519,
+      "sme2_nonpolar3_mean_dG_pcm_kcal_mol": -0.8534,
+      "sme3_polar5_mean_dE_pcm_kcal_mol": -5.728,
+      "sme3_nonpolar3_mean_dE_pcm_kcal_mol": -0.8635,
+      "sme2_vs_sme3_solv_diff_range_kcal_mol": [0.0012, 0.1453],
+      "sme2_max_continuum_spread_kcal_mol": 6.082,
+      "sme2_max_continuum_spread_species": "CO (IEF-PCM -0.520 vs SMD +5.563)",
+      "all_22_reactions_atom_and_charge_balanced": true,
+      "computed_12_reactions_1atm_to_1M_max_err_kcal": 0.001,
+      "computed_12_reactions_1M_to_01M_55p5H2O_max_err_kcal": 0.001,
+      "method_sign_flips_1M_kcal_mol": {
+        "R02_co_hydration_hcooh": {"B3LYP": -3.043, "PBE0": -8.482, "MP2_PTE": 0.153},
+        "R04_co_hydrogenation_ch2o": {"B3LYP": 0.369, "PBE0": -4.205, "MP2_PTE": 4.193},
+        "R10_ch2o_hydration_methanediol": {"B3LYP": 3.748, "PBE0": -1.767, "MP2_PTE": 1.833}
+      }
+    },
+    "html_toy_audit": {
+      "path": "docs/toys/rung2_water_and_food.html",
+      "bytes": 203835,
+      "external_http_urls": 0,
+      "has_script_and_canvas": true,
+      "contains_core_tokens": {"H2O": true, "CO2": true, "HCOOH": true, "CCSD(T)": true, "105.24": true, "92.55": true, "104.44": true, "HCONH2": true, "R02": true, "R04": true, "R10": true, "sign_flip_text": false, "93.14_pcm_h2s": false}
+    }
+  },
+  "bugs_or_assumption_smuggles_found": [
+    {
+      "id": "W1_SME3_HCOOH_SCRAMBLE_DEPTH_AND_SEEDS",
+      "severity": "MEDIUM",
+      "location": "src/rung2_food_thermodynamics.py:183-244; experiments/exp19_rung2_water_and_food.py:1004-1007",
+      "detail": "Aqueous HCOOH (sole aqueous PCM HCOOH valley) was scrambled only 0.220 A RMS (max 0.252 A), below locked_rubric.json min_initial_scramble_displacement_A = 0.30 A, and exp19 only checked SME-1 and SME-2 scramble minimums. Moreover, SME-3's pre-scramble MOLECULES dict uses literature-like bond lengths (CO2 1.160 A, HCN 1.065/1.153 A, CH2O 1.205 A) before adding 0.22 A noise. Mitigation: SME-1 gas HCOOH used a truly blind 0.48053 A Kabsch-RMSD seed with zero NIST values, and 8/9 SME-2 aqueous monomers used >= 0.363 A Kabsch RMSD."
+    },
+    {
+      "id": "W2_EXPLICIT_MICROSOLVATION_DEFERRED",
+      "severity": "MEDIUM",
+      "location": "results/rung2_water_and_food/scorecard.json:40,859-871",
+      "detail": "explicit_microsolvation_clusters_completed = false (all 13 +1/+2 H2O clusters and SME-2 HCOOH/HNC/cis-HCOOH monomer cross-checks deferred at 74-min wrap-up cap). Non-blocking for protocell_state.json Rung 2 exit_gate, but explicitly requested in locked_rubric.json independent_benchmarks[2](e). Must execute before trusting continuum-only proton-shuttle barriers on Rung 3."
+    },
+    {
+      "id": "W3_SCORECARD_MISSING_TOP_LEVEL_DECLARED_ASSUMPTIONS_AND_SIGN_FLIP_FLAG",
+      "severity": "LOW",
+      "location": "results/rung2_water_and_food/scorecard.json; docs/toys/rung2_water_and_food.html",
+      "detail": "scorecard.json lacks a top-level declared_assumptions list (SME-2 has 6 and SME-3 has 13 in separate JSONs, while SME-1 has none). R02/R04/R10 B3LYP/PBE0/MP2 sign flips are prominently labeled in red in fig4 panel (b) and raw values appear in scorecard.json, but neither scorecard.json nor rung2_water_and_food.html explicitly includes a boolean/text 'sign flip' disclosure. Also pH 7 neutral-only approximation omits dominant ions (HCOO-, NH4+, HS-, HCO3-) which shifts R01/R09/R07 driving forces significantly."
+    },
+    {
+      "id": "W4_RAW_TZ_BSIE_AND_MISSING_QZ_ON_CO2_CH2O_HCOOH",
+      "severity": "LOW",
+      "location": "results/rung2_water_and_food/scorecard.json:35,119-208",
+      "detail": "Raw CCSD(T)/cc-pVTZ fails the 0.25 eV gate (0.32522 eV MAE, 0.53192 eV max on CO2). CBS(DZ,TZ) fixes this (0.09206 eV) and matches CBS(TZ,QZ) on the n=6 overlap within 0.146 eV, but uses empirical Halkier HF alpha=1.43 and lacks direct QZ checks for CO2 (nao=165), CH2O (170), and HCOOH (225). Pure HF=TZ + X^-3 correlation gives CO2 error +0.3107 eV (> 0.25 eV individually, though Core-9 MAE = 0.146 eV passes). On H2O, B3LYP - CBS(TZ,QZ) = -0.233 eV (narrowly inside 0.25 eV)."
+    },
+    {
+      "id": "W5_SME2_INITIAL_COORDS_NOT_PERSISTED",
+      "severity": "LOW",
+      "location": "results/rung2_water_and_food/sprint1_water_solvation.json",
+      "detail": "SME-2 records initial_scramble_kabsch_rmsd_A (0.363-0.561 A) but does not store initial_coords_A, preventing independent XYZ recomputation of SME-2 scramble displacements (unlike SME-1, which matched identically across 11/11 species)."
+    },
+    {
+      "id": "W6_FIG2_LEGEND_OVERLAP_AND_CONTINUUM_CAVITATION_SPREAD",
+      "severity": "LOW",
+      "location": "results/rung2_water_and_food/fig2_dft_vs_ccsdt_cbs_ladder.png; sprint1_water_solvation.json",
+      "detail": "Cosmetic: fig2 panel (b) legend box partially overlaps orange B3LYP - CCSD(T)/TZ bars for CO2/NH3/HCN. Physical caveat: IEF-PCM omits cavitation/dispersion, creating up to 6.082 kcal/mol spread vs SMD on CO (-0.520 vs +5.563 kcal/mol) and 4.551 kcal/mol on CO2 (-1.851 vs +2.700 kcal/mol); Henry's-law/gas-solubility assumptions must be explicit before Rung 3/4."
+    }
+  ],
+  "declared_assumptions": [
+    "Audit run with ambient box T=298.15 K, 1 atm, water eps=78.4, 0.1 M solutes / 55.5 M H2O, neutral closed-shell pH 7 baseline, symmetry=False.",
+    "n_sigma_bonds denominator (used in scorecard mae_per_bond_eV) is strictly smaller/harder than total bond order (e.g., CO=1 vs 3, CO2=2 vs 4).",
+    "Verdict evaluated strictly against state/protocell_state.json Rung 2 exit_gate (non-blocking deferrals flagged transparently as warnings against locked_rubric.json extended benchmarks)."
+  ],
+  "risks_or_tar_warnings": [
+    "Do NOT run Rung 3 proton-shuttle or hydrolysis transition states (R09 HCN+2H2O, R07 CO2+H2O, R10 CH2O+H2O) with continuum-only PCM; explicit +1/+2 H2O bridges are mandatory.",
+    "R02, R04, and R10 flip thermodynamic sign across B3LYP/PBE0/MP2 (spreads 5.5-8.6 kcal/mol; max 12.35 kcal/mol on R08); Rung 3 reaction energetics must be cross-checked with DLPNO-CCSD(T) or CCSD(T)/CBS single points, not single-functional DFT.",
+    "Neutral-only pH 7 omits HCOO-/NH4+/HS-/HCO3-, which can shift R01/R09/R07 free energies by several kcal/mol."
+  ],
+  "next_sprint_handoff": "1) Resume SME-2 for aqueous HCOOH (from >=0.35 A blind scramble, storing initial_coords_A!) + HNC/cis-HCOOH + explicit +1/+2 H2O clusters (especially H2O dimer + HCN/CH2O/CO2 proton-relay bridges). 2) Add top-level declared_assumptions[] and explicit sign_flip booleans on R02/R04/R10 to scorecard.json and note sign flips in rung2_water_and_food.html + fix fig2(b) legend overlap. 3) Keep SME-3 pre-scramble seeds blind (non-NIST) in future rungs and validate R02/R04/R10/R08 energetics at CCSD(T) or CBS before locking Rung 3/4 winners."
+}

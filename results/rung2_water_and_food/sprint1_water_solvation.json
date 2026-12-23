@@ -1,0 +1,1156 @@
+{
+  "schema_version": "1.0",
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "water_kinetics_physicist",
+  "monomers_tzvp": {
+    "H2": {
+      "symbols": [
+        "H",
+        "H"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.38,
+      "initial_scramble_kabsch_rmsd_A": 0.38,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.000702,
+      "opt_gas_steps": 12,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.000861,
+      "opt_pcm_steps": 12,
+      "gas_geometry": {
+        "r_HH_A": 0.7438
+      },
+      "pcm_geometry": {
+        "r_HH_A": 0.7445
+      },
+      "gas_coords_A": [
+        [
+          -0.001883,
+          0.0,
+          0.0
+        ],
+        [
+          0.741883,
+          -0.0,
+          0.0
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          -0.002237,
+          0.0,
+          0.0
+        ],
+        [
+          0.742237,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -1.1796750106799232,
+        "dipole_D": 1.6380627963167068e-14,
+        "dipole_vec_D": [
+          -1.6367051282407053e-14,
+          4.3329543281007834e-16,
+          5.0681343180151e-16
+        ],
+        "freqs_cm1": [
+          4420.2
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 4420.2,
+        "zpe_ha": 0.010069962432638,
+        "zpe_kcal_mol": 6.318996829939847,
+        "zpe_ev": 0.27401763723710154,
+        "g_corr_1atm_ha": -0.0007657478573219745,
+        "g_corr_1atm_kcal_mol": -0.48051403521305797,
+        "g_tot_1atm_ha": -1.1804407585372452,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -1.1799771804672863,
+        "dipole_D": 2.891816203422182e-15,
+        "dipole_vec_D": [
+          2.821905393518457e-15,
+          6.25745127205331e-16,
+          -8.884784851254462e-17
+        ],
+        "freqs_cm1": [
+          4408.44
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 4408.44,
+        "zpe_ha": 0.010043160857103755,
+        "zpe_kcal_mol": 6.30217858737229,
+        "zpe_ev": 0.27328832921323815,
+        "g_corr_1atm_ha": -0.0007943471877971398,
+        "g_corr_1atm_kcal_mol": -0.4984603860380857,
+        "g_tot_1atm_ha": -1.1807715276550834,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "dipole_gas_D": 0.0,
+      "dipole_pcm_D": 0.0,
+      "dipole_ddcosmo_D": 0.0,
+      "dipole_smd_D": 0.0,
+      "dipole_shift_pcm_minus_gas_D": -0.0,
+      "dipole_amplification_ratio": null,
+      "delta_G_solv_pcm_eV": -0.00822,
+      "delta_G_solv_pcm_kcal_mol": -0.1896,
+      "delta_G_solv_pcm_vertical_kcal_mol": -0.1894,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -0.2064,
+      "delta_G_solv_ddcosmo_kcal_mol": -0.0798,
+      "delta_G_solv_smd_kcal_mol": 1.6493,
+      "delta_G_solv_smd_elec_kcal_mol": -0.2815,
+      "smd_cds_non_elec_kcal_mol": 1.9308,
+      "continuum_spread_range_kcal_mol": 1.8389,
+      "continuum_spread_std_kcal_mol": 0.8422,
+      "elapsed_s": 4.76
+    },
+    "H2O": {
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.559,
+      "initial_scramble_kabsch_rmsd_A": 0.363,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.001447,
+      "opt_gas_steps": 13,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.002164,
+      "opt_pcm_steps": 32,
+      "gas_geometry": {
+        "r_OH_A": 0.9627,
+        "angle_HOH_deg": 105.247
+      },
+      "pcm_geometry": {
+        "r_OH_A": 0.9652,
+        "angle_HOH_deg": 104.44
+      },
+      "gas_coords_A": [
+        [
+          0.4762,
+          0.238315,
+          -0.161639
+        ],
+        [
+          0.772223,
+          -0.477339,
+          0.41024
+        ],
+        [
+          -0.229761,
+          0.675855,
+          0.325137
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          0.511857,
+          0.304129,
+          -0.125031
+        ],
+        [
+          0.758269,
+          -0.505202,
+          0.339559
+        ],
+        [
+          -0.250574,
+          0.639125,
+          0.362901
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -76.4630245979208,
+        "dipole_D": 2.063710621925092,
+        "dipole_vec_D": [
+          -0.7238193673772486,
+          -0.49102944872318866,
+          1.8691915725635642
+        ],
+        "freqs_cm1": [
+          1617.06,
+          3785.19,
+          3890.37
+        ],
+        "n_modes": 3,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1617.06,
+        "zpe_ha": 0.021170134921491213,
+        "zpe_kcal_mol": 13.284460230429818,
+        "zpe_ev": 0.5760687182283762,
+        "g_corr_1atm_ha": 0.0035258463244076665,
+        "g_corr_1atm_kcal_mol": 2.2125019726563693,
+        "g_tot_1atm_ha": -76.4594987515964,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -76.47345789148916,
+        "dipole_D": 2.3985155976751265,
+        "dipole_vec_D": [
+          -1.0463262353594633,
+          -0.9617213818073589,
+          1.9321414195818862
+        ],
+        "freqs_cm1": [
+          1601.42,
+          3765.61,
+          3849.74
+        ],
+        "n_modes": 3,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1601.42,
+        "zpe_ha": 0.020997350722172813,
+        "zpe_kcal_mol": 13.176036508389116,
+        "zpe_ev": 0.5713670206435194,
+        "g_corr_1atm_ha": 0.003342587324965507,
+        "g_corr_1atm_kcal_mol": 2.0975052142990895,
+        "g_tot_1atm_ha": -76.4701153041642,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "dipole_gas_D": 2.0637,
+      "dipole_pcm_D": 2.3985,
+      "dipole_ddcosmo_D": 2.3265,
+      "dipole_smd_D": 2.533,
+      "dipole_shift_pcm_minus_gas_D": 0.3348,
+      "dipole_amplification_ratio": 1.1622,
+      "delta_G_solv_pcm_eV": -0.2839,
+      "delta_G_solv_pcm_kcal_mol": -6.547,
+      "delta_G_solv_pcm_vertical_kcal_mol": -6.5246,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -6.6554,
+      "delta_G_solv_ddcosmo_kcal_mol": -4.6866,
+      "delta_G_solv_smd_kcal_mol": -8.1189,
+      "delta_G_solv_smd_elec_kcal_mol": -9.5689,
+      "smd_cds_non_elec_kcal_mol": 1.45,
+      "continuum_spread_range_kcal_mol": 3.4323,
+      "continuum_spread_std_kcal_mol": 1.4029,
+      "elapsed_s": 96.71
+    },
+    "CO": {
+      "symbols": [
+        "C",
+        "O"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.38,
+      "initial_scramble_kabsch_rmsd_A": 0.38,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.002113,
+      "opt_gas_steps": 13,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.001866,
+      "opt_pcm_steps": 14,
+      "gas_geometry": {
+        "r_CO_A": 1.1249
+      },
+      "pcm_geometry": {
+        "r_CO_A": 1.1247
+      },
+      "gas_coords_A": [
+        [
+          0.002579,
+          -0.0,
+          0.0
+        ],
+        [
+          1.127497,
+          0.0,
+          -0.0
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          0.002711,
+          -0.0,
+          0.0
+        ],
+        [
+          1.127371,
+          0.0,
+          -0.0
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -113.36252122459838,
+        "dipole_D": 0.10682124968185025,
+        "dipole_vec_D": [
+          0.10682124968185025,
+          -2.181036495159807e-14,
+          1.883009385369112e-14
+        ],
+        "freqs_cm1": [
+          2213.71
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 2213.71,
+        "zpe_ha": 0.005043207500617941,
+        "zpe_kcal_mol": 3.1646604863038457,
+        "zpe_ev": 0.13723266721797855,
+        "g_corr_1atm_ha": -0.014074823721088592,
+        "g_corr_1atm_kcal_mol": -8.832085230751147,
+        "g_tot_1atm_ha": -113.37659604831947,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 1
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -113.36334904171545,
+        "dipole_D": 0.12150457294556263,
+        "dipole_vec_D": [
+          0.12150457294556263,
+          -1.88398421536547e-15,
+          -3.2876707251982048e-15
+        ],
+        "freqs_cm1": [
+          2209.12
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 2209.12,
+        "zpe_ha": 0.005032747191218866,
+        "zpe_kcal_mol": 3.1580965430542944,
+        "zpe_ev": 0.1369480276986678,
+        "g_corr_1atm_ha": -0.014084852282749694,
+        "g_corr_1atm_kcal_mol": -8.838378248204714,
+        "g_tot_1atm_ha": -113.3774338939982,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 1
+      },
+      "dipole_gas_D": 0.1068,
+      "dipole_pcm_D": 0.1215,
+      "dipole_ddcosmo_D": 0.1229,
+      "dipole_smd_D": 0.133,
+      "dipole_shift_pcm_minus_gas_D": 0.0147,
+      "dipole_amplification_ratio": 1.1375,
+      "delta_G_solv_pcm_eV": -0.02253,
+      "delta_G_solv_pcm_kcal_mol": -0.5195,
+      "delta_G_solv_pcm_vertical_kcal_mol": -0.5194,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -0.526,
+      "delta_G_solv_ddcosmo_kcal_mol": -0.4512,
+      "delta_G_solv_smd_kcal_mol": 5.5626,
+      "delta_G_solv_smd_elec_kcal_mol": -0.8361,
+      "smd_cds_non_elec_kcal_mol": 6.3987,
+      "continuum_spread_range_kcal_mol": 6.082,
+      "continuum_spread_std_kcal_mol": 2.8511,
+      "elapsed_s": 66.17
+    },
+    "CO2": {
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.5461,
+      "initial_scramble_kabsch_rmsd_A": 0.4171,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.000789,
+      "opt_gas_steps": 15,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.002368,
+      "opt_pcm_steps": 16,
+      "gas_geometry": {
+        "r_CO_A": 1.1597,
+        "angle_OCO_deg": 179.9996
+      },
+      "pcm_geometry": {
+        "r_CO_A": 1.1594,
+        "angle_OCO_deg": 179.9993
+      },
+      "gas_coords_A": [
+        [
+          0.292625,
+          -0.124607,
+          0.117298
+        ],
+        [
+          1.445569,
+          -0.024958,
+          0.19317
+        ],
+        [
+          -0.860319,
+          -0.224255,
+          0.041418
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          0.292619,
+          -0.124602,
+          0.117294
+        ],
+        [
+          1.445229,
+          -0.02488,
+          0.193349
+        ],
+        [
+          -0.859976,
+          -0.224336,
+          0.041237
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -188.6699397783043,
+        "dipole_D": 1.2181422768066954e-05,
+        "dipole_vec_D": [
+          6.265370409980894e-06,
+          6.65901111856915e-08,
+          1.0446423313134889e-05
+        ],
+        "freqs_cm1": [
+          677.05,
+          677.26,
+          1370.84,
+          2410.03
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 677.05,
+        "zpe_ha": 0.011698810614534696,
+        "zpe_kcal_mol": 7.341114495890479,
+        "zpe_ev": 0.31834085425076786,
+        "g_corr_1atm_ha": -0.00899075701860852,
+        "g_corr_1atm_kcal_mol": -5.641785208176157,
+        "g_tot_1atm_ha": -188.6789305353229,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -188.67288959883172,
+        "dipole_D": 0.00010328154640234832,
+        "dipole_vec_D": [
+          -0.00010253518199965624,
+          1.2255171344325046e-05,
+          -1.8506903790304848e-06
+        ],
+        "freqs_cm1": [
+          668.44,
+          669.91,
+          1372.21,
+          2371.39
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 668.44,
+        "zpe_ha": 0.011577559084252752,
+        "zpe_kcal_mol": 7.26502801189391,
+        "zpe_ev": 0.31504143202734874,
+        "g_corr_1atm_ha": -0.009114416212980814,
+        "g_corr_1atm_kcal_mol": -5.719382524199782,
+        "g_tot_1atm_ha": -188.6820040150447,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "dipole_gas_D": 0.0,
+      "dipole_pcm_D": 0.0001,
+      "dipole_ddcosmo_D": 0.0001,
+      "dipole_smd_D": 0.0001,
+      "dipole_shift_pcm_minus_gas_D": 0.0001,
+      "dipole_amplification_ratio": null,
+      "delta_G_solv_pcm_eV": -0.08027,
+      "delta_G_solv_pcm_kcal_mol": -1.851,
+      "delta_G_solv_pcm_vertical_kcal_mol": -1.8508,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -1.9271,
+      "delta_G_solv_ddcosmo_kcal_mol": -1.6044,
+      "delta_G_solv_smd_kcal_mol": 2.7001,
+      "delta_G_solv_smd_elec_kcal_mol": -2.8585,
+      "smd_cds_non_elec_kcal_mol": 5.5586,
+      "continuum_spread_range_kcal_mol": 4.5511,
+      "continuum_spread_std_kcal_mol": 2.0897,
+      "elapsed_s": 280.38
+    },
+    "NH3": {
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.6248,
+      "initial_scramble_kabsch_rmsd_A": 0.5167,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.002289,
+      "opt_gas_steps": 25,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.002353,
+      "opt_pcm_steps": 45,
+      "gas_geometry": {
+        "r_NH_A": 1.0136,
+        "angle_HNH_deg": 107.3394
+      },
+      "pcm_geometry": {
+        "r_NH_A": 1.0155,
+        "angle_HNH_deg": 106.3054
+      },
+      "gas_coords_A": [
+        [
+          0.187726,
+          -0.250612,
+          0.056416
+        ],
+        [
+          1.123783,
+          -0.039795,
+          -0.270122
+        ],
+        [
+          -0.398763,
+          0.542988,
+          -0.174954
+        ],
+        [
+          -0.148622,
+          -1.041586,
+          -0.480736
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          0.140785,
+          -0.148533,
+          -0.49861
+        ],
+        [
+          1.122661,
+          -0.052506,
+          -0.257655
+        ],
+        [
+          -0.365453,
+          0.490576,
+          0.106835
+        ],
+        [
+          -0.13168,
+          -1.085095,
+          -0.21594
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -56.58572032257881,
+        "dipole_D": 1.673121575035636,
+        "dipole_vec_D": [
+          0.019844315701914826,
+          0.3200496644754973,
+          -1.642105423002181
+        ],
+        "freqs_cm1": [
+          1024.92,
+          1671.03,
+          1671.09,
+          3464.25,
+          3584.77,
+          3584.88
+        ],
+        "n_modes": 6,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1024.92,
+        "zpe_ha": 0.03417465222527073,
+        "zpe_kcal_mol": 21.444918044168986,
+        "zpe_ev": 0.9299396615241552,
+        "g_corr_1atm_ha": 0.0161456704312144,
+        "g_corr_1atm_kcal_mol": 10.131561160687493,
+        "g_tot_1atm_ha": -56.569574652147594,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 3
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -56.593690691838795,
+        "dipole_D": 2.088492400644446,
+        "dipole_vec_D": [
+          0.3646078622044177,
+          -0.3610087447760605,
+          2.0244837121013197
+        ],
+        "freqs_cm1": [
+          1082.71,
+          1640.2,
+          1640.97,
+          3451.89,
+          3558.56,
+          3558.97
+        ],
+        "n_modes": 6,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1082.71,
+        "zpe_ha": 0.03402053765374987,
+        "zpe_kcal_mol": 21.34820969044847,
+        "zpe_ev": 0.925745990392366,
+        "g_corr_1atm_ha": 0.015987464769892767,
+        "g_corr_1atm_kcal_mol": 10.03228560935775,
+        "g_tot_1atm_ha": -56.5777032270689,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 3
+      },
+      "dipole_gas_D": 1.6731,
+      "dipole_pcm_D": 2.0885,
+      "dipole_ddcosmo_D": 2.003,
+      "dipole_smd_D": 2.1126,
+      "dipole_shift_pcm_minus_gas_D": 0.4154,
+      "dipole_amplification_ratio": 1.2483,
+      "delta_G_solv_pcm_eV": -0.21688,
+      "delta_G_solv_pcm_kcal_mol": -5.0015,
+      "delta_G_solv_pcm_vertical_kcal_mol": -4.933,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -5.0982,
+      "delta_G_solv_ddcosmo_kcal_mol": -3.4202,
+      "delta_G_solv_smd_kcal_mol": -3.5562,
+      "delta_G_solv_smd_elec_kcal_mol": -5.7368,
+      "smd_cds_non_elec_kcal_mol": 2.1806,
+      "continuum_spread_range_kcal_mol": 1.5813,
+      "continuum_spread_std_kcal_mol": 0.7155,
+      "elapsed_s": 184.53
+    },
+    "HCN": {
+      "symbols": [
+        "H",
+        "C",
+        "N"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.6166,
+      "initial_scramble_kabsch_rmsd_A": 0.3944,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.000482,
+      "opt_gas_steps": 17,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.001168,
+      "opt_pcm_steps": 38,
+      "gas_geometry": {
+        "r_CH_A": 1.0668,
+        "r_CN_A": 1.1462,
+        "angle_HCN_deg": 179.9986
+      },
+      "pcm_geometry": {
+        "r_CH_A": 1.0717,
+        "r_CN_A": 1.1461,
+        "angle_HCN_deg": 179.9805
+      },
+      "gas_coords_A": [
+        [
+          -0.652395,
+          -0.116868,
+          0.253924
+        ],
+        [
+          0.405278,
+          0.014888,
+          0.20956
+        ],
+        [
+          1.541683,
+          0.15648,
+          0.161894
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          -0.666848,
+          0.012764,
+          0.203595
+        ],
+        [
+          0.404847,
+          0.013461,
+          0.202226
+        ],
+        [
+          1.550972,
+          0.014378,
+          0.200412
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -93.46424769551001,
+        "dipole_D": 3.030480775667952,
+        "dipole_vec_D": [
+          -3.0046306459004177,
+          -0.3743331886893876,
+          0.1260280812148803
+        ],
+        "freqs_cm1": [
+          767.05,
+          767.11,
+          2203.06,
+          3445.11
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 767.05,
+        "zpe_ha": 0.01636255981244407,
+        "zpe_kcal_mol": 10.267661302232794,
+        "zpe_ev": 0.4452479350294965,
+        "g_corr_1atm_ha": -0.002996400469825744,
+        "g_corr_1atm_kcal_mol": -1.8802696829027785,
+        "g_tot_1atm_ha": -93.46724409597984,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 1
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -93.47344930315762,
+        "dipole_D": 3.832701647254462,
+        "dipole_vec_D": [
+          -3.8326965191279743,
+          -0.002834777423191764,
+          0.005592241799047502
+        ],
+        "freqs_cm1": [
+          806.89,
+          806.89,
+          2201.13,
+          3401.96
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 806.89,
+        "zpe_ha": 0.016441222155413965,
+        "zpe_kcal_mol": 10.317022667698405,
+        "zpe_ev": 0.4473884464270647,
+        "g_corr_1atm_ha": -0.0029106772833955574,
+        "g_corr_1atm_kcal_mol": -1.8264775712709589,
+        "g_tot_1atm_ha": -93.47635998044102,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 1
+      },
+      "dipole_gas_D": 3.0305,
+      "dipole_pcm_D": 3.8327,
+      "dipole_ddcosmo_D": 3.7029,
+      "dipole_smd_D": 3.9668,
+      "dipole_shift_pcm_minus_gas_D": 0.8022,
+      "dipole_amplification_ratio": 1.2647,
+      "delta_G_solv_pcm_eV": -0.25039,
+      "delta_G_solv_pcm_kcal_mol": -5.7741,
+      "delta_G_solv_pcm_vertical_kcal_mol": -5.755,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -5.7247,
+      "delta_G_solv_ddcosmo_kcal_mol": -4.6072,
+      "delta_G_solv_smd_kcal_mol": -2.0421,
+      "delta_G_solv_smd_elec_kcal_mol": -7.116,
+      "smd_cds_non_elec_kcal_mol": 5.0739,
+      "continuum_spread_range_kcal_mol": 3.732,
+      "continuum_spread_std_kcal_mol": 1.5588,
+      "elapsed_s": 200.35
+    },
+    "H2S": {
+      "symbols": [
+        "S",
+        "H",
+        "H"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.6562,
+      "initial_scramble_kabsch_rmsd_A": 0.5607,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.001893,
+      "opt_gas_steps": 15,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.002394,
+      "opt_pcm_steps": 38,
+      "gas_geometry": {
+        "r_SH_A": 1.3427,
+        "angle_HSH_deg": 92.556
+      },
+      "pcm_geometry": {
+        "r_SH_A": 1.3435,
+        "angle_HSH_deg": 93.1378
+      },
+      "gas_coords_A": [
+        [
+          0.083879,
+          0.028218,
+          -0.261511
+        ],
+        [
+          1.388164,
+          -0.193767,
+          -0.032798
+        ],
+        [
+          0.104322,
+          1.194879,
+          0.40274
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          0.141531,
+          0.150623,
+          -0.405317
+        ],
+        [
+          1.349466,
+          -0.262696,
+          0.012954
+        ],
+        [
+          0.084764,
+          1.14083,
+          0.500897
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -399.42537194496833,
+        "dipole_D": 1.11145196390891,
+        "dipole_vec_D": [
+          0.7933081025061487,
+          0.5657146905451522,
+          0.5347472407375934
+        ],
+        "freqs_cm1": [
+          1215.48,
+          2681.88,
+          2695.37
+        ],
+        "n_modes": 3,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1215.48,
+        "zpe_ha": 0.015019341060797211,
+        "zpe_kcal_mol": 9.42477880983518,
+        "zpe_ev": 0.40869709076558003,
+        "g_corr_1atm_ha": -0.003884266750844745,
+        "g_corr_1atm_kcal_mol": -2.4374141859433722,
+        "g_tot_1atm_ha": -399.4292562117192,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -399.4298507587221,
+        "dipole_D": 1.4882901525298424,
+        "dipole_vec_D": [
+          0.926896240855125,
+          0.4658373321930395,
+          1.0671768910266055
+        ],
+        "freqs_cm1": [
+          1195.57,
+          2679.66,
+          2692.25
+        ],
+        "n_modes": 3,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1195.57,
+        "zpe_ha": 0.01496181527388364,
+        "zpe_kcal_mol": 9.38868083354398,
+        "zpe_ev": 0.4071317343587704,
+        "g_corr_1atm_ha": -0.004597901739032295,
+        "g_corr_1atm_kcal_mol": -2.8852269020539683,
+        "g_tot_1atm_ha": -399.43444866046116,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "dipole_gas_D": 1.1115,
+      "dipole_pcm_D": 1.4883,
+      "dipole_ddcosmo_D": 1.3885,
+      "dipole_smd_D": 1.4411,
+      "dipole_shift_pcm_minus_gas_D": 0.3768,
+      "dipole_amplification_ratio": 1.3391,
+      "delta_G_solv_pcm_eV": -0.12187,
+      "delta_G_solv_pcm_kcal_mol": -2.8105,
+      "delta_G_solv_pcm_vertical_kcal_mol": -2.761,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -2.8466,
+      "delta_G_solv_ddcosmo_kcal_mol": -1.8903,
+      "delta_G_solv_smd_kcal_mol": -1.3777,
+      "delta_G_solv_smd_elec_kcal_mol": -2.3885,
+      "smd_cds_non_elec_kcal_mol": 1.0108,
+      "continuum_spread_range_kcal_mol": 1.4328,
+      "continuum_spread_std_kcal_mol": 0.5928,
+      "elapsed_s": 159.66
+    },
+    "CH2O": {
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "initial_scramble_raw_rmsd_A": 0.3946,
+      "initial_scramble_kabsch_rmsd_A": 0.3863,
+      "opt_gas_converged": true,
+      "opt_gas_fmax_eV_A": 0.002035,
+      "opt_gas_steps": 23,
+      "opt_pcm_converged": true,
+      "opt_pcm_fmax_eV_A": 0.00242,
+      "opt_pcm_steps": 20,
+      "gas_geometry": {
+        "r_CO_A": 1.1989,
+        "r_CH_A": 1.1074,
+        "angle_HCH_deg": 115.9037
+      },
+      "pcm_geometry": {
+        "r_CO_A": 1.206,
+        "r_CH_A": 1.1035,
+        "angle_HCH_deg": 116.3759
+      },
+      "gas_coords_A": [
+        [
+          -0.039101,
+          0.029348,
+          0.020866
+        ],
+        [
+          1.156821,
+          0.027287,
+          0.104899
+        ],
+        [
+          -0.624964,
+          0.968843,
+          -0.001744
+        ],
+        [
+          -0.625621,
+          -0.908113,
+          -0.038919
+        ]
+      ],
+      "pcm_coords_A": [
+        [
+          -0.043834,
+          0.029357,
+          0.020482
+        ],
+        [
+          1.159242,
+          0.026717,
+          0.104622
+        ],
+        [
+          -0.623337,
+          0.96823,
+          -0.001409
+        ],
+        [
+          -0.624939,
+          -0.906942,
+          -0.038596
+        ]
+      ],
+      "gas_hessian_thermo": {
+        "e_tot_ha": -114.55428297590473,
+        "dipole_D": 2.3308164537104026,
+        "dipole_vec_D": [
+          -2.3250798026951496,
+          0.004012549520607275,
+          -0.16338038876366373
+        ],
+        "freqs_cm1": [
+          1202.41,
+          1266.83,
+          1534.88,
+          1819.76,
+          2881.54,
+          2937.08
+        ],
+        "n_modes": 6,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1202.41,
+        "zpe_ha": 0.026523588848519967,
+        "zpe_kcal_mol": 16.64380328860067,
+        "zpe_ev": 0.7217436207868569,
+        "g_corr_1atm_ha": 0.005524618323320851,
+        "g_corr_1atm_kcal_mol": 3.466750338466433,
+        "g_tot_1atm_ha": -114.5487583575814,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "pcm_hessian_thermo": {
+        "e_tot_ha": -114.5607926668635,
+        "dipole_D": 3.0070744901815214,
+        "dipole_vec_D": [
+          -2.9997038535339433,
+          0.0065932971819847325,
+          -0.21031003073162427
+        ],
+        "freqs_cm1": [
+          1218.72,
+          1262.43,
+          1526.7,
+          1782.54,
+          2919.01,
+          2990.55
+        ],
+        "n_modes": 6,
+        "n_imag": 0,
+        "n_imag_gt_10cm1": 0,
+        "min_freq_cm1": 1218.72,
+        "zpe_ha": 0.02665444733419528,
+        "zpe_kcal_mol": 16.72591822812348,
+        "zpe_ev": 0.725304461584133,
+        "g_corr_1atm_ha": 0.005649133597671607,
+        "g_corr_1atm_kcal_mol": 3.5448848527870984,
+        "g_tot_1atm_ha": -114.55514353326583,
+        "dg_1atm_to_1m_kcal_mol": 1.894328445494146,
+        "dg_1atm_to_1m_ev": 0.08214585617861697,
+        "rot_sym_applied": 2
+      },
+      "dipole_gas_D": 2.3308,
+      "dipole_pcm_D": 3.0071,
+      "dipole_ddcosmo_D": 2.9073,
+      "dipole_smd_D": 3.2563,
+      "dipole_shift_pcm_minus_gas_D": 0.6763,
+      "dipole_amplification_ratio": 1.2901,
+      "delta_G_solv_pcm_eV": -0.17714,
+      "delta_G_solv_pcm_kcal_mol": -4.0849,
+      "delta_G_solv_pcm_vertical_kcal_mol": -4.0303,
+      "delta_G_solv_pcm_with_zpe_kcal_mol": -4.0028,
+      "delta_G_solv_ddcosmo_kcal_mol": -3.2565,
+      "delta_G_solv_smd_kcal_mol": -1.7177,
+      "delta_G_solv_smd_elec_kcal_mol": -5.8184,
+      "smd_cds_non_elec_kcal_mol": 4.1007,
+      "continuum_spread_range_kcal_mol": 2.3672,
+      "continuum_spread_std_kcal_mol": 0.9808,
+      "elapsed_s": 180.73
+    }
+  },
+  "temperature_sensitivity_298_vs_353K": {
+    "H2O": {
+      "eps_298K": 78.4,
+      "eps_353K": 61.0,
+      "mode": "vertical_SP_on_eps78.4_relaxed_geom",
+      "delta_G_solv_298K_kcal_mol": -6.547,
+      "delta_G_solv_353K_kcal_mol": -6.5079,
+      "shift_353_minus_298_kcal_mol": 0.0391,
+      "shift_353_minus_298_eV": 0.0017,
+      "dipole_298K_D": 2.3985,
+      "dipole_353K_D": 2.3966
+    },
+    "CO2": {
+      "eps_298K": 78.4,
+      "eps_353K": 61.0,
+      "mode": "vertical_SP_on_eps78.4_relaxed_geom",
+      "delta_G_solv_298K_kcal_mol": -1.851,
+      "delta_G_solv_353K_kcal_mol": -1.8402,
+      "shift_353_minus_298_kcal_mol": 0.0108,
+      "shift_353_minus_298_eV": 0.00047,
+      "dipole_298K_D": 0.0001,
+      "dipole_353K_D": 0.0001
+    },
+    "NH3": {
+      "eps_298K": 78.4,
+      "eps_353K": 61.0,
+      "mode": "vertical_SP_on_eps78.4_relaxed_geom",
+      "delta_G_solv_298K_kcal_mol": -5.0015,
+      "delta_G_solv_353K_kcal_mol": -4.9702,
+      "shift_353_minus_298_kcal_mol": 0.0313,
+      "shift_353_minus_298_eV": 0.00136,
+      "dipole_298K_D": 2.0885,
+      "dipole_353K_D": 2.0862
+    },
+    "HCN": {
+      "eps_298K": 78.4,
+      "eps_353K": 61.0,
+      "mode": "vertical_SP_on_eps78.4_relaxed_geom",
+      "delta_G_solv_298K_kcal_mol": -5.7741,
+      "delta_G_solv_353K_kcal_mol": -5.7386,
+      "shift_353_minus_298_kcal_mol": 0.0355,
+      "shift_353_minus_298_eV": 0.00154,
+      "dipole_298K_D": 3.8327,
+      "dipole_353K_D": 3.8278
+    },
+    "H2S": {
+      "eps_298K": 78.4,
+      "eps_353K": 61.0,
+      "mode": "vertical_SP_on_eps78.4_relaxed_geom",
+      "delta_G_solv_298K_kcal_mol": -2.8105,
+      "delta_G_solv_353K_kcal_mol": -2.7928,
+      "shift_353_minus_298_kcal_mol": 0.0177,
+      "shift_353_minus_298_eV": 0.00077,
+      "dipole_298K_D": 1.4883,
+      "dipole_353K_D": 1.4858
+    }
+  },
+  "svp_monomer_baselines": {},
+  "explicit_clusters": {},
+  "bonus_discovered_carbene_HCOH": {
+    "note": "Earlier CH2O scramble crossed into hydroxymethylene carbene (:C(H)-OH), N_imag=0 in gas & water.",
+    "dipole_gas_D": 3.4589,
+    "dipole_pcm_D": 4.375,
+    "delta_G_solv_pcm_kcal_mol": -8.9154,
+    "pcm_geometry": {
+      "r_CO_A": 1.2986,
+      "r_CH_A": 1.5235,
+      "angle_HCH_deg": 80.7441
+    }
+  },
+  "status": "PARTIAL_WRAPUP_AT_74MIN_CAP",
+  "completed_scope": [
+    "8/11 monomers fully relaxed from >=0.363 A Kabsch-scrambled coords at RI-B3LYP/def2-TZVP in BOTH gas and liquid water (IEF-PCM eps=78.4) with analytical Hessians N_imag=0/0: H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O.",
+    "IEF-PCM vs ddCOSMO vs SMD (water incl. non-electrostatic CDS term) solvation cross-checks for all 8 completed monomers.",
+    "Temperature sensitivity of water dielectric (eps=78.4 at 298.15 K vs eps=61.0 at 353.15 K) for H2O, CO2, NH3, HCN, H2S.",
+    "Bonus discovery logged: earlier unguarded CH2O scramble relaxed into hydroxymethylene carbene (:C(H)-OH), N_imag=0 gas & PCM."
+  ],
+  "deferred_to_next_cycle": [
+    "Remaining 3 monomers (HCOOH, HNC, cis-HCOOH) \u2014 resumable directly via: python src/rung2_water_solvation.py --phase monomers",
+    "HCOOH dielectric temperature sensitivity (298.15 K vs 353.15 K)",
+    "13 explicit microsolvation clusters (H2O_dimer, H2O_trimer, H2O\u00b7X, and 2-water proton-relay bridges (H2O)2\u00b7HCN, (H2O)2\u00b7CH2O, (H2O)2\u00b7CO2) \u2014 resumable via --phase clusters1 / --phase clusters2",
+    "H2O_dimer MP2/def2-TZVP (CP) & CCSD(T)/def2-SVP (CP) benchmarks + alternate H-bond isomers \u2014 resumable via --phase finalize"
+  ],
+  "methods": {
+    "monomers": "RI-B3LYP/def2-TZVP (density_fit, SVP pre-relax from >=0.363 A Kabsch-scrambled coords), symmetry=False, grid_level=3, conv_tol=1e-10, IEF-PCM (eps=78.4, lebedev=11; validated vs DF=False leb=29 grid=4 within 0.13 kcal/mol & 6 cm^-1 on H2O and 0.001 kcal/mol & 0.1 cm^-1 for DF on CO2)",
+    "solvation_cross_check": "IEF-PCM (DF, leb=11) vs ddCOSMO (eps=78.4, leb=17) vs SMD (water, incl. CDS term)",
+    "pyscf_note": "In PySCF 2.15.1, ddCOSMO().Hessian() crashes with AttributeError(surface); IEF-PCM analytical Hessian works natively.",
+    "standard_state": "1 atm ideal gas -> 1 M aqueous compression term = +RT ln(24.465) = +1.893 kcal/mol (+0.0821 eV) at 298.15 K"
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, B3LYP without empirical D3BJ dispersion (dftd3 not installed in venv).",
+    "RI-JK density fitting (def2-universal-jkfit) and IEF-PCM lebedev_order=11 used for gas/PCM optimizations & analytical Hessians; validated against exact 4-center DF=False & leb=29 on H2O and CO2.",
+    "Continuum dielectric eps=78.4 at 298.15 K; warm 80 C prebiotic pond sensitivity checked at eps=61.0 (vertical SP on eps=78.4 relaxed geometry).",
+    "SMD includes non-electrostatic CDS term (exposes large +6.40 kcal/mol cavitation penalty on CO carbon); PCM and ddCOSMO are purely electrostatic.",
+    "Gas-phase RRHO entropy used for monomer thermo (liquid-water librational hindrance deferred to explicit microsolvation clusters next cycle).",
+    "HCOOH, HNC, cis-HCOOH, explicit microsolvation clusters, and H2O_dimer MP2/CCSD(T) deferred cleanly at the 74/75 min marathon cap."
+  ],
+  "summary": {
+    "monomers_completed": "8/11",
+    "monomers_n_imag_zero_gas": "8/8",
+    "monomers_n_imag_zero_pcm": "8/8",
+    "min_initial_scramble_kabsch_rmsd_A": 0.363,
+    "h2o_minus_h2s_angle_gas_deg": 12.691,
+    "h2o_minus_h2s_angle_pcm_deg": 11.302,
+    "mean_dG_solv_polar_4_pcm_kcal_mol": -5.352,
+    "mean_dG_solv_nonpolar_3_pcm_kcal_mol": -0.853,
+    "mean_continuum_spread_kcal_mol": 3.127,
+    "max_continuum_spread_kcal_mol": 6.082,
+    "temp_shift_range_298_to_353K_kcal_mol": [
+      0.0108,
+      0.0391
+    ],
+    "standard_state_1atm_to_1M_kcal_mol": 1.8943,
+    "diff_encounter_0p1M_ns": 1.429,
+    "wrapup_temp_runtime_s": 4.66
+  }
+}

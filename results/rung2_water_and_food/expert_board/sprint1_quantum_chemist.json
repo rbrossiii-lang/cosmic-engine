@@ -1,0 +1,52 @@
+{
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "quantum_chemist",
+  "verdict": "PASS",
+  "key_findings": [
+    "All 9 feedstocks + 2 controls (HNC, cis-HCOOH) relaxed from blind distorted 3D starts (min Kabsch RMSD = 0.352 A, symmetry=False) to verified N_imag = 0 valleys on both PySCF harmonic_analysis and independent Eckart-projected mass-weighted Hessians (max diff <= 0.001 cm^-1).",
+    "3-seed random-scramble checks (RMSD 0.36-0.50 A) on H2O, CO2, NH3, H2S, CH2O all converged to identical valleys (max_dE = 4.00e-05 eV, max_RMSD = 0.00006 A).",
+    "NIST CCCBDB blind residuals: bond MAE = 0.0037 A (max 0.0068 A), angle MAE = 0.38 deg, dipole MAE = 0.080 D.",
+    "B3LYP/def2-TZVP vs CCSD(T)/CBS(DZ,TZ) atomization MAE = 0.092 eV (0.042 eV/bond), CBS(TZ,QZ) 6-mol MAE = 0.097 eV (raw finite-basis cc-pVTZ MAE = 0.325 eV, BSIE-dominated).",
+    "Ordering laws confirmed at DFT & CCSD(T): H2O-H2S angle = 12.69 deg (>8), HNC-HCN = 0.643 eV (14.83 kcal/mol, CBS34=0.641 eV), cis-trans HCOOH = 0.194 eV (4.48 kcal/mol)."
+  ],
+  "quantitative_receipts": {
+    "molecules_verified": 11,
+    "primary_feedstocks_verified": 9,
+    "controls_verified": 2,
+    "all_n_imag_zero_gas": true,
+    "min_initial_kabsch_rmsd_A": 0.35245,
+    "multi_seed_same_valley_all_5": true,
+    "bond_length_mae_vs_nist_A": 0.0037,
+    "bond_angle_mae_vs_nist_deg": 0.378,
+    "dipole_mae_vs_nist_D": 0.0803,
+    "ccsd_t_cbs_dz_tz_vs_dft_mae_eV": 0.09206,
+    "ccsd_t_cbs_dz_tz_vs_dft_mae_per_bond_eV": 0.04209,
+    "ccsd_t_cbs_tz_qz_subset_mae_eV": 0.09715,
+    "ccsd_t_cbs_tz_qz_subset_mae_per_bond_eV": 0.0619,
+    "ccsd_t_raw_tz_vs_dft_mae_eV": 0.32522,
+    "ccsd_t_raw_tz_vs_dft_mae_per_bond_eV": 0.14599,
+    "max_t1_diagnostic_closed_shell": 0.018198,
+    "h2o_minus_h2s_angle_deg": 12.687,
+    "hnc_minus_hcn_ccsdt_tz_eV": 0.64321,
+    "cis_minus_trans_hcooh_ccsdt_tz_eV": 0.19439,
+    "total_elapsed_s": 2102.53
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, gas-phase isolated molecules, T=298.15 K, P=1 atm (101325 Pa)",
+    "DFT optimization/Hessian: B3LYP/def2-TZVP, grids.level=3 (auto-bumped to 4 if soft/imag), conv_tol=1e-10, grad.grid_response=True, hess.grid_response=False (CPU NotImplementedError in PySCF), BFGS fmax=0.002 eV/A",
+    "Wavefunction benchmark: RHF/UHF-MP2/CCSD/CCSD(T) in cc-pVDZ, cc-pVTZ (all 11 + 5 atoms), cc-pVQZ (nao <= 150) with frozen core H:0, C/N/O:1, S:5",
+    "CBS extrapolations: Halkier (1999) HF exponential alpha=1.43 (DZ,TZ) / 1.63 (TZ,QZ); Helgaker (1997) corr X^-3",
+    "Primary atomization gate scored against basis-converged CCSD(T)/CBS(DZ,TZ); raw finite-basis cc-pVTZ reported alongside explicitly",
+    "Single-point CCSD(T) evaluated on B3LYP/def2-TZVP relaxed geometries; ideal-gas RRHO thermo uses sym_number=1 under symmetry=False",
+    "state/locked_rubric.json loaded strictly post-solve for blind scoring only"
+  ],
+  "risks_or_tar_warnings": [
+    "Raw finite-basis CCSD(T)/cc-pVTZ under-binds atomization energies relative to CBS (all 9 DFT-TZ residuals positive, MAE = 0.325 eV, 0.146 eV/bond; worst CO2 = +0.532 eV). Direct TZ->QZ jumps (+0.166 to +0.279 eV across H2O, CO, NH3, HCN, H2S) prove this is basis-set incompleteness; CBS(DZ,TZ) MAE drops to 0.092 eV (0.042 eV/bond), worst CO2 = +0.208 eV.",
+    "On the 6-molecule CBS(TZ,QZ) subset (H2, H2O, CO, NH3, HCN, H2S), MAE = 0.097 eV (0.062 eV/bond), with H2O slightly under-bound by B3LYP (-0.233 eV).",
+    "Highest closed-shell T1 diagnostic is CO (0.01820), well below 0.025 threshold, confirming single-reference validity.",
+    "Isolated O atom UKS/def2-TZVP flagged stability=False due to exact spherical 2p rotational degeneracy (verified 4 stability-follow iterations yield dE = 0.000000 eV); UHF/cc-pVTZ for all 5 atoms is stable=True.",
+    "Ideal-gas thermochemistry uses sym_number=1 because PySCF symmetry=False; rotational symmetry corrections R*T*ln(sigma) apply only when comparing species across different point groups."
+  ],
+  "next_sprint_handoff": "Pass relaxed gas-phase geometries and trajectory frames into ddCOSMO liquid-water (eps=78.4) Hessian verification, explicit +1/+2 H2O microsolvation dipole polarization checks, and the Rung 2 3D interactive HTML toy; optionally add aug-cc-pVTZ or def2-TZVPPD for diffuse-function dipole validation on H2O/NH3/H2S/HCOOH and CCSD(T)/cc-pVQZ on CO2/CH2O."
+}

@@ -1,0 +1,101 @@
+{
+  "sprint": 1,
+  "rung": 2,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PASS",
+  "key_findings": [
+    "13/19 neutral closed-shell molecules (all 9 core feedstock + 4 hydration/tar-seed products) relaxed from scrambled 3D coordinates (symmetry=False, C-PCM eps=78.4) to verified N_imag = 0 aqueous minima (CH2O SVP-vs-TZVP G_corr diff = -0.0276 kcal/mol) with preserved connectivity.",
+    "Custom exact RRHO thermochemistry (explicit rotational symmetry numbers sigma) matches PySCF thermo.thermo() (matched sym_number) to max |diff| = 0.00009 kcal/mol across all 13 computed molecules.",
+    "All 22 reaction stoichiometries pass programmatic atom & charge conservation; 12/22 fully mapped with B3LYP/PBE0/MP2(def2-TZVP) thermochemistry (10 deferred to Sprint 2).",
+    "C1 core reaction sensitivity across B3LYP / PBE0 / MP2(def2-TZVP): mean spread = 7.31 kcal/mol, max spread = 10.87 kcal/mol.",
+    "CO2 + H2 -> HCOOH (R01) sits at dG(1M)=6.81 kcal/mol vs deep methane sink R06 at -31.43 kcal/mol.",
+    "Aqueous traps/drains (1 M): R09 HCN hydrolysis=-8.25, R10 CH2O hydration=3.75 kcal/mol."
+  ],
+  "quantitative_receipts": {
+    "molecules_verified_n_imag_zero": 13,
+    "molecules_deferred": 6,
+    "reactions_balanced_total": 22,
+    "reactions_mapped": 12,
+    "max_rrho_vs_pyscf_diff_kcal": 9e-05,
+    "ch2o_svp_vs_tzvp_G_corr_1M_diff_kcal": -0.0276,
+    "mean_c1_b3lyp_pbe0_mp2_spread_kcal": 7.308,
+    "max_c1_b3lyp_pbe0_mp2_spread_kcal": 10.871,
+    "total_wall_time_s": 1659.37,
+    "dG_1M_R01_CO2_H2_HCOOH_kcal": 6.81,
+    "dG_1M_R06_CO2_4H2_CH4_kcal": -31.434,
+    "dG_1M_R07_CO2_H2O_H2CO3_kcal": 13.686,
+    "dG_1M_R08_HCN_H2O_HCONH2_kcal": -13.977,
+    "dG_1M_R09_HCN_2H2O_HCOOH_NH3_kcal": -8.246,
+    "dG_1M_R10_CH2O_H2O_diol_kcal": 3.748
+  },
+  "top4_rung3_priority_reactions": [
+    {
+      "rank": 1,
+      "id": "R09_hcn_hydrolysis_drain",
+      "equation": "HCN + 2 H2O -> HCOOH + NH3",
+      "dG_1M_kcal": -8.246,
+      "dG_1M_eV": -0.3576,
+      "dG_01M_solutes_55p5M_h2o_kcal": -14.37,
+      "dG_1M_MP2_PCM_PTE_kcal": -2.183,
+      "why_rung3_needs_hill": "Major hydrolysis drain in 55.5 M water (compare step 1 R08 HCN+H2O->HCONH2 vs R11/R14) \u2014 decides HCN lifetime at 298 K!"
+    },
+    {
+      "rank": 2,
+      "id": "R01_co2_hydrogenation_hcooh",
+      "equation": "CO2 + H2 -> HCOOH",
+      "dG_1M_kcal": 6.81,
+      "dG_1M_eV": 0.2953,
+      "dG_01M_solutes_55p5M_h2o_kcal": 8.174,
+      "dG_1M_MP2_PCM_PTE_kcal": 9.122,
+      "why_rung3_needs_hill": "Core alkaline-vent carbon fixation entry (compare uncatalyzed H-H cleavage hill vs Rung 1 Fe2+/Ni2+/Mg2+ metal helpers); also benchmark against methanogenesis sink R06."
+    },
+    {
+      "rank": 3,
+      "id": "R10_ch2o_hydration_methanediol",
+      "equation": "CH2O + H2O -> CH2(OH)2",
+      "dG_1M_kcal": 3.748,
+      "dG_1M_eV": 0.1625,
+      "dG_01M_solutes_55p5M_h2o_kcal": 1.369,
+      "dG_1M_MP2_PCM_PTE_kcal": 1.833,
+      "why_rung3_needs_hill": "Gem-diol hydration trap competing directly with Strecker C-C (R11) and formose C-C (R12) in 55.5 M water."
+    },
+    {
+      "rank": 4,
+      "id": "R07_co2_hydration_h2co3",
+      "equation": "CO2 + H2O -> H2CO3",
+      "dG_1M_kcal": 13.686,
+      "dG_1M_eV": 0.5935,
+      "dG_01M_solutes_55p5M_h2o_kcal": 11.307,
+      "dG_1M_MP2_PCM_PTE_kcal": 14.574,
+      "why_rung3_needs_hill": "CO2 hydration bottleneck in neutral water (requires explicit H2O proton shuttle / metal helper)."
+    }
+  ],
+  "declared_assumptions": [
+    "PySCF 2.15.1, symmetry=False, closed-shell neutral singlets (charge=0, spin=0).",
+    "Geometry bases explicitly tracked: 10 molecules (H2, H2O, CO, CO2, NH3, HCN, H2S, CH2O, HCOOH, CH4) relaxed at B3LYP/def2-TZVP C-PCM (eps=78.4); 3 tar-seed/hydration molecules (H2CO3, HCONH2, CH2(OH)2) relaxed at B3LYP/def2-SVP C-PCM (N_imag==0) with TZVP single points directly on the verified SVP C-PCM minimum (standard TZVP//SVP composite). Production electronic energies use B3LYP/def2-TZVP IEF-PCM (eps=78.4, lebedev_order=29, grids.level=4, conv_tol=1e-10).",
+    "Two-tier analytical aqueous C-PCM Hessians (verifying N_imag == 0 at the matching stationary point): n_heavy <= 1 plus CH2O use B3LYP/def2-TZVP (leb=11 or 17 for S); remaining molecules use B3LYP/def2-SVP (leb=11 or 17 for S). CH2O SVP-vs-TZVP G_corr(1M) audit diff = -0.0276 kcal/mol.",
+    "C-PCM (opt cavity) vs IEF-PCM (leb=29, grid=4) max |E_diff| across the 10 TZVP-optimized molecules = 0.1845 kcal/mol.",
+    "No empirical dispersion correction (DFT-D3BJ package not installed); London dispersion & XC sensitivity quantified directly via PBE0/def2-TZVP and frozen-core MP2/def2-TZVP single points.",
+    "MP2/def2-TZVP (PCM-PTE) evaluates MP2 correlation on IEF-PCM-polarized RHF orbitals without MP2 solvent-response density; gas-phase MP2 + B3LYP ddE_solv is reported alongside for cross-check.",
+    "Continuum IEF-PCM captures electrostatic solvation only (no explicit H-bond shell, cavitation, or dispersion); explicit +1/+2 H2O microsolvation belongs to [SME-2].",
+    "RRHO thermochemistry at T=298.15 K, P=1 atm (101325 Pa), V_m=24.4654 L/mol; explicit symmetry numbers sigma declared per molecule; Grimme qRRHO (omega_0=100 cm^-1) sensitivity reported alongside.",
+    "Standard states explicitly separated: 1 atm ideal-gas -> 1 M aqueous adds +1.894 kcal/mol (+0.0821 eV) per species; 1 M -> 0.1 M feedstock adds -1.364 kcal/mol; 1 M -> 55.5 M liquid H2O adds +2.380 kcal/mol.",
+    "pH 7.0 protonation/deprotonation is NOT empirically hard-coded (zero lookup tables): reported dG values are strictly neutral closed-shell species. At pH 7, ionizable species (HCOOH -> HCOO-, H2CO3 -> HCO3-, NH3 -> NH4+, H2S <-> HS-, NH2COOH <-> carbamate) require dedicated charged-species PySCF pKa calculations in a follow-up sprint.",
+    "Internal methyl rotor (if CH3OH included) is treated in the rigid-rotor harmonic-oscillator approximation (sigma=1); hindered-rotor entropy uncertainty (~0.2-0.5 kcal/mol) noted explicitly.",
+    "CH2O, HCN, CO, and H2S reactivity in real vents depends strongly on kinetic barriers and metal catalysts (Fe2+, Ni2+, Mg2+, FeS) \u2014 thermodynamic downhill dG does NOT imply fast spontaneous reaction.",
+    "Marathon wrap-up cap (~70/75 min): 6 optional secondary molecules deferred cleanly to Sprint 2: ['HOCH2CN', 'HOCH2CHO', 'CH3OH', 'COS', 'HCSNH2', 'NH2COOH'] (leaving 10 secondary reactions deferred: ['R05_co_overreduction_ch3oh', 'R11_hcn_ch2o_glycolonitrile', 'R12_ch2o_formose_glycolaldehyde', 'R13_co_h2s_cos', 'R14_hcn_h2s_thioformamide', 'R15_co2_nh3_carbamic_acid', 'R17_co2_hydrogenation_ch3oh', 'R19_ch2o_overreduction_ch3oh', 'R21_cos_hydrolysis_drain', 'R22_thioformamide_hydrolysis']). All 9 core feedstock molecules and all core hydration/hydrolysis/methanogenesis reactions are verified."
+  ],
+  "risks_or_tar_warnings": [
+    "Deep methanogenesis sink R06 (CO2 + 4 H2 -> CH4 + 2 H2O) sits at dG(1M)=-31.4 kcal/mol (-21.2 at 0.1 M/55.5 M H2O) \u2014 life must stay kinetically trapped above CH4.",
+    "HCN hydrolysis R09 (HCN + 2 H2O -> HCOOH + NH3) is strongly downhill at dG=-14.4 kcal/mol (0.1 M, 55.5 M H2O), draining free HCN unless outrun by C-C/sulfur capture.",
+    "CH2O hydration trap R10 (CH2O + H2O -> CH2(OH)2) sits at dG=1.4 kcal/mol at 55.5 M H2O, masking free CH2O carbonyl.",
+    "pH 7 ionic shifts not yet included (neutral species only); HCOOH->HCOO-, H2CO3->HCO3-, NH3->NH4+, H2S<->HS- require charged-species PySCF pKa calculations.",
+    "Deferred to Sprint 2 due to 70/75 min marathon cap: ['HOCH2CN', 'HOCH2CHO', 'CH3OH', 'COS', 'HCSNH2', 'NH2COOH']."
+  ],
+  "artifacts": {
+    "solver_script": "src/rung2_food_thermodynamics.py",
+    "full_results_json": "results/rung2_water_and_food/sprint1_food_network_thermo.json",
+    "expert_board_json": "results/rung2_water_and_food/expert_board/sprint1_prebiotic_tar_chemist.json"
+  },
+  "next_sprint_handoff": "Complete deferred secondary species (['HOCH2CN', 'HOCH2CHO', 'CH3OH', 'COS', 'HCSNH2', 'NH2COOH']) if needed, compute charged-species PCM free energies (HCOO-, HCO3-, NH4+, HS-, OH-, H3O+) for pH 7 shifts, and hand off top4_rung3_priority_reactions to Rung 3's transition-state hill referee."
+}
