@@ -1,0 +1,537 @@
+{
+  "schema_version": "2.0",
+  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 2,
+  "expert_id": "water_kinetics_physicist",
+  "status": "PARTIAL_HF_SEEDS_READY_DFT_PENDING_BUDGET",
+  "wall_clock_elapsed_min": 13.9,
+  "level_of_theory": {
+    "hf_preopt_seed": "HF/3-21G (gas, symmetry=False, COM-centered)",
+    "dft_target_neutrals": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=2), def2-TZVP(g3) SP",
+    "dft_target_anions": "DF-B3LYP/def2-SVPD + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=2), def2-TZVPD(g3) SP",
+    "auxbasis": "def2-universal-jkfit",
+    "pyscf_symmetry": false,
+    "threads": 1
+  },
+  "bug_fixes_applied": [
+    "BUG-R4-01: pKw=12.60 at 353.15 K ([OH-]=10**(pH-12.60)); eps=78.4 reuse vs real eps(353.15 K)~60.9 disclosed.",
+    "BUG-R4-03: Filtered positive real har['freq_au'] before native pyscf_thermo.thermo() (verified live on TS_F1_enol_w1 N_imag=1 seed!).",
+    "BUG-R4-04: Explicit auxbasis='def2-universal-jkfit' and COM-centered origin-invariant dipoles.",
+    "BUG-R4-05: Strict exact spin multiplicity match in verify_strict_spin_and_balance().",
+    "BUG-R4-06: Standardized |nu*|>1800 cm^-1 or kappa_e>1000 -> Wigner primary switch; viscosity drop conservatism & unrounded [OH-] fixed."
+  ],
+  "summary_counts": {
+    "hf321g_seeds_completed": 2,
+    "hf321g_seeds_verified_n_imag_1": 1,
+    "dft_ts_verified_n_imag_1": 0,
+    "dft_irc_verified": 0,
+    "pending_hf_seeds": [
+      "TS_F6_retro_aldol_alkoxide",
+      "TS_F1_enol_OH_w2"
+    ],
+    "pending_dft_polish_and_irc": [
+      "TS_F1_enol_w1",
+      "TS_F2_aldol_enolate_CH2O",
+      "TS_F6_retro_aldol_alkoxide",
+      "TS_F1_enol_OH_SVPD_1D_scan",
+      "TS_F1_enol_OH_w2"
+    ]
+  },
+  "hf321g_ts_seeds": {
+    "TS_F1_enol_w1": {
+      "id": "TS_F1_enol_w1",
+      "level": "HF/3-21G (gas)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.171834,
+          -0.325523,
+          -0.199532
+        ],
+        [
+          -1.156941,
+          0.937786,
+          -0.225047
+        ],
+        [
+          -2.109234,
+          -0.841243,
+          -0.031327
+        ],
+        [
+          -0.012719,
+          -1.115249,
+          -0.155406
+        ],
+        [
+          1.165226,
+          -0.560075,
+          -0.808051
+        ],
+        [
+          0.484703,
+          -0.272509,
+          1.057443
+        ],
+        [
+          -0.091523,
+          -2.183051,
+          -0.190014
+        ],
+        [
+          1.069943,
+          -0.602073,
+          -1.769493
+        ],
+        [
+          0.810455,
+          0.814813,
+          1.26359
+        ],
+        [
+          0.077534,
+          1.23361,
+          0.660895
+        ],
+        [
+          1.678826,
+          0.894067,
+          0.840604
+        ]
+      ],
+      "energy_ha": -302.0112382245993,
+      "converged": true,
+      "ts_seed_verified": true,
+      "n_imag": 1,
+      "imag_freq_cm1": -1479.11,
+      "mode_hint_overlap": 0.4631,
+      "key_distances_A": {
+        "C2-H2a": 1.5584,
+        "H2a-Ow": 1.1536,
+        "Ow-Hw1": 1.0372,
+        "Hw1-O1": 1.548
+      },
+      "n_steps": 8,
+      "n_exact_hess": 3,
+      "max_force_eV_A": 0.002703,
+      "rms_force_eV_A": 0.001136,
+      "dipole_com_debye": 1.8144,
+      "freqs_cm1": [
+        -1479.11,
+        213.09,
+        252.14,
+        388.87,
+        423.16,
+        493.78,
+        515.18,
+        644.55,
+        717.49,
+        813.8,
+        877.91,
+        1021.55,
+        1166.71,
+        1207.38,
+        1285.98,
+        1382.36,
+        1489.71,
+        1516.8,
+        1669.55,
+        1772.8,
+        1808.69,
+        1959.18,
+        2800.79,
+        3219.01,
+        3372.44,
+        3843.92,
+        3900.31
+      ],
+      "wall_s": 40.08,
+      "conservation_check": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 2,
+          "H": 6,
+          "O": 3
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 42,
+          "ts": 42,
+          "product": 42
+        },
+        "exact_spin_match": true
+      },
+      "dft_status": "PENDING_SPRINT3_POLISH_AND_IRC",
+      "not_dft_verified": true,
+      "native_pyscf_thermo_filtered_298K": {
+        "n_freq_total": 27,
+        "n_freq_real_positive": 26,
+        "n_freq_imag": 1,
+        "rot_sym_pyscf": 1,
+        "ZPE_kcal_mol": 55.3984,
+        "G_corr_1atm_kcal_mol": 37.6389,
+        "G_1atm_ha": -301.9512568464601,
+        "G_1M_ha": -301.948238041926,
+        "filtered_positive_real_freq_au": true,
+        "used_har_freq_au_directly": true
+      }
+    },
+    "TS_F2_aldol_enolate_CH2O": {
+      "id": "TS_F2_aldol_enolate_CH2O",
+      "level": "HF/3-21G (gas)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.153629,
+          0.29652,
+          -0.765059
+        ],
+        [
+          -1.28045,
+          1.50317,
+          -1.038302
+        ],
+        [
+          -2.032925,
+          -0.327898,
+          -0.602597
+        ],
+        [
+          0.08357,
+          -0.343932,
+          -0.510952
+        ],
+        [
+          1.21051,
+          0.438847,
+          -0.971158
+        ],
+        [
+          0.172002,
+          -1.385546,
+          -0.754367
+        ],
+        [
+          0.835497,
+          1.303783,
+          -1.203856
+        ],
+        [
+          0.260612,
+          -0.452454,
+          1.439261
+        ],
+        [
+          0.735055,
+          -1.559009,
+          1.851991
+        ],
+        [
+          -0.768565,
+          -0.170323,
+          1.722145
+        ],
+        [
+          0.876091,
+          0.453192,
+          1.394045
+        ]
+      ],
+      "energy_ha": -339.09002635994045,
+      "converged": false,
+      "ts_seed_verified": false,
+      "n_imag": 2,
+      "imag_freq_cm1": -334.88,
+      "mode_hint_overlap": 0.9006,
+      "key_distances_A": {
+        "C2-C3": 1.9612,
+        "C3-O3": 1.2728,
+        "C1-C2": 1.4161,
+        "C1-O1": 1.2437
+      },
+      "n_steps": 30,
+      "n_exact_hess": 5,
+      "max_force_eV_A": 0.1272,
+      "rms_force_eV_A": 0.06246,
+      "dipole_com_debye": 3.6913,
+      "freqs_cm1": [
+        -334.88,
+        -28.01,
+        124.26,
+        275.31,
+        287.75,
+        373.96,
+        405.31,
+        490.19,
+        861.39,
+        917.06,
+        1002.25,
+        1054.21,
+        1133.66,
+        1219.13,
+        1350.17,
+        1386.2,
+        1408.88,
+        1461.34,
+        1515.95,
+        1559.91,
+        1754.83,
+        1770.01,
+        2910.44,
+        3029.84,
+        3112.8,
+        3355.76,
+        3806.74
+      ],
+      "wall_s": 121.37,
+      "conservation_check": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 3,
+          "H": 5,
+          "O": 3
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 48,
+          "ts": 48,
+          "product": 48
+        },
+        "exact_spin_match": true
+      },
+      "dft_status": "PENDING_SPRINT3_POLISH_AND_IRC",
+      "not_dft_verified": true,
+      "native_pyscf_thermo_filtered_298K": {
+        "n_freq_total": 27,
+        "n_freq_real_positive": 25,
+        "n_freq_imag": 2,
+        "rot_sym_pyscf": 1,
+        "ZPE_kcal_mol": 52.2672,
+        "G_corr_1atm_kcal_mol": 33.7502,
+        "G_1atm_ha": -339.0362419139081,
+        "G_1M_ha": -339.033223109374,
+        "filtered_positive_real_freq_au": true,
+        "used_har_freq_au_directly": true
+      }
+    }
+  },
+  "bare_OH_diffuse_basis_thermo_GA_OH": {
+    "equation": "HOCH2-CHO + OH- -> [HOCH=CH-O]- + H2O",
+    "conservation_check": {
+      "balanced": true,
+      "formula_counts": {
+        "C": 2,
+        "H": 5,
+        "O": 3
+      },
+      "atoms_match": true,
+      "charge_match": true,
+      "spin_match": true,
+      "electrons": {
+        "reactant": 42,
+        "ts": 42,
+        "product": 42
+      },
+      "exact_spin_match": true
+    },
+    "by_basis": {
+      "def2-SVPD": {
+        "dE_rxn_kcal_mol": -6.9722,
+        "by_temperature": {
+          "298.15K": {
+            "T_K": 298.15,
+            "pKw_used": 14.0,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 78.4,
+            "dG_corr_1M_kcal_mol": -0.6821,
+            "dG_rxn_1M_kcal_mol": -7.6543,
+            "K_eq_1M": 407990.0,
+            "implied_pKa_GA_bare_PCM_raw": 10.13
+          },
+          "353.15K": {
+            "T_K": 353.15,
+            "pKw_used": 12.6,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 60.9,
+            "dG_corr_1M_kcal_mol": -0.814,
+            "dG_rxn_1M_kcal_mol": -7.7862,
+            "K_eq_1M": 65832.0,
+            "implied_pKa_GA_bare_PCM_raw": 9.53,
+            "T_353K_disclosure": "Reuses 298.15 K geometry and eps=78.4 PCM electronic energy (vs actual eps(353.15 K)~60.9); pKw=12.60 (BUG-R4-01 fixed)."
+          }
+        }
+      },
+      "aug-cc-pVDZ": {
+        "dE_rxn_kcal_mol": -7.0748,
+        "by_temperature": {
+          "298.15K": {
+            "T_K": 298.15,
+            "pKw_used": 14.0,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 78.4,
+            "dG_corr_1M_kcal_mol": -0.6821,
+            "dG_rxn_1M_kcal_mol": -7.757,
+            "K_eq_1M": 485180.0,
+            "implied_pKa_GA_bare_PCM_raw": 10.06
+          },
+          "353.15K": {
+            "T_K": 353.15,
+            "pKw_used": 12.6,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 60.9,
+            "dG_corr_1M_kcal_mol": -0.814,
+            "dG_rxn_1M_kcal_mol": -7.8888,
+            "K_eq_1M": 76203.0,
+            "implied_pKa_GA_bare_PCM_raw": 9.46,
+            "T_353K_disclosure": "Reuses 298.15 K geometry and eps=78.4 PCM electronic energy (vs actual eps(353.15 K)~60.9); pKw=12.60 (BUG-R4-01 fixed)."
+          }
+        }
+      },
+      "def2-TZVPD": {
+        "dE_rxn_kcal_mol": -6.8596,
+        "by_temperature": {
+          "298.15K": {
+            "T_K": 298.15,
+            "pKw_used": 14.0,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 78.4,
+            "dG_corr_1M_kcal_mol": -0.6821,
+            "dG_rxn_1M_kcal_mol": -7.5417,
+            "K_eq_1M": 337380.0,
+            "implied_pKa_GA_bare_PCM_raw": 10.22
+          },
+          "353.15K": {
+            "T_K": 353.15,
+            "pKw_used": 12.6,
+            "eps_pcm_used": 78.4,
+            "eps_actual_water_ref": 60.9,
+            "dG_corr_1M_kcal_mol": -0.814,
+            "dG_rxn_1M_kcal_mol": -7.6736,
+            "K_eq_1M": 56073.0,
+            "implied_pKa_GA_bare_PCM_raw": 9.6,
+            "T_353K_disclosure": "Reuses 298.15 K geometry and eps=78.4 PCM electronic energy (vs actual eps(353.15 K)~60.9); pKw=12.60 (BUG-R4-01 fixed)."
+          }
+        }
+      }
+    }
+  },
+  "native_vs_hr_crosscheck_GA_OH_298K": {
+    "dG_rxn_1M_native_SVP_kcal": -31.0942,
+    "dG_rxn_1M_hr_SVP_kcal": -31.0943,
+    "abs_diff_kcal_mol": 9.8e-05,
+    "TS_F1_enol_w1_HF_native_filtered_ok": true,
+    "TS_F1_enol_w1_HF_n_imag_filtered_out": 1
+  },
+  "diffusion_limit_clock_time_floor_pH_7_to_10": {
+    "pH_7.0": {
+      "298.15K": {
+        "pKw_used": 14.0,
+        "OH_M": 1e-07,
+        "k_diff_M_inv_s_inv": 7000000000.0,
+        "t_half_floor_s": 0.000990210257942779,
+        "t_half_floor_human": "990.21 us"
+      },
+      "353.15K": {
+        "pKw_used": 12.6,
+        "OH_M": 2.511886e-06,
+        "k_diff_M_inv_s_inv": 8291300000.0,
+        "t_half_floor_s": 3.32815101445039e-05,
+        "t_half_floor_human": "33.28 us"
+      }
+    },
+    "pH_8.0": {
+      "298.15K": {
+        "pKw_used": 14.0,
+        "OH_M": 1e-06,
+        "k_diff_M_inv_s_inv": 7000000000.0,
+        "t_half_floor_s": 9.90210257942779e-05,
+        "t_half_floor_human": "99.02 us"
+      },
+      "353.15K": {
+        "pKw_used": 12.6,
+        "OH_M": 2.511886e-05,
+        "k_diff_M_inv_s_inv": 8291300000.0,
+        "t_half_floor_s": 3.32815101445039e-06,
+        "t_half_floor_human": "3.33 us"
+      }
+    },
+    "pH_9.0": {
+      "298.15K": {
+        "pKw_used": 14.0,
+        "OH_M": 1e-05,
+        "k_diff_M_inv_s_inv": 7000000000.0,
+        "t_half_floor_s": 9.90210257942779e-06,
+        "t_half_floor_human": "9.90 us"
+      },
+      "353.15K": {
+        "pKw_used": 12.6,
+        "OH_M": 0.0002511886,
+        "k_diff_M_inv_s_inv": 8291300000.0,
+        "t_half_floor_s": 3.3281510144503895e-07,
+        "t_half_floor_human": "332.82 ns"
+      }
+    },
+    "pH_10.0": {
+      "298.15K": {
+        "pKw_used": 14.0,
+        "OH_M": 0.0001,
+        "k_diff_M_inv_s_inv": 7000000000.0,
+        "t_half_floor_s": 9.90210257942779e-07,
+        "t_half_floor_human": "990.21 ns"
+      },
+      "353.15K": {
+        "pKw_used": 12.6,
+        "OH_M": 0.002511886,
+        "k_diff_M_inv_s_inv": 8291300000.0,
+        "t_half_floor_s": 3.32815101445039e-08,
+        "t_half_floor_human": "33.28 ns"
+      }
+    }
+  },
+  "timing_benchmark_1thread_measured": {
+    "HF_3-21G_gas_11at_SCF_grad_s": 1.14,
+    "HF_3-21G_gas_11at_Hess_s": 10.14,
+    "HF_3-21G_IEFPCM17_11at_SCF_grad_s": 5.53,
+    "HF_3-21G_IEFPCM17_11at_SCF_Hess_s": 44.81,
+    "DF_B3LYP_def2-SVP_IEFPCM_g2_l17_11at_q0_SCF_grad_s": 24.54,
+    "DF_B3LYP_def2-SVP_ddCOSMO_g2_l17_11at_q0_SCF_grad_s": 36.39,
+    "DF_B3LYP_def2-SVPD_IEFPCM_g2_l17_11at_qm1_SCF_grad_s": 57.17,
+    "key_lesson": "IEF-PCM(17) is 33% faster than ddCOSMO(17) (24.5s vs 36.4s), while HF/3-21G gas is ~22x-50x faster than DFT PCM (1.1s grad, 10.1s Hess). Sprint #3 should polish directly from HF/3-21G gas TS seeds with max_step_A=0.05-0.06."
+  },
+  "code_path": "src/rung4_formose_barriers_s2.py"
+}

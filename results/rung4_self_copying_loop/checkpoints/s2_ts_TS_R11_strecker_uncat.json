@@ -1,0 +1,170 @@
+{
+  "id": "TS_R11_strecker_uncat",
+  "status": "NEAR_CONVERGED_N_IMAG_1_PARTIAL_CHECKPOINT",
+  "equation": "CH2O + HCN -> HOCH2CN",
+  "category": "baseline_uncatalyzed_Strecker",
+  "basis_tier": "svp_tzvp",
+  "opt_basis": "def2-SVP",
+  "sp_basis": "def2-TZVP",
+  "ts_verified": false,
+  "irc_verified": false,
+  "reason_unverified": "Hit 14-min soft wall-clock budget at max_f=0.0697 eV/A (threshold 0.008; best step #34 was 0.0225 eV/A). Exact DFT Hessian gives N_imag=1 (-458.65 cm^-1) and IRC started descending cleanly (-207.713647 -> -207.723285 Ha over first 15 SCF evals) before cancellation; full P-RFO resume checkpoint saved.",
+  "atom_charge_balance": {
+    "equation": "CH2O + HCN -> HOCH2CN",
+    "n_atoms": 7,
+    "charge": 0,
+    "basis_tier": "svp_tzvp",
+    "opt_basis": "def2-SVP",
+    "sp_basis": "def2-TZVP",
+    "balanced": true,
+    "formula_counts": {
+      "C": 2,
+      "H": 3,
+      "N": 1,
+      "O": 1
+    },
+    "electrons": 30,
+    "spin_strict_ok": true,
+    "hf321g_seed_nu_cm1": -1666.6
+  },
+  "hf321g_seed_info": {
+    "E_hf321g_ha": -205.46066494281885,
+    "freqs_hf321g_cm1": [
+      -1666.6,
+      169.7,
+      270.1,
+      298.4
+    ],
+    "n_imag_hf321g": 1
+  },
+  "ts_partial": {
+    "label": "s2_TS_R11_strecker_uncat",
+    "symbols": [
+      "C",
+      "O",
+      "H",
+      "H",
+      "C",
+      "N",
+      "H"
+    ],
+    "charge": 0,
+    "spin": 0,
+    "coords_ang": [
+      [
+        -1.616261,
+        -0.12801,
+        0.031434
+      ],
+      [
+        -1.379001,
+        1.096399,
+        -0.084931
+      ],
+      [
+        -1.116709,
+        -0.736498,
+        0.789234
+      ],
+      [
+        -2.387411,
+        -0.534532,
+        -0.637642
+      ],
+      [
+        1.158608,
+        -0.408394,
+        0.063744
+      ],
+      [
+        2.262391,
+        -0.79819,
+        -0.02921
+      ],
+      [
+        -0.595391,
+        1.347596,
+        0.468904
+      ]
+    ],
+    "energy_ha": -207.713646594,
+    "xc": "B3LYP",
+    "basis": "def2-SVP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 78.4,
+    "grid_level": 2,
+    "lebedev_order": 17,
+    "converged": false,
+    "n_steps": 35,
+    "max_force_eV_A": 0.06967,
+    "rms_force_eV_A": 0.03781,
+    "dipole_debye": 12.2237,
+    "dipole_origin": "center_of_mass",
+    "n_imag": 1,
+    "imag_freq_cm1": -458.65,
+    "min_real_freq_cm1": 77.56,
+    "freqs_cm1": [
+      -458.65,
+      77.56,
+      103.85,
+      158.53,
+      340.72,
+      925.37,
+      1082.52,
+      1162.29,
+      1386.74,
+      1447.0,
+      1635.32,
+      2199.43,
+      3140.45,
+      3300.58,
+      3475.64
+    ],
+    "is_linear": false,
+    "wall_s": 424.17,
+    "key_distances_A": {
+      "C0_C4_A": 2.7892,
+      "C0_O1_A": 1.2526,
+      "O1_H6_A": 0.9919,
+      "C4_H6_A": 2.5148,
+      "C4_N5_A": 1.1743
+    },
+    "h_imag_participation": {
+      "2": 0.1613,
+      "3": 0.2439,
+      "6": 0.2769
+    },
+    "dipole_com_vec_debye": [
+      -11.8505,
+      2.735,
+      1.2265
+    ]
+  },
+  "xyz_blocks": {
+    "ts_partial_unverified": "7\nTS_R11_strecker_uncat PARTIAL UNVERIFIED def2-SVP nu*=-458.65cm-1 max_f=0.0697eV/A E=-207.713647\nC     -1.616261    -0.128010     0.031434\nO     -1.379001     1.096399    -0.084931\nH     -1.116709    -0.736498     0.789234\nH     -2.387411    -0.534532    -0.637642\nC      1.158608    -0.408394     0.063744\nN      2.262391    -0.798190    -0.029210\nH     -0.595391     1.347596     0.468904"
+  },
+  "native_thermo_crosscheck_partial_ts": {
+    "T_K": 298.15,
+    "rot_sym": 1,
+    "native_sym_number": 1,
+    "n_modes_raw": 15,
+    "n_modes_real_pos": 14,
+    "n_imag_filtered": 1,
+    "G_native_pyscf_1atm_ha": -207.695929,
+    "G_custom_hr_1atm_ha": -207.69591968,
+    "diff_hr_minus_native_kcal_mol": 0.00585,
+    "within_0p05_kcal_mol": true
+  },
+  "resume_checkpoint_files": {
+    "prfo_state_pkl": "results/rung4_self_copying_loop/checkpoints/s2_prfo_TS_R11_strecker_uncat_state.pkl",
+    "prfo_steps_json": "results/rung4_self_copying_loop/checkpoints/s2_prfo_TS_R11_strecker_uncat_steps.json",
+    "ts_only_pkl": "results/rung4_self_copying_loop/checkpoints/s2_TS_R11_strecker_uncat_ts_only.pkl"
+  },
+  "prfo_best_step": {
+    "step": 34,
+    "energy_ha": -207.71363886,
+    "max_force_eV_A": 0.02252,
+    "rms_force_eV_A": 0.01356
+  }
+}

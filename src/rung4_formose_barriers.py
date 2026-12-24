@@ -1230,15 +1230,15 @@ def write_outputs(
             "353.15 K evaluations reuse 298.15 K geometry/eps=78.4 PCM electronic energy with exact 353.15 K RRHO thermal corrections and k_diff(T).",
         ],
         "risks_or_tar_warnings": [
-            "CRITICAL [SME-1] cross-check: OH- shifted +16.6 kcal/mol from def2-SVP to def2-TZVP! Bare OH- and alkoxide anions lack diffuse functions (+D) and explicit first-shell H2O microsolvation; def2-SVP/TZVP continuum barriers involving OH- MUST be re-checked with def2-TZVPD or aug-cc-pVDZ + explicit H2O in Sprint #2.",
-            "No pH > 10 assumed; alkaline acceleration strictly capped at pH 10.0 ([OH-]=1e-4 M).",
+            "CRITICAL [SME-1] cross-check: bare-anion SVP->TZVP shifts are +17.89 kcal/mol for GA+OH->enolate+H2O and +16.59 kcal/mol for formic deprot (OH- itself shifts -10.26 kcal/mol from TZVP to TZVPD)! Bare OH- and alkoxide anions lack diffuse functions (+D) and explicit first-shell H2O microsolvation; def2-SVP/TZVP continuum barriers involving OH- MUST be re-checked with def2-SVPD/TZVPD or aug-cc-pVDZ + explicit H2O in Sprint #2.",
+            "No pH > 10 assumed; alkaline acceleration strictly capped at pH 10.0 ([OH-]=1e-4 M at 298.15 K; 2.51e-3 M at 353.15 K with pKw=12.60).",
             "Competing Cannizzaro disproportionation, retro-aldol/dehydration tar drains, and CH2O hydration equilibrium must enter the Rung 4 ODE before declaring Exit Gate PASS.",
             f"Pending TSs not finished in Sprint 1 budget: {pending_ids}" if pending_ids else "All 4 priority TSs completed.",
         ],
         "next_sprint_handoff": (
             f"Resume pending TSs {pending_ids} from checkpoints (do NOT recompute TS_F1_enol_OH or cached monomers). "
             "Priority #1 for Sprint #2: diffuse-basis def2-TZVPD or aug-cc-pVDZ SPs + explicit +1/+2/+3 H2O microsolvation around OH- and C3-O- "
-            "(fixing the +16.6 kcal/mol SVP->TZVP OH- shift flagged by [SME-1]). "
+            "(fixing the +17.89 kcal/mol GA+OH and +16.59 kcal/mol formic SVP->TZVP anion shifts flagged by [SME-1]). "
             "Then complete TS_F1_enol_w1, TS_F2_aldol_enolate_CH2O, TS_F6_retro_aldol_alkoxide, CCSD(T) checks on >=2 Rung 4 TSs (report T1 diagnostic), "
             "neutral tetrose + OH- -> alkoxide + H2O equilibrium, and competing Cannizzaro hydride-transfer barrier."
         ),

@@ -1,0 +1,53 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL_FIXES_VERIFIED_PARALLELIZATION_NEEDED",
+  "key_findings": [
+    "FIXED all assigned Safdi Sprint #1 bugs (BUG-R4-02..06) in src/rung4_hcn_and_tar_races.py and enforced def2-SVPD/def2-TZVPD anion basis gate (including basis-matched neutral partners for Cannizzaro so zero mixed-basis differences occur), grid_level=2/3, lebedev_order=17, explicit def2-universal-jkfit, COM-centered anion dipoles, strict Clebsch-Gordan spin check, pKw(353.15K)=12.60, and aligned Eckart breakdown switch (|nu*|>1800 cm^-1 or kappa_e>1000).",
+    "CAUGHT & FIXED new latent BUG-R4-07 in native_pyscf_thermo_crosscheck: 2D (3N,3N) Hessian must be reshaped to 4D (N,N,3,3) for pyscf.hessian.thermo.harmonic_analysis. Verified live on real DF-B3LYP/def2-SVP IEF-PCM N_imag=1 TS (TS_R11_strecker_uncat): n_imag_filtered=1, diff=0.00585 kcal/mol (within 0.05)!",
+    "TS_R11_strecker_uncat (7 atoms, neutral) refined 35 P-RFO steps + 2 exact analytical Hessians from HF/3-21G seed in 424.2 s -> E=-207.713647 Ha, N_imag=1 (nu*=-458.65 cm^-1), max_f=0.0697 eV/A (down 22x from 1.5506; best step #34: 0.0225 eV/A), huge zwitterionic dip_COM=12.224 D, key lengths d(C0-C4)=2.7892 A, d(O1-H6)=0.9919 A, d(C4-H6)=2.5148 A. Partial IRC began descending smoothly (-207.713647 -> -207.723285 Ha over 15 SCF evals) before clean stop at the 14-min budget.",
+    "MEASURED 1-THREAD WALL COSTS (grid=2, leb=17, IEF-PCM): N=7 SVP = 10.7 s/step + ~90 s/Hessian; N=9 SVP = 13.3 s/step; N=10 SVP = 20.4 s/step; N=10 SVPD (nao=149) = 39.6 s/step. Sequentially packing 5 TSs + IRCs + monomers inside 14 min on 1 core is physically impossible; Sprint #3 MUST dispatch 1 TS per parallel single-threaded subagent (4 concurrent workers!).",
+    "ZERO fabricated TSs/barriers/half-lives: reported ts_verified=False, irc_verified=False, head-to-head race vs Rung 3 TS8_CH2O_3H2O_w2 (16.9461 kcal/mol, 145.65 ms) honestly deferred until IRC + TZVP/TZVPD SP + monomers complete."
+  ],
+  "quantitative_receipts": {
+    "safdi_bugs_fixed": [
+      "BUG-R4-02",
+      "BUG-R4-03",
+      "BUG-R4-04",
+      "BUG-R4-05",
+      "BUG-R4-06",
+      "BUG-R4-07"
+    ],
+    "all_5_targets_atom_charge_spin_balanced": true,
+    "ch2oh2_sigma": 2,
+    "pkw_353K": 12.6,
+    "ts_fully_verified_n_imag_1": 0,
+    "ts_irc_verified": 0,
+    "ts_r11_strecker_uncat_partial_E_svp_ha": -207.713647,
+    "ts_r11_strecker_uncat_partial_nu_imag_cm1": -458.65,
+    "ts_r11_strecker_uncat_partial_max_f_eV_A": 0.0697,
+    "ts_r11_strecker_uncat_partial_best_max_f_eV_A": 0.02252,
+    "ts_r11_strecker_uncat_partial_dip_COM_D": 12.224,
+    "ts_r11_strecker_uncat_native_thermo_diff_kcal_mol": 0.00585,
+    "ts_r11_strecker_uncat_n_imag_filtered": 1,
+    "step_wall_s_N7_SVP": 10.72,
+    "hess_wall_s_N7_SVP": 90.0,
+    "step_wall_s_N9_SVP": 13.3,
+    "step_wall_s_N10_SVP": 20.43,
+    "step_wall_s_N10_SVPD": 39.55
+  },
+  "declared_assumptions": [
+    "Strictly 1 single-threaded PySCF process (OMP/MKL/OPENBLAS=1, lib.num_threads(1)), symmetry=False, zero hardcoded machine paths, zero fitted rate constants.",
+    "grid_level=2, lebedev_order=17 for opt/Hess/IRC; grid_level=3, lebedev_order=17 for SP upgrades; auxbasis=def2-universal-jkfit.",
+    "Mandatory def2-SVPD/def2-TZVPD basis gate for TS_Cannizzaro_OH, all anions, and neutral Cannizzaro partner monomers.",
+    "eps=78.4 reused at 353.15 K (vs ~60.9); linear k_diff(T) ignores ~2.5x viscosity drop at 353.15 K (conservative).",
+    "Uncatalyzed TS_R11_strecker_uncat is checkpointed as PARTIAL (max_f=0.0697 eV/A > 0.008) with IRC halted at 14-min budget \u2014 NOT counted toward Rung 4 Exit Gate."
+  ],
+  "risks_or_tar_warnings": [
+    "SINGLE-THREAD THROUGHPUT BOTTLENECK: IEF-PCM leb=17 exact analytical Hessians take ~90 s for N=7 SVP and substantially longer for N=10 SVPD (nao=149). Running >1 TS sequentially per 14-min subagent will always truncate.",
+    "LARGE TS DIPOLE (12.22 D): TS_R11_strecker_uncat exhibits strong zwitterionic charge separation in IEF-PCM; check whether adding 1 explicit H2O (TS_R11_strecker_w1) lowers both charge separation and barrier, and verify diffuse-basis sensitivity (def2-SVPD/TZVPD) if dipole remains >10 D!",
+    "IRC gate tightened in src/rung4_hcn_and_tar_races.py so IRC never runs before max_f/rms_f convergence passes."
+  ],
+  "next_sprint_handoff": "Dispatch 4 parallel single-threaded subagents (1 TS each!): (W1) resume TS_R11_strecker_uncat from checkpoints/s2_prfo_TS_R11_strecker_uncat_state.pkl (needs ~5-10 steps to max_f<=0.008 + IRC + CH2O/HCN/HOCH2CN monomers + TZVP SP); (W2) TS_R08_taut (HF/3-21G seed, SVP/TZVP); (W3) TS_R08_w1 (HF/3-21G seed, SVP/TZVP); (W4) TS_R11_strecker_w1 (HF/3-21G seed, SVP/TZVP) \u2014 and allocate a dedicated 15-20 min worker (or initial opt at def2-SVPD conv_tol=1e-7 -> tighten 1e-9) for TS_Cannizzaro_OH (def2-SVPD/TZVPD, nao=149, ~40s/step). Note BUG-R4-07 is already patched."
+}

@@ -1,0 +1,48 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PARTIAL",
+  "key_findings": [
+    "VERIFIED HF/3-21G (gas) TS SADDLE #1 \u2014 TS_F1_enol_w1 (11 atoms, q=0, 6-membered water-relay enolization): converged to maxF=2.703e-3 eV/A in 8 resumed steps (40.1s), N_imag=1, nu*=-1479.11 cm^-1, mode_hint_overlap=0.4631, C2-H2a=1.5584 A, H2a-Ow=1.1536 A, Ow-Hw1=1.0372 A, Hw1-O1=1.5480 A, E_HF=-302.011238 Ha, dip_COM=1.8144 D. NOT yet DFT/IRC-verified.",
+    "NEAR-SADDLE HF/3-21G (gas) SEED #2 \u2014 TS_F2_aldol_enolate_CH2O (11 atoms, q=-1, C-C aldol bond formation): primary mode nu*=-334.88 cm^-1 with mode_hint_overlap=0.9006 at C2-C3=1.9612 A, C3-O3=1.2728 A, C1-C2=1.4161 A, E_HF=-339.090026 Ha, dip_COM=3.6913 D; minor -28.01 cm^-1 torsional ripple remains at maxF=0.127 eV/A (30 steps, 121.4s). Ready for Sprint #3 DFT def2-SVPD polish.",
+    "1-THREAD BENCHMARK DISCOVERY: IEF-PCM(g2,l17) is 33% faster than ddCOSMO(g2,l17) (24.54s vs 36.39s for 11at q=0), while DF-B3LYP/def2-SVPD(g2,l17) takes 57.17s/grad for 11at q=-1 (limiting 1-thread 14-min budget from completing DFT Hessians+IRCs).",
+    "BUG-R4-01/03/04/05/06 ALL PATCHED in src/rung4_formose_barriers_s2.py: filtered positive real freq_au passed PySCF native thermo.thermo() directly on TS_F1_enol_w1 (N_imag=1 filtered out cleanly, 26 real positive modes used); native vs hr GA+OH- dG_rxn agreement = 0.000098 kcal/mol; pKw=12.60 at 353.15 K with eps=78.4 reuse disclosed.",
+    "DIFFUSE-BASIS GA+OH- THERMO (def2-TZVPD, bare PCM raw): dG_rxn(298.15K,1M)=-7.5417 kcal/mol (raw pKa_GA=10.22), dG_rxn(353.15K,1M,pKw=12.60)=-7.6736 kcal/mol (raw pKa_GA=9.60). Diffusion-limit floors (unrounded [OH-]): 298K pH7=990.21 us, pH10=990.21 ns; 353K pH7=33.28 us, pH10=33.28 ns."
+  ],
+  "quantitative_receipts": {
+    "wall_clock_min": 13.9,
+    "hf321g_TS_F1_enol_w1_verified": true,
+    "hf321g_TS_F1_enol_w1_nu_cm1": -1479.11,
+    "hf321g_TS_F1_enol_w1_maxF_eV_A": 0.002703,
+    "hf321g_TS_F1_enol_w1_E_ha": -302.011238,
+    "hf321g_TS_F2_aldol_nu_cm1": -334.88,
+    "hf321g_TS_F2_aldol_mode_overlap": 0.9006,
+    "hf321g_TS_F2_aldol_C2_C3_A": 1.9612,
+    "dft_ts_verified": 0,
+    "dft_irc_verified": 0,
+    "native_vs_hr_GA_OH_diff_kcal": 9.8e-05,
+    "dG_rxn_GA_OH_TZVPD_298K_kcal": -7.5417,
+    "dG_rxn_GA_OH_TZVPD_353K_kcal": -7.6736,
+    "t_half_floor_298K_pH7": "990.21 us",
+    "t_half_floor_298K_pH10": "990.21 ns",
+    "t_half_floor_353K_pH7": "33.28 us",
+    "t_half_floor_353K_pH10": "33.28 ns",
+    "bench_IEFPCM_vs_ddCOSMO_s": [
+      24.54,
+      36.39
+    ],
+    "bench_SVPD_11at_grad_s": 57.17
+  },
+  "declared_assumptions": [
+    "HF/3-21G gas TS seeds are pre-optimization geometries ONLY \u2014 NOT DFT-verified barriers, and zero DFT half-lives/rate constants are claimed in Sprint #2.",
+    "pKw=14.00 at 298.15 K and pKw=12.60 at 353.15 K ([OH-]=10**(pH-12.60)); 353.15 K reuses 298.15 K geometry and eps=78.4 PCM electronic energy (vs real eps(353.15 K)~60.9); linear k_diff(T)=7e9*(T/298.15) ignores ~2.5x viscosity drop (conservative floor).",
+    "symmetry=False, auxbasis='def2-universal-jkfit', COM-centered origin-invariant dipoles, exact spin multiplicity conservation, filtered positive real freq_au for native thermo.thermo(), and standardized Eckart->Wigner switch (|nu*|>1800 cm^-1 or kappa_e>1000)."
+  ],
+  "risks_or_tar_warnings": [
+    "Wall-clock risk: 1-thread DF-B3LYP/def2-SVPD IEF-PCM(g2,l17) grad takes 57.17s on 11 atoms (and analytical Hessians can take 8-12 min on 1 thread!). Sprint #3 should polish TS_F1_enol_w1 (def2-SVP, neutral) and TS_F2_aldol_enolate_CH2O (def2-SVPD, anion) directly from the checkpointed .pkl HF/3-21G seeds with dedicated per-TS budget (or 4 threads when running solo).",
+    "TS_F1_enol_OH_SVPD 1D scan and HF/3-21G seeds for TS_F6_retro_aldol_alkoxide & TS_F1_enol_OH_w2 were deferred cleanly at 13.9 min budget cap.",
+    "Zero DFT barriers claimed yet; bare OH- continuum pKa_GA (10.22 at 298K TZVPD) still misses explicit OH-(H2O)3 first-shell stabilization."
+  ],
+  "next_sprint_handoff": "Resume immediately from checkpoints: (1) Polish s2_formose_hf321g_TS_F1_enol_w1_gas.pkl (verified N_imag=1, maxF=0.0027 eV/A) at DF-B3LYP/def2-SVP IEF-PCM(g2,l17) + IRC + def2-TZVP SP. (2) Finish HF/3-21G gas convergence on TS_F2_aldol_enolate_CH2O (-334.9 cm^-1, ov=0.901) then polish at def2-SVPD + IRC + def2-TZVPD SP. (3) Run HF/3-21G gas TS seeds for TS_F6_retro_aldol_alkoxide (15at) and TS_F1_enol_OH_w2 (16at), plus the 4-point bare OH- def2-SVPD/TZVPD scan via src/rung4_formose_barriers_s2.py (already checkpoint-ready!)."
+}
