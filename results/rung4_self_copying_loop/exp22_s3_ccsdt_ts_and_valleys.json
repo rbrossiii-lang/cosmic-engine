@@ -1,0 +1,770 @@
+{
+  "schema_version": "2.3",
+  "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 3,
+  "expert_id": "quantum_chemist",
+  "reference_sources": {
+    "ts_r08_w1": "results/rung4_self_copying_loop/sprint3_ts_r08w1.json",
+    "ts_r11": "results/rung4_self_copying_loop/sprint3_ts_strecker_r08taut.json",
+    "sprint2_ccsdt": "results/rung4_self_copying_loop/sprint2_ccsdt_and_metal.json",
+    "sprint2_valleys": "results/rung4_self_copying_loop/sprint2_formose_valleys.json",
+    "exp22_s1_valleys": "results/rung4_self_copying_loop/exp22_s1_valleys.json",
+    "exp22_s2_valleys": "results/rung4_self_copying_loop/exp22_s2_valleys_and_ccsdt.json"
+  },
+  "method_notes": {
+    "symmetry": false,
+    "frozen_atoms": false,
+    "pyscf_threads": 1,
+    "auxbasis_df": "def2-universal-jkfit",
+    "gas_exact_jk_b3lyp": "B3LYP (exact 4-center ERI, grid=3, default prune, original_becke, conv_tol=1e-9)",
+    "gas_df_b3lyp": "DF-B3LYP (def2-universal-jkfit, grid=3, lebedev_order=17, stratmann, conv_tol=1e-9)",
+    "pcm_sp_b3lyp": "DF-B3LYP (def2-universal-jkfit, IEF-PCM eps=78.4 or 60.9, grid=3, lebedev_order=17, stratmann, conv_tol=1e-9)",
+    "neutral_opt_hess": "Gas RHF/3-21G preopt -> DF-B3LYP/def2-SVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, grid=2, lebedev_order=17, treutler_ahlrichs+stratmann)",
+    "core_freezing": "Frozen 1s core on heavy atoms (C, N, O); all H electrons correlated",
+    "T1_formula": "Lee & Taylor (1989): ||t1||_F / sqrt(N_corr_elec); preferred <=0.020, hard flag >0.025",
+    "dipole_origin": "center_of_mass"
+  },
+  "priority_a_ts_r08_w1": {
+    "ts_id": "TS_R08_w1",
+    "equation": "HCN + 2 H2O -> HN=CHOH + H2O",
+    "geometry_source": "results/rung4_self_copying_loop/sprint3_ts_r08w1.json",
+    "ts_imag_freq_cm1": -1274.6,
+    "ts_max_force_eV_A": 0.01712,
+    "monomer_parity_r08_minus_s2": {
+      "H2O": {
+        "dCCSDT_r08_minus_s2_kcal_mol": 0.0,
+        "dB3LYP_TZVP_exactJK_r08_minus_s2_kcal_mol": -0.0
+      },
+      "HCN": {
+        "dCCSDT_r08_minus_s2_kcal_mol": -0.0007,
+        "dB3LYP_TZVP_exactJK_r08_minus_s2_kcal_mol": 0.0034
+      }
+    },
+    "wavefunctions": {
+      "TS_R08_w1": {
+        "name": "TS_R08_w1",
+        "basis": "cc-pVDZ",
+        "symbols": [
+          "C",
+          "H",
+          "N",
+          "O",
+          "H",
+          "H",
+          "O",
+          "H",
+          "H"
+        ],
+        "n_atoms": 9,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 4,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 9,
+          "n_electrons": 34,
+          "n_ao": 81,
+          "n_frz": 4,
+          "n_occ_tot": 17,
+          "n_occ_corr": 13,
+          "n_vir": 64,
+          "t2_MB": 5.54,
+          "ovvv_MB": 27.26,
+          "vvv_MB": 2.1,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 2.816,
+          "est_ccsdt_wall_s": 37.1
+        },
+        "rhf_stability": {
+          "internal_stable": null,
+          "internal_err": "too many values to unpack (expected 2)",
+          "external_rhf_to_uhf_stable": true,
+          "internal_stable_ext_call": true,
+          "wall_s": 5.41
+        },
+        "energies_ha": {
+          "RHF_cc-pVDZ": -244.85963240082722,
+          "MP2_cc-pVDZ": -245.58616507596415,
+          "CCSD_cc-pVDZ": -245.60611961561972,
+          "CCSD(T)_cc-pVDZ": -245.6307004757199,
+          "B3LYP_exactJK_cc-pVDZ": -246.25118689650768,
+          "DF_B3LYP_gas_def2-TZVP": -246.35015516063893,
+          "B3LYP_exactJK_def2-TZVP": -246.35011075818718
+        },
+        "diagnostics": {
+          "nao_cc-pVDZ": 81,
+          "MP2_corr_cc-pVDZ_ha": -0.7265326751369109,
+          "core_mo_energies_ha": [
+            -20.5916,
+            -20.591,
+            -15.521,
+            -11.3161
+          ],
+          "first_valence_mo_energy_ha": -1.3983,
+          "rhf_dipole_com_debye": 3.1832,
+          "rhf_dipole_com_vec_debye": [
+            -2.39708,
+            2.09425,
+            0.03384
+          ],
+          "CCSD_corr_cc-pVDZ_ha": -0.7464872147924809,
+          "CCSD_T_triple_cc-pVDZ_ha": -0.024580860100182376,
+          "n_corr_elec": 26,
+          "T1_cc-pVDZ": 0.016508,
+          "T1_cc-pVDZ_pyscf": 0.016508,
+          "max_abs_t1_cc-pVDZ": 0.02922,
+          "max_abs_t2_cc-pVDZ": 0.092333,
+          "t2_frob_norm_cc-pVDZ": 0.445706,
+          "T1_preferred_le_0p020": true,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_cc-pVDZ_dipole_D": 3.0089,
+          "DF_B3LYP_gas_def2-TZVP_dipole_D": 3.0984,
+          "B3LYP_exactJK_def2-TZVP_dipole_D": 3.0984
+        },
+        "wall_s": {
+          "RHF_cc-pVDZ": 1.31,
+          "MP2_cc-pVDZ": 0.2,
+          "CCSD_cc-pVDZ": 15.95,
+          "CCSD_T_triples_cc-pVDZ": 10.06,
+          "CCSD(T)_total_cc-pVDZ": 26.01,
+          "B3LYP_exactJK_cc-pVDZ": 8.85,
+          "DF_B3LYP_gas_def2-TZVP": 14.62,
+          "B3LYP_exactJK_def2-TZVP": 31.98
+        },
+        "total_wall_s": 56.41
+      },
+      "HCN_r08_matched": {
+        "name": "HCN_r08_matched",
+        "basis": "cc-pVDZ",
+        "symbols": [
+          "H",
+          "C",
+          "N"
+        ],
+        "n_atoms": 3,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 2,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 3,
+          "n_electrons": 14,
+          "n_ao": 33,
+          "n_frz": 2,
+          "n_occ_tot": 7,
+          "n_occ_corr": 5,
+          "n_vir": 26,
+          "t2_MB": 0.14,
+          "ovvv_MB": 0.7,
+          "vvv_MB": 0.14,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 0.004,
+          "est_ccsdt_wall_s": 0.1
+        },
+        "rhf_stability": null,
+        "energies_ha": {
+          "RHF_cc-pVDZ": -92.88281184544246,
+          "MP2_cc-pVDZ": -93.16774850711735,
+          "CCSD_cc-pVDZ": -93.17673865485355,
+          "CCSD(T)_cc-pVDZ": -93.18868884006037,
+          "B3LYP_exactJK_cc-pVDZ": -93.4301244817173,
+          "DF_B3LYP_gas_def2-TZVP": -93.4638589039876,
+          "B3LYP_exactJK_def2-TZVP": -93.4638490465013
+        },
+        "diagnostics": {
+          "nao_cc-pVDZ": 33,
+          "MP2_corr_cc-pVDZ_ha": -0.28493666167488785,
+          "core_mo_energies_ha": [
+            -15.6039,
+            -11.3
+          ],
+          "first_valence_mo_energy_ha": -1.2347,
+          "rhf_dipole_com_debye": 3.1689,
+          "rhf_dipole_com_vec_debye": [
+            -3.16377,
+            0.08961,
+            0.15688
+          ],
+          "CCSD_corr_cc-pVDZ_ha": -0.29392680941109184,
+          "CCSD_T_triple_cc-pVDZ_ha": -0.011950185206807216,
+          "n_corr_elec": 10,
+          "T1_cc-pVDZ": 0.013785,
+          "T1_cc-pVDZ_pyscf": 0.013785,
+          "max_abs_t1_cc-pVDZ": 0.016999,
+          "max_abs_t2_cc-pVDZ": 0.102001,
+          "t2_frob_norm_cc-pVDZ": 0.322783,
+          "T1_preferred_le_0p020": true,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_cc-pVDZ_dipole_D": 2.8036,
+          "DF_B3LYP_gas_def2-TZVP_dipole_D": 3.0507
+        },
+        "wall_s": {
+          "RHF_cc-pVDZ": 0.13,
+          "MP2_cc-pVDZ": 0.01,
+          "CCSD_cc-pVDZ": 0.39,
+          "CCSD_T_triples_cc-pVDZ": 0.08,
+          "CCSD(T)_total_cc-pVDZ": 0.47,
+          "B3LYP_exactJK_cc-pVDZ": 1.12,
+          "DF_B3LYP_gas_def2-TZVP": 1.68,
+          "B3LYP_exactJK_def2-TZVP": 2.25
+        },
+        "total_wall_s": 3.41
+      },
+      "H2O_r08_matched": {
+        "name": "H2O_r08_matched",
+        "basis": "cc-pVDZ",
+        "symbols": [
+          "O",
+          "H",
+          "H"
+        ],
+        "n_atoms": 3,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 1,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 3,
+          "n_electrons": 10,
+          "n_ao": 24,
+          "n_frz": 1,
+          "n_occ_tot": 5,
+          "n_occ_corr": 4,
+          "n_vir": 19,
+          "t2_MB": 0.05,
+          "ovvv_MB": 0.22,
+          "vvv_MB": 0.05,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 0.001,
+          "est_ccsdt_wall_s": 0.0
+        },
+        "rhf_stability": null,
+        "energies_ha": {
+          "RHF_cc-pVDZ": -76.0259517567341,
+          "MP2_cc-pVDZ": -76.22862811479656,
+          "CCSD_cc-pVDZ": -76.23817479155136,
+          "CCSD(T)_cc-pVDZ": -76.24128548317363,
+          "B3LYP_exactJK_cc-pVDZ": -76.42062365997207,
+          "DF_B3LYP_gas_def2-TZVP": -76.46279181689427,
+          "B3LYP_exactJK_def2-TZVP": -76.46276335339489
+        },
+        "diagnostics": {
+          "nao_cc-pVDZ": 24,
+          "MP2_corr_cc-pVDZ_ha": -0.20267635806246143,
+          "core_mo_energies_ha": [
+            -20.5536
+          ],
+          "first_valence_mo_energy_ha": -1.3326,
+          "rhf_dipole_com_debye": 2.0997,
+          "rhf_dipole_com_vec_debye": [
+            0.26799,
+            2.035,
+            0.44243
+          ],
+          "CCSD_corr_cc-pVDZ_ha": -0.21222303481725963,
+          "CCSD_T_triple_cc-pVDZ_ha": -0.0031106916222699518,
+          "n_corr_elec": 8,
+          "T1_cc-pVDZ": 0.006095,
+          "T1_cc-pVDZ_pyscf": 0.006095,
+          "max_abs_t1_cc-pVDZ": 0.007929,
+          "max_abs_t2_cc-pVDZ": 0.05144,
+          "t2_frob_norm_cc-pVDZ": 0.217942,
+          "T1_preferred_le_0p020": true,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_cc-pVDZ_dipole_D": 1.9428,
+          "DF_B3LYP_gas_def2-TZVP_dipole_D": 2.1104
+        },
+        "wall_s": {
+          "RHF_cc-pVDZ": 0.19,
+          "MP2_cc-pVDZ": 0.0,
+          "CCSD_cc-pVDZ": 0.21,
+          "CCSD_T_triples_cc-pVDZ": 0.04,
+          "CCSD(T)_total_cc-pVDZ": 0.25,
+          "B3LYP_exactJK_cc-pVDZ": 0.62,
+          "DF_B3LYP_gas_def2-TZVP": 0.92,
+          "B3LYP_exactJK_def2-TZVP": 0.92
+        },
+        "total_wall_s": 1.98
+      }
+    },
+    "dE_gas_TS_minus_sep_kcal_mol": {
+      "RHF_cc-pVDZ": 47.1153,
+      "MP2_cc-pVDZ": 24.3723,
+      "CCSD_cc-pVDZ": 29.4733,
+      "CCSD(T)_cc-pVDZ": 25.4514,
+      "B3LYP_exactJK_cc-pVDZ": 12.6662,
+      "B3LYP_exactJK_def2-TZVP": 24.6392,
+      "DF_B3LYP_gas_def2-TZVP": 24.6532
+    },
+    "dE_gas_using_s2_monomers_kcal_mol": {
+      "CCSD(T)_cc-pVDZ": 25.4506,
+      "B3LYP_exactJK_def2-TZVP": 24.6426
+    },
+    "residuals_minus_CCSDT_cc_pVDZ_kcal_mol": {
+      "MP2_cc-pVDZ": -1.0791,
+      "CCSD_cc-pVDZ": 4.0219,
+      "B3LYP_exactJK_cc-pVDZ": -12.7852,
+      "B3LYP_exactJK_def2-TZVP": -0.8122,
+      "DF_B3LYP_gas_def2-TZVP": -0.7982
+    },
+    "T1_summary": {
+      "TS_R08_w1": 0.016508,
+      "TS_R08_w1_max_abs_t1": 0.02922,
+      "HCN_r08": 0.013785,
+      "H2O_r08": 0.006095,
+      "ts_T1_preferred_le_0p020": true,
+      "ts_T1_hard_flag_gt_0p025": false
+    },
+    "pcm_solvation_and_composite": {
+      "dE_PCM_DF_B3LYP_def2_TZVP_TS_minus_sep_kcal_mol": 31.7716,
+      "dE_DF_minus_exactJK_gas_TZVP_kcal_mol": 0.014,
+      "PCM_shift_matched_DF_kcal_mol": 7.1184,
+      "PCM_shift_vs_exactJK_kcal_mol": 7.1324,
+      "composite_CCSDT_plus_PCM_shift_matched_DF_kcal_mol": 32.5698,
+      "composite_CCSDT_plus_PCM_shift_exactJK_kcal_mol": 32.5838,
+      "note": "Electronic barrier (no ZPE/thermal/55.5 M). Exact-JK vs DF-JK gas diff is isolated explicitly."
+    },
+    "boys_bernardi_3body_bsse_gas": {
+      "def2-SVP": {
+        "basis": "def2-SVP",
+        "method": "Gas DF-B3LYP/def2-SVP (def2-universal-jkfit, grid=2, stratmann) Boys-Bernardi counterpoise",
+        "E_complex_gas_ha": -246.05019460330587,
+        "fragment_ghost_minus_own_kcal_mol": {
+          "HCN": -1.6008,
+          "H2O_w1": -6.015,
+          "H2O_w2": -5.85
+        },
+        "BSSE_correction_to_dE_bind_and_barrier_kcal_mol": 13.4658,
+        "fragments": {
+          "HCN": {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "E_mono_own_basis_ha": -93.33108455497823,
+            "E_mono_full_ghost_basis_ha": -93.33363558548605,
+            "E_ghost_minus_own_kcal_mol": -1.6008
+          },
+          "H2O_w1": {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "E_mono_own_basis_ha": -76.31798354786889,
+            "E_mono_full_ghost_basis_ha": -76.32756904025528,
+            "E_ghost_minus_own_kcal_mol": -6.015
+          },
+          "H2O_w2": {
+            "indices": [
+              6,
+              7,
+              8
+            ],
+            "E_mono_own_basis_ha": -76.34350237185036,
+            "E_mono_full_ghost_basis_ha": -76.35282499785777,
+            "E_ghost_minus_own_kcal_mol": -5.85
+          }
+        },
+        "wall_s": 22.84
+      },
+      "def2-TZVP": {
+        "basis": "def2-TZVP",
+        "method": "Gas DF-B3LYP/def2-TZVP (def2-universal-jkfit, grid=3, stratmann) Boys-Bernardi counterpoise",
+        "E_complex_gas_ha": -246.35015516063893,
+        "fragment_ghost_minus_own_kcal_mol": {
+          "HCN": -0.1538,
+          "H2O_w1": -1.5303,
+          "H2O_w2": -1.1865
+        },
+        "BSSE_correction_to_dE_bind_and_barrier_kcal_mol": 2.8706,
+        "fragments": {
+          "HCN": {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "E_mono_own_basis_ha": -93.44152999264405,
+            "E_mono_full_ghost_basis_ha": -93.44177512315736,
+            "E_ghost_minus_own_kcal_mol": -0.1538
+          },
+          "H2O_w1": {
+            "indices": [
+              3,
+              4,
+              5
+            ],
+            "E_mono_own_basis_ha": -76.42274274513862,
+            "E_mono_full_ghost_basis_ha": -76.4251813808683,
+            "E_ghost_minus_own_kcal_mol": -1.5303
+          },
+          "H2O_w2": {
+            "indices": [
+              6,
+              7,
+              8
+            ],
+            "E_mono_own_basis_ha": -76.44791611716401,
+            "E_mono_full_ghost_basis_ha": -76.44980694562157,
+            "E_ghost_minus_own_kcal_mol": -1.1865
+          }
+        },
+        "wall_s": 61.88
+      }
+    },
+    "two_ts_status_vs_s3_ts_r11": {
+      "min_2_ccsdt_ts_cross_checks": true,
+      "TS_R08_w1_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -0.8122,
+      "TS_R11_s3_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -7.5241,
+      "mae_2ts_cc_pVDZ_kcal_mol": 4.1682
+    },
+    "total_wall_s": 181.7
+  },
+  "priority_b_ts_r11_diffuse": {
+    "ts_id": "TS_R11_strecker_uncat",
+    "equation": "CH2O + HCN -> HOCH2CN",
+    "geometry_source": "results/rung4_self_copying_loop/sprint3_ts_strecker_r08taut.json",
+    "partner_monomer_source": "results/rung4_self_copying_loop/sprint2_formose_valleys.json",
+    "ccsdt_aug_cc_pVDZ_ran": true,
+    "cc_pVDZ_reference_from_s3": {
+      "dE_gas_kcal_mol": {
+        "RHF_cc-pVDZ": 64.8808,
+        "MP2_cc-pVDZ": 69.5853,
+        "CCSD_cc-pVDZ": 68.4097,
+        "CCSD(T)_cc-pVDZ": 67.5896,
+        "B3LYP_cc-pVDZ": 60.7542,
+        "B3LYP_def2-TZVP": 60.0655
+      },
+      "T1_TS_cc_pVDZ": 0.024566,
+      "max_abs_t1_TS_cc_pVDZ": 0.066123,
+      "dE_PCM_DF_B3LYP_TZVP_kcal_mol": 40.6675
+    },
+    "wavefunctions_aug_cc_pVDZ": {
+      "TS_R11_strecker_uncat": {
+        "name": "TS_R11_strecker_uncat",
+        "basis": "aug-cc-pVDZ",
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H",
+          "C",
+          "N",
+          "H"
+        ],
+        "n_atoms": 7,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 4,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 7,
+          "n_electrons": 30,
+          "n_ao": 119,
+          "n_frz": 4,
+          "n_occ_tot": 15,
+          "n_occ_corr": 11,
+          "n_vir": 104,
+          "t2_MB": 10.47,
+          "ovvv_MB": 98.99,
+          "vvv_MB": 9.0,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 11.895,
+          "est_ccsdt_wall_s": 156.5
+        },
+        "rhf_stability": {
+          "internal_stable": true,
+          "external_rhf_to_uhf_stable": true,
+          "wall_s": 16.51
+        },
+        "energies_ha": {
+          "RHF_aug-cc-pVDZ": -206.6753831900969,
+          "MP2_aug-cc-pVDZ": -207.2996354026087,
+          "CCSD_aug-cc-pVDZ": -207.32370451391625,
+          "CCSD(T)_aug-cc-pVDZ": -207.35119016662793,
+          "B3LYP_exactJK_aug-cc-pVDZ": -207.86551520103507,
+          "DF_B3LYP_gas_def2-TZVPD": -207.9237900354953,
+          "B3LYP_exactJK_def2-TZVPD": -207.92374302902658,
+          "DF_B3LYP_gas_def2-TZVP": -207.92222236107648,
+          "DF_B3LYP_PCM_def2-TZVPD": -207.9706490794494
+        },
+        "diagnostics": {
+          "nao_aug-cc-pVDZ": 119,
+          "MP2_corr_aug-cc-pVDZ_ha": -0.6242522125117782,
+          "core_mo_energies_ha": [
+            -20.7664,
+            -15.4811,
+            -11.5003,
+            -11.1552
+          ],
+          "first_valence_mo_energy_ha": -1.5965,
+          "rhf_dipole_com_debye": 11.7183,
+          "rhf_dipole_com_vec_debye": [
+            -11.44853,
+            2.27032,
+            1.0467
+          ],
+          "CCSD_corr_aug-cc-pVDZ_ha": -0.6483213238193548,
+          "CCSD_T_triple_aug-cc-pVDZ_ha": -0.027485652711662357,
+          "n_corr_elec": 22,
+          "T1_aug-cc-pVDZ": 0.023302,
+          "T1_aug-cc-pVDZ_pyscf": 0.023302,
+          "max_abs_t1_aug-cc-pVDZ": 0.056228,
+          "max_abs_t2_aug-cc-pVDZ": 0.056848,
+          "t2_frob_norm_aug-cc-pVDZ": 0.455118,
+          "T1_preferred_le_0p020": false,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_aug-cc-pVDZ_dipole_D": 9.5323,
+          "DF_B3LYP_gas_def2-TZVPD_dipole_D": 9.5147,
+          "B3LYP_exactJK_def2-TZVPD_dipole_D": 9.5147,
+          "DF_B3LYP_gas_def2-TZVP_dipole_D": 9.4544,
+          "DF_B3LYP_PCM_def2-TZVPD_dipole_D": 13.1617
+        },
+        "wall_s": {
+          "RHF_aug-cc-pVDZ": 4.34,
+          "MP2_aug-cc-pVDZ": 0.92,
+          "CCSD_aug-cc-pVDZ": 76.07,
+          "CCSD_T_triples_aug-cc-pVDZ": 44.6,
+          "CCSD(T)_total_aug-cc-pVDZ": 120.67,
+          "B3LYP_exactJK_aug-cc-pVDZ": 16.18,
+          "DF_B3LYP_gas_def2-TZVPD": 19.24,
+          "extra_dft_s": 103.87
+        },
+        "total_wall_s": 177.88
+      },
+      "CH2O_s2": {
+        "name": "CH2O_s2",
+        "basis": "aug-cc-pVDZ",
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H"
+        ],
+        "n_atoms": 4,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 2,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 4,
+          "n_electrons": 16,
+          "n_ao": 64,
+          "n_frz": 2,
+          "n_occ_tot": 8,
+          "n_occ_corr": 6,
+          "n_vir": 56,
+          "t2_MB": 0.9,
+          "ovvv_MB": 8.43,
+          "vvv_MB": 1.4,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 0.162,
+          "est_ccsdt_wall_s": 2.1
+        },
+        "rhf_stability": null,
+        "energies_ha": {
+          "RHF_aug-cc-pVDZ": -113.88467360055292,
+          "MP2_aug-cc-pVDZ": -114.21837773342735,
+          "CCSD_aug-cc-pVDZ": -114.2327088434564,
+          "CCSD(T)_aug-cc-pVDZ": -114.24478135766282,
+          "B3LYP_exactJK_aug-cc-pVDZ": -114.52051388106041,
+          "DF_B3LYP_gas_def2-TZVPD": -114.55500669972055,
+          "B3LYP_exactJK_def2-TZVPD": -114.55498084515638,
+          "DF_B3LYP_gas_def2-TZVP": -114.55406675422124,
+          "DF_B3LYP_PCM_def2-TZVPD": -114.56176264231904
+        },
+        "diagnostics": {
+          "nao_aug-cc-pVDZ": 64,
+          "MP2_corr_aug-cc-pVDZ_ha": -0.33370413287442924,
+          "core_mo_energies_ha": [
+            -20.5902,
+            -11.3561
+          ],
+          "first_valence_mo_energy_ha": -1.4129,
+          "rhf_dipole_com_debye": 2.8478,
+          "rhf_dipole_com_vec_debye": [
+            -2.8433,
+            -0.11847,
+            -0.1075
+          ],
+          "CCSD_corr_aug-cc-pVDZ_ha": -0.348035242903483,
+          "CCSD_T_triple_aug-cc-pVDZ_ha": -0.012072514206422394,
+          "n_corr_elec": 12,
+          "T1_aug-cc-pVDZ": 0.016639,
+          "T1_aug-cc-pVDZ_pyscf": 0.016639,
+          "max_abs_t1_aug-cc-pVDZ": 0.032491,
+          "max_abs_t2_aug-cc-pVDZ": 0.062051,
+          "t2_frob_norm_aug-cc-pVDZ": 0.320767,
+          "T1_preferred_le_0p020": true,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_aug-cc-pVDZ_dipole_D": 2.3996,
+          "DF_B3LYP_gas_def2-TZVPD_dipole_D": 2.3979
+        },
+        "wall_s": {
+          "RHF_aug-cc-pVDZ": 0.76,
+          "MP2_aug-cc-pVDZ": 0.06,
+          "CCSD_aug-cc-pVDZ": 2.35,
+          "CCSD_T_triples_aug-cc-pVDZ": 1.19,
+          "CCSD(T)_total_aug-cc-pVDZ": 3.54,
+          "B3LYP_exactJK_aug-cc-pVDZ": 2.89,
+          "DF_B3LYP_gas_def2-TZVPD": 3.72,
+          "extra_dft_s": 14.94
+        },
+        "total_wall_s": 10.98
+      },
+      "HCN_s2": {
+        "name": "HCN_s2",
+        "basis": "aug-cc-pVDZ",
+        "symbols": [
+          "H",
+          "C",
+          "N"
+        ],
+        "n_atoms": 3,
+        "charge": 0,
+        "spin": 0,
+        "n_frozen_core_orb": 2,
+        "symmetry_flag": false,
+        "footprint": {
+          "n_atoms": 3,
+          "n_electrons": 14,
+          "n_ao": 55,
+          "n_frz": 2,
+          "n_occ_tot": 7,
+          "n_occ_corr": 5,
+          "n_vir": 48,
+          "t2_MB": 0.46,
+          "ovvv_MB": 4.42,
+          "vvv_MB": 0.88,
+          "est_ccsdt_rel_vs_TSR11_cc_pVDZ": 0.051,
+          "est_ccsdt_wall_s": 0.7
+        },
+        "rhf_stability": null,
+        "energies_ha": {
+          "RHF_aug-cc-pVDZ": -92.88700315595528,
+          "MP2_aug-cc-pVDZ": -93.18211795302331,
+          "CCSD_aug-cc-pVDZ": -93.19036258665638,
+          "CCSD(T)_aug-cc-pVDZ": -93.20380864153319,
+          "B3LYP_exactJK_aug-cc-pVDZ": -93.4369859643511,
+          "DF_B3LYP_gas_def2-TZVPD": -93.4641867185564,
+          "B3LYP_exactJK_def2-TZVPD": -93.46417665928867,
+          "DF_B3LYP_gas_def2-TZVP": -93.46386438531401,
+          "DF_B3LYP_PCM_def2-TZVPD": -93.47360027932577
+        },
+        "diagnostics": {
+          "nao_aug-cc-pVDZ": 55,
+          "MP2_corr_aug-cc-pVDZ_ha": -0.2951147970680291,
+          "core_mo_energies_ha": [
+            -15.6118,
+            -11.3055
+          ],
+          "first_valence_mo_energy_ha": -1.2405,
+          "rhf_dipole_com_debye": 3.3232,
+          "rhf_dipole_com_vec_debye": [
+            -3.31775,
+            0.09402,
+            0.16458
+          ],
+          "CCSD_corr_aug-cc-pVDZ_ha": -0.3033594307010907,
+          "CCSD_T_triple_aug-cc-pVDZ_ha": -0.01344605487681242,
+          "n_corr_elec": 10,
+          "T1_aug-cc-pVDZ": 0.014038,
+          "T1_aug-cc-pVDZ_pyscf": 0.014038,
+          "max_abs_t1_aug-cc-pVDZ": 0.014917,
+          "max_abs_t2_aug-cc-pVDZ": 0.044034,
+          "t2_frob_norm_aug-cc-pVDZ": 0.328043,
+          "T1_preferred_le_0p020": true,
+          "T1_hard_flag_gt_0p025": false,
+          "B3LYP_exactJK_aug-cc-pVDZ_dipole_D": 3.057,
+          "DF_B3LYP_gas_def2-TZVPD_dipole_D": 3.058
+        },
+        "wall_s": {
+          "RHF_aug-cc-pVDZ": 0.27,
+          "MP2_aug-cc-pVDZ": 0.03,
+          "CCSD_aug-cc-pVDZ": 1.21,
+          "CCSD_T_triples_aug-cc-pVDZ": 0.5,
+          "CCSD(T)_total_aug-cc-pVDZ": 1.71,
+          "B3LYP_exactJK_aug-cc-pVDZ": 1.97,
+          "DF_B3LYP_gas_def2-TZVPD": 2.19,
+          "extra_dft_s": 9.19
+        },
+        "total_wall_s": 6.18
+      }
+    },
+    "dE_gas_and_pcm_diffuse_kcal_mol": {
+      "RHF_aug-cc-pVDZ": 60.4251,
+      "MP2_aug-cc-pVDZ": 63.2908,
+      "B3LYP_exactJK_aug-cc-pVDZ": 57.7212,
+      "B3LYP_exactJK_def2-TZVPD": 59.8735,
+      "DF_B3LYP_gas_def2-TZVP": 60.0582,
+      "DF_B3LYP_gas_def2-TZVPD": 59.8665,
+      "DF_B3LYP_PCM_def2-TZVPD": 40.6085,
+      "CCSD_aug-cc-pVDZ": 62.3537,
+      "CCSD(T)_aug-cc-pVDZ": 61.1193
+    },
+    "pcm_solvation_shifts_kcal_mol": {
+      "TZVP_DF_matched": -19.3907,
+      "TZVPD_DF_matched": -19.258,
+      "s3_TZVP_PCM_minus_exactJK_gas": -19.398
+    },
+    "diffuse_basis_shifts_kcal_mol": {
+      "RHF_augDZ_minus_DZ_kcal_mol": -4.4557,
+      "MP2_augDZ_minus_DZ_kcal_mol": -6.2945,
+      "B3LYP_augDZ_minus_DZ_kcal_mol": -3.033,
+      "B3LYP_TZVPD_minus_TZVP_gas_exactJK_kcal_mol": -0.192,
+      "DF_B3LYP_TZVPD_minus_TZVP_gas_kcal_mol": -0.1917,
+      "DF_B3LYP_TZVPD_minus_TZVP_PCM_kcal_mol": -0.059,
+      "CCSD_augDZ_minus_DZ_kcal_mol": -6.056,
+      "CCSDT_augDZ_minus_DZ_kcal_mol": -6.4703
+    },
+    "residuals_kcal_mol": {
+      "s3_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -7.5241,
+      "B3LYP_DZ_minus_CCSDT_DZ_kcal_mol": -6.8354,
+      "MP2_DZ_minus_CCSDT_DZ_kcal_mol": 1.9957,
+      "MP2_augDZ_minus_CCSDT_augDZ_kcal_mol": 2.1715,
+      "B3LYP_augDZ_minus_CCSDT_augDZ_kcal_mol": -3.3981,
+      "B3LYP_TZVPD_minus_CCSDT_augDZ_kcal_mol": -1.2458,
+      "B3LYP_TZVP_minus_CCSDT_augDZ_kcal_mol": -1.0538,
+      "composite_CCSDT_augDZ_plus_PCM_TZVPD_shift_kcal_mol": 41.8613
+    },
+    "diagnosis": "Diffuse-basis effect dominated: adding diffuse functions shrank the B3LYP-CCSD(T) gap from -7.52 kcal/mol (TZVP vs DZ) to -3.40 kcal/mol (aug-DZ vs aug-DZ) and -1.25 kcal/mol (TZVPD vs aug-DZ).",
+    "total_wall_s": 323.06
+  },
+  "priority_c_z_enediol": {
+    "status": "OPT_CHECKPOINTED_HESSIAN_PENDING_WRAPUP",
+    "verified_n_imag_0": false,
+    "checkpoint_file": "results/rung4_self_copying_loop/checkpoints/s3_Z_enediol_inprogress.json",
+    "note": "Stage 1a (RHF/3-21G, 30 steps) and Stage 1b (gas DF-B3LYP/def2-SVP, 20 steps, dih_OCCO=-3.46 deg, fmax=0.012 eV/A) completed cleanly; Stage 2 (IEF-PCM def2-SVP) reached step 10 (E=-228.8672195 Ha, fmax=0.100 eV/A, checkpoint saved) before graceful stop at marathon wrap-up cap (83 min). NOT counted as N_imag=0 verified.",
+    "n_total_combined_valleys_verified_n_imag_0": 13
+  },
+  "summary": {
+    "ts_ccsdt_cross_checks_completed": 2,
+    "min_2_ccsdt_ts_cross_checks": true,
+    "TS_R08_w1_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -0.8122,
+    "TS_R08_w1_T1_cc_pVDZ": 0.016508,
+    "TS_R08_w1_max_abs_t1_cc_pVDZ": 0.02922,
+    "TS_R08_w1_BSSE_def2_SVP_kcal_mol": 13.4658,
+    "TS_R08_w1_BSSE_def2_TZVP_kcal_mol": 2.8706,
+    "TS_R08_w1_composite_CCSDT_plus_PCM_DF_kcal_mol": 32.5698,
+    "TS_R11_s3_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -7.5241,
+    "TS_R11_ccsdt_aug_cc_pVDZ_ran": true,
+    "TS_R11_B3LYP_augDZ_minus_CCSDT_augDZ_kcal_mol": -3.3981,
+    "TS_R11_B3LYP_TZVPD_minus_CCSDT_augDZ_kcal_mol": -1.2458,
+    "TS_R11_MP2_augDZ_minus_CCSDT_augDZ_kcal_mol": 2.1715,
+    "TS_R11_composite_CCSDT_augDZ_plus_PCM_TZVPD_kcal_mol": 41.8613,
+    "TS_R11_T1_aug_cc_pVDZ": 0.023302,
+    "TS_R11_max_abs_t1_aug_cc_pVDZ": 0.056228,
+    "TS_R11_diagnosis": "Diffuse-basis effect dominated: adding diffuse functions shrank the B3LYP-CCSD(T) gap from -7.52 kcal/mol (TZVP vs DZ) to -3.40 kcal/mol (aug-DZ vs aug-DZ) and -1.25 kcal/mol (TZVPD vs aug-DZ).",
+    "mae_2ts_raw_cc_pVDZ_kcal_mol": 4.1682,
+    "mae_2ts_R08_DZ_R11_matched_augDZ_kcal_mol": 2.1052,
+    "mae_2ts_R08_TZVP_R11_TZVPD_vs_augDZ_kcal_mol": 1.029,
+    "mae_5_valley_rxns_s2_kcal_mol": 3.0674,
+    "Z_enediol_status": "OPT_CHECKPOINTED_HESSIAN_PENDING_WRAPUP",
+    "Z_enediol_n_imag": null,
+    "Z_enediol_bonds_ok": null,
+    "GA_to_Z_enediol_dE_tzvp_kcal_mol": null,
+    "GA_to_Z_enediol_dG_298K_kcal_mol": null,
+    "GA_to_Z_enediol_dG_353K_kcal_mol": null,
+    "GA_to_Z_enediol_ddE_eps60p9_minus_78p4_kcal_mol": null,
+    "n_total_combined_valleys_verified_n_imag_0": 13
+  }
+}

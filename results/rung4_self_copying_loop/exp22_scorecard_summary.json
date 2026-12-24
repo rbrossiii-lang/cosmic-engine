@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "generated_utc": "2026-12-24T23:30:50Z",
+  "status": "PARTIAL_PROGRESS_IN_PROGRESS",
+  "exit_gate_passed": false,
+  "active_rung": 4,
+  "counts": {
+    "unique_verified_valleys_n_imag_0": 14,
+    "verified_ts_saddles_n_imag_1": 3,
+    "irc_verified_ts_saddles": 1,
+    "in_progress_scaffolds": 1,
+    "ccsdt_valley_reactions": 5,
+    "ccsdt_ts_cross_checks": 2,
+    "ode_reactions_irc_verified": 2,
+    "ode_reactions_ts_verified_pending_irc": 2,
+    "ode_reactions_total": 11
+  },
+  "ccsdt_metrics_kcal_mol": {
+    "mae_5_valleys_b3lyp_tzvp_vs_ccsdt_dz": 3.0674,
+    "mae_2ts_raw_dz": 4.1682,
+    "mae_2ts_r08_dz_r11_matched_aug_dz": 2.1052,
+    "mae_2ts_r08_tzvp_r11_tzvpd_vs_aug_dz": 1.029,
+    "mae_7pt_all_diffuse_corrected": 2.485,
+    "mae_7pt_raw_dz": 3.3819
+  },
+  "safdi_audits": {
+    "sprint1": "PASS (0 VETO)",
+    "sprint2": "PASS (0 VETO, 4 LOW)",
+    "sprint3": "PASS (0 VETO, 3 LOW)"
+  },
+  "taut_kinetics_receipt": {
+    "fwd_298K_tzvp_78p4": {
+      "dE_el_sep_kcal_mol": 4.8409,
+      "dG_act_1M_qrrho_kcal_mol": 11.1393,
+      "dG_act_1M_rrho_kcal_mol": 11.1414,
+      "dG_act_eff_55p5M_qrrho_kcal_mol": 8.7597,
+      "dG_rxn_1M_qrrho_kcal_mol": -16.1999,
+      "dG_act_rev_1M_qrrho_kcal_mol": 27.3393,
+      "kappa_wigner": 3.3648,
+      "k_TST_1M_M_inv_s": 42470.0,
+      "k_Wigner_1M_M_inv_s": 142900.0,
+      "k_TST_55p5M_s_inv": 2357100.0,
+      "k_Wigner_55p5M_s_inv": 7931200.0,
+      "t_half_TST_55p5M_s": 2.9407e-07,
+      "t_half_Wigner_55p5M_s": 8.7395e-08,
+      "t_half_Wigner_55p5M_rrho_s": 8.771e-08,
+      "t_half_Wigner_55p5M_days": 1.0115e-12,
+      "t_half_Wigner_55p5M_years": 2.7694e-15,
+      "t_half_rev_Wigner_55p5M_s": 65482.0,
+      "t_half_rev_Wigner_55p5M_years": 0.002075
+    },
+    "fwd_353K_tzvp_60p9": {
+      "dE_el_sep_kcal_mol": 4.8097,
+      "dG_act_1M_qrrho_kcal_mol": 12.7207,
+      "dG_act_1M_rrho_kcal_mol": 12.7221,
+      "dG_act_eff_55p5M_qrrho_kcal_mol": 9.902,
+      "dG_rxn_1M_qrrho_kcal_mol": -16.2357,
+      "dG_act_rev_1M_qrrho_kcal_mol": 28.9564,
+      "kappa_wigner": 2.6856,
+      "k_TST_1M_M_inv_s": 98778.0,
+      "k_Wigner_1M_M_inv_s": 265280.0,
+      "k_TST_55p5M_s_inv": 5482200.0,
+      "k_Wigner_55p5M_s_inv": 14723000.0,
+      "t_half_TST_55p5M_s": 1.2644e-07,
+      "t_half_Wigner_55p5M_s": 4.708e-08,
+      "t_half_Wigner_55p5M_rrho_s": 4.718e-08,
+      "t_half_Wigner_55p5M_days": 5.449e-13,
+      "t_half_Wigner_55p5M_years": 1.4919e-15,
+      "t_half_rev_Wigner_55p5M_s": 525.11,
+      "t_half_rev_Wigner_55p5M_years": 1.664e-05
+    }
+  }
+}

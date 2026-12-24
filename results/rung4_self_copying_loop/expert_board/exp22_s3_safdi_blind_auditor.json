@@ -1,0 +1,144 @@
+{
+  "sprint": 3,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "expert_id": "safdi_blind_auditor",
+  "audit_mode": "FRESH_BLIND_READ_ONLY_ANALYTICAL",
+  "verdict": "PASS",
+  "audited_utc": "2026-12-24T23:30:00Z",
+  "files_audited": [
+    "state/locked_rubric.json",
+    "results/rung4_self_copying_loop/exp22_s3_r11_irc_final.json",
+    "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json",
+    "results/rung4_self_copying_loop/exp22_s3_ts_r08taut.json",
+    "src/rung4_exp22_s3_r11_irc_final.py",
+    "src/rung4_exp22_s3_ccsdt_ts.py",
+    "src/rung4_exp22_s3_ts_r08taut.py"
+  ],
+  "context_isolation_attestation": {
+    "other_expert_cards_read": false,
+    "pyscf_executed": false,
+    "builder_code_written_by_auditor": false,
+    "out_of_allowlist_raw_irc_json_read": false
+  },
+  "gatekeeper_checks": {
+    "locked_rubric_untouched": true,
+    "locked_before_solver_utc": "2026-12-24T22:03:30Z",
+    "locked_rubric_mtime_utc": "2026-12-24T22:03:26Z",
+    "locked_rubric_git_status": "clean",
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)"
+  },
+  "key_findings": [
+    "PASS (0 VETO bugs): All raw Hartree energies, barrier shifts, BSSE sums, 2-TS MAEs, bond lengths (from coords_ang), RRHO/qRRHO barriers, Eyring+Wigner+Eckart clock times, detailed balance ratios, and standard-state compressions recomputed independently in pure Python 3.12 and matched within rounding (<0.001 kcal/mol on raw barriers/BSSE; <0.02 kcal/mol on RRHO/qRRHO dG).",
+    "exp22_s3_r11_irc_final.json: TS_R11_strecker_uncat irc_verified=true verified (ep_plus CH2O+HCN N_imag=0 maxF=0.01445 eV/A, ts N_imag=1 nu*=-454.74 cm^-1 maxF=0.00381 eV/A, ep_minus HOCH2CN N_imag=0 maxF=0.00500 eV/A, closure=3.55e-15 kcal/mol, exact C2H3NO/q=0/2S=0 conservation). All 8 bond-length prose-fix values present; relaxed bond lengths verified from coords_ang (<5e-5 A). Real wall ledger elapsed_wall_s=1575.14s matches sum(wall_breakdown_s3)=1575.144s. TS_R08_w1 honestly kept irc_verified=false (ts_verified=true, maxF=0.01709 eV/A).",
+    "exp22_s3_ccsdt_ts_and_valleys.json: TS_R08_w1 CCSD(T)/cc-pVDZ (+25.4514), B3LYP/def2-TZVP (+24.6392, res -0.8122, T1=0.016508 <= 0.020, frozen=4, composite +32.5698) and TS_R11_strecker_uncat CCSD(T)/aug-cc-pVDZ (+61.1193), MP2/aug-DZ (+63.2908), B3LYP/def2-TZVPD (+59.8735, res -1.2458, T1=0.023302 disclosed >0.020/<0.025, frozen=4, composite +41.8613) verified exact; 2-TS MAEs verified (4.1682 raw DZ, 2.1052 DZ+aug-DZ, 1.0290 TZVP/TZVPD vs CCSD(T)); CCSD+(T)==CCSD(T) exact; Z_enediol honestly marked verified_n_imag_0=false (13 total verified valleys).",
+    "exp22_s3_ts_r08taut.json: TS_R08_taut_w1 ts_verified=true (N_imag=1, nu*=-1561.15 cm^-1, maxF=0.008948 eV/A, ||mw||^2=1.00000, H5+H8=93.2%) and irc_verified=false honestly kept; SVP -4.2151 vs TZVP +4.8409 kcal/mol (+9.0560 jump); gas CP BSSE +8.5339 kcal/mol with covalent-sharing caveat; stratmann-original_becke=-0.0013; eps=60.9-78.4=-0.0312; 55.5 M Eyring+Wigner fwd t1/2=87.39 ns (298 K, eps=78.4) / 47.08 ns (353 K, eps=60.9), rev t1/2=18.19 hr / 8.75 min (detailed balance exact).",
+    "Code hygiene clean across all 3 src/rung4_exp22_s3_*.py scripts and 3 JSONs: zero real /home/ paths, zero symmetry=True, zero FixAtoms, explicit auxbasis=def2-universal-jkfit everywhere, all 4 thread env vars=1 + lib.num_threads(1), zero hardcoded empirical rate constants (only physical constant k_B=1.380649e-23)."
+  ],
+  "quantitative_receipts": {
+    "r11_irc_verified": true,
+    "r11_ep_plus_n_imag": 0,
+    "r11_ep_plus_maxF_eV_A": 0.01445,
+    "r11_ts_n_imag": 1,
+    "r11_ts_nu_imag_cm1": -454.74,
+    "r11_ts_maxF_eV_A": 0.003807,
+    "r11_ep_minus_n_imag": 0,
+    "r11_ep_minus_maxF_eV_A": 0.004996,
+    "r11_closure_err_kcal_mol": 3.55e-15,
+    "r11_elapsed_wall_s": 1575.14,
+    "r11_wall_breakdown_sum_s": 1575.144,
+    "r11_std_1atm_to_1M_298K_err_kcal_mol": -4.45e-07,
+    "r11_std_1atm_to_1M_353K_err_kcal_mol": 2.0e-07,
+    "r11_t_half_cx_298K_eps78p4_yr": 4.38e11,
+    "r11_t_half_cx_353K_eps78p4_yr": 4.65e6,
+    "r11_t_half_cx_353K_eps60p9_yr": 5.53e6,
+    "r11_t_half_1M_298K_eps78p4_yr": 4.69e14,
+    "r11_t_half_1M_353K_eps78p4_yr": 5.29e9,
+    "r11_t_half_1M_353K_eps60p9_yr": 6.16e9,
+    "r08_w1_ccsdt_dz_kcal_mol": 25.4514,
+    "r08_w1_b3lyp_tzvp_kcal_mol": 24.6392,
+    "r08_w1_residual_kcal_mol": -0.8122,
+    "r08_w1_T1_dz": 0.016508,
+    "r08_w1_composite_kcal_mol": 32.5698,
+    "r08_w1_bsse_svp_tzvp_ccsdt_file": [13.4658, 2.8706],
+    "r08_w1_bsse_svp_tzvp_r11_file": [13.4647, 2.8716],
+    "r11_ccsdt_augdz_kcal_mol": 61.1193,
+    "r11_mp2_augdz_kcal_mol": 63.2908,
+    "r11_b3lyp_tzvpd_kcal_mol": 59.8735,
+    "r11_residual_tzvpd_augdz_kcal_mol": -1.2458,
+    "r11_T1_augdz": 0.023302,
+    "r11_composite_kcal_mol": 41.8613,
+    "mae_2ts_raw_dz_kcal_mol": 4.1682,
+    "mae_2ts_dz_plus_augdz_kcal_mol": 2.1052,
+    "mae_2ts_tzvp_tzvpd_vs_ccsdt_kcal_mol": 1.029,
+    "z_enediol_verified_n_imag_0": false,
+    "total_verified_valleys_n_imag_0": 13,
+    "r08taut_ts_verified": true,
+    "r08taut_irc_verified": false,
+    "r08taut_nu_imag_cm1": -1561.15,
+    "r08taut_maxF_eV_A": 0.008948,
+    "r08taut_svp_vs_tzvp_kcal_mol": [-4.2151, 4.8409],
+    "r08taut_tzvp_minus_svp_kcal_mol": 9.056,
+    "r08taut_bsse_svp_gas_kcal_mol": 8.5339,
+    "r08taut_stratmann_minus_orig_kcal_mol": -0.0013,
+    "r08taut_eps60p9_minus_78p4_kcal_mol": -0.0312,
+    "r08taut_t_half_fwd_298K_78p4_ns": 87.39,
+    "r08taut_t_half_fwd_353K_60p9_ns": 47.08,
+    "r08taut_t_half_rev_298K_78p4_hr": 18.19,
+    "r08taut_t_half_rev_353K_60p9_min": 8.75,
+    "real_home_path_hits_code_and_json": 0,
+    "symmetry_true_hits": 0,
+    "fixatoms_usage_hits": 0,
+    "hardcoded_rate_constant_hits": 0
+  },
+  "bugs_or_notes": [
+    {
+      "severity": "LOW",
+      "id": "LOW-1",
+      "location": "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json#priority_a_ts_r08_w1.wavefunctions.TS_R08_w1.rhf_stability",
+      "finding": "internal_stable is null with internal_err='too many values to unpack (expected 2)', patched via internal_stable_ext_call=true. src/rung4_exp22_s3_ccsdt_ts.py:210 now correctly unpacks the 4-tuple (confirmed by clean Part B execution on TS_R11)."
+    },
+    {
+      "severity": "LOW",
+      "id": "LOW-2",
+      "location": "src/rung4_exp22_s3_ccsdt_ts.py (lines 120-123, 1545)",
+      "finding": "Cross-script Becke grid scheme differs: ccsdt_ts uses stratmann for DF-B3LYP and original_becke for exact-JK, while r11_irc_final and ts_r08taut use original_becke (disclosed; empirically <=0.0013 kcal/mol difference on TS_R08_taut_w1 and <=0.0010 kcal/mol on TS_R08_w1 BSSE). Also line 1545 carries hardcoded S2 summary metric mae_5_valley_rxns_s2_kcal_mol=3.0674 and baseline valley count 13 without recomputing from S2 JSON."
+    },
+    {
+      "severity": "LOW",
+      "id": "LOW-3",
+      "location": "results/rung4_self_copying_loop/exp22_s3_ts_r08taut.json#eyring_wigner_kinetics_55p5M.298.15K.tiers.svp_eps78p4",
+      "finding": "Non-recommended def2-SVP tier gives unphysical barrierless rate (dG_act_eff_55.5M=-0.2963 kcal/mol, k_Wigner=3.447e13 s^-1 > kT/h). Recommended TZVP tiers are physical (87.4 ns / 47.1 ns, far below diffusion limit); ODE must never ingest SVP tautomer barriers. Exact reverse t1/2 at 353.15 K eps=60.9 is 525.11 s = 8.75 min (rounded from 8.752 min)."
+    },
+    {
+      "severity": "INFO",
+      "id": "INFO-1",
+      "location": "results/rung4_self_copying_loop/exp22_s3_r11_irc_final.json#bond_length_audit",
+      "finding": "Unrelaxed GS2 minus step 28 bond lengths (1.4792/1.4034/0.9660/1.1585 A) verified for internal consistency across prose and bond_length_audit; raw checkpoints/exp22_irc_r11.json was intentionally not read to honor the strict read-only allowlist. Relaxed ep_minus/ep_plus/ts bond lengths were recomputed directly from coords_ang and matched <5e-5 A."
+    },
+    {
+      "severity": "INFO",
+      "id": "INFO-2",
+      "location": "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json#summary",
+      "finding": "TS_R08_w1 does not yet have aug-cc-pVDZ CCSD(T) (mixed DZ on R08 + aug-DZ on R11 in 2-TS MAE=2.1052 / 1.0290), honestly reflected in field names. TS_R11 max|t1|=0.056228 (T1=0.023302, >0.020 preferred, <0.025 hard flag) warrants keeping multi-reference caveat attached."
+    },
+    {
+      "severity": "INFO",
+      "id": "INFO-3",
+      "location": "results/rung4_self_copying_loop/exp22_s3_ts_r08taut.json#declared_assumptions",
+      "finding": "TS_R08_taut_w1 only ran gas CP BSSE at def2-SVP (no TZVP BSSE yet), reused monomer opt geometries across mixed archived grid settings (SPs all matched on original_becke), and omitted spectator-H7 mirror degeneracy (factor 2, -0.41 kcal/mol at 298 K) — all disclosed explicitly."
+    }
+  ],
+  "declared_assumptions": [
+    "Audit ran strictly read-only in a fresh context without reading sibling SME cards or invoking PySCF.",
+    "RRHO/qRRHO independent spot-checks used standard IUPAC atomic weights (H=1.00794, C=12.0107, N=14.0067, O=15.9994) and exact CODATA 2018 constants.",
+    "Raw checkpoints/exp22_irc_r11.json was outside the strict allowlist, so unrelaxed GS2 bond lengths were checked for internal consistency while relaxed geometries were recomputed directly from coords_ang."
+  ],
+  "risks_or_tar_warnings": [
+    "TS_R11_strecker_uncat (41.86 kcal/mol composite, t1/2=4.38e11 yr at 298 K / 5.53e6 yr at 353 K eps=60.9) remains kinetically dead uncatalyzed; T1_augDZ=0.0233 stays in yellow caution zone (>0.020, <0.025).",
+    "TS_R08_taut_w1 is NOT yet irc_verified; complete GS2 IRC before promoting from ts_verified to irc_verified in ODE gate.",
+    "Z_enediol is checkpointed mid-PCM-opt and MUST NOT count toward verified N_imag=0 valleys until Hessian passes."
+  ],
+  "next_sprint_handoff": "Clear to advance to Sprint #4. Priority fixes/follow-ups: (1) use TZVP-level barriers only for TS_R08_taut_w1 (never SVP); (2) finish TS_R08_w1 and TS_R08_taut_w1 GS2 IRCs; (3) finish Z_enediol Stage 2 PCM opt + analytical Hessian; (4) optionally unify Becke grid scheme to original_becke in DF-B3LYP scripts and run TS_R08_w1 aug-cc-pVDZ CCSD(T) if budget permits."
+}

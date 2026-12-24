@@ -1,0 +1,98 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "key_findings": [
+    "LOCKED Rung 4's FIRST irc_verified=true transition state: TS_R11_strecker_uncat (CH2O + HCN <-> HOCH2CN, 7 atoms, DF-B3LYP/def2-SVP IEF-PCM eps=78.4 + def2-TZVP SPs at eps=78.4 & 60.9). Both converged Sprint #2 GS2 IRC endpoints relaxed via per-step checkpointed BFGS to analytical N_imag=0 minima with zero imaginary modes.",
+    "TS_R11 ep_plus (CH2O+HCN complex): 60 BFGS steps, E_SVP=-207.788550 Ha, maxF=0.01445 eV/A, N_imag=0 (nu0=62.38 cm^-1), formulas=['CH2O','CHN']. Complex binding vs separated monomers drops from -4.5555 kcal/mol (def2-SVP) to -2.1086 kcal/mol (def2-TZVP, eps=78.4) and -2.1232 kcal/mol (def2-TZVP, eps=60.9).",
+    "TS_R11 ep_minus (HOCH2CN covalent product): 27 BFGS steps, E_SVP=-207.812909 Ha, maxF=0.004996 eV/A, N_imag=0 (nu0=221.87 cm^-1), formula=['C2H3NO']. Banked directly as verified N_imag=0 HOCH2CN monomer (E_TZVP=-208.061821 Ha at eps=78.4, -208.061726 Ha at eps=60.9), bringing verified valleys in exp22_s3_r11_irc_final.json to 5 (CH2O, H2O, HCN, HN=CHOH, HOCH2CN).",
+    "Uncatalyzed Strecker addition is exergonic (dG_rxn_sep_1M=-5.9748 kcal/mol at 298.15 K; -4.6002/-4.6023 kcal/mol at 353.15 K eps=78.4/60.9; dG_rxn_cx=-10.1088 kcal/mol at 298.15 K) but kinetically dead without catalysis: 298.15 K dG‡_cx=43.9072 kcal/mol (t1/2=4.38e+11 yr), 1.0 M dG‡_eff=48.0412 kcal/mol (Eckart t1/2=4.69e+14 yr pseudo-1st / 6.77e+14 yr 2nd), 0.1 M dG‡_eff=49.4054 kcal/mol (4.69e+15 yr / 6.77e+15 yr); 353.15 K (eps=60.9) 0.1 M = 6.16e+10 yr pseudo-1st / 8.89e+10 yr 2nd.",
+    "Inverse H->D KIE on H6 (0.7626 at 298.15 K, 0.8049 at 353.15 K; ddG‡=-0.1848/-0.1724 kcal/mol) reflects strong O1-H6 bond formation (0.9921 A) already in the zwitterionic TS.",
+    "Safdi S2 LOW fixes applied: (1) Verified exact bond lengths from JSON/coords — unrelaxed GS2 step 28: C0-C4=1.4792 A, C0-O1=1.4034 A, O1-H6=0.9660 A, C4-N5=1.1585 A; relaxed ep_minus HOCH2CN: C0-C4=1.4821 A, C0-O1=1.4029 A, O1-H6=0.9695 A, C4-N5=1.1589 A (correcting S2 prose 1.501/1.400/0.969/1.162 A). (4) Tracked real Python compute elapsed_wall_s=1575.14 s via persistent stage ledger (no 0.01 s artifact).",
+    "Stretch achieved: TS_R08_w1 saddle freshly verified analytically (E_SVP=-246.067991 Ha, N_imag=1, nu*=-1274.61 cm^-1, maxF=0.01709 eV/A, dip_COM=3.9907 D, 263.92 s) and GS2 IRC plus branch started (3 steps, E_rel=-12.2244 kcal/mol, g_perp=0.0002, cos=0.98, descending toward HN=CHOH+H2O, checkpointed to exp22_irc_r08w1.pkl)."
+  ],
+  "quantitative_receipts": {
+    "output_json": "results/rung4_self_copying_loop/exp22_s3_r11_irc_final.json",
+    "script": "src/rung4_exp22_s3_r11_irc_final.py",
+    "irc_verified": ["TS_R11_strecker_uncat"],
+    "ts_verified": ["TS_R11_strecker_uncat", "TS_R08_w1"],
+    "verified_valleys_n_imag_0": ["CH2O", "H2O", "HCN", "HN=CHOH", "HOCH2CN"],
+    "TS_R11_closure_err_max_kcal_mol": 3.55e-15,
+    "TS_R11_bond_mismatch_score": 0,
+    "TS_R11_kinetics_tzvp_298K_eps78p4": {
+      "V1_ZPE_fwd_kcal_mol": 43.617,
+      "V2_ZPE_rev_kcal_mol": 55.6541,
+      "dG_dag_fwd_cx_kcal_mol": 43.9072,
+      "dG_rxn_cx_kcal_mol": -10.1088,
+      "dG_dag_sep_1M_kcal_mol": 48.0412,
+      "dG_dag_sep_0p1M_kcal_mol": 49.4054,
+      "kappa_wigner": 1.2006,
+      "kappa_eckart": 1.2347,
+      "t_half_cx_eckart": "4.38e+11 yr",
+      "t_half_1M_pseudo_eckart": "4.69e+14 yr",
+      "t_half_0p1M_pseudo_eckart": "4.69e+15 yr",
+      "KIE_H6_eckart": 0.7626
+    },
+    "TS_R11_kinetics_tzvp_353K_eps78p4": {
+      "dG_dag_fwd_cx_kcal_mol": 44.0456,
+      "dG_dag_sep_1M_kcal_mol": 48.984,
+      "dG_dag_sep_0p1M_kcal_mol": 50.5999,
+      "kappa_wigner": 1.143,
+      "kappa_eckart": 1.1605,
+      "t_half_cx_eckart": "4.65e+06 yr",
+      "t_half_1M_pseudo_eckart": "5.29e+09 yr",
+      "t_half_0p1M_pseudo_eckart": "5.29e+10 yr"
+    },
+    "TS_R11_kinetics_tzvp_353K_eps60p9": {
+      "V1_ZPE_fwd_kcal_mol": 43.7383,
+      "V2_ZPE_rev_kcal_mol": 55.763,
+      "dG_dag_fwd_cx_kcal_mol": 44.1669,
+      "dG_dag_sep_1M_kcal_mol": 49.0907,
+      "dG_dag_sep_0p1M_kcal_mol": 50.7066,
+      "kappa_wigner": 1.143,
+      "kappa_eckart": 1.1605,
+      "t_half_cx_eckart": "5.53e+06 yr",
+      "t_half_1M_pseudo_eckart": "6.16e+09 yr",
+      "t_half_0p1M_pseudo_eckart": "6.16e+10 yr"
+    },
+    "TS_R11_hoch2cn_bond_audit_A": {
+      "unrelaxed_gs2_step28": {"C0_C4": 1.4792, "C0_O1": 1.4034, "O1_H6": 0.966, "C4_N5": 1.1585},
+      "relaxed_ep_minus_n_imag_0": {"C0_C4": 1.4821, "C0_O1": 1.4029, "O1_H6": 0.9695, "C4_N5": 1.1589}
+    },
+    "TS_R08_w1_progress": {
+      "ts_E_svp_ha": -246.067991,
+      "ts_nu_imag_cm1": -1274.61,
+      "ts_max_force_eV_A": 0.01709,
+      "plus_steps_completed": 3,
+      "plus_last_rel_TS_kcal_mol": -12.2244,
+      "minus_steps_completed": 0,
+      "checkpoint_pkl": "results/rung4_self_copying_loop/checkpoints/exp22_irc/exp22_irc_r08w1.pkl"
+    },
+    "elapsed_wall_s": 1575.14,
+    "wall_breakdown_s3": {
+      "r11_ep_minus": 365.972,
+      "mon_HOCH2CN_sp_thermo": 60.384,
+      "r11_ep_plus": 703.938,
+      "r11_finalize_sp_and_thermo": 64.169,
+      "r11_finalize_assembly": 0.061,
+      "r08_w1_ts_verify": 263.919,
+      "r08_w1_gs2_irc": 116.701
+    }
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP (auxbasis=def2-universal-jkfit, symmetry=False, no FixAtoms, 1 thread) + IEF-PCM(eps=78.4, leb=17, grid=2) for opt/Hess/IRC; conv_tol=1e-8 during BFGS, conv_tol=1e-9 for final Hessians and def2-TZVP(grid=3) SPs at eps=78.4 and 60.9.",
+    "DFT grid parity disclosed: PySCF default becke_scheme=original_becke (NOT stratmann), prune=nwchem_prune, radi_method=treutler_ahlrichs.",
+    "Standard-state 1 atm -> 1 M compression verified exact in compute_rrho_thermo: RT*ln(RT/P) = +1.89433 kcal/mol (298.15 K) and +2.36259 kcal/mol (353.15 K).",
+    "353.15 K eps=60.9 sensitivity keeps eps=78.4 RRHO thermal corrections and swaps electronic energies to DF-B3LYP/def2-TZVP(eps=60.9).",
+    "TS_R11_strecker_uncat Sprint 3 gas CCSD(T)/cc-pVDZ T1 diagnostic = 0.024566 (>0.020 preferred, <=0.025 hard flag); zwitterionic DFT barrier carries method caveat.",
+    "ts11 TZVP SPs (eps=78.4/60.9) were reused from exp22_s2 after exact coordinate match (<=1e-5 A); HOCH2CN SPs were freshly computed on relaxed ep_minus; ep_plus SPs were freshly computed in finalize. Native PySCF thermo agrees with custom RRHO within <=0.0064 kcal/mol for all species."
+  ],
+  "risks_or_tar_warnings": [
+    "Uncatalyzed Strecker addition (CH2O+HCN -> HOCH2CN) is far too slow (10^14-10^15 yr at 298 K; 10^9-10^10 yr at 353 K) to supply glycolonitrile without CN- (diffuse basis >= def2-SVPD) or explicit water-relay catalysis.",
+    "TS_R11 def2-SVP overbinds the CH2O+HCN complex by 2.45 kcal/mol relative to def2-TZVP (-4.56 vs -2.11 kcal/mol), emphasizing the necessity of TZVP+ SPs for binding/complex barriers.",
+    "TS_R08_w1 gas-phase 3-body BSSE is large at def2-SVP (13.46 kcal/mol, shrinking to 2.87 kcal/mol at def2-TZVP); IRC still needs completion of both branches and endpoint Hessians."
+  ],
+  "next_sprint_handoff": "Resume TS_R08_w1 GS2 IRC from results/rung4_self_copying_loop/checkpoints/exp22_irc/exp22_irc_r08w1.pkl (plus at step 3, -12.22 kcal/mol; minus at step 0), relax both endpoints to N_imag=0, compute def2-TZVP SPs (eps=78.4/60.9) and Eckart tunneling (nu*=-1274.61 cm^-1 promises substantial kappa!), then move to CN-/base-catalyzed Strecker or Rung 4 water-relay TS IRC queue."
+}

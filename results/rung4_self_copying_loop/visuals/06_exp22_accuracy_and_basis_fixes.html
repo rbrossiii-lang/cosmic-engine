@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 640px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 42px 50px 34px 50px; width: 960px; height: 640px; background: #FFFFFF; }
+  h1 {
+    font-size: 22px; line-height: 1.22; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 26px 0; color: #111111;
+    white-space: nowrap;
+  }
+  .note {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid #D8DCE0;
+    font-size: 12.5px; line-height: 1.4; color: #575B5F;
+    display: flex; justify-content: space-between; gap: 20px;
+  }
+  .note strong { color: #111111; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Wider electron clouds shrink errors under target and reveal hidden hills</h1>
+
+  <svg width="860" height="466" viewBox="0 0 860 466" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+    <defs>
+      <style>
+        .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+      </style>
+      <marker id="arrowTeal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#0F6278" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- ================= LEFT PANEL ================= -->
+    <text x="0" y="20" font-size="14.5" font-weight="600" fill="#111111">Gap vs gold-standard check</text>
+    <text x="0" y="38" font-size="12" fill="#575B5F">Adding diffuse outer clouds pulls every average under 4.0</text>
+
+    <!-- Scale: 0..8 -> x = 166 .. 414 (31 px/unit) -->
+    <!-- Gridlines -->
+    <line x1="166" y1="68" x2="166" y2="394" stroke="#F0F2F4" stroke-width="1"/>
+    <line x1="228" y1="68" x2="228" y2="394" stroke="#F0F2F4" stroke-width="1"/>
+    <line x1="352" y1="68" x2="352" y2="394" stroke="#F0F2F4" stroke-width="1"/>
+    <line x1="414" y1="68" x2="414" y2="394" stroke="#F0F2F4" stroke-width="1"/>
+
+    <!-- Target threshold at 4.0 -> x = 290 -->
+    <line x1="290" y1="62" x2="290" y2="394" stroke="#0F6278" stroke-width="1.4" stroke-dasharray="4,4"/>
+    <text x="290" y="55" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278">Target limit (4.0)</text>
+
+    <!-- Row 1: Prior 3-check avg = 4.45 -->
+    <text x="0" y="96" font-size="12.5" fill="#111111">Prior 3-check avg</text>
+    <text x="0" y="112" font-size="11" fill="#B54B3E">Before today (narrow clouds)</text>
+    <line x1="166" y1="100" x2="304.0" y2="100" stroke="#F0D8D4" stroke-width="2"/>
+    <circle cx="304.0" cy="100" r="6" fill="#B54B3E"/>
+    <text x="315" y="104" font-size="12" font-weight="600" fill="#B54B3E">4.45</text>
+
+    <!-- Row 2: All 7 checks avg: 3.38 -> 2.49 -->
+    <text x="0" y="150" font-size="12.5" font-weight="600" fill="#111111">All 7 checks avg</text>
+    <text x="0" y="166" font-size="11" fill="#0F6278">Combined pass · raw → wide</text>
+    <line x1="269.0" y1="154" x2="249.5" y2="154" stroke="#0F6278" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <circle cx="270.8" cy="154" r="5" fill="#FFFFFF" stroke="#8C939A" stroke-width="1.8"/>
+    <circle cx="243.2" cy="154" r="6" fill="#0F6278"/>
+    <text x="257" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278" class="halo">3.38 → 2.49</text>
+
+    <!-- Row 3: 5 stable valleys avg: 3.07 -->
+    <text x="0" y="204" font-size="12.5" fill="#111111">5 stable valleys avg</text>
+    <text x="0" y="220" font-size="11" fill="#575B5F">Balanced resting molecules</text>
+    <line x1="166" y1="208" x2="261.2" y2="208" stroke="#D8E6EA" stroke-width="2"/>
+    <circle cx="261.2" cy="208" r="6" fill="#0F6278"/>
+    <text x="250" y="202" text-anchor="end" font-size="12" font-weight="600" fill="#0F6278" class="halo">3.07</text>
+
+    <!-- Row 4: 2 reaction hilltops avg: 4.17 -> 1.03 -->
+    <text x="0" y="258" font-size="12.5" font-weight="600" fill="#111111">2 hilltop checks avg</text>
+    <text x="0" y="274" font-size="11" fill="#0F6278">4.0× smaller gap after fix</text>
+    <line x1="293.0" y1="262" x2="204.6" y2="262" stroke="#0F6278" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <circle cx="295.3" cy="262" r="5" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2"/>
+    <circle cx="197.9" cy="262" r="6" fill="#0F6278"/>
+    <text x="247" y="248" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278" class="halo">4.17 → 1.03</text>
+
+    <!-- Row 5: Formaldehyde + cyanide hilltop: -7.52 -> -1.25 -->
+    <text x="0" y="312" font-size="12.5" fill="#111111">CH₂O + HCN hilltop</text>
+    <text x="0" y="328" font-size="11" fill="#575B5F">Signed error: −7.52 → −1.25</text>
+    <line x1="396.5" y1="316" x2="211.5" y2="316" stroke="#0F6278" stroke-width="2" marker-end="url(#arrowTeal)"/>
+    <circle cx="399.1" cy="316" r="5" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2"/>
+    <circle cx="204.8" cy="316" r="6" fill="#0F6278"/>
+    <text x="302" y="302" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278" class="halo">7.52 → 1.25</text>
+
+    <!-- Row 6: Cyanide + water hilltop: -0.81 -->
+    <text x="0" y="366" font-size="12.5" fill="#111111">Cyanide + water hilltop</text>
+    <text x="0" y="382" font-size="11" fill="#575B5F">Signed error: −0.81</text>
+    <line x1="166" y1="370" x2="191.1" y2="370" stroke="#D8E6EA" stroke-width="2"/>
+    <circle cx="191.1" cy="370" r="6" fill="#0F6278"/>
+    <text x="202" y="374" font-size="12" font-weight="600" fill="#0F6278">0.81</text>
+
+    <!-- Left Axis -->
+    <line x1="166" y1="394" x2="420" y2="394" stroke="#111111" stroke-width="1.2"/>
+    <text x="166" y="414" text-anchor="middle" font-size="11.5" fill="#575B5F">0</text>
+    <text x="228" y="414" text-anchor="middle" font-size="11.5" fill="#575B5F">2</text>
+    <text x="290" y="414" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278">4</text>
+    <text x="352" y="414" text-anchor="middle" font-size="11.5" fill="#575B5F">6</text>
+    <text x="414" y="414" text-anchor="middle" font-size="11.5" fill="#575B5F">8</text>
+    <text x="290" y="438" text-anchor="middle" font-size="12" fill="#575B5F">Average error (energy units, lower is better)</text>
+
+    <!-- Center Hairline -->
+    <line x1="454" y1="12" x2="454" y2="444" stroke="#D8DCE0" stroke-width="1"/>
+
+    <!-- ================= RIGHT PANEL ================= -->
+    <text x="484" y="20" font-size="14.5" font-weight="600" fill="#111111">How cramped shortcuts hid real hills</text>
+    <text x="484" y="38" font-size="12" fill="#575B5F">Small cloud grids caused fake downhill dips and extra stickiness</text>
+
+    <!-- Sub-chart A: Formamide snap barrier (-4.22 -> +4.84, jump +9.06) -->
+    <text x="484" y="76" font-size="12.5" font-weight="600" fill="#111111">Formamide snap barrier</text>
+    <text x="484" y="92" font-size="11" fill="#575B5F">Flip from fake downhill to a real uphill climb</text>
+
+    <!-- Scale: -6..+7 (13 units) across x=596..843 (19 px/unit); zero at 710 -->
+    <line x1="710" y1="116" x2="710" y2="206" stroke="#111111" stroke-width="1.2"/>
+
+    <!-- +9.06 jump bracket -->
+    <path d="M 629.8 136 L 629.8 126 L 802.0 126 L 802.0 136" fill="none" stroke="#111111" stroke-width="1.15"/>
+    <text x="716" y="120" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111" class="halo">+9.06 jump</text>
+
+    <!-- Bar 1: Cramped (-4.22 -> width 80.2) -->
+    <text x="484" y="158" font-size="12" fill="#111111">Cramped clouds</text>
+    <rect x="629.8" y="143" width="80.2" height="22" fill="#B54B3E"/>
+    <text x="623" y="158" text-anchor="end" font-size="12" font-weight="600" fill="#B54B3E">−4.22</text>
+
+    <!-- Bar 2: Wider clouds (+4.84 -> width 92.0) -->
+    <text x="484" y="191" font-size="12" font-weight="600" fill="#111111">Wider clouds</text>
+    <rect x="710" y="176" width="92.0" height="22" fill="#0F6278"/>
+    <text x="808" y="191" font-size="12" font-weight="600" fill="#0F6278">+4.84</text>
+
+    <!-- X-axis ticks for sub-chart A -->
+    <line x1="596" y1="206" x2="843" y2="206" stroke="#D8DCE0" stroke-width="1"/>
+    <text x="634" y="221" text-anchor="middle" font-size="11" fill="#575B5F">−4</text>
+    <text x="710" y="221" text-anchor="middle" font-size="11" fill="#111111">0</text>
+    <text x="786" y="221" text-anchor="middle" font-size="11" fill="#575B5F">+4</text>
+    <text x="646" y="238" text-anchor="middle" font-size="10.5" fill="#B54B3E">← fake downhill</text>
+    <text x="774" y="238" text-anchor="middle" font-size="10.5" fill="#0F6278">real uphill →</text>
+
+    <!-- Sub-chart Divider -->
+    <line x1="484" y1="254" x2="856" y2="254" stroke="#ECEFF2" stroke-width="1"/>
+
+    <!-- Sub-chart B: 3-body overlap error on cyanide + water (13.47 -> 2.87) -->
+    <text x="484" y="276" font-size="12.5" font-weight="600" fill="#111111">Cyanide + water overlap error</text>
+    <text x="484" y="292" font-size="11" fill="#575B5F">Artificial 3-molecule stickiness checked via ghost-cloud test</text>
+
+    <!-- Scale: 0..16 across x=596..820 (14 px/unit) -->
+    <line x1="596" y1="308" x2="596" y2="394" stroke="#111111" stroke-width="1.2"/>
+
+    <!-- Bar 1: Cramped 13.47 -> width 188.6 -->
+    <text x="484" y="334" font-size="12" fill="#111111">Cramped clouds</text>
+    <rect x="596" y="319" width="188.6" height="22" fill="#B54B3E"/>
+    <text x="791" y="334" font-size="12" font-weight="600" fill="#B54B3E">13.47</text>
+
+    <!-- Bar 2: Wider 2.87 -> width 40.2 -->
+    <text x="484" y="369" font-size="12" font-weight="600" fill="#111111">Wider clouds</text>
+    <rect x="596" y="354" width="40.2" height="22" fill="#0F6278"/>
+    <text x="643" y="369" font-size="12" font-weight="600" fill="#0F6278">2.87</text>
+    <text x="842" y="369" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F6278">81% of barrier shift explained</text>
+
+    <!-- X-axis ticks for sub-chart B -->
+    <line x1="596" y1="394" x2="836" y2="394" stroke="#D8DCE0" stroke-width="1"/>
+    <text x="596" y="414" text-anchor="middle" font-size="11" fill="#575B5F">0</text>
+    <text x="652" y="414" text-anchor="middle" font-size="11" fill="#575B5F">4</text>
+    <text x="708" y="414" text-anchor="middle" font-size="11" fill="#575B5F">8</text>
+    <text x="764" y="414" text-anchor="middle" font-size="11" fill="#575B5F">12</text>
+    <text x="820" y="414" text-anchor="middle" font-size="11" fill="#575B5F">16</text>
+    <text x="714" y="438" text-anchor="middle" font-size="12" fill="#575B5F">Energy units (smaller overlap error is cleaner)</text>
+  </svg>
+
+  <div class="note">
+    <span><strong>Result:</strong> Open dots show older narrow-cloud checks; filled teal dots show wider-cloud results.</span>
+    <span>Standard chemistry energy units throughout</span>
+  </div>
+</div>
+</body>
+</html>
