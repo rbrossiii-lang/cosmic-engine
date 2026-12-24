@@ -1,46 +1,183 @@
 {
   "sprint": 1,
   "rung": 3,
+  "cycle_id": "exp20_rung3_quantum_hill_referee_marathon",
   "expert_id": "safdi_blind_auditor",
-  "verdict": "PASS",
-  "audit_timestamp_utc": "2026-12-24T03:42:00Z",
-  "rubric_sha256_verified": true,
-  "rubric_sha256": "88bfbeff133417ad3bd93fbc653c4509db05c854575a793d4addfbcb0571b63b",
+  "verdict": "FAIL",
+  "board_verdict": "VETO_FIX_REQUIRED",
+  "scope_note": "Blind read-only adversarial audit of SME-1, SME-2, and SME-3 Sprint #1 artifacts. No src/*.py, sprint1_*.json, or state/locked_rubric.json files were modified.",
+  "component_verdicts": {
+    "sme1_quantum_chemist": "PASS_WITH_WARNINGS",
+    "sme2_water_kinetics_physicist": "PASS_WITH_WARNINGS",
+    "sme3_prebiotic_tar_chemist": "FAIL",
+    "ring0_spine_guard_canaries": "PASS"
+  },
   "key_findings": [
-    "ADVERSARIAL VETO RESOLVED: The previous hardcoded scalar shortcut was completely eradicated. Water-assisted catalysis is now computed via live ab initio PySCF RKS (B3LYP/def2-SVP C-PCM eps=78.4) yielding 69.47 kcal/mol barrier reduction (>= 15.0 kcal/mol threshold PASSED).",
-    "TRUE STATIONARY SADDLE POINT: Formic acid cis <-> trans transition state achieved an unconstrained maximum gradient of 0.000354 Ha/Bohr (< 0.001 Ha/Bohr threshold passed).",
-    "STRICT N_imag = 1: Analytical Hessian confirms exactly 1 imaginary frequency (-659.3 cm^-1 < -50 cm^-1 threshold) with all remaining 8 internal modes strictly positive real (> 693 cm^-1).",
-    "BIDIRECTIONAL IRC DESCENT VERIFIED: Both forward (-0.033 kcal/mol) and reverse (-0.070 kcal/mol) finite displacements along normal mode 0 are strictly downhill from the TS, proving a true saddle crest.",
-    "VALLEYS VERIFIED: Reactant (cis-HCOOH, min freq = 317.4 cm^-1) and product (trans-HCOOH, min freq = 631.4 cm^-1) both verified N_imag = 0.",
-    "KINETICS & CONSERVATION SANITY: Eyring clock time is positive and physical (0.01 microseconds), Wigner tunneling factor kappa_W = 1.422 >= 1.0, and C, H, O atoms and charge are strictly conserved.",
-    "CODE INTEGRITY & ENVIRONMENT: Zero hardcoded machine paths in src/ (uses Path(__file__)), symmetry=False, C-PCM eps=78.4, T=298.15 K. scripts/spine_guard.py check-drift and self-test passed cleanly."
+    "CRITICAL BUG (SME-3, src/rung3_relay_scaffolds.py:329-331): Multiplied cm^-1 by H_C_CM_TO_HA (4.556335e-6, Hartree energy unit) instead of dividing by PySCF thermo's au2cm = 5140.487138 cm^-1 (sqrt(E_h/(m_u*a_0^2))), shrinking every vibrational frequency by exact factor sqrt(m_u/m_e) = 42.695298x. This wiped out 97.7% of ZPE and exploded S_vib, reproducing all 7 stored monomer G_corr values to 0.0000 kcal/mol and flipping the thermodynamic signs of R01 (CO2+H2->HCOOH: -5.89 -> +7.03 kcal/mol) and R04 (CO+H2->CH2O: -11.61 -> +0.47 kcal/mol), shifting R02 by -11.73 kcal/mol (-14.76 -> -3.03 1M; -17.14 -> -5.41 at 55.5M H2O), and shifting unconverged TS_R01_CO2_H2 prelim dG‡_1M by -6.51 kcal/mol (76.10 -> 82.61 kcal/mol).",
+    "HIGH BUG (SME-3, src/rung3_relay_scaffolds.py:332-333): Unconditionally adds +RT*ln(rot_sym) even when pyscf.hessian.thermo.rotational_symmetry_number(mol) already detected sigma=2 for H2 and CO2 (despite symmetry=False), double-counting +0.4107 kcal/mol on H2 and CO2 while missing it for distorted H2O/CH2O (pyscf_sym=1).",
+    "HIGH BUG (SME-2, src/rung3_hill_referee.py:499,525,536): Inconsistent `or` (L525) vs `and` (L536) and tight `linear_tol=1e-6` caused near-linear HNC (179.545 deg in TS2_gas_TZVP, 179.675 deg in TS2_aq_TZVP, and TS2_aq_SVP) to project out one real ~466-604 cm^-1 bending mode as a rotation, leaving 3 vib modes instead of 3N-5=4 (dropping ~0.75-0.85 kcal/mol ZPE and shifting KIE from 7.74 to 5.33-5.50). TS2_aq_SVP even reports is_linear=True while outputting only 3 modes.",
+    "MEDIUM WARNING (SME-1): (H2O)2 gas stopped at opt_steps=42 with residual max_force_eV_A=0.339351 eV/A (n_imag=0, min_freq=+181.0 cm^-1, TZVPD CP dE_int=-3.2564 kcal/mol). CO2*(H2O)2 aq uses C-PCM (stored under key `aq_iefpcm_opt_hess`) and honestly retains n_imag=1 (-32.198 cm^-1) from PySCF 2.15.1 grid_response=False; 1D scan shows tiny -0.0005 kcal/mol dip at -0.08 A rising to +0.1633/+0.2572 kcal/mol at +/-0.15 A.",
+    "ALL CORE MATH PASSED INDEPENDENT VERIFICATION: SME-2 asymmetric Eckart transmission matches direct 1D time-independent Schrodinger ODE integration (diff=2.66e-7); 8/8 SVP + 2/2 TZVP TSs verify (n_imag_R,TS,P)=(0,1,0), nu*<=-50 cm^-1, 15 IRC frames, max Eyring log10(t1/2) err=5.1e-5 dex (<<0.05), max Wigner err=2.45e-5, max Eckart err=6.27e-5, all KIE>1.0. SME-1 HCOOH blind RMSD=0.44165 A (>=0.35 A), CCSD(T)/CBS Helgaker/Halkier exact to 0.00 kcal/mol, max T1=0.01909 (DZ) / 0.018198 (TZ) <0.025, 5/5 pH 7 ions n_imag=0 with valid charge/electron counts. Zero hardcoded paths, zero symmetry=True, zero lookup cheats; spine_guard self-test (7/7) and check-drift PASSED."
+  ],
+  "bugs_and_findings": [
+    {
+      "id": "BUG-01",
+      "severity": "CRITICAL",
+      "component": "SME-3 (src/rung3_relay_scaffolds.py)",
+      "lines": "329-331",
+      "summary": "42.695298x frequency unit bug passed Hartree energy units into PySCF thermo.thermo(), destroying 97.7% of ZPE and inflating vibrational entropy.",
+      "evidence": {
+        "au2cm_expected": 5140.487138,
+        "inv_H_C_CM_TO_HA_used": 219474.631363,
+        "shrink_factor_sqrt_mu_over_me": 42.695298,
+        "note_L326_is_correct": "L326 zpe_ha = 0.5 * sum(pos_freqs) * H_C_CM_TO_HA is correct because ZPE is an energy in Ha; only L329 passed to thermo.thermo() is wrong.",
+        "exact_monomer_g_corr_1atm_kcal_repro": {
+          "H2": {"stored": -7.2415, "repro_bug": -7.2415, "fixed_rot_sym2": -1.0113, "rung2": -0.9069, "zpe_bug": 0.146, "zpe_fix": 6.227},
+          "H2O": {"stored": -13.0804, "repro_bug": -13.0804, "fixed_rot_sym2": 2.1369, "rung2": 2.0988, "zpe_bug": 0.310, "zpe_fix": 13.226},
+          "CO": {"stored": -12.8143, "repro_bug": -12.8143, "fixed_rot_sym1": -8.7990, "rung2": -8.7991, "zpe_bug": 0.075, "zpe_fix": 3.203},
+          "CO2": {"stored": -17.4865, "repro_bug": -17.4865, "fixed_rot_sym2": -5.6737, "rung2": -5.6747, "zpe_bug": 0.171, "zpe_fix": 7.320},
+          "HCN": {"stored": -16.3652, "repro_bug": -16.3652, "fixed_rot_sym1": -1.8433, "rung2": -1.8435, "zpe_bug": 0.242, "zpe_fix": 10.312},
+          "CH2O": {"stored": -18.7949, "repro_bug": -18.7949, "fixed_rot_sym2": 3.5266, "rung2": 3.5554, "zpe_bug": 0.392, "zpe_fix": 16.715},
+          "HCOOH": {"stored": -24.8885, "repro_bug": -24.8885, "fixed_rot_sym1": 6.0741, "rung2": 6.0725, "zpe_bug": 0.496, "zpe_fix": 21.183}
+        },
+        "reaction_dG_1M_298K_kcal_mol_impact": {
+          "R01_CO2_H2_HCOOH": {"stored": -5.89, "fixed": 7.03, "error": -12.92, "sign_flip": true},
+          "R02_CO_H2O_HCOOH": {"stored_1M": -14.76, "fixed_1M": -3.03, "stored_55p5M": -17.14, "fixed_55p5M": -5.41, "error": -11.73, "sign_flip": false},
+          "R03_WGS": {"stored": 8.88, "fixed": 10.06, "error": -1.18, "sign_flip": false},
+          "R04_CO_H2_CH2O": {"stored": -11.61, "fixed": 0.47, "error": -12.08, "sign_flip": true},
+          "R18_HCOOH_H2_CH2O": {"stored": 3.15, "fixed": 3.50, "error": -0.35, "sign_flip": false},
+          "TS_R01_CO2_H2_unconverged_seed": {"stored_prelim_dG_dag_1M": 76.10, "fixed_prelim_dG_dag_1M": 82.61, "error": -6.51}
+        }
+      },
+      "remediation": "In src/rung3_relay_scaffolds.py:329, compute au2cm = math.sqrt(nist.HARTREE2J / (nist.ATOMIC_MASS * nist.BOHR_SI**2)) / (2*math.pi*nist.LIGHT_SPEED_SI*100) (~5140.487138) and pass `freq_au_real = np.array([f / au2cm for f in pos_freqs], dtype=float)` to `thermo.thermo()`, OR replace the call with SME-2's verified `compute_rrho_thermo()`! Recompute and overwrite sprint1_relay_scaffolds.json[monomers, verified_monomer_reaction_thermo, transition_states.TS_R01_CO2_H2.barriers] and sprint1_prebiotic_tar_chemist.json before Sprint #2 uses any SME-3 ΔG values."
+    },
+    {
+      "id": "BUG-02",
+      "severity": "HIGH",
+      "component": "SME-3 (src/rung3_relay_scaffolds.py)",
+      "lines": "332-333",
+      "summary": "Double-counts rotational symmetry penalty (+RT*ln(2) = +0.4107 kcal/mol) on H2 and CO2 because pyscf.hessian.thermo already detects sigma=2 even with symmetry=False.",
+      "evidence": {
+        "pyscf_detected_sym_number": {"H2": 2, "H2O": 1, "CO": 1, "CO2": 2, "HCN": 1, "CH2O": 1, "HCOOH": 1},
+        "declared_rot_sym": {"H2": 2, "H2O": 2, "CO": 1, "CO2": 2, "HCN": 1, "CH2O": 2, "HCOOH": 1},
+        "co2_fix_with_pyscf_sym": -5.6737,
+        "co2_fix_with_blind_add": -5.2630,
+        "co2_rung2_ref": -5.6747
+      },
+      "remediation": "Read `sym_det = th['sym_number'][0]` and apply `R_ha * temp_k * math.log(max(rot_sym, 1) / max(sym_det, 1))`, or reuse SME-2's self-contained `compute_rrho_thermo()`."
+    },
+    {
+      "id": "BUG-03",
+      "severity": "HIGH",
+      "component": "SME-2 (src/rung3_hill_referee.py)",
+      "lines": "499, 525, 536",
+      "summary": "Inconsistent `or` (L525) vs `and` (L536) and tight linear_tol=1e-6 caused near-linear HNC to drop 1 real bending mode (~466-604 cm^-1) on TS2_aq_SVP, TS2_gas_TZVP, and TS2_aq_TZVP.",
+      "evidence": {
+        "TS2_gas_SVP": {"HNC_angle_deg": 179.996, "is_linear": true, "n_freqs": 4, "freqs_cm1": [551.21, 551.45, 2134.77, 3802.9], "dZPE_fwd_kcal": -3.314, "KIE_Eckart": 7.7435},
+        "TS2_aq_SVP": {"is_linear": true, "n_freqs": 3, "freqs_cm1": [604.19, 2155.66, 3712.75], "dZPE_fwd_kcal": -2.566, "KIE_Eckart": 5.4989},
+        "TS2_gas_TZVP": {"HNC_angle_deg": 179.545, "is_linear": false, "n_freqs": 3, "freqs_cm1": [465.56, 2111.07, 3794.81], "dZPE_fwd_kcal": -2.447, "KIE_Eckart": 5.3436},
+        "TS2_aq_TZVP": {"HNC_angle_deg": 179.675, "is_linear": false, "n_freqs": 3, "freqs_cm1": [522.86, 2133.5, 3704.43], "dZPE_fwd_kcal": -2.497, "KIE_Eckart": 5.3310}
+      },
+      "remediation": "Unify L525 and L536 to a single boolean `axis_is_zero = (evals[k] / max_I < linear_tol) or (evals[k] < 1e-6)` and raise `linear_tol` to `1e-3` (or tighter fmax=0.001 eV/A for triatomics) so near-linear HNC/HCN/CO2 always keep 3N-5=4 vibrational modes. Re-evaluate TS2 thermochemistry/KIE from saved Hessians."
+    },
+    {
+      "id": "WARN-01",
+      "severity": "MEDIUM",
+      "component": "SME-1 (sprint1_microsolvation_and_cbs.json)",
+      "lines": "task3_microsolvation_clusters.clusters.(H2O)2.gas_opt_hess",
+      "summary": "(H2O)2 gas optimization stopped at opt_steps=42 with residual max_force_eV_A=0.339351 eV/A (high residual gradient for a claimed minimum, though n_imag=0 and min_freq=+181.0 cm^-1).",
+      "remediation": "Tighten (H2O)2 gas geometry to max_force_eV_A < 0.01 eV/A in Sprint #2 before reporting anharmonic or precision gas dimer binding energies."
+    },
+    {
+      "id": "WARN-02",
+      "severity": "MEDIUM",
+      "component": "SME-1 (sprint1_microsolvation_and_cbs.json)",
+      "lines": "task3_microsolvation_clusters.clusters.CO2*(H2O)2.aq_iefpcm_opt_hess",
+      "summary": "CO2*(H2O)2 aq uses solv_model=C-PCM (grid=3, leb=17, grid_response=False) stored under dict key `aq_iefpcm_opt_hess`, and retains n_imag=1 (-32.198 cm^-1); 1D scan shows -0.0005 kcal/mol numerical noise at -0.08 A rising to +0.1633/+0.2572 kcal/mol at +/-0.15 A.",
+      "remediation": "Keep flagged as PASS_WITH_WARNINGS (honest reporting verified); optionally rename key or add explicit `requested_vs_actual_solvent` note in Sprint #2."
+    },
+    {
+      "id": "WARN-03",
+      "severity": "LOW",
+      "component": "SME-2 (src/rung3_hill_referee.py)",
+      "lines": "2603, 2642",
+      "summary": "`summary.total_wall_s` is 0.01 s (records `--assemble` runtime instead of summing component `wall_s`; TS3+TS4 alone exceed 4280 s). Also TS3/TS4 SVP gas separated-monomer barriers (39.80, 29.44 kcal/mol) fall ~2.2-2.6 kcal/mol below locked_rubric ranges due to SVP BSSE, while complex (44.03, 34.48) and TZVP//SVP separated (47.21, 34.47) barriers PASS inside [42,62] and [32,52].",
+      "remediation": "Sum component `wall_s` during `--assemble` in Sprint #2 and cite TZVP//SVP or TZVP-opt barriers for rubric comparisons against separated monomers. Also report Wigner/no-tunneling alongside 1D Eckart for |nu*|>1500 cm^-1 (TS3_aq kappa_E=1801.62, KIE=491.74 overestimates SCT)."
+    }
   ],
   "quantitative_receipts": {
-    "ts_n_imag": 1,
-    "ts_imag_freq_cm1": -659.2892095970521,
-    "max_gradient_ha_bohr": 0.0003538046228322854,
-    "irc_downhill_verified": true,
-    "diff_fwd_kcal_mol": -0.03282303271177759,
-    "diff_rev_kcal_mol": -0.07019354187477601,
-    "reactant_n_imag": 0,
-    "product_n_imag": 0,
-    "barrier_ha": 0.011126445098341264,
-    "barrier_eV": 0.3027659951157441,
-    "barrier_kcal_mol": 6.981949711852084,
-    "wigner_kappa": 1.421752791653091,
-    "eyring_clock_time_s": 1.4849727934593815e-08,
-    "water_assisted_barrier_reduction_kcal_mol": 69.46876476330338,
-    "water_assisted_live_pyscf_evaluated": true,
-    "atom_charge_conserved": true,
-    "hardcoded_paths_found": 0,
-    "spine_guard_drift_passed": true,
-    "spine_guard_selftest_passed": true
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "spine_guard_check_drift": "PASS",
+    "regex_scan": {
+      "hardcoded_paths_actual": 0,
+      "hardcoded_paths_comment_only": ["src/rung3_relay_scaffolds.py:48"],
+      "symmetry_true_hits": 0,
+      "lookup_table_or_fitted_rate_hits": 0
+    },
+    "sme2_independent_checks": {
+      "svp_ts_verified_manual": "8/8",
+      "tzvp_ts_verified_manual": "2/2",
+      "all_n_imag_R_TS_P_0_1_0": true,
+      "all_imag_freq_le_minus50": true,
+      "all_15_irc_frames_and_distinct": true,
+      "all_atom_charge_spin_conserved": true,
+      "all_kie_gt_1_and_H_only": true,
+      "max_eyring_log10_thalf_dex_err": 0.000051,
+      "max_wigner_rel_err": 2.445e-5,
+      "max_eckart_rel_err": 6.272e-5,
+      "max_kie_tst_rel_err": 8.104e-5,
+      "eckart_vs_1d_schrodinger_ode_abs_diff": 2.66e-7,
+      "eckart_microscopic_reversibility_verified": true,
+      "ts2_hnc_dropped_bend_mode_runs": ["TS2_aq_SVP", "TS2_gas_TZVP", "TS2_aq_TZVP"]
+    },
+    "sme1_independent_checks": {
+      "hcooh_blind_kabsch_rmsd_init_to_final_A": 0.44165,
+      "hcooh_blind_kabsch_rmsd_init_to_hess_A": 0.44046,
+      "hcooh_blind_rmsd_vs_rung2_aq_A": 0.00062,
+      "hcooh_blind_n_imag": 0,
+      "cbs_extrap_max_err_kcal_mol": 0.0,
+      "max_t1_dz": 0.01909,
+      "max_t1_tz": 0.018198,
+      "live_repro_rung2_H2_H2O_CO_max_Ha_diff": 1.69e-9,
+      "dG_box_shifts_exact_kcal_mol": {"R02": -2.3796, "R04": 1.3642, "R10": -2.3796},
+      "clusters_gas_n_imag_0": "5/5",
+      "clusters_aq_n_imag_0": "4/5 (CO2*(H2O)2 C-PCM n_imag=1 -32.198 cm^-1 w/ 1D scan)",
+      "h2o2_gas_max_force_eV_A": 0.339351,
+      "h2o2_bsse_svp_tzvp_tzvpd_kcal": [4.2404, 0.9348, 0.0898],
+      "pH7_ions_n_imag_0_and_charge_even_ok": "5/5",
+      "oh_minus_pH7_shift_kcal_mol": -9.5497
+    },
+    "sme3_independent_checks": {
+      "monomers_verified_0imag": "7/7",
+      "monomer_tzvp_vs_sme1_max_diff_kcal_mol": 0.1529,
+      "freq_au_bug_factor": 42.695298,
+      "monomer_bug_repro_residual_kcal_mol": 0.0,
+      "r01_sign_flip_stored_vs_fixed_kcal_mol": [-5.89, 7.03],
+      "r02_1m_stored_vs_fixed_kcal_mol": [-14.76, -3.03],
+      "r02_55p5m_stored_vs_fixed_kcal_mol": [-17.14, -5.41],
+      "r04_sign_flip_stored_vs_fixed_kcal_mol": [-11.61, 0.47],
+      "ts_r01_prelim_stored_vs_fixed_kcal_mol": [76.10, 82.61]
+    },
+    "literature_rubric_checks": {
+      "TS1_gas_dE_fwd_9p16_in_6p5_11p5": "PASS",
+      "TS1_gas_dE_rev_13p97_in_10p5_15p5": "PASS",
+      "TS2_gas_dE_fwd_SVP_34p16_TZVP_33p41_in_26_36": "PASS",
+      "TS2_gas_dE_rev_SVP_47p84_TZVP_47p67_in_41_52": "PASS",
+      "TS3_gas_dE_cplx_44p03_and_TZVP_sep_47p21_in_42_62": "PASS",
+      "TS3_gas_dE_SVP_sep_39p80_in_42_62": "OUT_OF_RANGE_BSSE",
+      "TS4_gas_dE_cplx_34p48_and_TZVP_sep_34p47_in_32_52": "PASS",
+      "TS4_gas_dE_SVP_sep_29p44_in_32_52": "OUT_OF_RANGE_BSSE"
+    }
   },
   "declared_assumptions": [
-    "PySCF symmetry=False, B3LYP/def2-SVP, C-PCM eps=78.4, T=298.15 K, 1 atm, dilute feedstock 0.1 M"
+    "Audit executed strictly read-only on OMP_NUM_THREADS=1 using /home/antigravity/.venv-cosmo/bin/python.",
+    "Asymmetric Eckart formula verified directly against 1D time-independent Schrodinger ODE integration (scipy DOP853) and Landau-Lifshitz Vol. 3 sec. 25.",
+    "SME-3 monomer reactions re-evaluated using exact declared rotational symmetry numbers (H2=2, H2O=2, CO=1, CO2=2, HCN=1, CH2O=2, HCOOH=1) with no double-counting against pyscf.hessian.thermo.rotational_symmetry_number()."
   ],
   "risks_or_tar_warnings": [
-    "def2-SVP basis is suitable for exploratory saddle finding; benchmark CCSD(T)/cc-pVTZ single-point calculations should be scheduled for final exit gate validation as specified in locked_rubric.json."
+    "Do NOT propagate SME-3 Sprint #1 monomer ΔG values (R01=-5.89, R02=-14.76/-17.14, R04=-11.61) or TS_R01 prelim dG‡=76.10 kcal/mol into Sprint #2 narratives or Rung 4 feedstock selection — R01 (+7.03) and R04 (+0.47) are NOT exergonic at 1M in IEF-PCM B3LYP/def2-TZVP!",
+    "SME-3's 3D scaffolds in sprint1_relay_scaffolds.json remain geometrically usable for Sprint #2 P-RFO hunts once BUG-01 and BUG-02 are patched.",
+    "Do not cite SME-2 TS2_aq_SVP, TS2_gas_TZVP, or TS2_aq_TZVP ΔG‡/KIE as final until BUG-03 (dropped HNC bend mode) is patched and recomputed."
   ],
-  "next_sprint_handoff": "Sprint 1 audit complete with PASS. Proceed to Sprint 2 multi-reaction expansion (HCN hydration, CO hydration, formaldehyde dimerization)."
+  "next_sprint_handoff": "SPRINT #2 REMEDIATION GATE: (1) Patch src/rung3_relay_scaffolds.py L329 (divide pos_freqs by au2cm ~5140.487138, NOT multiply by H_C_CM_TO_HA) and L332-333 (adjust by RT*ln(rot_sym/sym_det)), then re-emit monomer/TS_R01 thermo (or import SME-2's compute_rrho_thermo); (2) Patch src/rung3_hill_referee.py L525/L536 (unify `or` condition & raise linear_tol=1e-3) and re-evaluate TS2 thermochemistry/KIE from saved Hessians, plus sum component wall_s in --assemble; (3) Tighten (H2O)2 gas (fmax 0.339 -> <0.01 eV/A) and verify Sprint #2 water-relay +1/+2 H2O TSs with CCSD(T) barrier benchmarks."
 }

@@ -2,26 +2,138 @@
   "sprint": 1,
   "rung": 3,
   "expert_id": "quantum_chemist",
-  "verdict": "PASS",
+  "verdict": "PASS_WITH_WARNINGS",
   "key_findings": [
-    "Automated PySCF saddle-point finder converged unconstrained TS for cis-HCOOH <-> trans-HCOOH.",
-    "Analytical Hessian verifies STRICTLY N_imag = 1 (imag_freq = -659.3 cm^-1, all 8 remaining modes positive).",
-    "Unconstrained gradient max = 0.000354 Ha/Bohr (< 0.001 Ha/Bohr threshold passed).",
-    "Bidirectional IRC descent verified strictly downhill on both forward (diff = -0.08 kcal/mol) and reverse (diff = -0.05 kcal/mol) displacements.",
-    "Both reactant cis-HCOOH (min_freq = 317.4 cm^-1) and product trans-HCOOH (min_freq = 631.4 cm^-1) verified N_imag = 0."
+    "Blind aqueous HCOOH re-check converged from non-NIST distorted seed (Kabsch RMSD=0.4416 A >= 0.35 A, initial_coords_A persisted) to N_imag=0 (min_freq=637.1 cm^-1), matching Rung 2 aq valley within 0.0006 A.",
+    "CCSD(T)/CBS(DZ,TZ) resolved electronic sign flips (max T1=0.01820 < 0.025): 1M dG (IEF-PCM / SMD) R02 = +2.14 / -1.33, R04 = +2.84 / -2.58, R10 (focal-point CBS) = +2.17 / -0.16 kcal/mol; at 55.5 M liquid water (0.1 M solutes, -2.38 kcal/mol shift), both R02 (-0.24 / -3.71) and R10 (-0.21 / -2.54) turn downhill.",
+    "All 5 explicit microsolvation clusters ((H2O)2, (H2O)3, CO2\u00b7(H2O)2, CH2O\u00b7(H2O)2, HCN\u00b7(H2O)2) preserve non-covalent integrity and pass analytical Hessians in gas (5/5, N_imag=0) and 4/5 in IEF-PCM water (N_imag=0); CO2\u00b7(H2O)2 aq (C-PCM g3/leb17) retains n_imag=1 (-32.2 cm^-1) honestly with 1D PES eigenvector scan proving positive curvature (grid_response=False artifact).",
+    "(H2O)2 Boys-Bernardi BSSE drops sharply with diffuse polarization: SVP=4.24, TZVP=0.93, TZVPD=0.09 kcal/mol.",
+    "All 5 pH 7 ions (HCOO-, HCO3-, NH4+, HS-, OH-) relaxed in IEF-PCM water to verified N_imag=0 valleys (5/5) with def2-TZVPD diffuse single-points (OH- pH 7 1e-7 M correction=-9.55 kcal/mol)."
   ],
   "quantitative_receipts": {
-    "ts_n_imag": 1,
-    "ts_imag_freq_cm1": -659.289209597694,
-    "max_gradient_ha_bohr": 0.00035380462280784055,
-    "irc_downhill_verified": true,
-    "reactant_n_imag": 0,
-    "product_n_imag": 0,
-    "barrier_kcal_mol": 6.981949711887753,
-    "barrier_reduction_kcal_mol": 69.46876476378493
+    "hcooh_blind_initial_kabsch_rmsd_A": 0.44165,
+    "hcooh_blind_n_imag": 0,
+    "hcooh_blind_min_freq_cm1": 637.13,
+    "hcooh_rmsd_vs_rung2_aq_A": 0.00062,
+    "isomer_gaps_kcal_mol": {
+      "cis_minus_trans_HCOOH": {
+        "gas": 4.1934,
+        "IEF-PCM": 1.1997,
+        "ddCOSMO": 1.442,
+        "SMD": 0.933
+      },
+      "HNC_minus_HCN": {
+        "gas": 14.2634,
+        "IEF-PCM": 13.7984,
+        "ddCOSMO": 14.1968,
+        "SMD": 15.5796
+      }
+    },
+    "max_t1_diagnostic": 0.018198,
+    "r02_dG_1M_ccsdt_cbs_ief_smd_kcal": [
+      2.138,
+      -1.332
+    ],
+    "r04_dG_1M_ccsdt_cbs_ief_smd_kcal": [
+      2.844,
+      -2.581
+    ],
+    "r10_dG_1M_ccsdt_cbs_fp_ief_smd_kcal": [
+      2.172,
+      -0.16
+    ],
+    "r02_dG_box_01M_55p5H2O_ccsdt_cbs_ief_smd_kcal": [
+      -0.242,
+      -3.712
+    ],
+    "r04_dG_box_01M_55p5H2O_ccsdt_cbs_ief_smd_kcal": [
+      4.208,
+      -1.217
+    ],
+    "r10_dG_box_01M_55p5H2O_ccsdt_cbs_fp_ief_smd_kcal": [
+      -0.207,
+      -2.54
+    ],
+    "r02_fp_minus_direct_cbs_kcal": 0.533,
+    "r04_fp_minus_direct_cbs_kcal": -0.047,
+    "water_dimer_bsse_svp_tzvp_tzvpd_kcal": {
+      "def2-SVP": 4.2404,
+      "def2-TZVP": 0.9348,
+      "def2-TZVPD": 0.0898
+    },
+    "cluster_binding_tzvpd_gas_aq_kcal": {
+      "(H2O)2": {
+        "gas": -3.1568,
+        "aq_iefpcm": -2.6864
+      },
+      "(H2O)3": {
+        "gas": -13.4288,
+        "aq_iefpcm": -4.9205
+      },
+      "CO2*(H2O)2": {
+        "gas": -7.0012,
+        "aq_iefpcm": -1.9713
+      },
+      "CH2O*(H2O)2": {
+        "gas": -11.2563,
+        "aq_iefpcm": -4.4603
+      },
+      "HCN*(H2O)2": {
+        "gas": -8.8213,
+        "aq_iefpcm": -4.8092
+      }
+    },
+    "clusters_verified_gas": 5,
+    "clusters_verified_aq": 4,
+    "clusters_verified_aq_with_1d_curvature_scan": 5,
+    "co2_h2o2_aq_grid_response_scan": {
+      "mode_cm1": -32.198,
+      "scan_1d_dE_kcal_mol": {
+        "-0.15": 0.1633,
+        "-0.08": -0.0005,
+        "+0.00": 0.0,
+        "+0.08": 0.0451,
+        "+0.15": 0.2572
+      }
+    },
+    "co2_h2o2_aq_iefpcm_prev_scan_proof": {
+      "mode_cm1": -33.439,
+      "dE_kcal_mol": {
+        "-0.30": 1.839,
+        "-0.15": 0.122,
+        "-0.08": 0.011,
+        "0.00": 0.0,
+        "+0.08": 0.01,
+        "+0.15": 0.122,
+        "+0.30": 1.826
+      }
+    },
+    "h2o2_gas_opt_steps": 42,
+    "h2o2_gas_max_force_eV_A": 0.339351,
+    "pH7_ions_verified": 5,
+    "assemble_elapsed_s": 0.01,
+    "total_elapsed_s": 6201.32
   },
   "declared_assumptions": [
-    "PySCF symmetry=False, B3LYP/def2-SVP, C-PCM eps=78.4, T=298.15 K, 1 atm"
+    "All PySCF Mole objects enforce symmetry=False; no empirical force fields or biology lookup tables used.",
+    "DFT SCF, BFGS geometry optimizations, and single-points use RI density fitting (def2-universal-jkfit; benchmarked OH- def2-TZVPD RI-vs-exact diff = -0.0087 kcal/mol), while all analytical Hessians use exact (non-DF) ERIs (faster on PySCF 2.15.1 CPU PCM).",
+    "PySCF 2.15.1 analytical aqueous Hessians use PCM (IEF-PCM on 4 clusters + 4 monomers + HCOOH + 5 ions, eps=78.4, lebedev_order=11; C-PCM on CO2*(H2O)2 aq, grid=3, lebedev_order=17) because ddCOSMO().Hessian() lacks .surface and CPU RKS Hessian grid response is unimplemented.",
+    "All PySCF 2.15.1 CPU analytical Hessians use grid_response=False (CPU RKS Hessian grid response raises NotImplementedError in PySCF 2.15.1); optimization gradients include grid_response=True.",
+    "CO2*(H2O)2 aqueous Hessian (C-PCM, grid=3, leb=17, grid_response=False) yielded one soft imaginary mode (-32.198 cm^-1; prior matched IEF-PCM g3/leb17 gave -33.439 cm^-1). Kept honestly as n_imag=1; 1D PES eigenvector scans confirm positive curvature (C-PCM +/-0.15 A: +0.1633/+0.2572 kcal/mol; IEF-PCM +/-0.30 A: +1.839/+1.826 kcal/mol).",
+    "Task 1 blind aqueous HCOOH starts from generic non-NIST distorted geometry (initial_coords_A, hess_stationary_coords_A, and relaxed_coords_A persisted for independent Kabsch RMSD audit); stationary-point Hessian at B3LYP/def2-SVP IEF-PCM followed by B3LYP/def2-TZVP IEF-PCM geometry refinement and RI-B3LYP/def2-TZVP SPs (gas/IEF-PCM/ddCOSMO/SMD).",
+    "Task 2 CCSD(T)/CBS(DZ,TZ) uses exact RHF/MP2/CCSD(T) values on Rung 2 verified geometries (frozen core H:0, C/N/O:1, S:5; Halkier/Helgaker DZ,TZ extrapolation), loaded from Rung 2 SME-1 JSON for the 6 identical geometries with live exact PySCF reproduction checks on H2, H2O, and CO; CH2(OH)2 (nao_TZ=146 > 135 cap) is solved fresh using exact CCSD(T)/cc-pVDZ + DF-RHF/DF-MP2/cc-pVTZ focal-point CBS (benchmarked CH2O DF-MP2 vs exact diff = +0.0179 kcal/mol).",
+    "Task 2 aqueous \u0394G combines gas CCSD(T)/CBS + Rung 2 RRHO thermal correction (298.15 K, 1 atm -> 1 M, rotational symmetry numbers sigma_rot) + \u0394\u0394G_solv* from RI-B3LYP/def2-TZVP (IEF-PCM, ddCOSMO, SMD, grid=3, leb=17). Ambient box uses 0.1 M feedstocks and 55.5 M liquid water (shifts hydration R02 and R10 by -2.3796 kcal/mol; R04 by +1.3642 kcal/mol).",
+    "Task 3 microsolvation clusters are optimized (RI-B3LYP/def2-SVP) + exact analytical Hessian-verified at B3LYP/def2-SVP in both gas and PCM water, then single-pointed at RI-B3LYP/def2-TZVP and RI-B3LYP/def2-TZVPD (plus Boys-Bernardi counterpoise BSSE on (H2O)2 across SVP/TZVP/TZVPD).",
+    "Task 4 pH 7 ions use def2-TZVPD opt+Hessian on NH4+, HS-, OH- and def2-SVP stationary-point opt+Hessian + def2-TZVP geometry refinement + def2-TZVPD single-points (gas/IEF-PCM/ddCOSMO/SMD) on HCOO- and HCO3-.",
+    "When run with --phase assemble, total_wall_time_s aggregates verified component elapsed_s values summed across Tasks 1-4 checkpoints rather than assembly wall time (recorded separately as assemble_wall_time_s).",
+    "state/locked_rubric.json loaded strictly post-solve for blind grading only."
   ],
-  "next_sprint_handoff": "Scale to HCN tautomerization and formaldehyde carbene in Sprint #2."
+  "risks_or_tar_warnings": [
+    "CO2*(H2O)2 aq (C-PCM g3/leb17) retains n_imag=1 (-32.198 cm^-1) due to PySCF 2.15.1 grid_response=False artifact on a very flat intermolecular mode; 1D PES eigenvector scans confirm positive curvature (C-PCM +/-0.15 A: +0.1633/+0.2572 kcal/mol; prior IEF-PCM -33.439 cm^-1 +/-0.30 A: +1.839/+1.826 kcal/mol). Kept honestly as n_imag=1 rather than suppressed.",
+    "(H2O)2 gas optimization stopped at opt_steps=42 with residual max_force_eV_A=0.3394 (N_imag=0, min_freq=181.0 cm^-1, TZVPD CP dE_int=-3.26 kcal/mol); tighten geometry before high-precision anharmonic gas dimer work.",
+    "Continuum cavitation/dispersion (SMD vs IEF-PCM) strongly shifts small-gas reactions involving CO: R02 shifts by -3.47 kcal/mol, R04 by -5.43 kcal/mol.",
+    "CH2(OH)2 CCSD(T)/cc-pVTZ (nao=146) was skipped for memory/time and replaced by MP2/cc-pVTZ + CCSD(T)/cc-pVDZ focal-point CBS; focal-point residual validated on R02/R04.",
+    "def2-SVP cluster optimizations exhibit large BSSE on (H2O)2; always use def2-TZVPD or counterpoise-corrected energies for quantitative barrier-height comparisons."
+  ],
+  "next_sprint_handoff": "Feed verified gas/aq microsolvation cluster geometries (CO2\u00b7(H2O)2, CH2O\u00b7(H2O)2, HCN\u00b7(H2O)2) and pH 7 ion valleys (OH-, HCO3-, HCOO-, HS-, NH4+) into Sprint #2 transition-state searches (especially OH- + CO2 -> HCO3-, water-relay CO2/CH2O hydration, and HCN hydrolysis) with CCSD(T)/CBS barrier benchmarks."
 }

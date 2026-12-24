@@ -1,0 +1,2824 @@
+{
+  "schema_version": "1.0",
+  "rung": 3,
+  "sprint": 1,
+  "expert_id": "prebiotic_tar_chemist",
+  "cycle_id": "exp20_rung3_quantum_hill_referee_marathon",
+  "generated_utc": "2026-12-23T22:07:32.937585+00:00",
+  "method": {
+    "opt_hess_irc": "RI-B3LYP/def2-SVP + IEF-PCM (eps=78.4, lebedev_order=11), grid_level=3, symmetry=False",
+    "sp_upgrade": "RI-B3LYP/def2-TZVP + IEF-PCM (eps=78.4, lebedev_order=11), grid_level=3, symmetry=False",
+    "threads": 1,
+    "temperature_K": 298.15,
+    "vent_temperature_K": 353.15,
+    "note": "Wigner kappa values are quick previews; full Eckart/KIE handled by SME-2."
+  },
+  "monomers": {
+    "H2": {
+      "name": "mon_H2",
+      "symbols": [
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 2,
+      "coords_A": [
+        [
+          -0.163307,
+          0.091196,
+          -0.3317
+        ],
+        [
+          0.163307,
+          -0.091196,
+          0.3317
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00191,
+      "n_opt_evals": 3,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -1.1741651252923857,
+        "dipole_svp_D": 4.9383344386573e-16,
+        "freqs_cm1": [
+          4355.86
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 4355.86,
+        "zpe_ha": 0.009923389223971428,
+        "zpe_kcal": 6.227020752857745,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -1.1857051411676487,
+          "h_tot_1atm_ha": -1.169897300025399,
+          "g_corr_1atm_ha": -0.011540015875262988,
+          "g_corr_1atm_kcal": -7.241469292566102,
+          "h_corr_1atm_ha": 0.004267825266986769,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -1.1886891739977536,
+          "h_tot_1atm_ha": -1.1691164541898014,
+          "g_corr_1atm_ha": -0.014524048705367942,
+          "g_corr_1atm_kcal": -9.113978164372286,
+          "h_corr_1atm_ha": 0.0050486711025843345,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 0.7
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -1.179792023509712,
+        "dipole_tzvp_D": 2.1730242863315747e-15,
+        "wall_s": 0.25
+      },
+      "g_tot_svp_1atm_298K_ha": -1.1757766732407111,
+      "g_tot_tzvp_sp_1atm_298K_ha": -1.1814035714580373,
+      "g_tot_tzvp_sp_1atm_353K_ha": -1.184194098679569,
+      "wall_s": 1.97,
+      "safdi_bug01_bug02_patched": true
+    },
+    "H2O": {
+      "name": "mon_H2O",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 2,
+      "coords_A": [
+        [
+          0.118542,
+          0.021601,
+          0.004971
+        ],
+        [
+          -0.097496,
+          0.742421,
+          0.61517
+        ],
+        [
+          -0.020996,
+          -0.764262,
+          0.554068
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00193,
+      "n_opt_evals": 4,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -76.36744715841233,
+        "dipole_svp_D": 2.2739508710868006,
+        "freqs_cm1": [
+          1626.47,
+          3774.51,
+          3851.08
+        ],
+        "n_modes": 3,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 1626.47,
+        "zpe_ha": 0.02107774922983596,
+        "zpe_kcal": 13.226487333648274,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -76.3882921523202,
+          "h_tot_1atm_ha": -76.36080607144193,
+          "g_corr_1atm_ha": -0.020844993907871867,
+          "g_corr_1atm_kcal": -13.080431163977199,
+          "h_corr_1atm_ha": 0.006641086970404331,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -76.39346819546111,
+          "h_tot_1atm_ha": -76.35959177904948,
+          "g_corr_1atm_ha": -0.02602103704877834,
+          "g_corr_1atm_kcal": -16.328447273055335,
+          "h_corr_1atm_ha": 0.007855379362851522,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 18.36
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -76.47333075863635,
+        "dipole_tzvp_D": 2.441101297090714,
+        "wall_s": 1.25
+      },
+      "g_tot_svp_1atm_298K_ha": -76.36469629524703,
+      "g_tot_tzvp_sp_1atm_298K_ha": -76.47057989547105,
+      "g_tot_tzvp_sp_1atm_353K_ha": -76.47471905395267,
+      "wall_s": 23.16,
+      "safdi_bug01_bug02_patched": true
+    },
+    "CO": {
+      "name": "mon_CO",
+      "symbols": [
+        "C",
+        "O"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 1,
+      "coords_A": [
+        [
+          0.169928,
+          0.079457,
+          -0.532858
+        ],
+        [
+          -0.170063,
+          -0.079563,
+          0.533091
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00346,
+      "n_opt_evals": 4,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -113.22596646802101,
+        "dipole_svp_D": 0.25014663520307295,
+        "freqs_cm1": [
+          2240.68
+        ],
+        "n_modes": 1,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 2240.68,
+        "zpe_ha": 0.005104638879382275,
+        "zpe_kcal": 3.203209258483224,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -113.24638734031497,
+          "h_tot_1atm_ha": -113.2217125963871,
+          "g_corr_1atm_ha": -0.020420872293954062,
+          "g_corr_1atm_kcal": -12.814290833088844,
+          "h_corr_1atm_ha": 0.0042538716339066696,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -113.25100725742752,
+          "h_tot_1atm_ha": -113.2209295945908,
+          "g_corr_1atm_ha": -0.02504078940650345,
+          "g_corr_1atm_kcal": -15.713332590599826,
+          "h_corr_1atm_ha": 0.005036873430213973,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 13.95
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -113.36328421052495,
+        "dipole_tzvp_D": 0.09839365859187318,
+        "wall_s": 2.37
+      },
+      "g_tot_svp_1atm_298K_ha": -113.23998853285616,
+      "g_tot_tzvp_sp_1atm_298K_ha": -113.3773062753601,
+      "g_tot_tzvp_sp_1atm_353K_ha": -113.38149736431879,
+      "wall_s": 20.77,
+      "safdi_bug01_bug02_patched": true
+    },
+    "CO2": {
+      "name": "mon_CO2",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 2,
+      "coords_A": [
+        [
+          3e-06,
+          2.5e-05,
+          1.3e-05
+        ],
+        [
+          0.009773,
+          -0.020475,
+          1.162776
+        ],
+        [
+          -0.009768,
+          0.020524,
+          -1.16275
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00083,
+      "n_opt_evals": 5,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -188.44611420377603,
+        "dipole_svp_D": 4.745330889523879e-05,
+        "freqs_cm1": [
+          646.5,
+          646.73,
+          1389.88,
+          2437.28
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 646.5,
+        "zpe_ha": 0.011665091589705391,
+        "zpe_kcal": 7.319955488353921,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -188.47398076830868,
+          "h_tot_1atm_ha": -188.43902407482423,
+          "g_corr_1atm_ha": -0.027866564532644134,
+          "g_corr_1atm_kcal": -17.486533253824955,
+          "h_corr_1atm_ha": 0.007090128951801944,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -188.48054283087473,
+          "h_tot_1atm_ha": -188.43771912537062,
+          "g_corr_1atm_ha": -0.03442862709869132,
+          "g_corr_1atm_kcal": -21.604289683414386,
+          "h_corr_1atm_ha": 0.00839507840541387,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 34.03
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -188.6728257077122,
+        "dipole_tzvp_D": 0.00021225993106701848,
+        "wall_s": 5.27
+      },
+      "g_tot_svp_1atm_298K_ha": -188.45515576135585,
+      "g_tot_tzvp_sp_1atm_298K_ha": -188.68186726529203,
+      "g_tot_tzvp_sp_1atm_353K_ha": -188.68641786730024,
+      "wall_s": 53.02,
+      "safdi_bug01_bug02_patched": true
+    },
+    "HCN": {
+      "name": "mon_HCN",
+      "symbols": [
+        "H",
+        "C",
+        "N"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 1,
+      "coords_A": [
+        [
+          -0.019401,
+          -0.144511,
+          -1.068678
+        ],
+        [
+          -0.000487,
+          -0.003398,
+          0.005733
+        ],
+        [
+          0.019789,
+          0.147797,
+          1.150915
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00439,
+      "n_opt_evals": 4,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -93.36025514691364,
+        "dipole_svp_D": 3.54167838957571,
+        "freqs_cm1": [
+          791.17,
+          797.53,
+          2215.51,
+          3408.98
+        ],
+        "n_modes": 4,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 791.17,
+        "zpe_ha": 0.01643285003625884,
+        "zpe_kcal": 10.311769083610578,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -93.3863347857982,
+          "h_tot_1atm_ha": -93.35315591351362,
+          "g_corr_1atm_ha": -0.026079638884553447,
+          "g_corr_1atm_kcal": -16.365220480201707,
+          "h_corr_1atm_ha": 0.0070992334000266055,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -93.39256876192258,
+          "h_tot_1atm_ha": -93.35185237577986,
+          "g_corr_1atm_ha": -0.03231361500893115,
+          "g_corr_1atm_kcal": -20.27709955933188,
+          "h_corr_1atm_ha": 0.008402771133788178,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 27.78
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -93.47315027858917,
+        "dipole_tzvp_D": 3.86159023189162,
+        "wall_s": 2.87
+      },
+      "g_tot_svp_1atm_298K_ha": -93.36319265706986,
+      "g_tot_tzvp_sp_1atm_298K_ha": -93.47608778874539,
+      "g_tot_tzvp_sp_1atm_353K_ha": -93.48036460768377,
+      "wall_s": 36.41,
+      "safdi_bug01_bug02_patched": true
+    },
+    "CH2O": {
+      "name": "mon_CH2O",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 2,
+      "coords_A": [
+        [
+          -0.000101,
+          0.000384,
+          0.007551
+        ],
+        [
+          0.111806,
+          -0.149805,
+          1.198582
+        ],
+        [
+          -0.15068,
+          1.005603,
+          -0.457196
+        ],
+        [
+          0.039127,
+          -0.855699,
+          -0.71011
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.00157,
+      "n_opt_evals": 7,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -114.42092604473255,
+        "dipole_svp_D": 2.6662576823445363,
+        "freqs_cm1": [
+          1206.38,
+          1261.92,
+          1521.59,
+          1831.02,
+          2900.38,
+          2971.23
+        ],
+        "n_modes": 6,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 1206.38,
+        "zpe_ha": 0.026637531453520637,
+        "zpe_kcal": 16.71530335273802,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -114.45087764973894,
+          "h_tot_1atm_ha": -114.41145814555395,
+          "g_corr_1atm_ha": -0.029951605006388604,
+          "g_corr_1atm_kcal": -18.794915904904627,
+          "h_corr_1atm_ha": 0.009467899178602579,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -114.45830062144734,
+          "h_tot_1atm_ha": -114.4097204486059,
+          "g_corr_1atm_ha": -0.03737457671478239,
+          "g_corr_1atm_kcal": -23.452900977624083,
+          "h_corr_1atm_ha": 0.011205596126657724,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 47.35
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -114.56056954665958,
+        "dipole_tzvp_D": 2.99053281240667,
+        "wall_s": 4.53
+      },
+      "g_tot_svp_1atm_298K_ha": -114.41596045502436,
+      "g_tot_tzvp_sp_1atm_298K_ha": -114.55560395695139,
+      "g_tot_tzvp_sp_1atm_353K_ha": -114.56037011848835,
+      "wall_s": 67.91,
+      "safdi_bug01_bug02_patched": true
+    },
+    "HCOOH": {
+      "name": "mon_HCOOH",
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "rot_sym": 1,
+      "coords_A": [
+        [
+          -0.010916,
+          0.053622,
+          -0.005947
+        ],
+        [
+          -0.03171,
+          1.258746,
+          0.006608
+        ],
+        [
+          1.089313,
+          -0.697353,
+          0.003785
+        ],
+        [
+          -0.91149,
+          -0.594593,
+          -0.027294
+        ],
+        [
+          1.871428,
+          -0.111183,
+          0.023086
+        ]
+      ],
+      "converged": true,
+      "fmax_eV_A": 0.0048,
+      "n_opt_evals": 11,
+      "verified_0imag": true,
+      "hessian": {
+        "e_svp_ha": -189.6286883744233,
+        "dipole_svp_D": 1.9475342711922672,
+        "freqs_cm1": [
+          634.17,
+          676.22,
+          1068.29,
+          1149.71,
+          1312.08,
+          1413.5,
+          1822.75,
+          3055.08,
+          3686.22
+        ],
+        "n_modes": 9,
+        "n_imag": 0,
+        "n_imag_lt_minus10": 0,
+        "n_imag_lt_minus50": 0,
+        "min_freq_cm1": 634.17,
+        "zpe_ha": 0.033757938251839655,
+        "zpe_kcal": 21.183426077866507,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -189.66835077332723,
+          "h_tot_1atm_ha": -189.6163805799074,
+          "g_corr_1atm_ha": -0.03966239890394263,
+          "g_corr_1atm_kcal": -24.888531076293916,
+          "h_corr_1atm_ha": 0.012307794515891146,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -189.67813435525323,
+          "h_tot_1atm_ha": -189.61412149628438,
+          "g_corr_1atm_ha": -0.04944598082994389,
+          "g_corr_1atm_kcal": -31.027821425132217,
+          "h_corr_1atm_ha": 0.014566878138907668,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 35.76
+      },
+      "tzvp_sp": {
+        "e_tzvp_ha": -189.85872669275955,
+        "dipole_tzvp_D": 2.103393438908081,
+        "wall_s": 11.55
+      },
+      "g_tot_svp_1atm_298K_ha": -189.6190086403069,
+      "g_tot_tzvp_sp_1atm_298K_ha": -189.84904695864316,
+      "g_tot_tzvp_sp_1atm_353K_ha": -189.8543301984796,
+      "wall_s": 98.49,
+      "safdi_bug01_bug02_patched": true
+    }
+  },
+  "reaction_pairs": {},
+  "transition_states": {
+    "TS_R01_CO2_H2": {
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.18,
+          -0.32,
+          0.0
+        ],
+        [
+          1.24,
+          -0.18,
+          0.0
+        ],
+        [
+          -0.08,
+          1.32,
+          0.0
+        ],
+        [
+          1.02,
+          1.06,
+          0.0
+        ]
+      ],
+      "verified_1imag": false,
+      "final_gmax_ha_bohr": 0.114375,
+      "n_hess_evals": 1,
+      "opt_steps": 1,
+      "history": [
+        {
+          "step": 0,
+          "e_ha": -189.5006365,
+          "g_max": 0.114375,
+          "g_rms": 0.036153,
+          "ts_freq_cm1": -2255.6,
+          "n_neg": 1,
+          "trust": 0.18
+        }
+      ],
+      "hessian": {
+        "e_svp_ha": -189.50063646490028,
+        "dipole_svp_D": 2.6039422102637086,
+        "freqs_cm1": [
+          -2255.59,
+          626.21,
+          710.15,
+          1056.37,
+          1059.04,
+          1385.82,
+          1792.6,
+          2003.66,
+          2020.32
+        ],
+        "n_modes": 9,
+        "n_imag": 1,
+        "n_imag_lt_minus10": 1,
+        "n_imag_lt_minus50": 1,
+        "min_freq_cm1": -2255.59,
+        "zpe_ha": 0.024271986951131825,
+        "zpe_kcal": 15.230901766171158,
+        "rrho_298K": {
+          "g_tot_1atm_ha": -189.5394386294807,
+          "h_tot_1atm_ha": -189.489289812304,
+          "g_corr_1atm_ha": -0.03880216458043151,
+          "g_corr_1atm_kcal": -24.348725888376425,
+          "h_corr_1atm_ha": 0.011346652596273543,
+          "dg_1atm_to_1m_kcal": 1.894328445494146
+        },
+        "rrho_353K": {
+          "g_tot_1atm_ha": -189.54887130346003,
+          "h_tot_1atm_ha": -189.4872022748486,
+          "g_corr_1atm_ha": -0.048234838559750415,
+          "g_corr_1atm_kcal": -30.267818176147518,
+          "h_corr_1atm_ha": 0.013434190051668793,
+          "dg_1atm_to_1m_kcal": 2.362585799969338
+        },
+        "hess_wall_s": 37.41,
+        "imag_mode_cart": [
+          [
+            -0.053109,
+            0.076426,
+            0.0
+          ],
+          [
+            -0.014916,
+            -0.029635,
+            -0.0
+          ],
+          [
+            0.020481,
+            0.031544,
+            -0.0
+          ],
+          [
+            -0.143879,
+            -0.309931,
+            -0.0
+          ],
+          [
+            0.688376,
+            -0.631033,
+            -0.0
+          ]
+        ],
+        "imag_freq_proj_cm1": -2255.59
+      },
+      "wall_s": 82.49,
+      "tzvp_sp": {
+        "e_tzvp_ha": -189.72892952306293,
+        "dipole_tzvp_D": 2.8933811096408166,
+        "wall_s": 10.77
+      },
+      "equation": "CO2 + H2 -> HCOOH",
+      "ring_type": "4-center concerted H-H cleavage",
+      "key_bonds_A": {
+        "C-H1": 1.322,
+        "O2-H2": 1.259,
+        "H1-H2": 1.13,
+        "C-O2": 1.253
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "barriers": {
+        "dE_dag_sep_svp_kcal": 75.08,
+        "dE_dag_sep_tzvp_sp_kcal": 77.62,
+        "dG_dag_sep_1M_tzvp_sp_298K_kcal": 76.1,
+        "dG_rxn_sep_1M_tzvp_sp_298K_kcal": -5.89,
+        "imag_freq_cm1": -2255.59,
+        "eyring_sep_1M_298K_wigner": {
+          "prefactor_s_inv": 6212437991620.116,
+          "kappa_wigner_preview": 5.936581954125986,
+          "log10_k_s_inv": -42.2152,
+          "k_s_inv": 6.092091852935875e-43,
+          "log10_t_half_s": 42.0561,
+          "t_half_s": 1.1377818937938481e+42,
+          "t_half_years": 3.605413256375162e+34
+        },
+        "eyring_sep_1M_298K_classical": {
+          "prefactor_s_inv": 6212437991620.116,
+          "kappa_wigner_preview": 1.0,
+          "log10_k_s_inv": -42.9888,
+          "k_s_inv": 1.026195191106869e-43,
+          "log10_t_half_s": 42.8296,
+          "t_half_s": 6.754535458427814e+42,
+          "t_half_years": 2.1403831274963287e+35
+        }
+      },
+      "verified_1imag_raw_hessian": true,
+      "stationary_converged": false,
+      "irc_connected": false,
+      "status": "unconverged_1imag_seed_gmax_0p11438_ha_bohr_warmstart_for_sprint2",
+      "note": "Step 0 analytical Hessian gave 1 imag mode (-2255.6 cm^-1) and preliminary barrier (~76.1 kcal/mol), but wall-clock cap stopped PRFO before gradient convergence (gmax=0.11438 Ha/Bohr > 0.0015 tol). Treat strictly as Sprint 2 warm-start seed, NOT a verified TS."
+    }
+  },
+  "summary": {
+    "monomers_verified_0imag": 7,
+    "monomers_total_computed": 7,
+    "monomer_scaffolds_queued": 5,
+    "reaction_pair_scaffolds_balanced": 9,
+    "reaction_pairs_hessian_verified_both_0imag": 0,
+    "ts_scaffolds_queued": 7,
+    "ts_converged_1imag_irc_verified": 0,
+    "ts_unconverged_1imag_seeds": 1,
+    "atom_charge_balance_errors": 0,
+    "compute_bottleneck": "5 concurrent Python/PySCF processes on 4-CPU VM caused 5-8x slowdown (e.g. CH2O 5-atom Hessian=47.4s, HCOOH=35.8s, CO2=34.0s).",
+    "updated_utc": "2026-12-23T22:18:06.018840+00:00"
+  },
+  "elapsed_wall_s": 93.26,
+  "monomer_scaffolds_remaining": {
+    "H2CO3": {
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "coords_A": [
+        [
+          -0.006865,
+          0.078162,
+          0.00653
+        ],
+        [
+          -0.068664,
+          1.283836,
+          0.072445
+        ],
+        [
+          1.113888,
+          -0.643086,
+          0.033708
+        ],
+        [
+          -1.047702,
+          -0.746955,
+          -0.105292
+        ],
+        [
+          1.865893,
+          -0.031642,
+          0.11584
+        ],
+        [
+          -1.859329,
+          -0.211027,
+          -0.122823
+        ]
+      ],
+      "rot_sym": 2,
+      "charge": 0,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2"
+    },
+    "CH2(OH)2": {
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "coords_A": [
+        [
+          -0.032326,
+          0.007785,
+          0.034231
+        ],
+        [
+          0.006696,
+          1.161552,
+          0.828459
+        ],
+        [
+          0.051534,
+          -1.178417,
+          0.774927
+        ],
+        [
+          0.811067,
+          -0.028014,
+          -0.679776
+        ],
+        [
+          -0.978777,
+          0.071497,
+          -0.533815
+        ],
+        [
+          0.870503,
+          1.188446,
+          1.269316
+        ],
+        [
+          -0.731006,
+          -1.226104,
+          1.346238
+        ]
+      ],
+      "rot_sym": 2,
+      "charge": 0,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2"
+    },
+    "HNCHOH": {
+      "symbols": [
+        "C",
+        "H",
+        "N",
+        "H",
+        "O",
+        "H"
+      ],
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.95,
+          -0.55,
+          0.0
+        ],
+        [
+          1.14,
+          -0.56,
+          0.0
+        ],
+        [
+          1.12,
+          -1.58,
+          0.0
+        ],
+        [
+          -0.08,
+          1.33,
+          0.0
+        ],
+        [
+          0.81,
+          1.72,
+          0.0
+        ]
+      ],
+      "rot_sym": 1,
+      "charge": 0,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2"
+    },
+    "HCONH2": {
+      "symbols": [
+        "C",
+        "O",
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "coords_A": [
+        [
+          0.033699,
+          0.060429,
+          0.048298
+        ],
+        [
+          0.047639,
+          1.283326,
+          0.055127
+        ],
+        [
+          1.115427,
+          -0.734567,
+          -0.050007
+        ],
+        [
+          -0.913699,
+          -0.524602,
+          0.126559
+        ],
+        [
+          1.023896,
+          -1.744554,
+          -0.050805
+        ],
+        [
+          2.044311,
+          -0.329239,
+          -0.128996
+        ]
+      ],
+      "rot_sym": 1,
+      "charge": 0,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2"
+    },
+    "HOCH2CN": {
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "O",
+        "H",
+        "C",
+        "N"
+      ],
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.55,
+          -0.55,
+          0.89
+        ],
+        [
+          -0.55,
+          -0.55,
+          -0.89
+        ],
+        [
+          0.05,
+          1.39,
+          0.0
+        ],
+        [
+          0.98,
+          1.66,
+          0.0
+        ],
+        [
+          1.36,
+          -0.56,
+          0.0
+        ],
+        [
+          2.43,
+          -1.01,
+          0.0
+        ]
+      ],
+      "rot_sym": 1,
+      "charge": 0,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2"
+    }
+  },
+  "ts_scaffolds": {
+    "TS_R07_w1": {
+      "rxn_id": "R07_w1",
+      "equation": "CO2 + 2 H2O -> H2CO3 + H2O",
+      "ring_type": "6-membered (+1 catalytic H2O)",
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 9,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.659172,
+          -0.990753,
+          0.0
+        ],
+        [
+          1.26,
+          0.0,
+          0.0
+        ],
+        [
+          -0.62544,
+          1.493228,
+          0.0
+        ],
+        [
+          -1.2351,
+          1.749044,
+          -0.70977
+        ],
+        [
+          0.527038,
+          1.899126,
+          0.0
+        ],
+        [
+          1.642464,
+          2.397907,
+          0.0
+        ],
+        [
+          2.055464,
+          2.9142,
+          0.70977
+        ],
+        [
+          1.401856,
+          1.206829,
+          0.0
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          -0.154533,
+          0.368944,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.309065,
+          -0.737888,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.928827,
+          0.370514,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.157508,
+          -0.987518,
+          0.0
+        ]
+      ],
+      "key_bonds_A": {
+        "C-Ow1": 1.619,
+        "C-O2": 1.26,
+        "Ow1-H1b": 1.222,
+        "Ow2-H1b": 1.222,
+        "Ow2-H2b": 1.215,
+        "O2-H2b": 1.215
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 4
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 4
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "TS_R07_w2": {
+      "rxn_id": "R07_w2",
+      "equation": "CO2 + 3 H2O -> H2CO3 + 2 H2O",
+      "ring_type": "8-membered (+2 catalytic H2O)",
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 12,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.504527,
+          -1.077754,
+          0.0
+        ],
+        [
+          1.26,
+          0.0,
+          0.0
+        ],
+        [
+          -1.063221,
+          1.274815,
+          0.0
+        ],
+        [
+          -1.746682,
+          1.152853,
+          -0.677427
+        ],
+        [
+          -0.663036,
+          2.432603,
+          -0.125
+        ],
+        [
+          -0.262851,
+          3.590391,
+          -0.25
+        ],
+        [
+          -0.509684,
+          4.269084,
+          0.397571
+        ],
+        [
+          0.795411,
+          2.973376,
+          0.0
+        ],
+        [
+          1.853673,
+          2.356362,
+          0.25
+        ],
+        [
+          2.531008,
+          2.649246,
+          -0.379552
+        ],
+        [
+          1.556836,
+          1.178181,
+          0.125
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.512396,
+          -0.614369,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.324995,
+          0.940252,
+          -0.101514
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.84644,
+          -0.493513,
+          0.19996
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.243027,
+          -0.964606,
+          -0.102341
+        ]
+      ],
+      "key_bonds_A": {
+        "C-Ow1": 1.66,
+        "C-O2": 1.26,
+        "Ow1-H1b": 1.231,
+        "Ow3-H1b": 1.231,
+        "Ow3-H3b": 1.25,
+        "Ow2-H3b": 1.25,
+        "Ow2-H2b": 1.221,
+        "O2-H2b": 1.221
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 5
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 5
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "TS_R10_w1": {
+      "rxn_id": "R10_w1",
+      "equation": "CH2O + 2 H2O -> CH2(OH)2 + H2O",
+      "ring_type": "6-membered (+1 catalytic H2O)",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 10,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.345056,
+          -0.509358,
+          0.911861
+        ],
+        [
+          -0.345056,
+          -0.509358,
+          -0.911861
+        ],
+        [
+          1.31,
+          0.0,
+          0.0
+        ],
+        [
+          -0.601114,
+          1.505181,
+          0.0
+        ],
+        [
+          -1.207525,
+          1.768603,
+          -0.70977
+        ],
+        [
+          0.546307,
+          1.8982,
+          0.0
+        ],
+        [
+          1.657452,
+          2.384408,
+          0.0
+        ],
+        [
+          2.069123,
+          2.90176,
+          0.70977
+        ],
+        [
+          1.434248,
+          1.199414,
+          0.0
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.296705,
+          -0.742944,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.93188,
+          0.362767,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.144195,
+          -0.989549,
+          0.0
+        ]
+      ],
+      "key_bonds_A": {
+        "C-Ow1": 1.621,
+        "C-O2": 1.31,
+        "Ow1-H1b": 1.213,
+        "Ow2-H1b": 1.213,
+        "Ow2-H2b": 1.206,
+        "O2-H2b": 1.206
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 3
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 3
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "TS_R10_w2": {
+      "rxn_id": "R10_w2",
+      "equation": "CH2O + 3 H2O -> CH2(OH)2 + 2 H2O",
+      "ring_type": "8-membered (+2 catalytic H2O)",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 13,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.279744,
+          -0.547953,
+          0.911861
+        ],
+        [
+          -0.279744,
+          -0.547953,
+          -0.911861
+        ],
+        [
+          1.31,
+          0.0,
+          0.0
+        ],
+        [
+          -0.973589,
+          1.344516,
+          0.0
+        ],
+        [
+          -1.663831,
+          1.266282,
+          -0.677013
+        ],
+        [
+          -0.50789,
+          2.472134,
+          -0.125
+        ],
+        [
+          -0.042191,
+          3.599753,
+          -0.25
+        ],
+        [
+          -0.259163,
+          4.289559,
+          0.396522
+        ],
+        [
+          0.993624,
+          2.955169,
+          0.0
+        ],
+        [
+          2.029438,
+          2.310585,
+          0.25
+        ],
+        [
+          2.71767,
+          2.574376,
+          -0.380596
+        ],
+        [
+          1.669719,
+          1.155293,
+          0.125
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4692,
+          -0.64796,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.379733,
+          0.919464,
+          -0.101925
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.831745,
+          -0.517592,
+          0.200747
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.295715,
+          -0.949733,
+          -0.102759
+        ]
+      ],
+      "key_bonds_A": {
+        "C-Ow1": 1.66,
+        "C-O2": 1.31,
+        "Ow1-H1b": 1.226,
+        "Ow3-H1b": 1.226,
+        "Ow3-H3b": 1.245,
+        "Ow2-H3b": 1.245,
+        "Ow2-H2b": 1.216,
+        "O2-H2b": 1.216
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 8,
+          "O": 4
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 8,
+          "O": 4
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "TS_R01_CO2_H2": {
+      "rxn_id": "R01_uncat",
+      "equation": "CO2 + H2 -> HCOOH",
+      "ring_type": "4-center concerted H-H cleavage",
+      "symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 5,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.18,
+          -0.32,
+          0.0
+        ],
+        [
+          1.24,
+          -0.18,
+          0.0
+        ],
+        [
+          -0.08,
+          1.32,
+          0.0
+        ],
+        [
+          1.02,
+          1.06,
+          0.0
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.4,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.4,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.25,
+          -0.95,
+          0.0
+        ]
+      ],
+      "key_bonds_A": {
+        "C-H1": 1.322,
+        "O2-H2": 1.259,
+        "H1-H2": 1.13,
+        "C-O2": 1.253
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 1.13,
+      "hessian_verified": false,
+      "status": "unconverged_seed_checked"
+    },
+    "TS_R08_w1": {
+      "rxn_id": "R08_w1",
+      "equation": "HCN + 2 H2O -> HN=CHOH + H2O",
+      "ring_type": "6-membered (+1 catalytic H2O)",
+      "symbols": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 9,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.598029,
+          -0.911297,
+          0.0
+        ],
+        [
+          1.24,
+          0.0,
+          0.0
+        ],
+        [
+          -0.683039,
+          1.574555,
+          0.0
+        ],
+        [
+          -1.293372,
+          1.828761,
+          -0.70977
+        ],
+        [
+          0.476075,
+          1.973386,
+          0.0
+        ],
+        [
+          1.598822,
+          2.465369,
+          0.0
+        ],
+        [
+          2.010202,
+          2.982954,
+          0.70977
+        ],
+        [
+          1.369933,
+          1.239886,
+          0.0
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.318373,
+          -0.73392,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.931532,
+          0.36366,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.144028,
+          -0.989574,
+          0.0
+        ]
+      ],
+      "key_bonds_A": {
+        "C-Ow1": 1.716,
+        "C-N": 1.24,
+        "Ow1-H1b": 1.226,
+        "Ow2-H1b": 1.226,
+        "Ow2-H2b": 1.247,
+        "N-H2b": 1.247
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "TS_R08_taut": {
+      "rxn_id": "R08_taut",
+      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+      "ring_type": "6-membered (+1 catalytic H2O)",
+      "symbols": [
+        "C",
+        "H",
+        "N",
+        "H",
+        "O",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "n_atoms": 9,
+      "charge": 0,
+      "coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.592302,
+          -0.915029,
+          0.0
+        ],
+        [
+          1.31,
+          0.0,
+          0.0
+        ],
+        [
+          2.0675,
+          -0.6565,
+          0.0
+        ],
+        [
+          -0.550863,
+          1.227462,
+          0.0
+        ],
+        [
+          0.533664,
+          1.795587,
+          0.0
+        ],
+        [
+          1.578774,
+          2.433326,
+          0.0
+        ],
+        [
+          1.942646,
+          2.985344,
+          0.70977
+        ],
+        [
+          1.404629,
+          1.221054,
+          0.0
+        ]
+      ],
+      "seed_vec_cart": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.870185,
+          0.492725,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.109788,
+          -0.993955,
+          0.0
+        ]
+      ],
+      "key_bonds_A": {
+        "C-O": 1.345,
+        "C-N": 1.31,
+        "O-Hob": 1.224,
+        "Ow-Hob": 1.224,
+        "Ow-Hwb": 1.225,
+        "N-Hwb": 1.225
+      },
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "min_interatomic_dist_A": 0.97,
+      "hessian_verified": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    }
+  },
+  "reaction_pair_scaffolds": {
+    "R07_w1": {
+      "equation": "CO2 + 2 H2O -> H2CO3 + H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 4
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 4
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_source": "from_TS_R07_w1_irc",
+      "both_valleys_0imag": false,
+      "status": "derive_rc_pc_via_bidirectional_irc_in_sprint2"
+    },
+    "R07_w2": {
+      "equation": "CO2 + 3 H2O -> H2CO3 + 2 H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 5
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 5
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_source": "from_TS_R07_w2_irc",
+      "both_valleys_0imag": false,
+      "status": "derive_rc_pc_via_bidirectional_irc_in_sprint2"
+    },
+    "R10_w1": {
+      "equation": "CH2O + 2 H2O -> CH2(OH)2 + H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 3
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 6,
+          "O": 3
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_source": "from_TS_R10_w1_irc",
+      "both_valleys_0imag": false,
+      "status": "derive_rc_pc_via_bidirectional_irc_in_sprint2"
+    },
+    "R10_w2": {
+      "equation": "CH2O + 3 H2O -> CH2(OH)2 + 2 H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 8,
+          "O": 4
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 8,
+          "O": 4
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_source": "from_TS_R10_w2_irc",
+      "both_valleys_0imag": false,
+      "status": "derive_rc_pc_via_bidirectional_irc_in_sprint2"
+    },
+    "R08_w1": {
+      "equation": "HCN + 2 H2O -> HN=CHOH + H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_symbols": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "rc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.07,
+          0.0,
+          0.0
+        ],
+        [
+          1.16,
+          0.0,
+          0.0
+        ],
+        [
+          0.1,
+          2.85,
+          0.0
+        ],
+        [
+          -0.45,
+          3.63,
+          0.25
+        ],
+        [
+          1.02,
+          3.12,
+          -0.1
+        ],
+        [
+          2.75,
+          2.45,
+          -0.1
+        ],
+        [
+          3.32,
+          3.12,
+          0.3
+        ],
+        [
+          2.25,
+          1.62,
+          -0.05
+        ]
+      ],
+      "rc_label": "HCN\u00b7(H2O)2 encounter complex",
+      "pc_symbols": [
+        "C",
+        "H",
+        "N",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "pc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.96,
+          -0.53,
+          0.0
+        ],
+        [
+          1.12,
+          -0.58,
+          0.0
+        ],
+        [
+          -0.07,
+          1.34,
+          0.0
+        ],
+        [
+          -0.92,
+          1.77,
+          0.05
+        ],
+        [
+          1.76,
+          1.65,
+          0.0
+        ],
+        [
+          2.58,
+          1.15,
+          0.0
+        ],
+        [
+          3.42,
+          1.6,
+          0.1
+        ],
+        [
+          1.85,
+          0.1,
+          0.0
+        ]
+      ],
+      "pc_label": "HN=CHOH\u00b7H2O product complex",
+      "both_valleys_0imag": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "R08_taut": {
+      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_symbols": [
+        "C",
+        "H",
+        "N",
+        "H",
+        "O",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "rc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.96,
+          -0.52,
+          0.0
+        ],
+        [
+          1.13,
+          -0.57,
+          0.0
+        ],
+        [
+          1.12,
+          -1.59,
+          0.0
+        ],
+        [
+          -0.07,
+          1.33,
+          0.0
+        ],
+        [
+          0.77,
+          1.82,
+          0.0
+        ],
+        [
+          2.45,
+          2.08,
+          0.0
+        ],
+        [
+          3.12,
+          2.75,
+          0.15
+        ],
+        [
+          2.16,
+          1.16,
+          0.0
+        ]
+      ],
+      "rc_label": "HN=CHOH\u00b7H2O tautomer RC",
+      "pc_symbols": [
+        "C",
+        "H",
+        "N",
+        "H",
+        "O",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "pc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.96,
+          -0.55,
+          0.0
+        ],
+        [
+          1.16,
+          -0.66,
+          0.0
+        ],
+        [
+          1.15,
+          -1.67,
+          0.0
+        ],
+        [
+          -0.04,
+          1.23,
+          0.0
+        ],
+        [
+          1.62,
+          2.08,
+          0.0
+        ],
+        [
+          2.48,
+          2.38,
+          0.0
+        ],
+        [
+          3.02,
+          3.1,
+          0.15
+        ],
+        [
+          2.04,
+          -0.18,
+          0.0
+        ]
+      ],
+      "pc_label": "HCONH2\u00b7H2O product complex",
+      "both_valleys_0imag": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "R01_uncat": {
+      "equation": "CO2 + H2 -> HCOOH",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "rc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.16,
+          0.0,
+          0.0
+        ],
+        [
+          1.16,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.05,
+          0.0
+        ],
+        [
+          0.74,
+          3.05,
+          0.0
+        ]
+      ],
+      "rc_label": "CO2\u00b7H2 encounter complex",
+      "pc_symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "pc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.19,
+          0.18,
+          0.0
+        ],
+        [
+          1.08,
+          0.78,
+          0.0
+        ],
+        [
+          -0.12,
+          -1.09,
+          0.0
+        ],
+        [
+          1.86,
+          0.19,
+          0.0
+        ]
+      ],
+      "pc_label": "HCOOH (trans)",
+      "both_valleys_0imag": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "R02_w1": {
+      "equation": "CO + 2 H2O -> HCOOH + H2O",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 3
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 3
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "rc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.13,
+          0.0,
+          0.0
+        ],
+        [
+          2.75,
+          0.9,
+          0.0
+        ],
+        [
+          2.25,
+          0.08,
+          0.0
+        ],
+        [
+          3.65,
+          0.65,
+          0.15
+        ],
+        [
+          2.45,
+          3.45,
+          -0.1
+        ],
+        [
+          2.62,
+          2.52,
+          -0.05
+        ],
+        [
+          3.08,
+          4.02,
+          0.25
+        ]
+      ],
+      "rc_label": "CO\u00b7(H2O)2 encounter complex",
+      "pc_symbols": [
+        "C",
+        "O",
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "pc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.19,
+          0.18,
+          0.0
+        ],
+        [
+          1.08,
+          0.78,
+          0.0
+        ],
+        [
+          -0.12,
+          -1.09,
+          0.0
+        ],
+        [
+          1.86,
+          0.19,
+          0.0
+        ],
+        [
+          3.15,
+          -0.85,
+          0.0
+        ],
+        [
+          2.9,
+          -1.78,
+          0.15
+        ],
+        [
+          4.09,
+          -0.65,
+          -0.15
+        ]
+      ],
+      "pc_label": "HCOOH\u00b7H2O product complex",
+      "both_valleys_0imag": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    },
+    "R11_strecker_pre": {
+      "equation": "CH2O + HCN -> HOCH2CN",
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 2,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "product_counts": {
+          "C": 2,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "rc_symbols": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "C",
+        "N"
+      ],
+      "rc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.21,
+          0.0,
+          0.0
+        ],
+        [
+          -0.58,
+          0.94,
+          0.0
+        ],
+        [
+          -0.58,
+          -0.94,
+          0.0
+        ],
+        [
+          3.15,
+          0.35,
+          0.0
+        ],
+        [
+          4.2,
+          0.55,
+          0.0
+        ],
+        [
+          5.33,
+          0.77,
+          0.0
+        ]
+      ],
+      "rc_label": "CH2O\u00b7HCN encounter complex",
+      "pc_symbols": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "C",
+        "N"
+      ],
+      "pc_coords_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.05,
+          1.39,
+          0.0
+        ],
+        [
+          -0.55,
+          -0.55,
+          0.89
+        ],
+        [
+          -0.55,
+          -0.55,
+          -0.89
+        ],
+        [
+          0.98,
+          1.66,
+          0.0
+        ],
+        [
+          1.36,
+          -0.56,
+          0.0
+        ],
+        [
+          2.43,
+          -1.01,
+          0.0
+        ]
+      ],
+      "pc_label": "HOCH2CN (glycolonitrile)",
+      "both_valleys_0imag": false,
+      "status": "scaffold_queued_for_sprint2_no_contention"
+    }
+  },
+  "verified_monomer_reaction_thermo": {
+    "R01_CO2_H2_HCOOH": {
+      "equation": "CO2 + H2 -> HCOOH",
+      "dE_tzvp_sp_kcal": -3.833,
+      "dG_1M_298K_kcal": 7.031,
+      "dG_55p5M_H2O_298K_kcal": 7.031,
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "safdi_bug01_bug02_patched": true
+    },
+    "R02_CO_H2O_HCOOH": {
+      "equation": "CO + H2O -> HCOOH",
+      "dE_tzvp_sp_kcal": -13.875,
+      "dG_1M_298K_kcal": -2.623,
+      "dG_55p5M_H2O_298K_kcal": -5.002,
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "safdi_bug01_bug02_patched": true
+    },
+    "R03_WGS": {
+      "equation": "CO2 + H2 -> CO + H2O",
+      "dE_tzvp_sp_kcal": 10.042,
+      "dG_1M_298K_kcal": 9.654,
+      "dG_55p5M_H2O_298K_kcal": 12.034,
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "safdi_bug01_bug02_patched": true
+    },
+    "R04_CO_H2_CH2O": {
+      "equation": "CO + H2 -> CH2O",
+      "dE_tzvp_sp_kcal": -10.977,
+      "dG_1M_298K_kcal": 0.055,
+      "dG_55p5M_H2O_298K_kcal": 0.055,
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 2,
+          "O": 1
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "safdi_bug01_bug02_patched": true
+    },
+    "R18_HCOOH_H2_CH2O": {
+      "equation": "HCOOH + H2 -> CH2O + H2O",
+      "dE_tzvp_sp_kcal": 2.898,
+      "dG_1M_298K_kcal": 2.677,
+      "dG_55p5M_H2O_298K_kcal": 5.057,
+      "atom_charge_balance": {
+        "reactant_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 2
+        },
+        "product_counts": {
+          "C": 1,
+          "H": 4,
+          "O": 2
+        },
+        "atom_diff": {},
+        "charge_diff": 0,
+        "balanced": true
+      },
+      "safdi_bug01_bug02_patched": true
+    }
+  },
+  "safdi_bug01_bug02_patched": true,
+  "safdi_patch_note": "BUG-01 (42.7x cm^-1->au unit bug) & BUG-02 (double-counted RT ln 2) fixed via PySCF har[freq_au] and native thermo.thermo symmetry; verified vs Rung 2 within <0.25 kcal/mol."
+}
