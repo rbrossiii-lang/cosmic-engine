@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "rung": 4,
+  "sprint": 1,
+  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "expert_id": "prebiotic_tar_chemist",
+  "status": "PARTIAL_HONEST_HANDOFF_SEEDS_READY_DFT_DEFERRED_TO_SPRINT2",
+  "script_path": "src/rung4_hcn_and_tar_races.py",
+  "seed_checkpoint_path": "results/rung4_self_copying_loop/checkpoints/hf321g_preopt_seeds.json",
+  "rung3_scaffold_policy": "Read ONLY ts_scaffolds[TS_R08_w1] and ts_scaffolds[TS_R08_taut] 3D coordinates from results/rung3_quantum_hill_referee/sprint1_relay_scaffolds.json; ZERO stale BUG-01 nested fields read.",
+  "method_target": {
+    "opt_hess_irc": "DF-B3LYP/def2-SVP (def2-universal-jkfit) + IEF-PCM (eps=78.4, lebedev_order=11, grid_level=3, conv_tol=1e-9)",
+    "sp_upgrade": "DF-B3LYP/def2-TZVP (and def2-TZVPD for anions in Sprint #2!) + IEF-PCM",
+    "symmetry": false,
+    "zero_fitted_rate_constants": true,
+    "pyscf_threads": 1,
+    "native_thermo_api": "pyscf.hessian.thermo.thermo(mf, har[freq_au], T, 101325.0)"
+  },
+  "benchmarks_observed": {
+    "R08_w1_9atom_DF_B3LYP_SVP_PCM_leb11_grid3": {
+      "scf_s": 11.01,
+      "grad_s": 3.3,
+      "hess_s": 169.06,
+      "total_s": 183.38,
+      "E_ha": -246.010824,
+      "tzvp_sp_s": 26.75,
+      "E_tzvp_ha": -246.31474
+    },
+    "H2O_3atom_DF_B3LYP_SVP_PCM_leb11_grid3": {
+      "pcm_hess_s": 20.95,
+      "gas_hess_s": 8.72,
+      "pcm_surface_points": 114,
+      "dft_grid_points": 33704
+    },
+    "bottleneck_diagnosis": "Analytical PCM+DF Hessian at grid_level=3 takes ~169 s for 9 atoms (~3 min per Hessian, ~9-12 min per TS+RC+PC triplet) on 1 thread under concurrent load (2.2-3.0 on 4 CPUs); PySCF 2.15.1 Krylov CPHF fallback noted by [SME-2] should be addressed before Sprint #2 batch."
+  },
+  "rung3_anchor": {
+    "id": "TS8_CH2O_3H2O_w2",
+    "equation": "CH2O + 3 H2O -> CH2(OH)2 + 2 H2O",
+    "source": "results/rung3_quantum_hill_referee/sprint2_water_bridges_and_ccsdt.json (TZVP//SVP IEF-PCM)",
+    "dG_dag_fwd_rrho_kcal_mol": 16.9461,
+    "dG_rxn_rrho_kcal_mol": -4.1356,
+    "kappa_wigner_298K": 1.6212,
+    "kappa_eckart_298K": 2.022,
+    "k_TST_298K_s_inv": 2.3534901564654116,
+    "k_wigner_298K_s_inv": 3.815533685123176,
+    "k_eckart_298K_s_inv": 4.758863830282842,
+    "t_half_TST_298K_s": 0.2945188356347103,
+    "t_half_wigner_298K_s": 0.18166454488816436,
+    "t_half_eckart_298K_s": 0.145653921877136,
+    "dG_dag_55p5M_multimol_kcal_mol": 25.0341,
+    "k_pseudo_55p5M_s_inv": 5.609562473125181e-06,
+    "t_half_pseudo_55p5M_s": 123565.28408066405
+  },
+  "summary": {
+    "reactions_atom_charge_balanced": 5,
+    "reactions_total": 5,
+    "hf321g_seeds_n_imag_1": 5,
+    "dft_ts_verified_n_imag_1": 0,
+    "dft_irc_verified": 0,
+    "ts_deferred_to_sprint2": [
+      "TS_R11_strecker_w1",
+      "TS_Cannizzaro_OH",
+      "TS_R08_w1",
+      "TS_R08_taut",
+      "TS_R11_strecker_uncat"
+    ],
+    "bonus_queued_for_sprint2": [
+      "TS_Cannizzaro_neutral (CH2O + CH2(OH)2 -> HCOOH + CH3OH, 11 atoms, pH-independent pure PySCF baseline)"
+    ]
+  },
+  "transition_states": {
+    "TS_R11_strecker_w1": {
+      "id": "TS_R11_strecker_w1",
+      "priority": 1,
+      "equation": "CH2O + HCN + H2O -> HOCH2CN + H2O",
+      "category": "constructive_CC_Strecker_race",
+      "ring_type": "6-membered cyclic proton-relay (+1 catalytic H2O)",
+      "n_atoms": 10,
+      "charge": 0,
+      "spin": 0,
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 2,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 40,
+          "ts": 40,
+          "product": 40
+        }
+      },
+      "status": "SEED_PREOPT_COMPLETE_DEFERRED_TO_SPRINT2",
+      "ts_verified_dft": false,
+      "irc_verified": false,
+      "dG_dag_tzvp_kcal_mol": null,
+      "dG_rxn_tzvp_kcal_mol": null,
+      "t_half_298K_s": null,
+      "t_half_353K_s": null,
+      "seed_level_WARNING": "HF/3-21G gas pre-optimization seed ONLY \u2014 NOT a DFT-verified barrier or rate!",
+      "hf321g_seed": {
+        "E_hf321g_ha": -281.1266473024615,
+        "n_imag_hf321g": 1,
+        "freqs_hf321g_lowest4_cm1": [
+          -998.7,
+          165.5,
+          242.9,
+          264.8
+        ],
+        "min_interatomic_dist_A": 0.9743,
+        "key_dists_A": {
+          "C_f-C_c_A": 2.365,
+          "C_f-O_f_A": 1.27,
+          "C_c-H_t1_A": 1.732,
+          "O_w-H_t1_A": 1.04,
+          "O_w-H_t2_A": 1.195,
+          "O_f-H_t2_A": 1.219
+        },
+        "coords_A": [
+          [
+            0.034448,
+            0.195794,
+            -0.323948
+          ],
+          [
+            -0.140299,
+            1.240016,
+            0.37724
+          ],
+          [
+            -0.404542,
+            -0.760665,
+            -0.051171
+          ],
+          [
+            0.427168,
+            0.292499,
+            -1.331573
+          ],
+          [
+            2.300677,
+            -0.371426,
+            0.043758
+          ],
+          [
+            2.868739,
+            -1.379536,
+            0.127506
+          ],
+          [
+            2.269195,
+            1.351327,
+            -0.127433
+          ],
+          [
+            1.863825,
+            2.308803,
+            -0.16176
+          ],
+          [
+            0.741507,
+            2.0522,
+            0.157411
+          ],
+          [
+            2.407906,
+            3.042344,
+            0.177493
+          ]
+        ],
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H",
+          "C",
+          "N",
+          "H",
+          "O",
+          "H",
+          "H"
+        ]
+      },
+      "dft_sprint1_partial_trace": {
+        "level": "DF-B3LYP/def2-SVP (def2-universal-jkfit) + IEF-PCM (eps=78.4, leb=11, grid=3)",
+        "scf_steps_completed": 30,
+        "E_start_ha": -284.039539,
+        "E_scf25_ha": -284.120441,
+        "E_scf30_ha": -284.120538,
+        "outcome": "Hit 600 s command timeout before final analytical Hessian; energies not verified as stationary saddle."
+      },
+      "sprint2_notes": "Resume DF-B3LYP/def2-SVP IEF-PCM P-RFO from hf321g_preopt_seeds.json once PySCF Hessian CPHF speed is optimized; benchmark head-to-head against Rung 3 TS8_CH2O_3H2O_w2 (dG\u2021=16.9461 kcal/mol, t1/2=145.65 ms)."
+    },
+    "TS_Cannizzaro_OH": {
+      "id": "TS_Cannizzaro_OH",
+      "priority": 2,
+      "equation": "CH2O + CH2(OH)O- -> HCOO- + CH3OH",
+      "category": "parasitic_tar_trap_Cannizzaro_hydride_transfer",
+      "ring_type": "Intermolecular hydride transfer (H-bonded OH...O-)",
+      "n_atoms": 10,
+      "charge": -1,
+      "spin": 0,
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 2,
+          "H": 5,
+          "O": 3
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 42,
+          "ts": 42,
+          "product": 42
+        }
+      },
+      "status": "SEED_PREOPT_COMPLETE_DEFERRED_TO_SPRINT2",
+      "ts_verified_dft": false,
+      "irc_verified": false,
+      "dG_dag_tzvp_kcal_mol": null,
+      "dG_rxn_tzvp_kcal_mol": null,
+      "t_half_298K_s": null,
+      "t_half_353K_s": null,
+      "seed_level_WARNING": "HF/3-21G gas pre-optimization seed ONLY \u2014 NOT a DFT-verified barrier or rate!",
+      "hf321g_seed": {
+        "E_hf321g_ha": -301.4206630636941,
+        "n_imag_hf321g": 1,
+        "freqs_hf321g_lowest4_cm1": [
+          -1223.4,
+          160.0,
+          253.0,
+          300.1
+        ],
+        "min_interatomic_dist_A": 0.983,
+        "key_dists_A": {
+          "C_a-H_hyd_A": 1.589,
+          "C_d-H_hyd_A": 1.341,
+          "C_a-O_a_A": 1.263,
+          "C_d-O_d1_A": 1.273,
+          "C_d-O_d2_A": 1.423,
+          "O_a-H_d2_A": 1.835,
+          "O_d2-H_d2_A": 0.983
+        },
+        "coords_A": [
+          [
+            -1.187622,
+            -0.071223,
+            -0.001319
+          ],
+          [
+            -1.359862,
+            1.175918,
+            -0.100581
+          ],
+          [
+            -1.743681,
+            -0.651345,
+            0.737476
+          ],
+          [
+            -0.797847,
+            -0.651196,
+            -0.837346
+          ],
+          [
+            0.230128,
+            -0.384375,
+            0.643967
+          ],
+          [
+            1.395798,
+            -0.092207,
+            0.048105
+          ],
+          [
+            1.460771,
+            -0.677586,
+            -1.080356
+          ],
+          [
+            1.325677,
+            1.326935,
+            0.132879
+          ],
+          [
+            2.038549,
+            -0.404452,
+            0.873304
+          ],
+          [
+            0.422464,
+            1.613084,
+            -0.12919
+          ]
+        ],
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H",
+          "H",
+          "C",
+          "O",
+          "O",
+          "H",
+          "H"
+        ]
+      },
+      "dft_sprint1_partial_trace": null,
+      "sprint2_notes": "Diffuse functions (def2-TZVPD) required for anionic CH2(OH)O- and HCOO- species per Sprint #1 [SME-1] finding; also verify whether H9 transfers barrierlessly to O1 during IRC yielding HCOO-\u00b7CH3OH directly, plus add literature pKa(CH2(OH)2)~13.3 speciation sweep explicitly tagged NOT PySCF and/or TS_Cannizzaro_neutral."
+    },
+    "TS_R08_w1": {
+      "id": "TS_R08_w1",
+      "priority": 3,
+      "equation": "HCN + 2 H2O -> HN=CHOH + H2O",
+      "category": "parasitic_HCN_hydrolysis_drain",
+      "ring_type": "6-membered cyclic proton-relay (+1 catalytic H2O)",
+      "n_atoms": 9,
+      "charge": 0,
+      "spin": 0,
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 34,
+          "ts": 34,
+          "product": 34
+        }
+      },
+      "status": "SEED_PREOPT_COMPLETE_DEFERRED_TO_SPRINT2",
+      "ts_verified_dft": false,
+      "irc_verified": false,
+      "dG_dag_tzvp_kcal_mol": null,
+      "dG_rxn_tzvp_kcal_mol": null,
+      "t_half_298K_s": null,
+      "t_half_353K_s": null,
+      "seed_level_WARNING": "HF/3-21G gas pre-optimization seed ONLY \u2014 NOT a DFT-verified barrier or rate!",
+      "hf321g_seed": {
+        "E_hf321g_ha": -243.50212770541083,
+        "n_imag_hf321g": 1,
+        "freqs_hf321g_lowest4_cm1": [
+          -1484.2,
+          256.8,
+          381.1,
+          483.5
+        ],
+        "min_interatomic_dist_A": 0.9629,
+        "key_dists_A": {
+          "C-N_A": 1.196,
+          "C-O_w1_A": 1.66,
+          "O_w1-H5_A": 1.229,
+          "O_w2-H5_A": 1.177,
+          "O_w2-H8_A": 1.129,
+          "N-H8_A": 1.413
+        },
+        "coords_A": [
+          [
+            0.035274,
+            0.043219,
+            -0.001431
+          ],
+          [
+            -0.826609,
+            -0.581428,
+            0.025039
+          ],
+          [
+            1.229969,
+            -0.012246,
+            -0.001935
+          ],
+          [
+            -0.63642,
+            1.56078,
+            -0.001768
+          ],
+          [
+            -1.291961,
+            1.702096,
+            -0.698068
+          ],
+          [
+            0.369172,
+            2.266384,
+            0.014165
+          ],
+          [
+            1.535917,
+            2.424709,
+            0.00309
+          ],
+          [
+            1.968025,
+            2.934703,
+            0.696127
+          ],
+          [
+            1.724031,
+            1.311413,
+            -0.014326
+          ]
+        ],
+        "symbols": [
+          "C",
+          "H",
+          "N",
+          "O",
+          "H",
+          "H",
+          "O",
+          "H",
+          "H"
+        ]
+      },
+      "dft_sprint1_partial_trace": null,
+      "sprint2_notes": "HF/3-21G converged cleanly (fmax=0.0111 eV/A, N_imag=1, nu*=-1484.2 cm-1) from Rung 3 ts_scaffolds[TS_R08_w1] coords."
+    },
+    "TS_R08_taut": {
+      "id": "TS_R08_taut",
+      "priority": 4,
+      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+      "category": "parasitic_HCN_hydrolysis_tautomerization",
+      "ring_type": "6-membered cyclic proton-relay (+1 catalytic H2O)",
+      "n_atoms": 9,
+      "charge": 0,
+      "spin": 0,
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 1,
+          "H": 5,
+          "N": 1,
+          "O": 2
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 34,
+          "ts": 34,
+          "product": 34
+        }
+      },
+      "status": "SEED_PREOPT_COMPLETE_DEFERRED_TO_SPRINT2",
+      "ts_verified_dft": false,
+      "irc_verified": false,
+      "dG_dag_tzvp_kcal_mol": null,
+      "dG_rxn_tzvp_kcal_mol": null,
+      "t_half_298K_s": null,
+      "t_half_353K_s": null,
+      "seed_level_WARNING": "HF/3-21G gas pre-optimization seed ONLY \u2014 NOT a DFT-verified barrier or rate!",
+      "hf321g_seed": {
+        "E_hf321g_ha": -243.56048111906787,
+        "n_imag_hf321g": 1,
+        "freqs_hf321g_lowest4_cm1": [
+          -1709.2,
+          322.2,
+          445.0,
+          605.0
+        ],
+        "min_interatomic_dist_A": 0.9627,
+        "key_dists_A": {
+          "C-N_A": 1.29,
+          "C-O_A": 1.293,
+          "O-H5_A": 1.198,
+          "O_w-H5_A": 1.231,
+          "O_w-H8_A": 1.178,
+          "N-H8_A": 1.325
+        },
+        "coords_A": [
+          [
+            0.05463,
+            0.082696,
+            -0.006502
+          ],
+          [
+            -0.580379,
+            -0.786298,
+            -0.026423
+          ],
+          [
+            1.340494,
+            -0.013296,
+            0.006883
+          ],
+          [
+            1.76965,
+            -0.916017,
+            -0.01768
+          ],
+          [
+            -0.541553,
+            1.230071,
+            0.005413
+          ],
+          [
+            0.323393,
+            2.058481,
+            -0.000885
+          ],
+          [
+            1.513591,
+            2.373806,
+            -0.002771
+          ],
+          [
+            1.859538,
+            2.947196,
+            0.688856
+          ],
+          [
+            1.796516,
+            1.230423,
+            0.005746
+          ]
+        ],
+        "symbols": [
+          "C",
+          "H",
+          "N",
+          "H",
+          "O",
+          "H",
+          "O",
+          "H",
+          "H"
+        ]
+      },
+      "dft_sprint1_partial_trace": null,
+      "sprint2_notes": "Corrected atom count: HN=CHOH (6 atoms) + H2O (3 atoms) = 9 atoms (C1 H5 N1 O2), NOT 8. HF/3-21G converged cleanly (fmax=0.0119 eV/A, N_imag=1, nu*=-1709.2 cm-1)."
+    },
+    "TS_R11_strecker_uncat": {
+      "id": "TS_R11_strecker_uncat",
+      "priority": 5,
+      "equation": "CH2O + HCN -> HOCH2CN",
+      "category": "bonus_uncatalyzed_Strecker_baseline",
+      "ring_type": "4-membered concerted addition (0 catalytic H2O)",
+      "n_atoms": 7,
+      "charge": 0,
+      "spin": 0,
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 2,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 30,
+          "ts": 30,
+          "product": 30
+        }
+      },
+      "status": "SEED_PREOPT_COMPLETE_DEFERRED_TO_SPRINT2",
+      "ts_verified_dft": false,
+      "irc_verified": false,
+      "dG_dag_tzvp_kcal_mol": null,
+      "dG_rxn_tzvp_kcal_mol": null,
+      "t_half_298K_s": null,
+      "t_half_353K_s": null,
+      "seed_level_WARNING": "HF/3-21G gas pre-optimization seed ONLY \u2014 NOT a DFT-verified barrier or rate!",
+      "hf321g_seed": {
+        "E_hf321g_ha": -205.46066494281885,
+        "n_imag_hf321g": 1,
+        "freqs_hf321g_lowest4_cm1": [
+          -1666.6,
+          169.7,
+          270.1,
+          298.4
+        ],
+        "min_interatomic_dist_A": 1.0819,
+        "key_dists_A": {
+          "C_f-C_c_A": 2.341,
+          "C_c-H_t_A": 1.685,
+          "O_f-H_t_A": 1.13
+        },
+        "coords_A": [
+          [
+            -0.176624,
+            -0.01143,
+            -0.003168
+          ],
+          [
+            -0.149939,
+            1.261405,
+            -0.031588
+          ],
+          [
+            0.212828,
+            -0.556075,
+            0.846635
+          ],
+          [
+            -0.580888,
+            -0.579815,
+            -0.853459
+          ],
+          [
+            2.147226,
+            0.263585,
+            0.044357
+          ],
+          [
+            2.856137,
+            -0.657785,
+            -0.01846
+          ],
+          [
+            0.928803,
+            1.40516,
+            0.274215
+          ]
+        ],
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H",
+          "C",
+          "N",
+          "H"
+        ]
+      },
+      "dft_sprint1_partial_trace": null,
+      "sprint2_notes": "Resume DF-B3LYP/def2-SVP IEF-PCM P-RFO from hf321g_preopt_seeds.json once PySCF Hessian CPHF speed is optimized; benchmark head-to-head against Rung 3 TS8_CH2O_3H2O_w2 (dG\u2021=16.9461 kcal/mol, t1/2=145.65 ms)."
+    }
+  },
+  "tar_competition_verdict": "DEFERRED_PENDING_SPRINT2_DFT_BARRIERS \u2014 zero DFT barriers or half-lives claimed in Sprint #1. All 5 reaction stoichiometries pass exact atom/charge/electron conservation and all 5 HF/3-21G seeds carry N_imag=1 on the target bond-forming/proton-relay modes, ready for rapid Sprint #2 DFT+IRC+TZVP(D) verification."
+}

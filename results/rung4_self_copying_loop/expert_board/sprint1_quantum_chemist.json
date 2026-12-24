@@ -1,0 +1,68 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "quantum_chemist",
+  "verdict": "WARN",
+  "key_findings": [
+    "Completed 8 species (8/8 verified N_imag=0, strict_1cm1=0 true quantum valleys, bonds_match_template=True) at DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=11, grid=3) with symmetry=False and DF-B3LYP/def2-TZVP PCM single-point upgrades.",
+    "Verified 4 balanced reactions with 0 atom/charge/spin conservation errors.",
+    "Neutral Cannizzaro tar drain (2 CH2O + H2O -> HCOOH + CH3OH): dG_1M(TZVP//SVP, qRRHO, sigma_ideal) = -16.74 kcal/mol; dG_box(55.5 M H2O) = -19.12 kcal/mol.",
+    "HCN hydrolysis step 1 (HCN + H2O -> HN=CHOH): dG_1M = +1.96 kcal/mol; dG_box(55.5 M H2O) = -0.42 kcal/mol (nearly thermoneutral in bulk water).",
+    "Formic acid deprotonation / OH- basis-set audit (HCOOH + OH- -> HCOO- + H2O): dE jumped +16.58 kcal/mol from def2-SVP (-51.33) to def2-TZVP (-34.75 kcal/mol), giving dG_box(55.5 M) = -32.91 kcal/mol (vs ~-14 kcal/mol aqueous benchmark). Bare OH- without diffuse functions or explicit H-bond waters causes ~19 kcal/mol over-exergonicity in alkaline Cannizzaro (-52.03 kcal/mol at 1 M OH-, -42.48 at pH 7).",
+    "PySCF native thermo detected sigma=1 instead of ideal sigma=2 on distorted H2O, CH2O, and HCOO_minus (RT ln 2 = 0.4107 kcal/mol disclosed and corrected separately, zero double-counting).",
+    "Deferred 16 remaining species to Sprint 2 (--resume ready) due to 1-CPU 13-min budget: HCONH2, methanediol_monoanion, CH2(OH)2, HOCH2CN, glycolaldehyde_enolate, glycolaldehyde, ethenediol_Z, ethenediol_E, methylglyoxal, glyceraldehyde_alkoxide, glyceraldehyde, dihydroxyacetone, c3_enetriol, erythrose_C3_alkoxide, erythrulose, erythrose."
+  ],
+  "quantitative_receipts": {
+    "species_completed": 8,
+    "valleys_verified_n_imag_0": 8,
+    "non_zero_imag_species": [],
+    "reactions_evaluated": 4,
+    "balance_errors": 0,
+    "sigma_disclosures": [
+      "H2O: pyscf=1 vs ideal=2",
+      "CH2O: pyscf=1 vs ideal=2",
+      "HCOO_minus: pyscf=1 vs ideal=2"
+    ],
+    "water_55p5M_shift_kcal_mol_298K": 2.3796,
+    "pending_species": [
+      "HCONH2",
+      "methanediol_monoanion",
+      "CH2(OH)2",
+      "HOCH2CN",
+      "glycolaldehyde_enolate",
+      "glycolaldehyde",
+      "ethenediol_Z",
+      "ethenediol_E",
+      "methylglyoxal",
+      "glyceraldehyde_alkoxide",
+      "glyceraldehyde",
+      "dihydroxyacetone",
+      "c3_enetriol",
+      "erythrose_C3_alkoxide",
+      "erythrulose",
+      "erythrose"
+    ],
+    "key_dG_box_H2O_55p5M_kcal_mol": {
+      "R_cannizzaro_neutral": -19.1217,
+      "R_cannizzaro_alkaline": -52.0303,
+      "R_formic_deprot": -32.9086,
+      "R_hcn_hydrolysis_step1": -0.4175
+    },
+    "artifact_json": "results/rung4_self_copying_loop/sprint1_formose_valleys.json"
+  },
+  "declared_assumptions": [
+    "Single-threaded PySCF 2.15.1 (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
+    "Initial coordinates perturbed 0.16-0.21 A in 3D from VSEPR templates",
+    "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=11, grid_level=3) optimizations & analytical Hessians",
+    "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4, lebedev_order=11, grid_level=3) single-point electronic energies",
+    "Native pyscf.hessian.thermo.thermo(mf, har['freq_au'], T, 101325.0) \u2014 zero double-counting of RT ln(sigma); sigma_ideal adjustment reported separately",
+    "No diffusion/basis-set diffuse functions on anions yet (def2-TZVP lacks diffuse functions; Sprint 2/3 should cross-check def2-TZVPD or CCSD(T) on anions/TS)",
+    "Did NOT read stale nested fields from Rung 3 sprint1_relay_scaffolds.json"
+  ],
+  "risks_or_tar_warnings": [
+    "Anions (OH-, HCOO-, C2H3O2-, CH2(OH)O-) lack diffuse basis functions at def2-SVP/def2-TZVP; add def2-TZVPD + explicit H2O checks in Sprint 2.",
+    "Formose thermodynamic gain competes against strongly downhill Cannizzaro (2 CH2O -> HCOOH + CH3OH), HCN hydrolysis, and Strecker cyanohydrin traps.",
+    "Continuum IEF-PCM alone omits explicit H-bond stabilization of OH- and alkoxides; barrier heights require explicit microsolvated H2O bridges in Sprint 2."
+  ],
+  "next_sprint_handoff": "Relaxed XYZ coords for 8 verified N_imag=0 valleys saved in results/rung4_self_copying_loop/sprint1_formose_valleys.json. Finish pending C3/C4 species (HCONH2, methanediol_monoanion, CH2(OH)2, HOCH2CN, glycolaldehyde_enolate, glycolaldehyde, ethenediol_Z, ethenediol_E, methylglyoxal, glyceraldehyde_alkoxide, glyceraldehyde, dihydroxyacetone, c3_enetriol, erythrose_C3_alkoxide, erythrulose, erythrose) first, then locate transition states."
+}

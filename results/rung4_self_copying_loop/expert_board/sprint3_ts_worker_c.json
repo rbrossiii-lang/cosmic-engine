@@ -1,0 +1,67 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "worker": "quantum_ts_worker_c",
+  "expert_id": "water_kinetics_physicist",
+  "target": "TS_F1_enol_w1",
+  "verdict": "PARTIAL_CHECKPOINT",
+  "ts_verified": false,
+  "irc_verified": false,
+  "key_findings": [
+    "HF/3-21G IEF-PCM(eps=78.4, leb=17) Hessian seed completed in 45.9s: N_imag=1, nu*=-1563.11 cm^-1, ov_gas=0.9953, maxF=0.6932 eV/A, dip_COM=2.1976 D.",
+    "DF-B3LYP/def2-SVP IEF-PCM(g2, leb=17, aux=def2-universal-jkfit, symmetry=False) P-RFO completed 16 saved geometries (steps 0..15, avg 17.3s/step).",
+    "Forces dropped 27.5x from 1.9240 eV/A (step 0, E=-305.1859826 Ha) to 0.069843 eV/A (step 12, E=-305.1926628 Ha, dE=-4.19 kcal/mol, Bofill neg=1, ov=1.000); step 14 reached E=-305.1927062 Ha, maxF=0.0809 eV/A, neg=1, ov=1.000.",
+    "6-membered proton-relay TS geometry remained intact throughout (step 12: C2-H2a=1.5659, H2a-Ow=1.1672, Ow-Hw1=1.0395, Hw1-O1=1.5736 A).",
+    "Exact analytical DFT Hessian started at 15:07:08Z (262s elapsed) and was killed at 15:11:30Z by shell command timeout (exit -1, total 590s; 14.6 GB RAM free, no OOM). ts_verified=False, irc_verified=False strictly maintained.",
+    "Bofill soft-mode oscillation noted between neg=1 (0.07-0.08 eV/A) and neg=2 (0.26-0.54 eV/A) at trust=0.04-0.055 A."
+  ],
+  "quantitative_receipts": {
+    "status": "PRFO_NEAR_SADDLE_EXACT_HESS_TIMED_OUT",
+    "ts_verified": false,
+    "irc_verified": false,
+    "hf321g_pcm_nu_cm1": -1563.11,
+    "hf321g_pcm_ov_gas": 0.9953,
+    "hf321g_pcm_dipole_com_D": 2.1976,
+    "hf321g_pcm_hess_s": 45.86,
+    "dft_prfo_steps_saved": 16,
+    "dft_prfo_avg_step_s": 17.26,
+    "step0_E_ha": -305.185982557,
+    "step0_maxF_eV_A": 1.924,
+    "step12_bestF_E_ha": -305.192662779,
+    "step12_bestF_maxF_eV_A": 0.069843,
+    "step12_bestF_rmsF_eV_A": 0.032854,
+    "step12_mode_overlap": 1.0,
+    "step12_key_distances_A": {
+      "C2-H2a": 1.5659,
+      "H2a-Ow": 1.1672,
+      "Ow-Hw1": 1.0395,
+      "Hw1-O1": 1.5736
+    },
+    "step14_lowE_neg1_E_ha": -305.192706176,
+    "step14_lowE_neg1_maxF_eV_A": 0.080852,
+    "step15_latest_E_ha": -305.192710587,
+    "step15_latest_maxF_eV_A": 0.3429,
+    "exact_hess_elapsed_when_killed_s": 262.0,
+    "total_wall_s": 590.0
+  },
+  "declared_assumptions": [
+    "BUG-R4-01: pKw=12.60 at 353.15 K; eps=78.4 reuse vs actual ~60.9 disclosed (not yet evaluated since IRC/kinetics deferred).",
+    "BUG-R4-03/07: Positive-real freq_au filtering and 2D->4D Hessian transpose implemented via s2.pyscf_native_thermo_check (not yet executed since exact DFT Hessian timed out).",
+    "BUG-R4-04: Explicit auxbasis=def2-universal-jkfit, symmetry=False, COM-centered origin-invariant dipoles verified on HF-PCM seed (2.1976 D).",
+    "BUG-R4-05: Strict exact spin conservation check (11 atoms, C2H6O3, q=0, spin=0, 42 e-).",
+    "BUG-R4-06: Standardized Eckart->Wigner switch (|nu*|>1800 cm^-1 or kappa_e>1000) wired in script.",
+    "Honest unverified flags: ts_verified=False and irc_verified=False because exact DF-B3LYP/def2-SVP analytical Hessian did not complete within 10-min command timeout."
+  ],
+  "checkpoints_saved": [
+    "results/rung4_self_copying_loop/checkpoints/s3_hf321g_pcm_TS_F1_enol_w1.json",
+    "results/rung4_self_copying_loop/checkpoints/_pkl_s3/s3_hf321g_pcm_TS_F1_enol_w1.pkl",
+    "results/rung4_self_copying_loop/checkpoints/s3_prfo_TS_F1_enol_w1_steps.json",
+    "results/rung4_self_copying_loop/checkpoints/_pkl_s3/s3_prfo_TS_F1_enol_w1_state.pkl",
+    "results/rung4_self_copying_loop/sprint3_ts_f1_enol_w1.json"
+  ],
+  "risks_or_tar_warnings": [
+    "11-atom DF-B3LYP/def2-SVP IEF-PCM(g2,l17) exact analytical Hessian takes >262s (~4.5-6 min) on 1 CPU thread under sibling load; do NOT combine P-RFO + exact Hessian + IRC inside one 10-min command.",
+    "Do NOT resume P-RFO from step 15 (maxF=0.3429, Bofill neg=2); seed Sprint #4 directly from step 12 (maxF=0.0698, neg=1) or step 14 (E=-305.1927062, maxF=0.0809, neg=1) with an exact DFT Hessian first."
+  ],
+  "next_sprint_handoff": "In Sprint #4: (1) Run standalone exact DF-B3LYP/def2-SVP IEF-PCM(g2,l17) Hessian at step 12 coords from s3_prfo_TS_F1_enol_w1_steps.json (~5 min dedicated call) and checkpoint it; (2) Run 3-6 tight P-RFO steps (max_step_A=0.025) from the exact DFT Hessian to converge maxF <= 0.010 eV/A, then verify exact Hessian (N_imag==1); (3) Run plus/minus IRC branches and def2-TZVP (g3,l17) SP upgrades as separate checkpointed calls."
+}

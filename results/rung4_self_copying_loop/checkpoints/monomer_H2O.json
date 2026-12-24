@@ -1,0 +1,65 @@
+{
+  "label": "mono_H2O",
+  "symbols": [
+    "O",
+    "H",
+    "H"
+  ],
+  "charge": 0,
+  "spin": 0,
+  "coords_ang": [
+    [
+      -0.0,
+      -0.014235,
+      -0.0
+    ],
+    [
+      0.754758,
+      0.593118,
+      -0.0
+    ],
+    [
+      -0.754758,
+      0.593118,
+      0.0
+    ]
+  ],
+  "energy_ha_svp": -76.367457128,
+  "xc": "B3LYP",
+  "basis": "def2-SVP",
+  "solvent_model": "IEF-PCM",
+  "eps": 78.4,
+  "grid_level": 3,
+  "lebedev_order": 11,
+  "converged": true,
+  "n_steps": 6,
+  "max_force_eV_A": 0.0005945,
+  "rms_force_eV_A": 0.0005483,
+  "dipole_debye": 2.274,
+  "n_imag": 0,
+  "n_modes": 3,
+  "imag_freq_cm1": 1625.49,
+  "min_real_freq_cm1": 1625.49,
+  "freqs_cm1": [
+    1625.49,
+    3775.11,
+    3851.61
+  ],
+  "is_linear": false,
+  "wall_s": 8.63,
+  "energy_ha_tzvp_sp": -76.473344833,
+  "dipole_debye_tzvp_sp": 2.4407,
+  "sigma": 2,
+  "formula": "H2O",
+  "native_pyscf_thermo_298K": {
+    "n_freq_total": 3,
+    "n_freq_real_positive": 3,
+    "n_freq_imag": 0,
+    "rot_sym_pyscf": 2,
+    "ZPE_kcal_mol": 13.2255,
+    "G_corr_1atm_kcal_mol": 2.1359,
+    "G_1atm_ha": -76.36405338741227,
+    "G_1M_ha": -76.36103458287816,
+    "used_har_freq_au_directly": true
+  }
+}

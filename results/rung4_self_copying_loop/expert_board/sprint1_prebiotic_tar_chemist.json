@@ -1,0 +1,60 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL",
+  "key_findings": [
+    "Built and syntax-verified src/rung4_hcn_and_tar_races.py (zero hardcoded paths, symmetry=False, zero fitted rates, DF-B3LYP/def2-SVP + IEF-PCM eps=78.4 leb=11 grid=3, DF-B3LYP/def2-TZVP SP upgrades, native pyscf.hessian.thermo.thermo(mf, har['freq_au'], ...) cross-check, Eckart |nu*|>1800 cm^-1 Wigner fallback, lazy monomers, incremental checkpoints).",
+    "Read ONLY ts_scaffolds['TS_R08_w1'] and ts_scaffolds['TS_R08_taut'] 3D coordinates from Rung 3 sprint1_relay_scaffolds.json; zero stale BUG-01 nested fields read.",
+    "Caught stoichiometry correction: TS_R08_taut (HN=CHOH + H2O -> HCONH2 + H2O) has 9 atoms (C1 H5 N1 O2), not 8, matching TS_R08_w1.",
+    "All 5 reaction stoichiometries pass exact atom/charge/electron conservation (5/5 balanced) and all 5 HF/3-21G pre-optimized seed TSs hit N_imag == 1 on the exact target bond-forming / hydride-transfer / proton-relay modes (saved in results/rung4_self_copying_loop/checkpoints/hf321g_preopt_seeds.json).",
+    "Honest partial status: ZERO DFT-verified TS barriers, IRCs, or half-lives claimed in Sprint #1. Analytical DF-B3LYP/def2-SVP IEF-PCM(leb=11, grid=3) Hessian took 169.06 s for 9-atom R08_w1 (20.95 s for 3-atom H2O vs 8.72 s gas), and TS_R11_strecker_w1 hit the 600 s command timeout at scf#30 (E dropped from -284.039539 to -284.120538 Ha, flattening to 0.06 kcal/mol over the last 5 steps) before the final Hessian.",
+    "Seed physics preview (qualitative only, NOT DFT barriers): TS_R11_strecker_w1 shows an asynchronous ion-pair-like C-C/proton-relay TS (C_f-C_c=2.365 A, O_w-H_t1=1.040 A, O_w-H_t2=1.195 A, O_f-H_t2=1.219 A); TS_Cannizzaro_OH_hb is stabilized by an OH...O- H-bond (3.6 kcal/mol below anti at HF/3-21G, C_d-H_hyd=1.341 A, C_a-H_hyd=1.589 A); TS_R08_w1 (fmax=0.0111 eV/A, -1484.2 cm^-1) and TS_R08_taut (fmax=0.0119 eV/A, -1709.2 cm^-1) converged cleanly at HF/3-21G."
+  ],
+  "quantitative_receipts": {
+    "script_path": "src/rung4_hcn_and_tar_races.py",
+    "output_json": "results/rung4_self_copying_loop/sprint1_hcn_and_tar_races.json",
+    "seed_checkpoint_json": "results/rung4_self_copying_loop/checkpoints/hf321g_preopt_seeds.json",
+    "atom_charge_balanced_reactions": 5,
+    "hf321g_seeds_n_imag_1": 5,
+    "hf321g_seed_imag_freqs_cm1": {
+      "TS_R11_strecker_w1": -998.7,
+      "TS_Cannizzaro_OH": -1223.4,
+      "TS_R08_w1": -1484.2,
+      "TS_R08_taut": -1709.2,
+      "TS_R11_strecker_uncat": -1666.6
+    },
+    "dft_ts_verified_n_imag_1": 0,
+    "dft_irc_verified": 0,
+    "dft_hessian_benchmark_s": {
+      "R08_w1_9atom_DF_B3LYP_SVP_PCM_leb11_grid3": 169.06,
+      "R08_w1_DF_B3LYP_TZVP_PCM_SP": 26.75,
+      "H2O_3atom_DF_B3LYP_SVP_PCM": 20.95,
+      "H2O_3atom_DF_B3LYP_SVP_gas": 8.72
+    },
+    "ts_r11_strecker_w1_partial_dft_trace": {
+      "scf_steps_run": 30,
+      "E_scf1_ha": -284.039539,
+      "E_scf25_ha": -284.120441,
+      "E_scf30_ha": -284.120538
+    },
+    "rung3_anchor_TS8_CH2O_3H2O_w2": {
+      "dG_dag_tzvp_kcal_mol": 16.9461,
+      "t_half_298K_eckart_ms": 145.65
+    }
+  },
+  "declared_assumptions": [
+    "Strictly 1 single-threaded PySCF process (OMP/MKL/OPENBLAS=1, lib.num_threads(1))",
+    "symmetry=False, T=298.15 K (and 353.15 K sweep), P=1 atm, eps=78.4 IEF-PCM",
+    "HF/3-21G gas geometries are pre-optimization seeds ONLY — never reported as DFT barriers, free energies, or kinetic rates",
+    "Any future pH 7-10 Cannizzaro speciation using literature pKa(CH2(OH)2)~13.3 will stay explicitly tagged EXPLORATORY_LITERATURE_PKA_NOT_PYSCF alongside pure PySCF bimolecular k_Cann"
+  ],
+  "risks_or_tar_warnings": [
+    "PySCF 2.15.1 PCM+DF analytical Hessian takes ~169 s for 9 atoms at grid_level=3 (~9-12 min per TS+RC+PC triplet on 1 thread under concurrent load); Krylov CPHF fallback noted by [SME-2] should be optimized before Sprint #2 batch.",
+    "Anionic TS_Cannizzaro_OH species (CH2(OH)O-, HCOO-) require diffuse basis functions (def2-TZVPD single-points, matching [SME-1] OH- finding) in Sprint #2 to avoid over-binding artifacts.",
+    "TS_R11_strecker_w1 and TS_R11_strecker_uncat seeds show strong charge separation (CN- / CH2OH+-like) — Sprint #2 IRC must verify whether concerted HOCH2CN forms directly or via a shallow ion-pair intermediate.",
+    "TS_Cannizzaro_OH IRC may cascade downhill through [HCOOH·CH3O-] straight into [HCOO-·CH3OH] via barrierless proton transfer.",
+    "TS_R11_strecker_w1 DFT step checkpointing was missing inside hr.find_transition_state (now mitigated by hf321g_preopt_seeds.json); add per-step JSON coordinate dumps to Sprint #2 wrapper."
+  ],
+  "next_sprint_handoff": "In Sprint #2: (1) Fix/bypass PySCF 2.15.1 Krylov CPHF fallback (or run TSs in parallel 1-thread workers with <450s chunked commands + per-step PRFO checkpointing); (2) Resume DF-B3LYP/def2-SVP IEF-PCM P-RFO + exact analytical Hessian + bidirectional IRC directly from checkpoints/hf321g_preopt_seeds.json for TS_R11_strecker_w1, TS_Cannizzaro_OH (with def2-TZVPD SP upgrade for anions!), TS_R08_w1, TS_R08_taut, plus bonus TS_R11_strecker_uncat and neutral pH-independent TS_Cannizzaro_neutral (CH2O + CH2(OH)2 -> HCOOH + CH3OH, 11 atoms); (3) Race verified Strecker & Cannizzaro rates head-to-head against Rung 3 TS8_CH2O_3H2O_w2 (16.9461 kcal/mol, 145.65 ms)."
+}

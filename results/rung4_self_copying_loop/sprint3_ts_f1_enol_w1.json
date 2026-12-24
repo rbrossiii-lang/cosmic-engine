@@ -1,0 +1,408 @@
+{
+  "schema_version": "3.0",
+  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 3,
+  "worker": "quantum_ts_worker_c",
+  "expert_id": "water_kinetics_physicist",
+  "id": "TS_F1_enol_w1",
+  "title": "Neutral +1 H2O water-bridged glycolaldehyde enolization (6-membered relay)",
+  "equation": "HOCH2-CHO + H2O -> Z-HOCH=CHOH + H2O",
+  "status": "PRFO_NEAR_SADDLE_EXACT_HESS_TIMED_OUT",
+  "ts_verified": false,
+  "irc_verified": false,
+  "irc_connected": false,
+  "n_atoms": 11,
+  "charge": 0,
+  "spin": 0,
+  "electrons": 42,
+  "level_of_theory": {
+    "seed_hess": "HF/3-21G IEF-PCM(eps=78.4, lebedev_order=17)",
+    "opt_hess_irc": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=2)",
+    "sp_upgrade": "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=3) [PENDING]",
+    "auxbasis": "def2-universal-jkfit",
+    "symmetry": false,
+    "threads": 1
+  },
+  "hf321g_pcm_seed": {
+    "id": "TS_F1_enol_w1",
+    "level": "HF/3-21G (IEF-PCM, eps=78.4, lebedev_order=17)",
+    "source_label": "hf321g_iefpcm_at_gas_saddle",
+    "gas_seed_nu_cm1": -1479.11,
+    "polished": false,
+    "n_polish_steps": 0,
+    "symbols": [
+      "C",
+      "O",
+      "H",
+      "C",
+      "O",
+      "H",
+      "H",
+      "H",
+      "O",
+      "H",
+      "H"
+    ],
+    "charge": 0,
+    "spin": 0,
+    "coords_ang": [
+      [
+        -1.171834,
+        -0.325523,
+        -0.199532
+      ],
+      [
+        -1.156941,
+        0.937786,
+        -0.225047
+      ],
+      [
+        -2.109234,
+        -0.841243,
+        -0.031327
+      ],
+      [
+        -0.012719,
+        -1.115249,
+        -0.155406
+      ],
+      [
+        1.165226,
+        -0.560075,
+        -0.808051
+      ],
+      [
+        0.484703,
+        -0.272509,
+        1.057443
+      ],
+      [
+        -0.091523,
+        -2.183051,
+        -0.190014
+      ],
+      [
+        1.069943,
+        -0.602073,
+        -1.769493
+      ],
+      [
+        0.810455,
+        0.814813,
+        1.26359
+      ],
+      [
+        0.077534,
+        1.23361,
+        0.660895
+      ],
+      [
+        1.678826,
+        0.894067,
+        0.840604
+      ]
+    ],
+    "energy_ha": -302.0277165244822,
+    "n_imag": 1,
+    "imag_freq_cm1": -1563.11,
+    "mode_overlap_vs_gas": 0.9953,
+    "key_distances_A": {
+      "C2-H2a": 1.5584,
+      "H2a-Ow": 1.1536,
+      "Ow-Hw1": 1.0372,
+      "Hw1-O1": 1.548
+    },
+    "max_force_eV_A": 0.6932,
+    "rms_force_eV_A": 0.3329,
+    "dipole_com_debye": 2.1976,
+    "hess_at_gas_wall_s": 45.86,
+    "wall_s": 45.86
+  },
+  "prfo_summary": {
+    "n_steps_completed": 16,
+    "step_indices": [
+      0,
+      15
+    ],
+    "avg_grad_step_wall_s": 17.26,
+    "max_step_A": 0.06,
+    "step0_energy_ha": -305.185982557,
+    "step0_max_force_eV_A": 1.924,
+    "best_force_step": {
+      "step": 12,
+      "energy_ha": -305.192662779,
+      "dE_from_step0_kcal_mol": -4.1919,
+      "max_force_eV_A": 0.069843,
+      "rms_force_eV_A": 0.032854,
+      "n_neg_hess_bofill": 1,
+      "mode_overlap": 1.0,
+      "key_distances_A": {
+        "C2-H2a": 1.5659,
+        "H2a-Ow": 1.1672,
+        "Ow-Hw1": 1.0395,
+        "Hw1-O1": 1.5736
+      },
+      "coords_ang": [
+        [
+          -1.133281,
+          -0.313738,
+          -0.134494
+        ],
+        [
+          -1.151791,
+          0.949947,
+          -0.266738
+        ],
+        [
+          -2.05222,
+          -0.842275,
+          0.208654
+        ],
+        [
+          0.025139,
+          -1.099821,
+          -0.200258
+        ],
+        [
+          1.163482,
+          -0.638041,
+          -0.887421
+        ],
+        [
+          0.416683,
+          -0.227348,
+          1.03975
+        ],
+        [
+          -0.062565,
+          -2.189343,
+          -0.10077
+        ],
+        [
+          0.90528,
+          -0.399853,
+          -1.792589
+        ],
+        [
+          0.761448,
+          0.84453,
+          1.347318
+        ],
+        [
+          0.087486,
+          1.236377,
+          0.659747
+        ],
+        [
+          1.629523,
+          0.899964,
+          0.905471
+        ]
+      ]
+    },
+    "lowest_e_neg1_step": {
+      "step": 14,
+      "energy_ha": -305.192706176,
+      "max_force_eV_A": 0.080852,
+      "rms_force_eV_A": 0.032157,
+      "n_neg_hess_bofill": 1,
+      "mode_overlap": 1.0,
+      "key_distances_A": {
+        "C2-H2a": 1.5633,
+        "H2a-Ow": 1.1683,
+        "Ow-Hw1": 1.0383,
+        "Hw1-O1": 1.5773
+      },
+      "coords_ang": [
+        [
+          -1.137946,
+          -0.314643,
+          -0.139288
+        ],
+        [
+          -1.157318,
+          0.949523,
+          -0.264269
+        ],
+        [
+          -2.059621,
+          -0.846739,
+          0.189135
+        ],
+        [
+          0.022077,
+          -1.099447,
+          -0.199299
+        ],
+        [
+          1.167278,
+          -0.633997,
+          -0.874347
+        ],
+        [
+          0.410147,
+          -0.230581,
+          1.041058
+        ],
+        [
+          -0.064984,
+          -2.189443,
+          -0.108882
+        ],
+        [
+          0.911285,
+          -0.358701,
+          -1.769749
+        ],
+        [
+          0.769834,
+          0.84081,
+          1.337181
+        ],
+        [
+          0.088739,
+          1.23497,
+          0.659766
+        ],
+        [
+          1.625001,
+          0.87594,
+          0.868782
+        ]
+      ]
+    },
+    "latest_saved_step": {
+      "step": 15,
+      "energy_ha": -305.192710587,
+      "dE_from_step0_kcal_mol": -4.2219,
+      "max_force_eV_A": 0.3429,
+      "rms_force_eV_A": 0.1461,
+      "n_neg_hess_bofill": 2,
+      "mode_overlap": 0.9997,
+      "key_distances_A": {
+        "C2-H2a": 1.5664,
+        "H2a-Ow": 1.1659,
+        "Ow-Hw1": 1.0369,
+        "Hw1-O1": 1.5856
+      },
+      "coords_ang": [
+        [
+          -1.1339,
+          -0.313546,
+          -0.131279
+        ],
+        [
+          -1.153792,
+          0.949174,
+          -0.272566
+        ],
+        [
+          -2.047764,
+          -0.839331,
+          0.229686
+        ],
+        [
+          0.023946,
+          -1.099238,
+          -0.201518
+        ],
+        [
+          1.164545,
+          -0.638374,
+          -0.885319
+        ],
+        [
+          0.413739,
+          -0.22749,
+          1.040179
+        ],
+        [
+          -0.056075,
+          -2.18885,
+          -0.09305
+        ],
+        [
+          0.89095,
+          -0.345608,
+          -1.776266
+        ],
+        [
+          0.763476,
+          0.841698,
+          1.346365
+        ],
+        [
+          0.095034,
+          1.238982,
+          0.660467
+        ],
+        [
+          1.632582,
+          0.893086,
+          0.910214
+        ]
+      ]
+    },
+    "full_steps_checkpoint": "results/rung4_self_copying_loop/checkpoints/s3_prfo_TS_F1_enol_w1_steps.json",
+    "full_state_pickle": "results/rung4_self_copying_loop/checkpoints/_pkl_s3/s3_prfo_TS_F1_enol_w1_state.pkl"
+  },
+  "key_distances_A": {
+    "hf321g_gas_and_pcm_start": {
+      "C2-H2a": 1.5584,
+      "H2a-Ow": 1.1536,
+      "Ow-Hw1": 1.0372,
+      "Hw1-O1": 1.548
+    },
+    "dft_prfo_step12_bestF": {
+      "C2-H2a": 1.5659,
+      "H2a-Ow": 1.1672,
+      "Ow-Hw1": 1.0395,
+      "Hw1-O1": 1.5736
+    },
+    "dft_prfo_step14_lowE_neg1": {
+      "C2-H2a": 1.5633,
+      "H2a-Ow": 1.1683,
+      "Ow-Hw1": 1.0383,
+      "Hw1-O1": 1.5773
+    },
+    "dft_prfo_step15_latest": {
+      "C2-H2a": 1.5664,
+      "H2a-Ow": 1.1659,
+      "Ow-Hw1": 1.0369,
+      "Hw1-O1": 1.5856
+    }
+  },
+  "ts": null,
+  "reactant_complex": null,
+  "product_complex": null,
+  "irc": {
+    "irc_connected": false,
+    "irc_verified": false,
+    "reason": "10.0-min shell command limit (exit -1 at 15:11:30Z) killed the single-threaded exact DF-B3LYP/def2-SVP IEF-PCM(g2,l17) analytical Hessian after 262s elapsed (started at 15:07:08Z after 45.9s HF-PCM Hessian + 282s for 16 P-RFO steps). No OOM (14.6 GB RAM available). IRC, TZVP SP upgrades, and kinetics deferred cleanly."
+  },
+  "kinetics": null,
+  "native_pyscf_thermo_crosscheck_298K": null,
+  "cutoff_diagnostics": {
+    "script_start_utc": "2026-12-24T15:01:40Z",
+    "hf_pcm_hess_done_utc": "2026-12-24T15:02:26Z",
+    "hf_pcm_hess_wall_s": 45.86,
+    "dft_prfo_done_utc": "2026-12-24T15:07:08Z",
+    "dft_prfo_wall_s": 282.0,
+    "exact_hess_started_utc": "2026-12-24T15:07:08Z",
+    "process_killed_utc": "2026-12-24T15:11:30Z",
+    "exact_hess_elapsed_when_killed_s": 262.0,
+    "exit_code": -1,
+    "mem_available_mb_after": 14653,
+    "concurrent_vm_load_note": "Sibling single-threaded PySCF processes (rung4_s3_ts_r08w1.py, rung4_replication_kinetics.py) were active concurrently on the VM.",
+    "total_wall_s": 590.0
+  },
+  "declared_assumptions": [
+    "BUG-R4-01: pKw=12.60 at 353.15 K; eps=78.4 reuse vs actual ~60.9 disclosed (not yet evaluated since IRC/kinetics deferred).",
+    "BUG-R4-03/07: Positive-real freq_au filtering and 2D->4D Hessian transpose implemented via s2.pyscf_native_thermo_check (not yet executed since exact DFT Hessian timed out).",
+    "BUG-R4-04: Explicit auxbasis=def2-universal-jkfit, symmetry=False, COM-centered origin-invariant dipoles verified on HF-PCM seed (2.1976 D).",
+    "BUG-R4-05: Strict exact spin conservation check (11 atoms, C2H6O3, q=0, spin=0, 42 e-).",
+    "BUG-R4-06: Standardized Eckart->Wigner switch (|nu*|>1800 cm^-1 or kappa_e>1000) wired in script.",
+    "Honest unverified flags: ts_verified=False and irc_verified=False because exact DF-B3LYP/def2-SVP analytical Hessian did not complete within 10-min command timeout."
+  ]
+}

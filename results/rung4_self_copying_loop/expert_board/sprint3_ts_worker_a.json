@@ -1,0 +1,49 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "expert_id": "prebiotic_tar_chemist",
+  "worker": "Quantum TS Worker A",
+  "verdict": "TS_R11_UNCAT_VERIFIED_TIGHT_CCSDT_DONE_IRC_HANDOFF",
+  "key_findings": [
+    "TS_R11_strecker_uncat (CH2O + HCN -> HOCH2CN, 7 atoms, q=0) FULLY CONVERGED & VERIFIED at DF-B3LYP/def2-SVP(IEF-PCM eps=78.4, grid=2, leb=17, aux=def2-universal-jkfit): E=-207.713661 Ha, max_f=0.0038 eV/A (<=0.008 tight!), rms_f=0.0024 eV/A, N_imag=1, nu*=-454.73 cm^-1, dip_COM=12.274 D, native PySCF thermo diff=+0.00586 kcal/mol (n_imag_filtered=1).",
+    "Mechanistic discovery: in water (IEF-PCM), the uncatalyzed TS is a zwitterionic ion-pair (CH2OH+...CN-, O1-H6=0.9921 A, C0-C4=2.7996 A, C4-H6=2.5184 A, dip_COM=12.274 D) rather than the gas-phase HF/3-21G 4-membered concerted ring (-1666.6 cm^-1).",
+    "Gas-phase CCSD(T)/cc-pVDZ TS barrier cross-check completed (frozen 1s cores, symmetry=False): T1(TS)=0.02457 (single-ref ok=False), dE_gas(CCSD(T)/DZ)=67.59 vs dE_gas(B3LYP/TZVP)=60.07 kcal/mol (diff=-7.52), PCM solvation shift=-19.40 kcal/mol -> dE_PCM(B3LYP/TZVP)=40.67, composite CCSD(T)+PCM=48.19 kcal/mol.",
+    "IRC plus branch descended smoothly -46.04 kcal/mol (-207.713661 -> -207.787027 Ha, toward HOCH2CN) over 45 SCF evals before clean stop at 10.5-min budget. irc_verified honestly kept False; TS_R08_taut deferred for budget."
+  ],
+  "quantitative_receipts": {
+    "ts_verified_n_imag_1": true,
+    "ts_converged_tight_0p008": true,
+    "irc_verified": false,
+    "E_svp_pcm_ha": -207.713660555,
+    "E_tzvp_pcm_ha": -207.969071476,
+    "nu_imag_cm1": -454.73,
+    "max_force_eV_A": 0.00375,
+    "rms_force_eV_A": 0.00236,
+    "dipole_com_debye": 12.2743,
+    "key_distances_A": {
+      "C0_C4_A": 2.7996,
+      "C0_O1_A": 1.2526,
+      "O1_H6_A": 0.9921,
+      "C4_H6_A": 2.5184,
+      "C4_N5_A": 1.1737
+    },
+    "native_thermo_diff_kcal_mol": 0.00586,
+    "T1_TS_cc_pVDZ": 0.024566,
+    "T1_single_ref_ok": false,
+    "dE_gas_CCSDT_DZ_sep_kcal_mol": 67.5896,
+    "dE_gas_B3LYP_TZVP_sep_kcal_mol": 60.0655,
+    "dE_PCM_B3LYP_TZVP_sep_kcal_mol": 40.6675,
+    "PCM_solvation_shift_kcal_mol": -19.398,
+    "composite_CCSDT_plus_PCM_kcal_mol": 48.1916
+  },
+  "declared_assumptions": [
+    "Strictly 1 single-threaded PySCF process, symmetry=False, zero hardcoded paths, zero fitted rates.",
+    "CH2O and HCN gas-phase CCSD(T)/cc-pVDZ energies reused from sprint2_ccsdt_and_metal.json (SME-1 DF-B3LYP/def2-SVP PCM geometries); partner PCM TZVP SPs evaluated on sprint2_formose_valleys.json geometries.",
+    "No ZPE/RRHO/1M compression added yet to electronic TS barrier vs separated CH2O+HCN because IRC RC/PC and HOCH2CN optimization are pending Sprint #4."
+  ],
+  "risks_or_tar_warnings": [
+    "Large TS dipole (12.274 D) warns of strong solvent-model sensitivity and possible diffuse-basis stabilization \u2014 check def2-SVPD/TZVPD and explicit H2O (TS_R11_strecker_w1) in Sprint #4.",
+    "Do NOT cite IRC, closure error, t1/2, or H/D KIE for TS_R11_strecker_uncat until Sprint #4 completes bidirectional IRC + HOCH2CN monomer."
+  ],
+  "next_sprint_handoff": "Load checkpoints/s3_TS_R11_strecker_uncat_ts_only.pkl (already ts_verified=True, max_f=0.0038 eV/A!) directly into bidirectional IRC (skip P-RFO completely \u2014 saves 2 min!), run both branches + HOCH2CN monomer + TZVP SP + kinetics/KIE/closure (~5-6 min total). Run TS_R08_taut in its own parallel worker from hf321g_preopt_seeds.json."
+}

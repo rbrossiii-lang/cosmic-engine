@@ -1,0 +1,57 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "expert_id": "quantum_chemist",
+  "verdict": "PARTIAL_PASS",
+  "key_findings": [
+    "Patched BUG-R4-01 (pKw=12.60 at 353.15 K + eps=78.4 vs ~60.9 disclosure), BUG-R4-04 (auxbasis=def2-universal-jkfit, grid=2/leb=17 opt/Hess, grid=3/leb=17 SP, COM dipoles), BUG-R4-05 (Clebsch-Gordan spin check), and BUG-R4-06 (basis-shift labels).",
+    "Completed 9 species (9/9 verified N_imag=0) with mandatory def2-SVPD/TZVPD anion basis gate and balanced def2-TZVPD SPs on neutral partners.",
+    "Evaluated 5 balanced reactions with 0 atom/charge/spin balance errors.",
+    "R_cannizzaro_alkaline [def2-TZVPD]: dG_1M(298K)=-45.93, dG_box(pH10,298K)=-40.47, dG_box(pH10,353K,pKw12.6)=-40.43 kcal/mol.",
+    "R_formic_deprot [def2-TZVPD]: dG_1M(298K)=-29.88, dG_box(pH10,298K)=-22.04, dG_box(pH10,353K,pKw12.6)=-22.95 kcal/mol.",
+    "Pending species deferred due to wall-clock budget: glycolaldehyde_enolate_SVPD, HCONH2, CH2(OH)2, HOCH2CN, glycolaldehyde, ethenediol_Z, methylglyoxal, glyceraldehyde, dihydroxyacetone, erythrulose, erythrose, erythrose_C3_alkoxide_SVPD."
+  ],
+  "quantitative_receipts": {
+    "species_completed": 9,
+    "valleys_verified_n_imag_0": 9,
+    "non_zero_imag_species": [],
+    "reactions_evaluated": 5,
+    "balance_errors": 0,
+    "pending_species": [
+      "glycolaldehyde_enolate_SVPD",
+      "HCONH2",
+      "CH2(OH)2",
+      "HOCH2CN",
+      "glycolaldehyde",
+      "ethenediol_Z",
+      "methylglyoxal",
+      "glyceraldehyde",
+      "dihydroxyacetone",
+      "erythrulose",
+      "erythrose",
+      "erythrose_C3_alkoxide_SVPD"
+    ],
+    "pKw_353K_used": 12.6,
+    "oh_M_pH10_353K": 0.00251189,
+    "key_dG_1M_298K_kcal_mol": {
+      "R_cannizzaro_neutral": -16.8669,
+      "R_cannizzaro_alkaline": -45.9296,
+      "R_cannizzaro_from_monoanion": -42.6736,
+      "R_formic_deprot": -29.8769,
+      "R_hcn_hydrolysis_step1": 1.9365
+    },
+    "artifact_json": "results/rung4_self_copying_loop/sprint2_formose_valleys.json"
+  },
+  "declared_assumptions": [
+    "Strictly single-threaded PySCF (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
+    "Anions: DF-B3LYP/def2-SVPD opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVPD SP (g=3, leb=17)",
+    "Neutrals: DF-B3LYP/def2-SVP opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVP SP (+ def2-TZVPD SP on anion partners)",
+    "IEF-PCM eps=78.4 reused at 353.15 K vs actual ~60.9; pKw(353.15 K)=12.6",
+    "COM-centered coordinates for all dipoles; strict Clebsch-Gordan spin conservation"
+  ],
+  "risks_or_tar_warnings": [
+    "Bare-anion continuum IEF-PCM still omits explicit first-shell OH-(H2O)3 H-bonds; use explicit microsolvation for kinetic pKa/barriers.",
+    "Strongly downhill Cannizzaro, Strecker, HCN hydrolysis, and dehydration sinks compete against net 2 CH2O -> glycolaldehyde."
+  ],
+  "next_sprint_handoff": "Feed Sprint 2 verified valleys + Sprint 2 CCSD(T) benchmarks into Sprint 3 ODE and TS/IRC microsolvated barrier completions."
+}

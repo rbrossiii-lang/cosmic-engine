@@ -1,0 +1,57 @@
+{
+  "label": "mono_OH_minus",
+  "symbols": [
+    "O",
+    "H"
+  ],
+  "charge": -1,
+  "spin": 0,
+  "coords_ang": [
+    [
+      -0.003657,
+      0.0,
+      -0.0
+    ],
+    [
+      0.973657,
+      -0.0,
+      0.0
+    ]
+  ],
+  "energy_ha_svp": -75.804750315,
+  "xc": "B3LYP",
+  "basis": "def2-SVP",
+  "solvent_model": "IEF-PCM",
+  "eps": 78.4,
+  "grid_level": 3,
+  "lebedev_order": 11,
+  "converged": true,
+  "n_steps": 2,
+  "max_force_eV_A": 0.002568,
+  "rms_force_eV_A": 0.002568,
+  "dipole_debye": 1.0158,
+  "n_imag": 0,
+  "n_modes": 1,
+  "imag_freq_cm1": 3563.36,
+  "min_real_freq_cm1": 3563.36,
+  "freqs_cm1": [
+    3563.36
+  ],
+  "is_linear": true,
+  "wall_s": 2.43,
+  "energy_ha_tzvp_sp": -75.953601354,
+  "dipole_debye_tzvp_sp": 1.5019,
+  "sigma": 1,
+  "formula": "HO-",
+  "native_pyscf_thermo_298K": {
+    "n_freq_total": 1,
+    "n_freq_real_positive": 1,
+    "n_freq_imag": 0,
+    "rot_sym_pyscf": 1,
+    "ZPE_kcal_mol": 5.0936,
+    "G_corr_1atm_kcal_mol": -5.1205,
+    "G_1atm_ha": -75.81291040851495,
+    "G_1M_ha": -75.80989160398084,
+    "used_har_freq_au_directly": true
+  }
+}
