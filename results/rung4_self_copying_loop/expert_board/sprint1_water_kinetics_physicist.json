@@ -1,0 +1,55 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PARTIAL",
+  "key_findings": [
+    "Verified 4/4 required N_imag=0 monomers at DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=11, gl=3) with exact 3N-6/3N-5 mode counts and native PySCF har['freq_au'] + thermo.thermo() cross-checks (max diff = 0.0070 kcal/mol; zero BUG-01/02/03 regressions): glycolaldehyde, OH-, Z-enolate, H2O.",
+    "Exposed a critical bare-OH- basis-set artifact across a 5-basis ladder for GA + OH- -> En- + H2O: dE_rxn shifts from -30.41 (def2-SVP) -> -12.52 (def2-TZVP) -> -6.97 (def2-SVPD) -> -7.07 (aug-cc-pVDZ) -> -6.86 kcal/mol (def2-TZVPD). OH- alone stabilized by -50.0 kcal/mol (SVPD-SVP) and -10.3 kcal/mol (TZVPD-TZVP). def2-SVPD matches def2-TZVPD to 0.11 kcal/mol at 2.2x lower cost! Implied raw pKa(GA) shifts from -7.05 (def2-SVP, unphysical superacid!) -> 6.07 (def2-TZVP) -> 10.13 (def2-SVPD) -> 10.06 (aug-cc-pVDZ) -> 10.22 (def2-TZVPD).",
+    "Honest TS_F1_enol_OH falsification at bare-OH- continuum SVP/TZVP: P-RFO dropped from -304.6994 to -304.7383 Ha (below En- + H2O = -304.7331 Ha), and a 6-point 1D C2-H...O scan (C2...Ob=2.65 A, r_CH=1.10->1.68 A) is monotonically downhill (-23.97 SVP, -17.42 TZVP, ZERO barrier). No TS fabricated; tunnel kappa requires a verified microsolvated saddle in Sprint #2.",
+    "Diffusion-limited clock-time floor (fastest physically possible at k_diff=7.0e9 M^-1 s^-1, strictly inside pH 7-10): at 298.15 K, t1/2_min = 990.21 us (pH 7.0), 99.02 us (pH 8.0), 9.90 us (pH 9.0), 990.21 ns (pH 10.0); at 353.15 K (pKw=12.60), 33.28 us (pH 7.0) to 33.28 ns (pH 10.0). Real t1/2 with explicit OH-(H2O)3 will be slower by exp(+dG\u2021_act/RT)."
+  ],
+  "quantitative_receipts": {
+    "monomers_verified_n_imag_0": 4,
+    "ts_verified_n_imag_1": 0,
+    "irc_verified": 0,
+    "max_native_vs_hr_G1M_diff_kcal_mol": 0.007,
+    "dE_rxn_GA_OH_by_basis_kcal_mol": {
+      "def2-SVP": -30.4122,
+      "def2-TZVP": -12.5203,
+      "def2-SVPD": -6.9722,
+      "aug-cc-pVDZ": -7.0748,
+      "def2-TZVPD": -6.8596
+    },
+    "dG_rxn_1M_298K_TZVPD_raw_kcal_mol": -7.5417,
+    "OH_minus_shift_SVPD_minus_SVP_kcal_mol": -49.9608,
+    "OH_minus_shift_TZVPD_minus_TZVP_kcal_mol": -10.2575,
+    "TS_F1_enol_OH_1D_scan_drop_SVP_kcal_mol": -23.97,
+    "TS_F1_enol_OH_1D_scan_drop_TZVP_kcal_mol": -17.42,
+    "diff_floor_t_half_298K_pH7": "990.21 us",
+    "diff_floor_t_half_298K_pH10": "990.21 ns",
+    "10at_IEFPCM_hessian_1thread_s": 285.0,
+    "implied_pKa_GA_bare_PCM_by_basis": {
+      "def2-SVP": -7.05,
+      "def2-TZVP": 6.07,
+      "def2-SVPD": 10.13,
+      "aug-cc-pVDZ": 10.06,
+      "def2-TZVPD": 10.22
+    },
+    "diff_floor_t_half_353K_pH7": "33.28 us",
+    "diff_floor_t_half_353K_pH10": "33.28 ns"
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=11, grid_level=3), auxbasis=def2-universal-jkfit, symmetry=False, 1 CPU thread.",
+    "Standard-state compression RT ln(24.46) = +1.894 kcal/mol at 298.15 K; exact PySCF har['freq_au'] + thermo.thermo() cross-check.",
+    "Allowed pH strictly 4.0-10.0; pure water pKw=14.00 (298.15 K), 12.60 (353.15 K); zero fitted rate constants or textbook pKa values.",
+    "Diffusion ceiling k_diff(298.15 K) = 7.0e9 M^-1 s^-1 used only to report physically rigorous lower-bound t1/2 floors for the barrierless bare-OH- channel."
+  ],
+  "risks_or_tar_warnings": [
+    "CRITICAL [SME-1] + [SME-2] CONFIRMED: def2-SVP and def2-TZVP severely under-stabilize bare OH- (-23.55 and -5.66 kcal/mol vs def2-TZVPD!). Any Rung 4 barrier involving bare OH- or localized alkoxides MUST use diffuse functions (def2-SVPD or def2-TZVPD)!",
+    "Even at def2-TZVPD, bare continuum IEF-PCM gives dE_rxn = -6.86 kcal/mol (raw implied pKa ~ 10.2), missing explicit first-shell H-bond stabilization of OH-(H2O)3. Do NOT plug bare-OH- continuum pKa into the Rung 4 ODE!",
+    "PySCF 2.15.1 PCMHessian Krylov CPHF falls back to per-root solve (r_norm=2.55e-4 > tol=4e-8), making 10-atom 1-thread gl=3 Hessians ~4.7 min; budget Sprint #2 with def2-SVPD (or grid_level=2) and parallel 1-thread workers.",
+    "Zero Rung 4 TSs are IRC-verified yet in Sprint #1; TS_F1_enol_w1, TS_F2_aldol_enolate_CH2O, TS_F6_retro_aldol_alkoxide, and microsolvated TS_F1_enol_OH remain pending."
+  ],
+  "next_sprint_handoff": "1) Upgrade Rung 4 anion opt/Hess/SP protocol from def2-SVP to def2-SVPD (0.11 kcal/mol vs def2-TZVPD!) + def2-TZVPD SPs, and model OH-(H2O)2/3 explicit first-shell water so TS_F1_enol_OH stops collapsing downhill. 2) Run neutral TS_F1_enol_w1 (no OH- artifact!) + anionic C-C coupling TS_F2_aldol_enolate_CH2O + 1->2 cleavage TS_F6_retro_aldol_alkoxide in parallel 1-thread workers (reuse cached monomers in checkpoints/_pkl/). 3) Evaluate CCSD(T)/def2-TZVPD (or aug-cc-pVDZ) checks on >=2 Rung 4 TSs with T1 diagnostic, plus competing Cannizzaro hydride-transfer tar barrier."
+}

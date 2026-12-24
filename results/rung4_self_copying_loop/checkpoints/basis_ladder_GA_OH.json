@@ -1,0 +1,41 @@
+{
+  "energies_ha": {
+    "def2-SVP": {
+      "glycolaldehyde": -228.879902388,
+      "OH_minus": -75.804750315,
+      "glycolaldehyde_enolate": -228.365660424,
+      "H2O": -76.367457128
+    },
+    "def2-TZVP": {
+      "glycolaldehyde": -229.154887536,
+      "OH_minus": -75.953601354,
+      "glycolaldehyde_enolate": -228.655096397,
+      "H2O": -76.473344833
+    },
+    "def2-SVPD": {
+      "glycolaldehyde": -228.90651542833342,
+      "OH_minus": -75.88436785954622,
+      "glycolaldehyde_enolate": -228.41225283178613,
+      "H2O": -76.38974132148931
+    },
+    "aug-cc-pVDZ": {
+      "glycolaldehyde": -229.09263752919952,
+      "OH_minus": -75.94843460771318,
+      "glycolaldehyde_enolate": -228.59856172167417,
+      "H2O": -76.45378488624058
+    },
+    "def2-TZVPD": {
+      "glycolaldehyde": -229.15754717292327,
+      "OH_minus": -75.96994776915439,
+      "glycolaldehyde_enolate": -228.66220773790695,
+      "H2O": -76.47621862141503
+    }
+  },
+  "dE_rxn_kcal_mol": {
+    "def2-SVP": -30.4122,
+    "def2-TZVP": -12.5203,
+    "def2-SVPD": -6.9722,
+    "aug-cc-pVDZ": -7.0748,
+    "def2-TZVPD": -6.8596
+  }
+}

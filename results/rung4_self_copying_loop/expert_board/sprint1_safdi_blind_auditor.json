@@ -1,0 +1,105 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "VETO_FIX_REQUIRED",
+  "scope_note": "Sprint #1 honest reporting, zero-fabrication discipline, hygiene, and 298.15 K arithmetic ALL PASS (zero fake TSs/rates, zero hardcoded paths, zero symmetry=True, zero stale BUG-01 reads, spine_guard 7/7). Verdict is VETO_FIX_REQUIRED solely for 3 Medium code/output bugs (1 affecting published 353.15 K pH-10 dG in sprint1_formose_valleys.json by 2.26 kcal/mol; 2 latent Sprint #2 bugs) plus mandatory diffuse-basis/microsolvation upgrade before Sprint #2 runs.",
+  "key_findings": [
+    "CODE HYGIENE CLEAN across src/rung4_formose_valleys.py, src/rung4_hcn_and_tar_races.py, and src/rung4_formose_barriers.py: 0 hardcoded /home/ paths, 0 symmetry=True, 0 delta_s_sym double-counting, 0 FixAtoms clamps, 0 reads of stale Rung 3 BUG-01 fields, 0 fitted rate constants or biology lookup tables (SME-3 literature pKa~13.3 sweep is explicitly tagged EXPLORATORY_LITERATURE_PKA_NOT_PYSCF and not yet run).",
+    "SPINE_GUARD PASSED: check-drift clean; self-test passed 7/7 planted canaries with 0 false alarms.",
+    "VALLEYS & MODES VERIFIED: 10 unique N_imag==0 valleys across SME-1 (8) + SME-2 (2 unique: glycolaldehyde, glycolaldehyde_enolate), all matching exact 3N-6 / 3N-5 mode counts (SME-1 strict_1cm1==0 on all 8).",
+    "SME-1 ARITHMETIC & SYMMETRY VERIFIED: All 4 reactions pass atom/charge/spin balance, exact energy/thermo/box-shift recalculation (<2e-4 kcal/mol), correct +RT ln(2)=+0.4107 kcal/mol sigma=1->2 sign, and 0.00000 kcal/mol Hess closure (R_cann_alk - R_cann_neut - R_formic_deprot). However, 353.15 K pH-10 uses pKw=14.00 instead of 12.60 (BUG-R4-01).",
+    "SME-1 vs SME-2 OVERLAP CROSS-CHECK: H2O agrees within +0.0106 kcal/mol E_svp (+0.0049 kcal/mol G_1M vs sigma=2); OH_minus differs by +0.1069 kcal/mol E_svp (+1.703e-4 Ha, 7.0 cm^-1, 0.00045 A) due to omitted explicit def2-universal-jkfit in SME-1 plus grid orientation, and dipole differs 1.7447 vs 1.0158 D due to origin-dependence of charged-ion dipoles (BUG-R4-04).",
+    "SME-2 BASIS LADDER, pKa & DIFFUSION FLOOR VERIFIED: All 5 bases in basis_ladder_GA_OH.json match to <2e-4 kcal/mol; implied pKa formula pKw - log10(K_eq/55.5) reproduces -7.05, +6.07, +10.13, +10.06, +10.22 (pKw=13.997 shifts by -0.003 -> +10.21 at TZVPD). Diffusion floors match ln(2)/(7.0e9*(T/298.15)*10**(pH-pKw)) to <2e-3 (298K pH7=990.21 us, pH10=990.21 ns; 353K pH7=33.28 us, pH10=33.28 ns). Bare-OH- collapse honestly disclosed (no fabricated TS/rate); note 1D scan is rigid (r_CH+r_HO=2.65 A) at SVP/TZVP only.",
+    "SME-3 HONEST DEFERRAL VERIFIED: 0 DFT TSs/barriers/half-lives claimed; all 5 HF/3-21G seeds are atom/charge/electron balanced, clash-free (min_d >= 0.9627 A), N_imag=1, and explicitly flagged NOT DFT-verified."
+  ],
+  "bugs_and_discrepancies": [
+    {
+      "id": "BUG-R4-01",
+      "severity": "MEDIUM",
+      "location": "src/rung4_formose_valleys.py:967",
+      "issue": "Hardcodes [OH-] = 1e-4 M at pH 10, 353.15 K (implicitly using pKw=14.00 instead of Marshall & Franck pKw(353.15 K)=12.60 where [OH-]=2.5119e-3 M). Also reuses eps=78.4 PCM energy at 353.15 K (disclosed by SME-2, absent from SME-1 declared_assumptions).",
+      "impact": "Understates exergonicity by 2.2623 kcal/mol on published 353K pH-10 fields: R_cannizzaro_alkaline -44.2648 -> -46.5271 kcal/mol; R_formic_deprot -26.0895 -> -28.3518 kcal/mol.",
+      "fix": "Use pKw=12.60 at 353.15 K (matching SME-2), recompute 353K pH-10 entries, and disclose eps=78.4 reuse (or sweep eps=61.0)."
+    },
+    {
+      "id": "BUG-R4-02",
+      "severity": "MEDIUM",
+      "location": "src/rung4_hcn_and_tar_races.py:387",
+      "issue": "CH2(OH)2 rotational symmetry number set to sigma=1, contradicting src/rung4_formose_valleys.py:527 (sigma_ideal=2 for gauche-gauche C2 conformer).",
+      "impact": "0.4107 kcal/mol latent discrepancy at 298.15 K in Sprint #2 K_hyd and TS_Cannizzaro_neutral multimolecular barriers.",
+      "fix": "Verify C2 geometry from relaxed coordinates and harmonize sigma=2 across SME-1 and SME-3."
+    },
+    {
+      "id": "BUG-R4-03",
+      "severity": "MEDIUM",
+      "location": "src/rung4_hcn_and_tar_races.py:222,832",
+      "issue": "native_pyscf_thermo_crosscheck passes unfiltered har['freq_au'] (including the imaginary TS mode) to pyscf_thermo.thermo() when called on ts_res, unlike src/rung4_formose_barriers.py:486-491 which filters to positive real frequencies.",
+      "impact": "Latent NaN/warning/mismatch risk on every Sprint #2 TS cross-check.",
+      "fix": "Filter har['freq_au'] to real positive modes (abs(imag)<1e-12 and real>0) before calling pyscf_thermo.thermo()."
+    },
+    {
+      "id": "BUG-R4-04",
+      "severity": "LOW_MEDIUM",
+      "location": "src/rung4_formose_valleys.py:600",
+      "issue": "Calls .density_fit() without explicit auxbasis='def2-universal-jkfit' (SME-2/SME-3 specify it). Also SME-1 OH_minus coordinates are off-origin, shifting the charged-ion dipole (1.7447 D vs 1.0158 D in SME-2).",
+      "impact": "OH_minus E_svp differs by +0.1069 kcal/mol (+1.703e-4 Ha) and 7.0 cm^-1 between SME-1 and SME-2 (also includes Lebedev/DFT grid orientation variance). Origin-dependent anion dipoles are non-comparable.",
+      "fix": "Pass auxbasis='def2-universal-jkfit' in rung4_formose_valleys.py and center anions at origin/COM before recording dipole."
+    },
+    {
+      "id": "BUG-R4-05",
+      "severity": "LOW",
+      "location": "src/rung4_formose_valleys.py:944",
+      "issue": "spin_ok = (spin_sum % 2 == 0) checks even electron parity only, not true spin conservation (passes if a singlet and triplet are mixed).",
+      "impact": "None on Sprint #1 closed-shell singlets; latent bug if radicals/Fe2+/O2 enter.",
+      "fix": "Enforce exact reactant-vs-product spin compatibility (all spin==0, or check sum of product/reactant multiplicities)."
+    },
+    {
+      "id": "BUG-R4-06",
+      "severity": "LOW",
+      "location": "src/rung4_formose_barriers.py:641,1233; src/rung4_hcn_and_tar_races.py:88,645",
+      "issue": "Minor cross-SME inconsistencies: (a) rung4_formose_barriers.py:1233 quotes '+16.6 kcal/mol' for OH- SVP->TZVP shift (actual formic deprot shift is +16.59, GA+OH reaction shift is +17.89, and OH- TZVPD-TZVP is -10.26 kcal/mol); (b) Eckart breakdown trigger differs (|nu*|>1800 cm^-1 in SME-3 vs kappa_e>1000 in SME-2); (c) SME-3 caps diffusion only for molecularity==2, not 3; (d) SME-2 linear k_diff(T)=7e9*(T/298.15) ignores water viscosity drop (~2.5x lower at 353 K, making floor conservative); (e) SME-2 prints OH_M_353K rounded to 2.51e-6 while computing t_half from unrounded 2.5119e-6.",
+      "impact": "Cosmetic/conservative; zero sign errors.",
+      "fix": "Standardize Eckart switch, clarify shift labels, and note viscosity conservatism in 353 K diffusion floor."
+    }
+  ],
+  "quantitative_receipts": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "unique_valleys_verified_n_imag_0": 10,
+    "sme1_valleys_verified": 8,
+    "sme2_monomers_verified": 4,
+    "sme1_vs_sme2_H2O_dE_svp_kcal": 0.0106,
+    "sme1_vs_sme2_OH_dE_svp_kcal": 0.1069,
+    "sme1_hess_closure_err_kcal": 0.0,
+    "bug_r4_01_353K_pH10_err_kcal": -2.2623,
+    "sme2_basis_ladder_dE_TZVPD_kcal": -6.8596,
+    "sme2_implied_pKa_GA_TZVPD_pKw14": 10.22,
+    "sme2_implied_pKa_GA_TZVPD_pKw13997": 10.21,
+    "sme2_diff_floor_298K_pH7_s": 0.0009902103,
+    "sme2_diff_floor_298K_pH10_s": 0.0000009902103,
+    "sme2_diff_floor_353K_pH7_s": 0.0000332815,
+    "sme2_diff_floor_353K_pH10_s": 0.0000000332815,
+    "sme3_hf321g_seeds_balanced_n_imag_1": 5,
+    "dft_ts_verified_so_far": 0,
+    "irc_verified_so_far": 0,
+    "ccsdt_crosschecks_so_far": 0,
+    "locked_rubric_progress": {
+      "valleys_n_imag_0": "10/10 unique",
+      "irc_ts_runs": "0/8",
+      "ccsdt_checks": "0/2"
+    }
+  },
+  "declared_assumptions": [
+    "Audit ran strictly read-only on src/*.py, state/locked_rubric.json, and state/protocell_state.json; zero heavy PySCF Hessians executed.",
+    "Independent arithmetic checks used exact CODATA constants from src/rung3_hill_referee.py (HA_TO_KCAL_MOL=627.5094740631, R=1.9872042586e-3 kcal/(mol*K), pKw(298.15K)=14.00 & 13.997, pKw(353.15K)=12.60, [H2O]=55.5 M).",
+    "Verified raw JSONs directly (sprint1_formose_valleys.json, sprint1_hcn_and_tar_races.json, sprint1_formose_barriers.json, checkpoints/basis_ladder_GA_OH.json, checkpoints/hf321g_preopt_seeds.json)."
+  ],
+  "risks_or_tar_warnings": [
+    "MANDATORY BASIS GATE FOR ANIONS: def2-SVP (pKa_GA=-7.05) and def2-TZVP (pKa_GA=+6.07; formic deprot -32.91 kcal/mol vs ~-14 kcal/mol aq) fail catastrophically on bare OH- and localized anions. Sprint #2 MUST run def2-SVPD or def2-TZVPD on all anionic species/TSs (OH-, HCOO-, CH2(OH)O-, enolate, alkoxides).",
+    "EXPLICIT MICROSOLVATION REQUIRED: Even def2-TZVPD bare continuum gives pKa_GA=+10.22 (missing OH-(H2O)3 first-shell H-bonds) and caused barrierless collapse on TS_F1_enol_OH. Do NOT feed bare-OH- continuum pKa into the Rung 4 ODE.",
+    "SME-2 TS_F1_enol_OH 1D scan is rigid and SVP/TZVP only — re-verify saddle existence with explicit OH-(H2O)2/3 at def2-SVPD/TZVPD.",
+    "Rung 4 Exit Gate requires >=8 IRC-verified TSs, >=2 CCSD(T) checks (report T1 diagnostic!), and full ODE competition with tar drains."
+  ],
+  "next_sprint_handoff": "Before launching Sprint #2 PySCF runs: (1) Patch BUG-R4-01 (pKw=12.60 at 353K in rung4_formose_valleys.py:967 + eps=78.4 disclosure), BUG-R4-02 (CH2(OH)2 sigma=2 alignment in rung4_hcn_and_tar_races.py:387), BUG-R4-03 (filter positive freq_au for TS native thermo in rung4_hcn_and_tar_races.py:222), BUG-R4-04 (explicit auxbasis='def2-universal-jkfit' + COM-centered anion dipoles), and BUG-R4-05 (strict spin conservation). (2) Upgrade all anion opt/Hess/SP workflows to def2-SVPD/def2-TZVPD + explicit H2O microsolvation for OH-. (3) Standardize Eckart->Wigner switch across SME-2/SME-3. (4) Execute TS + IRC + >=2 CCSD(T) checks (with T1 diagnostic)."
+}
