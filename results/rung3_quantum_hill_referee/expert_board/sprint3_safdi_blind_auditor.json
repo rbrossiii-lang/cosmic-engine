@@ -1,0 +1,119 @@
+{
+  "sprint": 3,
+  "rung": 3,
+  "cycle_id": "exp20_rung3_quantum_hill_referee_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS_WITH_WARNINGS",
+  "board_verdict": "PASS",
+  "exit_gate_recommendation": "APPROVE_RUNG3_ADVANCE_TO_RUNG4",
+  "scope_note": "Fresh-context blind read-only final Exit-Gate audit of Rung 3 (src/rung3_*.py, experiments/exp20_rung3_quantum_hill_referee.py, raw JSONs, scorecard.json, docs/toys/rung3_quantum_hill_referee.html). Zero edits made to src/*.py, experiments/*.py, or state/protocell_state.json.",
+  "key_findings": [
+    "BUG-01 & BUG-02 CODE FIXED, STALE NESTED FIELDS WARN: src/rung3_relay_scaffolds.py:330-337 reads PySCF har['freq_au'] and uses native thermo.thermo() with zero delta_s_sym_ha_k double-counting. verified_monomer_reaction_thermo and g_tot_tzvp_sp_1atm_298K_ha match Rung 2 within <0.5 kcal/mol for R01 (+7.031 vs +6.810, +0.221), R02@1M (-2.623 vs -3.043, +0.420), R02@55.5M (-5.002 vs -5.423, +0.421), R03 (+9.654 vs +9.853, -0.199), and R04 (+0.055 vs +0.369, -0.314). R18 differs by -0.735 kcal/mol (+2.677 vs +3.412) because distorted H2O/CH2O received sigma=1 from PySCF instead of 2 (-2*RT*ln2). However, nested monomers[*].hessian.rrho_298K.g_corr_1atm_kcal (e.g. H2=-7.2415, H2O=-13.0804, CO2=-17.4865) and TS_R01_CO2_H2.barriers (76.10, -5.89) in sprint1_relay_scaffolds.json still contain stale pre-patch BUG-01 values.",
+    "BUG-03 FIXED & VERIFIED: src/rung3_hill_referee.py:526-540 unifies _axis_is_zero(linear_tol=1e-3). All 4 TS2 runs (SVP gas/aq and full TZVP gas/aq) now report exact mode counts (4,3,4) = (3N-5, 3N-6, 3N-5) with is_linear=(True,False,True). Recomputed KIE_Eckart spans 7.2179-7.8530 (TZVP_FULL gas 7.2179, aq 7.3538, t1/2_aq=181.62 yr; SVP gas 7.7367 / TZVP_SP 7.7165, aq 7.8530 / TZVP_SP 7.8424).",
+    "WARN-01 CLOSED: (H2O)2 gas tightened to max_force_eV_A=0.001087 eV/A (<<0.02), rms_force_eV_A=0.000812 eV/A, n_imag=0, min_freq_cm1=118.918 cm^-1 (minor stale diagnostic key pyscf_freqs_cm1[0]=180.989 left un-refreshed).",
+    "ALL SCORECARD QUANTUM & KINETIC METRICS REPRODUCED INDEPENDENTLY: 17 IRC-verified N_imag=1 TS runs across 8 unique reactions (18 total N_imag=1 including honestly flagged partial-IRC TS6_aq), all nu*<=-50 cm^-1 (-381.47 to -2215.26 cm^-1), all IRC closure errs<=8.88e-15 kcal/mol, max Eyring clock error 0.000038 dex (<<0.05), max Wigner relative error 2.3e-5, CH2O+2H2O speedup 2.374e13x (1.10e5 yr -> 145.65 ms), CO2+1H2O speedup 1.730e14x (1.43e12 yr -> 3.03 d), TS6_aq dE_sep drop 39.721 kcal/mol (47.1114 -> 7.3904), TS9 Wigner primary (kappa_W=5.3099, t1/2=1.009e32 yr) vs Eckart disclosed (kappa_E=4.830e8, t1/2=1.109e24 yr), CCSD(T) Helgaker CBS residual 7.27e-7 kcal/mol, MAE B3LYP=0.648 / PBE0=2.706 / MP2_TZ=0.709 kcal/mol, TS2 T1=0.02654 disclosed.",
+    "CLUSTERS, IONS, HTML TOY, HYGIENE & GATEKEEPER PASS: HCOOH blind RMSD=0.44165 A (n_imag=0, 0.00062 A vs Rung 2), 5/5 gas clusters n_imag=0, 4/5 aq clusters n_imag=0 (CO2*(H2O)2 C-PCM -32.198 cm^-1 excluded from valleys[] and honestly disclosed), 5/5 pH 7 ions n_imag=0. Toy HTML is 126,597 bytes (123.6 KB >80 KB) with 0 external https:// <script>/<link> CDN links (only URL is SVG xmlns http://www.w3.org/2000/svg). Zero hardcoded /home/ paths, zero symmetry=True, zero delta_s_sym, zero lookup tables, zero FixAtoms clamps across all 4 src/rung3_*.py and exp20. spine_guard check-drift & self-test (7/7) both PASS."
+  ],
+  "warnings": [
+    {
+      "id": "AUDIT-WARN-01",
+      "severity": "MEDIUM",
+      "location": "results/rung3_quantum_hill_referee/sprint1_relay_scaffolds.json",
+      "summary": "Nested monomers[*].hessian.rrho_298K.g_corr_1atm_kcal (H2=-7.2415, H2O=-13.0804, CO=-12.8143, CO2=-17.4865, HCN=-16.3652, CH2O=-18.7949, HCOOH=-24.8885) and transition_states.TS_R01_CO2_H2.barriers (dG_dag_sep_1M=76.10, dG_rxn_sep_1M=-5.89) still store pre-patch BUG-01 values despite g_tot_tzvp_sp_1atm_298K_ha and verified_monomer_reaction_thermo being patched. Rung 4 must not read those stale nested keys."
+    },
+    {
+      "id": "AUDIT-WARN-02",
+      "severity": "LOW",
+      "location": "experiments/exp20_rung3_quantum_hill_referee.py:75-76,283,371",
+      "summary": "scorecard.json serializes KIE_H_to_D_eckart/wigner as null for 18/18 entries because exp20 looks up lowercase 'KIE_eckart'/'KIE_wigner' while raw JSONs store 'KIE_Eckart'/'KIE_Wigner'. Also 10/18 entries (TS1-TS4) have empty equation/reactants/products strings, and lines 283 & 371 hardcode True for zero_fitted_rate_constants and h2o_dimer_gas_tightened (both independently confirmed true by this audit)."
+    },
+    {
+      "id": "AUDIT-WARN-03",
+      "severity": "LOW",
+      "location": "results/rung3_quantum_hill_referee/sprint1_relay_scaffolds.json & sprint2_water_bridges_and_ccsdt.json",
+      "summary": "R18 (HCOOH+H2->CH2O+H2O) differs from Rung 2 by -0.735 kcal/mol (+2.677 vs +3.412) due to PySCF detecting sigma=1 on slightly distorted H2O/CH2O (2*RT*ln2=0.821 kcal/mol). TS6_aq omits an automated atom_charge_balance dict (17/18 automated; manually verified C1 H6 O5 neutral closed-shell). (H2O)2 gas leaves stale diagnostic pyscf_freqs_cm1[0]=180.989 alongside updated min_freq_cm1=118.918 and max_force_eV_A=0.001087."
+    }
+  ],
+  "quantitative_receipts": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "bug01_bug02_code_fixed": true,
+    "bug01_bug02_stale_nested_fields_detected": true,
+    "relay_scaffolds_vs_rung2_1M_and_55p5M_kcal_mol": {
+      "R01_CO2_H2_HCOOH": {"patched": 7.031, "rung2": 6.81, "diff": 0.221},
+      "R02_CO_H2O_HCOOH_1M": {"patched": -2.623, "rung2": -3.043, "diff": 0.42},
+      "R02_CO_H2O_HCOOH_55p5M": {"patched": -5.002, "rung2": -5.423, "diff": 0.421},
+      "R03_WGS_1M": {"patched": 9.654, "rung2": 9.853, "diff": -0.199},
+      "R04_CO_H2_CH2O": {"patched": 0.055, "rung2": 0.369, "diff": -0.314},
+      "R18_HCOOH_H2_CH2O": {"patched": 2.677, "rung2": 3.412, "diff": -0.735}
+    },
+    "bug03_ts2_modes_and_kie": {
+      "all_4_ts2_modes": [4, 3, 4],
+      "all_4_ts2_is_linear": [true, false, true],
+      "SVP_gas_KIE_Eckart": 7.7367,
+      "TZVP_SP_gas_KIE_Eckart": 7.7165,
+      "SVP_aq_KIE_Eckart": 7.853,
+      "TZVP_SP_aq_KIE_Eckart": 7.8424,
+      "TZVP_FULL_gas_KIE_Eckart": 7.2179,
+      "TZVP_FULL_aq_KIE_Eckart": 7.3538,
+      "TZVP_FULL_aq_t12_yr": 181.62
+    },
+    "h2o_dimer_gas_max_force_eV_A": 0.001087,
+    "h2o_dimer_gas_rms_force_eV_A": 0.000812,
+    "h2o_dimer_gas_n_imag": 0,
+    "h2o_dimer_gas_min_freq_cm1": 118.918,
+    "verified_irc_ts_runs": 17,
+    "total_n_imag_1_ts_runs": 18,
+    "unique_irc_reactions": 8,
+    "all_imag_freq_le_minus50": true,
+    "max_closure_err_kcal_mol": 8.88e-15,
+    "max_eyring_log10_tau_dex_err": 0.000038,
+    "max_wigner_rel_err": 2.3e-5,
+    "ch2o_w2_speedup_vs_uncat": 23742035874441.2,
+    "co2_w1_speedup_vs_uncat": 173044119009130.8,
+    "ts6_aq_dE_sep_drop_kcal_mol": 39.721,
+    "ts6_aq_irc_verified": false,
+    "ts9_aq_wigner_t12_yr": 1.009e32,
+    "ts9_aq_eckart_t12_yr": 1.109e24,
+    "ccsdt_helgaker_cbs_max_residual_kcal_mol": 7.27e-7,
+    "ccsdt_mae_fwd_kcal_mol": {
+      "B3LYP_def2_TZVP": 0.648,
+      "PBE0_def2_TZVP": 2.706,
+      "MP2_cc_pVTZ": 0.709
+    },
+    "ccsdt_t1_max": {
+      "TS1": 0.01622,
+      "TS2": 0.02654,
+      "TS3": 0.0176,
+      "TS4": 0.01724
+    },
+    "hcooh_blind_rmsd_A": 0.44165,
+    "gas_clusters_n_imag_0": "5/5",
+    "aq_clusters_n_imag_0": "4/5",
+    "pH7_ions_n_imag_0": "5/5",
+    "atom_charge_spin_balance_automated": "17/18 (TS6_aq manually verified C1 H6 O5 neutral)",
+    "summed_pyscf_compute_s": 26514.49,
+    "toy_html_bytes": 126597,
+    "toy_html_external_script_link_cdn_count": 0,
+    "code_hygiene_hits": {
+      "hardcoded_home_paths": 0,
+      "symmetry_true": 0,
+      "delta_s_sym": 0,
+      "lookup_tables": 0,
+      "fix_atoms_clamps": 0
+    },
+    "scorecard_null_kie_entries": 18,
+    "scorecard_empty_equation_entries": 10
+  },
+  "declared_assumptions": [
+    "Audit run read-only in fresh subagent context using /home/antigravity/.venv-cosmo/bin/python.",
+    "All Rung 3 DFT/CCSD(T) checks use symmetry=False; ambient box T=298.15 K, 1 atm, eps=78.4, 55.5 M H2O, pH 7.0.",
+    "TS9 reports conservative Wigner tunneling (kappa=5.31) as primary due to 1D parabolic Eckart breakdown at |nu*|=2108 cm^-1, with Eckart (kappa=4.83e8) disclosed.",
+    "CO2*(H2O)2 aq C-PCM soft mode (-32.2 cm^-1, grid_response=False) excluded from valleys[] and disclosed; TS6_aq honestly flagged irc_verified=false."
+  ],
+  "risks_or_tar_warnings": [
+    "Do NOT read monomers[*].hessian.rrho_298K.g_corr_1atm_kcal or TS_R01_CO2_H2.barriers from sprint1_relay_scaffolds.json in Rung 4 (stale BUG-01 fields). Use g_tot_tzvp_sp_1atm_298K_ha / verified_monomer_reaction_thermo or sprint1_hill_referee_core.json / sprint2_water_bridges_and_ccsdt.json.",
+    "Note TS2 CCSD(T)/cc-pVTZ T1=0.02654 (marginally >0.025 heuristic); keep flagged when citing HNC->HCN benchmark."
+  ],
+  "next_sprint_handoff": "Rung 3 Exit Gate APPROVED (PASS_WITH_WARNINGS). Clean optional polish before/alongside Rung 4: fix exp20 KIE_Eckart/KIE_Wigner key casing and equation lookup for TS1-TS4, purge stale nested fields inside sprint1_relay_scaffolds.json, and launch Rung 4 Sprint #1 self-copying vs tar kinetic races using SME-3 scaffolds (R08_w1, R08_taut, R11 Strecker C-C)."
+}

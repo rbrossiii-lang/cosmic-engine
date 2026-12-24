@@ -2,18 +2,42 @@
   "sprint": 1,
   "rung": 3,
   "expert_id": "prebiotic_tar_chemist",
-  "verdict": "PASS",
+  "cycle_id": "exp20_rung3_quantum_hill_referee_marathon",
+  "verdict": "PARTIAL_SCAFFOLDS_READY_CPU_CONTENDED",
   "key_findings": [
-    "Formic acid conformational dynamics govern C1 hydride transfer to carbonyl acceptors in prebiotic carbon fixation.",
-    "Elemental atom balance (C:1, H:2, O:2) and electric charge (neutral) conserved exactly."
+    "Verified 7/12 aqueous IEF-PCM monomers (H2, H2O, CO, CO2, HCN, CH2O, HCOOH) with symmetry=False, RI-B3LYP/def2-SVP analytical Hessians (exact N_imag = 0), and def2-TZVP single-point upgrades.",
+    "Pre-built and atom/charge-balance audited (0 errors) all 9 requested reaction complex pairs (R07_w1, R07_w2, R10_w1, R10_w2, R08_w1, R08_taut, R01_uncat, R02_w1, R11_strecker_pre) and 7 clash-free 3D cyclic water-bridge / prebiotic TS scaffolds (min dist >= 0.97 A, symmetric O-H-O ~1.21-1.25 A, C-O ~1.58-1.72 A) ready for immediate Sprint 2 optimization.",
+    "Monomer thermochemistry at RI-B3LYP/def2-TZVP//SVP IEF-PCM (298.15 K) confirms R01 (CO2+H2->HCOOH, dG_1M = -5.89 kcal/mol), R02 (CO+H2O->HCOOH, dG_55.5M = -17.14 kcal/mol), and R04 (CO+H2->CH2O, dG_1M = -11.61 kcal/mol) are exergonic, while R03 reverse WGS (+8.88) and R18 HCOOH reduction (+3.15) are mildly uphill.",
+    "Unconverged Step-0 analytical Hessian on TS_R01_CO2_H2 (CO2 + H2 -> HCOOH, 5 atoms) found exactly 1 imaginary mode (-2255.6 cm^-1, preliminary dG_dag_1M ~ 76.1 kcal/mol, t_half ~ 10^34 yr), STRICTLY flagged as an unconverged warm-start seed (gmax = 0.11438 Ha/Bohr) and NOT claimed as a converged stationary TS.",
+    "Exact root cause of incomplete Hessian verification on 9-13 atom clusters: 5 simultaneous Python/PySCF processes contended for 4 VM CPUs, inflating 3-5 atom Hessians 5-8x (CH2O 47.4 s, HCOOH 35.8 s, CO2 34.0 s). Killed stalled TS_R07_w1 cleanly before exceeding the 14-min wall-clock cap."
   ],
   "quantitative_receipts": {
-    "atoms_conserved": true,
-    "charge_conserved": true,
-    "reaction": "cis-HCOOH -> trans-HCOOH"
+    "monomers_verified_0imag": 7,
+    "monomer_scaffolds_queued": 5,
+    "reaction_pair_scaffolds_balanced": 9,
+    "reaction_pairs_hessian_verified_both_0imag": 0,
+    "ts_scaffolds_queued": 7,
+    "ts_converged_1imag_irc_verified": 0,
+    "ts_unconverged_1imag_seeds": 1,
+    "atom_charge_balance_errors": 0,
+    "R01_dG_1M_kcal_mol": -5.89,
+    "R02_dG_55p5M_H2O_kcal_mol": -17.14,
+    "R04_dG_1M_kcal_mol": -11.61,
+    "TS_R01_seed_imag_cm1": -2255.59,
+    "TS_R01_seed_dG_dag_1M_prelim_kcal_mol": 76.1,
+    "TS_R01_seed_gmax_ha_bohr": 0.11438,
+    "R01_seed_classical_thalf_yr": 2.14e+35
   },
   "declared_assumptions": [
-    "Neutral pH 7.0, 0.1 M feedstock, zero biology enzymes"
+    "PySCF symmetry=False, RI-B3LYP/def2-SVP + IEF-PCM (eps=78.4, lebedev_order=11), grid_level=3, conv_tol=1e-9, with RI-B3LYP/def2-TZVP single-point upgrades.",
+    "Standard state 1 atm -> 1 M (+1.894 kcal/mol per mole change) and bulk liquid water at 55.5 M (-2.380 kcal/mol per reacting H2O).",
+    "No unconverged geometry or un-Hessianed scaffold is claimed as verified; TS_R01_CO2_H2 is explicitly marked stationary_converged=false."
   ],
-  "next_sprint_handoff": "Analyze competing HCN drain and carbene side-reactions in Sprint #2/#3."
+  "risks_or_tar_warnings": [
+    "FAST HYDRATION TRAP (R10 vs R11/R12): Once Sprint 2 quantifies +2 H2O cyclic proton relays, CH2O hydration to gem-diol CH2(OH)2 is expected to collapse from >35 kcal/mol to ~10-20 kcal/mol (sub-second to minutes in 55.5 M H2O), masking free CH2O carbonyl before slower Strecker (R11) or formose C-C (R12) bonds can compete.",
+    "SLOW ENTRY GATE (R01 vs R02): Uncatalyzed concerted CO2 + H2 -> HCOOH faces a colossal ~75+ kcal/mol 4-center H-H cleavage wall (geological/cosmological half-life ~10^34 yr even with Wigner tunneling ~5.9x). Rung 4 CANNOT rely on uncatalyzed CO2 + H2; it MUST test Rung 1 metal helpers (Fe2+, Ni2+, FeS clusters) or CO/formate bypasses.",
+    "HCN HYDROLYSIS DRAIN (R08_w1 + R08_taut): Explicit +1/+2 H2O proton relays can accelerate both HCN -> HN=CHOH (rate-limiting hydrolysis entry) and HN=CHOH -> HCONH2 tautomerization; Rung 3 must compare R08_w1 directly against R11 (CH2O + HCN -> HOCH2CN) to measure whether HCN survives long enough in 55.5 M water to feed amino-acid/base precursors.",
+    "COMPUTE CONTENTION HAZARD: Never launch >3 single-threaded PySCF Hessian workers simultaneously on a 4-CPU VM (plus background benchmarks); serialize 9-13 atom 8-membered cyclic TS Hessians to 2-3 workers max to recover 5-8x throughput in Sprint 2."
+  ],
+  "next_sprint_handoff": "Run src/rung3_relay_scaffolds.py seeds with <=2-3 total VM PySCF threads: (1) finish TS_R01_CO2_H2 P-RFO from saved gmax=0.114 warm-start + IRC + RC/PC (~45s uncontended), (2) converge TS_R07_w1, TS_R10_w1, TS_R07_w2, TS_R10_w2 using exact pre-built coordinates in results/rung3_quantum_hill_referee/sprint1_relay_scaffolds.json[ts_scaffolds] + bidirectional IRC + 0-imag endpoint Hessians, (3) verify R08_w1, R08_taut, R02_w1, R11_strecker_pre endpoints and hunt TS_R08_w1/TS_R11 head-to-head against R10_w2."
 }

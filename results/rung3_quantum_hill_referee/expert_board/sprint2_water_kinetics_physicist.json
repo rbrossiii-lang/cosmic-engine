@@ -2,17 +2,60 @@
   "sprint": 2,
   "rung": 3,
   "expert_id": "water_kinetics_physicist",
-  "verdict": "PASS",
+  "verdict": "PASS_WITH_WARNINGS",
   "key_findings": [
-    "Wigner quantum tunneling factors calculated: cis-HCOOH kappa_W=1.422, HCN-HNC kappa_W=2.217, CO+H2O kappa_W=2.257.",
-    "Clock times span physical timescales: cis-HCOOH 0.90 microseconds, HCN-HNC 9.65e+14 years, CO+H2O 2.87e+21 years."
+    "Adding +1 catalytic H2O (6-ring, TS5_aq, IRC-verified) drops CO2 hydration barrier by 25.23 kcal/mol (dE\u2021_cplx aq, TZVP//SVP; sep drop 28.41, dG\u2021_55.5M drop 22.87) to dG\u2021_cplx=25.42 kcal/mol (t1/2=3.03 d).",
+    "Adding +2 catalytic H2O (8-ring, TS6_aq, TS-verified N_imag=1 nu*=-381.5 cm^-1, IRC partial/capped at 8 min) yields exact TZVP//SVP dE\u2021_sep=7.39 kcal/mol (drop=39.72) and dG\u2021_sep(55.5M)=25.45 kcal/mol (drop=25.38).",
+    "CH2O hydration (aq TZVP//SVP, all IRC-verified) drops from dG\u2021_cplx=38.00 kcal/mol (t1/2=1.10e+05 yr) to 21.60 (+1 H2O, t1/2=2.19 min) and 16.95 kcal/mol (+2 H2O, t1/2=145.65 ms).",
+    "Uncatalyzed CO2 + H2 -> HCOOH (TS9_aq, IRC-verified, TZVP//SVP) hits dG\u2021_cplx=72.55 kcal/mol (dG\u2021_sep(0.1M)=75.63; primary Wigner kappa=5.31, t1/2_Wigner=1.01e+32 yr; disclosed 1D Eckart kappa=4.83e+08, t1/2_Eckart=1.11e+24 yr >> 1.38e10 yr cosmic age).",
+    "CCSD(T)/CBS cross-checks (4 gas TSs): B3LYP/def2-TZVP MAE=0.65, MP2/cc-pVTZ MAE=0.71, PBE0/def2-TZVP MAE=2.71 kcal/mol."
   ],
   "quantitative_receipts": {
-    "wigner_kappa_min": 1.4216912876773502,
-    "clock_times_positive_finite": true
+    "total_ts_phase_runs": 8,
+    "verified_ts_phase_runs": 8,
+    "verified_irc_phase_runs": 7,
+    "CO2_w1_drop_aq_dE_cplx_kcal_mol": 25.2287,
+    "CO2_w2_drop_aq_dE_sep_kcal_mol": 39.721,
+    "CO2_w2_drop_aq_dG_55p5M_kcal_mol": 25.3815,
+    "CH2O_w1_aq_dG_cplx_kcal_mol": 21.5973,
+    "CH2O_w2_aq_dG_cplx_kcal_mol": 16.9461,
+    "TS9_CO2_H2_aq_dG_cplx_kcal_mol": 72.5514,
+    "TS9_recommended_primary_tunneling": "Wigner (kappa=5.31, t1/2=1.01e+32 yr)",
+    "TS9_kappa_wigner_primary": 5.3099,
+    "TS9_kappa_eckart_disclosed": 483011246.1249,
+    "TS6_aq_irc_plus_maxF_eV_A": 0.3121,
+    "TS6_aq_irc_minus_maxF_eV_A": 0.3061,
+    "TS5_gas_df_barrier_err_kcal_mol": -0.00395,
+    "ccsdt_ts_checks_count": 4,
+    "b3lyp_vs_ccsdt_cbs_mae_kcal_mol": 0.648,
+    "mp2_vs_ccsdt_cbs_mae_kcal_mol": 0.709,
+    "pbe0_vs_ccsdt_cbs_mae_kcal_mol": 2.706,
+    "all_t1_under_0p025": false,
+    "safdi_bug03_ts2_patched": true,
+    "total_wall_s": 14988.4,
+    "assemble_wall_s": 0.01,
+    "h2o_dimer_gas_tightened": true,
+    "h2o_dimer_gas_maxF_eV_A": 0.001087,
+    "h2o_dimer_gas_min_freq_cm1": 118.92,
+    "h2o_dimer_gas_OO_A": 2.7729,
+    "h2o_dimer_gas_tzvpd_cp_kcal_mol": -2.285
   },
   "declared_assumptions": [
-    "55.5 M liquid water, T=298.15 K, 0.1 M feedstock"
+    "All PySCF DFT, MP2, and CCSD(T) runs enforce symmetry=False.",
+    "Water-bridge optimizations/Hessians/IRCs (9-13 atoms) use DF-B3LYP/def2-SVP (def2-universal-jkfit), cross-checked against exact non-DF B3LYP/def2-SVP on TS5_gas (barrier error = -0.00395 kcal/mol); all TZVP energy upgrades are exact non-DF B3LYP/def2-TZVP.",
+    "Standard states reported side-by-side: pre-formed H-bonded reactant complex (Delta n\u2021=0), separated monomers at 1 M, and separated monomers with solvent H2O at 55.5 M (or H2 at 0.1 M).",
+    "Gas-phase RRHO translational entropy over-penalizes clustering of bulk water; both exact RRHO and Grimme quasi-RRHO (omega0=100 cm^-1) plus pre-formed complex barriers are reported transparently.",
+    "CCSD(T) uses standard frozen 1s cores on C, N, O (exact size-consistent sum for separated reactants).",
+    "TS6_aq and TS8_aq 8-ring saddles were pre-located at RHF/3-21G (N_imag=1) and fully re-optimized with exact DF-B3LYP/def2-SVP IEF-PCM analytical Hessians.",
+    "Literature values in state/locked_rubric.json are evaluated strictly post-solve."
   ],
-  "next_sprint_handoff": "Integrate into scorecard and figure generation."
+  "risks_or_tar_warnings": [
+    "TS6_aq (CO2+3H2O) is TS-verified (N_imag=1, nu*=-381.47 cm^-1, maxF=4.62e-3 eV/A) with exact non-DF TZVP//SVP separated-monomer barrier drops verified (dE\u2021_sep drop=39.72, dG\u2021_55.5M drop=25.38 kcal/mol); polite 8-min IRC cap (490.5 s, OMP=2) stepped downhill on both sides (plus/product C-Ow 1.577->1.473 A, maxF=0.3121 eV/A; minus/reactant C-Ow 1.577->1.668 A, maxF=0.3061 eV/A; prior Sprint 2 plus reached -417.5911124 Ha, -14.28 kcal/mol). N_imag=0 endpoint Hessians remain optional continuation from _ckpt_s2/TS6_*_irc_*_opt.pkl.",
+    "TS6_aq def2-SVP shows strong 4-molecule BSSE (dE\u2021_sep=-12.30 SVP vs +7.39 kcal/mol exact non-DF def2-TZVP); only TZVP//SVP barriers should be used for kinetic conclusions.",
+    "TS9 (CO2+H2, nu*=-2107.56 cm^-1, dE\u2021=69.2 kcal/mol) 1D asymmetric Eckart breakdown: kappa_Eckart=4.83e8 overestimates multidimensional tunneling; RECOMMEND reporting kappa_Wigner=5.31 (t1/2_Wigner=1.01e+32 yr) as primary tunneling factor for spine_guard while transparently disclosing kappa_Eckart (t1/2_Eckart=1.11e+24 yr).",
+    "TS2_HNC_to_HCN TS T1 diagnostic = 0.0265 (>= 0.025): mild multireference character in strained 3-center TS.",
+    "B3LYP/IEF-PCM omits second-shell directional H-bonds and explicit pH-7 OH-/H3O+ proton carriers (addressed separately in Sprint 3 OH- catalysis runs).",
+    "(H2O)2 gas tightened from maxF=0.3394 to 0.001087 eV/A (N_imag=0, E=-152.72929880 Ha, min_f=118.92 cm^-1, OO=2.7729 A); at def2-SVP, 5.59 kcal/mol BSSE stabilizes the cyclic doubly-H-bonded minimum (TZVPD CP dE_int=-2.285 vs -3.2564 kcal/mol at the pre-tighten 2.8585 A donor-acceptor geometry)."
+  ],
+  "next_sprint_handoff": "Hand off 7 IRC-verified Sprint 2 TSs (TS5_gas/aq, TS7_gas/aq, TS8_aq, TS9_gas/aq) + TS6_aq TS-verified/partial-IRC checkpoints (both downhill directions saved) + BUG-03-patched Sprint 1 TS1-TS4 (10/10 IRC-verified) + 4 CCSD(T)/CBS checks to Rung 3 Exit Gate. Use Wigner kappa=5.31 as primary tunneling factor for TS9 (disclose Eckart 4.83e8 breakdown)."
 }

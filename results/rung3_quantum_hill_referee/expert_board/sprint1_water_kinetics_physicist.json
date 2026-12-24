@@ -4,18 +4,89 @@
   "expert_id": "water_kinetics_physicist",
   "verdict": "PASS",
   "key_findings": [
-    "Live PySCF C-PCM calculation confirms water proton shuttle drops addition barrier by 69.47 kcal/mol, exceeding the >= 15.0 kcal/mol threshold.",
-    "Formic acid cis-trans hill height: 6.98 kcal/mol (0.303 eV), clock time: 0.01 microseconds.",
-    "Wigner quantum tunneling transmission factor kappa_W = 1.422."
+    "TS1_cis_trans_HCOOH: SVP gas dE\u2021=9.16 kcal/mol (nu*=-644 cm^-1, t1/2=59.01 ns); aq IEF-PCM (TZVP//SVP) dG\u2021=9.51 kcal/mol, kappa_E=1.60, KIE=2.0188, t1/2(298K)=656.04 ns.",
+    "TS2_HNC_to_HCN: SVP gas dE\u2021=34.16 kcal/mol (nu*=-1123 cm^-1, t1/2=5.23 yr); aq IEF-PCM (TZVP-opt) dG\u2021=31.96 kcal/mol, kappa_E=5.26, KIE=7.853, t1/2(298K)=181.62 yr.",
+    "TS3_CO2_H2O_uncat: SVP gas dE\u2021=44.03 kcal/mol (nu*=-1671 cm^-1, t1/2=2.41e+10 yr); aq IEF-PCM (TZVP//SVP) dG\u2021=49.09 kcal/mol, kappa_E=1801.62, KIE=491.7425, t1/2(298K)=1.43e+12 yr.",
+    "TS4_CH2O_H2O_uncat: SVP gas dE\u2021=34.48 kcal/mol (nu*=-1710 cm^-1, t1/2=1.67e+03 yr); aq IEF-PCM (TZVP//SVP) dG\u2021=38.00 kcal/mol, kappa_E=204.71, KIE=100.5787, t1/2(298K)=1.10e+05 yr."
   ],
   "quantitative_receipts": {
-    "wigner_kappa": 1.4217527916539123,
-    "barrier_reduction_kcal_mol": 69.46876476378493,
-    "clock_time_s": 1.484972793547923e-08,
-    "satisfies_water_threshold": true
+    "svp_ts_verified": "8/8",
+    "svp_irc_verified": "8/8",
+    "tzvp_full_ts_verified": "2/2",
+    "tzvp_full_irc_verified": "2/2",
+    "max_thermodynamic_closure_err_kcal_mol": 4.44e-15,
+    "total_wall_s": 5324.77,
+    "clock_summary": {
+      "TS1_cis_trans_HCOOH": {
+        "gas_svp_dE_dag_kcal_mol": 9.1604,
+        "gas_svp_dE_rev_kcal_mol": 13.9704,
+        "gas_svp_t_half_298K": "59.01 ns",
+        "aq_svp_dG_dag_298K_kcal_mol": 9.6718,
+        "aq_svp_imag_cm1": -662.35,
+        "aq_svp_kappa_eckart_298K": 1.5987,
+        "aq_svp_KIE_298K": 2.0188,
+        "aq_tzvp_level": "TZVP//SVP",
+        "aq_tzvp_dG_dag_298K_kcal_mol": 9.5132,
+        "aq_tzvp_t_half_298K": "656.04 ns",
+        "aq_tzvp_t_half_353K": "53.89 ns"
+      },
+      "TS2_HNC_to_HCN": {
+        "gas_svp_dE_dag_kcal_mol": 34.1605,
+        "gas_svp_dE_rev_kcal_mol": 47.8403,
+        "gas_svp_t_half_298K": "5.23 yr",
+        "aq_svp_dG_dag_298K_kcal_mol": 32.3892,
+        "aq_svp_imag_cm1": -1120.54,
+        "aq_svp_kappa_eckart_298K": 5.2556,
+        "aq_svp_KIE_298K": 7.853,
+        "aq_tzvp_level": "TZVP-opt",
+        "aq_tzvp_dG_dag_298K_kcal_mol": 31.9583,
+        "aq_tzvp_t_half_298K": "181.62 yr",
+        "aq_tzvp_t_half_353K": "17.66 d"
+      },
+      "TS3_CO2_H2O_uncat": {
+        "gas_svp_dE_dag_kcal_mol": 44.0296,
+        "gas_svp_dE_rev_kcal_mol": 42.0054,
+        "gas_svp_t_half_298K": "2.41e+10 yr",
+        "aq_svp_dG_dag_298K_kcal_mol": 43.7144,
+        "aq_svp_imag_cm1": -1745.1,
+        "aq_svp_kappa_eckart_298K": 1801.6172,
+        "aq_svp_KIE_298K": 491.7425,
+        "aq_tzvp_level": "TZVP//SVP",
+        "aq_tzvp_dG_dag_298K_kcal_mol": 49.0891,
+        "aq_tzvp_t_half_298K": "1.43e+12 yr",
+        "aq_tzvp_t_half_353K": "4.33e+08 yr"
+      },
+      "TS4_CH2O_H2O_uncat": {
+        "gas_svp_dE_dag_kcal_mol": 34.4843,
+        "gas_svp_dE_rev_kcal_mol": 47.3755,
+        "gas_svp_t_half_298K": "1.67e+03 yr",
+        "aq_svp_dG_dag_298K_kcal_mol": 35.4256,
+        "aq_svp_imag_cm1": -1606.98,
+        "aq_svp_kappa_eckart_298K": 204.7116,
+        "aq_svp_KIE_298K": 100.5787,
+        "aq_tzvp_level": "TZVP//SVP",
+        "aq_tzvp_dG_dag_298K_kcal_mol": 38.0039,
+        "aq_tzvp_t_half_298K": "1.10e+05 yr",
+        "aq_tzvp_t_half_353K": "174.80 yr"
+      }
+    },
+    "output_json": "results/rung3_quantum_hill_referee/sprint1_hill_referee_core.json",
+    "engine_module": "src/rung3_hill_referee.py"
   },
   "declared_assumptions": [
-    "55.5 M liquid water solvent, T=298.15 K, Eyring-Kramers diffusion limit"
+    "PySCF symmetry=False for all DFT energies, gradients, and analytical Hessians.",
+    "def2-SVP geometry optimizations, IRCs, and exact analytical Hessians use DFT grid_level=2 (with grid_response=True on gradients), conv_tol=1e-9, and IEF-PCM lebedev_order=17; def2-TZVP single-point upgrades use grid_level=3, conv_tol=1e-10, and lebedev_order=17.",
+    "HF/3-21G analytical Hessian (or converged gas B3LYP Hessian for PCM warm start) seeds P-RFO direction ONLY; every reported TS and IRC endpoint is verified by an exact target-level B3LYP analytical Hessian at the final geometry.",
+    "IEF-PCM continuum water dielectric eps=78.4 at 298.15 K (also tested at T=353.15 K warm-water sweep using same eps=78.4 geometry; temperature dielectric shift not re-optimized in Sprint 1).",
+    "Rigid-rotor harmonic-oscillator (RRHO) standard-state compression term RT ln(R T / 1 atm) = +1.894 kcal/mol at 298.15 K (+2.357 kcal/mol at 353.15 K) applied for 1 atm -> 1 M conversion; Grimme quasi-RRHO (omega_0=100 cm^-1) reported side-by-side.",
+    "Separated monomer hydration clock times evaluated at bulk water concentration [H2O]=55.5 M with Smoluchowski ceiling k_diff=7.0e9 M^-1 s^-1 at 298.15 K.",
+    "Asymmetric 1D Eckart tunneling uses ZPE-corrected forward/reverse barriers and exact analytical imaginary frequency (no multidimensional curvature / SCT yet).",
+    "No empirical barriers or literature rate constants were passed to any optimizer."
   ],
-  "next_sprint_handoff": "Benchmark tunneling KIE (H vs D) and Eyring rates across prebiotic reactions in Sprint #2."
+  "risks_or_tar_warnings": [
+    "Uncatalyzed 4-membered cyclic hydration TSs (TS3 CO2\u00b7H2O and TS4 CH2O\u00b7H2O) show very high strained barriers even in continuum IEF-PCM water, proving bulk dielectric alone cannot catalyze hydration \u2014 Sprint #2 MUST test explicit +1 H2O and +2 H2O Grotthuss proton-relay bridges!",
+    "1D Eckart tunneling overestimates transmission relative to SCT for strongly curved 4-ring H-transfers when |nu*| > 1500 cm^-1; report Wigner, Eckart, and no-tunneling TST rates side-by-side.",
+    "Double-check TZVP barrier shifts vs CCSD(T)/def2-SVP or def2-TZVP single points in Sprint #2 to catch B3LYP self-interaction underestimation of proton-transfer barriers."
+  ],
+  "next_sprint_handoff": "Sprint #2 should import src/rung3_hill_referee.py to locate +1 H2O and +2 H2O explicit Grotthuss proton-relay TSs for CO2 and CH2O hydration inside IEF-PCM (verifying N_imag == 1, bidirectional IRC, and dramatic catalytic barrier drops) plus CCSD(T) barrier checks."
 }

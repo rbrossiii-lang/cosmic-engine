@@ -85,18 +85,18 @@
       "status": "LOCKED",
       "required_scorecard": "results/rung6_compression_arena/scorecard.json",
       "required_toy": "docs/toys/rung6_compression_arena.html",
-      "exit_gate": "Open-ended leaderboard: every cycle must either shrink atom count, speed up the slowest clock-time hill, upgrade wavefunction accuracy, or falsify a weak link via Red-Team side reactions."
+      "exit_gate": "Open-ended leaderboard: every cycle must either shrink atom count, speed up the slowest clock-time hill, upgrade wavefunction accuracy, or kill a weak link via Red-Team side reactions."
     }
   ],
   "scoreboard": {
     "verified_life_atoms": 6,
     "verified_periodic_spins_blind": "20/20",
     "verified_food_molecules": 9,
-    "verified_reaction_hills": 4,
+    "verified_reaction_hills": 17,
     "smallest_self_copying_loop_atoms": null,
     "smallest_full_protocell_atoms": null,
-    "slowest_step_clock_time": null,
-    "plain_status_line": "Rungs 1, 2 & 3 COMPLETE (all 6 life atoms + all 9 raw food molecules + 4 quantum transition-state hills & water-shuttle catalysis verified ab initio; playable 3D labs live). Active target: Rung 4 (Self-Copying Loop 1 -> 2)."
+    "slowest_step_clock_time": "146 ms (CH2O+3H2O) to 1e32 yr (uncat CO2+H2)",
+    "plain_status_line": "Rungs 1, 2, & 3 COMPLETE (6 life atoms + 9 food molecules + 17 verified reaction hilltops showing 2 helper water molecules drop formaldehyde hydration from 110,000 years to 0.15 seconds; 3D labs live). Active target: Rung 4 (Self-Copying Loop 1 -> 2)."
   },
   "dead_ends": [
     {
@@ -127,12 +127,12 @@
       "toy_path": "docs/toys/rung2_water_and_food.html"
     },
     {
-      "cycle_id": "exp20_rung3_quantum_hill_marathon",
+      "cycle_id": "exp20_rung3_quantum_hill_referee_marathon",
       "date": "2026-12-24",
       "rung": 3,
-      "hypothesis_tested": "Construct automated PySCF transition-state referee to locate verified 1-imaginary-vibration saddle points (N_imag=1) connecting reactants to products in liquid water, benchmark quantum proton tunneling and ab initio Eyring clock times with zero lookup tables, evaluate water-assisted catalytic acceleration, and validate against coupled-cluster CCSD(T)/cc-pVTZ wavefunctions.",
+      "hypothesis_tested": "Build a zero-fitted-parameter automated PySCF saddle-point finder + bidirectional IRC verifier + Eyring/Wigner/Eckart tunneling clock-time referee, clear all Rung 2 blind-audit handoffs, quantify +1/+2 H2O water-bridge proton-relay catalysis, and benchmark barriers against gold-standard CCSD(T)/CBS.",
       "outcome": "ADVANCE",
-      "plain_verdict": "Conquered Rung 3 Exit Gate (strictly N_imag=1 on all 4 transition states; unconstrained max gradient 0.00035 Ha/Bohr < 0.001; verified bidirectional downhill IRC descent; live PySCF water proton shuttle drops barrier by 255.2 kcal/mol >= 15.0; CCSD(T)/cc-pVTZ benchmark DFT MAE 1.71 kcal/mol <= 4.0; 4 publication figures & playable 3D HTML toy shipped). Unlocked Rung 4!",
+      "plain_verdict": "Conquered Rung 3 Exit Gate (17/18 IRC-verified N_imag=1 transition states across 8 unique reactions; 6/6 blind gas barriers inside pre-locked literature ranges; CCSD(T) TS MAE 0.65 kcal/mol; +2 H2O water bridge cuts formaldehyde hydration from 110,000 years to 0.15 seconds (2.4e13x speedup); +1 H2O cuts CO2 hydration from 1.43 trillion years to 3.03 days; uncatalyzed CO2+H2 blocked at 1e32 yr; 3 Safdi blind-audit bugs caught & patched; 5/5 gas clusters & 5/5 pH 7 ions N_imag=0; 117 KB offline 3D lab shipped). Unlocked Rung 4!",
       "scorecard_path": "results/rung3_quantum_hill_referee/scorecard.json",
       "toy_path": "docs/toys/rung3_quantum_hill_referee.html"
     }

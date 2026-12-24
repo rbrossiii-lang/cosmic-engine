@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Helper water molecules collapse reaction times</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 560px;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #111111;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Liberation Sans", sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+    <defs>
+      <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F6278" />
+      </marker>
+    </defs>
+
+    <rect width="960" height="560" fill="#FFFFFF" />
+
+    <!-- Single declarative sentence-case title -->
+    <text x="40" y="44" font-size="21.5" font-weight="650" letter-spacing="-0.02em" fill="#111111">
+      Helper water molecules collapse reaction times by over 20 trillion×
+    </text>
+
+    <!-- Quiet inline legend (zero box, zero pill) -->
+    <g font-size="12" fill="#575B5F">
+      <circle cx="46" cy="70" r="4.5" fill="#B8502C" />
+      <text x="57" y="74">No helper water</text>
+
+      <circle cx="176" cy="70" r="4.5" fill="#0F6278" />
+      <text x="187" y="74">With helper water (+1 or +2 H₂O)</text>
+
+      <circle cx="404" cy="70" r="4.5" fill="#575B5F" />
+      <text x="415" y="74">Reference reaction</text>
+
+      <line x1="546" y1="64" x2="546" y2="76" stroke="#9098A0" stroke-width="1.3" stroke-dasharray="2.5,2" />
+      <text x="556" y="74">Age of universe (13.8B yr)</text>
+    </g>
+
+    <!-- Subtle vertical gridlines aligned to uniform log10(seconds): px(L) = 270 + (L + 7) * 13.5 -->
+    <!-- ms (-3): 324.0 | s (0): 364.5 | min (1.778): 388.5 | day (4.937): 431.1 | yr (7.499): 465.7 -->
+    <!-- 10^6 yr (13.499): 546.7 | 10^12 yr (19.499): 627.7 | 10^18 yr (25.499): 708.7 | 10^24 yr (31.499): 789.7 | 10^30 yr (37.499): 870.7 -->
+    <g stroke="#EEF1F4" stroke-width="1">
+      <line x1="324.0" y1="108" x2="324.0" y2="508" />
+      <line x1="364.5" y1="108" x2="364.5" y2="508" />
+      <line x1="388.5" y1="108" x2="388.5" y2="508" />
+      <line x1="431.1" y1="108" x2="431.1" y2="508" />
+      <line x1="465.7" y1="108" x2="465.7" y2="508" />
+      <line x1="546.7" y1="108" x2="546.7" y2="508" />
+      <line x1="627.7" y1="108" x2="627.7" y2="508" />
+      <line x1="708.7" y1="108" x2="708.7" y2="508" />
+      <line x1="789.7" y1="108" x2="789.7" y2="508" />
+      <line x1="870.7" y1="108" x2="870.7" y2="508" />
+    </g>
+
+    <!-- Age of universe vertical hairline: 13.8e9 yr = 4.3549e17 s, log10 = 17.6390 -> x = 602.6 -->
+    <line x1="602.6" y1="104" x2="602.6" y2="508" stroke="#8C949C" stroke-width="1.3" stroke-dasharray="4,3.5" />
+    <rect x="556" y="88" width="94" height="16" fill="#FFFFFF" />
+    <text x="602.6" y="99" text-anchor="middle" font-size="11" font-weight="550" fill="#575B5F">13.8B yr (universe)</text>
+
+    <!-- Subtle faint baseline track for main two rows -->
+    <line x1="270" y1="168" x2="918" y2="168" stroke="#F0F2F4" stroke-width="1" />
+    <line x1="270" y1="278" x2="918" y2="278" stroke="#F0F2F4" stroke-width="1" />
+
+    <!-- ROW 1: Formaldehyde + Water (CH2O + H2O -> CH2(OH)2) -->
+    <g>
+      <text x="40" y="164" font-size="13.5" font-weight="600" fill="#111111">Formaldehyde + water</text>
+      <text x="40" y="182" font-size="11.5" fill="#575B5F">CH₂O + H₂O → CH₂(OH)₂</text>
+
+      <!-- Speedup callout with white halo -->
+      <rect x="372" y="128" width="142" height="17" fill="#FFFFFF" />
+      <text x="443" y="140.5" text-anchor="middle" font-size="12" font-weight="650" fill="#0F6278">23.7 trillion× faster</text>
+
+      <!-- Connecting directional collapse lines: +0 (533.8) -> +1 (393.1) -> +2 (353.2) -->
+      <line x1="526.8" y1="168" x2="402.5" y2="168" stroke="#0F6278" stroke-width="2" marker-end="url(#arrow-teal)" />
+      <line x1="386.1" y1="168" x2="362.8" y2="168" stroke="#0F6278" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+      <!-- Data points -->
+      <circle cx="533.8" cy="168" r="6" fill="#B8502C" />
+      <circle cx="393.1" cy="168" r="5.5" fill="#0F6278" opacity="0.88" />
+      <circle cx="353.2" cy="168" r="6.5" fill="#0F6278" />
+
+      <!-- Direct labels (with solid #FFFFFF halos where crossing hairlines) -->
+      <rect x="543" y="156" width="84" height="20" fill="#FFFFFF" />
+      <text x="545" y="172" font-size="12.5" font-weight="600" fill="#B8502C">110,000 yr</text>
+      <text x="533.8" y="189" text-anchor="middle" font-size="10.5" fill="#575B5F">+0</text>
+
+      <rect x="369" y="180" width="56" height="28" fill="#FFFFFF" />
+      <text x="397" y="192" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F6278">2.2 min</text>
+      <text x="397" y="205" text-anchor="middle" font-size="10.5" fill="#575B5F">+1 H₂O</text>
+
+      <rect x="275" y="156" width="66" height="32" fill="#FFFFFF" />
+      <text x="341" y="172" text-anchor="end" font-size="12.5" font-weight="650" fill="#0F6278">0.15 s</text>
+      <text x="341" y="186" text-anchor="end" font-size="10.5" fill="#575B5F">+2 H₂O</text>
+    </g>
+
+    <!-- ROW 2: Carbon Dioxide + Water (CO2 + H2O -> H2CO3) -->
+    <g>
+      <text x="40" y="274" font-size="13.5" font-weight="600" fill="#111111">Carbon dioxide + water</text>
+      <text x="40" y="292" font-size="11.5" fill="#575B5F">CO₂ + H₂O → H₂CO₃</text>
+
+      <!-- Speedup callout with white halo -->
+      <rect x="467" y="238" width="134" height="17" fill="#FFFFFF" />
+      <text x="534" y="250.5" text-anchor="middle" font-size="12" font-weight="650" fill="#0F6278">173 trillion× faster</text>
+
+      <!-- Connecting directional collapse line: +0 (629.9) -> +1 (437.6) -->
+      <line x1="622.9" y1="278" x2="447.5" y2="278" stroke="#0F6278" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+      <!-- Data points -->
+      <circle cx="629.9" cy="278" r="6" fill="#B8502C" />
+      <circle cx="437.6" cy="278" r="6.5" fill="#0F6278" />
+
+      <!-- Direct labels -->
+      <rect x="640" y="266" width="102" height="20" fill="#FFFFFF" />
+      <text x="642" y="282" font-size="12.5" font-weight="600" fill="#B8502C">1.43 trillion yr</text>
+      <text x="629.9" y="299" text-anchor="middle" font-size="10.5" fill="#575B5F">+0</text>
+
+      <rect x="357" y="266" width="69" height="32" fill="#FFFFFF" />
+      <text x="425" y="282" text-anchor="end" font-size="12.5" font-weight="650" fill="#0F6278">3.0 days</text>
+      <text x="425" y="296" text-anchor="end" font-size="10.5" fill="#575B5F">+1 H₂O</text>
+
+      <!-- Honest +2 H2O CO2 note with white halo breaking gridlines cleanly -->
+      <rect x="270" y="311" width="546" height="17" fill="#FFFFFF" />
+      <text x="270" y="323" font-size="11.5" fill="#575B5F">
+        +2 H₂O (8-ring): bare energy hill drops 39.7 kcal/mol (5.1 d from separated water; path check partial)
+      </text>
+    </g>
+
+    <!-- Quiet divider separating reference reactions -->
+    <line x1="40" y1="350" x2="918" y2="350" stroke="#D8DCE0" stroke-width="1" />
+    <text x="40" y="373" font-size="11.5" font-weight="550" fill="#575B5F">Reference reactions (same warm water, 25 °C)</text>
+
+    <!-- ROW 3: Formic acid flip (0.66 µs, log = -6.1831 -> x = 281.0) -->
+    <g>
+      <text x="40" y="407" font-size="13" fill="#22262A">Formic acid flip</text>
+      <circle cx="281.0" cy="403" r="5" fill="#575B5F" />
+      <rect x="291" y="393" width="56" height="17" fill="#FFFFFF" />
+      <text x="293" y="406.5" font-size="12" font-weight="550" fill="#575B5F">0.66 µs</text>
+    </g>
+
+    <!-- ROW 4: Isocyanide flip (123 yr, log = 9.5876 -> x = 493.9) -->
+    <g>
+      <text x="40" y="443" font-size="13" fill="#22262A">Isocyanide flip</text>
+      <circle cx="493.9" cy="439" r="5" fill="#575B5F" />
+      <rect x="504" y="429" width="50" height="17" fill="#FFFFFF" />
+      <text x="506" y="442.5" font-size="12" font-weight="550" fill="#575B5F">123 yr</text>
+    </g>
+
+    <!-- ROW 5: CO2 + H2 uncatalyzed (1.01e32 yr, log = 39.5030 -> x = 897.8) -->
+    <g>
+      <text x="40" y="479" font-size="13" fill="#22262A">CO₂ + H₂ → HCOOH</text>
+      <circle cx="897.8" cy="475" r="5.5" fill="#B8502C" />
+      <rect x="698" y="465" width="188" height="17" fill="#FFFFFF" />
+      <text x="885" y="478.5" text-anchor="end" font-size="12" font-weight="600" fill="#B8502C">10³² yr (needs metal helper)</text>
+    </g>
+
+    <!-- Uniform log10(seconds) horizontal axis -->
+    <line x1="270" y1="508" x2="918" y2="508" stroke="#111111" stroke-width="1" />
+    <g stroke="#111111" stroke-width="1">
+      <line x1="324.0" y1="508" x2="324.0" y2="513" />
+      <line x1="364.5" y1="508" x2="364.5" y2="513" />
+      <line x1="388.5" y1="508" x2="388.5" y2="513" />
+      <line x1="431.1" y1="508" x2="431.1" y2="513" />
+      <line x1="465.7" y1="508" x2="465.7" y2="513" />
+      <line x1="546.7" y1="508" x2="546.7" y2="513" />
+      <line x1="627.7" y1="508" x2="627.7" y2="513" />
+      <line x1="708.7" y1="508" x2="708.7" y2="513" />
+      <line x1="789.7" y1="508" x2="789.7" y2="513" />
+      <line x1="870.7" y1="508" x2="870.7" y2="513" />
+    </g>
+    <g font-size="11" fill="#575B5F" text-anchor="middle">
+      <text x="324.0" y="527">ms</text>
+      <text x="364.5" y="527">sec</text>
+      <text x="391.5" y="527">min</text>
+      <text x="431.1" y="527">days</text>
+      <text x="468.5" y="527">years</text>
+      <text x="546.7" y="527">10⁶ yr</text>
+      <text x="627.7" y="527">10¹² yr</text>
+      <text x="708.7" y="527">10¹⁸ yr</text>
+      <text x="789.7" y="527">10²⁴ yr</text>
+      <text x="870.7" y="527">10³⁰ yr</text>
+    </g>
+    <text x="594" y="547" text-anchor="middle" font-size="11.5" fill="#575B5F">
+      Reaction half-life in liquid water at 25 °C (uniform log₁₀ seconds scale)
+    </text>
+  </svg>
+</body>
+</html>
