@@ -1,0 +1,49 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL_PROGRESS_CHECKPOINTED",
+  "key_findings": [
+    "TS_R08_taut_w1 (9 atoms, 34 e-) exact analytical Hessians at DF-B3LYP/def2-SVP IEF-PCM(78.4, g=2, leb=17) take 177-188 s/eval on 1 core under multi-agent load; 1 P-RFO step cut maxF 1.0073 -> 0.8329 eV/A, lowered E by 0.92 kcal/mol (-246.1260616 -> -246.1275257 Ha), and eliminated 1 spurious imaginary mode (N_imag 3 -> 2; -185.1 cm^-1 flipped to +280.8 cm^-1).",
+    "Mode 0 (-1512.73 cm^-1) of TS_R08_taut_w1 is already the pure concerted double-proton relay (H5=41.34%, H8=50.91%, total 92.25% H participation). Only 1 soft skeletal/H7 mode (-82.19 cm^-1) remains.",
+    "Single-point dielectric sensitivity (eps=60.9 vs 78.4) at Step 2 TS_R08_taut_w1 is tiny: +0.041 kcal/mol (SVP) and +0.047 kcal/mol (TZVP); solvation stabilizes Step 2 by 6.74 kcal/mol (SVP) and 7.53 kcal/mol (TZVP) vs gas.",
+    "Built and smoke-tested Tikhonov-damped spectral subspace optimizer for TS_F1_enol_w1 in src/rung4_exp22_s2_ts_targets.py (mode 0 overlap=1.000 frozen, nu_floor=250 cm^-1, max step=0.05 Bohr -> H2o rotates 0.0265 A while heavy atoms move <=0.0018 A); deferred execution because Priority A hit 380 s and task-47 exited -1 at ~587 s.",
+    "Strictly honest status: ts_verified=false and irc_verified=false for both TS_R08_taut_w1 and TS_F1_enol_w1; zero fabricated BSSE or Eyring half-lives."
+  ],
+  "quantitative_receipts": {
+    "r08_exact_hessians": 2,
+    "r08_step0_maxF_eV_A": 1.0073,
+    "r08_step2_maxF_eV_A": 0.83291,
+    "r08_step0_n_imag": 3,
+    "r08_step2_n_imag": 2,
+    "r08_step2_nu_imag_cm1": -1512.73,
+    "r08_step2_second_imag_cm1": -82.19,
+    "r08_mode0_h5_plus_h8_pct": 92.25,
+    "r08_energy_svp_eps78p4_ha": -246.127525691,
+    "r08_energy_tzvp_eps78p4_ha": -246.4263485,
+    "r08_eps60p9_shift_tzvp_kcal_mol": 0.0466,
+    "r08_hess_wall_s": [
+      188.25,
+      176.84
+    ],
+    "r08_ts_verified": false,
+    "f1_ts_verified": false,
+    "f1_s1_preserved_maxF_eV_A": 0.069945,
+    "f1_s1_preserved_nu_imag_cm1": -1227.36,
+    "f1_damped_subspace_smoke_tested": true
+  },
+  "declared_assumptions": [
+    "All DFT runs used DF-B3LYP/def2-SVP (g=2, leb=17) or def2-TZVP (g=3, leb=17), explicit auxbasis=def2-universal-jkfit, IEF-PCM(eps=78.4 or 60.9), symmetry=False, NO FixAtoms, 1 dedicated CPU core (OMP/OPENBLAS/MKL/NUMEXPR=1).",
+    "Safdi S1 flag #3 disclosure (TS_F1_enol_w1): H2a(5) sits at 1.167 A to Ow(8) vs 1.566 A to C2(3) at Sprint #1 s3 Step 12, so neutral-fragment gas Boys-Bernardi BSSE (C2H4O2 0..7 vs H2O 8..10, 9.9773 kcal/mol in Sprint #1) conflates partial covalent bond sharing with BSSE.",
+    "Safdi S1 covalent-sharing disclosure (TS_R08_taut_w1): both transferring protons H5 (O4-H5=1.2014 A, H5-Ow=1.2284 A) and H8 (Ow-H8=1.1772 A, H8-N2=1.3268 A) are mid-transfer; neutral-fragment CP partitioning (CH3NO 0..5 vs H2O 6..8) conflates partial covalent bond sharing/charge transfer with BSSE.",
+    "No fabricated kinetics or BSSE values: Boys-Bernardi BSSE output and monomer Hessians (HN=CHOH, HCONH2, H2O) were incomplete when task-47 exited -1, so both are recorded as null/NOT_COMPLETED.",
+    "exp22_s1_ts_f1_enol_w1.json and exp22_f1_enol_w1_state.pkl were NOT overwritten. ts_verified=false and irc_verified=false for both targets."
+  ],
+  "risks_or_tar_warnings": [
+    "Budget pitfall for Sprint #3: do NOT set r08_budget_s=360 s when a single 9-atom exact Hessian takes 177-188 s; load exp22_s2_r08_taut_w1_state.pkl directly to skip Hess #1 and run 8-12 P-RFO steps (~120-180 s) before ONE final Hessian (~177 s).",
+    "Separate TS_F1_enol_w1 (~100 s subspace relax + 381 s exact Hessian) into its own dedicated subagent command so neither task hits the ~10-min command timeout.",
+    "Both TS_R08_taut_w1 and TS_F1_enol_w1 have mid-flight transferring protons, so neutral-fragment Boys-Bernardi BSSE conflates covalent bond sharing with basis superposition."
+  ],
+  "next_sprint_handoff": "Sprint #3: (1) Resume TS_R08_taut_w1 directly from results/rung4_self_copying_loop/checkpoints/_pkl_exp22/exp22_s2_r08_taut_w1_state.pkl (already exact Hess #2, maxF=0.8329, N_imag=2, nu*=-1512.73 cm^-1); run 8-12 damped P-RFO steps (~150 s) -> 1 exact verify Hess (~177 s) -> BSSE + 3 monomers (HN=CHOH, HCONH2, H2O) -> Eyring+Wigner half-life (~7 min total). (2) Run TS_F1_enol_w1 separately using _damped_spectral_subspace_step in src/rung4_exp22_s2_ts_targets.py from exp22_f1_enol_w1_state.pkl (~100 s grad steps to maxF<=0.025 + 1 exact 381 s Hess = ~8 min)."
+}

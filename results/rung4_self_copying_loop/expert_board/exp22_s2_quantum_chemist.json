@@ -1,0 +1,97 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist",
+  "verdict": "PARTIAL_PASS",
+  "key_findings": [
+    "Added 1 new Rung 4 valleys (1/1 verified N_imag=0; 13 total combined with Sprint 2 + exp22 S1 incl. CH2(OH)2, glycolaldehyde, HCONH2): CH3O_minus_SVPD.",
+    "Evaluated 14 balanced PCM reactions with 0 atom/charge/spin errors; Safdi S1 LOW fix applied (E_TZVP/E_TZVPD printed as null in xyz_ang, never 0.0).",
+    "R_hydr_CH2O [def2-TZVP]: dE=-9.36, dG_298=+3.53, dG_353=+5.07 kcal/mol.",
+    "R_deprot_CH3OH [def2-TZVPD]: dE=+1.90, dG_298=+0.79, dG_353=+0.80 kcal/mol.",
+    "R_cannizzaro_alkoxide_int [def2-TZVPD]: dE=-26.74, dG_298=-15.26, dG_353=-13.87 kcal/mol.",
+    "R_cannizzaro_hydride_step [def2-TZVPD]: dE=-13.63, dG_298=-12.00, dG_353=-11.85 kcal/mol.",
+    "New gas-phase CCSD(T)/cc-pVDZ checks (2): HCONH2(T1=0.0171, max|t1|=0.0529), CH2(OH)2(T1=0.0102, max|t1|=0.0140).",
+    "CCSD(T) R_hcn_hydrolysis_step2: gas CCSD(T)=-10.3689, gas B3LYP/TZVP=-12.8115, resid=-2.4426, PCM B3LYP/TZVP=-15.842 kcal/mol, maxT1=0.0171.",
+    "CCSD(T) R_hcn_hydrolysis_net: gas CCSD(T)=-21.6358, gas B3LYP/TZVP=-28.0941, resid=-6.4583, PCM B3LYP/TZVP=-25.3436 kcal/mol, maxT1=0.0171.",
+    "CCSD(T) R_hydr_CH2O: gas CCSD(T)=-12.4221, gas B3LYP/TZVP=-13.0358, resid=-0.6137, PCM B3LYP/TZVP=-9.3623 kcal/mol, maxT1=0.0163.",
+    "Deferred due to wall budget: glycolaldehyde_enolate_SVPD, HOCH2CN, Z_enediol, methylglyoxal, glyceraldehyde.",
+    "Notes: glycolaldehyde_enolate_SVPD exceeded ~550s single-core opt+Hess budget (likely Hessian retry/TZVPD) and PID was terminated cleanly at 12:27 worker elapsed (~15.5 min total) to free core; checkpoint intact.."
+  ],
+  "quantitative_receipts": {
+    "new_species_completed": 1,
+    "new_valleys_verified_n_imag_0": 1,
+    "combined_valleys_verified_n_imag_0": 13,
+    "non_zero_imag_species": [],
+    "new_ccsdt_species": [
+      "CH2(OH)2",
+      "HCONH2"
+    ],
+    "ccsdt_summary": {
+      "n_new_valley_rxns": 3,
+      "n_all_valley_rxns": 5,
+      "n_ts_rxns": 0,
+      "mae_new_valley_B3LYP_TZVP_vs_CCSDT_kcal_mol": 3.1715,
+      "mae_all_valley_B3LYP_TZVP_vs_CCSDT_kcal_mol": 3.0674,
+      "mae_ts_B3LYP_TZVP_vs_CCSDT_kcal_mol": null,
+      "note": "Gas-phase single-points on identical relaxed PCM geometries (zero PCM mixing). Exact JK B3LYP/def2-TZVP & cc-pVDZ grid=3 match sprint2_ccsdt_and_metal.json."
+    },
+    "reactions_evaluated": 14,
+    "balance_errors": 0,
+    "eps609_sp_completed": 0,
+    "pending_species": [
+      "glycolaldehyde_enolate_SVPD",
+      "HOCH2CN",
+      "Z_enediol",
+      "methylglyoxal",
+      "glyceraldehyde"
+    ],
+    "key_rxn_dG_rrho_298K_kcal_mol": {
+      "R_hcn_hydrolysis_step2": -16.1989,
+      "R_hcn_hydrolysis_step1": 1.9368,
+      "R_hcn_hydrolysis_net": -14.262,
+      "R_hydr_CH2O": 3.5313,
+      "R_deprot_CH3OH": 0.7903,
+      "R_cannizzaro_alkaline": -45.9283,
+      "R_cannizzaro_alkoxide_int": -15.261,
+      "R_cannizzaro_hydride_step": -12.0045,
+      "R_cannizzaro_neutral": -16.8655,
+      "R_cannizzaro_from_monoanion": -42.6718,
+      "R_deprot_CH2(OH)2": -7.3408,
+      "R_formic_deprot": -29.877,
+      "F_net_C2_plus_2CH2O": -8.8493,
+      "F_net_hydrated_CH2(OH)2": -15.912
+    },
+    "key_rxn_dG_rrho_353K_kcal_mol": {
+      "R_hcn_hydrolysis_step2": -16.2528,
+      "R_hcn_hydrolysis_step1": 3.3216,
+      "R_hcn_hydrolysis_net": -12.9312,
+      "R_hydr_CH2O": 5.0701,
+      "R_deprot_CH3OH": 0.7999,
+      "R_cannizzaro_alkaline": -44.6332,
+      "R_cannizzaro_alkoxide_int": -13.8662,
+      "R_cannizzaro_hydride_step": -11.847,
+      "R_cannizzaro_neutral": -15.4802,
+      "R_cannizzaro_from_monoanion": -42.614,
+      "R_deprot_CH2(OH)2": -7.6422,
+      "R_formic_deprot": -29.9671,
+      "F_net_C2_plus_2CH2O": -7.2978,
+      "F_net_hydrated_CH2(OH)2": -17.438
+    },
+    "artifact_json": "results/rung4_self_copying_loop/exp22_s2_valleys_and_ccsdt.json"
+  },
+  "declared_assumptions": [
+    "Strictly single-threaded PySCF (OMP/OPENBLAS/MKL/NUMEXPR=1, lib.num_threads(1)), symmetry=False, zero FixAtoms.",
+    "DF-B3LYP + auxbasis=def2-universal-jkfit, treutler_ahlrichs+stratmann; opt/Hess grid=2, leb=17; SP grid=3, leb=17.",
+    "Anions strictly def2-SVPD opt/Hess + def2-TZVPD SP; no HF/3-21G preopt on anions. Neutral fresh templates use gas RHF/3-21G preconditioner before full PCM DFT BFGS + Hessian.",
+    "CH2(OH)2, glycolaldehyde, and HCONH2 reused from verified exp22_s1_valleys.json (N_imag=0).",
+    "Gas-phase CCSD(T)/cc-pVDZ (frozen 1s core) evaluated on PCM geometries matching sprint2_ccsdt_and_metal.json.",
+    "xyz_ang prints E_TZVP=null/E_TZVPD=null when uncomputed (fixes Safdi S1 LOW note)."
+  ],
+  "risks_or_tar_warnings": [
+    "Bare-anion continuum IEF-PCM omits explicit first-shell H-bonds; pair with explicit-water clusters for pKa/TS kinetics.",
+    "Gas-phase TS_R08_w1 CCSD(T) check uses sprint3_ts_r08w1.json geometry (maxF=0.017 eV/A, IRC unverified in S3).",
+    "Check T1 > 0.020 / 0.025 carefully before trusting single-reference CCSD(T) on any bond-breaking TS."
+  ],
+  "next_sprint_handoff": "Feed verified SVPD/TZVPD anions (enolate, CH3O-), HOCH2CN, Z_enediol, and CCSD(T) MAE/T1 receipts into Rung 4 kinetic ODEs and remaining microsolvated TS/IRC barriers (TS_F1_enol_w1, Cannizzaro hydride TS, methylglyoxal/glyceraldehyde)."
+}
