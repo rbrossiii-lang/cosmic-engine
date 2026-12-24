@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "report_slot": "EVENING_BRIEF_2026-12-24",
+  "expert_id": "research_visuals_reporter",
+  "verdict": "PASS",
+  "style_standard": "subtractive pure #FFFFFF (research-visuals skill, 2x headless Chrome, zero card boxes/shadows/cartoons)",
+  "visuals": [
+    {
+      "file": "results/rung4_self_copying_loop/visuals/05_exp22_clocks_and_bottlenecks.png",
+      "mirrored": "docs/report/05_exp22_clocks_and_bottlenecks.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/05_exp22_clocks_and_bottlenecks.html",
+      "qa_inspected_via_view_file": true,
+      "qa_pass": true,
+      "notes": "Re-rendered once to keep title on 1 line, match 47 ns/87 ns text colors to dots, and prevent footer wrap/clip."
+    },
+    {
+      "file": "results/rung4_self_copying_loop/visuals/06_exp22_accuracy_and_basis_fixes.png",
+      "mirrored": "docs/report/06_exp22_accuracy_and_basis_fixes.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/06_exp22_accuracy_and_basis_fixes.html",
+      "qa_inspected_via_view_file": true,
+      "qa_pass": true,
+      "notes": "Re-rendered once to fit title on 1 line and relocate fake downhill/real uphill captions under x-axis to eliminate +9.06 bracket collision."
+    },
+    {
+      "file": "results/rung4_self_copying_loop/visuals/07_exp22_rung4_progress_ledger.png",
+      "mirrored": "docs/report/07_exp22_rung4_progress_ledger.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/07_exp22_rung4_progress_ledger.html",
+      "qa_inspected_via_view_file": true,
+      "qa_pass": true,
+      "notes": "Re-rendered once to tighten vertical rhythm so bottom 3 summary stats and captions fit cleanly inside 960x640@2x canvas."
+    }
+  ],
+  "report_page_updated": "docs/report/index.html",
+  "checks_passed": [
+    "All 3 PNGs verified pure #FFFFFF, zero clipping, zero text overlaps, high contrast via view_file",
+    "All plotted values cross-checked verbatim against results/rung4_self_copying_loop/scorecard.json and exp22_scorecard_summary.json",
+    "Zero raw acronyms (B3LYP, CCSD(T), kcal/mol, Hartree) inside chart labels or Layer A of docs/report/index.html",
+    "Tables kept native HTML in reader page (no PNG tables)",
+    "3D Self-Copying Lab linked (../toys/rung4_self_copying_loop.html) and technical receipts tucked inside <details>"
+  ]
+}

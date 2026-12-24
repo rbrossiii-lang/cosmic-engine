@@ -1,0 +1,68 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist",
+  "verdict": "PARTIAL_PASS",
+  "key_findings": [
+    "Added 2 Rung 4 valleys (2/2 verified N_imag=0; 11 total combined with 9 Sprint 2 valleys): glycolaldehyde (promoted from verified checkpoint + fresh def2-TZVP/TZVPD SP) and HCONH2 (fresh unpinned DF-B3LYP/def2-SVP opt/Hess + def2-TZVP SP).",
+    "Evaluated 8 balanced reactions with 0 atom/charge/spin balance errors.",
+    "R_hcn_hydrolysis_step2 [def2-TZVP]: dE=-15.84, dG_rrho(298K,sig_id)=-16.20, dG_rrho(353K,sig_id)=-16.25 kcal/mol.",
+    "R_cannizzaro_alkaline [def2-TZVPD]: dE=-57.61, dG_rrho(298K,sig_id)=-45.93, dG_rrho(353K,sig_id)=-44.63 kcal/mol.",
+    "353.15 K water dielectric sensitivity (eps=60.9 minus 78.4, kcal/mol): H2O:+0.038, OH_minus_SVPD:+0.327, CH2O:+0.026, HCOOH:+0.039, CH3OH:+0.028.",
+    "Deferred due to 1-core wall-clock budget and early task-23 exit (-1) at 590s during CH2(OH)2: CH2(OH)2, HOCH2CN, Z_enediol, CH3O_minus_SVPD, glycolaldehyde_enolate_SVPD, methylglyoxal, glyceraldehyde, dihydroxyacetone, erythrulose."
+  ],
+  "quantitative_receipts": {
+    "new_species_completed": 2,
+    "new_valleys_verified_n_imag_0": 2,
+    "combined_valleys_verified_n_imag_0": 11,
+    "non_zero_imag_species": [],
+    "reactions_evaluated": 8,
+    "balance_errors": 0,
+    "eps609_sp_completed": 5,
+    "pending_species": [
+      "CH2(OH)2",
+      "HOCH2CN",
+      "Z_enediol",
+      "CH3O_minus_SVPD",
+      "glycolaldehyde_enolate_SVPD",
+      "methylglyoxal",
+      "glyceraldehyde",
+      "dihydroxyacetone",
+      "erythrulose"
+    ],
+    "key_rxn_dG_rrho_298K_kcal_mol": {
+      "R_hcn_hydrolysis_step2": -16.1989,
+      "R_cannizzaro_alkaline": -45.9283,
+      "R_cannizzaro_neutral": -16.8655,
+      "R_cannizzaro_from_monoanion": -42.6718,
+      "R_formic_deprot": -29.877,
+      "F_net_C2_plus_2CH2O": -8.8493,
+      "R_hcn_hydrolysis_step1": 1.9368,
+      "R_hcn_hydrolysis_net": -14.262
+    },
+    "key_rxn_dG_rrho_353K_kcal_mol": {
+      "R_hcn_hydrolysis_step2": -16.2528,
+      "R_cannizzaro_alkaline": -44.6332,
+      "R_cannizzaro_neutral": -15.4802,
+      "R_cannizzaro_from_monoanion": -42.614,
+      "R_formic_deprot": -29.9671,
+      "F_net_C2_plus_2CH2O": -7.2978,
+      "R_hcn_hydrolysis_step1": 3.3216,
+      "R_hcn_hydrolysis_net": -12.9312
+    },
+    "artifact_json": "results/rung4_self_copying_loop/exp22_s1_valleys.json"
+  },
+  "declared_assumptions": [
+    "Strictly single-threaded PySCF (OMP/OPENBLAS/MKL/NUMEXPR=1, lib.num_threads(1)), symmetry=False, zero FixAtoms.",
+    "DF-B3LYP + auxbasis=def2-universal-jkfit, treutler_ahlrichs + stratmann; opt/Hess grid=2, leb=17; SP grid=3, leb=17.",
+    "Anions optimized/Hessian-verified at def2-SVPD + SP def2-TZVPD; neutral partners include def2-TZVPD SP for exact basis balance.",
+    "Glycolaldehyde promoted from verified monomer checkpoint with cross-checked ZPE/G_corr (|dZPE|=0.006, |dG_corr|=0.006 kcal/mol) and fresh TZVP/TZVPD SPs.",
+    "353.15 K ambient box uses pKw=12.6; eps=60.9 SP sensitivity measured explicitly on H2O, OH_minus_SVPD, CH2O, HCOOH, CH3OH."
+  ],
+  "risks_or_tar_warnings": [
+    "Bare-anion continuum IEF-PCM omits explicit first-shell H-bonds; pair with explicit-water clusters for kinetic pKa/barriers.",
+    "Strongly exergonic Cannizzaro (-45.93 kcal/mol alkaline, -16.87 neutral) and HCN->HCONH2 (-14.26 kcal/mol net) compete against 2 CH2O -> glycolaldehyde (-8.85 kcal/mol)."
+  ],
+  "next_sprint_handoff": "Run src/rung4_exp22_valleys.py --resume (split across parallel 1-core workers with --only to avoid single-worker timeouts) to complete glycolaldehyde_enolate_SVPD, CH3O_minus_SVPD, CH2(OH)2, HOCH2CN, Z_enediol, methylglyoxal, glyceraldehyde, dihydroxyacetone, and erythrulose + remaining eps=60.9 SPs."
+}

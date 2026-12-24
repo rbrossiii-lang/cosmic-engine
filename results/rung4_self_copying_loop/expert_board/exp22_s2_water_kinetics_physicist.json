@@ -1,0 +1,56 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PARTIAL_PASS_R11_BOTH_GS2_BRANCHES_DONE_SAFDI_FIXED_ENDPOINTS_PENDING",
+  "key_findings": [
+    "TS_R11_strecker_uncat (CH2O + HCN -> HOCH2CN, 7 atoms) completed BOTH true mass-weighted GS2 IRC branches cleanly in DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, g=2, l=17): plus converged at step 11 (E_rel=-39.2875 kcal/mol, CH2O+HCN reactant complex, formulas=['CH2O','CHN'], bonds=['C-H','C-H','C-H','C-N','C-O']) and minus converged at step 28 (valley_floor_nondecreasing_at_smin_0.05, E_rel=-61.6367 kcal/mol, neutral glycolonitrile HOCH2CN — NOT a zwitterion! — formula=['C2H3NO'], C0-C4=1.4792 A, C0-O1=1.4034 A, O1-H6=0.9660 A, C4-N5=1.1585 A).",
+    "irc_verified kept strictly false on both TS_R11_strecker_uncat and TS_R08_w1: Cartesian BFGS relaxation of the floppy CH2O+HCN H-bond complex (ep_plus) descended monotonically from E=-207.7749 to -207.788507 Ha (-4.53 kcal/mol bound vs separated -207.781290 Ha) over 45+ steps before hitting the 600 s shell timeout at scf#55 (no intermediate BFGS coords saved). Checkpoint exp22_irc_r11.pkl preserves BOTH completed GS2 branches cleanly.",
+    "TS_R08_w1 (HCN + 2 H2O -> HN=CHOH + H2O, 9 atoms) fresh analytical Hessian started at 22:41:33Z in task-26 but was canceled at 22:42:56Z to prioritize R11 GS2 minus completion inside wall-clock budget; Sprint 1 verified Boys-Bernardi 3-body BSSE (13.4647 SVP -> 2.8716 TZVP kcal/mol) and eps=60.9 vs 78.4 TZVP SP shift (-0.0418 kcal/mol) are carried forward read-only.",
+    "Safdi S1 flag #1 resolved: verified hr.compute_rrho_thermo already computes exact ideal-gas RT*ln(RT/P) (+1.894328 kcal/mol at 298.15 K, V_m=24.4654 L/mol; +2.362586 kcal/mol at 353.15 K, V_m=28.9786 L/mol, abs_err=0.0); corrected the Sprint #1 declared_assumptions prose typo that quoted RT*ln(24.46)=+2.243 kcal/mol at 353.15 K.",
+    "Fixed monomer imag_freq_cm1 serialization bug (overriding r4._serialize_stationary): HCN, H2O, HN=CHOH, and CH2O now report imag_freq_cm1=null (JSON None) instead of positive min_real_freq_cm1. Explicitly disclosed PySCF DFT grid scheme: original_becke, nwchem_prune, treutler_ahlrichs (not stratmann)."
+  ],
+  "quantitative_receipts": {
+    "output_json": "results/rung4_self_copying_loop/exp22_s2_irc_r11_r08.json",
+    "script": "src/rung4_exp22_s2_irc_r11_r08.py",
+    "irc_checkpoint_r11": "results/rung4_self_copying_loop/checkpoints/exp22_irc_r11.json",
+    "irc_resume_pkl_r11": "results/rung4_self_copying_loop/checkpoints/exp22_irc/exp22_irc_r11.pkl",
+    "ts_r11_plus_status": "done (11 steps, -39.2875 kcal/mol, CH2O + HCN)",
+    "ts_r11_minus_status": "done (28 steps, -61.6367 kcal/mol, neutral HOCH2CN)",
+    "ts_r11_minus_bonds_step28": ["C-C", "C-H", "C-H", "C-N", "C-O", "H-O"],
+    "ts_r11_minus_key_dist_step28_A": {
+      "C0_C4": 1.4792,
+      "C0_O1": 1.4034,
+      "O1_H6": 0.966,
+      "C4_N5": 1.1585
+    },
+    "ts_r11_irc_verified": false,
+    "ts_r08w1_irc_verified": false,
+    "ts_r11_ep_plus_last_bfgs_E_ha": -207.788507,
+    "ts_r11_sep_E_svp_ha": -207.781290,
+    "std_state_code_298K_kcal_mol": 1.894328,
+    "std_state_code_353K_kcal_mol": 2.362586,
+    "std_state_exact_abs_err_kcal_mol": 0.0,
+    "monomer_imag_freq_cm1_all_null": true,
+    "pyscf_grid_becke_scheme": "original_becke",
+    "pyscf_grid_prune": "nwchem_prune",
+    "pyscf_grid_radi_method": "treutler_ahlrichs",
+    "ts_r11_t_half_Wig_0p1M_298K_78p4": "4.82e+15 yr",
+    "ts_r11_t_half_Wig_0p1M_353K_60p9": "6.26e+10 yr",
+    "ts_r08w1_t_half_Wig_55p5M_298K_78p4": "4.47e+10 yr",
+    "ts_r08w1_t_half_Wig_55p5M_353K_60p9": "9.06e+06 yr"
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP (grid=2, leb=17, auxbasis=def2-universal-jkfit) + IEF-PCM(eps=78.4) for opt/Hess/IRC; DF-B3LYP/def2-TZVP (grid=3, leb=17) SPs at eps=78.4 and eps=60.9; symmetry=False, no FixAtoms, 1 PySCF thread.",
+    "PySCF default integration grid scheme: becke_scheme=original_becke (NOT stratmann), prune=nwchem_prune, radi_method=treutler_ahlrichs.",
+    "Standard-state 1 atm -> 1 M compression in compute_rrho_thermo uses exact ideal-gas RT*ln(RT/P): +1.8943 kcal/mol at 298.15 K and +2.3626 kcal/mol at 353.15 K.",
+    "TS_R11_strecker_uncat Sprint 3 gas CCSD(T)/cc-pVDZ T1 = 0.024566 (>0.020 preferred, <=0.025 hard flag in locked_rubric.json).",
+    "Uncatalyzed neutral Strecker TS_R11 and 1-water HCN hydrolysis TS_R08_w1 remain partial until relaxed N_imag=0 endpoint Hessians, closure_err <= 0.001 kcal/mol, and asymmetric Eckart kappa complete."
+  ],
+  "risks_or_tar_warnings": [
+    "Cartesian ASE BFGS on floppy bimolecular H-bond complexes (CH2O+HCN) burns 45-60+ SCF+grad calls (~10 s each = 450-600 s); Sprint #3 must checkpoint BFGS coords every step and prefer internal coords (geomeTRIC) or LBFGS.",
+    "Uncatalyzed neutral Strecker TS_R11 is kinetically dead (~4.82e15 yr at 25 C, 0.1 M; ~6.26e10 yr at 80 C, 0.1 M, eps=60.9); only neutral glycolonitrile HOCH2CN (not zwitterion) sits in the product valley."
+  ],
+  "next_sprint_handoff": "Sprint #3: add per-step BFGS coordinate checkpointing + geomeTRIC/internal-coord relaxer, resume directly from exp22_irc_r11.pkl (skip IRC — BOTH branches done!) to relax ep_minus (HOCH2CN, fast covalent minimum, reuse as monomer!) + ep_plus (CH2O+HCN), verify N_imag=0, TZVP SPs (eps=78.4/60.9), closure_err<=0.001, and Eckart kappa (~5 min total); then run TS_R08_w1 Hessian + bidirectional GS2 IRC checkpointing every step."
+}

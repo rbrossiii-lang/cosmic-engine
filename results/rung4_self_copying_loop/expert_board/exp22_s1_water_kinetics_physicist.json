@@ -1,0 +1,50 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PARTIAL_PASS_BSSE_AND_EPS_LOCKED_IRC_CHECKPOINTED",
+  "key_findings": [
+    "TS_R11_strecker_uncat (CH2O + HCN -> HOCH2CN, 7 atoms) re-verified cleanly with exact analytical Hessian: N_imag=1, nu*=-454.74 cm^-1, maxF=0.00381 eV/A (<=0.008), dip_COM=12.274 D (SVP) / 13.047 D (TZVP, eps=78.4); exact imag_mode_cart saved.",
+    "True mass-weighted Gonzalez-Schlegel (GS2) IRC on TS_R11_strecker_uncat converged cleanly on the plus branch (11 macro-steps, 23 SCF evals, E_rel=-39.29 kcal/mol -> CH2O+HCN reactant complex: O1-H6 0.992->1.605 A, C4-H6 2.518->1.213 A) and descended monotonically on the minus branch through step 12 (29 SCF evals, E_rel=-12.24 kcal/mol, C0-C4 2.800->2.492 A, C0-O1 1.253->1.278 A, g_perp=0.0002, cos=1.00) straight toward HOCH2CN; paused cleanly in exp22_irc_r11.pkl. irc_verified kept strictly false pending minus completion + endpoint N_imag=0 Hessians.",
+    "BM_BSSE_3BODY_DISCLOSURE nailed via explicit gas-phase Boys-Bernardi 3-body counterpoise CP on TS_R08_w1 (HCN, H2O_nuc, H2O_relay; DF-B3LYP, grid=3, def2-universal-jkfit, symmetry=False): total 3-body BSSE drops from 13.4647 kcal/mol (def2-SVP: HCN 1.6001, H2O_nuc 6.0148, H2O_relay 5.8498) to 2.8716 kcal/mol (def2-TZVP: HCN 0.1540, H2O_nuc 1.5307, H2O_relay 1.1868) — a 10.5931 kcal/mol reduction explaining 81.1% of the raw +13.0612 kcal/mol gas SVP->TZVP jump (11.5915 -> 24.6527 kcal/mol). CP-corrected residual basis shift is only +2.4681 kcal/mol (25.0562 -> 27.5243 kcal/mol).",
+    "IEF-PCM eps=60.9 (353.15 K) vs eps=78.4 sensitivity is small for both reactions at DF-B3LYP/def2-TZVP//def2-SVP: TS_R11_strecker_uncat (13.05 D zwitterion) shifts +0.1686 kcal/mol (reactants +0.0619) for net ddE_barrier=+0.1067 kcal/mol (t1/2_Wigner 0.1 M: 5.38e10 yr -> 6.26e10 yr); TS_R08_w1 (4.19 D) shifts +0.0756 kcal/mol (reactants +0.1174) for net ddE_barrier=-0.0418 kcal/mol (t1/2_Wigner 55.5 M: 9.62e6 yr -> 9.06e6 yr).",
+    "All 4 monomers (CH2O, HCN, H2O, HN=CHOH) freshly optimized & Hessian-verified (N_imag=0) at exact matched DF-B3LYP/def2-SVP (grid=2, leb=17, def2-universal-jkfit) + def2-TZVP SPs at eps=78.4 and eps=60.9."
+  ],
+  "quantitative_receipts": {
+    "output_json": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+    "irc_checkpoint_r11": "results/rung4_self_copying_loop/checkpoints/exp22_irc_r11.json",
+    "irc_resume_pkl_r11": "results/rung4_self_copying_loop/checkpoints/exp22_irc/exp22_irc_r11.pkl",
+    "ts_r11_irc_verified": false,
+    "ts_r08w1_irc_verified": false,
+    "ts_r11_nu_imag_cm1": -454.74,
+    "ts_r11_max_force_eV_A": 0.00381,
+    "ts_r11_dG_sep_1M_298K_78p4_kcal_mol": 48.0412,
+    "ts_r11_t_half_Wig_0p1M_298K_78p4": "4.82e+15 yr",
+    "ts_r11_t_half_Wig_1p0M_298K_78p4": "4.82e+14 yr",
+    "ts_r11_t_half_Wig_0p1M_353K_60p9": "6.26e+10 yr",
+    "ts_r11_eps60p9_minus_78p4_ddE_kcal_mol": 0.1067,
+    "ts_r08w1_BSSE_3body_SVP_kcal_mol": 13.4647,
+    "ts_r08w1_BSSE_3body_TZVP_kcal_mol": 2.8716,
+    "ts_r08w1_raw_gas_TZVP_minus_SVP_kcal_mol": 13.0612,
+    "ts_r08w1_CP_gas_TZVP_minus_SVP_kcal_mol": 2.4681,
+    "ts_r08w1_eps60p9_minus_78p4_ddE_kcal_mol": -0.0418,
+    "ts_r08w1_dG_sep_55p5M_298K_78p4_kcal_mol": 42.9907,
+    "ts_r08w1_t_half_Wig_55p5M_298K_78p4": "4.47e+10 yr",
+    "ts_r08w1_t_half_Wig_55p5M_353K_78p4": "9.62e+06 yr",
+    "ts_r08w1_t_half_Wig_55p5M_353K_60p9": "9.06e+06 yr"
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP (grid=2, leb=17, auxbasis=def2-universal-jkfit) + IEF-PCM(eps=78.4) for opt/Hess/IRC; DF-B3LYP/def2-TZVP (grid=3, leb=17) SPs at eps=78.4 and eps=60.9; symmetry=False, no FixAtoms, 1 PySCF thread.",
+    "353.15 K eps=60.9 kinetics substitute eps=60.9 electronic SPs while retaining eps=78.4 RRHO thermal corrections.",
+    "Boys-Bernardi 3-body CP BSSE on TS_R08_w1 is strictly gas-phase (zero PCM/gas mixing), partitioning neutral closed-shell HCN [0,1,2], H2O_nuc [3,4,5], H2O_relay [6,7,8] with X- ghost atoms sharing identical basis/auxbasis/grid=3.",
+    "Complex-referenced unimolecular dG‡, closure error (<=0.001 kcal/mol), and asymmetric Eckart kappa remain deferred until IRC minus branch + endpoint N_imag=0 Hessians complete.",
+    "Uncatalyzed Strecker TS_R11 carries Sprint 3 CCSD(T)/cc-pVDZ T1=0.024566 (>0.020 preferred, <=0.025 hard flag in locked_rubric.json)."
+  ],
+  "risks_or_tar_warnings": [
+    "4-core CPU contention (3 sibling SMEs concurrent) slowed 7-atom DF-B3LYP/def2-SVP IEF-PCM SCF+grad ~3.5x (~9.5 s vs ~2.5 s), delaying R11 minus completion and R08_w1 GS2 IRC.",
+    "Uncatalyzed neutral Strecker (TS_R11) is kinetically dead (~4.8e15 yr at 25 C, 0.1 M; ~6.3e10 yr at 80 C, 0.1 M, eps=60.9) — explicit water/base/metal catalysis is physically mandatory.",
+    "Uncatalyzed 1-water-relay HCN hydrolysis (TS_R08_w1) is slow (~4.5e10 yr at 25 C, ~9.1e6 yr at 80 C, 55.5 M), meaning HCN survives far longer than hydrated CH2O (TS8: 1.43 d at 55.5 M) unless +2 H2O or OH- lowers it."
+  ],
+  "next_sprint_handoff": "Resume src/rung4_exp22_irc_r11_r08.py --target r11_irc then --target r11_finalize (reusing checkpoints/exp22_irc/exp22_irc_r11.pkl; plus branch is already done & minus is at step 12) to lock TS_R11_strecker_uncat irc_verified=true with N_imag=0 endpoints, HOCH2CN monomer, closure error <=0.001 kcal/mol, and Eckart kappa; then run --target r08_irc_only and --target r08 for TS_R08_w1 GS2 IRC."
+}

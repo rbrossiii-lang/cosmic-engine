@@ -1,0 +1,334 @@
+{
+  "schema_version": "4.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 2,
+  "expert_id": "prebiotic_tar_chemist",
+  "solver_script": "src/rung4_exp22_s2_ts_targets.py",
+  "run_status": "PARTIAL_CHECKPOINTED_TASK_TERMINATED_AT_587s_EXIT_M1",
+  "level_of_theory": {
+    "opt_hess": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, grid_level=2, lebedev_order=17)",
+    "sp_upgrade": "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4, grid_level=3, lebedev_order=17)",
+    "eps_353K_check": "DF-B3LYP/def2-SVP(g=2) & def2-TZVP(g=3) + IEF-PCM(eps=60.9, lebedev_order=17)",
+    "bsse_check": "Gas-phase Boys-Bernardi CP DF-B3LYP/def2-SVP(g=2) - NOT COMPLETED before task exit -1",
+    "auxbasis": "def2-universal-jkfit",
+    "symmetry": false,
+    "fixed_atoms": false,
+    "threads": 1
+  },
+  "priority_A_TS_R08_taut_w1": {
+    "id": "TS_R08_taut_w1",
+    "title": "Water-assisted 6-membered formimidic acid -> formamide tautomerization",
+    "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+    "status": "EXACT_HESS_2_N_IMAG_2_MAXF_0p8329_CHECKPOINTED_FOR_S3",
+    "ts_verified": false,
+    "irc_verified": false,
+    "irc_connected": false,
+    "n_atoms": 9,
+    "n_electrons": 34,
+    "charge": 0,
+    "spin": 0,
+    "n_exact_hessians": 2,
+    "n_prfo_steps_completed": 1,
+    "source_seed": "results/rung4_self_copying_loop/checkpoints/hf321g_preopt_seeds.json#TS_R08_taut",
+    "warm_start_checkpoint_pkl": "results/rung4_self_copying_loop/checkpoints/_pkl_exp22/exp22_s2_r08_taut_w1_state.pkl",
+    "warm_start_steps_json": "results/rung4_self_copying_loop/checkpoints/exp22_s2_r08_taut_w1_steps.json",
+    "energy_ha_svp_eps78p4": -246.127525691,
+    "max_force_eV_A": 0.832912,
+    "rms_force_eV_A": 0.647103,
+    "per_atom_forces_eV_A": {
+      "0_C": 0.8279,
+      "1_H": 0.8329,
+      "2_N": 0.8167,
+      "3_H": 0.6858,
+      "4_O": 0.3817,
+      "5_H": 0.5029,
+      "6_O": 0.8299,
+      "7_H": 0.2541,
+      "8_H": 0.3166
+    },
+    "n_imag": 2,
+    "n_imag_strict_1cm1": 2,
+    "imag_freq_cm1": -1512.73,
+    "second_imag_freq_cm1": -82.19,
+    "freqs_cm1": [
+      -1512.73,
+      -82.19,
+      280.8,
+      548.61,
+      560.27,
+      589.56,
+      613.14,
+      785.55,
+      956.94,
+      983.9,
+      1129.89,
+      1306.74,
+      1322.23,
+      1359.78,
+      1438.57,
+      1626.91,
+      1736.93,
+      1932.48,
+      3306.6,
+      3757.52,
+      3841.73
+    ],
+    "h_imag_participation_mode0": {
+      "1": 0.0049,
+      "3": 0.0133,
+      "5": 0.4134,
+      "7": 0.013,
+      "8": 0.5091
+    },
+    "imag_mode_cart": [
+      0.031351,
+      -0.028218,
+      -0.000396,
+      -0.056992,
+      0.042964,
+      -0.00141,
+      -0.011574,
+      -0.023686,
+      0.000529,
+      -0.09781,
+      -0.066109,
+      0.002517,
+      0.002651,
+      0.026396,
+      -0.000294,
+      -0.563539,
+      -0.336265,
+      -0.035525,
+      0.019439,
+      -0.004043,
+      -0.0,
+      0.101897,
+      -0.056721,
+      0.000916,
+      0.053384,
+      0.726473,
+      0.035528
+    ],
+    "imag_mode_mw": [
+      0.105841,
+      -0.095265,
+      -0.001337,
+      -0.055759,
+      0.042034,
+      -0.00138,
+      -0.04221,
+      -0.086382,
+      0.001931,
+      -0.095694,
+      -0.064679,
+      0.002462,
+      0.010333,
+      0.102883,
+      -0.001145,
+      -0.551351,
+      -0.328992,
+      -0.034756,
+      0.075766,
+      -0.01576,
+      -2e-06,
+      0.099693,
+      -0.055494,
+      0.000896,
+      0.05223,
+      0.71076,
+      0.034759
+    ],
+    "key_distances_A": {
+      "O4-H5": 1.2014,
+      "H5-Ow": 1.2284,
+      "Ow-H8": 1.1772,
+      "H8-N2": 1.3268,
+      "C-N": 1.2917,
+      "C-O4": 1.2921
+    },
+    "coords_ang": [
+      [
+        -0.584001,
+        -0.917039,
+        -0.017235
+      ],
+      [
+        -1.219899,
+        -1.7912,
+        -0.03751
+      ],
+      [
+        0.704024,
+        -1.013407,
+        -0.004139
+      ],
+      [
+        1.123921,
+        -1.92371,
+        -0.026862
+      ],
+      [
+        -1.180468,
+        0.229114,
+        -0.005465
+      ],
+      [
+        -0.304882,
+        1.051774,
+        -0.008255
+      ],
+      [
+        0.879192,
+        1.378622,
+        -0.018633
+      ],
+      [
+        1.198884,
+        1.9125,
+        0.720475
+      ],
+      [
+        1.155102,
+        0.234347,
+        -0.002676
+      ]
+    ],
+    "ts_xyz_unconverged": "9\nTS_R08_taut_w1 UNVERIFIED Step2 DF-B3LYP/def2-SVP IEF-PCM(78.4) nu*=-1512.73cm-1 N_imag=2 maxF=0.8329eV/A E=-246.12752569\nC     -0.584001    -0.917039    -0.017235\nH     -1.219899    -1.791200    -0.037510\nN      0.704024    -1.013407    -0.004139\nH      1.123921    -1.923710    -0.026862\nO     -1.180468     0.229114    -0.005465\nH     -0.304882     1.051774    -0.008255\nO      0.879192     1.378622    -0.018633\nH      1.198884     1.912500     0.720475\nH      1.155102     0.234347    -0.002676",
+    "step_history": [
+      {
+        "step": 0,
+        "label": "exact_hess_at_hf321g_seed",
+        "energy_ha": -246.126061579,
+        "max_force_eV_A": 1.0073,
+        "rms_force_eV_A": 0.77957,
+        "trust_A": 0.06,
+        "n_imag": 3,
+        "freqs_low4_cm1": [
+          -1514.39,
+          -185.09,
+          -87.03,
+          543.77
+        ],
+        "mode_overlap_vs_relay_hint": [
+          0.4385,
+          0.0051,
+          0.0102
+        ],
+        "exact_hess": true,
+        "key_distances_A": {
+          "O4-H5": 1.1977,
+          "H5-Ow": 1.2313,
+          "Ow-H8": 1.1779,
+          "H8-N2": 1.3247,
+          "C-N": 1.2895,
+          "C-O4": 1.2931
+        },
+        "step_wall_s": 188.25
+      },
+      {
+        "step": 1,
+        "label": "prfo_1",
+        "energy_ha": -246.127525691,
+        "max_force_eV_A": 0.83291,
+        "rms_force_eV_A": 0.6471,
+        "disp_max_A": 0.06,
+        "trust_A": 0.072,
+        "overlap": 1.0,
+        "chosen_mode_idx": 0,
+        "n_neg_hess": 3,
+        "exact_hess": false,
+        "key_distances_A": {
+          "O4-H5": 1.2014,
+          "H5-Ow": 1.2284,
+          "Ow-H8": 1.1772,
+          "H8-N2": 1.3268,
+          "C-N": 1.2917,
+          "C-O4": 1.2921
+        },
+        "step_wall_s": 15.08
+      },
+      {
+        "step": 2,
+        "label": "final_exact_hess_2",
+        "energy_ha": -246.127525691,
+        "max_force_eV_A": 0.83291,
+        "rms_force_eV_A": 0.6471,
+        "trust_A": 0.072,
+        "n_imag": 2,
+        "freqs_low4_cm1": [
+          -1512.73,
+          -82.19,
+          280.8,
+          548.61
+        ],
+        "mode_overlap_vs_relay_hint": 0.4455,
+        "exact_hess": true,
+        "key_distances_A": {
+          "O4-H5": 1.2014,
+          "H5-Ow": 1.2284,
+          "Ow-H8": 1.1772,
+          "H8-N2": 1.3268,
+          "C-N": 1.2917,
+          "C-O4": 1.2921
+        },
+        "step_wall_s": 176.84
+      }
+    ],
+    "single_points_at_step2_unconverged": {
+      "source": "Logged by s2._build_pyscf_mf_s2 during task-47 (7-decimal stdout precision)",
+      "svp_eps78p4_ha": -246.127525691,
+      "svp_eps60p9_ha": -246.1274606,
+      "tzvp_eps78p4_ha": -246.4263485,
+      "tzvp_eps60p9_ha": -246.4262743,
+      "svp_gas_ha": -246.1167811,
+      "tzvp_gas_ha": -246.4143412,
+      "eps60p9_minus_eps78p4_svp_kcal_mol": 0.0408,
+      "eps60p9_minus_eps78p4_tzvp_kcal_mol": 0.0466,
+      "gas_minus_eps78p4_svp_kcal_mol": 6.7423,
+      "gas_minus_eps78p4_tzvp_kcal_mol": 7.5347
+    },
+    "boys_bernardi_bsse_gas": null,
+    "boys_bernardi_bsse_status": "NOT_COMPLETED_BEFORE_TASK_EXIT_M1",
+    "eyring_wigner_kinetics_55p5M": null,
+    "monomer_opt_note": "HN=CHOH_Z BFGS reached step 11 (scf#18, E=-169.7563438 Ha, 4.5s/step) before task-47 exited -1; HCONH2 and matched H2O Hessians not started, so zero Eyring/Wigner half-lives are claimed.",
+    "cutoff_reason": "Budget guard r08_budget_s=360s stopped P-RFO after only 1 step because exact Hess #1 took 188.25s (not 60-90s); exact Hess #2 (176.84s) finished at 380.2s, SPs+BSSE ran until 518.3s, and task-47 exited -1 at ~587s (likely command timeout)."
+  },
+  "priority_B_TS_F1_enol_w1": {
+    "id": "TS_F1_enol_w1",
+    "title": "Neutral +1 H2O water-bridged glycolaldehyde enolization (6-membered relay)",
+    "equation": "HOCH2-CHO + H2O -> Z-HOCH=CHOH + H2O",
+    "status": "NOT_STARTED_IN_S2_S1_CHECKPOINT_PRESERVED",
+    "ts_verified": false,
+    "irc_verified": false,
+    "irc_connected": false,
+    "sprint1_preserved_output": "results/rung4_self_copying_loop/exp22_s1_ts_f1_enol_w1.json",
+    "sprint1_preserved_pkl": "results/rung4_self_copying_loop/checkpoints/_pkl_exp22/exp22_f1_enol_w1_state.pkl",
+    "sprint1_metrics": {
+      "max_force_eV_A": 0.069945,
+      "n_imag": 1,
+      "imag_freq_cm1": -1227.36,
+      "mode1_rotor_cm1": 31.24,
+      "exact_hess_wall_s": 381.09
+    },
+    "damped_subspace_solver_ready": true,
+    "smoke_test_step_diagnostic": {
+      "method": "Tikhonov-damped spectral subspace step (nu_floor=250 cm^-1, max_atom_bohr=0.05 = 0.02646 A, TS mode 0 overlap=1.000 frozen)",
+      "g_ts_proj_mw": -6.3699e-06,
+      "n_modes_floored": 2,
+      "raw_max_atom_bohr": 0.36157,
+      "final_max_atom_bohr": 0.05,
+      "h2o_atom7_disp_A": 0.02646,
+      "heavy_atom_max_disp_A": 0.00182
+    },
+    "reason_not_run": "Priority A exceeded 360 s cap (380.2 s at Hess #2; task-47 terminated -1 at ~587 s). Running Priority B requires a dedicated command (~100 s grad steps + 381 s exact Hessian)."
+  },
+  "declared_assumptions": [
+    "All DFT runs used DF-B3LYP/def2-SVP (g=2, leb=17) or def2-TZVP (g=3, leb=17), explicit auxbasis=def2-universal-jkfit, IEF-PCM(eps=78.4 or 60.9), symmetry=False, NO FixAtoms, 1 dedicated CPU core (OMP/OPENBLAS/MKL/NUMEXPR=1).",
+    "Safdi S1 flag #3 disclosure (TS_F1_enol_w1): H2a(5) sits at 1.167 A to Ow(8) vs 1.566 A to C2(3) at Sprint #1 s3 Step 12, so neutral-fragment gas Boys-Bernardi BSSE (C2H4O2 0..7 vs H2O 8..10, 9.9773 kcal/mol in Sprint #1) conflates partial covalent bond sharing with BSSE.",
+    "Safdi S1 covalent-sharing disclosure (TS_R08_taut_w1): both transferring protons H5 (O4-H5=1.2014 A, H5-Ow=1.2284 A) and H8 (Ow-H8=1.1772 A, H8-N2=1.3268 A) are mid-transfer; neutral-fragment CP partitioning (CH3NO 0..5 vs H2O 6..8) conflates partial covalent bond sharing/charge transfer with BSSE.",
+    "No fabricated kinetics or BSSE values: Boys-Bernardi BSSE output and monomer Hessians (HN=CHOH, HCONH2, H2O) were incomplete when task-47 exited -1, so both are recorded as null/NOT_COMPLETED.",
+    "exp22_s1_ts_f1_enol_w1.json and exp22_f1_enol_w1_state.pkl were NOT overwritten. ts_verified=false and irc_verified=false for both targets."
+  ],
+  "elapsed_wall_s_task47": 587
+}

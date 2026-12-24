@@ -1,0 +1,95 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "key_findings": [
+    "Pre-locked rubric state/locked_rubric.json intact (mtime 2026-12-24 22:03:26 UTC, before scripts at 22:36-22:37 UTC and outputs at 22:49-22:53 UTC; note gitignored at .gitignore:31). spine_guard.py check-drift PASSED and self-test PASSED (7/7 planted bugs caught, 0 false alarms).",
+    "exp22_s2_valleys_and_ccsdt.json: CH3O_minus_SVPD verified def2-SVPD opt/Hess (N_imag=0, strict=0, 9 real modes, maxF=0.004698 eV/A, COM-centered) + def2-TZVPD SP (-115.27615162572205 Ha); E_svp_ha/E_tzvp_ha are null and xyz_ang prints E_TZVP=null (no 0.0 placeholder). All 14 reactions atom/charge balanced & pH/conc shifts verified (tol 0.001 kcal/mol); Cannizzaro dE_tzvpd cycles close to 0.0000 kcal/mol.",
+    "All 5 gas CCSD(T)/cc-pVDZ vs B3LYP/def2-TZVP valley reactions verified: HCONH2 & CH2(OH)2 correlation energies match raw Hartrees (<=1.3e-14 Ha, n_frz=3), HCN Hess-law closes (<0.001 kcal/mol across all 6 wavefunctions), HCN+H2O->HCONH2 residual=-6.4583 kcal/mol (individually >4.0 kcal/mol, honestly disclosed), MAE_new(3)=3.1715 & MAE_all(5)=3.0674 kcal/mol (<4.0), all max_T1<=0.020 (max 0.017123; note max|t1|=0.052904 HCONH2, 0.052115 HCOOH).",
+    "exp22_s2_irc_r11_r08.json: TS_R11_strecker_uncat ts_verified=true (N_imag=1, -454.74 cm^-1, maxF=0.003807 eV/A, COM-centered, 15 modes, key_distances_A match coords_ang). Both GS2 branches done (plus: 11 steps -> CH2O+CHN, maxF=3.13401 eV/A; minus: 28 steps -> C2H3NO, maxF=0.64148 eV/A), irc_verified=false honestly kept pending endpoint N_imag=0 Hessians. RT*ln(RT/P) exact (+1.894328 at 298.15 K, +2.362586 at 353.15 K). All 4 monomers have N_imag=0 and imag_freq_cm1=null. TS_R11 eps=60.9 (+0.1067), TS_R08_w1 3-body BSSE (SVP 13.4647, TZVP 2.8716), and R08 eps=60.9 (-0.0418) + 55.5 M kinetics recompute accurately.",
+    "exp22_s2_ts_f1_and_r08taut.json: TS_R08_taut_w1 honestly keeps ts_verified=false, irc_verified=false, N_imag=2 (-1512.73, -82.19 cm^-1), maxF=0.832912 eV/A (atom 1_H), rmsF=0.647103 eV/A, COM-centered, mode 0 unit-normalized with relay H5+H8=0.9225 (0.4134+0.5091; spectator H7=0.0130), eps=60.9 shifts (+0.0408 SVP, +0.0466 TZVP) & gas shifts (+6.7423/+7.5347) exact; BSSE & kinetics honestly null. TS_F1_enol_w1 honestly marked NOT_STARTED_IN_S2_S1_CHECKPOINT_PRESERVED.",
+    "Code hygiene across all 3 scripts (rung4_exp22_s2_valleys_ccsdt.py, rung4_exp22_s2_irc_r11_r08.py, rung4_exp22_s2_ts_targets.py): 0 /home/ paths, 0 symmetry=True, 0 FixAtoms usage, 0 hardcoded rates/lookup tables, explicit auxbasis='def2-universal-jkfit', strict single-thread env + lib.num_threads(1)."
+  ],
+  "findings_and_caveats": [
+    {
+      "severity": "LOW",
+      "file": "results/rung4_self_copying_loop/exp22_s2_irc_r11_r08.json",
+      "location": "transition_states.TS_R11_strecker_uncat.irc_verified_blocker",
+      "issue": "Prose vs structured-data bond-length mismatch on TS_R11 minus branch (HOCH2CN): blocker text cites C-C 1.501 A, C-O 1.400 A, O-H 0.969 A, C-N 1.162 A, whereas irc_diagnostics.minus_last_key_distances_A records C0_C4=1.4792 A, C0_O1=1.4034 A, O1_H6=0.966 A, C4_N5=1.1585 A. Label source snapshot (e.g., relaxed endpoint vs last GS2 step) or synchronize in Sprint #3."
+    },
+    {
+      "severity": "LOW",
+      "file": "src/rung4_exp22_s2_valleys_ccsdt.py; src/rung4_exp22_s2_irc_r11_r08.py; src/rung4_exp22_s2_ts_targets.py",
+      "location": "DFT integration grid scheme",
+      "issue": "Cross-script Becke grid parity disclosure gap: valleys_ccsdt.py uses becke_scheme=stratmann, irc_r11_r08.py discloses PySCF default original_becke, and ts_targets.py does not explicitly declare becke_scheme in JSON metadata (Sprint 1 noted stratmann vs original_becke differs by ~2.3e-6 kcal/mol on CH2O/def2-TZVP, chemically negligible)."
+    },
+    {
+      "severity": "LOW",
+      "file": "results/rung4_self_copying_loop/exp22_s2_valleys_and_ccsdt.json",
+      "location": "reactions (R_hydr_CH2O vs R_cannizzaro_alkoxide_int)",
+      "issue": "Chaining dG_298 of neutral R_hydr_CH2O (def2-TZVP) with anion steps R_deprot_CH2(OH)2 + R_cannizzaro_hydride_step (def2-TZVPD) shifts R_cannizzaro_alkoxide_int by +0.5530 kcal/mol — exactly R_hydr_CH2O's dE_tzvpd - dE_tzvp (+0.5529 kcal/mol). Expected basis-mixing effect, not a math bug; use def2-TZVPD consistently when chaining neutral and anion steps."
+    },
+    {
+      "severity": "LOW",
+      "file": "results/rung4_self_copying_loop/exp22_s2_irc_r11_r08.json",
+      "location": "summary.total_wall_s",
+      "issue": "Reports 0.01 s (JSON assembly from cached checkpoints rather than total PySCF compute wall time). Rename or log cumulative worker wall time in Sprint #3."
+    },
+    {
+      "severity": "INFO",
+      "file": "state/locked_rubric.json",
+      "location": ".gitignore:31",
+      "issue": "locked_rubric.json is gitignored, so immutability was verified via filesystem mtime (22:03:26Z < scripts 22:36Z) and intact threshold values rather than git diff."
+    },
+    {
+      "severity": "INFO",
+      "file": "results/rung4_self_copying_loop/exp22_s2_valleys_and_ccsdt.json",
+      "location": "ccsdt_reactions",
+      "issue": "Per blind-context rule, carried-over raw Hartree energies for HCN/H2O/HN_CHOH/CH2O/HCOOH/CH3OH in sprint2_ccsdt_and_metal.json were not opened; their reactions passed residual, balance, and HCN Hess-law checks internally. Note HCONH2 & HCOOH have max|t1|~0.052 while Lee-Taylor T1<=0.0171. Also TS_R11 Sprint 3 T1=0.024566 caveat (>0.020 preferred, <=0.025 hard flag) is properly disclosed."
+    }
+  ],
+  "quantitative_receipts": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "locked_rubric_mtime_utc": "2026-12-24T22:03:26Z",
+    "ch3o_minus_svpd_n_imag": 0,
+    "ch3o_minus_svpd_e_tzvpd_ha": -115.27615162572205,
+    "valleys_reactions_balanced": "14/14",
+    "valleys_max_pH_shift_err_kcal_mol": "<0.001",
+    "ccsdt_hcn_hydrolysis_net_err_kcal_mol": -6.4583,
+    "ccsdt_mae_new_3_kcal_mol": 3.1715,
+    "ccsdt_mae_all_5_kcal_mol": 3.0674,
+    "ccsdt_max_T1_all_5": 0.017123,
+    "std_state_298K_kcal_mol": 1.894328,
+    "std_state_353K_kcal_mol": 2.362586,
+    "monomers_imag_freq_cm1_null": "4/4",
+    "ts_r11_n_imag": 1,
+    "ts_r11_irc_verified": false,
+    "ts_r11_eps60p9_ddE_kcal_mol": 0.1067,
+    "r08_w1_bsse_svp_kcal_mol": 13.4647,
+    "r08_w1_bsse_tzvp_kcal_mol": 2.8716,
+    "r08_w1_eps60p9_ddE_kcal_mol": -0.0418,
+    "ts_r08_taut_w1_n_imag": 2,
+    "ts_r08_taut_w1_maxF_eV_A": 0.832912,
+    "ts_r08_taut_w1_mode0_H5_plus_H8": 0.9225,
+    "ts_r08_taut_w1_ts_verified": false,
+    "ts_r08_taut_w1_eps60p9_svp_tzvp_kcal_mol": [0.0408, 0.0466],
+    "hygiene_home_paths": 0,
+    "hygiene_symmetry_true": 0,
+    "hygiene_fixatoms": 0,
+    "hygiene_hardcoded_rates": 0,
+    "hygiene_single_thread_scripts": "3/3"
+  },
+  "declared_assumptions": [
+    "Read-only blind audit strictly restricted to safdi_blind_auditor.md, PANEL_PROTOCOL.md, state/locked_rubric.json, the 3 Sprint #2 JSON outputs, and the 3 Sprint #2 solver scripts; no PySCF executed.",
+    "No Rung 4 exit-gate pass claimed; TS/IRC verification remains honestly incomplete pending Sprint #3 endpoint relaxation and Hessian convergence."
+  ],
+  "risks_or_tar_warnings": [
+    "HCN+H2O->HCONH2 B3LYP/def2-TZVP overbinds exothermicity by -6.46 kcal/mol vs CCSD(T)/cc-pVDZ (gas); keep CCSD(T) offset in mind for HCN hydrolysis thermodynamics.",
+    "TS_R11_strecker_uncat carries Sprint 3 T1=0.024566 caveat near the 0.025 hard flag.",
+    "TS_R08_taut_w1 still sits at maxF=0.8329 eV/A with N_imag=2 (-82.19 cm^-1 secondary mode); needs further P-RFO + exact Hessian before barrier/kinetics claims."
+  ],
+  "next_sprint_handoff": "Synchronize TS_R11 minus-branch prose bond lengths with checkpointed coordinates (or relaxed endpoint), explicitly log becke_scheme in ts_targets.py and cumulative wall time in irc_r11_r08.py, complete TS_R11 endpoint N_imag=0 Hessians + TS_R08_w1 IRC, and converge TS_R08_taut_w1 / TS_F1_enol_w1 to N_imag=1, maxF<=0.030 eV/A."
+}

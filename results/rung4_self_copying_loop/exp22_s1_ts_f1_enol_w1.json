@@ -1,0 +1,403 @@
+{
+  "schema_version": "4.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 1,
+  "expert_id": "prebiotic_tar_chemist",
+  "id": "TS_F1_enol_w1",
+  "title": "Neutral +1 H2O water-bridged glycolaldehyde enolization (6-membered relay)",
+  "equation": "HOCH2-CHO + H2O -> Z-HOCH=CHOH + H2O",
+  "status": "EXACT_HESS_VERIFIED_N1_FORCE_0p0699_ROTOR_PENDING_POLISH",
+  "ts_verified": false,
+  "irc_verified": false,
+  "irc_connected": false,
+  "n_atoms": 11,
+  "n_electrons": 42,
+  "charge": 0,
+  "spin": 0,
+  "source_seed": "results/rung4_self_copying_loop/checkpoints/s3_prfo_TS_F1_enol_w1_steps.json#step=12",
+  "level_of_theory": {
+    "opt_hess": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=2)",
+    "sp_upgrade": "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4, lebedev_order=17, grid_level=3)",
+    "eps_353K_check": "DF-B3LYP/def2-SVP(g=2) & def2-TZVP(g=3) + IEF-PCM(eps=60.9, lebedev_order=17)",
+    "bsse_check": "Gas-phase Boys-Bernardi CP DF-B3LYP/def2-SVP(g=2)",
+    "auxbasis": "def2-universal-jkfit",
+    "symmetry": false,
+    "fixed_atoms": false,
+    "threads": 1
+  },
+  "exact_hess_at_s3_step12": {
+    "energy_ha": -305.19266278,
+    "max_force_eV_A": 0.069945,
+    "rms_force_eV_A": 0.0329,
+    "n_imag": 1,
+    "imag_freq_cm1": -1227.36,
+    "freqs_low3_cm1": [
+      -1227.36,
+      31.24,
+      163.33
+    ],
+    "mode_overlap_vs_relay_hint": [
+      0.4571,
+      0.0499,
+      0.0065
+    ],
+    "h_imag_participation": {
+      "2": 0.0003,
+      "5": 0.7248,
+      "6": 0.0012,
+      "7": 0.0029,
+      "9": 0.079,
+      "10": 0.001
+    },
+    "key_distances_A": {
+      "C2-H2a": 1.5659,
+      "H2a-Ow": 1.1672,
+      "Ow-Hw1": 1.0395,
+      "Hw1-O1": 1.5736
+    },
+    "hessian_wall_s": 381.09,
+    "coords_ang": [
+      [
+        -1.133281,
+        -0.313738,
+        -0.134494
+      ],
+      [
+        -1.151791,
+        0.949947,
+        -0.266738
+      ],
+      [
+        -2.05222,
+        -0.842275,
+        0.208654
+      ],
+      [
+        0.025139,
+        -1.099821,
+        -0.200258
+      ],
+      [
+        1.163482,
+        -0.638041,
+        -0.887421
+      ],
+      [
+        0.416683,
+        -0.227348,
+        1.03975
+      ],
+      [
+        -0.062565,
+        -2.189343,
+        -0.10077
+      ],
+      [
+        0.90528,
+        -0.399853,
+        -1.792589
+      ],
+      [
+        0.761448,
+        0.84453,
+        1.347318
+      ],
+      [
+        0.087486,
+        1.236377,
+        0.659747
+      ],
+      [
+        1.629523,
+        0.899964,
+        0.905471
+      ]
+    ]
+  },
+  "prfo_step1_bofill_receipt": {
+    "energy_ha": -305.192705476,
+    "max_force_eV_A": 0.070981,
+    "rms_force_eV_A": 0.034016,
+    "disp_max_A": 0.024,
+    "per_atom_forces_eV_A": {
+      "0_C": 0.0208,
+      "1_O": 0.0154,
+      "2_H": 0.011,
+      "3_C": 0.0141,
+      "4_O": 0.071,
+      "5_H": 0.0049,
+      "6_H": 0.0034,
+      "7_H": 0.07,
+      "8_O": 0.0354,
+      "9_H": 0.0054,
+      "10_H": 0.022
+    },
+    "low6_freqs_cm1_bofill": [
+      -1227.31,
+      64.55,
+      165.06,
+      259.57,
+      366.53,
+      427.74
+    ],
+    "mode1_mw_contrib_O2_H2o_rotor": {
+      "0_C": 0.0343,
+      "1_O": 0.1291,
+      "2_H": 0.0243,
+      "3_C": 0.0051,
+      "4_O": 0.0748,
+      "5_H": 0.0015,
+      "6_H": 0.0093,
+      "7_H": 0.6771,
+      "8_O": 0.0337,
+      "9_H": 0.0018,
+      "10_H": 0.0092
+    },
+    "overlap_with_exact_hess_mode0": 1.0,
+    "note": "Force bottleneck is solely soft OH rotor O2(4)-H2o(7) (0.0710 & 0.0700 eV/A, mode 1 = 31.2 cm-1 exact / 64.6 cm-1 Bofill, 67.7% H2o). Transferring protons H2a(5)=0.0049 and Hw1(9)=0.0054 eV/A are already tightly converged! Second Hessian aborted cleanly at 15-min wall-clock budget."
+  },
+  "ts_xyz_step12": "11\nTS_F1_enol_w1 s3_step12 DF-B3LYP/def2-SVP IEF-PCM(78.4) nu*=-1227.36cm-1 maxF=0.0699eV/A E=-305.19266278\nC     -1.133281    -0.313738    -0.134494\nO     -1.151791     0.949947    -0.266738\nH     -2.052220    -0.842275     0.208654\nC      0.025139    -1.099821    -0.200258\nO      1.163482    -0.638041    -0.887421\nH      0.416683    -0.227348     1.039750\nH     -0.062565    -2.189343    -0.100770\nH      0.905280    -0.399853    -1.792589\nO      0.761448     0.844530     1.347318\nH      0.087486     1.236377     0.659747\nH      1.629523     0.899964     0.905471",
+  "imag_mode_cart_prfo1_ov1p0": [
+    0.036506,
+    -0.049789,
+    0.019107,
+    0.026254,
+    0.032434,
+    0.018293,
+    0.014982,
+    -0.010795,
+    0.000753,
+    -0.058901,
+    -0.034935,
+    -0.078415,
+    0.000279,
+    0.00026,
+    0.020607,
+    0.322597,
+    0.696784,
+    0.538304,
+    0.026657,
+    -0.026808,
+    0.005915,
+    0.009031,
+    0.048387,
+    0.03116,
+    -0.017506,
+    -0.011779,
+    -0.019153,
+    -0.25056,
+    -0.06366,
+    -0.170404,
+    0.00068,
+    0.032941,
+    -0.012956
+  ],
+  "imag_mode_mw_prfo1_ov1p0": [
+    0.114374,
+    -0.15599,
+    0.059862,
+    0.094964,
+    0.117317,
+    0.066169,
+    0.013603,
+    -0.009801,
+    0.000684,
+    -0.184538,
+    -0.109452,
+    -0.245676,
+    0.001008,
+    0.000942,
+    0.074537,
+    0.292903,
+    0.632648,
+    0.488755,
+    0.024203,
+    -0.02434,
+    0.00537,
+    0.0082,
+    0.043934,
+    0.028292,
+    -0.063319,
+    -0.042604,
+    -0.069279,
+    -0.227496,
+    -0.0578,
+    -0.154719,
+    0.000617,
+    0.029909,
+    -0.011764
+  ],
+  "ts_single_points_step12": {
+    "svp_eps78p4": {
+      "energy_ha": -305.19266277956865,
+      "basis": "def2-SVP",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "grid_level": 2,
+      "lebedev_order": 17,
+      "dipole_com_debye": 2.4195,
+      "wall_s": 27.4
+    },
+    "svp_eps60p9": {
+      "energy_ha": -305.1925796229084,
+      "basis": "def2-SVP",
+      "solvent_model": "IEF-PCM",
+      "eps": 60.9,
+      "grid_level": 2,
+      "lebedev_order": 17,
+      "dipole_com_debye": 2.4164,
+      "wall_s": 12.7
+    },
+    "tzvp_eps78p4": {
+      "energy_ha": -305.5599655245026,
+      "basis": "def2-TZVP",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "dipole_com_debye": 2.5026,
+      "wall_s": 78.27
+    },
+    "tzvp_eps60p9": {
+      "energy_ha": -305.5598731410293,
+      "basis": "def2-TZVP",
+      "solvent_model": "IEF-PCM",
+      "eps": 60.9,
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "dipole_com_debye": 2.4985,
+      "wall_s": 39.69
+    }
+  },
+  "monomers_matched_sp": {
+    "glycolaldehyde": {
+      "source_geom": "results/rung4_self_copying_loop/checkpoints/monomer_glycolaldehyde.json",
+      "svp_eps78p4": {
+        "energy_ha": -228.88002800280015,
+        "basis": "def2-SVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 78.4,
+        "grid_level": 2,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.9448,
+        "wall_s": 12.98
+      },
+      "svp_eps60p9": {
+        "energy_ha": -228.8799707108767,
+        "basis": "def2-SVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 60.9,
+        "grid_level": 2,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.9407,
+        "wall_s": 6.38
+      },
+      "tzvp_eps78p4": {
+        "energy_ha": -229.15504182783633,
+        "basis": "def2-TZVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 78.4,
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "dipole_com_debye": 3.2589,
+        "wall_s": 32.16
+      },
+      "tzvp_eps60p9": {
+        "energy_ha": -229.1549764824241,
+        "basis": "def2-TZVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 60.9,
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "dipole_com_debye": 3.2536,
+        "wall_s": 17.66
+      }
+    },
+    "H2O": {
+      "source_geom": "results/rung4_self_copying_loop/checkpoints/monomer_H2O.json",
+      "svp_eps78p4": {
+        "energy_ha": -76.36754767822778,
+        "basis": "def2-SVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 78.4,
+        "grid_level": 2,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.2776,
+        "wall_s": 0.74
+      },
+      "svp_eps60p9": {
+        "energy_ha": -76.36749295457393,
+        "basis": "def2-SVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 60.9,
+        "grid_level": 2,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.2761,
+        "wall_s": 0.45
+      },
+      "tzvp_eps78p4": {
+        "energy_ha": -76.47347439906392,
+        "basis": "def2-TZVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 78.4,
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.4462,
+        "wall_s": 1.42
+      },
+      "tzvp_eps60p9": {
+        "energy_ha": -76.47341015589379,
+        "basis": "def2-TZVP",
+        "solvent_model": "IEF-PCM",
+        "eps": 60.9,
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "dipole_com_debye": 2.4442,
+        "wall_s": 0.95
+      }
+    }
+  },
+  "separated_monomer_dE_summary": {
+    "dE_el_sep_svp_eps78p4_kcal_mol": 34.4584,
+    "dE_el_sep_svp_eps60p9_kcal_mol": 34.4403,
+    "dE_el_sep_tzvp_eps78p4_kcal_mol": 43.0162,
+    "dE_el_sep_tzvp_eps60p9_kcal_mol": 42.9929,
+    "shift_tzvp_minus_svp_eps78p4_kcal_mol": 8.5578,
+    "shift_eps60p9_minus_eps78p4_svp_kcal_mol": -0.0181,
+    "shift_eps60p9_minus_eps78p4_tzvp_kcal_mol": -0.0233
+  },
+  "boys_bernardi_bsse_gas": {
+    "def2-SVP_gas": {
+      "basis": "def2-SVP",
+      "grid_level": 2,
+      "phase": "gas",
+      "fragment_A": "0..7 (C2H4O2, 32 e-, q=0, s=0)",
+      "fragment_B": "8..10 (H2O, 10 e-, q=0, s=0)",
+      "E_AB_ha": -305.178276491,
+      "E_A_alone_ha": -228.7701502,
+      "E_B_alone_ha": -76.353798619,
+      "E_A_ghostB_ha": -228.775246913,
+      "E_B_ghostA_ha": -76.364601704,
+      "BSSE_A_kcal_mol": 3.1982,
+      "BSSE_B_kcal_mol": 6.779,
+      "BSSE_total_kcal_mol": 9.9773,
+      "E_int_raw_kcal_mol": -34.0911,
+      "E_int_CP_kcal_mol": -24.1139,
+      "wall_s": 32.69
+    }
+  },
+  "bug_audit_check": {
+    "BUG_S3_01": "ALREADY_PATCHED \u2014 src/rung4_replication_kinetics.py lines 594-598 interpolate Rung 3 TS8 dG_rxn (-4.1356 kcal/mol @ 298.15 K -> -3.5556 kcal/mol @ 353.15 K); sprint3_replication_kinetics.json free_CH2O_fraction_TS8_353K = 0.0062647 matches -3.5556 kcal/mol exactly.",
+    "BUG_S3_02": "ALREADY_PATCHED \u2014 sprint3_ts_r08w1.json line 649 explicitly discloses +14.54 kcal/mol def2-SVP -> def2-TZVP separated dE_el_sep jump (17.24 -> 31.77 kcal/mol).",
+    "eps_78p4_vs_60p9_disclosure": "ALREADY_PRESENT \u2014 sprint3_replication_kinetics.json line 319 explicitly discloses eps=78.4 reuse vs real water eps(353 K) ~ 60.9."
+  },
+  "elapsed_sp_wall_s": 263.51,
+  "declared_assumptions": [
+    "Started from s3 Step 12 (maxF=0.0698 eV/A, Bofill neg=1), NOT Step 15.",
+    "11-atom DF-B3LYP/def2-SVP IEF-PCM(g=2, leb=17) analytical Hessian takes 381.1 s on 1 dedicated core (NOT 60-120 s).",
+    "ts_verified=false strictly because final maxF=0.0699 eV/A > 0.030 eV/A rubric limit (all transferring atoms <=0.021 eV/A; O2-H2o rotor holds 0.070 eV/A).",
+    "imag_mode_cart stored from prfo#1 Bofill state (overlap=1.000 with exact Step 12 Hessian mode; nu*=-1227.31 vs -1227.36 cm-1).",
+    "Separated-monomer SPs reuse Sprint 1 glycolaldehyde/H2O geometries (g=3, leb=11 opt) with fresh matched g=2/g=3 leb=17 SPs; Boys-Bernardi CP partitions neutral closed-shell C2H4O2 (0..7) and H2O (8..10) at def2-SVP gas (TZVP gas skipped for budget)."
+  ]
+}

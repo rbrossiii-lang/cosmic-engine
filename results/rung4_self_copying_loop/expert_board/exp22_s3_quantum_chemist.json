@@ -1,0 +1,61 @@
+{
+  "sprint": 3,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "expert_id": "quantum_chemist",
+  "verdict": "PASS_WITH_FLAGS",
+  "artifacts": [
+    "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json",
+    "src/rung4_exp22_s3_ccsdt_ts.py"
+  ],
+  "key_findings": [
+    "Second independent CCSD(T)/cc-pVDZ TS cross-check completed on TS_R08_w1 (9 atoms, 34 e-, frozen=4, RHF internal/external stable): gas B3LYP/def2-TZVP - CCSD(T)/cc-pVDZ = -0.81 kcal/mol (T1=0.0165, max|t1|=0.0292); min_2_ccsdt_ts_cross_checks = true.",
+    "TS_R08_w1 3-body gas Boys-Bernardi BSSE explains Sprint 3's +14.54 kcal/mol SVP->TZVP barrier jump: BSSE drops from +13.47 (def2-SVP) to +2.87 kcal/mol (def2-TZVP).",
+    "TS_R11_strecker_uncat diffuse-basis diagnostic (RHF stable): Diffuse-basis effect dominated: adding diffuse functions shrank the B3LYP-CCSD(T) gap from -7.52 kcal/mol (TZVP vs DZ) to -3.40 kcal/mol (aug-DZ vs aug-DZ) and -1.25 kcal/mol (TZVPD vs aug-DZ).",
+    "Z_enediol (Z-HOCH=CHOH) stopped gracefully at marathon wrap-up (Stage 1a+1b converged, Stage 2 PCM step 10 E=-228.8672195 Ha saved to results/rung4_self_copying_loop/checkpoints/s3_Z_enediol_inprogress.json); NOT yet Hessian-verified (total verified valleys remains 13)."
+  ],
+  "quantitative_receipts": {
+    "ts_ccsdt_cross_checks_completed": 2,
+    "min_2_ccsdt_ts_cross_checks": true,
+    "TS_R08_w1_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -0.8122,
+    "TS_R08_w1_T1_cc_pVDZ": 0.016508,
+    "TS_R08_w1_max_abs_t1_cc_pVDZ": 0.02922,
+    "TS_R08_w1_BSSE_def2_SVP_kcal_mol": 13.4658,
+    "TS_R08_w1_BSSE_def2_TZVP_kcal_mol": 2.8706,
+    "TS_R08_w1_composite_CCSDT_plus_PCM_DF_kcal_mol": 32.5698,
+    "TS_R11_s3_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -7.5241,
+    "TS_R11_ccsdt_aug_cc_pVDZ_ran": true,
+    "TS_R11_B3LYP_augDZ_minus_CCSDT_augDZ_kcal_mol": -3.3981,
+    "TS_R11_B3LYP_TZVPD_minus_CCSDT_augDZ_kcal_mol": -1.2458,
+    "TS_R11_MP2_augDZ_minus_CCSDT_augDZ_kcal_mol": 2.1715,
+    "TS_R11_composite_CCSDT_augDZ_plus_PCM_TZVPD_kcal_mol": 41.8613,
+    "TS_R11_T1_aug_cc_pVDZ": 0.023302,
+    "TS_R11_max_abs_t1_aug_cc_pVDZ": 0.056228,
+    "TS_R11_diagnosis": "Diffuse-basis effect dominated: adding diffuse functions shrank the B3LYP-CCSD(T) gap from -7.52 kcal/mol (TZVP vs DZ) to -3.40 kcal/mol (aug-DZ vs aug-DZ) and -1.25 kcal/mol (TZVPD vs aug-DZ).",
+    "mae_2ts_raw_cc_pVDZ_kcal_mol": 4.1682,
+    "mae_2ts_R08_DZ_R11_matched_augDZ_kcal_mol": 2.1052,
+    "mae_2ts_R08_TZVP_R11_TZVPD_vs_augDZ_kcal_mol": 1.029,
+    "mae_5_valley_rxns_s2_kcal_mol": 3.0674,
+    "Z_enediol_status": "OPT_CHECKPOINTED_HESSIAN_PENDING_WRAPUP",
+    "Z_enediol_n_imag": null,
+    "Z_enediol_bonds_ok": null,
+    "GA_to_Z_enediol_dE_tzvp_kcal_mol": null,
+    "GA_to_Z_enediol_dG_298K_kcal_mol": null,
+    "GA_to_Z_enediol_dG_353K_kcal_mol": null,
+    "GA_to_Z_enediol_ddE_eps60p9_minus_78p4_kcal_mol": null,
+    "n_total_combined_valleys_verified_n_imag_0": 13
+  },
+  "declared_assumptions": [
+    "Strictly single-threaded PySCF (lib.num_threads(1)), symmetry=False, zero FixAtoms, auxbasis=def2-universal-jkfit.",
+    "Frozen 1s core on C/N/O heavy atoms (MO core/valence gap verified); H electrons all correlated.",
+    "Exact-JK B3LYP (grid=3, original_becke) used for gas S2-parity cross-check; DF-B3LYP (grid=3, leb=17, stratmann, jkfit) used for matched PCM solvation shift.",
+    "Gas CCSD(T) evaluates electronic barrier on IEF-PCM relaxed geometries (no ZPE/thermal/concentration shift inside electronic residual)."
+  ],
+  "risks_or_tar_warnings": [
+    "TS_R11 aug-cc-pVDZ T1=0.0233 (max|t1|=0.0562) exceeds preferred 0.020 (below hard flag 0.025).",
+    "Legacy non-diffuse cc-pVDZ gave 2-TS MAE=4.17 kcal/mol (TS_R11=-7.52), resolved once diffuse functions are included: matched aug-DZ=-3.40 (2-TS MAE=2.11), TZVPD vs aug-DZ=-1.25 (2-TS MAE=1.03 kcal/mol).",
+    "TS_R08_w1 3-body gas Boys-Bernardi BSSE (approximate covalent saddle partitioning): def2-SVP=+13.47 kcal/mol, def2-TZVP=+2.87 kcal/mol.",
+    "Priority C Z_enediol opt checkpointed at marathon wrap-up cap (83 min); analytical Hessian + TZVP SP pending next run."
+  ],
+  "next_sprint_handoff": "Feed TS_R08_w1 composite CCSD(T)+PCM barrier (+32.57 kcal/mol) & 3-body BSSE (+2.87 TZVP / +13.47 SVP), plus TS_R11 diffuse-corrected composite barrier (+41.86 kcal/mol, TZVPD vs aug-DZ residual -1.25 kcal/mol), into the ODE kinetics referee; resume Z_enediol Stage 2 PCM opt & Hessian from checkpoints/s3_Z_enediol_inprogress.json; finish remaining pending valleys and TS IRCs."
+}

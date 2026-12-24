@@ -1,0 +1,557 @@
+{
+  "id": "TS_R08_taut_w1",
+  "sprint": 3,
+  "source_checkpoint": "results/rung4_self_copying_loop/checkpoints/_pkl_exp22/exp22_s2_r08_taut_w1_state.pkl",
+  "xc": "B3LYP",
+  "opt_basis": "def2-SVP",
+  "auxbasis": "def2-universal-jkfit",
+  "solvent_model": "IEF-PCM",
+  "eps": 78.4,
+  "grid_level": 2,
+  "lebedev_order": 17,
+  "becke_scheme": "original_becke",
+  "prune": "nwchem_prune",
+  "radi_method": "treutler_ahlrichs",
+  "symmetry": false,
+  "fixed_atoms": false,
+  "n_exact_hess": 3,
+  "hess_exact_at_latest": true,
+  "trust_bohr": 0.18,
+  "trust_A": 0.09525,
+  "latest_energy_ha": -246.130644758,
+  "latest_max_force_eV_A": 0.008948,
+  "latest_rms_force_eV_A": 0.004212,
+  "latest_key_distances_A": {
+    "O4-H5": 1.2097,
+    "H5-Ow": 1.2367,
+    "Ow-H8": 1.1889,
+    "H8-N2": 1.3272,
+    "C-N": 1.3024,
+    "C-O4": 1.2882
+  },
+  "latest_coords_ang": [
+    [
+      -0.591148,
+      -0.919333,
+      -0.004505
+    ],
+    [
+      -1.232273,
+      -1.819166,
+      0.005043
+    ],
+    [
+      0.70781,
+      -1.013497,
+      -0.011191
+    ],
+    [
+      1.090932,
+      -1.955756,
+      -0.00496
+    ],
+    [
+      -1.189295,
+      0.221562,
+      -0.010321
+    ],
+    [
+      -0.274118,
+      1.012671,
+      -0.01278
+    ],
+    [
+      0.898551,
+      1.405045,
+      -0.02914
+    ],
+    [
+      1.093352,
+      1.733907,
+      0.863766
+    ],
+    [
+      1.140574,
+      0.241119,
+      -0.015663
+    ]
+  ],
+  "history_s3": [
+    {
+      "step": 0,
+      "kind": "resume_s2_exact_hess",
+      "energy_ha": -246.127525691,
+      "max_force_eV_A": 0.832912,
+      "rms_force_eV_A": 0.647103,
+      "trust_bohr": 0.14,
+      "trust_A": 0.07408,
+      "n_neg_hess": 2,
+      "freqs_low4_cm1": [
+        -1512.73,
+        -82.19,
+        280.8,
+        548.61
+      ],
+      "h_contrib_mode0": {
+        "1": 0.0049,
+        "3": 0.0133,
+        "5": 0.4134,
+        "7": 0.013,
+        "8": 0.5091
+      },
+      "key_distances_A": {
+        "O4-H5": 1.2014,
+        "H5-Ow": 1.2284,
+        "Ow-H8": 1.1772,
+        "H8-N2": 1.3268,
+        "C-N": 1.2917,
+        "C-O4": 1.2921
+      },
+      "exact_hess": true
+    },
+    {
+      "step": 1,
+      "kind": "prfo",
+      "energy_ha": -246.129032575,
+      "dE_ha": -0.0015069,
+      "max_force_eV_A": 0.641673,
+      "rms_force_eV_A": 0.470594,
+      "disp_max_A": 0.07408,
+      "disp_max_bohr": 0.14,
+      "trust_used_bohr": 0.14,
+      "trust_next_bohr": 0.175,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.447,
+      "n_neg_hess_in": 2,
+      "n_neg_bofill_out": 2,
+      "bofill_low4_cm1": [
+        -1512.71,
+        -89.67,
+        366.74,
+        547.91
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0049,
+        "3": 0.0133,
+        "5": 0.4134,
+        "7": 0.013,
+        "8": 0.5091
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.206,
+        "H5-Ow": 1.2262,
+        "Ow-H8": 1.1775,
+        "H8-N2": 1.329,
+        "C-N": 1.2947,
+        "C-O4": 1.2909
+      },
+      "step_wall_s": 17.14
+    },
+    {
+      "step": 2,
+      "kind": "prfo",
+      "energy_ha": -246.130108108,
+      "dE_ha": -0.0010755,
+      "max_force_eV_A": 0.627585,
+      "rms_force_eV_A": 0.352457,
+      "disp_max_A": 0.09261,
+      "disp_max_bohr": 0.175,
+      "trust_used_bohr": 0.175,
+      "trust_next_bohr": 0.18,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4463,
+      "n_neg_hess_in": 2,
+      "n_neg_bofill_out": 2,
+      "bofill_low4_cm1": [
+        -1512.68,
+        -133.02,
+        532.28,
+        543.94
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0049,
+        "3": 0.0133,
+        "5": 0.4136,
+        "7": 0.013,
+        "8": 0.5092
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2113,
+        "H5-Ow": 1.2253,
+        "Ow-H8": 1.1791,
+        "H8-N2": 1.3313,
+        "C-N": 1.2982,
+        "C-O4": 1.2894
+      },
+      "step_wall_s": 17.33
+    },
+    {
+      "step": 3,
+      "kind": "prfo",
+      "energy_ha": -246.130330985,
+      "dE_ha": -0.0002229,
+      "max_force_eV_A": 0.442698,
+      "rms_force_eV_A": 0.223682,
+      "disp_max_A": 0.09525,
+      "disp_max_bohr": 0.18,
+      "trust_used_bohr": 0.18,
+      "trust_next_bohr": 0.18,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4457,
+      "n_neg_hess_in": 2,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.66,
+        237.87,
+        514.05,
+        544.3
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0132,
+        "5": 0.4139,
+        "7": 0.0129,
+        "8": 0.5092
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2097,
+        "H5-Ow": 1.2279,
+        "Ow-H8": 1.1826,
+        "H8-N2": 1.3286,
+        "C-N": 1.3008,
+        "C-O4": 1.2893
+      },
+      "step_wall_s": 16.26
+    },
+    {
+      "step": 4,
+      "kind": "prfo",
+      "energy_ha": -246.130584205,
+      "dE_ha": -0.0002532,
+      "max_force_eV_A": 0.288002,
+      "rms_force_eV_A": 0.134181,
+      "disp_max_A": 0.06633,
+      "disp_max_bohr": 0.1254,
+      "trust_used_bohr": 0.18,
+      "trust_next_bohr": 0.18,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4455,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.59,
+        249.4,
+        516.52,
+        547.16
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0131,
+        "5": 0.4139,
+        "7": 0.0129,
+        "8": 0.5093
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2155,
+        "H5-Ow": 1.2275,
+        "Ow-H8": 1.1829,
+        "H8-N2": 1.3323,
+        "C-N": 1.3026,
+        "C-O4": 1.2876
+      },
+      "step_wall_s": 16.05
+    },
+    {
+      "step": 5,
+      "kind": "prfo",
+      "energy_ha": -246.130608669,
+      "dE_ha": -2.45e-05,
+      "max_force_eV_A": 0.074282,
+      "rms_force_eV_A": 0.0379,
+      "disp_max_A": 0.03013,
+      "disp_max_bohr": 0.0569,
+      "trust_used_bohr": 0.18,
+      "trust_next_bohr": 0.18,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.445,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.55,
+        153.35,
+        543.73,
+        555.14
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.013,
+        "5": 0.4144,
+        "7": 0.0129,
+        "8": 0.509
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2116,
+        "H5-Ow": 1.2334,
+        "Ow-H8": 1.1868,
+        "H8-N2": 1.3288,
+        "C-N": 1.3027,
+        "C-O4": 1.2882
+      },
+      "step_wall_s": 14.5
+    },
+    {
+      "step": 6,
+      "kind": "prfo",
+      "energy_ha": -246.130597354,
+      "dE_ha": 1.13e-05,
+      "max_force_eV_A": 0.175198,
+      "rms_force_eV_A": 0.081193,
+      "disp_max_A": 0.02381,
+      "disp_max_bohr": 0.045,
+      "trust_used_bohr": 0.045,
+      "trust_next_bohr": 0.08,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.445,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.51,
+        305.06,
+        522.61,
+        550.72
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.013,
+        "5": 0.4142,
+        "7": 0.0129,
+        "8": 0.5093
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.209,
+        "H5-Ow": 1.2384,
+        "Ow-H8": 1.1898,
+        "H8-N2": 1.3264,
+        "C-N": 1.3024,
+        "C-O4": 1.2885
+      },
+      "step_wall_s": 18.94
+    },
+    {
+      "step": 7,
+      "kind": "prfo",
+      "energy_ha": -246.13062977,
+      "dE_ha": -3.24e-05,
+      "max_force_eV_A": 0.071838,
+      "rms_force_eV_A": 0.033576,
+      "disp_max_A": 0.02937,
+      "disp_max_bohr": 0.0555,
+      "trust_used_bohr": 0.08,
+      "trust_next_bohr": 0.1,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4451,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.51,
+        282.46,
+        526.59,
+        551.33
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0128,
+        "5": 0.4146,
+        "7": 0.0129,
+        "8": 0.509
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2111,
+        "H5-Ow": 1.2346,
+        "Ow-H8": 1.1874,
+        "H8-N2": 1.3285,
+        "C-N": 1.3025,
+        "C-O4": 1.2881
+      },
+      "step_wall_s": 15.08
+    },
+    {
+      "step": 8,
+      "kind": "prfo",
+      "energy_ha": -246.130638108,
+      "dE_ha": -8.3e-06,
+      "max_force_eV_A": 0.049913,
+      "rms_force_eV_A": 0.023071,
+      "disp_max_A": 0.01032,
+      "disp_max_bohr": 0.0195,
+      "trust_used_bohr": 0.1,
+      "trust_next_bohr": 0.125,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4452,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.51,
+        266.21,
+        526.0,
+        551.99
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0128,
+        "5": 0.4146,
+        "7": 0.0129,
+        "8": 0.5089
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2109,
+        "H5-Ow": 1.2347,
+        "Ow-H8": 1.1875,
+        "H8-N2": 1.3284,
+        "C-N": 1.3025,
+        "C-O4": 1.2881
+      },
+      "step_wall_s": 13.72
+    },
+    {
+      "step": 9,
+      "kind": "prfo",
+      "energy_ha": -246.130644247,
+      "dE_ha": -6.1e-06,
+      "max_force_eV_A": 0.025378,
+      "rms_force_eV_A": 0.012011,
+      "disp_max_A": 0.0138,
+      "disp_max_bohr": 0.0261,
+      "trust_used_bohr": 0.125,
+      "trust_next_bohr": 0.1562,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4452,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.53,
+        287.92,
+        520.94,
+        551.98
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0128,
+        "5": 0.4146,
+        "7": 0.0129,
+        "8": 0.5089
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2099,
+        "H5-Ow": 1.2363,
+        "Ow-H8": 1.1887,
+        "H8-N2": 1.3273,
+        "C-N": 1.3024,
+        "C-O4": 1.2882
+      },
+      "step_wall_s": 14.7
+    },
+    {
+      "step": 10,
+      "kind": "prfo",
+      "energy_ha": -246.130644758,
+      "dE_ha": -5e-07,
+      "max_force_eV_A": 0.008972,
+      "rms_force_eV_A": 0.004214,
+      "disp_max_A": 0.00216,
+      "disp_max_bohr": 0.0041,
+      "trust_used_bohr": 0.1562,
+      "trust_next_bohr": 0.18,
+      "chosen_mode_idx": 0,
+      "ov_prev": 1.0,
+      "ov_ref_h5h8": 1.0,
+      "ov_hint": 0.4453,
+      "n_neg_hess_in": 1,
+      "n_neg_bofill_out": 1,
+      "bofill_low4_cm1": [
+        -1512.58,
+        305.3,
+        480.63,
+        552.65
+      ],
+      "h_contrib_chosen": {
+        "1": 0.0048,
+        "3": 0.0128,
+        "5": 0.4144,
+        "7": 0.0129,
+        "8": 0.5091
+      },
+      "exact_hess": false,
+      "key_distances_A": {
+        "O4-H5": 1.2097,
+        "H5-Ow": 1.2367,
+        "Ow-H8": 1.1889,
+        "H8-N2": 1.3272,
+        "C-N": 1.3024,
+        "C-O4": 1.2882
+      },
+      "step_wall_s": 12.32
+    },
+    {
+      "step": 11,
+      "kind": "exact_hess_verify",
+      "energy_ha": -246.130644758,
+      "max_force_eV_A": 0.008948,
+      "rms_force_eV_A": 0.004212,
+      "n_imag": 1,
+      "n_imag_strict_1cm1": 1,
+      "freqs_low4_cm1": [
+        -1561.15,
+        261.11,
+        527.9,
+        547.75
+      ],
+      "ov_ref_h5h8": 0.9948,
+      "ov_hint": 0.4764,
+      "h_contrib_mode0": {
+        "1": 0.004,
+        "3": 0.0133,
+        "5": 0.422,
+        "7": 0.001,
+        "8": 0.51
+      },
+      "exact_hess": true,
+      "key_distances_A": {
+        "O4-H5": 1.2097,
+        "H5-Ow": 1.2367,
+        "Ow-H8": 1.1889,
+        "H8-N2": 1.3272,
+        "C-N": 1.3024,
+        "C-O4": 1.2882
+      },
+      "step_wall_s": 189.16
+    }
+  ]
+}
