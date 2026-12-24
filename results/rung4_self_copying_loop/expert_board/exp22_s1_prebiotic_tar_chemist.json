@@ -1,0 +1,58 @@
+{
+  "sprint": 1,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL_DIAGNOSTIC_PASS",
+  "key_findings": [
+    "Task 1 audit: BUG-S3-01 (353.15 K TS8 dG_rxn=-3.5556 kcal/mol interpolation in src/rung4_replication_kinetics.py), BUG-S3-02 (+14.54 kcal/mol BSSE warning in sprint3_ts_r08w1.json), and eps=78.4 vs 60.9 disclosure (sprint3_replication_kinetics.json line 319) were all ALREADY PATCHED/PRESENT; zero edits needed.",
+    "Exact DF-B3LYP/def2-SVP IEF-PCM(eps=78.4, g=2, leb=17) analytical Hessian at s3 Step 12 (381.1 s on 1 core) verified N_imag=1, nu*=-1227.36 cm^-1 (next modes +31.24, +163.33 cm^-1), relay mode overlap=0.4571, and 80.4% H participation on transferring protons H2a(5)=0.7248 & Hw1(9)=0.0790.",
+    "Honest ts_verified=false (maxF=0.0699 eV/A > 0.030 eV/A rubric cap): per-atom force audit at prfo#1 (ov=1.000) shows ALL transferring atoms converged (H2a=0.0049, Hw1=0.0054, C1=0.0208, O1=0.0154, C2=0.0141 eV/A); ONLY the soft O2(4)-H2o(7) rotor (mode 1=31.2 cm^-1 exact, 67.7% H2o) holds 0.0710/0.0700 eV/A and caused Cartesian P-RFO overshoot.",
+    "Huge BSSE/basis shift quantified: TS_F1_enol_w1 separated electronic barrier jumps +8.56 kcal/mol from def2-SVP (34.46 kcal/mol) to def2-TZVP (43.02 kcal/mol) at eps=78.4; gas Boys-Bernardi CP (def2-SVP, C2H4O2[0..7] + H2O[8..10]) measures BSSE_total=+9.98 kcal/mol (A=+3.20, B=+6.78 kcal/mol), explaining the SVP->TZVP jump.",
+    "353.15 K water dielectric check (eps=60.9 vs 78.4): TS raw shift is +0.058 kcal/mol (TZVP) and separated dE_el_sep shift is only -0.023 kcal/mol (TZVP) / -0.018 kcal/mol (SVP), confirming negligible dielectric error for this neutral complex."
+  ],
+  "quantitative_receipts": {
+    "BUG_S3_01_status": "ALREADY_PATCHED",
+    "BUG_S3_02_status": "ALREADY_PATCHED",
+    "eps_60p9_disclosure_status": "ALREADY_PRESENT",
+    "ts_verified": false,
+    "irc_verified": false,
+    "exact_hess_wall_s_1core": 381.09,
+    "E_ts_svp_eps78p4_ha": -305.19266278,
+    "E_ts_tzvp_eps78p4_ha": -305.55996552,
+    "E_ts_tzvp_eps60p9_ha": -305.5598731,
+    "n_imag_step12_exact": 1,
+    "nu_imag_cm1_step12_exact": -1227.36,
+    "max_force_eV_A_step12": 0.069945,
+    "rms_force_eV_A_step12": 0.0329,
+    "mode_overlap_relay_hint": 0.4571,
+    "H2a_5_imag_participation": 0.7248,
+    "Hw1_9_imag_participation": 0.079,
+    "dE_el_sep_svp_78p4_kcal_mol": 34.4584,
+    "dE_el_sep_tzvp_78p4_kcal_mol": 43.0162,
+    "shift_tzvp_minus_svp_kcal_mol": 8.5578,
+    "shift_eps60p9_minus_78p4_tzvp_kcal_mol": -0.0233,
+    "bsse_gas_svp_total_kcal_mol": 9.9773,
+    "bsse_gas_svp_C2H4O2_kcal_mol": 3.1982,
+    "bsse_gas_svp_H2O_kcal_mol": 6.779,
+    "E_int_distorted_raw_svp_gas_kcal_mol": -34.0911,
+    "E_int_distorted_CP_svp_gas_kcal_mol": -24.1139
+  },
+  "declared_assumptions": [
+    "1 dedicated CPU core (OMP/OPENBLAS/MKL/NUMEXPR=1, pyscf.lib.num_threads(1)), symmetry=False, zero FixAtoms, explicit auxbasis='def2-universal-jkfit', zero hardcoded machine paths.",
+    "11-atom DF-B3LYP/def2-SVP IEF-PCM(g=2, leb=17) analytical Hessian takes 381.1 s on 1 core (exceeds initial 60-120 s estimate); second Hessian aborted cleanly to respect wall-clock budget.",
+    "Separated monomer SPs reuse Sprint 1 glycolaldehyde/H2O geometries (opt at g=3, leb=11) with fresh matched g=2/g=3 leb=17 SPs.",
+    "Boys-Bernardi CP partitions distorted TS fragments into neutral closed-shell C2H4O2 (0..7, 32 e-) and H2O (8..10, 10 e-) at def2-SVP gas; E_int_raw=-34.09 kcal/mol reflects strong stabilization of distorted TS fragments (not relaxed-monomer barrier)."
+  ],
+  "risks_or_tar_warnings": [
+    "TAR/KINETIC WARNING: Even before ZPE/entropy penalties, neutral +1 H2O glycolaldehyde enolization carries dE_el_sep = +43.02 kcal/mol at def2-TZVP — far above the ~20-25 kcal/mol replication ceiling. Neutral 1-water formose initiation cannot outrun dilution/tar; OH- (diffuse SVPD/TZVPD), Mg2+/Fe2+, or +2 H2O cooperative bridges are required.",
+    "BSSE WARNING: Both TS_R08_w1 (+14.54 kcal/mol) and TS_F1_enol_w1 (+8.56 kcal/mol; gas SVP CP=+9.98 kcal/mol) show large def2-SVP -> def2-TZVP barrier jumps; never report def2-SVP barriers alone for water-bridged TSs."
+  ],
+  "artifacts": [
+    "src/rung4_exp22_ts_f1_enol_w1.py",
+    "results/rung4_self_copying_loop/exp22_s1_ts_f1_enol_w1.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_f1_enol_w1_steps.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_f1_enol_w1_live.log"
+  ],
+  "next_sprint_handoff": "Sprint 2 should polish TS_F1_enol_w1 from exp22_f1_enol_w1_steps.json step=0 (s3 step 12) by relaxing ONLY the soft O2(4)-H2o(7) torsion / using redundant internal coordinates (or damped BFGS orthogonal to mode 0) before running ONE 381 s final exact Hessian (converging maxF < 0.008 eV/A) + bidirectional IRC (budget ~20-25 min total on 1 core). Also compare against OH-/metal-catalyzed enolization since neutral +1 H2O barrier (+43.0 kcal/mol TZVP electronic) is kinetically dead."
+}

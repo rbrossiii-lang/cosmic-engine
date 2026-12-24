@@ -1,0 +1,161 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "audit_scope": {
+    "read_only": true,
+    "pyscf_executed": false,
+    "files_audited": [
+      ".agents/experts/safdi_blind_auditor.md",
+      ".agents/experts/PANEL_PROTOCOL.md",
+      "state/locked_rubric.json",
+      "results/rung4_self_copying_loop/exp22_s1_valleys.json",
+      "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+      "results/rung4_self_copying_loop/exp22_s1_ts_f1_enol_w1.json",
+      "src/rung4_exp22_valleys.py",
+      "src/rung4_exp22_irc_r11_r08.py",
+      "src/rung4_exp22_ts_f1_enol_w1.py"
+    ],
+    "note_cross_reference": "exp22_s1_valleys.json references sprint2_formose_valleys.json; read only for analytical recomputation of balanced reaction energies."
+  },
+  "key_findings": [
+    "PASS with 0 blocking physics, conservation, gatekeeping, or honesty failures; 7 medium/low hygiene and disclosure items logged for Sprint #2 cleanup.",
+    "state/locked_rubric.json untouched (mtime 2026-12-24 22:03 matching locked_before_solver_utc 2026-12-24T22:03:30Z; zero git diff). spine_guard.py check-drift and self-test (7/7 planted bugs caught, 0 false alarms) both passed.",
+    "All reported valleys verify N_imag=0 (3 new in exp22_s1_valleys.json + 9 Sprint 2 = 12 total; plus 4 matched monomers in exp22_s1_irc_r11_r08.json). TS_R11 (nu*=-454.74 cm^-1, maxF=0.00381 eV/A) and TS_R08_w1 (Sprint 3 Hessian reused, nu*=-1274.6 cm^-1, maxF=0.01712 eV/A) verify N_imag=1 with irc_verified=false honestly preserved. TS_F1_enol_w1 (Step 12, N_imag=1, nu*=-1227.36 cm^-1, maxF=0.06995 > 0.030 eV/A) honestly flags ts_verified=false and irc_verified=false.",
+    "100% of audited raw Hartree subtractions, atom/charge/spin balances (11/11 reactions), sigma_ideal corrections (CH2(OH)2 gauche-gauche C2 RT ln 2 = +0.4107 / +0.4864 kcal/mol), Eyring+Wigner clocks (TS_R11 & TS_R08_w1 at 298.15/353.15 K, eps=78.4/60.9), Boys-Bernardi CP BSSE (TS_R08_w1 3-body SVP 13.4647 vs TZVP 2.8716 = 81.10% of +13.0612 gas shift; TS_F1_enol_w1 2-body SVP 9.9773), and eps=60.9-78.4 shifts reproduce analytically to <=0.001 kcal/mol.",
+    "Code hygiene clean across all 3 src/rung4_exp22_*.py files: 0 real /home/ or /Users/ paths (comment only in irc L13), 0 symmetry=True, 0 FixAtoms/constraints, 0 hardcoded lookup rates, explicit auxbasis='def2-universal-jkfit' and single-thread PySCF throughout. Zero grid=2/grid=3 mixing inside any dE_el subtraction."
+  ],
+  "quantitative_receipts": {
+    "locked_rubric_untouched": true,
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7)",
+    "code_hygiene": {
+      "real_home_paths": 0,
+      "symmetry_true": 0,
+      "fix_atoms_or_constraints": 0,
+      "lookup_rates": 0,
+      "explicit_def2_universal_jkfit": true,
+      "single_thread_pyscf": true
+    },
+    "valleys_verified_n_imag_0": {
+      "exp22_s1_new": ["glycolaldehyde", "HCONH2", "CH2(OH)2"],
+      "exp22_s1_combined_total": 12,
+      "irc_matched_monomers": ["CH2O", "H2O", "HCN", "HN=CHOH"],
+      "all_zero_imag": true
+    },
+    "ts_flags_verified": {
+      "TS_R11_strecker_uncat": {"n_imag": 1, "nu_cm1": -454.74, "maxF_eV_A": 0.003807, "ts_verified": true, "irc_verified": false},
+      "TS_R08_w1": {"n_imag": 1, "nu_cm1": -1274.6, "maxF_eV_A": 0.01712, "ts_verified": true, "fresh_hess_in_s1": false, "irc_verified": false},
+      "TS_F1_enol_w1": {"n_imag": 1, "nu_cm1": -1227.36, "maxF_eV_A": 0.069945, "ts_verified": false, "irc_verified": false, "irc_connected": false}
+    },
+    "recomputed_valleys_reactions_kcal_mol": {
+      "R_hcn_hydrolysis_step2": {"dE_sp": -15.8420, "dG298_id": -16.1989, "dG353_id": -16.2528, "match": true},
+      "R_cannizzaro_alkaline_TZVPD": {"dE_sp": -57.6093, "dG298_id": -45.9283, "dG353_id": -44.6332, "match": true},
+      "F_net_C2_plus_2CH2O": {"dE_sp": -21.2350, "dG298_id": -8.8493, "dG353_id": -7.2978, "match": true},
+      "R_cannizzaro_neutral": {"dE_sp": -29.4570, "dG298_id": -16.8655, "dG353_id": -15.4802, "match": true},
+      "R_hydr_CH2O_bare_pcm": {"dE_sp": -9.3623, "dG298_id": 3.5313, "dG_box_0p1M_pH7_298K": 1.1517, "match": true},
+      "balance_errors": 0,
+      "CH2OH2_sigma_corr_298K_353K": [0.410679, 0.486438],
+      "G_tzvp_minus_G_opt_identity_err_ha": 0.0
+    },
+    "recomputed_TS_R11_kinetics": {
+      "dE_el_sep_eps78p4_kcal_mol": 40.6644,
+      "dE_el_sep_eps60p9_kcal_mol": 40.7711,
+      "ddE_eps60p9_minus_78p4_kcal_mol": 0.1067,
+      "298K_eps78p4_kappa_wigner": 1.2006,
+      "298K_eps78p4_t_half_ps_Wigner_1M_0p1M": ["4.82e+14 yr", "4.82e+15 yr"],
+      "353K_eps78p4_kappa_wigner": 1.1430,
+      "353K_eps78p4_t_half_ps_Wigner_1M_0p1M": ["5.38e+09 yr", "5.38e+10 yr"],
+      "353K_eps60p9_kappa_wigner": 1.1430,
+      "353K_eps60p9_t_half_ps_Wigner_1M_0p1M": ["6.26e+09 yr", "6.26e+10 yr"],
+      "max_k_TST_rel_err": 7e-5
+    },
+    "recomputed_TS_R08_w1_bsse_and_eps": {
+      "nao_sum_check_SVP_TZVP": ["33+24+24=81", "68+43+43=154"],
+      "SVP_BSSE_3body_kcal_mol": 13.4647,
+      "TZVP_BSSE_3body_kcal_mol": 2.8716,
+      "gas_raw_TZVP_minus_SVP_kcal_mol": 13.0612,
+      "gas_CP_TZVP_minus_SVP_kcal_mol": 2.4681,
+      "BSSE_reduction_kcal_mol": 10.5931,
+      "BSSE_pct_of_gas_raw_shift": 81.10,
+      "E_int_CP_plus_def_identity_err_kcal_mol": 0.0,
+      "ddE_sep_eps60p9_minus_78p4_kcal_mol": -0.0418,
+      "t_half_Wig_55p5M_298_353_78_353_61": ["4.47e+10 yr", "9.62e+06 yr", "9.06e+06 yr"]
+    },
+    "recomputed_TS_F1_enol_w1": {
+      "dE_el_sep_svp_eps78p4_kcal_mol": 34.4584,
+      "dE_el_sep_tzvp_eps78p4_kcal_mol": 43.0162,
+      "shift_tzvp_minus_svp_kcal_mol": 8.5578,
+      "shift_eps60p9_minus_78p4_tzvp_kcal_mol": -0.0233,
+      "gas_SVP_BSSE_total_kcal_mol": 9.9773,
+      "gas_SVP_BSSE_A_B_kcal_mol": [3.1982, 6.7790],
+      "gas_SVP_E_int_raw_CP_kcal_mol": [-34.0911, -24.1139],
+      "xyz_electrons": 42,
+      "imag_mode_norms": [1.0, 1.0],
+      "cross_script_GA_TZVP_diff_kcal_mol": -0.001409,
+      "cross_script_H2O_TZVP_diff_kcal_mol": 0.001386
+    }
+  },
+  "bugs_and_undeclared_assumptions": [
+    {
+      "id": "BUG_S1_01",
+      "severity": "MEDIUM",
+      "file": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json & src/rung4_exp22_irc_r11_r08.py:1802",
+      "category": "prose_disclosure_vs_std_state_compression",
+      "description": "declared_assumptions states 'RT ln(24.46) = +1.894 kcal/mol (298.15 K) and +2.243 kcal/mol (353.15 K) applied via compute_rrho_thermo G_1M_rrho_ha'. At 353.15 K and 1 atm, ideal gas V_m = RT/P = 28.98 L/mol gives +2.3626 kcal/mol (which exp22_s1_valleys.json applies), NOT RT ln(24.46) = +2.2436 kcal/mol (0.119 kcal/mol gap). Audit compute_rrho_thermo directly in Sprint #2 to verify whether 2.2436 or 2.3626 was actually applied to TS_R11/TS_R08_w1."
+    },
+    {
+      "id": "BUG_S1_02",
+      "severity": "MEDIUM",
+      "file": "src/rung4_exp22_valleys.py:175, src/rung4_exp22_irc_r11_r08.py, src/rung4_exp22_ts_f1_enol_w1.py",
+      "category": "grid_becke_lebedev_heterogeneity",
+      "description": "No grid=2/grid=3 mixing occurs inside any dE_el subtraction (all SPs strictly matched). However: (a) valleys uses explicit treutler_ahlrichs+stratmann while irc and ts_f1 leave PySCF default original_becke (disclosed CH2O parity -2.3e-6 kcal/mol; cross-script GA/H2O TZVP diffs +-0.0014 kcal/mol); (b) combined valley geometries/frequencies mix Sprint 2/promoted GA opt/Hess (grid=3, leb=11; note GA E_tzvp_ckpt_diff=-0.0982 kcal/mol on leb=11->17) with new HCONH2/CH2(OH)2/anions (grid=2, leb=17); (c) gas BSSE runs grid=3 on TS_R08_w1 vs grid=2 on TS_F1_enol_w1."
+    },
+    {
+      "id": "BUG_S1_03",
+      "severity": "MEDIUM",
+      "file": "results/rung4_self_copying_loop/exp22_s1_ts_f1_enol_w1.json:370-402 & src/rung4_exp22_ts_f1_enol_w1.py:1249",
+      "category": "bsse_covalent_partition_and_missing_json_caveat",
+      "description": "At s3 Step 12, transferring proton H2a(5) sits closer to water Ow(8) (1.1672 A) than to C2(3) (1.5659 A), yet Fragment A assigns H2a to C2H4O2 (0..7) and Fragment B assigns H2O (8..10). Thus BSSE_B=6.7790 kcal/mol (68% of 9.9773) conflates partial covalent bond-sharing with H-bond BSSE. The code writes this caveat in _build_payload (L1249), but the saved JSON declared_assumptions (L396-402) omits it."
+    },
+    {
+      "id": "BUG_S1_04",
+      "severity": "MEDIUM",
+      "file": "results/rung4_self_copying_loop/exp22_s1_valleys.json:793,824-851",
+      "category": "incomplete_eps609_and_bare_pcm_hydration_miss",
+      "description": "exp22_s1_valleys.json hit wall budget with n_eps609_sp_completed=0 (all 11 reactions have ddE_eps60p9_minus_78p4=null) and 8/11 queued valleys deferred (including critical def2-SVPD anions glycolaldehyde_enolate_SVPD and CH3O_minus_SVPD). Also bare-PCM R_hydr_CH2O gives dG_box(0.1 M, 298 K)=+1.1517 kcal/mol (predicts free CH2O dominates, missing locked_rubric.json BM_CH2O_HYDRATION_EXT_SANITY <1% free), confirming explicit H2O clusters (TS8) are mandatory for hydration masking."
+    },
+    {
+      "id": "BUG_S1_05",
+      "severity": "LOW",
+      "file": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json:470",
+      "category": "native_pyscf_symmetry_pitfall",
+      "description": "monomers.H2O.native_thermo_crosscheck records native_sym_number=1 vs true C2v rot_sym=2 (caused by symmetry=False + residual force 0.002044 eV/A). Custom rot_sym=2 handles this properly, avoiding a 0.411 kcal/mol (298 K) / 0.486 kcal/mol (353 K) error if G_native_pyscf_1atm_ha were ever read directly."
+    },
+    {
+      "id": "BUG_S1_06",
+      "severity": "LOW",
+      "file": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json:266,830-835",
+      "category": "gas_vs_pcm_bsse_gap_and_t1_diagnostic",
+      "description": "Gas-phase BSSE explains 81.10% (10.5931/13.0612) of the gas TZVP-SVP jump on TS_R08_w1, leaving +2.4681 kcal/mol intrinsic basis shift in gas vs +14.54 kcal/mol previously seen in IEF-PCM (+1.48 kcal/mol extra PCM basis shift). Also TS_R11 Sprint 3 CCSD(T)/cc-pVDZ T1=0.024566 sits just below the 0.025 hard flag (honestly disclosed)."
+    },
+    {
+      "id": "BUG_S1_07",
+      "severity": "LOW",
+      "file": "exp22_s1_irc_r11_r08.json:328,427,543,656 & exp22_s1_valleys.json:360 & exp22_s1_ts_f1_enol_w1.json:161",
+      "category": "cosmetic_schema_fields",
+      "description": "(a) irc monomers store positive min_real_freq_cm1 inside field imag_freq_cm1 (HCN=794.2, H2O=1623.05, HN=CHOH=587.01, CH2O=1203.69; n_imag=0). (b) HCONH2 XYZ comment prints E_TZVPD=0.00000000 (valleys.py:623) while JSON numeric E_tzvpd_ha is correctly null. (c) TS_F1 stores imag_mode_cart from Bofill PRFO step 1 instead of exact Step 12 Hessian (overlap=1.0, honestly disclosed). (d) TS_R08_w1 ts_verified=true reuses Sprint 3 Hessian rather than fresh Sprint #1 re-Hessian (honestly disclosed)."
+    }
+  ],
+  "declared_assumptions": [
+    "Audit strictly analytical (Python 3.12 stdlib) with zero PySCF execution and zero reads of other expert cards.",
+    "Electronic energy checks use 1 Ha = 627.5094740631 kcal/mol, R = 1.98720425864083e-3 kcal/(mol*K), and 1 yr = 365.25 * 86400 s."
+  ],
+  "risks_or_tar_warnings": [
+    "Do not promote TS_F1_enol_w1 or TS_R11/TS_R08_w1 IRC statuses into Rung 4 ODE pass gates until TS_F1 maxF <= 0.030 eV/A (OH rotor O2-H2o) and both GS2 IRCs complete with N_imag=0 endpoint Hessians and closure err <= 0.001 kcal/mol.",
+    "Unverified multi-reference sensitivity on TS_R11 (T1=0.024566) and missing def2-SVPD anions (glycolaldehyde_enolate_SVPD, CH3O_minus_SVPD) remain primary scientific risks for Sprint #2."
+  ],
+  "next_sprint_handoff": "PASS with 7 Sprint #2 fixes: (1) reconcile RT ln(RT/P)=2.3626 vs prose 'RT ln(24.46)=2.243' at 353.15 K in compute_rrho_thermo/irc JSON; (2) standardize becke_scheme=stratmann and document leb=11/17 + gas BSSE grid=2/3 parity; (3) add H2a covalent-partition BSSE caveat to TS_F1 JSON; (4) complete deferred SVPD anions + eps=60.9 valley SPs (and keep explicit H2O TS8 for CH2O hydration); (5) fix cosmetic imag_freq_cm1 label on IRC monomers and HCONH2 XYZ E_TZVPD=0.0; (6) resume TS_R11 minus GS2 IRC from step 12, run TS_R08_w1 GS2 IRC + fresh Hessian, and polish TS_F1 O2-H2o rotor below 0.030 eV/A."
+}
