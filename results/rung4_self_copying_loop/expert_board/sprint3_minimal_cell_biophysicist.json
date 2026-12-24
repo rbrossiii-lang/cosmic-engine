@@ -1,0 +1,76 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "expert_id": "minimal_cell_biophysicist",
+  "verdict": "EXPLORATORY_PASS_EXIT_GATE_OPEN",
+  "key_findings": [
+    "Built src/rung4_replication_kinetics.py (zero PySCF CPU, zero /home/ paths, zero fitted biological rates, zero A+B->2A shortcuts) integrating the strictly atom-conserving 15-species, 11-reaction coupled mass-action ODE network (Radau with exact analytical Jacobian verified to 1.37e-13 rel err).",
+    "Exact conservation & thermodynamics verified: max [C,H,O,N] atom drift = 3.695e-13 M across batch AND analytical CSTR flow modes (< 1e-11 target); detailed balance error = 1.178e-16; Rung 3 TS8_CH2O_3H2O_w2 anchor reproduced (t1/2 = 145.67 ms vs 145.65 ms scorecard, rel err 8.65e-5 from 4-decimal rounding).",
+    "Rung 3 hydration masking imposes a ~3.5-3.9 kcal/mol critical barrier penalty at 298.15 K: TS8 dG_rxn=-4.1356 kcal/mol leaves only 0.0929% free CH2O at 298.15 K (0.2751% at 353.15 K), vs ~41.4% in R10 separated CCSD(T)/CBS IEF-PCM (-0.207 kcal/mol). On the 11x11 phase grid (298.15 K, pure CH2O), 18/121 cells flip from life_zone (unmasked) to hydration_stall_zone (masked).",
+    "At (dG‡_formose=16, dG‡_tar=16 kcal/mol, 298.15 K), unmasked CH2O hits 1.909 doublings (G_peak=10.34, t_dbl=2.63 s) before Cannizzaro eventually takes 98.5% of carbon at equilibrium—proving self-copying is a transient kinetic burst, never a thermodynamic equilibrium state. With TS8 mask ON, the exact same point yields 0.0 doublings (G_peak=1.004, 66.0% Cannizzaro carbon death).",
+    "Critical barrier ceiling (dG‡_max, masked, 1e6 s horizon): 20.29-20.34 kcal/mol at 298.15 K vs 22.27-24.93 kcal/mol at 353.15 K (hot-vent +4.6 kcal/mol boost). Adding 50 mM HCN doubles tar_death_zone (15 -> 31 cells at 298.15 K) via fast Strecker cyanohydrin food-sponging.",
+    "Chemostat dilution trap (Rung 4 -> Rung 5 physics bridge): at (18/26 kcal/mol, 298.15 K), critical washout rate D_crit = 3.16e-5 s^-1 (min residence time ~8.8 hr). Any open vent plume mixing faster than ~9 hours washes out the replicator—quantitatively motivating Rung 5's semi-permeable bubble wall or mineral pore.",
+    "Eigen-like sensitivity tornado (±2 kcal/mol) ranks the 3 dominant levers: (1) dG_rxn:R1_hyd (swing 8.55 doublings), (2) dG_rxn:R2_enol (8.49 doublings, swing log10G=2.57), (3) dG‡:R3_aldol1 (8.48 doublings, swing log10G=2.55), followed by R4_aldol2 and R8_R11_strecker."
+  ],
+  "quantitative_receipts": {
+    "script": "src/rung4_replication_kinetics.py",
+    "output_json": "results/rung4_self_copying_loop/sprint3_replication_kinetics.json",
+    "overall_run_mode": "EXPLORATORY_PARAMETRIC_SWEEP",
+    "exit_gate_eligible": false,
+    "verified_irc_barriers_ingested": "1/11 (R1_hyd = Rung 3 TS8_CH2O_3H2O_w2)",
+    "verified_valley_dg_1m_ingested": "2/10 (R9_cannizzaro=-16.8669, R6_R08_w1=+1.9365 kcal/mol at 298.15 K)",
+    "runtime_s": 59.79,
+    "max_atom_drift_batch_and_cstr_M": 3.695e-13,
+    "detailed_balance_max_rel_err": 1.178e-16,
+    "jacobian_max_rel_err": 1.372e-13,
+    "free_ch2o_frac_TS8_298K": 0.000929,
+    "free_ch2o_frac_TS8_353K": 0.002751,
+    "phase_zones_298K_pure": {
+      "life_zone": 48,
+      "tar_death_zone": 15,
+      "hydration_stall_zone": 18,
+      "washout_zone": 40
+    },
+    "phase_zones_353K_pure": {
+      "life_zone": 61,
+      "tar_death_zone": 26,
+      "hydration_stall_zone": 16,
+      "washout_zone": 18
+    },
+    "phase_zones_298K_50mM_HCN": {
+      "life_zone": 48,
+      "tar_death_zone": 31,
+      "hydration_stall_zone": 17,
+      "washout_zone": 25
+    },
+    "dg_formose_max_298K_masked_kcal": 20.336,
+    "dg_formose_max_298K_unmasked_kcal": 24.203,
+    "dg_formose_max_353K_masked_kcal": 24.934,
+    "dg_formose_max_353K_unmasked_kcal": 28.801,
+    "critical_washout_D_crit_s_inv": 3.162e-5,
+    "min_residence_time_hr": 8.78,
+    "sprint3_ts_context_not_yet_irc_ingested": {
+      "TS_R08_w1_sep55p5M_dG_dag_298K_kcal": 42.9907,
+      "TS_R08_w1_t_half_Wigner_298K_yr": 4.47e10,
+      "TS_R11_strecker_uncat_ts_verified": true,
+      "TS_R11_strecker_uncat_irc_verified": false
+    }
+  },
+  "declared_assumptions": [
+    "10/11 network reactions lack IRC-verified Rung 4 DFT transition states and are strictly labeled EXPLORATORY_PARAMETRIC_SWEEP; Exit Gate remains OPEN.",
+    "C3 (glyceraldehyde/DHA) and C4 (erythrose/erythrulose) are lumped sugar pools; C3->C4 aldol lumps C3 enolization.",
+    "Unverified formose/tar valleys use disclosed exploratory dG_1M estimates yielding net 2 CH2O -> C2 dG_1M = -18.0 kcal/mol (comparable to R9 Cannizzaro -16.87 / -19.25 kcal/mol at 55.5 M H2O).",
+    "NOTE-R4-01 basis disclosure: R9_cannizzaro uses Sprint 2 def2-TZVP (-16.8669 kcal/mol); all-TZVPD offset is +0.8142 kcal/mol (-16.0527 kcal/mol).",
+    "TS8 pseudo-1st-order cluster rate & dG_rxn (-4.1356 kcal/mol) converted to explicit [H2O]=55.5 M 2nd-order mass action with zero double-counting.",
+    "pKw(298.15 K)=14.00, pKw(353.15 K)=12.60; conservative Smoluchowski T/T0 diffusion cap (7.0e9 -> 8.2913e9 M^-1 s^-1).",
+    "pH x T scan uses exploratory OH- general-base barriers (formose=14, aldol=12, Cannizzaro=16, C5=14 kcal/mol) awaiting PySCF verification.",
+    "Dynamic loader requires ts_verified==True AND irc_verified==True AND n_imag==1; Sprint #3 TS_R08_w1 & TS_R11_strecker_uncat are therefore rightly excluded until Sprint #4 IRC closure."
+  ],
+  "risks_or_tar_warnings": [
+    "Hydration-model sensitivity is the #1 tornado driver (8.55 doublings swing): TS8 cluster (-4.14 kcal/mol, 0.093% free CH2O) vs separated R10 CCSD(T)/CBS IEF-PCM (-0.21 kcal/mol, 41.4% free CH2O) is a ~445x free-monomer uncertainty that Sprint #4 must resolve with explicit-solvent CCSD(T)/CBS + SMD.",
+    "Batch Cannizzaro equilibrium death: even in life_zone runs at (16/16), 98.5% of carbon eventually lands in HCOOH+CH3OH—Rung 4/5 requires continuous disequilibrium feeding (chemostat/vent flow).",
+    "HCN hydrolysis (R08_w1) is kinetically frozen (4.47e10 yr partial Sprint #3 estimate), making Strecker cyanohydrin formation (R11)—NOT hydrolysis—the real HCN threat to CH2O pools.",
+    "In dilute food ([CH2O]_0 <= 0.01 M) with 50-100 mM HCN, Strecker traps 85-99% of carbon and prevents even 1 doubling."
+  ],
+  "next_sprint_handoff": "In Sprint #4, close IRCs on TS_R08_w1, TS_R11_strecker_uncat, TS_F1_enol_w1, TS_Cannizzaro_neutral/OH, TS_F2_aldol, TS_F4_retro_aldol, TS_MGX_dehyd, and TS_C5_tar, then invoke `python src/rung4_replication_kinetics.py --recompute`. Note R1_hyd vs R10 free-CH2O audit and R2_enol / R3_aldol1 dominate G—prioritize those formose TSs and glycolaldehyde/C2_enol valleys above R08_w1 (which is frozen >1e10 yr)."
+}

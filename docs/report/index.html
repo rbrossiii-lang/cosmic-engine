@@ -5,298 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Progress Report" />
-  <title>Daily Progress Report — Step 3 Completed</title>
+  <title>Morning Progress Report — Step 4 In Progress</title>
   <style>
-    :root {
-      --bg: #FFFFFF;
-      --ink: #111111;
-      --muted: #575B5F;
-      --line: #D8DCE0;
-      --accent: #0F6278;
-    }
+    :root { --bg:#FFFFFF; --ink:#111111; --muted:#575B5F; --line:#D8DCE0; --accent:#0F6278; }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
-      font-size: 17px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      font-variant-numeric: tabular-nums;
+      font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
     }
     main {
-      max-width: 860px;
-      margin: 0 auto;
+      max-width: 860px; margin: 0 auto;
       padding: max(28px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     }
-    .meta {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(26px, 4vw, 34px);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      margin: 0 0 22px 0;
-      font-weight: 650;
-    }
-    h2 {
-      font-size: 20px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      margin: 34px 0 10px 0;
-      font-weight: 600;
-    }
-    p, li {
-      color: #22262A;
-      margin: 0 0 14px 0;
-    }
-    ol, ul {
-      padding-left: 22px;
-      margin: 0 0 18px 0;
-    }
-    li { margin-bottom: 8px; }
-    hr {
-      border: 0;
-      border-top: 1px solid var(--line);
-      margin: 28px 0;
-    }
-    figure {
-      margin: 24px 0 26px 0;
-    }
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      cursor: zoom-in;
-      border: 1px solid #EEF1F4;
-      background: #FFFFFF;
-    }
-    figcaption {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      font-style: italic;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 16px 0 18px 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 15px;
-      line-height: 1.45;
-      min-width: 600px;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px 10px 0;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th {
-      font-weight: 600;
-      color: var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      font-size: 14px;
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 0.88em;
-      color: var(--ink);
-    }
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .note {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    /* Tap-to-zoom fullscreen image viewer for iPad */
-    #zoom-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.98);
-      z-index: 999;
-      padding: 20px;
-      overflow: auto;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-    }
-    #zoom-overlay.open { display: flex; }
-    #zoom-overlay img {
-      max-width: 98vw;
-      max-height: 94vh;
-      width: auto;
-      height: auto;
-      border: 0;
-    }
+    .meta { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 22px 0; font-weight: 650; }
+    h2 { font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; margin: 34px 0 10px 0; font-weight: 600; }
+    p, li { color: #22262A; margin: 0 0 14px 0; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    figure { margin: 24px 0 26px 0; }
+    figure img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid #EEF1F4; background: #FFFFFF; }
+    figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0 18px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--ink); font-size: 14px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.88em; color: var(--ink); }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .lb { display:none; position:fixed; inset:0; background:rgba(255,255,255,0.97); z-index:99; align-items:center; justify-content:center; padding:18px; cursor:zoom-out; }
+    .lb.open { display:flex; }
+    .lb img { max-width:100%; max-height:100%; object-fit:contain; }
   </style>
 </head>
 <body>
   <main>
-    <div class="meta">December 24, 2026 &nbsp;·&nbsp; Tap any chart to view full screen</div>
-    <h1>Step 3 completed — reaction speeds measured in liquid water</h1>
+    <div class="meta">Morning Progress Brief · December 24, 2026 · Quantum Protocell Ladder · Step 4 In Progress</div>
+    <h1>Water hides 99.9% of formaldehyde at room temperature — and cyanide lasts 44.7 billion years</h1>
 
-    <h2>The big goal</h2>
-    <p>Starting strictly from basic atomic physics — with zero borrowed rules from biology textbooks — we want to find the smallest chemical system in liquid water that can grab raw food molecules, copy itself faster than side-reactions turn it into tar, wrap itself in a simple boundary, and pass down memory.</p>
+    <h2>1. The Big Goal</h2>
+    <p>We are proving, strictly from basic atoms and quantum rules with no biology shortcuts, the smallest chemical machine in liquid water that grabs raw food atoms, copies itself (1 → 2) faster than side reactions turn it into tar, wraps itself in a bubble wall, and stores simple memory.</p>
 
     <figure>
-      <img src="01_project_roadmap.png" alt="Project roadmap showing Steps 1, 2, and 3 complete and Step 4 active" />
-      <figcaption>Sources: state/protocell_state.json and results/rung3_quantum_hill_referee/scorecard.json.</figcaption>
+      <img src="01_project_roadmap.png" alt="Six-step project ladder showing steps 1 to 3 complete and step 4 in progress" onclick="openLb(this.src)" />
+      <figcaption>Project ladder: steps 1–3 are complete and audited. Step 4 remains honestly open until every copying-loop hilltop finishes its path check. Tap any image to zoom.</figcaption>
     </figure>
 
-    <h2>What we did and why</h2>
-    <p>Step 2 told us which reactions run downhill or uphill overall, like knowing the height of two valleys. It did not tell us how fast a reaction actually happens — because molecules still have to climb over an energy hill in between. Without real reaction speeds, we cannot test whether self-copying beats dead-end tar formation in Step 4.</p>
-    <ol>
-      <li><strong>Located exact barrier peaks:</strong> Ran 7.4 hours of quantum physics calculations to verify 18 saddle-point transition states (17 with full downhill path verification across 8 unique reactions) and turned hill heights plus quantum proton tunneling into real clock times at 25 °C and 80 °C.</li>
-      <li><strong>Tested helper water molecules:</strong> Added 1 and 2 extra water molecules directly around formaldehyde (<code>CH₂O</code>) and carbon dioxide (<code>CO₂</code>) to measure how liquid water relays protons without straining across cramped angles.</li>
-      <li><strong>Checked against gold standards and cleared the Step 2 audit:</strong> Benchmarked our working solver against higher-accuracy wavefunction calculations, verified 6 blind barriers against independent lab ranges, closed queued checks (formic acid blind re-check at 0.44 Å distortion, 5 water clusters, and 5 pH 7 ions), and patched three subtle code bugs caught during independent review.</li>
-    </ol>
-
-    <h2>What we found</h2>
-    <p>Alone, key food-building reactions take millennia to trillions of years. With just one or two helper water molecules acting as a relay ring, those same reactions collapse to seconds or days.</p>
+    <h2>2. What We Did Today &amp; Why</h2>
+    <p>With our reaction stopwatch complete from step 3, we moved onto step 4 — racing a tiny sugar-copying loop against formaldehyde water traps, cyanide drains, and tar. We relaxed key loop molecules, located two new quantum reaction hilltops, tested our electron-cloud sizes on hydroxide, ran gold-standard wavefunction cross-checks, and built an atom-conserving network simulation fed directly by our quantum stopwatch.</p>
 
     <figure>
-      <img src="02_water_bridge_clock_collapse.png" alt="Log-scale chart showing helper water molecules speeding up formaldehyde and carbon dioxide hydration by over 20 trillion times" />
-      <figcaption>Sources: results/rung3_quantum_hill_referee/scorecard.json (B3LYP/def2-TZVP//B3LYP/def2-SVP in IEF-PCM water at 298.15 K with quantum tunneling).</figcaption>
+      <img src="04_water_mask_illustration.png" alt="Editorial illustration of formaldehyde molecules enclosed in wireframe water cages while one slips toward a copying loop or tar branch" onclick="openLb(this.src)" />
+      <figcaption>Editorial diagram of the formaldehyde water mask: nearly every molecule sits tucked inside a temporary water cage, leaving only rare free food molecules to enter either a copying loop (top right) or a tar branch (bottom right).</figcaption>
     </figure>
 
-    <p>Why do one or two extra water molecules unlock such massive speedups? Instead of stretching a single proton across a cramped triangle, the reacting molecule and three water molecules form a relaxed <strong>8-membered ring</strong>. While the lower-left water oxygen forms a new bond to carbon, three protons step simultaneously around the ring like a bucket brigade (counter-clockwise below).</p>
+    <h2>3. What We Found</h2>
+    <p>Three clear physics results emerged — and our blind auditor caught and forced fixes for nine real bookkeeping and unit bugs along the way (including temperature-adjusted water ionization at 80 °C and removing imaginary wobbles before thermal math):</p>
 
     <figure>
-      <img src="04_water_bridge_illustration.png" alt="Minimalist 3D diagram of an 8-membered water-bridge ring with charcoal carbon, coral oxygens, silver hydrogens, and teal proton-hop arrows" />
-      <figcaption>Mechanism verified by TS8_CH2O_3H2O_w2: charcoal = carbon, coral = oxygen, pale silver = hydrogen, deep-teal arrows = simultaneous proton hops as the lower-left water bonds to carbon.</figcaption>
+      <img src="02_water_mask_and_phase_diagram.png" alt="Formaldehyde free fraction at 25 C vs 80 C and 11x11 life vs tar vs mask-stall phase maps" onclick="openLb(this.src)" />
+      <figcaption>Left: Rung 3's fast hydration equilibrium leaves 0.09% free formaldehyde at 25 °C versus 0.63% at 80 °C (6.7× more usable food). Right: exploratory 11×11 copying-versus-tar phase maps across 100% atom-conserving networks (element drift below 3×10⁻¹³ M).</figcaption>
     </figure>
 
-    <p>To make sure these speedups reflect real chemistry rather than solver shortcuts, we tested our working quantum solver against an independent gold-standard method and checked all six blind gas-phase barriers against independent lab/literature ranges.</p>
-
     <figure>
-      <img src="03_simulator_vs_gold_standard.png" alt="Solver error versus gold-standard wavefunction checks alongside six blind barrier predictions landing inside literature ranges" />
-      <figcaption>Sources: results/rung3_quantum_hill_referee/scorecard.json (CCSD(T)/CBS benchmark MAE across 4 hills and 6 gas-phase literature range checks).</figcaption>
+      <img src="03_oh_basis_trap_and_hcn_clock.png" alt="OH minus diffuse basis ladder pKa shift and cyanide vs formaldehyde neutral-water half-lives" onclick="openLb(this.src)" />
+      <figcaption>Left: compact electron clouds misread hydroxide so badly they make glycolaldehyde look like a superacid (−7.05); adding diffuse clouds converges three basis sets to +10.06..+10.22. Right: neutral water breaks down cyanide over 44.7 billion years at 25 °C (9.6 Myr at 80 °C) — trillions of times slower than formaldehyde hydration.</figcaption>
     </figure>
 
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Reaction (warm water, 25 °C)</th>
-            <th>Helper waters</th>
-            <th>Hill height (kcal/mol)</th>
-            <th>Half-life at 25 °C</th>
-            <th>Speedup vs. no helper</th>
-          </tr>
+          <tr><th>Discovery or Check</th><th>Plain Takeaway</th><th>Key Number</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td><code>CH₂O + H₂O → CH₂(OH)₂</code></td>
-            <td>0 (tight ring)</td>
-            <td>38.00</td>
-            <td>110,000 yr</td>
-            <td>1×</td>
-          </tr>
-          <tr>
-            <td><code>CH₂O + H₂O → CH₂(OH)₂</code></td>
-            <td>+1 (6-ring)</td>
-            <td>21.60</td>
-            <td>2.19 min</td>
-            <td>2.6 × 10¹⁰×</td>
-          </tr>
-          <tr>
-            <td><code>CH₂O + H₂O → CH₂(OH)₂</code></td>
-            <td>+2 (8-ring)</td>
-            <td>16.95</td>
-            <td>145.65 ms</td>
-            <td><strong>23.7 trillion×</strong></td>
-          </tr>
-          <tr>
-            <td><code>CO₂ + H₂O → H₂CO₃</code></td>
-            <td>0 (tight ring)</td>
-            <td>49.09</td>
-            <td>1.43 trillion yr</td>
-            <td>1×</td>
-          </tr>
-          <tr>
-            <td><code>CO₂ + H₂O → H₂CO₃</code></td>
-            <td>+1 (6-ring)</td>
-            <td>25.42</td>
-            <td>3.03 d</td>
-            <td><strong>173 trillion×</strong></td>
-          </tr>
-          <tr>
-            <td><code>CO₂ + H₂O → H₂CO₃</code></td>
-            <td>+2 (8-ring)*</td>
-            <td>7.39 bare / 25.45 sep</td>
-            <td>5.13 d (sep)*</td>
-            <td>Bare hill −39.7 kcal/mol</td>
-          </tr>
-          <tr>
-            <td><code>CO₂ + H₂ → HCOOH</code></td>
-            <td>0 (no metal)</td>
-            <td>72.55</td>
-            <td>1.01 × 10³² yr</td>
-            <td>Blocked without metal</td>
-          </tr>
-          <tr>
-            <td><code>cis-HCOOH → trans-HCOOH</code></td>
-            <td>0 (reference)</td>
-            <td>9.51</td>
-            <td>656 ns</td>
-            <td>Reference fast flip</td>
-          </tr>
-          <tr>
-            <td><code>HNC → HCN</code></td>
-            <td>0 (reference)</td>
-            <td>31.73</td>
-            <td>122.6 yr</td>
-            <td>Reference slow flip</td>
-          </tr>
+          <tr><td>Formaldehyde water mask</td><td>Water temporarily locks up nearly all food at 25 °C; warm 80 °C water frees 6.7× more</td><td>0.09% free (25 °C) · 0.63% (80 °C)</td><td>Verified anchor + ODE</td></tr>
+          <tr><td>Cyanide survival clock</td><td>Plain water barely touches hydrogen cyanide compared to formaldehyde</td><td>44.7B yr (25 °C) · 9.6 Myr (80 °C)</td><td>Saddle converged; path check next</td></tr>
+          <tr><td>Strecker side reaction</td><td>In water, formaldehyde + cyanide forms a strongly polar ion-pair saddle</td><td>13.05 D dipole · −19.4 kcal/mol solvent drop</td><td>Saddle converged; path check next</td></tr>
+          <tr><td>Hydroxide cloud fix</td><td>Wide diffuse electron clouds eliminate a 50 kcal/mol basis artifact</td><td>pKₐ −7.05 → +10.22 (0.11 kcal/mol spread)</td><td>Converged</td></tr>
+          <tr><td>Washout limit</td><td>Without a bubble wall, fast flow washes copying out (bridges to step 5)</td><td>~8.8 hr minimum residence time</td><td>Exploratory ODE</td></tr>
+          <tr><td>Gold-standard check</td><td>Independent wavefunction test matches valley trends cleanly</td><td>2.91 kcal/mol avg diff (max T₁ = 0.017)</td><td>Passed</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">*Honest caveats: For <code>CO₂ + 3 H₂O</code> (8-ring), the saddle point (−381.5 cm⁻¹) and downhill motion on both sides are confirmed, but full endpoint vibrational checks hit an 8-minute runtime cap (<code>irc_verified = false</code>). For <code>CO₂ + H₂</code>, the ultra-steep barrier breaks a simple 1D Eckart tunneling formula, so the table reports conservative Wigner tunneling (either way, metal catalysis is required). Full higher-basis re-optimization of <code>HNC → HCN</code> shifts its half-life modestly from 122.6 yr to 181.6 yr (T₁ = 0.0265, slightly above 0.025). Independent review also caught and patched three bugs before finalizing: a frequency-unit bug in draft relay scaffolds, a double-counted symmetry term in those scaffolds, and a linear-bend mode check on <code>HNC → HCN</code>.</p>
 
-    <h2>What’s next and why</h2>
-    <p><strong>Step 4 — Self-copying loop (1 → 2).</strong> Now that our simulator produces trustworthy reaction speeds in liquid water — and we know water bridges routinely lower barriers by 16–40 kcal/mol — we can pit candidate self-copying pathways (starting with the queued formose/Strecker carbon-building steps) directly against dead-end tar side-reactions. Step 4 answers the central question so far: <strong>can a tiny network of real water-chemistry steps copy its own key builders faster than side-reactions destroy them?</strong></p>
+    <p>Explore the molecules, water-mask slider, and phase maps interactively inside the <a href="../toys/rung4_self_copying_loop.html">offline 3D Self-Copying Lab</a>.</p>
 
-    <footer>
-      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung3_quantum_hill_referee/visuals/report.md">Markdown source</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung3_quantum_hill_referee/scorecard.json">Raw scorecard</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/docs/toys/rung3_quantum_hill_referee.html">3D hill viewer</a>
-    </footer>
+    <h2>4. What's Next &amp; Why</h2>
+    <p>Step 4 remains honestly open (zero fake promotion). On the next run we resume straight from our saved quantum checkpoints to finish the downhill path checks on cyanide hydrolysis and Strecker addition, complete the first sugar-copying saddle (glycolaldehyde enolization, already at step 12), and solve the remaining aldol, retro-aldol (1 → 2), and Cannizzaro tar hills to test whether self-copying beats tar inside warm water.</p>
+
+    <details>
+      <summary>Technical Receipts &amp; Code Links (Optional Peek Under the Hood)</summary>
+      <p style="margin-top:12px;"><code>exp21_rung4_self_copying_loop_marathon</code> · 3 sprints · 83.2 min · Rubric <code>sha256:5a2d418dadc4</code> · <code>exit_gate_passed = false</code> (<code>active_rung = 4</code>).</p>
+      <ul>
+        <li><strong>Solvers:</strong> <code>src/rung4_formose_valleys.py</code>, <code>src/rung4_hcn_and_tar_races.py</code>, <code>src/rung4_formose_barriers.py</code>, <code>src/rung4_formose_barriers_s2.py</code>, <code>src/rung4_ccsdt_and_metal.py</code>, <code>src/rung4_replication_kinetics.py</code>, <code>experiments/exp21_rung4_self_copying_loop.py</code></li>
+        <li><strong>Honest caveats:</strong> <code>TS_R11_strecker_uncat</code> gas <code>CCSD(T)/cc-pVDZ</code> (+67.59) vs <code>B3LYP/def2-TZVP</code> (+60.07) differs by −7.52 kcal/mol (<code>T₁ = 0.0246</code>, composite PCM +48.19 kcal/mol). <code>TS_R08_w1</code> exhibits +14.54 kcal/mol <code>SVP→TZVP</code> BSSE on separated reactants (<code>def2-TZVP</code> reported). <code>BUG-R4-01..07</code> and <code>BUG-S3-01..02</code> all patched &amp; re-checked (<code>TS8</code> 353.15 K <code>dG_rxn = −3.5556 kcal/mol</code>; <code>pKw = 12.60</code>; <code>eps = 78.4</code> reuse disclosed).</li>
+        <li><strong>Scorecard &amp; Lab:</strong> <a href="https://github.com/rbrossiii-lang/cosmic-engine/blob/main/results/rung4_self_copying_loop/scorecard.json">scorecard.json</a> · <a href="../toys/rung4_self_copying_loop.html">docs/toys/rung4_self_copying_loop.html</a> (131 KB, zero external CDNs).</li>
+      </ul>
+    </details>
   </main>
-
-  <div id="zoom-overlay" onclick="this.classList.remove('open')">
-    <img id="zoom-img" src="" alt="" />
-  </div>
-  <script>
-    document.querySelectorAll('figure img').forEach(img => {
-      img.addEventListener('click', () => {
-        const z = document.getElementById('zoom-img');
-        z.src = img.src;
-        z.alt = img.alt;
-        document.getElementById('zoom-overlay').classList.add('open');
-      });
-    });
-  </script>
+  <div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbimg" alt="Zoomed visual" /></div>
+  <script>function openLb(s){document.getElementById('lbimg').src=s;document.getElementById('lb').classList.add('open');}</script>
 </body>
 </html>

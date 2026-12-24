@@ -1,0 +1,85 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "audit_mode": "FRESH_BLIND_READ_ONLY",
+  "verdict": "VETO_FIX_REQUIRED",
+  "verdict_scope": "MINOR_PATCH_NO_PYSCF_RERUN: All PySCF TS geometries, frequencies, native thermo cross-checks, Eyring clocks, CCSD(T) gas differences, atom conservation, detailed balance, honesty flags, and code hygiene PASS. Two small non-PySCF fixes are required (353.15 K TS8 hydration dG_rxn freeze & explicit BSSE +14.54 kcal/mol disclosure in sprint3_ts_r08w1.json).",
+  "exit_gate_recommendation": "KEEP_IN_PROGRESS",
+  "exit_gate_rationale": "0 Rung 4 transition states have completed IRC (TS_R11_strecker_uncat & TS_R08_w1 have ts_verified=true, irc_verified=false; TS_F1_enol_w1 has ts_verified=false, irc_verified=false; TS_R08_taut deferred). Only 1/11 ODE reactions is PySCF IRC-verified (Rung 3 TS8). Only 1/2 required CCSD(T) TS cross-checks is complete. Formose F1-F6 and competing tar TSs remain open.",
+  "key_findings": [
+    "TS_R11_strecker_uncat (sprint3_ts_strecker_r08taut.json) PASSES TS-only check: ts_verified=true, N_imag=1, nu*=-454.73 cm^-1 (< -50i), max_f=0.003752 eV/A, 15/15 modes (3N-6), C2H3NO q=0 spin=0 (30 e-), irc_verified=false honestly disclosed, native thermo diff=+0.00586 kcal/mol (recomputed +0.005861). All 6 gas CCSD(T)/cc-pVDZ vs DFT/MP2/RHF differences recompute identically (+67.5896 vs +60.0655 B3LYP/TZVP, PCM +40.6675, shift -19.3980, composite +48.1915 vs reported 48.1916). T1=0.024566 (max|t1|=0.066123) honestly flagged ts_T1_single_ref_ok=false (rubric preferred <=0.025).",
+    "TS_R08_w1 (sprint3_ts_r08w1.json) PASSES TS-only & Eyring math: ts_verified=true, N_imag=1, nu*=-1274.60 cm^-1, max_f=0.01712 eV/A, 21/21 modes, CH5NO2 q=0 spin=0 (34 e-), irc_verified=false honestly disclosed. Native thermo diffs all <0.05 kcal/mol (TS +0.00559, HCN +0.00272, H2O +0.00155 with valid +RT ln(rot_sym/native_sym) adjustment in rung4_hcn_and_tar_races.py L352-353, HN=CHOH +0.00473; all monomers n_imag=0). Recomputed dG‡(1M,TZVP)=47.7500, conc_shift(-2RTln55.5)=-4.7593, dG‡(55.5M)=42.9907, kappa_W=2.5764 (rep 2.5763), k_Wig=4.9189e-19 s^-1, t1/2=4.465e10 yr (rep 4.47e10 yr). Rung 3 TS8 comparison (25.0341 kcal/mol, 1.43 d, ratio 8.769e-14) verified directly against Rung 3 sprint2 JSON.",
+    "TS_F1_enol_w1 (sprint3_ts_f1_enol_w1.json) PASSES honesty check: ts_verified=false, irc_verified=false, irc_connected=false, ts=null, kinetics=null, status=PRFO_NEAR_SADDLE_EXACT_HESS_TIMED_OUT; step 12 maxF=0.069843 eV/A (1 neg Bofill mode) and step 15 degraded maxF=0.3429 eV/A (2 neg) accurately disclosed. Formula C2H6O3, q=0, spin=0, 42 e- balanced.",
+    "sprint3_replication_kinetics.json PASSES honesty & conservation checks: overall_run_mode=EXPLORATORY_PARAMETRIC_SWEEP, exit_gate_evaluation={eligible:false, passed:false}, 10/11 barriers flagged EXPLORATORY_PARAMETRIC_SWEEP. All 11 equations verified [C,H,O,N]-balanced (matrix err 0.0), global max atom drift=3.69e-13 M (<1e-11), CSTR drift=1.42e-13 M, detailed balance rel err 1.18e-16 (298 K) and 1.34e-16 (353 K) (<1e-12), pKw(298.15)=14.00 & pKw(353.15)=12.60 via van't Hoff. TS8 hydration mask at 298.15 K exact: dG_box=-4.1356 -> f_free=0.00092935 (0.0929%).",
+    "BUG-S3-01 (UNDECLARED 353.15 K ASSUMPTION, 2.28x error): src/rung4_replication_kinetics.py L597 freezes Rung 3 TS8 298.15 K cluster dG_rxn=-4.1356 kcal/mol at 353.15 K, giving f_free=0.00275109 (0.2751%). Rung 3 sprint2_water_bridges_and_ccsdt.json actually gives 353.15 K TS8 dG_rxn_rrho=-3.5556 kcal/mol, yielding f_free=0.00626472 (0.6265%, 2.28x higher free CH2O). Not listed in declared_assumptions.",
+    "BUG-S3-02 (MISSING EXPLICIT BSSE DISCLOSURE): sprint3_ts_r08w1.json records dE_el_sep_svp=17.2358 and dE_el_sep_tzvp=31.7716 (+14.5358 kcal/mol jump), but never contains the string 'BSSE' or '+14.54' in declared_assumptions or notes.",
+    "Code hygiene across all 9 src/rung4_*.py files PASSES: 0 real /home/ paths (2 docstring mentions only), 0 symmetry=True, 0 FixAtoms, 0 fitted rates/lookup tables, 0 stale Rung 3 nested reads (g_corr_1atm_kcal is a freshly computed local variable). spine_guard.py check-drift PASSED; self-test PASSED (7/7 planted bugs caught, 0 false alarms)."
+  ],
+  "bugs_and_undeclared_assumptions": [
+    {
+      "id": "BUG-S3-01",
+      "severity": "MEDIUM_NON_PYSCF",
+      "file": "src/rung4_replication_kinetics.py (L597) & results/rung4_self_copying_loop/sprint3_replication_kinetics.json",
+      "issue": "R1_hyd cluster dG_rxn is fixed at 298.15 K value (-4.1356 kcal/mol) when evaluating 353.15 K hydration equilibrium (reporting 0.2751% free CH2O). Rung 3 TS8 TZVP//SVP at 353.15 K reports dG_rxn_rrho=-3.5556 kcal/mol, giving 0.6265% free CH2O (2.28x higher). Fix: load/interpolate TS8 353.15 K dG_rxn_rrho_kcal_mol and disclose in declared_assumptions."
+    },
+    {
+      "id": "BUG-S3-02",
+      "severity": "MINOR_DISCLOSURE",
+      "file": "results/rung4_self_copying_loop/sprint3_ts_r08w1.json",
+      "issue": "SVP->TZVP basis jump (+14.5358 kcal/mol, consistent with severe 3-body def2-SVP BSSE) is derivable from dE_el_sep_svp/tzvp but not explicitly flagged as BSSE in declared_assumptions."
+    },
+    {
+      "id": "OBS-S3-03",
+      "severity": "INFO_WATCH_ITEM",
+      "file": "results/rung4_self_copying_loop/sprint3_replication_kinetics.json & sprint3_ts_r08w1.json",
+      "issue": "Minor items: (a) eps=78.4 reused at 353.15 K (real water ~60.9) is disclosed in TS JSONs but omitted from kinetics declared_assumptions; (b) sprint3_ts_r08w1.json records elapsed_wall_s=0.0 (ts_opt_wall_s=323.95, finalize_wall_s=172.3 intact); (c) TS_R08_w1 vs TS8 compares 3-body Wigner vs 4-body Eckart (already noted in note_water_order)."
+    }
+  ],
+  "quantitative_receipts": {
+    "strecker_nu_imag_cm1": -454.73,
+    "strecker_max_force_eV_A": 0.003752,
+    "strecker_thermo_diff_recomp_kcal_mol": 0.005861,
+    "strecker_ccsdt_gas_dE_kcal_mol": 67.5896,
+    "strecker_b3lyp_tzvp_gas_dE_kcal_mol": 60.0655,
+    "strecker_b3lyp_minus_ccsdt_gas_kcal_mol": -7.5241,
+    "strecker_composite_pcm_dE_kcal_mol": 48.1915,
+    "strecker_T1_cc_pVDZ": 0.024566,
+    "strecker_max_abs_t1": 0.066123,
+    "r08w1_nu_imag_cm1": -1274.6,
+    "r08w1_max_force_eV_A": 0.01712,
+    "r08w1_dG_dag_1M_tzvp_298K_kcal_mol": 47.75,
+    "r08w1_dG_dag_55p5M_tzvp_298K_kcal_mol": 42.9907,
+    "r08w1_kappa_wigner_298K_recomp": 2.5764,
+    "r08w1_t_half_wigner_298K_yr_recomp": 44650000000.0,
+    "r08w1_t_half_wigner_298K_yr_reported": 44700000000.0,
+    "r08w1_tzvp_minus_svp_dE_kcal_mol": 14.5358,
+    "ts8_anchor_dG_55p5M_kcal_mol": 25.0341,
+    "ts8_anchor_t_half_55p5M_d": 1.4302,
+    "ts8_rate_ratio_r08w1_over_ts8": 8.76895569366208e-14,
+    "f1_enol_w1_step12_maxF_eV_A": 0.069843,
+    "kinetics_atom_drift_max_M": 3.694822225952521e-13,
+    "kinetics_detailed_balance_err_298K": 1.1776720137251619e-16,
+    "kinetics_detailed_balance_err_353K": 1.3434516799159192e-16,
+    "hydration_free_CH2O_298K_recomp": 0.00092935,
+    "hydration_free_CH2O_353K_reported_const_298_dG": 0.00275109,
+    "hydration_free_CH2O_353K_from_R3_dG_minus3p5556": 0.00626472,
+    "hydration_353K_ratio_true_over_reported": 2.2772,
+    "kinetics_pKw_353K": 12.6,
+    "rung4_py_files_scanned": 9,
+    "code_hygiene_violations": 0,
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 canary bugs caught, 0 false alarms)"
+  },
+  "declared_assumptions": [
+    "Read-only blind audit referencing only safdi_blind_auditor.md, PANEL_PROTOCOL.md, state/locked_rubric.json, the 4 Sprint #3 JSON outputs, referenced Rung 3/Sprint 2 anchor values, and src/rung4_*.py.",
+    "No PySCF jobs executed; all checks performed analytically via Python 3.12 against raw JSON energies, frequencies, and coordinates."
+  ],
+  "risks_or_tar_warnings": [
+    "Zwitterionic TS_R11_strecker_uncat gas-phase B3LYP/TZVP underestimates CCSD(T)/cc-pVDZ by -7.5241 kcal/mol (>4.0 kcal/mol rubric MAE threshold) and has T1=0.024566 (just under 0.025 preferred cap, >0.02 Lee-Taylor); PCM-embedded correlated single-point or CASSCF check recommended before final Rung 4 Exit Gate.",
+    "Severe def2-SVP BSSE (+14.54 kcal/mol) on 3-body TS_R08_w1 means SVP-level barrier estimates cannot be trusted without TZVP/CBS or counterpoise checks.",
+    "Rung 4 Exit Gate remains blocked until IRC connects TS_R11_strecker_uncat and TS_R08_w1, TS_F1_enol_w1 finishes exact Hessian + IRC, TS_R08_taut runs, and formose F1-F6 + tar barriers are PySCF-verified."
+  ],
+  "next_sprint_handoff": "Apply two tiny non-PySCF fixes (interpolate TS8 353.15 K dG_rxn=-3.5556 kcal/mol in src/rung4_replication_kinetics.py and note eps=78.4 reuse; add explicit BSSE +14.54 kcal/mol warning in sprint3_ts_r08w1.json declared_assumptions), then resume Sprint #4 IRC endpoints for TS_R11_strecker_uncat and TS_R08_w1, exact Hessian+IRC for TS_F1_enol_w1, and TS_R08_taut + competing tar TSs. Keep Rung 4 IN_PROGRESS."
+}

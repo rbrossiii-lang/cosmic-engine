@@ -1,0 +1,88 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "scope_note": "FRESH BLIND READ-ONLY AUDIT PASSED: All 7 bugs (BUG-R4-01..BUG-R4-06 from Sprint #1 + SME-3's newly caught BUG-R4-07) are genuinely patched in source code, all published Sprint #2 JSON metrics recompute cleanly (< 5e-5 kcal/mol), zero fabricated TSs/rates exist (honest PARTIAL/DEFERRED reporting verified), code hygiene is clean across all 5 src/rung4_*.py modules, and spine_guard passes check-drift + 7/7 canary self-test. Note: Rung 4 Exit Gate itself remains OPEN (0/8 DFT IRC TSs, 0/2 TS CCSD(T) checks, ODE pending).",
+  "key_findings": [
+    "ALL 7 BUGS VERIFIED PATCHED IN SOURCE CODE: BUG-R4-01 (pKw=12.60 at 353.15 K + eps=78.4 vs ~60.9 disclosed in rung4_formose_valleys.py:85,633-635,1209,1240; rung4_formose_barriers_s2.py:100,1040,1082,1146; rung4_hcn_and_tar_races.py:91,152,1094,1622); BUG-R4-02 (CH2(OH)2 sigma=2 in rung4_hcn_and_tar_races.py:563 matching rung4_formose_valleys.py:551); BUG-R4-03 (positive-real freq_au filtering before pyscf_thermo.thermo in rung4_hcn_and_tar_races.py:337-344, rung4_formose_barriers_s2.py:320-327, rung4_formose_barriers.py:486-489); BUG-R4-04 (explicit auxbasis='def2-universal-jkfit' on every .density_fit() + COM-centered dipoles verified <= 0.00086 A across all valleys and TS_R11_strecker_uncat); BUG-R4-05 (exact Clebsch-Gordan / spin-match checks in valleys:606-629, hcn_and_tar_races:169-200, barriers_s2:245-255; zero '% 2' shortcuts); BUG-R4-06 (barriers.py:1233,1241 corrected to +17.89 / +16.59 / -10.26 kcal/mol; aligned Eckart switch |nu*|>1800 cm^-1 or kappa_e>1000; viscosity conservatism disclosed; dimensionally exact 1/(1/k+1/k_diff) cap in hcn_and_tar_races:1138-1148); BUG-R4-07 (2D (3N,3N)->4D (N,N,3,3) transpose applied in hcn_and_tar_races:329-335, barriers_s2:315-318, and barriers:481-484; rung4_ccsdt_and_metal.py:511 uses native 4D Hessian directly).",
+    "VALLEYS JSON RE-VERIFIED (sprint2_formose_valleys.json): 8/8 species N_imag==0, strict_1cm1==0, exact 3N-6/3N-5 mode counts (H2O=3, HCN=4, CH2O=6, HCOOH=9, HN_CHOH=12, CH3OH=12, OH_minus_SVPD=1, HCOO_minus_SVPD=6); OH_minus_SVPD & HCOO_minus_SVPD optimized at def2-SVPD and balanced with def2-TZVPD neutral partners. All 4 reactions recompute to max|err|=0.00005 kcal/mol across 298.15 K and 353.15 K (pKw=12.60) dE, dG_1M, and dG_box(0.1 M, pH 7/10). All-TZVPD Hess closure: dE=0.00000, dG_1M_298=-0.00002 kcal/mol.",
+    "CCSD(T) JSON RE-VERIFIED (sprint2_ccsdt_and_metal.json): 6/6 gas-phase geometries N_imag==0, symmetry_flag==False; all reaction energies match raw Hartrees to < 1e-3 kcal/mol. All Lee-Taylor T1 <= 0.017076 (< 0.025 rubric preference; max T1=0.017076 on HCOOH). 2-reaction MAE(B3LYP/def2-TZVP vs CCSD(T)/cc-pVDZ) = 2.9111 kcal/mol (<= 4.0 kcal/mol rubric threshold), vs B3LYP/cc-pVDZ MAE = 7.5511, MP2/cc-pVDZ MAE = 1.9337, CCSD/cc-pVDZ MAE = 0.1787 kcal/mol. metal_helper_mg2plus honestly null (deferred).",
+    "HONEST PARTIAL/UNVERIFIED REPORTING: sprint2_hcn_and_tar_races.json keeps transition_states_verified={}, marks TS_R11_strecker_uncat ts_verified=false, irc_verified=false (max_f=0.06967 eV/A, N_imag=1 nu*=-458.65 cm^-1, dip_COM=12.2237 D, COM norm=0.000088 A), and verifies BUG-R4-07 live (n_imag_filtered=1, diff=0.00585 kcal/mol). sprint2_formose_barriers.json marks both HF/3-21G gas seeds not_dft_verified=true, dft_ts_verified_n_imag_1=0, dft_irc_verified=0, and all 8 diffusion floors + 6 GA+OH K_eq/pKa entries match to < 1e-4 relative error.",
+    "CODE HYGIENE & GATEKEEPER CLEAN: Across all 5 src/rung4_*.py files -> 0 hardcoded /home/ paths in executable code (only docstring text at hcn_and_tar_races:27), 0 symmetry=True, 0 FixAtoms, 0 .density_fit() lacking auxbasis, 0 spin_sum % 2 shortcuts, 0 stale Rung 3 BUG-01 reads, 0 fitted rates/lookup tables. spine_guard.py check-drift PASSED; self-test PASSED 7/7 planted bugs with 0 false alarms."
+  ],
+  "bugs_and_discrepancies": [
+    {
+      "id": "NOTE-R4-01",
+      "severity": "INFO_LOW",
+      "location": "results/rung4_self_copying_loop/sprint2_formose_valleys.json",
+      "issue": "Mixed-basis Hess closure: R_cannizzaro_neutral reports def2-TZVP (-16.8669 kcal/mol) while R_cannizzaro_alkaline and R_formic_deprot report def2-TZVPD, creating a +0.8142 kcal/mol offset if subtracted directly. (All-TZVPD closure is exact: -0.00002 kcal/mol, neutral TZVPD = -16.0527 kcal/mol.)",
+      "fix": "Ensure Sprint #3 / ODE exclusively pairs same-basis energies (all def2-TZVPD whenever anions appear in a coupled cycle)."
+    },
+    {
+      "id": "NOTE-R4-02",
+      "severity": "INFO_LOW",
+      "location": "results/rung4_self_copying_loop/sprint2_ccsdt_and_metal.json",
+      "issue": "Although 2-reaction MAE (2.9111 kcal/mol) passes <= 4.0 kcal/mol, individual R_hcn_hydrolysis_step1 residual (B3LYP/def2-TZVP - CCSD(T)/cc-pVDZ) is -4.0158 kcal/mol (0.016 over 4.0). Also max_abs_t1 reaches 0.052115 (HCOOH) and 0.041904 (HN_CHOH) while Lee-Taylor T1 <= 0.0171. Finally, these 2 checks are gas-phase valleys — locked_rubric.json requires >= 2 CCSD(T) checks on Rung 4 DFT transition states.",
+      "fix": "In Sprint #3, run CCSD(T)/cc-pVTZ basis check on HCN hydrolysis and run >= 2 CCSD(T) single-points on converged Rung 4 DFT TSs (reporting both Lee-Taylor T1 and max|t1|)."
+    },
+    {
+      "id": "NOTE-R4-03",
+      "severity": "COSMETIC",
+      "location": "src/rung4_hcn_and_tar_races.py:200",
+      "issue": "Redundant ternary `all_singlet or (exact_sum_eq and cg_ok) if all_singlet else cg_ok` (functionally equivalent to `cg_ok`, which is mathematically right for Clebsch-Gordan spin coupling; exact_sum_eq is bypassed for open-shells).",
+      "fix": "Optional cleanup to `spin_ok = cg_ok` for clarity."
+    },
+    {
+      "id": "NOTE-R4-04",
+      "severity": "COSMETIC",
+      "location": "src/rung4_formose_barriers.py:1234",
+      "issue": "Prose rounds [OH-](pH 10, 353 K) to 2.51e-3 M while executable code uses unrounded 10**(pH-pkw) = 2.511886e-3 M (fine; zero error in calculations).",
+      "fix": "None required."
+    }
+  ],
+  "quantitative_receipts": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)",
+    "bugs_r4_01_to_07_patched": "7/7 verified in source code",
+    "sprint2_valleys_verified_n_imag_0": 8,
+    "valleys_max_arith_err_kcal_mol": 0.00005,
+    "valleys_hess_closure_all_tzvpd_dE_kcal_mol": 0.0,
+    "valleys_hess_closure_all_tzvpd_dG_298K_kcal_mol": -0.00002,
+    "valleys_hess_closure_mixed_tzvp_tzvpd_offset_kcal_mol": 0.8142,
+    "valleys_max_com_offset_A": 0.000862,
+    "oh_minus_com_offset_A": 0.000005,
+    "hcoo_minus_com_offset_A": 0.000008,
+    "ccsdt_valley_checks": 2,
+    "ccsdt_max_T1_lee_taylor": 0.017076,
+    "ccsdt_max_abs_t1": 0.052115,
+    "ccsdt_mae_b3lyp_def2_tzvp_kcal_mol": 2.9111,
+    "ccsdt_mae_b3lyp_cc_pvdz_kcal_mol": 7.5511,
+    "ccsdt_mae_mp2_cc_pvdz_kcal_mol": 1.9337,
+    "ccsdt_mae_ccsd_cc_pvdz_kcal_mol": 0.1787,
+    "ccsdt_hcn_hydrolysis_residual_tzvp_kcal_mol": -4.0158,
+    "ccsdt_cannizzaro_neutral_residual_tzvp_kcal_mol": -1.8064,
+    "barriers_diffusion_floors_max_rel_err": "< 1e-5 (8/8 verified)",
+    "barriers_ga_oh_pka_keq_max_rel_err": "< 1e-4 (6/6 verified)",
+    "hf321g_seeds_honestly_flagged_not_dft": "2/2",
+    "ts_r11_strecker_uncat_verified_flags": "ts_verified=false, irc_verified=false",
+    "bug_r4_07_live_native_thermo_diff_kcal_mol": 0.00585,
+    "locked_rubric_progress": {
+      "valleys_n_imag_0": "10/10 unique across S1+S2 (8 in S2 file + glycolaldehyde, glycolaldehyde_enolate in S1)",
+      "dft_irc_ts_runs": "0/8",
+      "ccsdt_ts_checks": "0/2 (2/2 gas-phase valley checks completed)",
+      "mg2plus_helper": "null (deferred)"
+    }
+  },
+  "declared_assumptions": [
+    "Strictly read-only audit; zero modifications to src/*.py, state/locked_rubric.json, or state/protocell_state.json; zero heavy PySCF Hessians executed.",
+    "Recomputed all thermochemistry and kinetics directly from raw JSONs using CODATA constants (HA_TO_KCAL=627.5094740631, R=1.9872042586e-3 kcal/(mol*K), R_J=8.314462618, P=101325 Pa, pKw(298.15K)=14.00, pKw(353.15K)=12.60, [H2O]=55.5 M).",
+    "Verified every claimed code fix directly against lines in src/rung4_formose_valleys.py, src/rung4_hcn_and_tar_races.py, src/rung4_formose_barriers_s2.py, src/rung4_formose_barriers.py, and src/rung4_ccsdt_and_metal.py."
+  ],
+  "risks_or_tar_warnings": [
+    "Rung 4 Exit Gate progress is 0/8 DFT IRC-verified TSs and 0/2 CCSD(T) TS checks; Sprint #3 MUST dispatch 1 TS per parallel single-threaded worker (4 concurrent subagents) from existing HF/3-21G and P-RFO checkpoints.",
+    "TS_R11_strecker_uncat shows high zwitterionic dipole (12.22 D) — test +1 explicit H2O (TS_R11_strecker_w1) and diffuse-basis sensitivity (def2-SVPD/TZVPD) if dipole remains > 10 D.",
+    "Bare-anion continuum OH- still lacks explicit OH-(H2O)3 microsolvation; do NOT feed bare-OH- continuum pKa directly into the Rung 4 ODE."
+  ],
+  "next_sprint_handoff": "Sprint #3 may proceed immediately on clean code: (1) Dispatch 4 parallel single-threaded TS workers from existing checkpoints (TS_R11_strecker_uncat resume, TS_R08_taut, TS_R08_w1, TS_R11_strecker_w1; plus dedicated SVPD/TZVPD budget for TS_Cannizzaro_OH, TS_F1_enol_w1, TS_F2_aldol_enolate_CH2O). (2) Keep basis strictly matched (all TZVPD in coupled anion/neutral cycles to avoid the 0.8142 kcal/mol offset). (3) Add >= 2 CCSD(T) single-points on converged DFT TSs plus cc-pVTZ check on HCN hydrolysis (-4.0158 kcal/mol at cc-pVDZ)."
+}

@@ -3,54 +3,21 @@
   "rung": 4,
   "expert_id": "quantum_chemist",
   "verdict": "PARTIAL_PASS",
-  "scope_note": "All Safdi BUG-R4-01/04/05/06 code fixes applied & verified; mandatory def2-SVPD/TZVPD anion basis gate applied to OH- and HCOO- (with balanced TZVPD neutral partners); 2/2 mandatory gas-phase CCSD(T)/cc-pVDZ benchmarks completed (max T1 <= 0.0171 < 0.02). Remaining C1-C4 valleys & Mg2+ check deferred cleanly due to 1-CPU 14-min wall cap and steep def2-SVPD IEF-PCM(leb=17) analytical Hessian scaling (111 s on 4-atom HCOO-).",
   "key_findings": [
-    "Safdi fixes verified: BUG-R4-01 (pKw=12.60 at 353.15 K -> [OH-](pH 10)=2.5119e-3 M; eps=78.4 vs ~60.9 disclosed), BUG-R4-04 (auxbasis='def2-universal-jkfit', grid=2/leb=17 opt/Hess, grid=3/leb=17 SP, COM-centered coordinates via ASE atomic_masses), BUG-R4-05 (exact Clebsch-Gordan reachable-2S spin check), BUG-R4-06 (barriers.py lines 1233/1241 corrected to +17.89 GA+OH, +16.59 formic, -10.26 OH- TZVPD-TZVP).",
-    "8/8 completed valleys verified N_imag=0 (strict_1cm1=0): 6 Sprint 1 neutrals reused & refreshed at TZVP(+TZVPD) g=3/leb=17/jkfit + 2 newly optimized def2-SVPD/TZVPD anions (OH_minus_SVPD wall=11.6s, HCOO_minus_SVPD wall=144.7s / hess=111.1s).",
-    "Balanced def2-TZVPD anion basis gate shifts R_formic_deprot dG_1M(298K) from -35.29 (S1 TZVP) to -29.88 kcal/mol, and R_cannizzaro_alkaline from -52.03 to -45.93 kcal/mol.",
-    "Corrected 353.15 K pH-10 (pKw=12.60) dG_box(0.1 M): R_formic_deprot = -22.95 kcal/mol; R_cannizzaro_alkaline = -40.43 kcal/mol.",
-    "Independent gas-phase CCSD(T)/cc-pVDZ benchmarks (all T1 <= 0.01708 < 0.02, single-reference OK): R_hcn_hydrolysis_step1 = -11.2668 kcal/mol (B3LYP/def2-TZVP residual -4.0158, B3LYP/cc-pVDZ -8.8447); R_cannizzaro_neutral = -31.3046 kcal/mol (B3LYP/def2-TZVP residual -1.8064, B3LYP/cc-pVDZ -6.2575).",
-    "CH2(OH)O_minus_SVPD (6 atoms, def2-SVPD leb=17 Hessian) hit soft wall budget after HCOO- took 111.1 s; remaining 13 species and Mg2+ helper check are queued for Sprint 3."
+    "Patched BUG-R4-01 (pKw=12.60 at 353.15 K + eps=78.4 vs ~60.9 disclosure), BUG-R4-04 (auxbasis=def2-universal-jkfit, grid=2/leb=17 opt/Hess, grid=3/leb=17 SP, COM dipoles), BUG-R4-05 (Clebsch-Gordan spin check), and BUG-R4-06 (basis-shift labels).",
+    "Completed 9 species (9/9 verified N_imag=0) with mandatory def2-SVPD/TZVPD anion basis gate and balanced def2-TZVPD SPs on neutral partners.",
+    "Evaluated 5 balanced reactions with 0 atom/charge/spin balance errors.",
+    "R_cannizzaro_alkaline [def2-TZVPD]: dG_1M(298K)=-45.93, dG_box(pH10,298K)=-40.47, dG_box(pH10,353K,pKw12.6)=-40.43 kcal/mol.",
+    "R_formic_deprot [def2-TZVPD]: dG_1M(298K)=-29.88, dG_box(pH10,298K)=-22.04, dG_box(pH10,353K,pKw12.6)=-22.95 kcal/mol.",
+    "Pending species deferred due to wall-clock budget: glycolaldehyde_enolate_SVPD, HCONH2, CH2(OH)2, HOCH2CN, glycolaldehyde, ethenediol_Z, methylglyoxal, glyceraldehyde, dihydroxyacetone, erythrulose, erythrose, erythrose_C3_alkoxide_SVPD."
   ],
   "quantitative_receipts": {
-    "safdi_bugs_fixed": [
-      "BUG-R4-01",
-      "BUG-R4-04",
-      "BUG-R4-05",
-      "BUG-R4-06"
-    ],
-    "valleys_completed": 8,
-    "valleys_verified_n_imag_0": 8,
-    "reactions_evaluated": 4,
+    "species_completed": 9,
+    "valleys_verified_n_imag_0": 9,
+    "non_zero_imag_species": [],
+    "reactions_evaluated": 5,
     "balance_errors": 0,
-    "oh_M_pH10_353K": 0.00251189,
-    "formic_deprot_dG_1M_298K_TZVPD_kcal_mol": -29.8769,
-    "cannizzaro_alk_dG_1M_298K_TZVPD_kcal_mol": -45.9296,
-    "formic_deprot_dG_box_pH10_353K_kcal_mol": -22.9469,
-    "cannizzaro_alk_dG_box_pH10_353K_kcal_mol": -40.4328,
-    "ccsdt_crosschecks_completed": 2,
-    "ccsdt_results": {
-      "R_hcn_hydrolysis_step1": {
-        "CCSD(T)_cc-pVDZ_kcal_mol": -11.2668,
-        "MP2_cc-pVDZ_kcal_mol": -9.8146,
-        "B3LYP_cc-pVDZ_minus_CCSD(T)_kcal_mol": -8.8447,
-        "B3LYP_def2-TZVP_minus_CCSD(T)_kcal_mol": -4.0158,
-        "max_T1_cc-pVDZ": 0.014362,
-        "all_T1_single_ref_ok": true
-      },
-      "R_cannizzaro_neutral": {
-        "CCSD(T)_cc-pVDZ_kcal_mol": -31.3046,
-        "MP2_cc-pVDZ_kcal_mol": -33.7198,
-        "B3LYP_cc-pVDZ_minus_CCSD(T)_kcal_mol": -6.2575,
-        "B3LYP_def2-TZVP_minus_CCSD(T)_kcal_mol": -1.8064,
-        "max_T1_cc-pVDZ": 0.017076,
-        "all_T1_single_ref_ok": true
-      }
-    },
-    "locked_rubric_ccsdt_progress": "2/2 (gas-phase valleys; add TS CCSD(T) check in Sprint 3)",
-    "metal_helper_status": "DEFERRED_TIME_BUDGET",
     "pending_species": [
-      "CH2(OH)O_minus_SVPD",
       "glycolaldehyde_enolate_SVPD",
       "HCONH2",
       "CH2(OH)2",
@@ -64,22 +31,27 @@
       "erythrose",
       "erythrose_C3_alkoxide_SVPD"
     ],
-    "artifacts": [
-      "results/rung4_self_copying_loop/sprint2_formose_valleys.json",
-      "results/rung4_self_copying_loop/sprint2_ccsdt_and_metal.json"
-    ]
+    "pKw_353K_used": 12.6,
+    "oh_M_pH10_353K": 0.00251189,
+    "key_dG_1M_298K_kcal_mol": {
+      "R_cannizzaro_neutral": -16.8669,
+      "R_cannizzaro_alkaline": -45.9296,
+      "R_cannizzaro_from_monoanion": -42.6736,
+      "R_formic_deprot": -29.8769,
+      "R_hcn_hydrolysis_step1": 1.9365
+    },
+    "artifact_json": "results/rung4_self_copying_loop/sprint2_formose_valleys.json"
   },
   "declared_assumptions": [
-    "Strictly single-threaded PySCF 2.15.1 (OMP/MKL/OPENBLAS=1, lib.num_threads(1)), symmetry=False.",
-    "Anions (OH_minus_SVPD, HCOO_minus_SVPD): DF-B3LYP/def2-SVPD opt/Hess (grid=2, leb=17, jkfit) + def2-TZVPD SP (grid=3, leb=17); neutral partners refreshed at def2-TZVPD SP (grid=3, leb=17) for strict LHS/RHS basis balance.",
-    "353.15 K uses Marshall & Franck pKw=12.60; IEF-PCM eps=78.4 (298.15 K) reused at 353.15 K vs actual liquid water eps(353K)~60.9 (disclosed).",
-    "CCSD(T)/cc-pVDZ and MP2/cc-pVDZ run strictly in gas phase (1s frozen core on C/N/O) on identical relaxed geometries vs exact-JK gas-phase B3LYP/cc-pVDZ and B3LYP/def2-TZVP.",
-    "COM-centered coordinates via ASE atomic_masses before dipole evaluation."
+    "Strictly single-threaded PySCF (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
+    "Anions: DF-B3LYP/def2-SVPD opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVPD SP (g=3, leb=17)",
+    "Neutrals: DF-B3LYP/def2-SVP opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVP SP (+ def2-TZVPD SP on anion partners)",
+    "IEF-PCM eps=78.4 reused at 353.15 K vs actual ~60.9; pKw(353.15 K)=12.6",
+    "COM-centered coordinates for all dipoles; strict Clebsch-Gordan spin conservation"
   ],
   "risks_or_tar_warnings": [
-    "Performance bottleneck discovered: def2-SVPD IEF-PCM(lebedev_order=17) analytical Hessian took 111.1 s on 4-atom HCOO-; opt/Hess for 6-15 atom anions at leb=17 will take 6-15+ min each on 1 CPU. Sprint 3 should optimize anions at def2-SVPD/leb=11 (or use 4 cores) or opt at def2-SVPD + SP at def2-TZVPD/leb=17.",
-    "DFT vs CCSD(T)/cc-pVDZ residual is -4.02 kcal/mol on HCN hydrolysis (B3LYP/def2-TZVP overbinds relative to CCSD(T)/cc-pVDZ); run cc-pVTZ basis check in Sprint 3 to separate basis incompleteness from B3LYP functional error.",
-    "Bare continuum OH- still lacks explicit OH-(H2O)3 first-shell H-bonds; use microsolvated clusters for ODE pKa and TS kinetics."
+    "Bare-anion continuum IEF-PCM still omits explicit first-shell OH-(H2O)3 H-bonds; use explicit microsolvation for kinetic pKa/barriers.",
+    "Strongly downhill Cannizzaro, Strecker, HCN hydrolysis, and dehydration sinks compete against net 2 CH2O -> glycolaldehyde."
   ],
-  "next_sprint_handoff": "Resume src/rung4_formose_valleys.py --resume (consider leb=11 or 4-core num_threads for 6-15 atom SVPD anion Hessians!) to finish HCONH2, CH2(OH)2, HOCH2CN, glycolaldehyde (warm-start from monomer checkpoint), ethenediol_Z, C3, C4, and CH2(OH)O-/enolate/alkoxide SVPD. Then run src/rung4_ccsdt_and_metal.py for HOCH2CN Strecker CCSD(T), cc-pVTZ HCN check, and Mg2+ helper check."
+  "next_sprint_handoff": "Feed Sprint 2 verified valleys + Sprint 2 CCSD(T) benchmarks into Sprint 3 ODE and TS/IRC microsolvated barrier completions."
 }

@@ -1,0 +1,58 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "worker_id": "quantum_ts_worker_b",
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "TS_VERIFIED_IRC_PARTIAL_HCN_MASSIVELY_PROTECTED",
+  "key_findings": [
+    "VERIFIED TS_R08_w1 (HCN + 2 H2O -> HN=CHOH + H2O, 9 atoms, q=0, symmetry=False) at DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=17, grid=2, auxbasis=def2-universal-jkfit): converged in 13 P-RFO steps + 1 exact analytical Hessian to E_svp=-246.067991 Ha (E_tzvp=-246.369586 Ha at grid=3, leb=17), N_imag=1, nu*=-1274.60 cm^-1, max_f=0.01712 eV/A (rms_f=0.00880 eV/A), dip_COM=3.9907 D.",
+    "CONCERTED 6-MEMBERED DOUBLE PROTON-RELAY VERIFIED: key TS bond lengths C0-N2=1.2086 A, C0-O3(w1)=1.6623 A, O3-H5=1.2217 A, H5-O6(w2)=1.2039 A, O6-H8=1.1095 A, H8-N2=1.4564 A. Transferring protons H5 (53.05%) and H8 (27.83%) contribute 80.88% of the imaginary mode.",
+    "HCN IS MASSIVELY PROTECTED AGAINST NEUTRAL HYDROLYSIS DRAIN: at DF-B3LYP/def2-TZVP//def2-SVP IEF-PCM (exact freshly matched grid=2/leb=17 monomers HCN, H2O, HN=CHOH; all N_imag=0), separated HCN + 2 H2O -> TS_R08_w1 has dG‡(1M, 298.15K)=47.7500 kcal/mol and dG‡(55.5M)=42.9907 kcal/mol (kappa_W=2.5763 -> t1/2=4.47e+10 yr; 353.15K: 44.9793 kcal/mol, t1/2=9.62e+06 yr). Compared vs Rung 3 TS8_CH2O_3H2O_w2 (25.0341 kcal/mol, 1.43 d at 55.5M), neutral HCN hydrolysis is +17.9566 kcal/mol HIGHER (~1.14e13x slower, ratio 8.77e-14). Monomeric hydration is slightly endergonic: dG_rxn(1M, 298.15K)=+1.9861 kcal/mol.",
+    "HUGE +14.54 kcal/mol DEF2-SVP -> DEF2-TZVP SHIFT (BSSE WARNING): dE_el_sep jumps from 17.2358 kcal/mol (def2-SVP) to 31.7716 kcal/mol (def2-TZVP) (and HN=CHOH vs HCN+H2O shifts ~+8.36 kcal/mol). Never quote def2-SVP separated-monomer barriers for 3-body ring TSs; def2-TZVP (and follow-up def2-QZVP / counterpoise or CCSD(T)/cc-pVDZ) is mandatory.",
+    "ALL NATIVE THERMO CROSS-CHECKS PASS (10x tighter than 0.05 kcal/mol): TS +0.00559, HCN +0.00272, H2O +0.00155, HN=CHOH +0.00473 kcal/mol. Fresh TZVP monomers agree within <=0.0085 kcal/mol of sprint2_formose_valleys.json (H2O 0.0000, HCN +0.0025, HN=CHOH +0.0085 kcal/mol).",
+    "IRC & BONUS CCSD(T) PAUSED HONESTLY AT 10.5-MIN WALL-CLOCK BUDGET: 4-core contention from concurrent workers pushed N=9 analytical Hessian to 189 s and step to ~11 s. The plus IRC branch descended monotonically from -246.067991 -> -246.070101 -> -246.094220 -> -246.117968 -> -246.124884 -> -246.126748 Ha (-36.9 kcal/mol below TS, matching separated HN=CHOH+H2O=-246.1236 Ha plus ~3.1 kcal/mol H-bond binding) before budget cancellation. Complex-referenced dG‡, Eckart kappa, closure error, and H/D KIE require resuming bidirectional IRC from checkpoints/s3_r08w1/TS_R08_w1_ts_only.pkl."
+  ],
+  "quantitative_receipts": {
+    "ts_verified": true,
+    "irc_verified": false,
+    "convergence_tier": "accepted_0p030",
+    "E_svp_ts_ha": -246.067991036,
+    "E_tzvp_ts_ha": -246.369586231,
+    "n_imag_ts": 1,
+    "nu_imag_cm1": -1274.6,
+    "max_force_eV_A": 0.01712,
+    "rms_force_eV_A": 0.008802,
+    "dipole_COM_D": 3.9907,
+    "h_relay_imag_participation_sum": 0.8088,
+    "dE_el_sep_svp_kcal_mol": 17.2358,
+    "dE_el_sep_tzvp_kcal_mol": 31.7716,
+    "svp_to_tzvp_barrier_shift_kcal_mol": 14.5358,
+    "dG_dag_sep_1M_298K_tzvp_rrho_kcal_mol": 47.75,
+    "dG_dag_sep_55p5M_298K_tzvp_rrho_kcal_mol": 42.9907,
+    "dG_dag_sep_55p5M_353K_tzvp_rrho_kcal_mol": 44.9793,
+    "dG_rxn_sep_1M_298K_tzvp_rrho_kcal_mol": 1.9861,
+    "dG_rxn_sep_1M_353K_tzvp_rrho_kcal_mol": 3.372,
+    "kappa_wigner_298K": 2.5763,
+    "kappa_wigner_353K": 2.1236,
+    "t_half_Wigner_55p5M_298K_human": "4.47e+10 yr",
+    "t_half_Wigner_55p5M_353K_human": "9.62e+06 yr",
+    "ddG_dag_55p5M_minus_TS8_kcal_mol": 17.9566,
+    "rate_ratio_55p5M_Wigner_over_TS8": 8.769e-14,
+    "max_native_thermo_crosscheck_err_kcal_mol": 0.00559,
+    "monomer_dTZVP_vs_s2_max_kcal_mol": 0.0085,
+    "plus_irc_lowest_E_svp_ha": -246.126748,
+    "plus_irc_drop_below_ts_kcal_mol": -36.87
+  },
+  "declared_assumptions": [
+    "Strictly 1 single-threaded PySCF process (OMP/MKL/OPENBLAS=1, lib.num_threads(1)), symmetry=False, zero hardcoded machine paths, zero fitted rate constants.",
+    "DF-B3LYP/def2-SVP (grid=2, leb=17, jkfit) opt/Hess + def2-TZVP (grid=3, leb=17, jkfit) SP; all 3 monomers freshly optimized at exact matching grid=2/leb=17 because sprint2_formose_valleys.json reused Sprint 1 grid=3/leb=11 opt/Hess.",
+    "eps=78.4 reused at 353.15 K (vs ~60.9); pKw(298.15K)=14.00, pKw(353.15K)=12.60.",
+    "irc_verified=False: reported kinetics are separated-monomer 55.5 M Wigner values ONLY; complex-referenced unimolecular dG‡, Eckart kappa, closure error, and H/D KIE await IRC RC/PC completion."
+  ],
+  "risks_or_tar_warnings": [
+    "DEF2-SVP BSSE WARNING: +14.54 kcal/mol barrier shift upgrading def2-SVP -> def2-TZVP on HCN + 2 H2O -> TS_R08_w1; verify def2-TZVP vs def2-QZVP/CCSD(T) in next sprint.",
+    "NEUTRAL vs BASE/ACID DRAIN: Neutral HCN hydrolysis (+1 catalytic H2O) is dead slow (~4.5e10 yr), so HCN survives at neutral pH to feed Strecker/formose — however, OH--catalyzed hydrolysis (pH 10) or a +2 catalytic H2O ring (w2, matching Rung 3 TS8) should be tested to bound the real drain ceiling!",
+    "No complex-referenced unimol dG‡, Eckart kappa, closure error, or H/D KIE reported yet (honestly deferred until IRC RC/PC finish)."
+  ],
+  "next_sprint_handoff": "Resume directly from results/rung4_self_copying_loop/checkpoints/s3_r08w1/TS_R08_w1_ts_only.pkl by running src/rung4_s3_ts_r08w1.py (without --finalize-ts-only) with <=2-3 concurrent workers (~10-12 min) to complete bidirectional IRC (15 frames), RC/PC def2-TZVP SPs, complex-referenced dG‡, closure error, Eckart kappa, H/D KIE, and gas-phase CCSD(T)/cc-pVDZ T1 check. All 3 matched monomers (HCN, H2O, HN=CHOH) are already cached under checkpoints/s3_r08w1/mon_*.pkl!"
+}

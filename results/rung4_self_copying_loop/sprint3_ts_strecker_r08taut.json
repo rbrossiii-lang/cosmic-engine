@@ -1,0 +1,326 @@
+{
+  "schema_version": "3.0",
+  "rung": 4,
+  "sprint": 3,
+  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "worker": "Quantum TS Worker A (prebiotic_tar_chemist)",
+  "status": "TS_VERIFIED_TIGHT_IRC_PLUS_PARTIAL_TIMEOUT",
+  "method": {
+    "opt_hess_irc": "DF-B3LYP/def2-SVP (auxbasis=def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=2, conv_tol=1e-9)",
+    "sp_upgrade": "DF-B3LYP/def2-TZVP (auxbasis=def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3, conv_tol=1e-9)",
+    "ccsdt_ts_crosscheck": "Gas-phase CCSD(T)/cc-pVDZ (frozen 1s core C/N/O) // DF-B3LYP/def2-SVP(IEF-PCM)",
+    "symmetry": false,
+    "pyscf_threads": 1,
+    "zero_fitted_rate_constants": true
+  },
+  "summary": {
+    "ts_verified_n_imag_1": [
+      "TS_R11_strecker_uncat"
+    ],
+    "ts_irc_verified": [],
+    "ccsdt_ts_crosscheck_completed": true,
+    "ts_r08_taut_status": {
+      "status": "DEFERRED_FOR_BUDGET",
+      "reason": "TS_R11_strecker_uncat IRC plus branch hit 10.5 min wall-clock deadline."
+    },
+    "max_thermo_crosscheck_err_kcal_mol": 0.00586,
+    "finalize_wall_s": 71.45
+  },
+  "transition_states": {
+    "TS_R11_strecker_uncat": {
+      "id": "TS_R11_strecker_uncat",
+      "equation": "CH2O + HCN -> HOCH2CN",
+      "category": "baseline_uncatalyzed_Strecker",
+      "ring_type": "Zwitterionic CH2OH+...CN- ion-pair C-C addition in IEF-PCM (proton H6 already on O1)",
+      "basis_tier": "svp_tzvp",
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "n_atoms": 7,
+      "charge": 0,
+      "spin": 0,
+      "ts_verified": true,
+      "ts_converged_tight_0p008": true,
+      "irc_verified": false,
+      "irc_partial_observation": "IRC plus branch descended smoothly from -207.713661 Ha to -207.787027 Ha (-46.04 kcal/mol) over 45 SCF evaluations before 10.5-min wall-clock cancellation; minus branch & endpoint Hessians pending Sprint #4.",
+      "atom_charge_balance": {
+        "balanced": true,
+        "formula_counts": {
+          "C": 2,
+          "H": 3,
+          "N": 1,
+          "O": 1
+        },
+        "atoms_match": true,
+        "charge_match": true,
+        "spin_match": true,
+        "electrons": {
+          "reactant": 30,
+          "ts": 30,
+          "product": 30
+        },
+        "spin_strict_check": {
+          "spin_ok": true,
+          "all_closed_shell_singlets": true,
+          "reactant_spins_2S": [
+            0,
+            0
+          ],
+          "ts_spin_2S": 0,
+          "product_spins_2S": [
+            0
+          ],
+          "reactant_reachable_2S": [
+            0
+          ],
+          "product_reachable_2S": [
+            0
+          ]
+        }
+      },
+      "ts": {
+        "label": "s3_TS_R11_strecker_uncat",
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "H",
+          "C",
+          "N",
+          "H"
+        ],
+        "charge": 0,
+        "spin": 0,
+        "coords_ang": [
+          [
+            -1.628359,
+            -0.1224,
+            0.033136
+          ],
+          [
+            -1.374509,
+            1.098282,
+            -0.086835
+          ],
+          [
+            -1.118149,
+            -0.738534,
+            0.778151
+          ],
+          [
+            -2.414732,
+            -0.518259,
+            -0.624579
+          ],
+          [
+            1.152728,
+            -0.442471,
+            0.06628
+          ],
+          [
+            2.27379,
+            -0.776443,
+            -0.0301
+          ],
+          [
+            -0.582245,
+            1.340255,
+            0.45905
+          ]
+        ],
+        "energy_ha": -207.713660555,
+        "xc": "B3LYP",
+        "basis": "def2-SVP",
+        "df_auxbasis": "def2-universal-jkfit",
+        "solvent_model": "IEF-PCM",
+        "eps": 78.4,
+        "grid_level": 2,
+        "lebedev_order": 17,
+        "converged": true,
+        "n_steps": 5,
+        "max_force_eV_A": 0.003752,
+        "rms_force_eV_A": 0.00236,
+        "dipole_debye": 12.2743,
+        "dipole_origin": "center_of_mass",
+        "n_imag": 1,
+        "imag_freq_cm1": -454.73,
+        "min_real_freq_cm1": 70.33,
+        "freqs_cm1": [
+          -454.73,
+          70.33,
+          91.04,
+          156.4,
+          332.22,
+          927.56,
+          1082.25,
+          1161.7,
+          1386.43,
+          1446.97,
+          1635.23,
+          2203.85,
+          3138.45,
+          3297.66,
+          3473.53
+        ],
+        "is_linear": false,
+        "wall_s": 114.06,
+        "key_distances_A": {
+          "C0_C4_A": 2.7996,
+          "C0_O1_A": 1.2526,
+          "O1_H6_A": 0.9921,
+          "C4_H6_A": 2.5184,
+          "C4_N5_A": 1.1737
+        },
+        "h_imag_participation": {
+          "2": 0.1705,
+          "3": 0.2464,
+          "6": 0.2751
+        },
+        "dipole_com_vec_debye": [
+          -11.8931,
+          2.7852,
+          1.2064
+        ]
+      },
+      "xyz_blocks": {
+        "ts": "7\nTS_R11_strecker_uncat VERIFIED def2-SVP nu*=-454.73cm-1 max_f=0.0038eV/A E=-207.713661\nC     -1.628359    -0.122400     0.033136\nO     -1.374509     1.098282    -0.086835\nH     -1.118149    -0.738534     0.778151\nH     -2.414732    -0.518259    -0.624579\nC      1.152728    -0.442471     0.066280\nN      2.273790    -0.776443    -0.030100\nH     -0.582245     1.340255     0.459050"
+      },
+      "sp_single_points": {
+        "ts": {
+          "energy_ha": -207.96907147550047,
+          "basis": "def2-TZVP",
+          "grid_level": 3,
+          "lebedev_order": 17,
+          "dipole_com_debye": 13.047,
+          "dipole_com_vec_debye": [
+            -12.652,
+            2.9402,
+            1.227
+          ],
+          "dipole_origin": "center_of_mass",
+          "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+          "wall_s": 25.58
+        },
+        "CH2O_sme1_geom": {
+          "energy_ha": -114.56060201180709,
+          "basis": "def2-TZVP",
+          "grid_level": 3,
+          "lebedev_order": 17,
+          "dipole_com_debye": 2.9991,
+          "dipole_com_vec_debye": [
+            -2.9943,
+            -0.125,
+            -0.1132
+          ],
+          "dipole_origin": "center_of_mass",
+          "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+          "wall_s": 3.26
+        },
+        "HCN_sme1_geom": {
+          "energy_ha": -93.47327717652423,
+          "basis": "def2-TZVP",
+          "grid_level": 3,
+          "lebedev_order": 17,
+          "dipole_com_debye": 3.873,
+          "dipole_com_vec_debye": [
+            -3.8667,
+            0.1097,
+            0.192
+          ],
+          "dipole_origin": "center_of_mass",
+          "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+          "wall_s": 2.63
+        }
+      },
+      "native_thermo_crosscheck": {
+        "ts": {
+          "T_K": 298.15,
+          "rot_sym": 1,
+          "native_sym_number": 1,
+          "n_modes_raw": 15,
+          "n_modes_real_pos": 14,
+          "n_imag_filtered": 1,
+          "G_native_pyscf_1atm_ha": -207.69621342,
+          "G_custom_hr_1atm_ha": -207.69620408,
+          "diff_hr_minus_native_kcal_mol": 0.00586,
+          "within_0p05_kcal_mol": true
+        }
+      },
+      "resume_checkpoint_files": {
+        "ts_only_pkl": "results/rung4_self_copying_loop/checkpoints/s3_TS_R11_strecker_uncat_ts_only.pkl"
+      },
+      "note_kinetics_and_closure": "IRC endpoints (RC, PC) and HOCH2CN monomer pending Sprint #4, so unimolecular dG\u2021, closure error, Eyring/Wigner/Eckart t1/2, and H/D KIE are honestly deferred (not fabricated)."
+    }
+  },
+  "ccsdt_ts_crosscheck": {
+    "level": "Gas-phase CCSD(T)/cc-pVDZ (frozen 1s core C/N/O) // DF-B3LYP/def2-SVP(IEF-PCM)",
+    "partner_monomer_source": "results/rung4_self_copying_loop/sprint2_ccsdt_and_metal.json (CH2O, HCN on SME-1 DF-B3LYP/def2-SVP PCM geometries)",
+    "symmetry_flag": false,
+    "T1_formula": "Lee & Taylor (1989): ||t1||_F / sqrt(N_corr_elec); threshold < 0.02",
+    "T1_diagnostics_cc_pVDZ": {
+      "CH2O": 0.016314,
+      "HCN": 0.013784,
+      "TS_R11_strecker_uncat": 0.024566
+    },
+    "ts_T1_single_ref_ok": false,
+    "max_abs_t1_TS": 0.066123,
+    "dE_gas_TS_minus_sep_CH2O_HCN_kcal_mol": {
+      "RHF_cc-pVDZ": 64.8808,
+      "MP2_cc-pVDZ": 69.5853,
+      "CCSD_cc-pVDZ": 68.4097,
+      "CCSD(T)_cc-pVDZ": 67.5896,
+      "B3LYP_cc-pVDZ": 60.7542,
+      "B3LYP_def2-TZVP": 60.0655
+    },
+    "dE_B3LYP_TZVP_minus_CCSDT_DZ_sep_kcal_mol": -7.5241,
+    "dE_PCM_DF_B3LYP_TZVP_TS_minus_sep_kcal_mol": 40.6675,
+    "PCM_solvation_shift_on_barrier_sep_kcal_mol": -19.398,
+    "composite_CCSDT_plus_PCM_shift_sep_kcal_mol": 48.1916,
+    "note": "Electronic-energy barrier (no ZPE/thermal/1M compression yet). Strong zwitterionic TS (dip_COM=12.274 D) creates a large gas-phase barrier vs neutral CH2O+HCN that IEF-PCM dramatically stabilizes.",
+    "ts_wavefunction": {
+      "name": "TS_R11_strecker_uncat",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "C",
+        "N",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "n_atoms": 7,
+      "n_frozen_core_orb": 4,
+      "source_file": "s3_TS_R11_strecker_uncat_ts_only.pkl",
+      "geometry_n_imag": 1,
+      "symmetry_flag": false,
+      "energies_ha": {
+        "RHF_cc-pVDZ": -206.6551997124122,
+        "MP2_cc-pVDZ": -207.2499312123566,
+        "CCSD_cc-pVDZ": -207.2765976734455,
+        "CCSD(T)_cc-pVDZ": -207.29984601038737,
+        "B3LYP_cc-pVDZ": -207.8409375994556,
+        "B3LYP_def2-TZVP": -207.92217563456856
+      },
+      "diagnostics": {
+        "nao_cc-pVDZ": 71,
+        "MP2_corr_cc-pVDZ_ha": -0.5947314999444036,
+        "CCSD_corr_cc-pVDZ_ha": -0.621397961033304,
+        "CCSD_T_triple_cc-pVDZ_ha": -0.023248336941849274,
+        "n_corr_elec": 22,
+        "T1_cc-pVDZ": 0.024566,
+        "T1_cc-pVDZ_pyscf": 0.024566,
+        "max_abs_t1_cc-pVDZ": 0.066123,
+        "T1_single_ref_ok": false
+      },
+      "wall_s": {
+        "RHF_cc-pVDZ": 0.54,
+        "MP2_cc-pVDZ": 0.08,
+        "CCSD(T)_cc-pVDZ": 13.16,
+        "B3LYP_cc-pVDZ": 6.5,
+        "B3LYP_def2-TZVP": 19.67
+      },
+      "total_wall_s": 39.96
+    }
+  }
+}
