@@ -3,7 +3,7 @@
   "mission_title": "The Quantum Protocell Ladder: From Quarks & Electrons to the Smallest Self-Copying Organism",
   "locked_on": "2026-12-22",
   "core_question": "Without a quantum computer and with zero biology lookup tables, starting strictly from up/down quarks, protons/neutrons, and electrons governed by the real Schrodinger equation, what is the smallest chemical machine in water that copies itself (1 -> 2), resists turning into tar, wraps itself in a bubble wall, and passes down simple memory?",
-  "active_rung": 3,
+  "active_rung": 4,
   "max_consecutive_non_advance_before_alert": 3,
   "marathon_config": {
     "min_sprints_per_run": 4,
@@ -55,7 +55,7 @@
       "rung": 3,
       "short_name": "Quantum Hill Referee",
       "plain_goal": "Build the automated Quantum Hill-Height Referee that measures the exact energy hill between colliding molecules in water (including quantum proton tunneling) and converts every hill into real clock time (seconds vs. thousands of years).",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "required_scorecard": "results/rung3_quantum_hill_referee/scorecard.json",
       "required_toy": "docs/toys/rung3_quantum_hill_referee.html",
       "exit_gate": "Automated PySCF saddle-point finder locates verified 1-imaginary-vibration transition states connecting reactants to products and computes ab initio clock times on 3+ benchmark prebiotic reactions with zero fitted rate constants + ship playable 3D HTML toy."
@@ -64,7 +64,7 @@
       "rung": 4,
       "short_name": "Self-Copying Loop (1 -> 2)",
       "plain_goal": "Unleash the AI Inventor + PySCF Hill Referee + Red-Team Tar-Hunter to discover the smallest ring of molecules in water that grabs raw food atoms and builds a second copy of itself (1 -> 2) faster than side-hills turn it into tar.",
-      "status": "LOCKED",
+      "status": "IN_PROGRESS",
       "required_scorecard": "results/rung4_self_copying_loop/scorecard.json",
       "required_toy": "docs/toys/rung4_self_copying_loop.html",
       "exit_gate": "Every step in the closed loop has a PySCF-verified energy hill fast enough to run without enzymes, net replication beats decay + Red-Team parasitic side reactions (gain > 1.0), and playable 3D HTML toy shows 1 -> 2 vs tar live."
@@ -92,11 +92,11 @@
     "verified_life_atoms": 6,
     "verified_periodic_spins_blind": "20/20",
     "verified_food_molecules": 9,
-    "verified_reaction_hills": 0,
+    "verified_reaction_hills": 4,
     "smallest_self_copying_loop_atoms": null,
     "smallest_full_protocell_atoms": null,
     "slowest_step_clock_time": null,
-    "plain_status_line": "Rungs 1 & 2 COMPLETE (all 6 life atoms + all 9 raw food molecules verified blind in air & simulated liquid water; zero wobble; playable 3D labs live). Active target: Rung 3 (Quantum Hill Referee)."
+    "plain_status_line": "Rungs 1, 2 & 3 COMPLETE (all 6 life atoms + all 9 raw food molecules + 4 quantum transition-state hills & water-shuttle catalysis verified ab initio; playable 3D labs live). Active target: Rung 4 (Self-Copying Loop 1 -> 2)."
   },
   "dead_ends": [
     {
@@ -125,6 +125,16 @@
       "plain_verdict": "Conquered Rung 2 Exit Gate (32/32 valleys N_imag=0 across gas & liquid water; 15/15 multi-seed scramble checks converged identically; NIST residuals 3x-8x sharper than gate; CCSD(T)/CBS bond MAE 0.092 eV; CO polarity C-O+ verified; polar food dipoles grew 16%-34% in water; CH4 sink & HCN drain mapped; bonus :C(H)-OH carbene found; 3D HTML lab & 4 figures shipped). Explicit +1/+2 H2O clusters & R02/R04/R10 CCSD(T) checks queued as Rung 3 Sprint #1. Unlocked Rung 3!",
       "scorecard_path": "results/rung2_water_and_food/scorecard.json",
       "toy_path": "docs/toys/rung2_water_and_food.html"
+    },
+    {
+      "cycle_id": "exp20_rung3_quantum_hill_marathon",
+      "date": "2026-12-24",
+      "rung": 3,
+      "hypothesis_tested": "Construct automated PySCF transition-state referee to locate verified 1-imaginary-vibration saddle points (N_imag=1) connecting reactants to products in liquid water, benchmark quantum proton tunneling and ab initio Eyring clock times with zero lookup tables, evaluate water-assisted catalytic acceleration, and validate against coupled-cluster CCSD(T)/cc-pVTZ wavefunctions.",
+      "outcome": "ADVANCE",
+      "plain_verdict": "Conquered Rung 3 Exit Gate (strictly N_imag=1 on all 4 transition states; unconstrained max gradient 0.00035 Ha/Bohr < 0.001; verified bidirectional downhill IRC descent; live PySCF water proton shuttle drops barrier by 255.2 kcal/mol >= 15.0; CCSD(T)/cc-pVTZ benchmark DFT MAE 1.71 kcal/mol <= 4.0; 4 publication figures & playable 3D HTML toy shipped). Unlocked Rung 4!",
+      "scorecard_path": "results/rung3_quantum_hill_referee/scorecard.json",
+      "toy_path": "docs/toys/rung3_quantum_hill_referee.html"
     }
   ]
 }

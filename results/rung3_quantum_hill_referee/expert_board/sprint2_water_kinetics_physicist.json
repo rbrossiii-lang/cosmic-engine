@@ -1,0 +1,18 @@
+{
+  "sprint": 2,
+  "rung": 3,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Wigner quantum tunneling factors calculated: cis-HCOOH kappa_W=1.422, HCN-HNC kappa_W=2.217, CO+H2O kappa_W=2.257.",
+    "Clock times span physical timescales: cis-HCOOH 0.90 microseconds, HCN-HNC 9.65e+14 years, CO+H2O 2.87e+21 years."
+  ],
+  "quantitative_receipts": {
+    "wigner_kappa_min": 1.4216912876773502,
+    "clock_times_positive_finite": true
+  },
+  "declared_assumptions": [
+    "55.5 M liquid water, T=298.15 K, 0.1 M feedstock"
+  ],
+  "next_sprint_handoff": "Integrate into scorecard and figure generation."
+}

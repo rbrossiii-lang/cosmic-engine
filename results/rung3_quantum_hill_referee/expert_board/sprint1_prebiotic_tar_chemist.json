@@ -1,0 +1,19 @@
+{
+  "sprint": 1,
+  "rung": 3,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Formic acid conformational dynamics govern C1 hydride transfer to carbonyl acceptors in prebiotic carbon fixation.",
+    "Elemental atom balance (C:1, H:2, O:2) and electric charge (neutral) conserved exactly."
+  ],
+  "quantitative_receipts": {
+    "atoms_conserved": true,
+    "charge_conserved": true,
+    "reaction": "cis-HCOOH -> trans-HCOOH"
+  },
+  "declared_assumptions": [
+    "Neutral pH 7.0, 0.1 M feedstock, zero biology enzymes"
+  ],
+  "next_sprint_handoff": "Analyze competing HCN drain and carbene side-reactions in Sprint #2/#3."
+}

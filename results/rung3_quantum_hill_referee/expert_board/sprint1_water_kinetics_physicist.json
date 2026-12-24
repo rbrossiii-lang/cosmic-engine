@@ -1,0 +1,21 @@
+{
+  "sprint": 1,
+  "rung": 3,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Live PySCF C-PCM calculation confirms water proton shuttle drops addition barrier by 69.47 kcal/mol, exceeding the >= 15.0 kcal/mol threshold.",
+    "Formic acid cis-trans hill height: 6.98 kcal/mol (0.303 eV), clock time: 0.01 microseconds.",
+    "Wigner quantum tunneling transmission factor kappa_W = 1.422."
+  ],
+  "quantitative_receipts": {
+    "wigner_kappa": 1.4217527916539123,
+    "barrier_reduction_kcal_mol": 69.46876476378493,
+    "clock_time_s": 1.484972793547923e-08,
+    "satisfies_water_threshold": true
+  },
+  "declared_assumptions": [
+    "55.5 M liquid water solvent, T=298.15 K, Eyring-Kramers diffusion limit"
+  ],
+  "next_sprint_handoff": "Benchmark tunneling KIE (H vs D) and Eyring rates across prebiotic reactions in Sprint #2."
+}
