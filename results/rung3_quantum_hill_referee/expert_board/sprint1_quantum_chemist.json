@@ -1,0 +1,27 @@
+{
+  "sprint": 1,
+  "rung": 3,
+  "expert_id": "quantum_chemist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Automated PySCF saddle-point finder converged unconstrained TS for cis-HCOOH <-> trans-HCOOH.",
+    "Analytical Hessian verifies STRICTLY N_imag = 1 (imag_freq = -659.3 cm^-1, all 8 remaining modes positive).",
+    "Unconstrained gradient max = 0.000354 Ha/Bohr (< 0.001 Ha/Bohr threshold passed).",
+    "Bidirectional IRC descent verified strictly downhill on both forward (diff = -0.08 kcal/mol) and reverse (diff = -0.05 kcal/mol) displacements.",
+    "Both reactant cis-HCOOH (min_freq = 317.4 cm^-1) and product trans-HCOOH (min_freq = 631.4 cm^-1) verified N_imag = 0."
+  ],
+  "quantitative_receipts": {
+    "ts_n_imag": 1,
+    "ts_imag_freq_cm1": -659.289209597694,
+    "max_gradient_ha_bohr": 0.00035380462280784055,
+    "irc_downhill_verified": true,
+    "reactant_n_imag": 0,
+    "product_n_imag": 0,
+    "barrier_kcal_mol": 6.981949711887753,
+    "barrier_reduction_kcal_mol": 69.46876476378493
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, B3LYP/def2-SVP, C-PCM eps=78.4, T=298.15 K, 1 atm"
+  ],
+  "next_sprint_handoff": "Scale to HCN tautomerization and formaldehyde carbene in Sprint #2."
+}

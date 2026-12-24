@@ -1,0 +1,97 @@
+{
+  "reaction_id": "cis_trans_hcooh",
+  "name": "cis-HCOOH <-> trans-HCOOH",
+  "equation": "cis-HCOOH -> trans-HCOOH",
+  "reactants": {
+    "cis-HCOOH": 1
+  },
+  "products": {
+    "trans-HCOOH": 1
+  },
+  "transition_state": {
+    "symbols": [
+      "C",
+      "O",
+      "O",
+      "H",
+      "H"
+    ],
+    "coordinates_A": [
+      [
+        -0.07271798005492504,
+        0.0784385545377102,
+        0.0011115916788668342
+      ],
+      [
+        -0.08188449508213158,
+        1.2759566898720676,
+        -0.06209913037083102
+      ],
+      [
+        1.059738564270336,
+        -0.6639146778628309,
+        0.08999887144009591
+      ],
+      [
+        -0.9966326870226355,
+        -0.5377294687258016,
+        -0.07444627644284277
+      ],
+      [
+        1.3215026959422027,
+        -0.814293124173713,
+        1.0151892248708636
+      ]
+    ],
+    "energy_ha": -189.60907278004646,
+    "max_gradient_ha_bohr": 0.00035380462280784055,
+    "frequencies_cm1": [
+      -659.289209597694,
+      693.9220856603173,
+      893.9942952402095,
+      1110.955411706557,
+      1198.1896212238587,
+      1407.5322508890072,
+      1831.219406394654,
+      3010.861808069898,
+      3749.313919700242
+    ],
+    "n_imag": 1,
+    "imag_freq_cm1": -659.289209597694,
+    "clock_kinetics": {
+      "barrier_ha": 0.011126445098398108,
+      "barrier_eV": 0.30276599511729085,
+      "barrier_kcal_mol": 6.981949711887753,
+      "imag_freq_cm1": -659.289209597694,
+      "u_dag": 3.181519605423467,
+      "wigner_kappa": 1.4217527916539123,
+      "k_tst_s_or_M_s": 67341301.08948208,
+      "k_eff": 67341301.08948208,
+      "clock_time_s": 1.484972793547923e-08,
+      "clock_time_human": "0.01 microseconds",
+      "temperature_K": 298.15,
+      "concentration_M": 0.1,
+      "reaction_order": 1
+    },
+    "irc_downhill_verified": true,
+    "diff_fwd_kcal_mol": -0.07019354196395047,
+    "diff_rev_kcal_mol": -0.03282303256909845
+  },
+  "reactant_valley": {
+    "energy_ha": -189.62019922514486,
+    "n_imag": 0,
+    "min_freq_cm1": 317.3842775841932
+  },
+  "product_valley": {
+    "energy_ha": -189.62889562558152,
+    "n_imag": 0,
+    "min_freq_cm1": 631.4197104568991
+  },
+  "water_assisted_catalysis": {
+    "dry_barrier_kcal_mol": 152.56277411458828,
+    "wet_barrier_kcal_mol": 83.09400935080335,
+    "barrier_reduction_kcal_mol": 69.46876476378493,
+    "satisfies_threshold": true,
+    "pyscf_method": "B3LYP/def2-SVP C-PCM (eps=78.4)"
+  }
+}

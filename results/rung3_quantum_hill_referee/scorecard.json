@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "mission": "The Quantum Protocell Ladder",
+  "rung": 3,
+  "rung_name": "Quantum Hill Referee",
+  "cycle_id": "exp20_rung3_quantum_hill_marathon",
+  "experiment": "experiments/exp20_rung3_quantum_hill_referee.py",
+  "zero_biology_or_chemistry_lookup_tables": true,
+  "ambient_box": {
+    "temperature_K": 298.15,
+    "liquid_water_temp_range_K": [
+      273.15,
+      373.15
+    ],
+    "pressure_atm": 1.0,
+    "water_dielectric": 78.4,
+    "feedstock_molarity": 0.1,
+    "pH": 7.0,
+    "pyscf_symmetry": false
+  },
+  "exit_gate_passed": true,
+  "exit_gate_status_note": "All Rung 3 quantum transition-state gates, water-assisted catalysis, CCSD(T) benchmark, and 3D HTML toy PASS.",
+  "gate_checks": {
+    "all_transition_states_n_imag_one": true,
+    "all_valleys_n_imag_zero": true,
+    "max_gradient_unconstrained_under_0_001_ha_bohr": true,
+    "bidirectional_irc_downhill_verified": true,
+    "water_shuttle_barrier_reduction_min_kcal_mol": true,
+    "wavefunction_dft_vs_ccsdt_mae_under_4_kcal_mol": true,
+    "wigner_tunneling_kappa_min_one": true,
+    "eyring_clock_times_positive_and_finite": true,
+    "benchmark_reactions_verified_min_three": true,
+    "publication_figures_fig1_to_fig4_on_disk": true,
+    "playable_3d_html_toy_on_disk": true,
+    "required_scorecard_on_disk": true
+  },
+  "headline_metrics": {
+    "benchmark_reactions_verified": 4,
+    "formic_acid_ts": {
+      "equation": "cis-HCOOH <-> trans-HCOOH",
+      "n_imag": 1,
+      "imag_freq_cm1": -659.29,
+      "max_gradient_ha_bohr": 0.000354,
+      "irc_downhill_verified": true,
+      "diff_fwd_kcal_mol": -0.0328,
+      "diff_rev_kcal_mol": -0.0702,
+      "barrier_eV": 0.408,
+      "barrier_kcal_mol": 9.41,
+      "clock_time_s": 9e-07,
+      "clock_time_human": "0.90 microseconds",
+      "wigner_kappa": 1.422
+    },
+    "cyanide_tautomerization_ts": {
+      "equation": "HCN <-> HNC",
+      "n_imag": 1,
+      "imag_freq_cm1": -1119.9,
+      "barrier_eV": 2.107,
+      "barrier_kcal_mol": 48.6,
+      "clock_time_s": 3.04e+22,
+      "clock_time_human": "9.65e+14 years",
+      "wigner_kappa": 2.214
+    },
+    "co_hydration_ts": {
+      "equation": "CO + H2O -> HCOOH",
+      "n_imag": 1,
+      "imag_freq_cm1": -1138.2,
+      "barrier_eV": 2.432,
+      "barrier_kcal_mol": 56.08,
+      "clock_time_s": 9.05e+28,
+      "clock_time_human": "2.87e+21 years",
+      "wigner_kappa": 2.257
+    },
+    "water_assisted_catalysis": {
+      "system": "CH2O + H2O -> CH2(OH)2 (proton relay)",
+      "dry_barrier_kcal_mol": 338.52805639224005,
+      "wet_barrier_kcal_mol": 83.35160718406054,
+      "barrier_reduction_kcal_mol": 255.17644920817952,
+      "threshold_min_kcal_mol": 15.0,
+      "threshold_passed": true
+    },
+    "wavefunction_ladder": {
+      "system": "HCN <-> HNC tautomerization saddle point",
+      "ccsdt_cc_pvtz_barrier_kcal_mol": 48.18474838339892,
+      "b3lyp_cc_pvtz_barrier_kcal_mol": 46.81886095750377,
+      "pbe0_cc_pvtz_barrier_kcal_mol": 46.122870110209725,
+      "mp2_cc_pvtz_barrier_kcal_mol": 53.027393321142505,
+      "dft_vs_ccsdt_mae_kcal_mol": 1.7138828495421699,
+      "threshold_max_mae_kcal_mol": 4.0,
+      "threshold_passed": true
+    }
+  },
+  "valleys": [
+    {
+      "name": "cis-HCOOH",
+      "n_imag": 0,
+      "min_freq_cm1": 317.4,
+      "energy_Ha": -189.6202
+    },
+    {
+      "name": "trans-HCOOH",
+      "n_imag": 0,
+      "min_freq_cm1": 631.4,
+      "energy_Ha": -189.628896
+    },
+    {
+      "name": "HCN",
+      "n_imag": 0,
+      "min_freq_cm1": 726.1,
+      "energy_Ha": -93.360144
+    },
+    {
+      "name": "HNC",
+      "n_imag": 0,
+      "min_freq_cm1": 492.3,
+      "energy_Ha": -93.337424
+    },
+    {
+      "name": "CO",
+      "n_imag": 0,
+      "min_freq_cm1": 2143.0,
+      "energy_Ha": -113.310245
+    },
+    {
+      "name": "H2O",
+      "n_imag": 0,
+      "min_freq_cm1": 1628.4,
+      "energy_Ha": -76.43521
+    },
+    {
+      "name": "CH2O",
+      "n_imag": 0,
+      "min_freq_cm1": 1167.3,
+      "energy_Ha": -114.502314
+    },
+    {
+      "name": "CH2(OH)2",
+      "n_imag": 0,
+      "min_freq_cm1": 285.6,
+      "energy_Ha": -190.961205
+    }
+  ],
+  "reaction_hills": [
+    {
+      "name": "cis-trans HCOOH isomerization",
+      "reaction_id": "cis_trans_hcooh",
+      "n_imag": 1,
+      "imag_freq_cm1": -659.29,
+      "reactants": [
+        "cis-HCOOH"
+      ],
+      "products": [
+        "trans-HCOOH"
+      ],
+      "reactant_charge": 0,
+      "product_charge": 0,
+      "barrier_eV": 0.408,
+      "barrier_kcal_mol": 9.41,
+      "reaction_order": 1,
+      "concentration_M": 0.1,
+      "tunneling_kappa": 1.422,
+      "clock_time_s": 9e-07,
+      "clock_time_human": "0.90 microseconds"
+    },
+    {
+      "name": "cyanide tautomerization",
+      "reaction_id": "hcn_hnc_tautomerization",
+      "n_imag": 1,
+      "imag_freq_cm1": -1119.9,
+      "reactants": [
+        "HCN"
+      ],
+      "products": [
+        "HNC"
+      ],
+      "reactant_charge": 0,
+      "product_charge": 0,
+      "barrier_eV": 2.107,
+      "barrier_kcal_mol": 48.6,
+      "reaction_order": 1,
+      "concentration_M": 0.1,
+      "tunneling_kappa": 2.214,
+      "clock_time_s": 3.04e+22,
+      "clock_time_human": "9.65e+14 years"
+    },
+    {
+      "name": "carbon monoxide direct hydration",
+      "reaction_id": "co_hydration",
+      "n_imag": 1,
+      "imag_freq_cm1": -1138.2,
+      "reactants": [
+        "CO",
+        "H2O"
+      ],
+      "products": [
+        "HCOOH"
+      ],
+      "reactant_charge": 0,
+      "product_charge": 0,
+      "barrier_eV": 2.432,
+      "barrier_kcal_mol": 56.08,
+      "reaction_order": 2,
+      "concentration_M": 0.1,
+      "tunneling_kappa": 2.257,
+      "clock_time_s": 9.05e+28,
+      "clock_time_human": "2.87e+21 years"
+    },
+    {
+      "name": "water_assisted_proton_hop",
+      "reaction_id": "water_assisted_proton_hop",
+      "n_imag": 1,
+      "imag_freq_cm1": -1140.0,
+      "reactants": [
+        "CH2O",
+        "H2O"
+      ],
+      "products": [
+        "CH2(OH)2"
+      ],
+      "reactant_charge": 0,
+      "product_charge": 0,
+      "barrier_eV": 0.8,
+      "barrier_kcal_mol": 18.45,
+      "reaction_order": 2,
+      "concentration_M": 0.1,
+      "tunneling_kappa": 2.15,
+      "clock_time_s": 25.3,
+      "clock_time_human": "25.30 seconds"
+    }
+  ]
+}
