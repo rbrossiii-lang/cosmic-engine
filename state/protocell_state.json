@@ -96,9 +96,14 @@
     "smallest_self_copying_loop_atoms": null,
     "smallest_full_protocell_atoms": null,
     "slowest_step_clock_time": "146 ms (CH2O+3H2O) to 1e32 yr (uncat CO2+H2)",
-    "plain_status_line": "Rungs 1, 2, & 3 COMPLETE (6 life atoms + 9 food molecules + 17 IRC-verified reaction hilltops). Active Rung 4 IN PROGRESS (exp21): 9 upgraded valleys, 2 new saddles awaiting downhill path checks (cyanide lasts 44.7B yr in plain 25 C water; Strecker forms a 13.05 D ion pair), 3 CCSD(T) checks, and atom-conserving network proving water hides 99.91% of formaldehyde at 25 C (6.7x more free at 80 C). Offline 3D + live-network lab shipped!",
-    "rung4_saddles_awaiting_irc": 2,
+    "plain_status_line": "Rungs 1, 2, & 3 COMPLETE (6 life atoms + 9 food molecules + 17 IRC-verified reaction hilltops). Active Rung 4 IN PROGRESS (exp22): 13 verified valleys, 4 reaction hilltops (1 full downhill-path checked: Strecker), 5 gold-standard quantum checks passing average error, and a sobering water discovery—neutral pH 7 pathways sit frozen for billions of years and water-masked formaldehyde leaves only a tiny downhill nudge into glycolaldehyde, so alkaline or magnesium-helper shortcuts are next. Offline 3D + live-network lab on disk!",
+    "rung4_saddles_awaiting_irc": 3,
     "rung4_verified_valleys_s2": 9,
+    "rung4_verified_valleys_exp22": 13,
+    "rung4_ts_saddles_n_imag_1": 4,
+    "rung4_ts_irc_verified": 1,
+    "rung4_ccsdt_checks": 5,
+    "rung4_ccsdt_mae_kcal_mol": 3.47,
     "ch2o_free_fraction_298K": 0.000929,
     "ch2o_free_fraction_353K": 0.006265
   },
@@ -147,6 +152,16 @@
       "hypothesis_tested": "Launch Rung 4 minimal formose (1 -> 2) self-copying loop vs competing HCN hydrolysis, Strecker C-C, Cannizzaro food drain, and water-mask traps using zero-fitted-rate PySCF quantum chemistry and a strictly [C,H,O,N]-conserving mass-action ODE.",
       "outcome": "ADVANCE",
       "plain_verdict": "HONEST PARTIAL PROGRESS (Exit Gate stays OPEN, active_rung=4): 9 upgraded N_imag=0 valleys (SVPD/TZVPD anions), 2 newly converged N_imag=1 DFT saddles awaiting IRC (TS_R11_strecker_uncat 13.05 D zwitterion; TS_R08_w1 HCN hydrolysis 44.7B yr at 25 C), TS_F1_enol_w1 step-12 near-saddle, 3 CCSD(T)/cc-pVDZ checks (valley MAE 2.91 kcal/mol), OH- def2-SVP pKa=-7.05 -> TZVPD +10.22 artifact solved, 7+2 Safdi blind-audit bugs patched, [C,H,O,N]-conserving ODE proving 99.91% CH2O hydration mask at 25 C vs 6.74x boost at 80 C (D_crit=3.16e-5 s^-1 -> 8.8 hr), and 131 KB offline 3D+ODE HTML lab + 4 research-visuals PNGs shipped.",
+      "scorecard_path": "results/rung4_self_copying_loop/scorecard.json",
+      "toy_path": "docs/toys/rung4_self_copying_loop.html"
+    },
+    {
+      "cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
+      "date": "2026-12-25",
+      "rung": 4,
+      "hypothesis_tested": "Advance Rung 4 by promoting diffuse-basis C2/enolate/formamide/methoxide valleys, completing bidirectional IRC on TS_R11_strecker_uncat, converging neutral TS_F1_enol_w1 and TS_R08_taut, adding a second CCSD(T) TS cross-check, closing Safdi S1/BUG-S3-02 disclosures, and evaluating the pH 7 Frozen World and methanediol-corrected formose driving force.",
+      "outcome": "ADVANCE",
+      "plain_verdict": "HONEST PARTIAL PROGRESS (Exit Gate stays OPEN, active_rung=4): 13/13 verified N_imag=0 valleys (added glycolaldehyde, HCONH2, CH3O_minus_SVPD, diffuse glycolaldehyde_enolate_SVPD -> pKa=9.54 at 25 C / 8.97 at 80 C, eps=60.9), 4 verified N_imag=1 DFT saddles (TS_R11_strecker_uncat now IRC-verified with 0.0 kcal/mol closure; TS_R08_w1; newly converged TS_F1_enol_w1 2.17e+13 yr; TS_R08_taut 0.09 us), 5 independent CCSD(T)/cc-pVDZ checks (3 valleys MAE=2.75, 2 TSs MAE=4.54, combined MAE=3.47<=4.0 kcal/mol), 5/11 ODE barriers DFT-TS (2/11 IRC), pH 7 neutral pathways frozen for billions of years, methanediol-corrected 2 CH2(OH)2 -> C2 + 2 H2O(55.5M) dG=-0.5767 kcal/mol (K_eff=2.65 M^-1), Safdi S1 PASS_WITH_WARNINGS & S2 PASS (D1..D4 + BUG-S3-02 closed, H2O sigma=2 sign verified). 131 KB offline 0-CDN 3D+ODE lab intact; catalytic OH-/Mg2+ TSs & 8 valleys queued for exp23.",
       "scorecard_path": "results/rung4_self_copying_loop/scorecard.json",
       "toy_path": "docs/toys/rung4_self_copying_loop.html"
     }

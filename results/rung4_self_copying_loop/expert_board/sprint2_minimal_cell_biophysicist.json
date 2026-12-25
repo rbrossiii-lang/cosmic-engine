@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
+  "rung": 4,
+  "sprint": 2,
+  "expert_id": "minimal_cell_biophysicist",
+  "generated_utc": "2026-12-25T15:17:22Z",
+  "output_artifact": "results/rung4_self_copying_loop/exp22_s2_kinetics_and_fixes.json",
+  "script": "src/rung4_exp22_s2_kinetics_and_fixes.py",
+  "exit_gate_eligible": false,
+  "exit_gate_passed": false,
+  "verified_barrier_coverage": {
+    "irc_verified": "2/11 (R1_hyd, R8_R11_strecker)",
+    "ts_only_irc_pending": "3/11 (R2_enol neutral, R6_R08_w1, R7_R08_taut)",
+    "total_dft_ts": "5/11 (4/11 excluding neutral R2_enol)",
+    "exploratory_parametric": "6/11 (R3_aldol1, R4_aldol2, R5_retro, R9_cannizzaro, R10_mgx_tar, R11_c5_tar)"
+  },
+  "safdi_s1_closures": [
+    "D1: Recorded anion SVPD->TZVPD spreads (R9_cannizzaro_alkaline +2.7630, R9_formic_deprot +0.6526, R2_deprot_GA -0.5386 kcal/mol > 0.5 threshold); mandate TZVP/TZVPD SPs.",
+    "D2: Recorded neutral SVP->TZVP BSSE jumps (TS_R08_taut +9.240 [sign flip], TS_F1_enol_w1 +7.817, TS_R08_w1 +14.5358 BUG-S3-02, TS_R11 sep -1.7742 / complex -4.2201).",
+    "D3: Audited H2O sigma_ideal=2 (+RT ln 2 = +0.4107 @ 298K / +0.4864 @ 353K). Proven exp22_s1_ts_f1_r08taut.json ALREADY uses sigma=2 (G_corr=0.00643151 Ha) \u2014 sign check: q_rot~1/sigma puts +RT ln 2 on G(H2O) and -RT ln 2 on dG\u2021. Both sigma=2 exact and sigma=1 (+RT ln 2) bounds reported.",
+    "D4: Logged TS_R11 RC maxF=0.0753 eV/A (>0.03 preferred; 10-step BFGS queued) & neutral TZVP->TZVPD gap (+0.8142 kcal/mol R9_cannizzaro_neutral)."
+  ],
+  "ph7_frozen_world_summary_298K": {
+    "CH2O_masked_fraction": 0.99907,
+    "TS_F1_enol_w1_sigma2": "2.168e+13 yr",
+    "TS_F1_enol_w1_sigma1_plus_RTln2": "4.336e+13 yr",
+    "TS_R08_w1_HCN_hyd": "4.465e+10 yr",
+    "TS_R08_taut_sigma2": "86.4 ns",
+    "TS_R08_taut_sigma1_plus_RTln2": "173 ns",
+    "TS_R11_strecker_unmasked_0p1M": "4.670e+15 yr",
+    "TS_R11_strecker_masked_0p1M": "5.026e+18 yr"
+  },
+  "minimal_cell_survival_law_diagnostics": {
+    "law1_thermodynamic_disequilibrium": "CRITICAL NEW FINDING: PySCF-verified R_net_formose (2 CH2O -> C2) = -8.8479 kcal/mol at 298 K (vs -18.0 exploratory), leaving ONLY -0.5767 kcal/mol net driving force from hydrated methanediol (2 CH2(OH)2 -> C2 + 2 H2O) at 25 C! Even a catalyzed formose loop must stay ahead of dilution AND watch its slim -0.58 kcal/mol methanediol headroom (Rung 4->5 check).",
+    "law2_dilution_and_catalysis_necessity": "pH 7 neutral water freezes ALL 3 pathways (10^10 - 10^18 yr). With pKa(glycolaldehyde)=9.54 (298K) / 8.97 (353K, eps=60.9), raising pH 7->9 raises enolate fraction 0.29%->22.4% (77x) at 25 C and 1.06%->51.7% (49x) at 80 C \u2014 physically motivating alkaline vents or Mg2+/Ca2+ mineral catalysts.",
+    "law3_priority_for_next_sprints": [
+      "1. Polish TS_R11 RC endpoint (<0.03 eV/A) and finish IRCs for TS_R08_w1, TS_F1_enol_w1, TS_R08_taut.",
+      "2. Converge OH-/Mg2+-catalyzed formose (TS_F1_enol_Mg2plus, aldol, retro-aldol C4) and competing Cannizzaro/MGX TSs.",
+      "3. Compute C3, C4, Z_enediol, MGX, CH2(OH)2, HOCH2CN uniformly at def2-TZVP//def2-SVP to replace exploratory R2-R5/R10/R11 thermo.",
+      "4. Compute eps=60.9 SP for TS_R08_w1 (currently reused eps=78.4 at 353 K)."
+    ]
+  },
+  "verification_checks": {
+    "ode_max_atom_drift_M": 3.481659405224491e-12,
+    "ode_atom_drift_pass_lt_1e-11": true,
+    "detailed_balance_max_rel_err": 1.5030611272240524e-16,
+    "detailed_balance_pass_lt_1e-12": true,
+    "ts8_log10_tau_dex_err": 3.755879453126699e-05,
+    "ts8_pass_lt_0p05_dex": true,
+    "clebsch_gordan_11_of_11_ok": true
+  }
+}
