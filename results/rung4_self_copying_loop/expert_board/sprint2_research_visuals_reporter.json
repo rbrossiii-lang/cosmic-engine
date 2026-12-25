@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
+  "rung": 4,
+  "sprint": 2,
+  "expert_id": "research_visuals_reporter",
+  "brief_slot_et": "2026-12-25 09:00 ET (Morning)",
+  "verdict": "PASS",
+  "visuals": [
+    "results/rung4_self_copying_loop/visuals/exp22_01_roadmap.png",
+    "results/rung4_self_copying_loop/visuals/exp22_02_ph7_frozen_world.png",
+    "results/rung4_self_copying_loop/visuals/exp22_03_sugar_payoff_and_gold_check.png",
+    "results/rung4_self_copying_loop/visuals/exp22_04_editorial_water_mask.png"
+  ],
+  "mirrored_to_docs_report": [
+    "docs/report/exp22_01_roadmap.png",
+    "docs/report/exp22_02_ph7_frozen_world.png",
+    "docs/report/exp22_03_sugar_payoff_and_gold_check.png",
+    "docs/report/exp22_04_editorial_water_mask.png",
+    "docs/report/index.html"
+  ],
+  "checks_passed": {
+    "subtractive_white_ground_all_4": true,
+    "visual_audit_view_file_all_4": true,
+    "zero_overlap_after_polishing_pass": true,
+    "editorial_image_zero_text_zero_faces_pure_white": true,
+    "exact_json_numbers_verified": true,
+    "briefing_linter_passed": true
+  },
+  "notes": "First editorial draft (exp22_editorial_water_mask) dropped due to invalid CH2-O-H radical valence and missing H atoms on water; replaced with clean abstract C=O double-bond glass-cage diptych (v2) with corners snapped from RGB 254 to exact 255. Fixed Strecker label crossing Age of Universe vertical hairline on exp22_02 and tightened headlines on exp22_01 and exp22_03."
+}
