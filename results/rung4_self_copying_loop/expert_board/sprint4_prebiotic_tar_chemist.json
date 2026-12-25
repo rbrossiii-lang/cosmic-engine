@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "expert_id": "prebiotic_tar_chemist",
+  "role": "[SME-3] Prebiotic Network & Tar-Hunter Chemist",
+  "cpu_threads_used": 1,
+  "zero_hardcoded_home_paths": true,
+  "state_files_modified": false,
+  "bugs_closed": {
+    "BUG-S3-01": {
+      "status": "CLOSED",
+      "file_modified": "src/rung4_replication_kinetics.py",
+      "output_recomputed": "results/rung4_self_copying_loop/sprint3_replication_kinetics.json",
+      "fix_summary": "Removed hardcoded -3.5556 fallback; now loads Rung 3 TS8 dG_rxn_rrho(353.15 K) = -3.5556 kcal/mol directly from results/rung3_quantum_hill_referee/sprint2_water_bridges_and_ccsdt.json (cross-checked against scorecard.json at 298.15 K: -4.1356 kcal/mol), delegates pKw(T), oh_molarity_from_ph, and water_diffusion_k_bimol to src/quantum_core.py, and discloses eps=78.4 reuse vs quantum_core.water_dielectric_ref(353.15)=60.9.",
+      "verification": {
+        "cycle_id_in_output": "exp22_rung4_self_copying_loop_marathon",
+        "overall_run_mode": "EXPLORATORY_PARAMETRIC_SWEEP",
+        "verified_barriers": "1/11",
+        "free_CH2O_298K_pct": 0.0929,
+        "free_CH2O_353K_pct": 0.6265,
+        "frozen_298K_at_353K_pct": 0.2751,
+        "ratio_353K_true_over_frozen_298K": 2.2772,
+        "max_atom_drift_batch_and_cstr_M": 2.984279490192421e-13,
+        "cstr_analytical_drift_M": 1.7053025658242404e-13,
+        "detailed_balance_max_rel_err_298K": 1.1776720137251619e-16,
+        "detailed_balance_max_rel_err_353K": 1.3434516799159192e-16,
+        "ts8_t_half_298K_s": 0.14566652,
+        "ts8_t_half_rel_err": 8.648607235137614e-05,
+        "pKw_298K": 14.0,
+        "pKw_353K": 12.6,
+        "eps_water_used_353K": 78.4,
+        "eps_water_physical_ref_353K": 60.9,
+        "ode_runtime_s": 152.75
+      }
+    },
+    "BUG-S3-02": {
+      "status": "CLOSED_DISCLOSED",
+      "file_modified": "results/rung4_self_copying_loop/sprint3_ts_r08w1.json",
+      "fix_summary": "Added structured bsse_disclosure block and updated BUG-S3-02 declared_assumptions entry documenting the def2-SVP -> def2-TZVP +14.5358 kcal/mol jump (dE_el_sep_svp=17.2358 -> dE_el_sep_tzvp=31.7716 kcal/mol) consistent with severe 3-body def2-SVP BSSE in HCN + 2 H2O.",
+      "raw_pyscf_data_modified": false,
+      "changed_top_level_keys_verified_via_git_diff": ["bsse_disclosure", "declared_assumptions"]
+    }
+  },
+  "stoichiometry_and_spin_audit": {
+    "script": "src/rung4_exp22_s1_seeds_and_stoich.py",
+    "output": "results/rung4_self_copying_loop/exp22_s1_stoich_and_seeds.json",
+    "spin_checker": "quantum_core.verify_reaction_spin_balance (exact Clebsch-Gordan)",
+    "n_minimal_ts_reactions_audited": 5,
+    "n_ode_network_and_loop_closures_audited": 13,
+    "max_atom_charge_electron_spin_errors": 0,
+    "all_balanced": true
+  },
+  "pre_seeds_ready_for_sprint2": {
+    "seeds_checkpoint": "results/rung4_self_copying_loop/checkpoints/exp22_s1_seeds.json",
+    "wall_s": 490.97,
+    "summary": {
+      "TS_F1_enol_w1": {
+        "equation": "glycolaldehyde + H2O -> glycolaldehyde_enediol + H2O",
+        "charge": 0,
+        "recommended_s2_basis": ["def2-SVP", "def2-TZVP"],
+        "source": "Audited step 12 of s3_prfo_TS_F1_enol_w1_steps.json (DF-B3LYP/def2-SVP + IEF-PCM)",
+        "n_imag_or_neg_hess": 1,
+        "max_force_eV_A": 0.069843,
+        "key_distances_A": {
+          "C3_H5_alpha_breaking": 1.5659,
+          "H5_O8_water_forming": 1.1672,
+          "O8_H9_water_breaking": 1.0395,
+          "H9_O1_carbonyl_forming": 1.5736
+        },
+        "status": "READY_FOR_S2_EXACT_HESS_PRFO_IRC"
+      },
+      "TS_F2_aldol_enolate_CH2O": {
+        "equation": "glycolaldehyde_enolate(-) + CH2O -> C3_alkoxide(-)",
+        "charge": -1,
+        "recommended_s2_basis": ["def2-SVPD", "def2-TZVPD"],
+        "source": "Polished HF/3-21G from s2_formose_hf321g_TS_F2_aldol_enolate_CH2O_gas.json",
+        "n_imag": 1,
+        "imag_freq_cm1": -298.67,
+        "max_force_eV_A": 0.227681,
+        "converged_hf321g_0p025": false,
+        "c2_c3_stretch_proj_max_sqrt2": 1.0479,
+        "key_distances_A": {
+          "C2_C3_forming": 1.9669,
+          "C3_O3": 1.2753,
+          "C1_C2": 1.4162,
+          "C1_O1": 1.2446
+        },
+        "status": "NIMAG1_SEED_READY_FOR_S2_SVPD_PRFO_IRC (cleared s2 -28.01 cm^-1 mode)"
+      },
+      "TS_F5_retro_aldol_C4_to_2C2": {
+        "equation": "erythrose_C3_alkoxide(-) [C4H7O4-] -> glycolaldehyde + glycolaldehyde_enolate(-)",
+        "charge": -1,
+        "recommended_s2_basis": ["def2-SVPD", "def2-TZVPD"],
+        "source": "Fresh HF/3-21G (gas) Bofill P-RFO search (6 steps, 140s cap)",
+        "n_imag": 1,
+        "imag_freq_cm1": -317.9,
+        "max_force_eV_A": 0.199487,
+        "converged_hf321g_0p025": false,
+        "c2_c3_stretch_proj_max_sqrt2": 0.778,
+        "key_distances_A": {
+          "C2_C3_breaking": 2.2376,
+          "C3_O3_forming_carbonyl": 1.2478,
+          "C1_C2_enolate": 1.3867,
+          "C1_O1_enolate": 1.2515,
+          "O2_H2o": 0.9721,
+          "O4_H4o": 0.9742
+        },
+        "status": "NIMAG1_SEED_READY_FOR_S2_SVPD_PRFO_IRC (zero spurious PT)"
+      },
+      "TS_Cannizzaro_OH": {
+        "equation": "CH2(OH)O- + CH2O -> HCOOH + CH3O-",
+        "charge": -1,
+        "recommended_s2_basis": ["def2-SVPD", "def2-TZVPD"],
+        "source": "HF/3-21G polished (1 step) from hf321g_preopt_seeds.json[TS_Cannizzaro_OH]",
+        "n_imag": 1,
+        "imag_freq_cm1": -1248.53,
+        "max_force_eV_A": 0.003399,
+        "converged_hf321g_0p025": true,
+        "hydride_H4_imag_participation": 0.6855,
+        "key_distances_A": {
+          "C5_H4_donor_hydride": 1.3529,
+          "H4_C0_acceptor_hydride": 1.5804,
+          "C5_C0": 2.5801,
+          "C5_H4_C0_angle_deg": 122.99,
+          "O7_H9_to_O1_hbond": 1.8275
+        },
+        "status": "HF321G_TS_VERIFIED_READY_FOR_S2_SVPD"
+      },
+      "TS_R08_taut_w1": {
+        "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+        "charge": 0,
+        "recommended_s2_basis": ["def2-SVP", "def2-TZVP"],
+        "source": "HF/3-21G verified from hf321g_preopt_seeds.json[TS_R08_taut]",
+        "n_imag": 1,
+        "imag_freq_cm1": -1709.02,
+        "max_force_eV_A": 0.01153,
+        "converged_hf321g_0p025": true,
+        "relay_h_imag_participation": {
+          "H5_O4_to_O6": 0.4493,
+          "H8_O6_to_N2": 0.5238
+        },
+        "key_distances_A": {
+          "C0_N2": 1.2895,
+          "C0_O4": 1.2931,
+          "O4_H5_relay": 1.1977,
+          "H5_O6_relay": 1.2313,
+          "O6_H8_relay": 1.1779,
+          "H8_N2_relay": 1.3247
+        },
+        "status": "HF321G_TS_VERIFIED_READY_FOR_S2_SVP"
+      }
+    }
+  },
+  "chemistry_catches_and_tar_pairs": [
+    {
+      "id": "CATCH-S4-ERYTHROSE-VS-ERYTHRULOSE",
+      "finding": "Retro-aldol C2-C3 cleavage of erythrulose C3-alkoxide [HOCH2-C(=O)-CH(O-)-CH2OH] produces glycolaldehyde + an unstabilized acyl anion [HOCH2-C(=O)-], NOT glycolaldehyde enolate(-). Erythrose C3-alkoxide [O=CH-CH(OH)-CH(O-)-CH2OH] (exact C4H7O4- isomer) directly cleaves C2-C3 into glycolaldehyde + stabilized glycolaldehyde enolate([O=CH-CH(OH)]-). Modeled erythrose C3-alkoxide and disclosed explicitly."
+    },
+    {
+      "id": "TAR-PAIRS-FOR-HEAD-TO-HEAD",
+      "competing_pairs": [
+        "Constructive F1/F2 (C2 enolization + CH2O aldol) vs. Cannizzaro hydride transfer (TS_Cannizzaro_OH) + Strecker cyanohydrin trap (TS_R11_strecker_uncat / w1) consuming CH2O feedstock.",
+        "Constructive F4/F5 (C3 -> C4 -> 2 C2 splitting) vs. C3 dehydration to methylglyoxal (R10_mgx_tar) + C4+CH2O over-condensation to C5 tar (R11_c5_tar).",
+        "HCN availability vs. hydrolysis drain (TS_R08_w1 -> TS_R08_taut_w1 -> HCONH2)."
+      ]
+    }
+  ],
+  "kinetics_recompute_highlights": {
+    "zone_counts_298K_pure": {"life_zone": 48, "tar_death_zone": 15, "hydration_stall_zone": 18, "washout_zone": 40},
+    "zone_counts_353K_pure": {"life_zone": 62, "tar_death_zone": 30, "hydration_stall_zone": 15, "washout_zone": 14},
+    "zone_counts_298K_50mM_HCN": {"life_zone": 48, "tar_death_zone": 31, "hydration_stall_zone": 17, "washout_zone": 25},
+    "critical_D_s_inv": 3.1622776601683795e-05,
+    "top_tornado_drivers": [
+      {"parameter": "dG_rxn:R1_hyd", "swing_doublings": 8.5509, "swing_log10G": 0.5355},
+      {"parameter": "dG_rxn:R2_enol", "swing_doublings": 8.4903, "swing_log10G": 2.5698},
+      {"parameter": "dG_dag:R3_aldol1", "swing_doublings": 8.4841, "swing_log10G": 2.5514}
+    ],
+    "note": "dG_rxn:R1_hyd (#1 driver), R2_enol (#2), and R3_aldol1 (#3) dominate sensitivity; Rung 4 Exit Gate stays eligible=false until all 11 reactions carry PySCF IRC-verified DFT TS barriers."
+  },
+  "sprint2_recommendations": [
+    "Prioritize DF-B3LYP/def2-SVPD + IEF-PCM P-RFO + IRC on TS_F2_aldol_enolate_CH2O, TS_F5_retro_aldol_C4_to_2C2, and TS_Cannizzaro_OH (mandatory diffuse basis for q=-1), upgraded with def2-TZVPD single points.",
+    "Finish DF-B3LYP/def2-SVP + IEF-PCM P-RFO + IRC on TS_F1_enol_w1 (resume from step 12) and TS_R08_taut_w1 (from verified HF/3-21G seed), upgraded with def2-TZVP single points.",
+    "Note TS_F2 and TS_F5 HF/3-21G pre-seeds carry N_imag=1 on the C2-C3 reaction vector but maxF=0.228/0.199 eV/A (140s budget cap); DF-B3LYP/def2-SVPD optimization should refresh the exact Hessian at step 0.",
+    "Keep note of the mode_bond_stretch metric normalization: |dv_ij . u_ij| / ||mode|| spans [0, sqrt(2)=1.414] (not [0,1])."
+  ],
+  "artifacts_written": [
+    "src/rung4_replication_kinetics.py",
+    "results/rung4_self_copying_loop/sprint3_replication_kinetics.json",
+    "results/rung4_self_copying_loop/sprint3_ts_r08w1.json",
+    "src/rung4_exp22_s1_seeds_and_stoich.py",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s1_seeds.json",
+    "results/rung4_self_copying_loop/exp22_s1_stoich_and_seeds.json",
+    "results/rung4_self_copying_loop/expert_board/sprint4_prebiotic_tar_chemist.json"
+  ],
+  "declared_assumptions": [
+    "HF/3-21G gas geometries are pre-seeds strictly for Sprint 2 DF-B3LYP/def2-SVP(D) + IEF-PCM optimization and IRC, never final barriers.",
+    "eps=78.4 is reused from Rung 3/4 PCM inputs at 353.15 K vs physical reference quantum_core.water_dielectric_ref(353.15)=60.9 (disclosure only).",
+    "R1_hyd reuses TS8 298.15 K dG_dag=16.9461 kcal/mol at 353.15 K (Rung 3 353.15 K dG_dag_fwd_rrho=17.9469 kcal/mol disclosed).",
+    "No raw PySCF energies, frequencies, or coordinates in sprint3_ts_r08w1.json were altered."
+  ]
+}

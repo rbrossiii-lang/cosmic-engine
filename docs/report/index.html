@@ -5,35 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Progress Report" />
-  <title>Progress Catch-Up — Steps 1–3 Complete, Step 4 In Progress</title>
+  <title>Evening Progress Brief — December 25, 2026</title>
   <style>
-    :root { --bg:#FFFFFF; --ink:#111111; --muted:#575B5F; --line:#D8DCE0; --accent:#0F6278; }
+    :root { --bg:#FFFFFF; --ink:#111111; --muted:#575B5F; --line:#D8DCE0; --accent:#1F5A8A; --contrast:#C8553D; }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
-      font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+      font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
     }
     main {
       max-width: 860px; margin: 0 auto;
-      padding: max(28px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+      padding: max(30px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(58px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
     }
     .meta { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-    h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 22px 0; font-weight: 650; }
+    h1 { font-size: clamp(25px, 4vw, 33px); line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 22px 0; font-weight: 650; }
     h2 { font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; margin: 34px 0 10px 0; font-weight: 600; }
     p, li { color: #22262A; margin: 0 0 14px 0; }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
-    figure { margin: 24px 0 26px 0; }
-    figure img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid #EEF1F4; background: #FFFFFF; }
-    figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0 18px 0; }
+    ul { padding-left: 22px; margin: 0 0 14px 0; }
+    figure { margin: 22px 0 28px 0; }
+    figure img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #FFFFFF; border-bottom: 1px solid #EEF1F4; padding-bottom: 6px; }
+    figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); font-style: italic; line-height: 1.48; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 22px 0; }
     table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 560px; }
-    th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--ink); font-size: 14px; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.88em; color: var(--ink); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.87em; color: var(--ink); }
     a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-    details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
-    summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    details { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 15.5px; color: var(--ink); }
     .lb { display:none; position:fixed; inset:0; background:rgba(255,255,255,0.97); z-index:99; align-items:center; justify-content:center; padding:18px; cursor:zoom-out; }
     .lb.open { display:flex; }
     .lb img { max-width:100%; max-height:100%; object-fit:contain; }
@@ -41,99 +41,113 @@
 </head>
 <body>
   <main>
-    <div class="meta">Progress Catch-Up · December 24, 2026 · Quantum Protocell Ladder · Steps 1–3 Done, Step 4 In Progress</div>
-    <h1>Halfway up the ladder: water bridges speed reactions 20+ trillion×, and water hides 99.9% of food at room temperature</h1>
+    <div class="meta">Evening Progress Brief · December 25, 2026 · Steps 1–3 Complete, Step 4 In Progress</div>
+    <h1>Step four clears its valley goal and banks its first two full round-trip quantum paths</h1>
 
     <figure>
-      <img src="01_project_roadmap.png" alt="Six-step project ladder showing steps 1 to 3 complete and step 4 in progress" onclick="openLb(this.src)" />
-      <figcaption>Where we stand across the 6-step ladder: Steps 1–3 passed every physics gate and blind audit. Step 4 is actively running and stays honestly open until every copying-loop hilltop finishes its path check. Tap any image to zoom.</figcaption>
+      <img src="01_project_roadmap.png" alt="Six-step ladder roadmap showing steps 1 to 3 complete, step 4 in progress with 13 valleys and 2 of 8 full paths verified, and steps 5 to 6 locked" onclick="openLb(this.src)" />
+      <figcaption>Sources: Verified ladder status from <code>state/protocell_state.json</code> and <code>results/rung4_self_copying_loop/scorecard.json</code> (run <code>exp22_rung4_self_copying_loop_marathon</code>). Tap any image to zoom.</figcaption>
     </figure>
 
     <h2>1. The Big Goal</h2>
-    <p>Starting strictly from up and down quarks, protons, neutrons, and electrons governed by the real Schrödinger equation — with no quantum computer and zero biology lookup tables — we are building and proving the smallest chemical machine in liquid water that grabs raw food atoms, copies itself (1 → 2) faster than side reactions turn it into tar, wraps itself in a bubble wall, and passes down simple memory.</p>
+    <p>Starting strictly from up and down quarks, protons, neutrons, and electrons—with no biology lookup tables or shortcuts—we are proving the smallest chemical machine in liquid water that grabs raw food atoms, copies itself (1 → 2) faster than side reactions turn it into tar, wraps itself in a bubble wall, and passes down simple memory.</p>
 
-    <h2>2. What We've Done So Far &amp; Why</h2>
-    <p>Each rung had to be proven blind before unlocking the next: first the atoms (Step 1), then the 3D shapes and stability of water and raw food (Step 2), then a real quantum stopwatch for reaction speeds (Step 3), and now racing a self-copying sugar loop against water traps and tar (Step 4).</p>
+    <h2>2. What We Did Today &amp; Why</h2>
+    <p>Before we can test whether a self-copying sugar loop outruns tar, every molecule inside the race has to sit at the bottom of a true stable valley, and every reaction hilltop has to connect smoothly downhill to both its reactants and its products in a strict round-trip path check. Today’s marathon added 4 new stable sugar-loop and pairing valleys (clearing the ≥ 10 target at 13 unique valleys), finished our first 2 strict round-trip path checks on Step 4, fixed 3 subtle calculation bugs, and pre-seeded 5 next reaction hills so the next run can move straight into testing the loop’s copying and tar branches.</p>
+
+    <h2>3. What We Found</h2>
+    <p><strong>A conceptual picture of the race:</strong> The illustration below shows what Step 4 is measuring—raw food entering a sugar cycle that aims to split into two copies faster than a stalled side branch drains atoms away into tar. It is a conceptual schematic to clarify direction, not an exact atom count.</p>
+
+    <figure>
+      <img src="04_loop_vs_tar_editorial.png" alt="Conceptual schematic of raw food entering a copying ring that splits into two smaller copies while a faint side branch drains into dead-end tar fragments" onclick="openLb(this.src)" />
+      <figcaption>Sources: Conceptual editorial schematic (not an exact atom-by-atom count) illustrating Step 4’s core competition between self-copying (1 → 2) and side-reaction tar loss.</figcaption>
+    </figure>
+
+    <p><strong>Verified quantum reaction clocks:</strong> Completing strict round-trip path checks locked down our first two Step 4 reaction timescales alongside Step 3’s hydration benchmarks. Helper water bridges collapse formaldehyde hydration to 0.15 seconds (compared with 110,000 years bare), whereas cyanide hydrolysis in plain water takes 10.4 billion years at 25 °C (more than twice Earth’s 4.5-billion-year age) and 4.48 million years in 80 °C warm water. Uncatalyzed pairing of formaldehyde with cyanide is even slower (7.05×10¹⁵ years at 25 °C; 92.6 billion years at 80 °C).</p>
+
+    <figure>
+      <img src="02_irc_reaction_clocks.png" alt="Horizontal log-time bar chart comparing Step 3 formaldehyde hydration times against Step 4 round-trip verified cyanide hydrolysis and Strecker pairing times at 25 C and 80 C" onclick="openLb(this.src)" />
+      <figcaption>Sources: <code>results/rung3_quantum_hill_referee/scorecard.json</code> (TS8 unimolecular half-life 0.14565 s; bare TS4 1.10×10⁵ yr) and <code>results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json</code> (<code>closure = 0.0 kcal/mol</code>; Eckart tunneling 11.1× for HCN and 1.23× for Strecker at 25 °C; physical <code>ε = 60.9</code> at 80 °C).</figcaption>
+    </figure>
+
+    <p><strong>Two subtle model bugs fixed:</strong> Recomputing warm-water formaldehyde hiding directly from Step 3’s 80 °C reaction energy raised available free food from an earlier buggy frozen estimate of 0.28% to <strong>0.63%</strong>—a 2.28× fix and 6.74× more free food than at 25 °C (0.09% free, 99.91% masked). On negative ions, switching from tight to roomy electron clouds shifted the sugar-loop enolate dramatically on small grids (−30.40 kcal/mol) and by −5.66 kcal/mol on large grids, while our independent audit also caught and fixed a sign error in bare-water glycolaldehyde acidity (corrected from 6.13 to 9.62).</p>
+
+    <figure>
+      <img src="03_food_mask_and_basis_checks.png" alt="Side-by-side chart showing free formaldehyde fraction rising to 0.63 percent at 80 C after fixing the frozen-temperature bug, and negative-ion energy shifts converging near zero with roomy electron clouds" onclick="openLb(this.src)" />
+      <figcaption>Sources: <code>results/rung4_self_copying_loop/sprint3_replication_kinetics.json</code> (<code>BUG-S3-01</code>), <code>exp22_s1_formose_valleys.json</code> (enolate shift and <code>BUG-S4-01</code>), and <code>scorecard.json</code> (OH⁻ basis ladder).</figcaption>
+    </figure>
 
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Step</th><th>Status</th><th>What We Proved Blind</th><th>Interactive 3D Lab</th></tr>
+          <tr><th>Ladder Step</th><th>Status</th><th>Verified Result</th><th>Lab View</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>1. Quarks → Atoms</strong></td>
-            <td>Done (Dec 22)</td>
-            <td>Derived nuclear stability + 20/20 atomic ground spins and exact bonding slots (H=1, C=4, N=3, O=2, P=3, S=2) within 0.093 eV of lab values; falsified silicon life in water (burns into rock).</td>
+            <td>Complete</td>
+            <td>6 core life atoms; 20/20 blind ground states verified</td>
             <td><a href="../toys/rung1_quarks_to_atoms.html">Rung 1 Lab</a></td>
           </tr>
           <tr>
-            <td><strong>2. Water &amp; Raw Food</strong></td>
-            <td>Done (Dec 23)</td>
-            <td>Relaxed all 9 primordial food molecules from scrambled 3D starts (32/32 valleys verified); matched lab bond lengths to 0.0037 Å, angles to 0.38°, and gold-standard bond energies to 0.092 eV.</td>
+            <td><strong>2. Atoms → Water &amp; Food</strong></td>
+            <td>Complete</td>
+            <td>9 raw food molecules; 32/32 stable valleys verified</td>
             <td><a href="../toys/rung2_water_and_food.html">Rung 2 Lab</a></td>
           </tr>
           <tr>
-            <td><strong>3. Reaction Stopwatch</strong></td>
-            <td>Done (Dec 24)</td>
-            <td>Verified 17/18 quantum reaction hilltops across 8 reactions (6/6 inside lab ranges; 0.65 kcal/mol vs gold standard). Proved helper water bridges collapse barriers by over 20 trillion×; patched 3 blind-audit bugs.</td>
+            <td><strong>3. Quantum Hill Referee</strong></td>
+            <td>Complete</td>
+            <td>17 round-trip verified hills; water bridges speed reactions by trillions×</td>
             <td><a href="../toys/rung3_quantum_hill_referee.html">Rung 3 Lab</a></td>
           </tr>
           <tr>
-            <td><strong>4. Self-Copying Loop</strong></td>
-            <td>In progress (Dec 24)</td>
-            <td>Mapped 9 upgraded valleys, 2 new reaction saddles, a 50 kcal/mol hydroxide electron-cloud fix, and an atom-conserving water-mask network; patched 9 blind-audit bugs. Gate stays open honestly.</td>
+            <td><strong>4. Self-Copying Loop (1 → 2)</strong></td>
+            <td>In progress</td>
+            <td>13 unique stable valleys (≥ 10 cleared); 2/8 strict round-trip hills; 5 hills pre-seeded; 3 bugs closed</td>
             <td><a href="../toys/rung4_self_copying_loop.html">Rung 4 Lab</a></td>
           </tr>
           <tr>
             <td><strong>5. Bubble Wall + Memory</strong></td>
-            <td>Next</td>
-            <td>Step 4 already revealed why this step is mandatory: without a compartment, flow faster than ~8.8 hr washes copying away.</td>
+            <td>Locked</td>
+            <td>Opens once Step 4 verifies all loop and tar hills</td>
             <td>Locked</td>
           </tr>
           <tr>
             <td><strong>6. Smaller &amp; Tougher</strong></td>
-            <td>Later</td>
-            <td>Shrink atom count, upgrade wavefunction precision, and attack the protocell with tougher tar traps.</td>
+            <td>Locked</td>
+            <td>Compresses atom count and upgrades quantum accuracy</td>
             <td>Locked</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>3. Key Findings So Far</h2>
-
-    <p><strong>Step 3 breakthrough — Water molecules act as catalytic "bucket brigades":</strong> Without help, adding water to formaldehyde takes 110,000 years and hydrating CO₂ takes 1.43 trillion years. Letting 1 or 2 neighboring water molecules pass protons around a ring collapses formaldehyde hydration to 0.15 seconds (23.7 trillion× faster) and CO₂ hydration to 3.0 days (173 trillion× faster). Meanwhile, uncatalyzed CO₂ + H₂ stays frozen at 10³² years, proving early carbon fixation required metal helpers.</p>
-
-    <figure>
-      <img src="02_water_bridge_clock_collapse.png" alt="Reaction half-lives collapsing by over 20 trillion times with helper water bridges" onclick="openLb(this.src)" />
-      <figcaption>Step 3 result: verified quantum reaction half-lives in 25 °C water on a log scale. Helper water rings bridge the proton hop and collapse timescales across more than 13 orders of magnitude.</figcaption>
-    </figure>
-
-    <p><strong>Step 4 discovery — Water hides 99.91% of formaldehyde at room temperature:</strong> Plugging Step 3's fast hydration clock into a strictly atom-conserving network model shows room-temperature water locks almost all formaldehyde inside temporary water cages, leaving just 0.09% free food. Warming to 80 °C unlocks 6.7× more free food (0.63%), widens the copying-versus-tar window (from a 20.3 to a 25.4 kcal/mol barrier ceiling), and sets an ~8.8-hour washout floor.</p>
-
-    <figure>
-      <img src="02_water_mask_and_phase_diagram.png" alt="Formaldehyde free fraction at 25 C vs 80 C and 11x11 copying vs tar vs mask-stall phase maps" onclick="openLb(this.src)" />
-      <figcaption>Step 4 result: free formaldehyde fraction at 25 °C vs 80 °C (left) and exploratory 11×11 copying-versus-tar phase maps across 100% atom-conserving networks (element drift below 3×10⁻¹³ M).</figcaption>
-    </figure>
-
-    <p><strong>Step 4 audit catches &amp; cyanide clock:</strong> Compact electron clouds misread hydroxide so severely they made glycolaldehyde look like a superacid (−7.05); upgrading to wide diffuse clouds converged three independent basis sets cleanly to +10.06..+10.22. Meanwhile, our new cyanide hydrolysis saddle clocks neutral-water breakdown at 44.7 billion years at 25 °C (9.6 Myr at 80 °C) — far outlasting formaldehyde — while Strecker addition forms a strongly polar 13.05 D ion-pair saddle in water.</p>
-
-    <figure>
-      <img src="03_oh_basis_trap_and_hcn_clock.png" alt="OH minus diffuse basis ladder pKa shift and cyanide vs formaldehyde neutral-water half-lives" onclick="openLb(this.src)" />
-      <figcaption>Step 4 audit &amp; clock result: wide diffuse electron clouds remove a ~50 kcal/mol hydroxide artifact (left), and neutral water breaks down cyanide over tens of billions of years (right).</figcaption>
-    </figure>
-
     <h2>4. What's Next &amp; Why</h2>
-    <p>Step 4 stays honestly open until every copying-loop hilltop is verified with full downhill path checks (no shortcuts or fitted rates). Next run resumes directly from saved quantum checkpoints to finish downhill path checks on cyanide hydrolysis and Strecker addition, complete the first sugar-copying saddle (glycolaldehyde enolization, already at step 12), and solve the remaining aldol, retro-aldol (1 → 2), and Cannizzaro tar hills to see whether self-copying beats tar in warm water.</p>
+    <p>Step 4 stays honestly open (<code>exit_gate_passed = false</code>) until at least 8 strict round-trip reaction hills are verified and wired directly into the network clock. The next run will connect today’s 2 verified Step 4 hills into the network solver, upgrade our 5 pre-seeded hills—including converged starting shapes for the competing Cannizzaro tar drain and cyanide rearrangement, plus the 4 → 2 + 2 sugar split seed—and test explicit water molecules around hydroxide so we can benchmark sugar acidity cleanly against lab data.</p>
 
     <details>
       <summary>Technical Receipts &amp; Code Links (Optional Peek Under the Hood)</summary>
       <ul>
-        <li><strong>Rung 1 (<code>exp18</code>):</strong> <code>results/rung1_quarks_to_atoms/scorecard.json</code> · <code>20/20</code> blind spins, Core-6 IE₁ MAE <code>0.0927 eV</code> (gate <code>0.25 eV</code>), <code>SiH₄</code> water burn <code>−3.69 eV</code>, <code>SiO₂</code> quartz lock <code>−3.70 eV</code>.</li>
-        <li><strong>Rung 2 (<code>exp19</code>):</strong> <code>results/rung2_water_and_food/scorecard.json</code> · <code>32/32</code> valleys (<code>N_imag = 0</code>), NIST bond MAE <code>0.0037 Å</code>, angle MAE <code>0.38°</code>, dipole MAE <code>0.080 D</code>, <code>CCSD(T)/CBS(DZ,TZ)</code> atomization MAE <code>0.092 eV</code>.</li>
-        <li><strong>Rung 3 (<code>exp20</code>):</strong> <code>results/rung3_quantum_hill_referee/scorecard.json</code> · <code>17/18</code> IRC-verified TSs (<code>8</code> unique reactions, <code>7.37 CPU-hr</code>), <code>B3LYP/def2-TZVP</code> TS MAE <code>0.65 kcal/mol</code> vs <code>CCSD(T)/CBS</code>, <code>BUG-01..03</code> patched.</li>
-        <li><strong>Rung 4 (<code>exp21</code>, IN PROGRESS):</strong> <code>results/rung4_self_copying_loop/scorecard.json</code> · <code>exit_gate_passed = false</code>; <code>9</code> upgraded valleys (<code>def2-SVPD/TZVPD</code> anions), <code>TS_R11_strecker_uncat</code> (<code>ν‡ = −454.7 cm⁻¹</code>, <code>13.05 D</code>, gas <code>CCSD(T)/DZ = +67.59</code>, <code>T₁ = 0.0246</code>), <code>TS_R08_w1</code> (<code>ν‡ = −1274.6 cm⁻¹</code>, <code>ΔG‡(55.5 M) = 42.99 kcal/mol</code>, <code>t½ = 4.47×10¹⁰ yr</code>, <code>BSSE +14.54</code> disclosed), <code>2</code> valley <code>CCSD(T)/DZ</code> checks (MAE <code>2.91 kcal/mol</code>), <code>BUG-R4-01..07</code> + <code>BUG-S3-01..02</code> patched.</li>
+        <li><strong>Run &amp; Exit Gate:</strong> <code>exp22_rung4_self_copying_loop_marathon</code> · <code>status = PARTIAL_PROGRESS_IN_PROGRESS</code> · <code>exit_gate_passed = false</code> · Scorecard: <code>results/rung4_self_copying_loop/scorecard.json</code>.</li>
+        <li><strong>Independent Audit Verdict:</strong> <code>PASS_WITH_WARNINGS</code> — <code>results/rung4_self_copying_loop/expert_board/sprint4_safdi_blind_auditor.json</code>.</li>
+        <li><strong>New Valleys (<code>exp22_s1_formose_valleys.json</code>):</strong> 4 verified (<code>N_imag = 0</code>): <code>HOCH2CN</code>, <code>glycolaldehyde</code>, <code>glycolaldehyde_enolate_SVPD</code> (<code>def2-SVPD/TZVPD</code>), <code>glycolaldehyde_enediol</code> (Z isomer; E isomer excluded with <code>N_imag = 1</code>, <code>−64.5 cm⁻¹</code>). Combined unique valleys: <code>13</code> (clears <code>≥ 10</code> gate).</li>
+        <li><strong>Strict Bidirectional LQA-IRC Hills (<code>exp22_s1_irc_r11_r08.json</code>, <code>closure = 0.0 kcal/mol</code>):</strong>
+          <ul>
+            <li><code>TS_R08_w1</code> (<code>HCN + 2 H₂O → HN=CHOH + H₂O</code>): <code>ν‡ = −1274.45 cm⁻¹</code>, <code>ΔG‡(55.5 M, 298 K) = 42.9909 kcal/mol</code>, Eckart <code>κ = 11.0773</code>, <code>t½ = 1.04e+10 yr</code> (<code>298.15 K</code>) / <code>4.48e+06 yr</code> (<code>353.15 K</code>, <code>ε = 60.9</code>).</li>
+            <li><code>TS_R11_strecker_uncat</code> (<code>CH₂O + HCN → HOCH₂CN</code>): <code>ν‡ = −454.55 cm⁻¹</code>, <code>ΔG‡(1 M, 298 K) = 48.0651 kcal/mol</code>, Eckart <code>κ = 1.2345</code>, <code>τ(0.1 M) = 7.05e+15 yr</code> (<code>298.15 K</code>) / <code>9.26e+10 yr</code> (<code>353.15 K</code>, <code>ε = 60.9</code>); gas <code>CCSD(T)/cc-pVDZ</code> check has <code>T₁ = 0.024566</code> (diffuse check queued).</li>
+          </ul>
+        </li>
+        <li><strong>Pre-Seeded Next Hills (<code>exp22_s1_stoich_and_seeds.json</code>):</strong> 2 converged <code>HF/3-21G</code> seeds (<code>TS_Cannizzaro_OH</code> <code>−1248.53 cm⁻¹</code>, <code>TS_R08_taut_w1</code> <code>−1709.02 cm⁻¹</code>), <code>TS_F1_enol_w1</code> (step-12 DFT near-saddle), <code>TS_F5_retro_aldol_C4_to_2C2</code> (erythrose C3-alkoxide, <code>4 → 2 + 2</code>), and <code>TS_F2_aldol_enolate_CH2O</code>.</li>
+        <li><strong>Bugs Closed:</strong>
+          <ul>
+            <li><code>BUG-S3-01</code>: <code>353.15 K</code> free <code>CH₂O</code> recomputed from Rung 3 <code>ΔG_rxn(353 K) = −3.5556 kcal/mol</code> → <code>0.6265%</code> (<code>2.2772×</code> vs frozen <code>0.2751%</code>; <code>6.74×</code> vs <code>298 K</code> <code>0.0929%</code>).</li>
+            <li><code>BUG-S3-02</code>: 3-body <code>BSSE</code> disclosed (<code>+14.5358 kcal/mol</code> SVP→TZVP separated barrier jump on <code>TS_R08_w1</code>); zero raw energy edits.</li>
+            <li><code>BUG-S4-01</code>: Bare-water glycolaldehyde <code>pKₐ</code> sign error fixed (<code>6.13 → 9.62</code>, matching <code>dG_box(pH 7) = +3.5712</code> and <code>pH 10 = −0.5216 kcal/mol</code>; bare continuum omits explicit <code>OH⁻(H₂O)₃</code> vs NIST <code>13–16</code>).</li>
+          </ul>
+        </li>
+        <li><strong>Open Warnings (<code>WARN-S4-01..04</code>):</strong> <code>WARN-S4-01</code> (<code>src/rung4_replication_kinetics.py</code> needs to glob <code>exp22_*.json</code> and <code>results</code> dicts so verified Rung 4 hills auto-ingest into the ODE); <code>WARN-S4-02</code> (<code>TS_R08_w1</code> PC <code>HN=CHOH</code> conformer offset <code>+0.5584 kcal/mol</code> vs isolated monomer); <code>WARN-S4-03</code> (<code>TS_R11</code> <code>irc_minus</code> hit <code>max_steps</code> benignly; endpoint BFGS converged cleanly to gauche <code>HOCH₂CN</code>); <code>WARN-S4-04</code> (minor prose/rounding drift in metadata comments).</li>
+        <li><strong>Interactive 3D Lab:</strong> <a href="../toys/rung4_self_copying_loop.html">Rung 4 Self-Copying Loop Lab (offline, 131 KB)</a> · Visual sources saved in <code>results/rung4_self_copying_loop/visuals/</code>.</li>
       </ul>
     </details>
   </main>

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "mission": "Mission Spine II — The Quantum Protocell Ladder",
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 4,
+  "expert_id": "research_visuals_reporter",
+  "date": "2026-12-25",
+  "brief_type": "evening_progress_brief",
+  "verdict": "PASS",
+  "visuals": [
+    "results/rung4_self_copying_loop/visuals/01_project_roadmap.png",
+    "results/rung4_self_copying_loop/visuals/02_irc_reaction_clocks.png",
+    "results/rung4_self_copying_loop/visuals/03_food_mask_and_basis_checks.png",
+    "results/rung4_self_copying_loop/visuals/04_loop_vs_tar_editorial.png"
+  ],
+  "mirrored_report_dir": "docs/report/",
+  "report_html": "docs/report/index.html",
+  "briefing_md": "state/latest_briefing.md",
+  "checks_passed": {
+    "all_4_pngs_visually_audited_via_view_file": true,
+    "zero_clipping_after_height_and_halo_fix": true,
+    "pure_white_subtractive_palette_enforced": true,
+    "numbers_verified_verbatim_against_exp22_jsons": true,
+    "editorial_illustration_labeled_conceptual_schematic": true,
+    "spine_guard_check_briefing_exit_0": true,
+    "layer_a_word_count": 212,
+    "layer_a_max_numbers_per_sentence_le_3": true,
+    "layer_a_extra_banned_terms_count": 0,
+    "exit_gate_passed_honestly_false": true,
+    "no_pyscf_run_and_locked_files_untouched": true
+  }
+}

@@ -642,11 +642,20 @@
     "skipped": true,
     "reason": "IRC pending budget stop (wall-clock <= 10.5 min)."
   },
+  "bsse_disclosure": {
+    "bug_id": "BUG-S3-02",
+    "status": "CLOSED_DISCLOSED",
+    "basis_pair": "def2-SVP -> def2-TZVP",
+    "dE_el_sep_svp_kcal_mol": 17.2358,
+    "dE_el_sep_tzvp_kcal_mol": 31.7716,
+    "delta_tzvp_minus_svp_kcal_mol": 14.5358,
+    "interpretation": "The +14.5358 kcal/mol upward barrier jump on separated-monomer electronic energy from def2-SVP to def2-TZVP is consistent with severe 3-body def2-SVP basis-set superposition error (BSSE) in the compact trimolecular H-bonded TS (HCN + 2 H2O). Only def2-TZVP (or counterpoise-corrected) energies should be used for barriers; raw def2-SVP energies, frequencies, and coordinates are left untouched."
+  },
   "declared_assumptions": [
     "T=298.15 K (pKw=14.0) and 353.15 K (pKw=12.6); eps=78.4 reused at 353.15 K (real water ~60.9).",
     "Monomers HCN, H2O, HN=CHOH freshly optimized & Hessian-verified at exact matching DF-B3LYP/def2-SVP (grid=2, leb=17, jkfit) because sprint2_formose_valleys.json reused Sprint 1 opt/Hess at grid=3, leb=11.",
     "Separated-monomer 55.5 M kinetics use conservative Wigner tunneling; Eckart kappa, complex unimolecular dG\u2021, closure err, and H/D KIE require IRC RC/PC endpoints.",
-    "BSSE warning (BUG-S3-02): separated dE_el_sep jumps +14.54 kcal/mol (17.24 -> 31.77 kcal/mol) from def2-SVP to def2-TZVP; trimolecular H-bonded TS barrier must use def2-TZVP (or counterpoise-corrected) energies, not def2-SVP."
+    "BSSE disclosure (BUG-S3-02): def2-SVP -> def2-TZVP separated electronic barrier jumps +14.5358 kcal/mol (dE_el_sep_svp=17.2358 -> dE_el_sep_tzvp=31.7716 kcal/mol), consistent with severe 3-body def2-SVP BSSE in this trimolecular H-bonded TS; use def2-TZVP (or counterpoise-corrected) barriers, never def2-SVP. No raw PySCF energy, frequency, or coordinate was modified."
   ],
   "ts_opt_wall_s": 323.95,
   "finalize_wall_s": 172.3

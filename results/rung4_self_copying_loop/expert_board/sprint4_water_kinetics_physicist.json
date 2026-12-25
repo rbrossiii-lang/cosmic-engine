@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "rung": 4,
+  "expert_id": "water_kinetics_physicist",
+  "role": "[SME-2] Aqueous Solvation & Tunneling Kinetics Physicist",
+  "timestamp_utc": "2026-12-25T23:24:52Z",
+  "status": "COMPLETE",
+  "verdict": {
+    "strict_irc_verified_count": "2/2",
+    "basin_to_basin_irc_verified_count": "2/2",
+    "rung4_irc_gate_progress": "2/8 strict IRC-verified (target >= 8)"
+  },
+  "ts_summaries": {
+    "TS_R11_strecker_uncat": {
+      "id": "TS_R11_strecker_uncat",
+      "equation": "CH2O + HCN -> HOCH2CN",
+      "status": "IRC_VERIFIED_COMPLETE",
+      "ts_verified": true,
+      "irc_verified": true,
+      "basin_to_basin_irc_verified": true,
+      "nu_imag_cm1": -454.55,
+      "ts_max_force_eV_A": 0.011341,
+      "irc_closure_err_kcal_mol": 0.0,
+      "rc_fragments": "CH2O + HCN",
+      "pc_fragments": "HOCH2CN",
+      "bsse_jump_sep_kcal_mol": -1.775,
+      "bsse_jump_complex_kcal_mol": -4.2258,
+      "dielectric_shift_eps60p9_minus_eps78p4_sep_kcal_mol": 0.1068,
+      "dielectric_shift_eps60p9_minus_eps78p4_complex_kcal_mol": 0.122,
+      "298K_eps78p4": {
+        "dG_dag_complex_unimol_kcal_mol": 43.9181,
+        "dG_dag_sep_1M_kcal_mol": 48.0651,
+        "kappa_wigner": 1.2005,
+        "kappa_eckart": 1.2345,
+        "kappa_primary": 1.2345,
+        "primary_tunneling_method": "Eckart_asymmetric_1D",
+        "tau_complex_unimol_human": "6.43e+11 yr",
+        "t_half_55p5M_human": null,
+        "tau_0p1M_human": "7.05e+15 yr"
+      },
+      "353K_eps78p4": {
+        "dG_dag_complex_unimol_kcal_mol": 44.0552,
+        "dG_dag_sep_1M_kcal_mol": 49.0122,
+        "tau_complex_unimol_human": "6.81e+06 yr",
+        "t_half_55p5M_human": null,
+        "tau_0p1M_human": "7.95e+10 yr"
+      },
+      "353K_eps60p9_phys": {
+        "dG_dag_complex_unimol_kcal_mol": 44.1771,
+        "dG_dag_sep_1M_kcal_mol": 49.119,
+        "tau_complex_unimol_human": "8.10e+06 yr",
+        "t_half_55p5M_human": null,
+        "tau_0p1M_human": "9.26e+10 yr"
+      }
+    },
+    "TS_R08_w1": {
+      "id": "TS_R08_w1",
+      "equation": "HCN + 2 H2O -> HN=CHOH + H2O",
+      "status": "IRC_VERIFIED_COMPLETE",
+      "ts_verified": true,
+      "irc_verified": true,
+      "basin_to_basin_irc_verified": true,
+      "nu_imag_cm1": -1274.45,
+      "ts_max_force_eV_A": 0.017932,
+      "irc_closure_err_kcal_mol": 0.0,
+      "rc_fragments": "HCN + H2O + H2O",
+      "pc_fragments": "HN=CHOH + H2O",
+      "bsse_jump_sep_kcal_mol": 14.5358,
+      "bsse_jump_complex_kcal_mol": 6.7648,
+      "dielectric_shift_eps60p9_minus_eps78p4_sep_kcal_mol": -0.0418,
+      "dielectric_shift_eps60p9_minus_eps78p4_complex_kcal_mol": 0.0053,
+      "298K_eps78p4": {
+        "dG_dag_complex_unimol_kcal_mol": 37.2544,
+        "dG_dag_sep_1M_kcal_mol": 47.7502,
+        "kappa_wigner": 2.576,
+        "kappa_eckart": 11.0773,
+        "kappa_primary": 11.0773,
+        "primary_tunneling_method": "Eckart_asymmetric_1D",
+        "tau_complex_unimol_human": "9.35e+05 yr",
+        "t_half_55p5M_human": "1.04e+10 yr",
+        "tau_0p1M_human": null
+      },
+      "353K_eps78p4": {
+        "dG_dag_complex_unimol_kcal_mol": 38.3516,
+        "dG_dag_sep_1M_kcal_mol": 50.6169,
+        "tau_complex_unimol_human": "542.86 yr",
+        "t_half_55p5M_human": "4.76e+06 yr",
+        "tau_0p1M_human": null
+      },
+      "353K_eps60p9_phys": {
+        "dG_dag_complex_unimol_kcal_mol": 38.357,
+        "dG_dag_sep_1M_kcal_mol": 50.575,
+        "tau_complex_unimol_human": "546.99 yr",
+        "t_half_55p5M_human": "4.48e+06 yr",
+        "tau_0p1M_human": null
+      }
+    }
+  },
+  "key_findings": [
+    "TS_R11_strecker_uncat: IRC_VERIFIED_COMPLETE (RC=CH2O + HCN -> PC=HOCH2CN, nu*=-454.55 cm^-1, closure=0.0 kcal/mol).",
+    "TS_R08_w1: IRC_VERIFIED_COMPLETE (RC=HCN + H2O + H2O -> PC=HN=CHOH + H2O, nu*=-1274.45 cm^-1, closure=0.0 kcal/mol).",
+    "TS_R08_w1 SVP->TZVP BSSE jump reproduced explicitly: +14.54 kcal/mol (separated) and +6.76 kcal/mol (complex).",
+    "Physical 353.15 K dielectric shift (eps=60.9 vs 78.4) measured directly at def2-TZVP for both TSs."
+  ],
+  "declared_assumptions": [
+    "TS_R08_w1 has 9 atoms (HCN + 2 H2O, 34 electrons); seeded read-only from sprint3_ts_r08w1.json.",
+    "Explicit SVP -> TZVP BSSE jump logged from sprint3_ts_r08w1.json BUG-S3-02 (~+14.54 kcal/mol for separated HCN + 2 H2O barrier: 17.24 -> 31.77 kcal/mol); TZVP single-points used for all headline barriers.",
+    "Liquid water pKw(T): 14.00 at 298.15 K, 12.60 at 353.15 K (Marshall & Franck 1981 via quantum_core.water_pkw).",
+    "Opt/Hess/IRC used fixed IEF-PCM eps=78.4; def2-TZVP single-points evaluated at BOTH eps=78.4 and physical 353.15 K eps=60.9 (exact shift disclosed).",
+    "Rotational symmetry numbers enforced explicitly: H2O=2, CH2O=2, HCN=1, HN=CHOH=1, HOCH2CN=1, complexes/TS=1.",
+    "Standard-state 1 atm -> 1 M conversion (+RT ln(V_m) = +1.8944 kcal/mol at 298.15 K, +2.3629 kcal/mol at 353.15 K per mole) applied cleanly; pure liquid water solvent at 55.5 M where H2O is a reactant.",
+    "BSSE disclosure: def2-SVP -> def2-TZVP separated barrier jump = +14.54 kcal/mol (complex-referenced jump = +6.76 kcal/mol); all headline barriers use def2-TZVP SP energies.",
+    "Zero fitted rate constants, zero empirical force fields, zero biology lookup tables; symmetry=False throughout.",
+    "HOCH2CN conformer disclosure: IRC ep(minus) converges to the lower gauche conformer (E_tz78=-208.061826 Ha, E_svp=-207.812912 Ha), -1.05 kcal/mol below the mon_HOCH2CN anti conformer seed (E_tz78=-208.060148 Ha, E_svp=-207.810877 Ha); pc_binding_dE_el=-1.0529 kcal/mol reflects this conformer gap."
+  ],
+  "artifacts": [
+    "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s1_TS_R11_strecker_uncat.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s1_TS_R08_w1.json",
+    "src/rung4_exp22_s1_irc_r11_r08.py"
+  ],
+  "elapsed_wall_s": 0.23
+}

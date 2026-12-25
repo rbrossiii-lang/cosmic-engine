@@ -1,0 +1,93 @@
+{
+  "name": "glycolaldehyde_enediol_Z",
+  "canonical_alias": "glycolaldehyde_enediol",
+  "group": "formose_c2_intermediate",
+  "formula_counts": {
+    "C": 2,
+    "H": 4,
+    "O": 2
+  },
+  "n_atoms": 8,
+  "charge": 0,
+  "spin": 0,
+  "basis_opt": "def2-SVP",
+  "opt_converged": false,
+  "opt_steps": 31,
+  "max_force_eV_A": 0.08025,
+  "bonds_match_template": true,
+  "bonds_initial": [
+    "C-C",
+    "C-H",
+    "C-H",
+    "C-O",
+    "C-O",
+    "H-O",
+    "H-O"
+  ],
+  "bonds_final": [
+    "C-C",
+    "C-H",
+    "C-H",
+    "C-O",
+    "C-O",
+    "H-O",
+    "H-O"
+  ],
+  "E_opt_ha": -228.86737631844284,
+  "n_imag": null,
+  "verified": false,
+  "status_note": "Stopped before convergence (wall=435.4s, maxF=0.08025 eV/A).",
+  "symbols": [
+    "C",
+    "C",
+    "O",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+  ],
+  "coords_ang": [
+    [
+      -0.7104911,
+      0.0429381,
+      -0.0421842
+    ],
+    [
+      0.6193604,
+      0.0866435,
+      0.1248547
+    ],
+    [
+      -1.5113036,
+      1.1418493,
+      -0.1421231
+    ],
+    [
+      1.2592549,
+      1.3050277,
+      0.1450771
+    ],
+    [
+      -1.2442386,
+      -0.9036084,
+      -0.140226
+    ],
+    [
+      1.2179281,
+      -0.8263765,
+      0.2023578
+    ],
+    [
+      -0.9550769,
+      1.9237071,
+      0.0146183
+    ],
+    [
+      2.0414476,
+      1.2558137,
+      0.7152456
+    ]
+  ],
+  "total_wall_s": 435.4
+}
