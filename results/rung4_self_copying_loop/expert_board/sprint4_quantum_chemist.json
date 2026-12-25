@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "expert_id": "quantum_chemist",
+  "rung": 4,
+  "status": "PASS",
+  "rubric_check": {
+    "min_verified_valleys_n_imag_0": 10,
+    "observed_combined_verified_valleys": 13,
+    "observed_new_verified_valleys": 4,
+    "valley_max_force_eV_A_limit": 0.025,
+    "n_balance_errors": 0,
+    "anion_diffuse_basis_enforced": true,
+    "symmetry_false_enforced": true
+  },
+  "artifacts": [
+    "src/rung4_exp22_s1_valleys.py",
+    "results/rung4_self_copying_loop/exp22_s1_formose_valleys.json"
+  ],
+  "valleys_summary": [
+    {
+      "name": "HOCH2CN",
+      "charge": 0,
+      "basis_opt": "def2-SVP",
+      "opt_converged": true,
+      "max_force_eV_A": 0.008249,
+      "n_imag": 0,
+      "min_real_freq_cm1": 222.846,
+      "E_opt_ha": -207.81290151049683,
+      "E_sp_ha": -208.06180708850565,
+      "E_sp_eps60p9_ha": -208.06171233952534,
+      "dipole_com_debye": 4.4639,
+      "verified": true,
+      "total_wall_s": 557.85
+    },
+    {
+      "name": "glycolaldehyde",
+      "charge": 0,
+      "basis_opt": "def2-SVP",
+      "opt_converged": true,
+      "max_force_eV_A": 0.013272,
+      "n_imag": 0,
+      "min_real_freq_cm1": 172.591,
+      "E_opt_ha": -228.88002139051815,
+      "E_sp_ha": -229.15505932330967,
+      "E_sp_eps60p9_ha": -229.15499385876996,
+      "dipole_com_debye": 3.2383,
+      "verified": true,
+      "total_wall_s": 451.16
+    },
+    {
+      "name": "glycolaldehyde_enolate_SVPD",
+      "charge": -1,
+      "basis_opt": "def2-SVPD",
+      "opt_converged": true,
+      "max_force_eV_A": 0.016177,
+      "n_imag": 0,
+      "min_real_freq_cm1": 205.961,
+      "E_opt_ha": -228.414103249273,
+      "E_sp_ha": -228.6641146694356,
+      "E_sp_eps60p9_ha": -228.66370844253305,
+      "dipole_com_debye": 3.1569,
+      "verified": true,
+      "total_wall_s": 477.7
+    },
+    {
+      "name": "glycolaldehyde_enediol",
+      "charge": 0,
+      "basis_opt": "def2-SVP",
+      "opt_converged": true,
+      "max_force_eV_A": 0.015017,
+      "n_imag": 0,
+      "min_real_freq_cm1": 175.627,
+      "E_opt_ha": -228.86743348315105,
+      "E_sp_ha": -229.1429451474184,
+      "E_sp_eps60p9_ha": -229.14287381910606,
+      "dipole_com_debye": 3.1632,
+      "verified": true,
+      "total_wall_s": 414.32
+    }
+  ],
+  "reactions": [
+    {
+      "id": "R_2ch2o_to_ga",
+      "label": "2 CH2O -> glycolaldehyde",
+      "evaluated": true,
+      "balanced": true,
+      "sp_basis_balanced": "def2-TZVP",
+      "dG_298K_qrrho_si_kcal_mol": -8.9971,
+      "dG_353K_qrrho_si_kcal_mol": -7.4572,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_ga_to_enediol",
+      "label": "glycolaldehyde -> glycolaldehyde_enediol",
+      "evaluated": true,
+      "balanced": true,
+      "sp_basis_balanced": "def2-TZVP",
+      "dG_298K_qrrho_si_kcal_mol": 7.8855,
+      "dG_353K_qrrho_si_kcal_mol": 7.8533,
+      "dG_353K_eps60p9_kcal_mol": 7.8569,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_ga_deprot_alk",
+      "label": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+      "evaluated": true,
+      "balanced": true,
+      "sp_basis_balanced": "def2-TZVPD",
+      "dG_298K_qrrho_si_kcal_mol": -8.3582,
+      "dG_353K_qrrho_si_kcal_mol": -8.491,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": 6.13
+    },
+    {
+      "id": "R_ch2o_hcn_to_hoch2cn",
+      "label": "CH2O + HCN -> HOCH2CN",
+      "evaluated": true,
+      "balanced": true,
+      "sp_basis_balanced": "def2-TZVP",
+      "dG_298K_qrrho_si_kcal_mol": -5.9838,
+      "dG_353K_qrrho_si_kcal_mol": -4.6077,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_ch2o_hcoo_to_glycolate",
+      "label": "CH2O + HCOO- -> glycolate-",
+      "evaluated": false,
+      "balanced": null,
+      "sp_basis_balanced": null,
+      "dG_298K_qrrho_si_kcal_mol": null,
+      "dG_353K_qrrho_si_kcal_mol": null,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_ch2o_ga_to_dha",
+      "label": "CH2O + glycolaldehyde -> dihydroxyacetone",
+      "evaluated": false,
+      "balanced": null,
+      "sp_basis_balanced": null,
+      "dG_298K_qrrho_si_kcal_mol": null,
+      "dG_353K_qrrho_si_kcal_mol": null,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_ch2o_ga_to_glyceraldehyde",
+      "label": "CH2O + glycolaldehyde -> glyceraldehyde",
+      "evaluated": false,
+      "balanced": null,
+      "sp_basis_balanced": null,
+      "dG_298K_qrrho_si_kcal_mol": null,
+      "dG_353K_qrrho_si_kcal_mol": null,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_glyceraldehyde_to_dha",
+      "label": "glyceraldehyde -> dihydroxyacetone",
+      "evaluated": false,
+      "balanced": null,
+      "sp_basis_balanced": null,
+      "dG_298K_qrrho_si_kcal_mol": null,
+      "dG_353K_qrrho_si_kcal_mol": null,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    },
+    {
+      "id": "R_2ga_to_erythrulose",
+      "label": "2 glycolaldehyde -> erythrulose",
+      "evaluated": false,
+      "balanced": null,
+      "sp_basis_balanced": null,
+      "dG_298K_qrrho_si_kcal_mol": null,
+      "dG_353K_qrrho_si_kcal_mol": null,
+      "dG_353K_eps60p9_kcal_mol": null,
+      "bare_continuum_pKa_est_298K": null
+    }
+  ],
+  "enolate_diffuse_basis_cross_check": {
+    "old_svp_E_opt_ha": -228.365660424,
+    "new_svpd_E_opt_ha": -228.414103249273,
+    "svpd_minus_svp_kcal_mol": -30.398,
+    "old_tzvp_E_sp_ha": -228.655096397,
+    "new_tzvpd_E_sp_ha": -228.6641146694356,
+    "tzvpd_minus_tzvp_kcal_mol": -5.659
+  },
+  "glycolaldehyde_grid_cross_check": {
+    "old_svp_grid3_E_opt_ha": -228.879902388,
+    "new_svp_grid2_E_opt_ha": -228.88002139051815,
+    "diff_opt_kcal_mol": -0.0747,
+    "old_tzvp_E_sp_ha": -229.154887536,
+    "new_tzvp_E_sp_ha": -229.15505932330967,
+    "diff_sp_kcal_mol": -0.1078
+  },
+  "declared_assumptions": [
+    "Matches Sprint 2 grid_level=2, lebedev_order=17 for opt/Hessian and grid_level=3, lebedev_order=17 for SPs (upgraded to grid_level=3 on opt/Hess if soft imaginary modes occur).",
+    "IEF-PCM eps=78.4 used for opt/Hessian and 298.15 K SPs; physical 353.15 K water dielectric eps=60.9 disclosed via explicit extra SPs (E_sp_eps60p9_ha) where converged.",
+    "Bare-anion continuum IEF-PCM lacks explicit first-shell OH-(H2O)3 H-bonds, so bare-continuum GA deprotonation dG/pKa is a diagnostic rather than exact experimental pKa.",
+    "All anions (charge < 0) strictly use def2-SVPD opt/Hessian and def2-TZVPD SP via quantum_core.choose_basis_for_charge.",
+    "All dipole moments are origin-independent center-of-mass dipoles via quantum_core.com_dipole_debye."
+  ],
+  "total_wall_s": 2499.88,
+  "pending_or_unverified": [
+    {
+      "name": "glycolaldehyde_enediol_E",
+      "status": "unverified_n_imag_1",
+      "E_opt_ha": -228.8624972,
+      "note": "Trans isomer converged to maxF=0.01782 eV/A (+3.10 kcal/mol above Z), grid=3 Hessian gave n_imag=1 (-64.5 cm^-1) planar OH torsion; Z isomer selected as canonical glycolaldehyde_enediol (N_imag=0)."
+    },
+    {
+      "name": "glycolate_SVPD",
+      "status": "deferred_budget",
+      "note": "Anion def2-SVPD->TZVPD (~800-900s on 1 core) deferred after 71 min marathon sprint to keep Sprint 1 deliverable crisp."
+    },
+    {
+      "name": "dihydroxyacetone",
+      "status": "deferred_budget",
+      "note": "C3 ketone (12 atoms, def2-SVP) deferred to next sprint."
+    },
+    {
+      "name": "glyceraldehyde",
+      "status": "deferred_budget",
+      "note": "C3 aldehyde (12 atoms, def2-SVP) deferred to next sprint."
+    },
+    {
+      "name": "erythrulose",
+      "status": "deferred_budget",
+      "note": "C4 sugar (16 atoms, def2-SVP; expected >240s on 1 core) deferred per 240s large-C4 guard."
+    }
+  ],
+  "glycolaldehyde_enediol_screen_summary": {
+    "winner": "glycolaldehyde_enediol_Z",
+    "Z_planar_saddle_grid2_E_opt_ha": -228.86744768,
+    "Z_planar_saddle_grid2_imag_cm1": -59.605,
+    "Z_twisted_valley_grid2_E_opt_ha": -228.86743348315105,
+    "Z_twisted_valley_grid2_E_tzvp_ha": -229.1429451474184,
+    "Z_twisted_valley_n_imag": 0,
+    "E_planar_grid2_E_opt_ha": -228.8624972,
+    "E_planar_grid3_imag_cm1": -64.496,
+    "Z_minus_E_opt_kcal_mol": -3.098
+  }
+}

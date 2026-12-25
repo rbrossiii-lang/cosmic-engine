@@ -1,0 +1,352 @@
+{
+  "branch": "minus",
+  "integrator": "Page-McIver_LQA_Bofill",
+  "direction": -1,
+  "n_frames": 24,
+  "total_s_mw": 7.91781,
+  "stop_reason": "flat_basin_energy_plateau",
+  "strictly_monotone_downhill": true,
+  "probe_dE_kcal_mol": -0.03056,
+  "probe_quad_pred_kcal_mol": -0.03086,
+  "probe_downhill": true,
+  "frames": [
+    {
+      "step": 0,
+      "s_mw": 0.0,
+      "energy_ha": -246.06799103570378,
+      "rel_TS_kcal_mol": 0.0,
+      "max_force_eV_A": null,
+      "g_mw_norm": 0.0
+    },
+    {
+      "step": 1,
+      "s_mw": 0.04,
+      "energy_ha": -246.0680397361913,
+      "rel_TS_kcal_mol": -0.03056,
+      "max_force_eV_A": 0.13566,
+      "g_mw_norm": 0.002425
+    },
+    {
+      "step": 2,
+      "s_mw": 0.22,
+      "energy_ha": -246.06916637062577,
+      "rel_TS_kcal_mol": -0.73753,
+      "max_force_eV_A": 0.69883,
+      "g_mw_norm": 0.009717
+    },
+    {
+      "step": 3,
+      "s_mw": 0.445,
+      "energy_ha": -246.07115136704783,
+      "rel_TS_kcal_mol": -1.98314,
+      "max_force_eV_A": 1.20457,
+      "g_mw_norm": 0.011729
+    },
+    {
+      "step": 4,
+      "s_mw": 0.72625,
+      "energy_ha": -246.07403097041544,
+      "rel_TS_kcal_mol": -3.79012,
+      "max_force_eV_A": 1.21677,
+      "g_mw_norm": 0.013188
+    },
+    {
+      "step": 5,
+      "s_mw": 1.07781,
+      "energy_ha": -246.0767679212437,
+      "rel_TS_kcal_mol": -5.50758,
+      "max_force_eV_A": 1.92386,
+      "g_mw_norm": 0.028368
+    },
+    {
+      "step": 6,
+      "s_mw": 1.45781,
+      "energy_ha": -246.0795629618114,
+      "rel_TS_kcal_mol": -7.26149,
+      "max_force_eV_A": 1.75999,
+      "g_mw_norm": 0.035628
+    },
+    {
+      "step": 7,
+      "s_mw": 1.83781,
+      "energy_ha": -246.08477760238765,
+      "rel_TS_kcal_mol": -10.53373,
+      "max_force_eV_A": 1.28744,
+      "g_mw_norm": 0.020432
+    },
+    {
+      "step": 8,
+      "s_mw": 2.21781,
+      "energy_ha": -246.0849835294892,
+      "rel_TS_kcal_mol": -10.66295,
+      "max_force_eV_A": 2.76422,
+      "g_mw_norm": 0.061846
+    },
+    {
+      "step": 9,
+      "s_mw": 2.59781,
+      "energy_ha": -246.08958921782107,
+      "rel_TS_kcal_mol": -13.55306,
+      "max_force_eV_A": 1.51353,
+      "g_mw_norm": 0.035952
+    },
+    {
+      "step": 10,
+      "s_mw": 2.97781,
+      "energy_ha": -246.09488863256632,
+      "rel_TS_kcal_mol": -16.8785,
+      "max_force_eV_A": 1.17768,
+      "g_mw_norm": 0.012665
+    },
+    {
+      "step": 11,
+      "s_mw": 3.35781,
+      "energy_ha": -246.0980747128446,
+      "rel_TS_kcal_mol": -18.87779,
+      "max_force_eV_A": 1.18991,
+      "g_mw_norm": 0.011958
+    },
+    {
+      "step": 12,
+      "s_mw": 3.73781,
+      "energy_ha": -246.10092166650224,
+      "rel_TS_kcal_mol": -20.66428,
+      "max_force_eV_A": 1.1593,
+      "g_mw_norm": 0.011025
+    },
+    {
+      "step": 13,
+      "s_mw": 4.11781,
+      "energy_ha": -246.1030251896488,
+      "rel_TS_kcal_mol": -21.98426,
+      "max_force_eV_A": 1.05681,
+      "g_mw_norm": 0.018021
+    },
+    {
+      "step": 14,
+      "s_mw": 4.49781,
+      "energy_ha": -246.1048263072035,
+      "rel_TS_kcal_mol": -23.11448,
+      "max_force_eV_A": 1.57214,
+      "g_mw_norm": 0.022102
+    },
+    {
+      "step": 15,
+      "s_mw": 4.87781,
+      "energy_ha": -246.10694379732126,
+      "rel_TS_kcal_mol": -24.44323,
+      "max_force_eV_A": 0.76752,
+      "g_mw_norm": 0.012938
+    },
+    {
+      "step": 16,
+      "s_mw": 5.25781,
+      "energy_ha": -246.10857678104608,
+      "rel_TS_kcal_mol": -25.46794,
+      "max_force_eV_A": 0.841,
+      "g_mw_norm": 0.009513
+    },
+    {
+      "step": 17,
+      "s_mw": 5.63781,
+      "energy_ha": -246.10969756381246,
+      "rel_TS_kcal_mol": -26.17124,
+      "max_force_eV_A": 0.95875,
+      "g_mw_norm": 0.013297
+    },
+    {
+      "step": 18,
+      "s_mw": 6.01781,
+      "energy_ha": -246.1099763945611,
+      "rel_TS_kcal_mol": -26.34621,
+      "max_force_eV_A": 1.8078,
+      "g_mw_norm": 0.025618
+    },
+    {
+      "step": 19,
+      "s_mw": 6.39781,
+      "energy_ha": -246.11061027713345,
+      "rel_TS_kcal_mol": -26.74398,
+      "max_force_eV_A": 1.91778,
+      "g_mw_norm": 0.029851
+    },
+    {
+      "step": 20,
+      "s_mw": 6.77781,
+      "energy_ha": -246.11175128908883,
+      "rel_TS_kcal_mol": -27.45997,
+      "max_force_eV_A": 0.73727,
+      "g_mw_norm": 0.014808
+    },
+    {
+      "step": 21,
+      "s_mw": 7.15781,
+      "energy_ha": -246.1123062322577,
+      "rel_TS_kcal_mol": -27.80821,
+      "max_force_eV_A": 0.6704,
+      "g_mw_norm": 0.00994
+    },
+    {
+      "step": 22,
+      "s_mw": 7.53781,
+      "energy_ha": -246.11245523722198,
+      "rel_TS_kcal_mol": -27.90171,
+      "max_force_eV_A": 0.8016,
+      "g_mw_norm": 0.012811
+    },
+    {
+      "step": 23,
+      "s_mw": 7.91781,
+      "energy_ha": -246.11250292365048,
+      "rel_TS_kcal_mol": -27.93163,
+      "max_force_eV_A": 0.85292,
+      "g_mw_norm": 0.018796
+    }
+  ],
+  "endpoint_coords_ang": [
+    [
+      -0.298092,
+      -1.676879,
+      -0.004794
+    ],
+    [
+      -1.356939,
+      -1.880979,
+      0.004356
+    ],
+    [
+      0.832998,
+      -1.463541,
+      -0.007235
+    ],
+    [
+      -1.613238,
+      0.885647,
+      0.032101
+    ],
+    [
+      -1.813436,
+      0.864936,
+      -0.909624
+    ],
+    [
+      -0.692211,
+      1.1694,
+      0.039465
+    ],
+    [
+      1.172849,
+      1.500937,
+      -0.018515
+    ],
+    [
+      1.418591,
+      1.720914,
+      0.895462
+    ],
+    [
+      1.407002,
+      0.555009,
+      -0.087898
+    ]
+  ],
+  "endpoint_energy_ha": -246.11250292365048,
+  "endpoint_rel_TS_kcal_mol": -27.9316,
+  "endpoint_connectivity": {
+    "scale_factor": 1.28,
+    "n_fragments": 3,
+    "fragments": [
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "formula": "CHN",
+        "counts": {
+          "C": 1,
+          "H": 1,
+          "N": 1
+        },
+        "bond_types": [
+          "C-H",
+          "C-N"
+        ],
+        "species_guess": "HCN"
+      },
+      {
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "formula": "H2O",
+        "counts": {
+          "O": 1,
+          "H": 2
+        },
+        "bond_types": [
+          "O-H",
+          "O-H"
+        ],
+        "species_guess": "H2O"
+      },
+      {
+        "indices": [
+          6,
+          7,
+          8
+        ],
+        "formula": "H2O",
+        "counts": {
+          "O": 1,
+          "H": 2
+        },
+        "bond_types": [
+          "O-H",
+          "O-H"
+        ],
+        "species_guess": "H2O"
+      }
+    ],
+    "fragment_summary": "HCN + H2O + H2O",
+    "bonds": [
+      {
+        "pair": "C0-H1",
+        "i": 0,
+        "j": 1,
+        "dist_A": 1.0784
+      },
+      {
+        "pair": "C0-N2",
+        "i": 0,
+        "j": 2,
+        "dist_A": 1.151
+      },
+      {
+        "pair": "O3-H4",
+        "i": 3,
+        "j": 4,
+        "dist_A": 0.963
+      },
+      {
+        "pair": "O3-H5",
+        "i": 3,
+        "j": 5,
+        "dist_A": 0.9638
+      },
+      {
+        "pair": "O6-H7",
+        "i": 6,
+        "j": 7,
+        "dist_A": 0.9717
+      },
+      {
+        "pair": "O6-H8",
+        "i": 6,
+        "j": 8,
+        "dist_A": 0.9769
+      }
+    ]
+  }
+}

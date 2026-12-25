@@ -3,7 +3,7 @@
   "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
   "rung": 4,
   "sprint": 3,
-  "cycle_id": "exp21_rung4_self_copying_loop_marathon",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
   "expert_id": "minimal_cell_biophysicist",
   "mode": "recompute",
   "overall_run_mode": "EXPLORATORY_PARAMETRIC_SWEEP",
@@ -12,11 +12,11 @@
     "passed": false,
     "reason": "Only 1/11 network reactions carry PySCF IRC-verified DFT transition states (R1_hyd = Rung 3 TS8). Formose & competing tar barriers remain EXPLORATORY_PARAMETRIC_SWEEP."
   },
-  "runtime_seconds": 60.786,
+  "runtime_seconds": 152.749,
   "zero_fitted_biological_rate_constants": true,
   "zero_toy_A_plus_B_to_2A": true,
   "zero_pyscf_cpu_used": true,
-  "ode_method": "scipy.integrate.solve_ivp(method='Radau', rtol=1e-10, atol=1e-15)",
+  "ode_method": "scipy.integrate.solve_ivp(method='Radau'; batch rtol=1e-7, atol=1e-13; CSTR rtol=1e-10, atol=1e-14)",
   "species": [
     {
       "index": 0,
@@ -304,22 +304,27 @@
   },
   "conservation_and_physics_checks": {
     "stoichiometric_element_matrix_max_err": 0.0,
-    "global_max_atom_drift_batch_and_cstr_M": 2.8421709430404007e-13,
+    "global_max_atom_drift_batch_and_cstr_M": 2.984279490192421e-13,
     "atom_drift_below_1e_11": true,
     "detailed_balance_max_rel_err_298K": 1.1776720137251619e-16,
     "detailed_balance_max_rel_err_353K": 1.3434516799159192e-16,
     "ts8_t_half_298K_rel_err": 8.648607235137614e-05,
-    "cstr_analytical_conservation_test_drift_M": 1.4210854715202004e-13
+    "cstr_analytical_conservation_test_drift_M": 1.7053025658242404e-13,
+    "pKw_298K": 14.0,
+    "pKw_353K": 12.6,
+    "eps_water_used_353K": 78.4,
+    "eps_water_physical_ref_353K": 60.9
   },
   "declared_assumptions": [
     "All 10 non-TS8 reactions lack IRC-verified Rung 4 DFT TS barriers; they are swept parametrically and strictly labeled EXPLORATORY_PARAMETRIC_SWEEP.",
     "C3 (glyceraldehyde/DHA) and C4 (erythrose/erythrulose) are lumped sugar pools; C3->C4 aldol lumps C3 enolization into one effective step.",
     "Formose & tar valley dG_1M values lacking Sprint 2 PySCF valleys use explicitly disclosed exploratory estimates yielding net 2 CH2O -> C2 dG_1M = -18.0 kcal/mol.",
-    "BUG-S3-01 fix: R1_hyd TS8 cluster dG_rxn is linearly interpolated between Rung 3 verified 298.15 K (-4.1356 kcal/mol, 0.0929% free CH2O) and 353.15 K (-3.5556 kcal/mol, 0.6265% free CH2O).",
-    "Continuum dielectric eps=78.4 (298.15 K water) is reused from Rung 3/4 PCM inputs at 353.15 K (actual liquid water eps(353 K) ~ 60.9).",
+    "BUG-S3-01 fix: R1_hyd TS8 cluster dG_rxn_rrho is loaded directly from Rung 3 scorecard.json (298.15 K: -4.1356 kcal/mol, 0.0929% free CH2O) and sprint2_water_bridges_and_ccsdt.json (353.15 K: -3.5556 kcal/mol, 0.6265% free CH2O, 2.28x higher than freezing 298.15 K -> 0.2751%) and linearly interpolated across T.",
+    "Continuum dielectric eps=78.4 (298.15 K water) is reused from Rung 3/4 IEF-PCM inputs at 353.15 K vs physical liquid-water reference quantum_core.water_dielectric_ref(353.15)=60.9 (disclosure only; PCM calculations not re-run at eps=60.9).",
+    "R1_hyd reuses TS8 298.15 K cluster barrier dG_dag=16.9461 kcal/mol at 353.15 K (Rung 3 353.15 K dG_dag_fwd_rrho=17.9469 kcal/mol disclosed; hydration stays rapidly pre-equilibrated at both T).",
     "R9_cannizzaro uses Sprint 2 def2-TZVP dG_1M = -16.8669 kcal/mol (298.15 K) and -15.4815 kcal/mol (353.15 K); NOTE-R4-01 all-TZVPD offset (+0.8142 kcal/mol) disclosed.",
-    "R1_hyd converts Rung 3 TS8 cluster pseudo-1st-order rate & dG_rxn (-4.1356 kcal/mol) to explicit [H2O]=55.5 M 2nd-order mass action with zero double-counting.",
-    "pKw(298.15 K)=14.00 and pKw(353.15 K)=12.60; Smoluchowski k_diff uses conservative T/T0 scaling (7.0e9 -> 8.2913e9 M^-1 s^-1, ignoring viscosity drop).",
+    "R1_hyd converts Rung 3 TS8 cluster pseudo-1st-order rate & T-interpolated dG_rxn (-4.1356 kcal/mol at 298.15 K, -3.5556 kcal/mol at 353.15 K) to explicit [H2O]=55.5 M 2nd-order mass action with zero double-counting.",
+    "pKw(T) delegated to quantum_core.water_pkw (298.15 K=14.00, 353.15 K=12.60); Smoluchowski k_diff delegated to quantum_core.water_diffusion_k_bimol (7.0e9 -> 8.2913e9 M^-1 s^-1, ignoring viscosity drop).",
     "pH x T scan uses exploratory OH- general-base barriers (formose=14, aldol=12, Cannizzaro=16, C5=14 kcal/mol) with diffusion cap; NOT yet PySCF-verified.",
     "Batch replicator gain G_inst = r_net(C4 -> 2 C2) / (r_net(MGX) + 2*r_net(C5) + D*P_backbone); food drains (Cannizzaro, Strecker) enter via CH2O depletion & doublings_C2 >= 1.0."
   ],
@@ -327,8 +332,17 @@
     "ts8_t_half_298K_s_recomputed": 0.14566652,
     "ts8_t_half_298K_s_rung3_scorecard": 0.145653921877136,
     "ts8_t_half_rel_err": 8.648607235137614e-05,
+    "dG_rxn_TS8_298K_kcal_mol": -4.1356,
+    "dG_rxn_TS8_353K_kcal_mol": -3.5556,
+    "source_353K": "results/rung3_quantum_hill_referee/sprint2_water_bridges_and_ccsdt.json",
+    "dG_dag_TS8_298K_used_kcal_mol": 16.9461,
+    "dG_dag_TS8_353K_disclosure_kcal_mol": 17.9469,
     "free_CH2O_fraction_TS8_298K": 0.00092935226862871,
     "free_CH2O_fraction_TS8_353K": 0.006264722708526963,
+    "frozen_298K_dG_rxn_at_353K_free_CH2O_fraction": 0.0027510851654874756,
+    "ratio_353K_true_over_frozen_298K": 2.2771823959208084,
+    "eps_water_used_353K": 78.4,
+    "eps_water_physical_ref_353K": 60.9,
     "models_298K": [
       {
         "model": "Rung3_TS8_CH2O_3H2O_w2_cluster_IEFPCM_TZVP",
@@ -359,7 +373,7 @@
         "free_CH2O_fraction_298K": 0.01355932442288384
       }
     ],
-    "sensitivity_note": "TS8 cluster dG_rxn=-4.1356 kcal/mol leaves 0.0929% free CH2O (99.91% masked); R10 separated-monomer CCSD(T)/CBS IEF-PCM (-0.207 kcal/mol) leaves ~41.4% free CH2O. This ~445x free-monomer swing shifts effective bimolecular aldol/Cannizzaro/Strecker rates dramatically."
+    "sensitivity_note": "TS8 cluster dG_rxn=-4.1356 kcal/mol at 298.15 K leaves 0.0929% free CH2O (99.91% masked); loaded Rung 3 dG_rxn_rrho(353.15 K)=-3.5556 kcal/mol leaves 0.6265% free CH2O (2.28x higher than freezing 298.15 K dG_rxn -> 0.2751%). R10 separated-monomer CCSD(T)/CBS IEF-PCM (-0.207 kcal/mol) leaves ~41.4% free CH2O."
   },
   "critical_barrier_ceilings": [
     {
@@ -499,7 +513,7 @@
         "hydration_stall_zone": 18,
         "washout_zone": 40
       },
-      "max_atom_drift": 1.5631940186722204e-13,
+      "max_atom_drift": 1.8474111129762605e-13,
       "grid": [
         [
           {
@@ -542,7 +556,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 24.0,
             "regime": "life_zone",
-            "g_peak": 1693755.3979326354,
+            "g_peak": 1693755.3979326223,
             "doublings_c2": 8.8024,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9998
@@ -551,7 +565,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 49529148.924006864,
+            "g_peak": 49529148.92400654,
             "doublings_c2": 8.8025,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9995
@@ -643,7 +657,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 24.0,
             "regime": "life_zone",
-            "g_peak": 1685693.823306287,
+            "g_peak": 1685693.8233062841,
             "doublings_c2": 8.8024,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9998
@@ -652,7 +666,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 49293410.53880943,
+            "g_peak": 49293410.53880956,
             "doublings_c2": 8.8025,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9995
@@ -753,7 +767,7 @@
             "dg_formose_rd": 16.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 1699807.671995702,
+            "g_peak": 1699807.6719957013,
             "doublings_c2": 8.8539,
             "t_double_s": 957.4852126495787,
             "food_consumed_frac": 0.9995
@@ -762,7 +776,7 @@
             "dg_formose_rd": 16.0,
             "dg_tar": 28.0,
             "regime": "life_zone",
-            "g_peak": 49706130.79795358,
+            "g_peak": 49706130.79795371,
             "doublings_c2": 8.8539,
             "t_double_s": 957.4852126495787,
             "food_consumed_frac": 0.9995
@@ -872,7 +886,7 @@
             "dg_formose_rd": 18.0,
             "dg_tar": 30.0,
             "regime": "life_zone",
-            "g_peak": 49729709.72116504,
+            "g_peak": 49729709.72116506,
             "doublings_c2": 8.8608,
             "t_double_s": 20039.49589715557,
             "food_consumed_frac": 0.9989
@@ -973,7 +987,7 @@
             "dg_formose_rd": 20.0,
             "dg_tar": 30.0,
             "regime": "life_zone",
-            "g_peak": 1700642.9382714042,
+            "g_peak": 1700642.938271408,
             "doublings_c2": 1.8102,
             "t_double_s": 647620.7491984772,
             "food_consumed_frac": 0.005
@@ -982,7 +996,7 @@
             "dg_formose_rd": 20.0,
             "dg_tar": 32.0,
             "regime": "life_zone",
-            "g_peak": 49730555.83334353,
+            "g_peak": 49730555.83334351,
             "doublings_c2": 1.8102,
             "t_double_s": 647620.7491984772,
             "food_consumed_frac": 0.005
@@ -1083,7 +1097,7 @@
             "dg_formose_rd": 22.0,
             "dg_tar": 32.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 1700649.357795997,
+            "g_peak": 1700649.3577959966,
             "doublings_c2": 0.0584,
             "t_double_s": null,
             "food_consumed_frac": 0.0001
@@ -1092,7 +1106,7 @@
             "dg_formose_rd": 22.0,
             "dg_tar": 34.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 49730743.55553423,
+            "g_peak": 49730743.55553416,
             "doublings_c2": 0.0584,
             "t_double_s": null,
             "food_consumed_frac": 0.0001
@@ -1193,7 +1207,7 @@
             "dg_formose_rd": 24.0,
             "dg_tar": 34.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 1642909.9674362293,
+            "g_peak": 1642909.967436229,
             "doublings_c2": 0.0,
             "t_double_s": null,
             "food_consumed_frac": 0.0
@@ -1202,7 +1216,7 @@
             "dg_formose_rd": 24.0,
             "dg_tar": 36.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 48042315.605352454,
+            "g_peak": 48042315.60535245,
             "doublings_c2": 0.0,
             "t_double_s": null,
             "food_consumed_frac": 0.0
@@ -1705,7 +1719,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 4977220.148786956,
+            "g_peak": 4977220.148786957,
             "doublings_c2": 8.7856,
             "t_double_s": 0.10444025524245698,
             "food_consumed_frac": 1.0
@@ -1714,7 +1728,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 28.0,
             "regime": "life_zone",
-            "g_peak": 86035732.41465972,
+            "g_peak": 86035732.41465983,
             "doublings_c2": 8.7856,
             "t_double_s": 0.10444025524245698,
             "food_consumed_frac": 0.9998
@@ -1806,7 +1820,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 4958120.433768717,
+            "g_peak": 4958120.433768715,
             "doublings_c2": 8.7857,
             "t_double_s": 0.10444025524245698,
             "food_consumed_frac": 1.0
@@ -1815,7 +1829,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 28.0,
             "regime": "life_zone",
-            "g_peak": 85705576.63222775,
+            "g_peak": 85705576.63222769,
             "doublings_c2": 8.7857,
             "t_double_s": 0.10444025524245698,
             "food_consumed_frac": 0.9998
@@ -1916,7 +1930,7 @@
             "dg_formose_rd": 16.0,
             "dg_tar": 28.0,
             "regime": "life_zone",
-            "g_peak": 4985832.972958769,
+            "g_peak": 4985832.9729587715,
             "doublings_c2": 8.8427,
             "t_double_s": 1.4156092644919915,
             "food_consumed_frac": 0.9998
@@ -1983,7 +1997,7 @@
             "regime": "life_zone",
             "g_peak": 3.2336,
             "doublings_c2": 6.9804,
-            "t_double_s": 45.7485526156741,
+            "t_double_s": 45.74855261567411,
             "food_consumed_frac": 1.0
           },
           {
@@ -2026,7 +2040,7 @@
             "dg_formose_rd": 18.0,
             "dg_tar": 30.0,
             "regime": "life_zone",
-            "g_peak": 4988520.025779151,
+            "g_peak": 4988520.025779156,
             "doublings_c2": 8.8271,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9993
@@ -2102,7 +2116,7 @@
             "regime": "life_zone",
             "g_peak": 55.8766,
             "doublings_c2": 8.6587,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9998
           },
           {
@@ -2111,7 +2125,7 @@
             "regime": "life_zone",
             "g_peak": 965.8542,
             "doublings_c2": 8.837,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9998
           },
           {
@@ -2120,7 +2134,7 @@
             "regime": "life_zone",
             "g_peak": 16695.6361,
             "doublings_c2": 8.8506,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9996
           },
           {
@@ -2129,25 +2143,25 @@
             "regime": "life_zone",
             "g_peak": 288599.0822,
             "doublings_c2": 8.8514,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9993
           },
           {
             "dg_formose_rd": 20.0,
             "dg_tar": 32.0,
             "regime": "life_zone",
-            "g_peak": 4988695.005041049,
+            "g_peak": 4988695.00504105,
             "doublings_c2": 8.8514,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9992
           },
           {
             "dg_formose_rd": 20.0,
             "dg_tar": 34.0,
             "regime": "life_zone",
-            "g_peak": 86234085.60348147,
+            "g_peak": 86234085.6034814,
             "doublings_c2": 8.8514,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9992
           },
           {
@@ -2156,7 +2170,7 @@
             "regime": "life_zone",
             "g_peak": 1000000000.0,
             "doublings_c2": 8.8514,
-            "t_double_s": 401.58139581211583,
+            "t_double_s": 401.5813958121159,
             "food_consumed_frac": 0.9992
           }
         ],
@@ -2212,7 +2226,7 @@
             "regime": "life_zone",
             "g_peak": 55.876,
             "doublings_c2": 8.5547,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9957
           },
           {
@@ -2221,7 +2235,7 @@
             "regime": "life_zone",
             "g_peak": 965.8428,
             "doublings_c2": 8.8091,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.997
           },
           {
@@ -2230,7 +2244,7 @@
             "regime": "life_zone",
             "g_peak": 16695.4374,
             "doublings_c2": 8.8337,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9987
           },
           {
@@ -2239,25 +2253,25 @@
             "regime": "life_zone",
             "g_peak": 288595.6444,
             "doublings_c2": 8.8352,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9991
           },
           {
             "dg_formose_rd": 22.0,
             "dg_tar": 34.0,
             "regime": "life_zone",
-            "g_peak": 4988635.577738665,
+            "g_peak": 4988635.577738664,
             "doublings_c2": 8.8352,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9991
           },
           {
             "dg_formose_rd": 22.0,
             "dg_tar": 36.0,
             "regime": "life_zone",
-            "g_peak": 86233058.34655352,
+            "g_peak": 86233058.34655358,
             "doublings_c2": 8.8352,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9991
           }
         ],
@@ -2322,7 +2336,7 @@
             "regime": "life_zone",
             "g_peak": 55.8768,
             "doublings_c2": 7.8439,
-            "t_double_s": 113920.99607392728,
+            "t_double_s": 113920.9960739273,
             "food_consumed_frac": 0.4889
           },
           {
@@ -2331,7 +2345,7 @@
             "regime": "life_zone",
             "g_peak": 965.8579,
             "doublings_c2": 8.0306,
-            "t_double_s": 113920.99607392728,
+            "t_double_s": 113920.9960739273,
             "food_consumed_frac": 0.5386
           },
           {
@@ -2340,7 +2354,7 @@
             "regime": "life_zone",
             "g_peak": 16695.7001,
             "doublings_c2": 8.0414,
-            "t_double_s": 113920.99607392728,
+            "t_double_s": 113920.9960739273,
             "food_consumed_frac": 0.5416
           },
           {
@@ -2349,16 +2363,16 @@
             "regime": "life_zone",
             "g_peak": 288600.1892,
             "doublings_c2": 8.042,
-            "t_double_s": 113920.99607392728,
+            "t_double_s": 113920.9960739273,
             "food_consumed_frac": 0.5418
           },
           {
             "dg_formose_rd": 24.0,
             "dg_tar": 36.0,
             "regime": "life_zone",
-            "g_peak": 4988714.140997448,
+            "g_peak": 4988714.1409974415,
             "doublings_c2": 8.042,
-            "t_double_s": 113920.99607392728,
+            "t_double_s": 113920.9960739273,
             "food_consumed_frac": 0.5418
           }
         ],
@@ -2807,7 +2821,7 @@
         "hydration_stall_zone": 17,
         "washout_zone": 25
       },
-      "max_atom_drift": 2.8421709430404007e-13,
+      "max_atom_drift": 2.984279490192421e-13,
       "grid": [
         [
           {
@@ -2850,7 +2864,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 24.0,
             "regime": "life_zone",
-            "g_peak": 1693709.9924810212,
+            "g_peak": 1693709.9924810168,
             "doublings_c2": 8.8022,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9998
@@ -2859,7 +2873,7 @@
             "dg_formose_rd": 12.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 49529103.55635811,
+            "g_peak": 49529103.55635805,
             "doublings_c2": 8.8025,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9995
@@ -2951,7 +2965,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 24.0,
             "regime": "life_zone",
-            "g_peak": 1685566.4335346657,
+            "g_peak": 1685566.4335346671,
             "doublings_c2": 8.8022,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9998
@@ -2960,7 +2974,7 @@
             "dg_formose_rd": 14.0,
             "dg_tar": 26.0,
             "regime": "life_zone",
-            "g_peak": 49293283.1432278,
+            "g_peak": 49293283.143227786,
             "doublings_c2": 8.8025,
             "t_double_s": 29.627711919708698,
             "food_consumed_frac": 0.9995
@@ -3027,7 +3041,7 @@
             "regime": "life_zone",
             "g_peak": 1.6772,
             "doublings_c2": 5.3891,
-            "t_double_s": 8404.817774137413,
+            "t_double_s": 8404.817774137415,
             "food_consumed_frac": 0.9838
           },
           {
@@ -3070,7 +3084,7 @@
             "dg_formose_rd": 16.0,
             "dg_tar": 28.0,
             "regime": "life_zone",
-            "g_peak": 49706122.047956266,
+            "g_peak": 49706122.047956176,
             "doublings_c2": 8.8539,
             "t_double_s": 957.4852126495787,
             "food_consumed_frac": 0.9995
@@ -3180,7 +3194,7 @@
             "dg_formose_rd": 18.0,
             "dg_tar": 30.0,
             "regime": "life_zone",
-            "g_peak": 49729708.93424159,
+            "g_peak": 49729708.93424157,
             "doublings_c2": 8.8608,
             "t_double_s": 20039.49589715557,
             "food_consumed_frac": 0.9989
@@ -3281,7 +3295,7 @@
             "dg_formose_rd": 20.0,
             "dg_tar": 30.0,
             "regime": "life_zone",
-            "g_peak": 1700642.5694577165,
+            "g_peak": 1700642.569457716,
             "doublings_c2": 1.8102,
             "t_double_s": 647620.7491984772,
             "food_consumed_frac": 0.0051
@@ -3290,7 +3304,7 @@
             "dg_formose_rd": 20.0,
             "dg_tar": 32.0,
             "regime": "life_zone",
-            "g_peak": 49730555.46452972,
+            "g_peak": 49730555.46452966,
             "doublings_c2": 1.8102,
             "t_double_s": 647620.7491984772,
             "food_consumed_frac": 0.005
@@ -3391,7 +3405,7 @@
             "dg_formose_rd": 22.0,
             "dg_tar": 32.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 1700648.9602726083,
+            "g_peak": 1700648.9602726079,
             "doublings_c2": 0.0584,
             "t_double_s": null,
             "food_consumed_frac": 0.0001
@@ -3501,7 +3515,7 @@
             "dg_formose_rd": 24.0,
             "dg_tar": 34.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 1642909.9218901936,
+            "g_peak": 1642909.9218901943,
             "doublings_c2": 0.0,
             "t_double_s": null,
             "food_consumed_frac": 0.0
@@ -3510,7 +3524,7 @@
             "dg_formose_rd": 24.0,
             "dg_tar": 36.0,
             "regime": "hydration_stall_zone",
-            "g_peak": 48042315.55980639,
+            "g_peak": 48042315.55980638,
             "doublings_c2": 0.0,
             "t_double_s": null,
             "food_consumed_frac": 0.0
@@ -4270,8 +4284,8 @@
         "residence_time_s": 999999999.9999999,
         "regime": "life_zone",
         "g_final": 0.6139,
-        "p_end_M": 0.004032035342376583,
-        "c2_end_M": 0.003939577922380333,
+        "p_end_M": 0.004032035342376581,
+        "c2_end_M": 0.0039395779223803315,
         "doublings_c2": 8.8594
       },
       {
@@ -4279,8 +4293,8 @@
         "residence_time_s": 316227766.0168379,
         "regime": "life_zone",
         "g_final": 0.9205,
-        "p_end_M": 0.007493833469553788,
-        "c2_end_M": 0.007272067532864674,
+        "p_end_M": 0.007493833469553781,
+        "c2_end_M": 0.007272067532864658,
         "doublings_c2": 8.8596
       },
       {
@@ -4306,8 +4320,8 @@
         "residence_time_s": 10000000.0,
         "regime": "life_zone",
         "g_final": 0.9865,
-        "p_end_M": 0.04056028061026135,
-        "c2_end_M": 0.03823695712542755,
+        "p_end_M": 0.040560280610261394,
+        "c2_end_M": 0.03823695712542759,
         "doublings_c2": 8.8657
       },
       {
@@ -4315,8 +4329,8 @@
         "residence_time_s": 3162277.6601683795,
         "regime": "life_zone",
         "g_final": 0.982,
-        "p_end_M": 0.04758123679404926,
-        "c2_end_M": 0.04519916014105998,
+        "p_end_M": 0.04758123679404929,
+        "c2_end_M": 0.045199160141060006,
         "doublings_c2": 8.8689
       },
       {
@@ -4324,8 +4338,8 @@
         "residence_time_s": 1000000.0,
         "regime": "life_zone",
         "g_final": 0.9811,
-        "p_end_M": 0.048220599419087344,
-        "c2_end_M": 0.046138672259925025,
+        "p_end_M": 0.04822059941908735,
+        "c2_end_M": 0.04613867225992503,
         "doublings_c2": 8.8566
       },
       {
@@ -4333,17 +4347,17 @@
         "residence_time_s": 316227.76601683797,
         "regime": "life_zone",
         "g_final": 0.982,
-        "p_end_M": 0.04541307133678662,
-        "c2_end_M": 0.04366743754424158,
+        "p_end_M": 0.04541307133678663,
+        "c2_end_M": 0.04366743754424159,
         "doublings_c2": 8.7714
       },
       {
-        "dilution_s_inv": 9.999999999999999e-06,
-        "residence_time_s": 100000.00000000001,
+        "dilution_s_inv": 1e-05,
+        "residence_time_s": 99999.99999999999,
         "regime": "life_zone",
         "g_final": 0.9855,
-        "p_end_M": 0.0358907925170285,
-        "c2_end_M": 0.034797679137886575,
+        "p_end_M": 0.035890792517028494,
+        "c2_end_M": 0.03479767913788657,
         "doublings_c2": 8.4428
       },
       {
@@ -4351,8 +4365,8 @@
         "residence_time_s": 31622.776601683792,
         "regime": "life_zone",
         "g_final": 1.1562,
-        "p_end_M": 0.0003611970902969401,
-        "c2_end_M": 0.00036059780820842514,
+        "p_end_M": 0.0003611970902969397,
+        "c2_end_M": 0.0003605978082084247,
         "doublings_c2": 1.8504
       },
       {
@@ -4360,8 +4374,8 @@
         "residence_time_s": 10000.0,
         "regime": "washout_zone",
         "g_final": 0.3685,
-        "p_end_M": 6.387653997362808e-07,
-        "c2_end_M": 6.379020294463308e-07,
+        "p_end_M": 6.387653997362813e-07,
+        "c2_end_M": 6.379020294463312e-07,
         "doublings_c2": 0.0
       },
       {
@@ -4369,8 +4383,8 @@
         "residence_time_s": 3162.277660168379,
         "regime": "washout_zone",
         "g_final": 0.1165,
-        "p_end_M": 8.511810428728602e-08,
-        "c2_end_M": 8.500309688555047e-08,
+        "p_end_M": 8.511810428728614e-08,
+        "c2_end_M": 8.50030968855506e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4378,8 +4392,8 @@
         "residence_time_s": 1000.0,
         "regime": "washout_zone",
         "g_final": 0.0369,
-        "p_end_M": 4.499638850282749e-08,
-        "c2_end_M": 4.4935593133736165e-08,
+        "p_end_M": 4.4996388502827516e-08,
+        "c2_end_M": 4.493559313373619e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4387,8 +4401,8 @@
         "residence_time_s": 316.2277660168379,
         "regime": "washout_zone",
         "g_final": 0.0117,
-        "p_end_M": 3.678145895710906e-08,
-        "c2_end_M": 3.6731763173490686e-08,
+        "p_end_M": 3.678145895710909e-08,
+        "c2_end_M": 3.673176317349072e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4396,8 +4410,8 @@
         "residence_time_s": 100.0,
         "regime": "washout_zone",
         "g_final": 0.0037,
-        "p_end_M": 3.450987338386246e-08,
-        "c2_end_M": 3.446324682633642e-08,
+        "p_end_M": 3.450987338386249e-08,
+        "c2_end_M": 3.446324682633645e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4405,8 +4419,8 @@
         "residence_time_s": 31.622776601683796,
         "regime": "washout_zone",
         "g_final": 0.0012,
-        "p_end_M": 3.382116432170637e-08,
-        "c2_end_M": 3.3775483380697054e-08,
+        "p_end_M": 3.382116432170642e-08,
+        "c2_end_M": 3.37754833806971e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4414,8 +4428,8 @@
         "residence_time_s": 10.0,
         "regime": "washout_zone",
         "g_final": 0.0003,
-        "p_end_M": 3.360931762510787e-08,
-        "c2_end_M": 3.356754044590593e-08,
+        "p_end_M": 3.360931762510789e-08,
+        "c2_end_M": 3.356754044590595e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4423,8 +4437,8 @@
         "residence_time_s": 3.162277660168379,
         "regime": "washout_zone",
         "g_final": 0.0001,
-        "p_end_M": 3.355602718680914e-08,
-        "c2_end_M": 3.35312586930122e-08,
+        "p_end_M": 3.355602718680913e-08,
+        "c2_end_M": 3.3531258693012196e-08,
         "doublings_c2": 0.0
       },
       {
@@ -4432,8 +4446,8 @@
         "residence_time_s": 1.0,
         "regime": "washout_zone",
         "g_final": 0.0,
-        "p_end_M": 4.5402320124225405e-09,
-        "c2_end_M": 4.538613283942255e-09,
+        "p_end_M": 4.5402320124225355e-09,
+        "c2_end_M": 4.53861328394225e-09,
         "doublings_c2": 0.0
       },
       {
@@ -4441,8 +4455,8 @@
         "residence_time_s": 0.31622776601683794,
         "regime": "washout_zone",
         "g_final": 0.0,
-        "p_end_M": 5.389621502270841e-18,
-        "c2_end_M": 5.387993427199454e-18,
+        "p_end_M": 5.389621548317983e-18,
+        "c2_end_M": 5.387993473232075e-18,
         "doublings_c2": 0.0
       },
       {
@@ -4450,8 +4464,8 @@
         "residence_time_s": 0.1,
         "regime": "washout_zone",
         "g_final": 0.0,
-        "p_end_M": 5.553494105362299e-20,
-        "c2_end_M": 5.552166321386584e-20,
+        "p_end_M": 5.5534945405968e-20,
+        "c2_end_M": 5.552166756533163e-20,
         "doublings_c2": 0.0
       }
     ]
@@ -4667,24 +4681,24 @@
       "free_ch2o_eq_fraction": 0.00092935226862871,
       "max_atom_drift": 8.526512829121202e-14,
       "max_detailed_balance_rel_err": 1.1776720137251619e-16,
-      "g_peak": 58156.304425126946,
-      "g_integrated": 47.74797612642469,
+      "g_peak": 58156.304425126924,
+      "g_integrated": 47.74797612642178,
       "g_final": 0.0,
       "doublings_c2": 8.868609935877075,
-      "doublings_p_pool": 8.944422812898997,
-      "c2_max_M": 0.04674311067080879,
-      "c2_end_M": 0.04160239302781903,
-      "p_end_M": 0.04668877463387103,
+      "doublings_p_pool": 8.944422812898999,
+      "c2_max_M": 0.046743110670808816,
+      "c2_end_M": 0.041602393027819054,
+      "p_end_M": 0.04668877463387106,
       "t_double_s": 21544.346900318866,
-      "food_consumed_frac": 0.9987086808887359,
-      "food_selectivity_aldol_over_drain": 1418.6723074931306,
+      "food_consumed_frac": 0.9987086808887358,
+      "food_selectivity_aldol_over_drain": 1418.672307493133,
       "final_carbon_fractions": {
-        "CH2O_free_and_hyd": 0.0012274896494906618,
-        "replicator_sugars_C2_to_C4": 0.9218522919472749,
+        "CH2O_free_and_hyd": 0.0012274896494906633,
+        "replicator_sugars_C2_to_C4": 0.9218522919472756,
         "cannizzaro_HCOOH_CH3OH": 1.2724266765813937e-08,
-        "mgx_tar": 0.029041782445551695,
+        "mgx_tar": 0.029041782445551736,
         "c5_tar": 3.7091061210076645e-08,
-        "hcn_hydrolysis_and_strecker": 0.04787838614235445
+        "hcn_hydrolysis_and_strecker": 0.04787838614235429
       },
       "trajectory": {
         "t_s": [
@@ -7971,25 +7985,25 @@
       "dilution_s_inv": 0.0,
       "mask_enabled": true,
       "free_ch2o_eq_fraction": 0.00092935226862871,
-      "max_atom_drift": 7.105427357601002e-14,
+      "max_atom_drift": 8.526512829121202e-14,
       "max_detailed_balance_rel_err": 0.0,
-      "g_peak": 0.06660238363226587,
-      "g_integrated": 0.04642401380577445,
-      "g_final": 0.04668266328009999,
+      "g_peak": 0.06660238363228804,
+      "g_integrated": 0.04642401380577475,
+      "g_final": 0.04668266328010035,
       "doublings_c2": 0.0,
       "doublings_p_pool": 3.203426503814917e-16,
       "c2_max_M": 0.0001,
-      "c2_end_M": 9.769157048694815e-05,
-      "p_end_M": 9.77053709987923e-05,
+      "c2_end_M": 9.769157048694811e-05,
+      "p_end_M": 9.770537099879226e-05,
       "t_double_s": null,
-      "food_consumed_frac": 0.40891098712203133,
-      "food_selectivity_aldol_over_drain": 5.8853735092045665e-05,
+      "food_consumed_frac": 0.40891098712203167,
+      "food_selectivity_aldol_over_drain": 5.885373509204553e-05,
       "final_carbon_fractions": {
-        "CH2O_free_and_hyd": 0.3935346290798726,
-        "replicator_sugars_C2_to_C4": 0.0013010377822575104,
-        "cannizzaro_HCOOH_CH3OH": 1.8842445875850442e-05,
+        "CH2O_free_and_hyd": 0.39353462907987236,
+        "replicator_sugars_C2_to_C4": 0.0013010377822575097,
+        "cannizzaro_HCOOH_CH3OH": 1.8842445875850435e-05,
         "mgx_tar": 4.808046461300632e-05,
-        "c5_tar": 3.764479310165774e-09,
+        "c5_tar": 3.764479310165773e-09,
         "hcn_hydrolysis_and_strecker": 0.6050974064629017
       },
       "trajectory": {
@@ -11281,25 +11295,25 @@
       "dilution_s_inv": 0.0,
       "mask_enabled": true,
       "free_ch2o_eq_fraction": 0.00092935226862871,
-      "max_atom_drift": 8.526512829121202e-14,
+      "max_atom_drift": 5.684341886080802e-14,
       "max_detailed_balance_rel_err": 1.410275511110634e-16,
-      "g_peak": 1.0044601068657883,
-      "g_integrated": 0.7668449541456179,
-      "g_final": 1.0044378107565053,
+      "g_peak": 1.0044601068657841,
+      "g_integrated": 0.766844954145618,
+      "g_final": 1.0044378107565157,
       "doublings_c2": 0.0,
       "doublings_p_pool": 0.0,
       "c2_max_M": 0.0001,
-      "c2_end_M": 1.9187941804753733e-06,
-      "p_end_M": 1.919979546124474e-06,
+      "c2_end_M": 1.918794180475375e-06,
+      "p_end_M": 1.9199795461244757e-06,
       "t_double_s": null,
       "food_consumed_frac": 0.67247738066738,
-      "food_selectivity_aldol_over_drain": 0.011260868213432952,
+      "food_selectivity_aldol_over_drain": 0.011260868213432954,
       "final_carbon_fractions": {
         "CH2O_free_and_hyd": 0.326868881569481,
-        "replicator_sugars_C2_to_C4": 3.833415943165911e-05,
-        "cannizzaro_HCOOH_CH3OH": 0.6604522109415019,
-        "mgx_tar": 0.01264034968546932,
-        "c5_tar": 2.2364411568244307e-07,
+        "replicator_sugars_C2_to_C4": 3.833415943165914e-05,
+        "cannizzaro_HCOOH_CH3OH": 0.6604522109415021,
+        "mgx_tar": 0.012640349685469328,
+        "c5_tar": 2.236441156824431e-07,
         "hcn_hydrolysis_and_strecker": 0.0
       },
       "trajectory": {
@@ -14587,25 +14601,25 @@
       "dilution_s_inv": 0.0,
       "mask_enabled": false,
       "free_ch2o_eq_fraction": 1.0,
-      "max_atom_drift": 7.105427357601002e-14,
+      "max_atom_drift": 9.947598300641403e-14,
       "max_detailed_balance_rel_err": 1.410275511110634e-16,
-      "g_peak": 10.33956540026427,
+      "g_peak": 10.339565400264268,
       "g_integrated": 1.0157029072957957,
       "g_final": 0.0,
-      "doublings_c2": 1.9091741861525244,
-      "doublings_p_pool": 1.912204016803202,
-      "c2_max_M": 0.00037559404415179895,
-      "c2_end_M": 8.220785815936122e-05,
-      "p_end_M": 8.221478552605684e-05,
+      "doublings_c2": 1.9091741861525229,
+      "doublings_p_pool": 1.9122040168032004,
+      "c2_max_M": 0.0003755940441517986,
+      "c2_end_M": 8.220785815936115e-05,
+      "p_end_M": 8.221478552605677e-05,
       "t_double_s": 2.6320240607048775,
       "food_consumed_frac": 0.999999815287599,
-      "food_selectivity_aldol_over_drain": 0.0086383943779631,
+      "food_selectivity_aldol_over_drain": 0.008638394377963095,
       "final_carbon_fractions": {
-        "CH2O_free_and_hyd": 1.8434371364479662e-07,
-        "replicator_sugars_C2_to_C4": 0.0016410249733888518,
-        "cannizzaro_HCOOH_CH3OH": 0.9853171680780441,
-        "mgx_tar": 0.01302653365131256,
-        "c5_tar": 1.5088953540339936e-05,
+        "CH2O_free_and_hyd": 1.8434371364479646e-07,
+        "replicator_sugars_C2_to_C4": 0.0016410249733888505,
+        "cannizzaro_HCOOH_CH3OH": 0.985317168078045,
+        "mgx_tar": 0.013026533651312533,
+        "c5_tar": 1.5088953540339915e-05,
         "hcn_hydrolysis_and_strecker": 0.0
       },
       "trajectory": {

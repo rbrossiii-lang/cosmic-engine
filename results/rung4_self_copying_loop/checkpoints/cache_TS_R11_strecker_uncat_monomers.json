@@ -1,0 +1,369 @@
+{
+  "CH2O": {
+    "name": "CH2O",
+    "rot_sym": 2,
+    "stationary": {
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -0.0,
+          0.0,
+          -0.522484
+        ],
+        [
+          -0.0,
+          0.0,
+          0.683361
+        ],
+        [
+          0.0,
+          0.944357,
+          -1.120438
+        ],
+        [
+          -0.0,
+          -0.944357,
+          -1.120438
+        ]
+      ],
+      "energy_ha": -114.42093208198536,
+      "xc": "B3LYP",
+      "basis": "def2-SVP",
+      "df_auxbasis": "def2-universal-jkfit",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "grid_level": 2,
+      "lebedev_order": 17,
+      "n_steps": 4,
+      "max_force_eV_A": 0.005858,
+      "max_force_comp_eV_A": 0.005858,
+      "rms_force_eV_A": 0.002686,
+      "converged": true,
+      "dipole_debye": 2.6726,
+      "dipole_com_vec_debye": [
+        0.0,
+        -0.0,
+        -2.6726
+      ],
+      "dipole_origin": "center_of_mass",
+      "n_imag": 0,
+      "imag_freq_cm1": 1203.61,
+      "min_real_freq_cm1": 1203.61,
+      "freqs_cm1": [
+        1203.61,
+        1261.3,
+        1520.1,
+        1829.6,
+        2899.63,
+        2970.59
+      ],
+      "is_linear": false,
+      "wall_s": 26.5
+    },
+    "sp_eps78p4": {
+      "energy_ha": -114.56060006104866,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "dipole_com_debye": 2.9998,
+      "dipole_com_vec_debye": [
+        0.0,
+        0.0,
+        -2.9998
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+      "wall_s": 5.21
+    },
+    "sp_eps60p9": {
+      "energy_ha": -114.56056009139323,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 60.9,
+      "dipole_com_debye": 2.9958,
+      "dipole_com_vec_debye": [
+        0.0,
+        0.0,
+        -2.9958
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=60.9, leb=17, grid=3)",
+      "wall_s": 5.1
+    },
+    "native_thermo_crosscheck_298K": {
+      "T_K": 298.15,
+      "rot_sym_physical": 2,
+      "native_sym_number_reported": 2,
+      "n_modes_real_pos": 6,
+      "n_imag_filtered": 0,
+      "G_native_pyscf_1atm_ha": -114.41533008,
+      "G_custom_rrho_1atm_ha": -114.41533008,
+      "diff_custom_minus_native_kcal_mol": -0.0,
+      "diff_sym_aligned_kcal_mol": -0.0,
+      "within_0p05_kcal_mol": true
+    },
+    "xyz": "4\nCH2O DF-B3LYP/def2-SVP E=-114.42093208\nC      -0.000000      0.000000     -0.522484\nO      -0.000000      0.000000      0.683361\nH       0.000000      0.944357     -1.120438\nH      -0.000000     -0.944357     -1.120438"
+  },
+  "HCN": {
+    "name": "HCN",
+    "rot_sym": 1,
+    "stationary": {
+      "symbols": [
+        "H",
+        "C",
+        "N"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.639845,
+          0.046382,
+          0.0812
+        ],
+        [
+          -0.557603,
+          0.015849,
+          0.027748
+        ],
+        [
+          0.595863,
+          -0.01692,
+          -0.029623
+        ]
+      ],
+      "energy_ha": -93.36035830154297,
+      "xc": "B3LYP",
+      "basis": "def2-SVP",
+      "df_auxbasis": "def2-universal-jkfit",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "grid_level": 2,
+      "lebedev_order": 17,
+      "n_steps": 0,
+      "max_force_eV_A": 0.000633,
+      "max_force_comp_eV_A": 0.000584,
+      "rms_force_eV_A": 0.000277,
+      "converged": true,
+      "dipole_debye": 3.5511,
+      "dipole_com_vec_debye": [
+        -3.5453,
+        0.1005,
+        0.1759
+      ],
+      "dipole_origin": "center_of_mass",
+      "n_imag": 0,
+      "imag_freq_cm1": 794.06,
+      "min_real_freq_cm1": 794.06,
+      "freqs_cm1": [
+        794.06,
+        795.49,
+        2215.01,
+        3409.92
+      ],
+      "is_linear": true,
+      "wall_s": 23.45
+    },
+    "sp_eps78p4": {
+      "energy_ha": -93.47327316599363,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "dipole_com_debye": 3.8734,
+      "dipole_com_vec_debye": [
+        -3.8671,
+        0.1096,
+        0.1919
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+      "wall_s": 4.2
+    },
+    "sp_eps60p9": {
+      "energy_ha": -93.4732144717813,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 60.9,
+      "dipole_com_debye": 3.8683,
+      "dipole_com_vec_debye": [
+        -3.862,
+        0.1095,
+        0.1917
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=60.9, leb=17, grid=3)",
+      "wall_s": 3.3
+    },
+    "native_thermo_crosscheck_298K": {
+      "T_K": 298.15,
+      "rot_sym_physical": 1,
+      "native_sym_number_reported": 1,
+      "n_modes_real_pos": 4,
+      "n_imag_filtered": 0,
+      "G_native_pyscf_1atm_ha": -93.36329292,
+      "G_custom_rrho_1atm_ha": -93.36329292,
+      "diff_custom_minus_native_kcal_mol": -0.0,
+      "diff_sym_aligned_kcal_mol": -0.0,
+      "within_0p05_kcal_mol": true
+    },
+    "xyz": "3\nHCN DF-B3LYP/def2-SVP E=-93.36035830\nH      -1.639845      0.046382      0.081200\nC      -0.557603      0.015849      0.027748\nN       0.595863     -0.016920     -0.029623"
+  },
+  "HOCH2CN": {
+    "name": "HOCH2CN",
+    "rot_sym": 1,
+    "stationary": {
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "C",
+        "N",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -0.549654,
+          0.492798,
+          0.0
+        ],
+        [
+          -1.308753,
+          -0.691535,
+          -0.0
+        ],
+        [
+          -0.732104,
+          1.125452,
+          0.89034
+        ],
+        [
+          -0.732104,
+          1.125452,
+          -0.89034
+        ],
+        [
+          0.880193,
+          0.14326,
+          -0.0
+        ],
+        [
+          2.005955,
+          -0.128789,
+          0.0
+        ],
+        [
+          -2.243533,
+          -0.436637,
+          -0.0
+        ]
+      ],
+      "energy_ha": -207.81087662263883,
+      "xc": "B3LYP",
+      "basis": "def2-SVP",
+      "df_auxbasis": "def2-universal-jkfit",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "grid_level": 2,
+      "lebedev_order": 17,
+      "n_steps": 14,
+      "max_force_eV_A": 0.005643,
+      "max_force_comp_eV_A": 0.004428,
+      "rms_force_eV_A": 0.002393,
+      "converged": true,
+      "dipole_debye": 5.8976,
+      "dipole_com_vec_debye": [
+        -5.2099,
+        2.7639,
+        0.0
+      ],
+      "dipole_origin": "center_of_mass",
+      "n_imag": 0,
+      "imag_freq_cm1": 152.69,
+      "min_real_freq_cm1": 152.69,
+      "freqs_cm1": [
+        152.69,
+        233.25,
+        374.44,
+        595.07,
+        891.54,
+        1017.33,
+        1101.74,
+        1237.12,
+        1247.65,
+        1447.22,
+        1464.36,
+        2382.11,
+        3001.24,
+        3041.74,
+        3792.14
+      ],
+      "is_linear": false,
+      "wall_s": 397.24
+    },
+    "sp_eps78p4": {
+      "energy_ha": -208.06014825548144,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "dipole_com_debye": 6.3365,
+      "dipole_com_vec_debye": [
+        -5.5928,
+        2.9784,
+        -0.0
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+      "wall_s": 30.88
+    },
+    "sp_eps60p9": {
+      "energy_ha": -208.0600455122486,
+      "basis": "def2-TZVP",
+      "grid_level": 3,
+      "lebedev_order": 17,
+      "solvent_model": "IEF-PCM",
+      "eps": 60.9,
+      "dipole_com_debye": 6.3279,
+      "dipole_com_vec_debye": [
+        -5.5857,
+        2.9736,
+        0.0
+      ],
+      "dipole_origin": "center_of_mass",
+      "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=60.9, leb=17, grid=3)",
+      "wall_s": 30.17
+    },
+    "native_thermo_crosscheck_298K": {
+      "T_K": 298.15,
+      "rot_sym_physical": 1,
+      "native_sym_number_reported": 1,
+      "n_modes_real_pos": 15,
+      "n_imag_filtered": 0,
+      "G_native_pyscf_1atm_ha": -207.78754599,
+      "G_custom_rrho_1atm_ha": -207.78754603,
+      "diff_custom_minus_native_kcal_mol": -2e-05,
+      "diff_sym_aligned_kcal_mol": -2e-05,
+      "within_0p05_kcal_mol": true
+    },
+    "xyz": "7\nHOCH2CN DF-B3LYP/def2-SVP E=-207.81087662\nC      -0.549654      0.492798      0.000000\nO      -1.308753     -0.691535     -0.000000\nH      -0.732104      1.125452      0.890340\nH      -0.732104      1.125452     -0.890340\nC       0.880193      0.143260     -0.000000\nN       2.005955     -0.128789      0.000000\nH      -2.243533     -0.436637     -0.000000"
+  }
+}

@@ -1,0 +1,950 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "expert_id": "prebiotic_tar_chemist",
+  "purpose": "Pre-seeds for Sprint 2 DF-B3LYP/def2-SVP(D) + IEF-PCM saddle optimization & IRC (not final barriers).",
+  "pyscf_threads": 1,
+  "wall_s": 490.97,
+  "seeds": {
+    "TS_F1_enol_w1": {
+      "id": "TS_F1_enol_w1",
+      "source": "results/rung4_self_copying_loop/checkpoints/s3_prfo_TS_F1_enol_w1_steps.json (step 12)",
+      "level": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, grid=2, leb=17)",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.133281,
+          -0.313738,
+          -0.134494
+        ],
+        [
+          -1.151791,
+          0.949947,
+          -0.266738
+        ],
+        [
+          -2.05222,
+          -0.842275,
+          0.208654
+        ],
+        [
+          0.025139,
+          -1.099821,
+          -0.200258
+        ],
+        [
+          1.163482,
+          -0.638041,
+          -0.887421
+        ],
+        [
+          0.416683,
+          -0.227348,
+          1.03975
+        ],
+        [
+          -0.062565,
+          -2.189343,
+          -0.10077
+        ],
+        [
+          0.90528,
+          -0.399853,
+          -1.792589
+        ],
+        [
+          0.761448,
+          0.84453,
+          1.347318
+        ],
+        [
+          0.087486,
+          1.236377,
+          0.659747
+        ],
+        [
+          1.629523,
+          0.899964,
+          0.905471
+        ]
+      ],
+      "energy_ha": -305.192662779,
+      "n_neg_hess_bofill": 1,
+      "max_force_eV_A": 0.069843,
+      "rms_force_eV_A": 0.032854,
+      "key_distances_A_recomputed": {
+        "C0_O1": 1.2707,
+        "C0_C3": 1.4015,
+        "C3_O4": 1.4076,
+        "C3_H5_alpha_breaking": 1.5659,
+        "H5_O8_water_forming": 1.1672,
+        "O8_H9_water_breaking": 1.0395,
+        "H9_O1_carbonyl_forming": 1.5736
+      },
+      "key_distances_A_checkpoint": {
+        "C2-H2a": 1.5659,
+        "H2a-Ow": 1.1672,
+        "Ow-Hw1": 1.0395,
+        "Hw1-O1": 1.5736
+      },
+      "ts_seed_ready_for_s2_dft": true,
+      "note": "Step 12 chosen over latest step 15 because step 12 retains n_neg_hess=1 and lower max_force (0.0698 vs 0.3429 eV/A); Sprint 2 should refresh exact Hessian and finish P-RFO + IRC."
+    },
+    "TS_Cannizzaro_OH": {
+      "id": "TS_Cannizzaro_OH",
+      "level": "HF/3-21G (gas, 1 core)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "C",
+        "O",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.183602,
+          -0.071881,
+          0.001351
+        ],
+        [
+          -1.353028,
+          1.172711,
+          -0.106082
+        ],
+        [
+          -1.74947,
+          -0.642918,
+          0.74076
+        ],
+        [
+          -0.800806,
+          -0.659395,
+          -0.825499
+        ],
+        [
+          0.222441,
+          -0.388358,
+          0.649963
+        ],
+        [
+          1.395996,
+          -0.092009,
+          0.045594
+        ],
+        [
+          1.453366,
+          -0.67416,
+          -1.079746
+        ],
+        [
+          1.323637,
+          1.327734,
+          0.136905
+        ],
+        [
+          2.04666,
+          -0.405002,
+          0.868286
+        ],
+        [
+          0.421981,
+          1.606725,
+          -0.133451
+        ]
+      ],
+      "energy_ha": -301.4207392927525,
+      "converged": true,
+      "ts_seed_verified": true,
+      "n_imag": 1,
+      "imag_freq_cm1": -1248.53,
+      "freqs_cm1": [
+        -1248.53,
+        144.34,
+        249.74,
+        299.33,
+        456.6,
+        493.67,
+        616.83,
+        758.04,
+        922.81,
+        1099.87,
+        1286.37,
+        1374.64,
+        1399.58,
+        1452.86,
+        1511.25,
+        1532.22,
+        1567.73,
+        1636.39,
+        1725.84,
+        1796.33,
+        3033.4,
+        3063.6,
+        3199.72,
+        3599.46
+      ],
+      "imag_atom_participation": {
+        "0": 0.0127,
+        "1": 0.002,
+        "2": 0.0379,
+        "3": 0.0865,
+        "4": 0.6855,
+        "5": 0.015,
+        "6": 0.0017,
+        "7": 0.002,
+        "8": 0.1208,
+        "9": 0.0359
+      },
+      "max_force_eV_A": 0.003399,
+      "rms_force_eV_A": 0.001704,
+      "dipole_com_debye": 2.6725,
+      "n_steps": 2,
+      "n_exact_hess": 2,
+      "history_brief": [
+        {
+          "step": 0,
+          "E_ha": -301.420663,
+          "maxF_eV_A": 0.25618,
+          "rmsF_eV_A": 0.10801,
+          "exact_hess": true,
+          "n_imag": 1,
+          "nu0_cm1": -1223.22
+        },
+        {
+          "step": 1,
+          "E_ha": -301.420739,
+          "maxF_eV_A": 0.0034,
+          "rmsF_eV_A": 0.0017,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        }
+      ],
+      "wall_s": 35.51,
+      "source": "Verified/re-evaluated from checkpoints/hf321g_preopt_seeds.json[TS_Cannizzaro_OH]",
+      "hydride_atom_idx": 4,
+      "hydride_participation": 0.6855,
+      "key_distances_A": {
+        "C5_H4_donor_hydride": 1.3529,
+        "H4_C0_acceptor_hydride": 1.5804,
+        "C5_C0": 2.5801,
+        "C5_H4_C0_angle_deg": 122.99,
+        "C0_O1_acceptor_CO": 1.2607,
+        "C5_O6_donor_CO": 1.2683,
+        "C5_O7_donor_COH": 1.4245,
+        "O7_H9_to_O1_hbond": 1.8275
+      }
+    },
+    "TS_R08_taut_w1": {
+      "id": "TS_R08_taut_w1",
+      "level": "HF/3-21G (gas, 1 core)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "H",
+        "N",
+        "H",
+        "O",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": 0,
+      "spin": 0,
+      "coords_ang": [
+        [
+          0.05463,
+          0.082696,
+          -0.006502
+        ],
+        [
+          -0.580379,
+          -0.786298,
+          -0.026423
+        ],
+        [
+          1.340494,
+          -0.013296,
+          0.006883
+        ],
+        [
+          1.76965,
+          -0.916017,
+          -0.01768
+        ],
+        [
+          -0.541553,
+          1.230071,
+          0.005413
+        ],
+        [
+          0.323393,
+          2.058481,
+          -0.000885
+        ],
+        [
+          1.513591,
+          2.373806,
+          -0.002771
+        ],
+        [
+          1.859538,
+          2.947196,
+          0.688856
+        ],
+        [
+          1.796516,
+          1.230423,
+          0.005746
+        ]
+      ],
+      "energy_ha": -243.56048111996176,
+      "converged": true,
+      "ts_seed_verified": true,
+      "n_imag": 1,
+      "imag_freq_cm1": -1709.02,
+      "freqs_cm1": [
+        -1709.02,
+        322.18,
+        444.95,
+        604.94,
+        624.08,
+        757.25,
+        820.68,
+        896.77,
+        1183.77,
+        1212.34,
+        1354.43,
+        1444.08,
+        1472.6,
+        1570.23,
+        1624.59,
+        1779.09,
+        1946.46,
+        2239.57,
+        3302.51,
+        3778.89,
+        3942.69
+      ],
+      "imag_atom_participation": {
+        "0": 0.0021,
+        "1": 0.0041,
+        "2": 0.001,
+        "3": 0.009,
+        "4": 0.0009,
+        "5": 0.4493,
+        "6": 0.0004,
+        "7": 0.0093,
+        "8": 0.5238
+      },
+      "max_force_eV_A": 0.01153,
+      "rms_force_eV_A": 0.003893,
+      "dipole_com_debye": 2.9883,
+      "n_steps": 0,
+      "n_exact_hess": 1,
+      "wall_s": 0.0,
+      "source": "Verified/re-evaluated from checkpoints/hf321g_preopt_seeds.json[TS_R08_taut]",
+      "relay_h_participation": {
+        "H5_O4_to_O6": 0.4493,
+        "H8_O6_to_N2": 0.5238
+      },
+      "key_distances_A": {
+        "C0_N2": 1.2895,
+        "C0_O4": 1.2931,
+        "O4_H5_relay": 1.1977,
+        "H5_O6_relay": 1.2313,
+        "O6_H8_relay": 1.1779,
+        "H8_N2_relay": 1.3247
+      }
+    },
+    "TS_F5_retro_aldol_C4_to_2C2": {
+      "id": "TS_F5_retro_aldol_C4_to_2C2",
+      "level": "HF/3-21G (gas, 1 core)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "C",
+        "O",
+        "H",
+        "C",
+        "H",
+        "H",
+        "O",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -0.013039,
+          -0.022591,
+          -0.142436
+        ],
+        [
+          -1.167792,
+          0.459467,
+          -0.12043
+        ],
+        [
+          0.137206,
+          -1.10635,
+          -0.10604
+        ],
+        [
+          1.167107,
+          0.70313,
+          -0.08382
+        ],
+        [
+          1.041636,
+          2.128773,
+          -0.303493
+        ],
+        [
+          0.080991,
+          2.27694,
+          -0.31571
+        ],
+        [
+          2.102167,
+          0.302813,
+          -0.422428
+        ],
+        [
+          1.153301,
+          0.788223,
+          2.152097
+        ],
+        [
+          0.083707,
+          0.504912,
+          2.728909
+        ],
+        [
+          1.398941,
+          1.795593,
+          1.860481
+        ],
+        [
+          2.314183,
+          -0.183372,
+          2.388794
+        ],
+        [
+          2.173164,
+          -1.077386,
+          1.795979
+        ],
+        [
+          3.265166,
+          0.26516,
+          2.143726
+        ],
+        [
+          2.305247,
+          -0.525417,
+          3.799043
+        ],
+        [
+          1.362063,
+          -0.492833,
+          4.040899
+        ]
+      ],
+      "energy_ha": -452.35617246488556,
+      "converged": false,
+      "ts_seed_verified": false,
+      "n_imag": 1,
+      "imag_freq_cm1": -317.9,
+      "freqs_cm1": [
+        -317.9,
+        21.87,
+        90.08,
+        115.62,
+        169.97,
+        226.43,
+        267.13,
+        324.71,
+        421.22,
+        477.32,
+        523.15,
+        633.68,
+        699.82,
+        729.37,
+        860.32,
+        931.36,
+        1001.78,
+        1060.87,
+        1100.89,
+        1136.73,
+        1176.45,
+        1238.05,
+        1335.5,
+        1405.91,
+        1442.48,
+        1488.21,
+        1511.83,
+        1560.41,
+        1569.28,
+        1665.5,
+        1686.28,
+        1767.95,
+        3057.4,
+        3218.99,
+        3259.24,
+        3285.24,
+        3361.43,
+        3768.69,
+        3805.37
+      ],
+      "imag_atom_participation": {
+        "0": 0.0233,
+        "1": 0.0072,
+        "2": 0.0552,
+        "3": 0.2633,
+        "4": 0.0008,
+        "5": 0.0201,
+        "6": 0.0806,
+        "7": 0.0789,
+        "8": 0.0263,
+        "9": 0.2762,
+        "10": 0.0096,
+        "11": 0.0215,
+        "12": 0.0215,
+        "13": 0.0072,
+        "14": 0.1081
+      },
+      "max_force_eV_A": 0.199487,
+      "rms_force_eV_A": 0.064196,
+      "dipole_com_debye": 3.2506,
+      "n_steps": 6,
+      "n_exact_hess": 3,
+      "history_brief": [
+        {
+          "step": 0,
+          "E_ha": -452.336122,
+          "maxF_eV_A": 2.89936,
+          "rmsF_eV_A": 0.77202,
+          "exact_hess": true,
+          "n_imag": 2,
+          "nu0_cm1": -487.83
+        },
+        {
+          "step": 1,
+          "E_ha": -452.342588,
+          "maxF_eV_A": 2.06236,
+          "rmsF_eV_A": 0.53557,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 2,
+          "E_ha": -452.346863,
+          "maxF_eV_A": 1.35897,
+          "rmsF_eV_A": 0.35859,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 3,
+          "E_ha": -452.34994,
+          "maxF_eV_A": 0.74812,
+          "rmsF_eV_A": 0.22767,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 4,
+          "E_ha": -452.352502,
+          "maxF_eV_A": 0.49927,
+          "rmsF_eV_A": 0.14377,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 5,
+          "E_ha": -452.354901,
+          "maxF_eV_A": 0.26497,
+          "rmsF_eV_A": 0.09914,
+          "exact_hess": true,
+          "n_imag": 1,
+          "nu0_cm1": -212.59
+        }
+      ],
+      "wall_s": 324.12,
+      "source": "Fresh HF/3-21G (gas) Bofill P-RFO saddle search (this script)",
+      "isomer_note": "Uses erythrose C3-alkoxide [O=CH-CH(OH)-CH(O-)-CH2OH] (C4H7O4-) rather than erythrulose C3-alkoxide [HOCH2-C(=O)-CH(O-)-CH2OH], because C2-C3 cleavage of erythrose C3-alkoxide yields glycolaldehyde + stabilized glycolaldehyde enolate ([O=CH-CH(OH)]-), whereas erythrulose C3-alkoxide yields glycolaldehyde + an unstabilized acyl anion (HOCH2-C(=O)-) prior to proton transfer.",
+      "c2_c3_stretch_projection": 0.778,
+      "key_distances_A": {
+        "C1_O1_enolate": 1.2515,
+        "C1_C2_enolate": 1.3867,
+        "C2_O2": 1.4479,
+        "C2_C3_breaking": 2.2376,
+        "C3_O3_forming_carbonyl": 1.2478,
+        "C3_C4": 1.5322,
+        "C4_O4": 1.4512,
+        "O2_H2o": 0.9721,
+        "O4_H4o": 0.9742
+      }
+    },
+    "TS_F2_aldol_enolate_CH2O": {
+      "id": "TS_F2_aldol_enolate_CH2O",
+      "level": "HF/3-21G (gas, 1 core)",
+      "solvent_model": "gas",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "coords_ang": [
+        [
+          -1.123696,
+          0.252373,
+          -0.708244
+        ],
+        [
+          -1.338746,
+          1.431008,
+          -1.045179
+        ],
+        [
+          -1.9496,
+          -0.412894,
+          -0.45772
+        ],
+        [
+          0.163944,
+          -0.302019,
+          -0.507519
+        ],
+        [
+          1.211617,
+          0.544195,
+          -1.032939
+        ],
+        [
+          0.306602,
+          -1.342193,
+          -0.72913
+        ],
+        [
+          0.763074,
+          1.363991,
+          -1.297191
+        ],
+        [
+          0.451016,
+          -0.425955,
+          1.434319
+        ],
+        [
+          0.501254,
+          -1.620194,
+          1.878989
+        ],
+        [
+          -0.360995,
+          0.247231,
+          1.764253
+        ],
+        [
+          1.35843,
+          0.172342,
+          1.277366
+        ]
+      ],
+      "energy_ha": -339.0933251167066,
+      "converged": false,
+      "ts_seed_verified": false,
+      "n_imag": 1,
+      "imag_freq_cm1": -298.67,
+      "freqs_cm1": [
+        -298.67,
+        85.3,
+        155.45,
+        244.45,
+        297.0,
+        411.06,
+        424.61,
+        494.53,
+        852.92,
+        893.59,
+        1001.85,
+        1079.74,
+        1143.76,
+        1222.19,
+        1350.29,
+        1371.02,
+        1401.14,
+        1450.79,
+        1512.78,
+        1559.21,
+        1762.05,
+        1765.17,
+        2909.19,
+        3015.43,
+        3125.94,
+        3358.24,
+        3804.45
+      ],
+      "imag_atom_participation": {
+        "0": 0.0406,
+        "1": 0.0223,
+        "2": 0.1047,
+        "3": 0.325,
+        "4": 0.0035,
+        "5": 0.0103,
+        "6": 0.026,
+        "7": 0.2404,
+        "8": 0.0452,
+        "9": 0.0713,
+        "10": 0.1108
+      },
+      "max_force_eV_A": 0.227681,
+      "rms_force_eV_A": 0.065305,
+      "dipole_com_debye": 3.2543,
+      "n_steps": 7,
+      "n_exact_hess": 3,
+      "history_brief": [
+        {
+          "step": 0,
+          "E_ha": -339.090026,
+          "maxF_eV_A": 0.11848,
+          "rmsF_eV_A": 0.03606,
+          "exact_hess": true,
+          "n_imag": 2,
+          "nu0_cm1": -334.74
+        },
+        {
+          "step": 1,
+          "E_ha": -339.090402,
+          "maxF_eV_A": 0.139,
+          "rmsF_eV_A": 0.04439,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 2,
+          "E_ha": -339.09078,
+          "maxF_eV_A": 0.18846,
+          "rmsF_eV_A": 0.06821,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 3,
+          "E_ha": -339.091201,
+          "maxF_eV_A": 0.24949,
+          "rmsF_eV_A": 0.08075,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 4,
+          "E_ha": -339.091654,
+          "maxF_eV_A": 0.27979,
+          "rmsF_eV_A": 0.08515,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 5,
+          "E_ha": -339.092182,
+          "maxF_eV_A": 0.30807,
+          "rmsF_eV_A": 0.0891,
+          "exact_hess": false,
+          "n_imag": null,
+          "nu0_cm1": null
+        },
+        {
+          "step": 6,
+          "E_ha": -339.092726,
+          "maxF_eV_A": 0.33242,
+          "rmsF_eV_A": 0.09212,
+          "exact_hess": true,
+          "n_imag": 1,
+          "nu0_cm1": -299.46
+        }
+      ],
+      "wall_s": 105.01,
+      "s2_original_audit": {
+        "id": "TS_F2_aldol_enolate_CH2O",
+        "source": "results/rung4_self_copying_loop/checkpoints/s2_formose_hf321g_TS_F2_aldol_enolate_CH2O_gas.json",
+        "level": "HF/3-21G (gas)",
+        "symbols": [
+          "C",
+          "O",
+          "H",
+          "C",
+          "O",
+          "H",
+          "H",
+          "C",
+          "O",
+          "H",
+          "H"
+        ],
+        "charge": -1,
+        "spin": 0,
+        "coords_ang": [
+          [
+            -1.153629,
+            0.29652,
+            -0.765059
+          ],
+          [
+            -1.28045,
+            1.50317,
+            -1.038302
+          ],
+          [
+            -2.032925,
+            -0.327898,
+            -0.602597
+          ],
+          [
+            0.08357,
+            -0.343932,
+            -0.510952
+          ],
+          [
+            1.21051,
+            0.438847,
+            -0.971158
+          ],
+          [
+            0.172002,
+            -1.385546,
+            -0.754367
+          ],
+          [
+            0.835497,
+            1.303783,
+            -1.203856
+          ],
+          [
+            0.260612,
+            -0.452454,
+            1.439261
+          ],
+          [
+            0.735055,
+            -1.559009,
+            1.851991
+          ],
+          [
+            -0.768565,
+            -0.170323,
+            1.722145
+          ],
+          [
+            0.876091,
+            0.453192,
+            1.394045
+          ]
+        ],
+        "energy_ha": -339.09002635994045,
+        "converged": false,
+        "ts_seed_verified": false,
+        "n_imag": 2,
+        "imag_freq_cm1": -334.88,
+        "freqs_cm1": [
+          -334.88,
+          -28.01,
+          124.26,
+          275.31,
+          287.75,
+          373.96,
+          405.31,
+          490.19,
+          861.39,
+          917.06,
+          1002.25,
+          1054.21,
+          1133.66,
+          1219.13,
+          1350.17,
+          1386.2,
+          1408.88,
+          1461.34,
+          1515.95,
+          1559.91,
+          1754.83,
+          1770.01,
+          2910.44,
+          3029.84,
+          3112.8,
+          3355.76,
+          3806.74
+        ],
+        "max_force_eV_A": 0.1272,
+        "rms_force_eV_A": 0.06246,
+        "key_distances_A": {
+          "C2_C3_forming_C3_C7": 1.9612,
+          "C3_O3_C7_O8": 1.2728,
+          "C1_C2_C0_C3": 1.4161,
+          "C1_O1_C0_O1": 1.2437
+        },
+        "note": "Original s2 seed had n_imag=2 (-334.88, -28.01 cm^-1) and maxF=0.1272 eV/A."
+      },
+      "source": "Polished at HF/3-21G from s2_formose_hf321g_TS_F2_aldol_enolate_CH2O_gas.json",
+      "c2_c3_stretch_projection": 1.0479,
+      "key_distances_A": {
+        "C2_C3_forming": 1.9669,
+        "C3_O3": 1.2753,
+        "C1_C2": 1.4162,
+        "C1_O1": 1.2446
+      }
+    }
+  }
+}

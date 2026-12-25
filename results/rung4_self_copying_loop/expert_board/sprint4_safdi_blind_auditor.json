@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "mission": "Mission Spine II — The Quantum Protocell Ladder",
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "expert_id": "safdi_blind_auditor",
+  "independence_confirmed": true,
+  "verdict": "PASS_WITH_WARNINGS",
+  "summary": "Both prior Sprint 3 bugs (BUG-S3-01 and BUG-S3-02) are cleanly closed with zero raw energy edits. All 13 unique canonical aqueous valleys, both IRC-verified saddles (TS_R11_strecker_uncat and TS_R08_w1, 2/8 Rung 4 target), all 18 stoichiometry/charge/electron/spin checks, code hygiene scans, locked_rubric.json integrity, and spine_guard checks pass. Verdict is PASS_WITH_WARNINGS due to one diagnostic sign error in bare_continuum_pKa_est_298K (6.13 vs 9.62, core dG_1M/dG_box unaffected), an ODE auto-ingestion glob mismatch for exp22_*.json, an HN=CHOH conformer mismatch in TS_R08_w1 PC binding, and minor rounding/prose drift.",
+  "bugs_and_undeclared_assumptions": [
+    {
+      "id": "BUG-S4-01",
+      "severity": "MEDIUM_DIAGNOSTIC_SIGN_ERROR",
+      "status": "OPEN_FIX_IN_SPRINT2",
+      "file": "src/rung4_exp22_s1_valleys.py#L1133-L1136",
+      "artifact": "results/rung4_self_copying_loop/exp22_s1_formose_valleys.json",
+      "description": "bare_continuum_pKa_est_298K = 6.13 has a sign error on the bulk-water standard-state term: line 1135 subtracts math.log10(55.5) instead of adding it. For GA + OH- <-> enolate- + H2O, Ka = Keq(1M) * Kw / [H2O], so pKa = pKw + dG_1M/(RT ln 10) + log10(55.5) = 14.0 - 6.1257 + 1.7443 = 9.62 (not 6.13; 3.49 pKa-unit error). Proof: the same JSON gives dG_box(pH=7) = +3.5712 kcal/mol (uphill, so pKa > 7) and dG_box(pH=10) = -0.5216 kcal/mol (downhill, crossing zero at pH = 9.62). Core dG_1M and dG_box values are exact."
+    },
+    {
+      "id": "WARN-S4-01",
+      "severity": "MEDIUM_PIPELINE_BLIND_SPOT",
+      "status": "OPEN_FIX_IN_SPRINT2",
+      "file": "src/rung4_replication_kinetics.py#L325-L352,L451",
+      "artifact": "results/rung4_self_copying_loop/sprint3_replication_kinetics.json",
+      "description": "load_verified_inputs() only globs 'sprint*.json' and _extract_ts_records() only inspects keys 'transition_states', 'transition_states_verified', or 'reactions'. Consequently, exp22_s1_irc_r11_r08.json (stored under 'results') and exp22_s1_formose_valleys.json are NOT auto-ingested by --recompute (scanned_r4_files contains 0 exp22_*.json files)."
+    },
+    {
+      "id": "WARN-S4-02",
+      "severity": "LOW_CONFORMER_MISMATCH",
+      "status": "DISCLOSED_FOR_SPRINT2",
+      "file": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+      "description": "TS_R08_w1 IRC PC forms HN=CHOH in a different conformer (H8-N2-C0-O3 = 0.2 deg, H4-O3-C0-N2 = 179.9 deg) than the separated monomer reference (H3-N2-C0-O4 = 180.0 deg, H5-O4-C0-N2 = 0.0 deg), explaining the slightly positive pc_binding_dE_el_tzvp_eps78p4_kcal_mol = +0.5584 kcal/mol. Forward barriers and complex thermodynamics are unaffected."
+    },
+    {
+      "id": "WARN-S4-03",
+      "severity": "LOW_IRC_STOP_REASON",
+      "status": "BENIGN_VERIFIED_BASIN",
+      "file": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+      "description": "TS_R11_strecker_uncat irc_minus terminated at stop_reason='max_steps' (29 frames, s_mw=9.81781) 0.6862 kcal/mol above the post-IRC BFGS minimum. Benign because endpoint_minus_raw converged cleanly (maxF=0.008928 eV/A, N_imag=0, min_real=222.29 cm^-1) to gauche HOCH2CN matching connectivity."
+    },
+    {
+      "id": "WARN-S4-04",
+      "severity": "LOW_PROSE_AND_GRID_DRIFT",
+      "status": "OPEN_CLEANUP_IN_SPRINT2",
+      "file": "src/rung4_exp22_s1_irc_r11_r08.py#L1952,L2734",
+      "description": "Minor prose/metadata discrepancies: (a) IRC declared_assumptions cite 1 atm -> 1 M shifts as +1.8944 / +2.3629 kcal/mol whereas computed code values are exact RT ln(R*T) = +1.8943 / +2.3626 kcal/mol (0.0003 kcal/mol rounding drift); (b) exp22_s1_formose_valleys.json pending_or_unverified[0] cites pre-retry grid=2 enediol_E (maxF=0.01782, E_opt=-228.8624972, Z-E=-3.098) while isomer_screen holds post-retry grid=3 (maxF=0.007426, E_opt=-228.8625007, Z-E=-3.0954); (c) exp22_s1_formose_valleys reactions reuse Sprint 2 CH2O/H2O/HCN opt/Hess from grid=3/leb=11 (~0.05-0.1 kcal/mol vs grid=2/leb=17, already cross-checked for glycolaldehyde); (d) exp22_s1_stoich_and_seeds.json labels TS_F1_enol_w1 ts_seed_verified=true despite imag_freq_cm1=null, converged=null, maxF=0.069843 eV/A (pre-seed only, not a verified TS); (e) sprint3_replication_kinetics.json reuses Rung 3 TS8 298.15 K cluster barrier (16.9461 kcal/mol) at 353.15 K (disclosing 17.9469 kcal/mol); (f) git status shows deleted state/latest_briefing.md (confirm intentional before commit)."
+    }
+  ],
+  "closed_prior_bugs": {
+    "BUG-S3-01": {
+      "status": "CLOSED_VERIFIED",
+      "r3_ts8_dG_rxn_298K_kcal_mol": -4.1356,
+      "r3_ts8_dG_rxn_353K_kcal_mol": -3.5556,
+      "free_CH2O_298K_pct": 0.0929,
+      "free_CH2O_353K_recomputed_pct": 0.6265,
+      "free_CH2O_353K_frozen_298_pct": 0.2751,
+      "ratio_true_over_frozen": 2.2772,
+      "eps_353K_used_vs_physical_ref": "78.4 vs 60.9 (disclosed)",
+      "max_atom_drift_M": 2.984279490192421e-13,
+      "atom_drift_gate_1e_11_pass": true,
+      "detailed_balance_max_rel_err_298K": 1.1776720137251619e-16,
+      "detailed_balance_max_rel_err_353K": 1.3434516799159192e-16,
+      "detailed_balance_gate_1e_12_pass": true,
+      "pKw_298K_353K": [14.0, 12.6]
+    },
+    "BUG-S3-02": {
+      "status": "CLOSED_VERIFIED",
+      "git_diff_raw_energies_untouched": true,
+      "bsse_disclosure_present": true,
+      "dE_el_sep_svp_kcal_mol": 17.2358,
+      "dE_el_sep_tzvp_kcal_mol": 31.7716,
+      "delta_tzvp_minus_svp_kcal_mol": 14.5358
+    }
+  },
+  "quantitative_receipts": {
+    "valleys_audit": {
+      "sprint2_verified_n_imag_0": 9,
+      "exp22_s1_new_verified_n_imag_0": 4,
+      "combined_unique_verified_canonical": 13,
+      "locked_rubric_min_valleys": 10,
+      "max_force_across_new_valleys_eV_A": 0.016177,
+      "anion_diffuse_basis_enforced": true,
+      "enolate_svpd_minus_svp_kcal_mol": -30.398,
+      "enolate_tzvpd_minus_tzvp_kcal_mol": -5.659,
+      "enediol_E_excluded": true,
+      "enediol_E_n_imag": 1,
+      "enediol_E_imag_freq_cm1": -64.496,
+      "symmetry_false_all": true,
+      "com_dipoles_all": true,
+      "balanced_reactions_recomputed": 4,
+      "max_dG_rxn_recompute_diff_kcal_mol": 0.0001,
+      "dG_rxn_1M_qrrho_sigma_ideal_298K_kcal_mol": {
+        "2_CH2O_to_glycolaldehyde": -8.9971,
+        "glycolaldehyde_to_enediol_Z": 7.8855,
+        "glycolaldehyde_plus_OH_to_enolate_plus_H2O": -8.3582,
+        "CH2O_plus_HCN_to_HOCH2CN_gauche": -5.9838
+      },
+      "bare_continuum_pKa_json_vs_true_298K": {
+        "json_reported_bug": 6.13,
+        "true_from_dG_1M_plus_log55p5": 9.62,
+        "nist_reference_range": "13-16 (diagnostic only)"
+      }
+    },
+    "irc_saddles_audit": {
+      "strict_irc_verified_count": 2,
+      "locked_rubric_min_irc_ts": 8,
+      "TS_R11_strecker_uncat": {
+        "n_imag": 1,
+        "imag_freq_cm1": -454.55,
+        "max_force_eV_A": 0.011341,
+        "irc_closure_err_kcal_mol": 0.0,
+        "rc_n_imag": 0,
+        "rc_max_force_eV_A": 0.017725,
+        "rc_fragments": "CH2O + HCN",
+        "pc_n_imag": 0,
+        "pc_max_force_eV_A": 0.008928,
+        "pc_fragments": "HOCH2CN (gauche, H-O-C-C=-75.2 deg)",
+        "hoch2cn_gauche_minus_anti_tzvp_kcal_mol": -1.0529,
+        "complex_dG_dag_fwd_298K_78p4_kcal_mol": 43.9181,
+        "sep_dG_dag_1M_298K_78p4_kcal_mol": 48.0651,
+        "sep_dG_rxn_1M_298K_78p4_kcal_mol": -5.4158,
+        "eps60p9_minus_eps78p4_complex_353K_kcal_mol": 0.122,
+        "eps60p9_minus_eps78p4_sep_353K_kcal_mol": 0.1068,
+        "kappa_wigner_298_353": [1.2005, 1.1429],
+        "kappa_eckart_298_353_recomputed_exact": [1.2345, 1.1603],
+        "eyring_tau_c_298_353_353eps60": ["6.43e+11 yr", "6.81e+06 yr", "8.10e+06 yr"],
+        "eyring_tau_0p1M_298_353_353eps60": ["7.05e+15 yr", "7.95e+10 yr", "9.26e+10 yr"],
+        "symmetry_numbers_enforced": {"CH2O": 2, "HCN": 1, "HOCH2CN": 1}
+      },
+      "TS_R08_w1": {
+        "n_imag": 1,
+        "imag_freq_cm1": -1274.45,
+        "max_force_eV_A": 0.017932,
+        "irc_closure_err_kcal_mol": 0.0,
+        "rc_n_imag": 0,
+        "rc_max_force_eV_A": 0.013976,
+        "rc_fragments": "HCN + H2O + H2O",
+        "pc_n_imag": 0,
+        "pc_max_force_eV_A": 0.016437,
+        "pc_fragments": "HN=CHOH + H2O",
+        "complex_dG_dag_fwd_298K_78p4_kcal_mol": 37.2544,
+        "sep_dG_dag_1M_298K_78p4_kcal_mol": 47.7502,
+        "sep_dG_dag_55p5M_298K_78p4_kcal_mol": 42.9909,
+        "sep_dG_rxn_1M_298K_78p4_kcal_mol": 1.9856,
+        "eps60p9_minus_eps78p4_complex_353K_kcal_mol": 0.0053,
+        "eps60p9_minus_eps78p4_sep_353K_kcal_mol": -0.0418,
+        "kappa_wigner_298_353": [2.576, 2.1233],
+        "kappa_eckart_298_353_recomputed_exact": [11.0773, 4.2972],
+        "eckart_breakdown_triggered": false,
+        "eyring_tau_c_298_353_353eps60": ["9.35e+05 yr", "542.86 yr", "546.99 yr"],
+        "eyring_t_half_55p5M_298_353_353eps60": ["1.04e+10 yr", "4.76e+06 yr", "4.48e+06 yr"],
+        "symmetry_numbers_enforced": {"H2O": 2, "HCN": 1, "HN=CHOH": 1}
+      }
+    },
+    "stoich_and_seeds_audit": {
+      "reactions_checked": 18,
+      "atom_charge_electron_spin_errors": 0,
+      "ts_f5_formula_charge": "C4H7O4- (verified erythrose C3-alkoxide: C0-O1=1.252, C0-C3=1.387, C3-O4=1.448, C3-C7=2.238, C7-O8=1.248, C7-C10=1.532, C10-O13=1.451 A)",
+      "ts_f5_hf321g_seed": {"n_imag": 1, "nu_cm1": -317.9, "maxF_eV_A": 0.199487, "converged": false},
+      "ts_cannizzaro_oh_hf321g_seed": {"n_imag": 1, "nu_cm1": -1248.53, "maxF_eV_A": 0.003399, "H4_hydride_participation": 0.6855, "converged": true},
+      "ts_r08_taut_w1_hf321g_seed": {"n_imag": 1, "nu_cm1": -1709.02, "maxF_eV_A": 0.01153, "relay_H_participation": {"H5": 0.4493, "H8": 0.5238}, "converged": true}
+    },
+    "code_hygiene_and_gates": {
+      "hardcoded_home_paths_in_code": 0,
+      "symmetry_true_in_code": 0,
+      "fix_atoms_in_code": 0,
+      "biology_lookup_or_mm_in_code": 0,
+      "quantum_core_symmetry_false_verified": true,
+      "locked_rubric_git_diff_empty": true,
+      "spine_guard_check_drift": "PASSED",
+      "spine_guard_self_test": "PASSED (7/7 planted bugs caught, 0 false alarms)"
+    }
+  },
+  "exit_gate_recommendation": {
+    "exit_gate_passed": false,
+    "active_rung": 4,
+    "rationale": "Only 2/8 required Rung 4 IRC-verified transition states (TS_R11_strecker_uncat, TS_R08_w1) are complete (plus Rung 3 TS8 hydration anchor). Keep active_rung=4 and status='IN_PROGRESS' until all >=8 IRC-verified saddles, >=2 valley + >=2 TS CCSD(T) cross-checks, and the fully PySCF-verified ODE gain > 1.0 gate pass."
+  },
+  "next_sprint_handoff": "1) Fix bare_continuum_pKa_est_298K sign (+log10(55.5) -> 9.62) in src/rung4_exp22_s1_valleys.py. 2) Extend src/rung4_replication_kinetics.py load_verified_inputs()/_extract_ts_records() to ingest exp22_*.json and 'results' dicts. 3) Re-optimize/verify the remaining 6/8 Rung 4 saddles (TS_F1_enol_w1, TS_F2_aldol_enolate_CH2O [SVPD/TZVPD], TS_F5_retro_aldol_C4_to_2C2 [SVPD/TZVPD], TS_Cannizzaro_OH [SVPD/TZVPD], TS_R08_taut_w1, plus remaining tar/C3-C4 TS) with full IRC + CCSD(T) cross-checks. 4) Disclose/align HN=CHOH PC vs monomer conformer for TS_R08_w1 and refresh minor prose roundings (1.8943/2.3626, post-retry enediol_E)."
+}

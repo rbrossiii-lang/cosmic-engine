@@ -31,6 +31,7 @@ import glob
 import json
 import math
 import os
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,8 +43,20 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 
+_SRC_DIR = str(Path(__file__).resolve().parent)
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
+
 import numpy as np
 from scipy.integrate import solve_ivp
+
+from quantum_core import (
+    EPS_WATER_298K,
+    oh_molarity_from_ph,
+    water_dielectric_ref,
+    water_diffusion_k_bimol,
+    water_pkw,
+)
 
 # ---------------------------------------------------------------------------
 # CODATA 2018 Physical Constants (exact SI -> kcal/mol conversions)
@@ -236,28 +249,18 @@ DELTA_N = PROD_SUM - REACT_SUM
 # Aqueous Physical Chemistry Helpers (pKw, Smoluchowski k_diff, Eyring, Wigner)
 # ---------------------------------------------------------------------------
 def pkw_water(temp_k: float) -> float:
-    """
-    Water autoionization pKw(T) anchored strictly to Rung 4 Sprint 2 rubric values:
-    pKw(298.15 K) = 14.00, pKw(353.15 K) = 12.60 via van't Hoff 1/T interpolation.
-    """
-    inv_t0 = 1.0 / 298.15
-    inv_t1 = 1.0 / 353.15
-    slope = (12.60 - 14.00) / (inv_t1 - inv_t0)
-    return 14.00 + slope * ((1.0 / temp_k) - inv_t0)
+    """Delegate liquid-water pKw(T) to shared quantum_core.water_pkw (14.00 at 298.15 K, 12.60 at 353.15 K)."""
+    return water_pkw(temp_k)
 
 
 def oh_molarity(ph: float, temp_k: float) -> float:
-    return 10.0 ** (ph - pkw_water(temp_k))
+    """Delegate equilibrium [OH-] (mol/L) to shared quantum_core.oh_molarity_from_ph."""
+    return oh_molarity_from_ph(ph, temp_k)
 
 
 def k_diff_smoluchowski(temp_k: float) -> float:
-    """
-    Conservative liquid-water Smoluchowski diffusion limit matching
-    sprint2_formose_barriers.json (7.0e9 M^-1 s^-1 at 298.15 K,
-    8.2913e9 M^-1 s^-1 at 353.15 K via T/T0 scaling; ignores viscosity drop,
-    making it conservative at elevated T).
-    """
-    return 7.0e9 * (temp_k / 298.15)
+    """Delegate conservative liquid-water Smoluchowski diffusion limit to quantum_core.water_diffusion_k_bimol."""
+    return water_diffusion_k_bimol(temp_k)
 
 
 def kappa_wigner(temp_k: float, imag_freq_cm1: float) -> float:
@@ -357,10 +360,20 @@ def load_verified_inputs(repo_root: Path) -> dict[str, Any]:
     """
     rubric_path = repo_root / "state" / "locked_rubric.json"
     r3_path = repo_root / "results" / "rung3_quantum_hill_referee" / "scorecard.json"
+    r3_s2_path = repo_root / "results" / "rung3_quantum_hill_referee" / "sprint2_water_bridges_and_ccsdt.json"
     r4_dir = repo_root / "results" / "rung4_self_copying_loop"
 
     rubric = json.loads(rubric_path.read_text(encoding="utf-8"))
     r3 = json.loads(r3_path.read_text(encoding="utf-8"))
+    r3_s2 = json.loads(r3_s2_path.read_text(encoding="utf-8"))
+    ts8_by_temp = (
+        r3_s2["transition_states"]["TS8_CH2O_3H2O_w2"]["iefpcm_water"][
+            "tzvp_single_point"
+        ]["kinetics"]["by_temperature"]
+    )
+    ts8_dg_rxn_298_s2 = float(ts8_by_temp["298.15K"]["dG_rxn_rrho_kcal_mol"])
+    ts8_dg_rxn_353_s2 = float(ts8_by_temp["353.15K"]["dG_rxn_rrho_kcal_mol"])
+    ts8_dg_dag_353_s2 = float(ts8_by_temp["353.15K"]["dG_dag_fwd_rrho_kcal_mol"])
 
     verified_ts: dict[str, dict[str, Any]] = {}
     verified_valleys_dg_1m: dict[str, dict[str, Any]] = {}
@@ -377,19 +390,26 @@ def load_verified_inputs(repo_root: Path) -> dict[str, Any]:
             and rec.get("irc_verified") is True
             and rec.get("n_imag") == 1
         ):
+            dg_rxn_298_sc = float(rec["dG_rxn_rrho_kcal_mol"])
+            assert abs(ts8_dg_rxn_298_s2 - dg_rxn_298_sc) < 1.0e-4, (
+                f"TS8 298.15 K dG_rxn mismatch: {ts8_dg_rxn_298_s2} vs {dg_rxn_298_sc}"
+            )
             verified_ts["R1_hyd"] = {
                 "rxn_id": "R1_hyd",
                 "source_ts_id": rec["name"],
                 "source_file": "results/rung3_quantum_hill_referee/scorecard.json",
+                "source_file_353K": "results/rung3_quantum_hill_referee/sprint2_water_bridges_and_ccsdt.json",
                 "status": "VERIFIED_PYSCF_IRC",
                 "level": rec.get("level"),
                 "dG_dag_cluster_298K_kcal_mol": float(rec["barrier_kcal_mol"]),
-                "dG_rxn_cluster_298K_kcal_mol": float(rec["dG_rxn_rrho_kcal_mol"]),
+                "dG_dag_cluster_353K_disclosure_kcal_mol": ts8_dg_dag_353_s2,
+                "dG_rxn_cluster_298K_kcal_mol": dg_rxn_298_sc,
+                "dG_rxn_cluster_353K_kcal_mol": ts8_dg_rxn_353_s2,
                 "kappa_eckart_298K": float(rec["kappa_eckart_298K"]),
                 "kappa_wigner_298K": float(rec["kappa_wigner_298K"]),
                 "imag_freq_cm1": float(rec["imag_freq_cm1"]),
                 "half_life_298K_s_scorecard": float(rec["half_life_298K_s"]),
-                "note": "Pseudo-first-order cluster reaction at bulk [H2O]=55.5 M; converted to 2nd-order explicit-H2O form without double-counting.",
+                "note": "Pseudo-first-order cluster reaction at bulk [H2O]=55.5 M; converted to 2nd-order explicit-H2O form without double-counting; dG_rxn interpolated across 298.15-353.15 K from Rung 3 sprint2_water_bridges_and_ccsdt.json.",
             }
             hydration_sensitivity.append(
                 {
@@ -591,11 +611,10 @@ def build_rate_constants(
     # 1. R1_hyd — Rung 3 VERIFIED TS8_CH2O_3H2O_w2 (cluster pseudo-1st -> 2nd order explicit H2O)
     ts8 = v_ts["R1_hyd"]
     dg_dag_r1_cl = ts8["dG_dag_cluster_298K_kcal_mol"] + b_delta.get("R1_hyd", 0.0)
-    # BUG-S3-01 fix: interpolate Rung 3 verified TS8 dG_rxn between 298.15 K (-4.1356) and 353.15 K (-3.5556 kcal/mol)
+    # BUG-S3-01 fix: interpolate loaded Rung 3 verified TS8 dG_rxn_rrho across 298.15 K -> 353.15 K
     dg_rxn_298 = float(ts8["dG_rxn_cluster_298K_kcal_mol"])
-    dg_rxn_353 = float(ts8.get("dG_rxn_cluster_353K_kcal_mol", -3.5556))
-    frac_t = (temp_k - 298.15) / (353.15 - 298.15)
-    dg_rxn_r1_interp = dg_rxn_298 + frac_t * (dg_rxn_353 - dg_rxn_298)
+    dg_rxn_353 = float(ts8["dG_rxn_cluster_353K_kcal_mol"])
+    dg_rxn_r1_interp = _interp_linear_T(dg_rxn_298, dg_rxn_353, temp_k)
     dg_rxn_r1_cl = (
         hydration_dg_box_override
         if hydration_dg_box_override is not None
@@ -724,9 +743,12 @@ def build_rate_constants(
         "temp_k": temp_k,
         "ph": ph,
         "pkw": pkw_water(temp_k),
+        "eps_water_used": float(EPS_WATER_298K),
+        "eps_water_physical_ref": water_dielectric_ref(temp_k),
         "oh_M": oh_m,
         "k_diff_M_inv_s_inv": k_diff,
         "kappa_r1_hyd": kappa_r1,
+        "dg_rxn_r1_cluster_kcal_mol": dg_rxn_r1_cl,
         "free_ch2o_eq_fraction": free_ch2o_frac,
         "keq_hyd_eff_55p5M": keq_hyd_eff,
         "max_detailed_balance_rel_err": max_db_rel_err,
@@ -1394,17 +1416,34 @@ def run_all(repo_root: Path, recompute: bool = False) -> dict[str, Any]:
     assert cstr_check["max_atom_drift"] < 1.0e-11, f"CSTR drift {cstr_check['max_atom_drift']}"
 
     # 1. Hydration equilibrium audit across Rung 3 models
+    ts8_rec = inputs["verified_ts"]["R1_hyd"]
+    dg_rxn_298_val = float(ts8_rec["dG_rxn_cluster_298K_kcal_mol"])
+    dg_rxn_353_val = float(ts8_rec["dG_rxn_cluster_353K_kcal_mol"])
+    frozen_353_free_frac = 1.0 / (1.0 + math.exp(-dg_rxn_298_val / (R_KCAL * 353.15)))
     hydration_audit = {
         "ts8_t_half_298K_s_recomputed": round(t_half_ts8_check, 8),
         "ts8_t_half_298K_s_rung3_scorecard": t_half_scorecard,
         "ts8_t_half_rel_err": rel_t_half_err,
+        "dG_rxn_TS8_298K_kcal_mol": dg_rxn_298_val,
+        "dG_rxn_TS8_353K_kcal_mol": dg_rxn_353_val,
+        "source_353K": ts8_rec["source_file_353K"],
+        "dG_dag_TS8_298K_used_kcal_mol": float(ts8_rec["dG_dag_cluster_298K_kcal_mol"]),
+        "dG_dag_TS8_353K_disclosure_kcal_mol": float(ts8_rec["dG_dag_cluster_353K_disclosure_kcal_mol"]),
         "free_CH2O_fraction_TS8_298K": meta_298["free_ch2o_eq_fraction"],
         "free_CH2O_fraction_TS8_353K": meta_353["free_ch2o_eq_fraction"],
+        "frozen_298K_dG_rxn_at_353K_free_CH2O_fraction": frozen_353_free_frac,
+        "ratio_353K_true_over_frozen_298K": meta_353["free_ch2o_eq_fraction"] / frozen_353_free_frac,
+        "eps_water_used_353K": float(EPS_WATER_298K),
+        "eps_water_physical_ref_353K": water_dielectric_ref(353.15),
         "models_298K": inputs["hydration_sensitivity"],
         "sensitivity_note": (
-            "TS8 cluster dG_rxn=-4.1356 kcal/mol leaves 0.0929% free CH2O (99.91% masked); "
-            "R10 separated-monomer CCSD(T)/CBS IEF-PCM (-0.207 kcal/mol) leaves ~41.4% free CH2O. "
-            "This ~445x free-monomer swing shifts effective bimolecular aldol/Cannizzaro/Strecker rates dramatically."
+            f"TS8 cluster dG_rxn={dg_rxn_298_val:.4f} kcal/mol at 298.15 K leaves "
+            f"{meta_298['free_ch2o_eq_fraction']*100:.4f}% free CH2O (99.91% masked); "
+            f"loaded Rung 3 dG_rxn_rrho(353.15 K)={dg_rxn_353_val:.4f} kcal/mol leaves "
+            f"{meta_353['free_ch2o_eq_fraction']*100:.4f}% free CH2O "
+            f"({meta_353['free_ch2o_eq_fraction']/frozen_353_free_frac:.2f}x higher than freezing 298.15 K dG_rxn -> "
+            f"{frozen_353_free_frac*100:.4f}%). "
+            "R10 separated-monomer CCSD(T)/CBS IEF-PCM (-0.207 kcal/mol) leaves ~41.4% free CH2O."
         ),
     }
 
@@ -1683,7 +1722,7 @@ def run_all(repo_root: Path, recompute: bool = False) -> dict[str, Any]:
         "zero_fitted_biological_rate_constants": True,
         "zero_toy_A_plus_B_to_2A": True,
         "zero_pyscf_cpu_used": True,
-        "ode_method": "scipy.integrate.solve_ivp(method='Radau', rtol=1e-10, atol=1e-15)",
+        "ode_method": "scipy.integrate.solve_ivp(method='Radau'; batch rtol=1e-7, atol=1e-13; CSTR rtol=1e-10, atol=1e-14)",
         "species": [
             {"index": i, "name": sp, "atoms_CHON": [int(x) for x in ELEMENT_MATRIX[:, i]]}
             for i, sp in enumerate(SPECIES)
@@ -1699,16 +1738,21 @@ def run_all(repo_root: Path, recompute: bool = False) -> dict[str, Any]:
             "detailed_balance_max_rel_err_353K": meta_353["max_detailed_balance_rel_err"],
             "ts8_t_half_298K_rel_err": rel_t_half_err,
             "cstr_analytical_conservation_test_drift_M": cstr_check["max_atom_drift"],
+            "pKw_298K": meta_298["pkw"],
+            "pKw_353K": meta_353["pkw"],
+            "eps_water_used_353K": meta_353["eps_water_used"],
+            "eps_water_physical_ref_353K": meta_353["eps_water_physical_ref"],
         },
         "declared_assumptions": [
             "All 10 non-TS8 reactions lack IRC-verified Rung 4 DFT TS barriers; they are swept parametrically and strictly labeled EXPLORATORY_PARAMETRIC_SWEEP.",
             "C3 (glyceraldehyde/DHA) and C4 (erythrose/erythrulose) are lumped sugar pools; C3->C4 aldol lumps C3 enolization into one effective step.",
             "Formose & tar valley dG_1M values lacking Sprint 2 PySCF valleys use explicitly disclosed exploratory estimates yielding net 2 CH2O -> C2 dG_1M = -18.0 kcal/mol.",
-            "BUG-S3-01 fix: R1_hyd TS8 cluster dG_rxn is linearly interpolated between Rung 3 verified 298.15 K (-4.1356 kcal/mol, 0.0929% free CH2O) and 353.15 K (-3.5556 kcal/mol, 0.6265% free CH2O).",
-            "Continuum dielectric eps=78.4 (298.15 K water) is reused from Rung 3/4 PCM inputs at 353.15 K (actual liquid water eps(353 K) ~ 60.9).",
+            "BUG-S3-01 fix: R1_hyd TS8 cluster dG_rxn_rrho is loaded directly from Rung 3 scorecard.json (298.15 K: -4.1356 kcal/mol, 0.0929% free CH2O) and sprint2_water_bridges_and_ccsdt.json (353.15 K: -3.5556 kcal/mol, 0.6265% free CH2O, 2.28x higher than freezing 298.15 K -> 0.2751%) and linearly interpolated across T.",
+            "Continuum dielectric eps=78.4 (298.15 K water) is reused from Rung 3/4 IEF-PCM inputs at 353.15 K vs physical liquid-water reference quantum_core.water_dielectric_ref(353.15)=60.9 (disclosure only; PCM calculations not re-run at eps=60.9).",
+            "R1_hyd reuses TS8 298.15 K cluster barrier dG_dag=16.9461 kcal/mol at 353.15 K (Rung 3 353.15 K dG_dag_fwd_rrho=17.9469 kcal/mol disclosed; hydration stays rapidly pre-equilibrated at both T).",
             "R9_cannizzaro uses Sprint 2 def2-TZVP dG_1M = -16.8669 kcal/mol (298.15 K) and -15.4815 kcal/mol (353.15 K); NOTE-R4-01 all-TZVPD offset (+0.8142 kcal/mol) disclosed.",
-            "R1_hyd converts Rung 3 TS8 cluster pseudo-1st-order rate & dG_rxn (-4.1356 kcal/mol) to explicit [H2O]=55.5 M 2nd-order mass action with zero double-counting.",
-            "pKw(298.15 K)=14.00 and pKw(353.15 K)=12.60; Smoluchowski k_diff uses conservative T/T0 scaling (7.0e9 -> 8.2913e9 M^-1 s^-1, ignoring viscosity drop).",
+            "R1_hyd converts Rung 3 TS8 cluster pseudo-1st-order rate & T-interpolated dG_rxn (-4.1356 kcal/mol at 298.15 K, -3.5556 kcal/mol at 353.15 K) to explicit [H2O]=55.5 M 2nd-order mass action with zero double-counting.",
+            "pKw(T) delegated to quantum_core.water_pkw (298.15 K=14.00, 353.15 K=12.60); Smoluchowski k_diff delegated to quantum_core.water_diffusion_k_bimol (7.0e9 -> 8.2913e9 M^-1 s^-1, ignoring viscosity drop).",
             "pH x T scan uses exploratory OH- general-base barriers (formose=14, aldol=12, Cannizzaro=16, C5=14 kcal/mol) with diffusion cap; NOT yet PySCF-verified.",
             "Batch replicator gain G_inst = r_net(C4 -> 2 C2) / (r_net(MGX) + 2*r_net(C5) + D*P_backbone); food drains (Cannizzaro, Strecker) enter via CH2O depletion & doublings_C2 >= 1.0.",
         ],
@@ -1776,8 +1820,9 @@ def main() -> None:
     ha = result["hydration_mask_audit"]
     print(f"Wrote {out_path.relative_to(repo_root)} in {result['runtime_seconds']:.2f}s")
     print(f"Mode: {result['overall_run_mode']} | Verified barriers: {sum(1 for r in result['reactions_provenance'] if r['barrier_status']=='VERIFIED_PYSCF_IRC')}/{len(REACTIONS)}")
-    print(f"Max [C,H,O,N] drift (batch+CSTR): {chk['global_max_atom_drift_batch_and_cstr_M']:.3e} M | DB err: {chk['detailed_balance_max_rel_err_298K']:.3e}")
-    print(f"TS8 t1/2(298K): {ha['ts8_t_half_298K_s_recomputed']*1000:.2f} ms (rel err={ha['ts8_t_half_rel_err']:.2e}) | free CH2O: 298K={ha['free_CH2O_fraction_TS8_298K']*100:.4f}%, 353K={ha['free_CH2O_fraction_TS8_353K']*100:.4f}%")
+    print(f"Max [C,H,O,N] drift (batch+CSTR): {chk['global_max_atom_drift_batch_and_cstr_M']:.3e} M | DB err(298/353): {chk['detailed_balance_max_rel_err_298K']:.3e} / {chk['detailed_balance_max_rel_err_353K']:.3e}")
+    print(f"pKw(298.15/353.15): {chk['pKw_298K']:.2f} / {chk['pKw_353K']:.2f} | eps_used(353K)={chk['eps_water_used_353K']:.1f} vs eps_ref={chk['eps_water_physical_ref_353K']:.1f}")
+    print(f"TS8 t1/2(298K): {ha['ts8_t_half_298K_s_recomputed']*1000:.2f} ms (rel err={ha['ts8_t_half_rel_err']:.2e}) | free CH2O: 298K={ha['free_CH2O_fraction_TS8_298K']*100:.4f}%, 353K={ha['free_CH2O_fraction_TS8_353K']*100:.4f}% ({ha['ratio_353K_true_over_frozen_298K']:.2f}x vs frozen 298K)")
     print("Zone counts 298K pure:", result["phase_diagrams"]["298K_pH7_pure_formose"]["zone_counts"])
     print("Zone counts 353K pure:", result["phase_diagrams"]["353K_pH7_pure_formose"]["zone_counts"])
     print("Zone counts 298K 50mM HCN:", result["phase_diagrams"]["298K_pH7_with_50mM_HCN"]["zone_counts"])

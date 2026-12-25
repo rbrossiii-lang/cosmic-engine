@@ -1,0 +1,1679 @@
+{
+  "schema_version": "1.0",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 4,
+  "exp22_sprint": 1,
+  "expert_id": "prebiotic_tar_chemist",
+  "all_stoichiometry_charge_spin_balanced": true,
+  "n_minimal_ts_reactions_audited": 5,
+  "n_ode_network_reactions_audited": 13,
+  "n_errors": 0,
+  "water_ref_checks": {
+    "pKw_298K": 14.0,
+    "pKw_353K": 12.6,
+    "eps_298K": 78.4,
+    "eps_353K": 60.9
+  },
+  "minimal_ts_suite_audit": [
+    {
+      "id": "TS_F1_enol_w1",
+      "equation": "glycolaldehyde + H2O -> glycolaldehyde_enediol + H2O",
+      "category": "formose_loop_F1_enolization",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 2,
+        "H": 6,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 42,
+        "products": 42,
+        "ts": 42
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "glycolaldehyde",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "glycolaldehyde_enediol",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "ts_formula_counts_CHON": {
+        "C": 2,
+        "H": 6,
+        "O": 3,
+        "N": 0
+      },
+      "notes": "Neutral 6-ring water-assisted keto-enol tautomerization; step 12 P-RFO seed audited."
+    },
+    {
+      "id": "TS_F2_aldol_enolate_CH2O",
+      "equation": "glycolaldehyde_enolate(-) + CH2O -> C3_alkoxide(-)",
+      "category": "formose_loop_F2_aldol_C2_plus_C1",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 3,
+        "H": 5,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": -1,
+      "electrons": {
+        "reactants": 48,
+        "products": 48,
+        "ts": 48
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVPD",
+        "def2-TZVPD"
+      ],
+      "reactants": [
+        {
+          "name": "glycolaldehyde_enolate(-)",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 3,
+            "O": 2
+          },
+          "charge": -1,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C3_alkoxide(-)",
+          "coeff": 1,
+          "formula": {
+            "C": 3,
+            "H": 5,
+            "O": 3
+          },
+          "charge": -1,
+          "spin_2S": 0
+        }
+      ],
+      "ts_formula_counts_CHON": {
+        "C": 3,
+        "H": 5,
+        "O": 3,
+        "N": 0
+      },
+      "notes": "Anionic C-C bond formation; def2-SVPD/def2-TZVPD mandatory for Sprint 2 DFT."
+    },
+    {
+      "id": "TS_F5_retro_aldol_C4_to_2C2",
+      "equation": "erythrose_C3_alkoxide(-) [C4H7O4-] -> glycolaldehyde + glycolaldehyde_enolate(-)",
+      "category": "formose_loop_F5_retro_aldol_1_to_2",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 4,
+        "H": 7,
+        "O": 4,
+        "N": 0
+      },
+      "net_charge": -1,
+      "electrons": {
+        "reactants": 64,
+        "products": 64,
+        "ts": 64
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVPD",
+        "def2-TZVPD"
+      ],
+      "reactants": [
+        {
+          "name": "erythrose_C3_alkoxide(-)",
+          "coeff": 1,
+          "formula": {
+            "C": 4,
+            "H": 7,
+            "O": 4
+          },
+          "charge": -1,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "glycolaldehyde",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "glycolaldehyde_enolate(-)",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 3,
+            "O": 2
+          },
+          "charge": -1,
+          "spin_2S": 0
+        }
+      ],
+      "ts_formula_counts_CHON": {
+        "C": 4,
+        "H": 7,
+        "O": 4,
+        "N": 0
+      },
+      "notes": "Uses erythrose C3-alkoxide [O=CH-CH(OH)-CH(O-)-CH2OH] (C4H7O4-) rather than erythrulose C3-alkoxide [HOCH2-C(=O)-CH(O-)-CH2OH], because C2-C3 cleavage of erythrose C3-alkoxide yields glycolaldehyde + stabilized glycolaldehyde enolate ([O=CH-CH(OH)]-), whereas erythrulose C3-alkoxide yields glycolaldehyde + an unstabilized acyl anion (HOCH2-C(=O)-) prior to proton transfer."
+    },
+    {
+      "id": "TS_Cannizzaro_OH",
+      "equation": "CH2(OH)O- + CH2O -> HCOOH + CH3O-",
+      "category": "tar_competitor_cannizzaro_hydride_transfer",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 2,
+        "H": 5,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": -1,
+      "electrons": {
+        "reactants": 42,
+        "products": 42,
+        "ts": 42
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVPD",
+        "def2-TZVPD"
+      ],
+      "reactants": [
+        {
+          "name": "CH2(OH)O-",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 2
+          },
+          "charge": -1,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HCOOH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH3O-",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1
+          },
+          "charge": -1,
+          "spin_2S": 0
+        }
+      ],
+      "ts_formula_counts_CHON": {
+        "C": 2,
+        "H": 5,
+        "O": 3,
+        "N": 0
+      },
+      "notes": "Alkaline Cannizzaro hydride-transfer tar competitor (note proton transfer to HCOO- + CH3OH follows downhill)."
+    },
+    {
+      "id": "TS_R08_taut_w1",
+      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+      "category": "hcn_hydrolysis_drain_tautomerization",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 1,
+        "H": 5,
+        "O": 2,
+        "N": 1
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 34,
+        "products": 34,
+        "ts": 34
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "HN=CHOH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HCONH2",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "ts_formula_counts_CHON": {
+        "C": 1,
+        "H": 5,
+        "O": 2,
+        "N": 1
+      },
+      "notes": "6-membered water-assisted iminol-to-amide proton relay."
+    }
+  ],
+  "ode_network_and_loop_audit": [
+    {
+      "id": "R1_hyd",
+      "equation": "CH2O + H2O <-> CH2(OH)2",
+      "category": "mask",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 1,
+        "H": 4,
+        "O": 2,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 26,
+        "products": 26,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "CH2(OH)2",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R2_enol",
+      "equation": "C2 <-> C2_enol",
+      "category": "loop",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 2,
+        "H": 4,
+        "O": 2,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 32,
+        "products": 32,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C2",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C2_enol",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R3_aldol1",
+      "equation": "C2_enol + CH2O <-> C3",
+      "category": "loop",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 3,
+        "H": 6,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 48,
+        "products": 48,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C2_enol",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C3",
+          "coeff": 1,
+          "formula": {
+            "C": 3,
+            "H": 6,
+            "O": 3
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R4_aldol2",
+      "equation": "C3 + CH2O <-> C4",
+      "category": "loop",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 4,
+        "H": 8,
+        "O": 4,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 64,
+        "products": 64,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C3",
+          "coeff": 1,
+          "formula": {
+            "C": 3,
+            "H": 6,
+            "O": 3
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C4",
+          "coeff": 1,
+          "formula": {
+            "C": 4,
+            "H": 8,
+            "O": 4
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R5_retro",
+      "equation": "C4 <-> 2 C2",
+      "category": "loop",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 4,
+        "H": 8,
+        "O": 4,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 64,
+        "products": 64,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C4",
+          "coeff": 1,
+          "formula": {
+            "C": 4,
+            "H": 8,
+            "O": 4
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C2",
+          "coeff": 2,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "NET_1_to_2_LOOP",
+      "equation": "C2 + 2 CH2O -> 2 C2 (net: 2 CH2O -> C2)",
+      "category": "loop_closure",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 4,
+        "H": 8,
+        "O": 4,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 64,
+        "products": 64,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C2",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 2,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C2",
+          "coeff": 2,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "NET_1_to_2_OH_CYCLE",
+      "equation": "C2 + 2 CH2O + OH- + H2O -> 2 C2 + OH- + H2O (catalytic OH-)",
+      "category": "loop_closure_anionic",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 4,
+        "H": 11,
+        "O": 6,
+        "N": 0
+      },
+      "net_charge": -1,
+      "electrons": {
+        "reactants": 84,
+        "products": 84,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVPD",
+        "def2-TZVPD"
+      ],
+      "reactants": [
+        {
+          "name": "C2",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 2,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "OH-",
+          "coeff": 1,
+          "formula": {
+            "H": 1,
+            "O": 1
+          },
+          "charge": -1,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C2",
+          "coeff": 2,
+          "formula": {
+            "C": 2,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "OH-",
+          "coeff": 1,
+          "formula": {
+            "H": 1,
+            "O": 1
+          },
+          "charge": -1,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R6_R08_w1",
+      "equation": "HCN + H2O <-> HN=CHOH",
+      "category": "hcn_drain",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 1,
+        "H": 3,
+        "O": 1,
+        "N": 1
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 24,
+        "products": 24,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "HCN",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HN=CHOH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R7_R08_taut",
+      "equation": "HN=CHOH <-> HCONH2",
+      "category": "hcn_drain",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 1,
+        "H": 3,
+        "O": 1,
+        "N": 1
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 24,
+        "products": 24,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "HN=CHOH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HCONH2",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R8_R11_strecker",
+      "equation": "CH2O + HCN <-> HOCH2CN",
+      "category": "hcn_drain",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 2,
+        "H": 3,
+        "O": 1,
+        "N": 1
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 30,
+        "products": 30,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "HCN",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HOCH2CN",
+          "coeff": 1,
+          "formula": {
+            "C": 2,
+            "H": 3,
+            "O": 1,
+            "N": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R9_cannizzaro",
+      "equation": "2 CH2O + H2O <-> HCOOH + CH3OH",
+      "category": "tar",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 2,
+        "H": 6,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 42,
+        "products": 42,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "CH2O",
+          "coeff": 2,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "HCOOH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH3OH",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 4,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R10_mgx_tar",
+      "equation": "C3 <-> MGX + H2O",
+      "category": "tar",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 3,
+        "H": 6,
+        "O": 3,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 48,
+        "products": 48,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0,
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C3",
+          "coeff": 1,
+          "formula": {
+            "C": 3,
+            "H": 6,
+            "O": 3
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "MGX",
+          "coeff": 1,
+          "formula": {
+            "C": 3,
+            "H": 4,
+            "O": 2
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "H2O",
+          "coeff": 1,
+          "formula": {
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    },
+    {
+      "id": "R11_c5_tar",
+      "equation": "C4 + CH2O <-> C5_tar",
+      "category": "tar",
+      "balanced": true,
+      "atoms_match": true,
+      "charge_match": true,
+      "electrons_match": true,
+      "ts_matches_formula_and_charge": true,
+      "formula_counts_CHON": {
+        "C": 5,
+        "H": 10,
+        "O": 5,
+        "N": 0
+      },
+      "net_charge": 0,
+      "electrons": {
+        "reactants": 80,
+        "products": 80,
+        "ts": null
+      },
+      "spin_balance": {
+        "spin_ok": true,
+        "all_closed_shell_singlets": true,
+        "reactant_spins_2S": [
+          0,
+          0
+        ],
+        "ts_spin_2S": 0,
+        "product_spins_2S": [
+          0
+        ],
+        "reactant_reachable_2S": [
+          0
+        ],
+        "product_reachable_2S": [
+          0
+        ]
+      },
+      "recommended_dft_basis_pair_s2": [
+        "def2-SVP",
+        "def2-TZVP"
+      ],
+      "reactants": [
+        {
+          "name": "C4",
+          "coeff": 1,
+          "formula": {
+            "C": 4,
+            "H": 8,
+            "O": 4
+          },
+          "charge": 0,
+          "spin_2S": 0
+        },
+        {
+          "name": "CH2O",
+          "coeff": 1,
+          "formula": {
+            "C": 1,
+            "H": 2,
+            "O": 1
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ],
+      "products": [
+        {
+          "name": "C5_tar",
+          "coeff": 1,
+          "formula": {
+            "C": 5,
+            "H": 10,
+            "O": 5
+          },
+          "charge": 0,
+          "spin_2S": 0
+        }
+      ]
+    }
+  ],
+  "seed_verification_summary": {
+    "TS_F1_enol_w1": {
+      "level": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, grid=2, leb=17)",
+      "charge": 0,
+      "n_atoms": 11,
+      "n_imag": 1,
+      "imag_freq_cm1": null,
+      "max_force_eV_A": 0.069843,
+      "converged": null,
+      "ts_seed_verified": true,
+      "key_distances_A": {
+        "C0_O1": 1.2707,
+        "C0_C3": 1.4015,
+        "C3_O4": 1.4076,
+        "C3_H5_alpha_breaking": 1.5659,
+        "H5_O8_water_forming": 1.1672,
+        "O8_H9_water_breaking": 1.0395,
+        "H9_O1_carbonyl_forming": 1.5736
+      }
+    },
+    "TS_Cannizzaro_OH": {
+      "level": "HF/3-21G (gas, 1 core)",
+      "charge": -1,
+      "n_atoms": 10,
+      "n_imag": 1,
+      "imag_freq_cm1": -1248.53,
+      "max_force_eV_A": 0.003399,
+      "converged": true,
+      "ts_seed_verified": true,
+      "key_distances_A": {
+        "C5_H4_donor_hydride": 1.3529,
+        "H4_C0_acceptor_hydride": 1.5804,
+        "C5_C0": 2.5801,
+        "C5_H4_C0_angle_deg": 122.99,
+        "C0_O1_acceptor_CO": 1.2607,
+        "C5_O6_donor_CO": 1.2683,
+        "C5_O7_donor_COH": 1.4245,
+        "O7_H9_to_O1_hbond": 1.8275
+      }
+    },
+    "TS_R08_taut_w1": {
+      "level": "HF/3-21G (gas, 1 core)",
+      "charge": 0,
+      "n_atoms": 9,
+      "n_imag": 1,
+      "imag_freq_cm1": -1709.02,
+      "max_force_eV_A": 0.01153,
+      "converged": true,
+      "ts_seed_verified": true,
+      "key_distances_A": {
+        "C0_N2": 1.2895,
+        "C0_O4": 1.2931,
+        "O4_H5_relay": 1.1977,
+        "H5_O6_relay": 1.2313,
+        "O6_H8_relay": 1.1779,
+        "H8_N2_relay": 1.3247
+      }
+    },
+    "TS_F5_retro_aldol_C4_to_2C2": {
+      "level": "HF/3-21G (gas, 1 core)",
+      "charge": -1,
+      "n_atoms": 15,
+      "n_imag": 1,
+      "imag_freq_cm1": -317.9,
+      "max_force_eV_A": 0.199487,
+      "converged": false,
+      "ts_seed_verified": false,
+      "key_distances_A": {
+        "C1_O1_enolate": 1.2515,
+        "C1_C2_enolate": 1.3867,
+        "C2_O2": 1.4479,
+        "C2_C3_breaking": 2.2376,
+        "C3_O3_forming_carbonyl": 1.2478,
+        "C3_C4": 1.5322,
+        "C4_O4": 1.4512,
+        "O2_H2o": 0.9721,
+        "O4_H4o": 0.9742
+      }
+    },
+    "TS_F2_aldol_enolate_CH2O": {
+      "level": "HF/3-21G (gas, 1 core)",
+      "charge": -1,
+      "n_atoms": 11,
+      "n_imag": 1,
+      "imag_freq_cm1": -298.67,
+      "max_force_eV_A": 0.227681,
+      "converged": false,
+      "ts_seed_verified": false,
+      "key_distances_A": {
+        "C2_C3_forming": 1.9669,
+        "C3_O3": 1.2753,
+        "C1_C2": 1.4162,
+        "C1_O1": 1.2446
+      }
+    }
+  },
+  "seeds_file": "results/rung4_self_copying_loop/checkpoints/exp22_s1_seeds.json",
+  "declared_assumptions": [
+    "All HF/3-21G gas geometries are pre-seeds strictly for Sprint 2 DF-B3LYP/def2-SVP(D) + IEF-PCM optimization and IRC.",
+    "Anions (q=-1: TS_F2_aldol_enolate_CH2O, TS_F5_retro_aldol_C4_to_2C2, TS_Cannizzaro_OH) require def2-SVPD / def2-TZVPD diffuse basis sets in Sprint 2.",
+    "TS_F5_retro_aldol_C4_to_2C2 models erythrose C3-alkoxide(-) rather than erythrulose C3-alkoxide(-) because C2-C3 cleavage of erythrose C3-alkoxide directly generates glycolaldehyde + stabilized glycolaldehyde enolate(-).",
+    "Top 2 competing tar/drain pathways explicitly tracked for every loop step: Cannizzaro disproportionation (TS_Cannizzaro_OH) + Strecker/HCN hydrolysis (TS_R08_w1, TS_R08_taut_w1, TS_R11_strecker_uncat) + C3 dehydration/C5 over-condensation (R10_mgx_tar, R11_c5_tar)."
+  ],
+  "wall_s": 490.97
+}
