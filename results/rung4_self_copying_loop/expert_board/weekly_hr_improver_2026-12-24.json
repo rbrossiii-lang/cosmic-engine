@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-24",
+  "rung": 4,
+  "expert_id": "lab_hr_improver",
+  "mode": "baseline_setup_tuneup",
+  "mission_goal_modified": false,
+  "bugs_compiled_into_rules": [
+    {
+      "source_bugs": ["OH- def2-SVP pKa=-7.05 trap"],
+      "bucket": "Basis/Solvation Trap",
+      "target_card": ".agents/experts/quantum_chemist.md",
+      "shared_helper": "src/quantum_core.py:choose_basis_for_charge"
+    },
+    {
+      "source_bugs": ["BUG-R4-04"],
+      "bucket": "Portability/Hygiene",
+      "target_card": ".agents/experts/quantum_chemist.md",
+      "shared_helper": "src/quantum_core.py:build_df_solvent_mf,com_dipole_debye"
+    },
+    {
+      "source_bugs": ["BUG-R4-03", "BUG-R4-07"],
+      "bucket": "Thermo/Sign/Hessian Bug",
+      "target_card": ".agents/experts/quantum_chemist.md",
+      "shared_helper": "src/quantum_core.py:hess_2d_to_4d,filter_positive_real_freqs_au,native_pyscf_thermo_summary"
+    },
+    {
+      "source_bugs": ["BUG-R4-05"],
+      "bucket": "Thermo/Sign/Hessian Bug",
+      "target_card": ".agents/experts/quantum_chemist.md",
+      "shared_helper": "src/quantum_core.py:verify_reaction_spin_balance"
+    },
+    {
+      "source_bugs": ["BUG-R4-01", "BUG-R4-06"],
+      "bucket": "Cross-SME Drift",
+      "target_card": ".agents/experts/water_kinetics_physicist.md",
+      "shared_helper": "src/quantum_core.py:water_pkw,water_dielectric_ref,choose_primary_tunneling,diffusion_capped_rate"
+    },
+    {
+      "source_bugs": ["BUG-R4-02", "BUG-R4-06"],
+      "bucket": "Cross-SME Drift",
+      "target_card": ".agents/experts/prebiotic_tar_chemist.md",
+      "shared_helper": "src/quantum_core.py"
+    }
+  ],
+  "rule_conflicts_cleaned": [
+    "Aligned AUTOMATION_PROMPT.md to AGENTS.md twice-daily research-visuals cadence and weekly Sunday 7 PM ET HR pass.",
+    "Aligned off-hour cron trigger (1 AM / 5 AM / 1 PM / 9 PM ET) to Silent Lab-Only Mode.",
+    "Flagged two provider-locked legacy Dec 14 cron triggers (9 AM / 5 PM ET) still safely overridden by AGENTS.md + cycle_graph.py."
+  ],
+  "shared_toolkit_updates": [
+    "Created src/quantum_core.py with 10 unit + live PySCF integration tests in tests/test_quantum_core.py."
+  ],
+  "top_bottleneck_scout": {
+    "active_rung": 4,
+    "bottleneck": "Converging DFT transition-state saddles + bidirectional IRC paths on 4 CPU cores for microsolvated formose/tar steps (2/8 DFT saddles converged, 0/8 IRC-verified).",
+    "recommendation": "Option A: keep Baker P-RFO + HF/3-21G pre-seeding; Option B: evaluate adding Sella internal-coordinate saddle optimizer in a future tune-up if Rung 4 Sprint 4+ TS convergence stays wall-time bound."
+  }
+}

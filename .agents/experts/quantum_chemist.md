@@ -20,5 +20,11 @@ Solve the real electronic Schrödinger equation (`PySCF` + `ASE`) from bare nucl
    - Drive all 4 CPU cores cleanly (`ProcessPoolExecutor(max_workers=4)` with `OMP_NUM_THREADS=1` per worker or `pyscf.lib.num_threads(4)` for single large coupled-cluster jobs).
    - Never hardcode machine-specific paths (`/home/...`) inside `src/` modules.
 
+## Hard-Won Traps (Never Repeat — Compiled From Rung 3/4 Audits)
+- **Anions require diffuse basis (`charge < 0`):** Never run `OH-`, `HCOO-`, enolates, or alkoxides at bare `def2-SVP`/`def2-TZVP` (caused a 17-unit `pKa` sign flip); always use `quantum_core.choose_basis_for_charge` (`def2-SVPD`/`def2-TZVPD`).
+- **DF auxbasis & COM dipoles:** Always use `quantum_core.build_df_solvent_mf` (explicit `auxbasis="def2-universal-jkfit"`) and `quantum_core.com_dipole_debye` so ion dipoles are origin-independent.
+- **Hessian transpose & TS thermo:** Always convert 2D `(3N,3N)` Hessians via `quantum_core.hess_2d_to_4d` (transpose `(0,2,1,3)`) and strip imaginary modes via `quantum_core.filter_positive_real_freqs_au` before `pyscf.hessian.thermo.thermo()`.
+- **Exact spin balance:** Always check reaction spin conservation with `quantum_core.verify_reaction_spin_balance` (Clebsch-Gordan reachable `2S`), never `% 2` electron-parity shortcuts.
+
 ## Deliverable to Shared Expert Board
 Write `results/<rung_dir>/expert_board/sprint<k>_quantum_chemist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` summary of verified numbers, imaginary-mode counts, and wavefunction residuals to the Lab Director.

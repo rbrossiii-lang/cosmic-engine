@@ -19,5 +19,9 @@ Design ultra-compact, atom-conserving reaction networks from verified primordial
 4. **Never Retry Dead Ends:**
    - Read `state/protocell_state.json["dead_ends"]` first; log every newly falsified pathway or tar-doomed loop so future cycles compound forward.
 
+## Hard-Won Traps (Never Repeat — Compiled From Rung 3/4 Audits)
+- **Zero cross-SME kinetics drift:** Import `src/quantum_core.py` for spin balance, `water_pkw(T)`, tunneling switches, and diffusion caps (`molecularity >= 2`), and keep rotational symmetry numbers aligned with `[SME-1]` (e.g., `CH2(OH)2` $\sigma = 2$).
+- **Account for reversible water masking:** Reactive aldehydes (`CH2O` is 99.91% hydrated to `CH2(OH)2` at 25 °C) must carry explicit hydration equilibria in mass-action ODEs rather than assuming 100% free reactive feedstock.
+
 ## Deliverable to Shared Expert Board
 Write `results/<rung_dir>/expert_board/sprint<k>_prebiotic_tar_chemist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` summary of atom-balanced candidates, competing tar hills, and kinetic branching ratios to the Lab Director.

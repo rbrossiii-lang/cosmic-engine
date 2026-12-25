@@ -18,5 +18,10 @@ Bridge raw electronic energy surfaces to **real liquid water** and **real labora
      $$k_{\text{TST}}(T) = \kappa(T)\,\frac{k_B T}{h (c^\circ)^{\Delta n^\ddagger}}\,\exp\!\left(-\frac{\Delta G^\ddagger}{k_B T}\right), \qquad \tau_{\text{clock}} = \frac{1}{k_{\text{eff}} \, c_{\text{feed}}^{\text{order}-1}}$$
    - Double-check units (`Hartree -> eV -> J`, sign of $\Delta G^\ddagger$) so an uphill barrier NEVER produces a sub-picosecond clock time.
 
+## Hard-Won Traps (Never Repeat — Compiled From Rung 3/4 Audits)
+- **Temperature-dependent $pK_w(T)$ & $\varepsilon(T)$ disclosure:** Always call `quantum_core.water_pkw(T_K)` (`14.00` at 298.15 K, `12.60` at 353.15 K — never freeze `pKw = 14.0` in hot water!) and disclose `quantum_core.water_dielectric_ref(T_K)` whenever fixed `eps = 78.4` is reused above 298 K.
+- **Microsolvate bare anions (`OH-`):** Bare continuum `OH-` severely overestimates basicity and causes barrierless proton collapse; include explicit `OH-(H2O)2..3` shells before feeding anion `pKa` or proton-transfer hills into network ODEs.
+- **Unified tunneling & diffusion caps:** Always call `quantum_core.choose_primary_tunneling` (`|nu*| > 1800 cm^-1` or `kappa_e > 1000` -> Wigner fallback) and `quantum_core.diffusion_capped_rate` for bimolecular/termolecular steps so all SMEs stay aligned.
+
 ## Deliverable to Shared Expert Board
 Write `results/<rung_dir>/expert_board/sprint<k>_water_kinetics_physicist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest translating every valley and hill into exact **warm-water clock times** for the Lab Director.

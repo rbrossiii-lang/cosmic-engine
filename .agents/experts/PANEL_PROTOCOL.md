@@ -29,6 +29,10 @@
 
 **Morning & Evening User Recaps ONLY (`9:00 AM` & `5:00 PM ET`):** After `safdi_blind_auditor` signs off, dispatch **`[SME-6] research_visuals_reporter`** (`.agents/experts/media_storyteller.md`) using `.agents/skills/research-visuals/SKILL.md` to generate **2–4 subtractive pure-`#FFFFFF` visuals** (2× HTML/SVG charts/timelines + restrained editorial Nano Banana illustrations on `#FFFFFF`) + a newcomer-first 4-part brief (Big Goal, What We Did & Why, Findings, Next Step). Off-hour runs (`1 AM`, `5 AM`, `1 PM`, `9 PM ET`) skip `[SME-6]` and log silently.
 
+**Weekly RSI-Light Maintenance (`Sunday 7:00 PM ET` or Post-Rung):** Dispatch **`[SME-7] lab_hr_improver`** (`.agents/experts/lab_hr_improver.md`) to turn the week's `safdi_blind_auditor` bugs into crisp 1-line SME card rules, prune stale/conflicting instructions, consolidate duplicated boilerplate into `src/quantum_core.py`, and flag the single biggest bottleneck on `active_rung`—never modifying the Mission Spine II scientific goal or rubric gates.
+
+**Shared Verified Primitives (`src/quantum_core.py`):** All builder SMEs (`[SME-1]`–`[SME-4]`) MUST import shared quantum/aqueous utilities from `src/quantum_core.py` (diffuse anion basis selection, `def2-universal-jkfit` DF-solvent SCF builder, `2D <-> 4D` Hessian conversion, positive-mode TS thermo filter, COM dipoles, exact Clebsch-Gordan spin balance, `water_pkw(T)`, aligned Eckart/Wigner switch, and diffusion caps) rather than re-implementing them per file.
+
 ---
 
 ## Shared Expert Board Feed Schema (`results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json`)
