@@ -1,0 +1,109 @@
+{
+  "sprint": 1,
+  "cycle_id": "exp23_rung4_alkaline_race_and_irc_s1",
+  "rung": 4,
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "VETO_FIX_REQUIRED",
+  "exit_gate_recommendation": "KEEP_IN_PROGRESS",
+  "key_findings": [
+    "BUG #1 (REAL SIGN ERROR, MODERATE): src/rung4_exp23_s1_alkaline_race.py:947 computes pka_ga_353_78 with `- math.log10(qc.BULK_WATER_M)` instead of `+ math.log10(qc.BULK_WATER_M)`. This creates a -3.489 pH-unit error (2*log10(55.5)) in the 353K_eps78p4 control block across all 3 alkaline-race JSONs (pKa_GA_used=5.528 instead of 9.017), inflating rF2/rR09 at 353K_eps78p4 pH 7 from 2.66e3 to 2.70e5 (101.6x). Primary 298K_eps78p4 (9.54) and 353K_eps60p9 (8.97) blocks come from exp22_s1_valleys.json and use the CORRECT +log10(55.5) sign.",
+    "CRITICAL WINNER-FLIPPING UNVERIFIED ASSUMPTION (MIXED K_add vs TS8 f_free): Direct continuum TZVPD dG_add_1M=-3.257 kcal/mol (K_add=243.81 M^-1) is internally closed (no RT ln 55.5 bug; R1_hyd_TZVPD=+4.067 + R9_dep_TZVPD=-7.324 = -3.257). However, continuum R1_hyd(TZVP) at 55.5 M H2O is +1.135 kcal/mol (K_hyd=0.147) vs explicit-water TS8 anchor -4.14 kcal/mol (K_hyd=1075, +5.27 kcal/mol eff / +7.65 kcal/mol 1M gap). Mixing K_hyd(TS8)=1075 with continuum K_dep(CH2(OH)2, 55.5 M)=4207 M^-1 yields K_add=4.52e6 M^-1 (18,548x larger), flipping the 298 K winner (rF2/rR09: 8,830 -> 0.48 at pH 9; 2,929 -> 0.16 at pH 10).",
+    "TS_R11_strecker_uncat & TS_R08_taut IRC: PASS. TS_R11 RC polish closes Safdi D4 (maxF 0.07527 -> 0.00732 eV/A, N_imag=0, min_f=+59.75 cm^-1, PC maxF=0.00806, TZVP 298 K closure=3.55e-15 kcal/mol; SVP=5.33e-15). TS_R08_taut bidirectional IRC verified exact_eq=True, both N_imag=0, bonds broken ['O4-H5','O6-H8'] -> formed ['H5-O6','N2-H8'], CH3NO isomer inversion O4(1->0)/N2(1->2), H2O sigma=2 sign exact (-0.4107 kcal/mol, 2.000x faster), Eckart kappa=11.4558, t_half=686.18 ps (cplx) / 24.50 ns (55.5 M, Collins-Kimball capped). TS_R08_w1 honestly deferred.",
+    "Valleys & def2-TZVPPD ladder: PASS with basis-convergence flag. 4 new N_imag=0 valleys verified (CH2_OH_2 C2 sigma=2 +0.4107 kcal/mol, HOCH2CN, Z_enediol, MGX; total 13 -> 17, max native thermo diff=0.0 kcal/mol). TZVPPD-TZVPD shifts match raw energies exactly: R9_cannizzaro=-0.0252, R9_formic=-0.0444, R9_methoxide=0.0000, R2_deprot_GA=-0.5329 kcal/mol (GA not converged: SVPD->TZVPD=-0.5386, TZVPD->TZVPPD=-0.5329; pKa 9.93->9.54->9.15 at 55.5 M H2O, or 7.40 at 1 M). R_mgx_from_CH2O_GA=-18.8556 kcal/mol verified.",
+    "Alkaline race honesty & pending TS convergence: Both TS_R09_cannizzaro_anion (Bofill n_imag 3->2->1, maxF 0.946->0.234->0.204 eV/A, hess_exact=false, dG‡_1M=+14.18/+15.52 kcal/mol, k_cap=843.99 M^-1 s^-1, kappa=3.358) and TS_F2_aldol_enolate_CH2O (unrelaxed maxF=1.92 eV/A, n_imag=2, HF/3-21G gas placeholder thermo, symmetric Eckart fallback) are honestly marked ts_verified=false. Substituting TZVPPD pKa(GA)=9.15 raises 298 K rF2/rR09 from 8,830 -> 16,352 (pH 9) and 2,929 -> 3,457 (pH 10).",
+    "Code hygiene & gatekeeper: PASS. All 5 scripts import src/quantum_core.py, 0 /home/ code paths (only docstring/status mentions), 0 symmetry=True, 0 FixAtoms, 0 fitted rates. spine_guard.py check-drift and self-test (7/7 canaries) PASSED."
+  ],
+  "quantitative_receipts": {
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 canaries, 0 false alarms)",
+    "r11_safdi_d4_closed": true,
+    "r11_rc_maxF_eV_A": 0.007323,
+    "r11_rc_min_freq_cm1": 59.75,
+    "r11_closure_tzvp_298K_kcal_mol": 3.55e-15,
+    "r11_closure_svp_298K_kcal_mol": 5.33e-15,
+    "taut_h2o_sigma2_ddG_kcal_mol": -0.4107,
+    "taut_eckart_kappa_298K": 11.4558,
+    "taut_t_half_cplx_298K": "686.18 ps",
+    "taut_t_half_55p5M_298K": "24.50 ns",
+    "new_valleys_n_imag_0": 4,
+    "combined_valleys_n_imag_0": 17,
+    "ch2oh2_sigma_ideal": 2,
+    "ch2oh2_sigma_corr_298K_kcal_mol": 0.4107,
+    "tzvppd_minus_tzvpd_kcal_mol": {
+      "R9_cannizzaro_alkaline": -0.0252,
+      "R9_formic_deprot": -0.0444,
+      "R9_methoxide_protonation": 0.0,
+      "R2_deprot_GA": -0.5329
+    },
+    "ga_pka_ladder_55p5M_H2O": {
+      "SVPD": 9.93,
+      "TZVPD": 9.54,
+      "TZVPPD": 9.15,
+      "TZVPPD_1M_ref": 7.4
+    },
+    "r1_hyd_cont_1M_kcal_mol": 3.5146,
+    "r1_hyd_cont_55p5M_kcal_mol": 1.135,
+    "r1_hyd_ts8_gap_1M_kcal_mol": 7.6546,
+    "r1_hyd_ts8_gap_55p5M_kcal_mol": 5.275,
+    "r_mgx_from_CH2O_GA_kcal_mol": -18.8556,
+    "r09_final_recomputed": {
+      "ts_verified": false,
+      "hess_is_exact_verified": false,
+      "n_imag": 1,
+      "maxF_eV_A": 0.20354,
+      "dG_1M_298K_kcal_mol": 14.1786,
+      "dG_1M_353K_eps60p9_kcal_mol": 15.5181,
+      "k_tst_298K_M1_s1": 251.33,
+      "k_eckart_298K_M1_s1": 843.97,
+      "kappa_eckart_298K": 3.358
+    },
+    "f2_prelim_status": {
+      "ts_verified": false,
+      "hess_is_exact_verified": false,
+      "n_imag": 2,
+      "maxF_eV_A": 1.92091,
+      "thermo_source": "DISCLOSED_PLACEHOLDER_HF321G_GAS_FREQS_PENDING_SVPD_EXACT_HESSIAN"
+    },
+    "bug_pka_ga_353K_eps78p4": {
+      "location": "src/rung4_exp23_s1_alkaline_race.py:947",
+      "buggy_value": 5.528,
+      "corrected_value": 9.017,
+      "error_pH_units": -3.489,
+      "ratio_rF2_rR09_pH7_buggy": 270100.8,
+      "ratio_rF2_rR09_pH7_corrected": 2659.4,
+      "inflation_factor_pH7": 101.57
+    },
+    "sensitivity_checks": {
+      "K_add_direct_TZVPD_298K_M1": 243.81,
+      "K_add_mixed_TS8_x_cont_Kdep_298K_M1": 4522109.6,
+      "rF2_over_rR09_298K_pH9_pKa9p54": 8830.4,
+      "rF2_over_rR09_298K_pH9_pKa9p15_TZVPPD": 16351.6,
+      "rF2_over_rR09_298K_pH9_mixed_Kadd": 0.476,
+      "rF2_over_rR09_298K_pH10_pKa9p54": 2929.3,
+      "rF2_over_rR09_298K_pH10_pKa9p15_TZVPPD": 3456.7,
+      "rF2_over_rR09_298K_pH10_mixed_Kadd": 0.158,
+      "rF2_over_rR09_353K_eps60p9_pH10": 224.95
+    },
+    "code_hygiene_all_5_scripts": {
+      "imports_quantum_core": "5/5",
+      "hardcoded_home_code_paths": 0,
+      "symmetry_true": 0,
+      "fix_atoms": 0,
+      "fitted_rates": 0
+    }
+  },
+  "declared_assumptions": [
+    "Default Ambient Water Box: T=298.15 K (sweep 353.15 K), 1 atm, IEF-PCM eps=78.4 (353 K ref 60.9), pKw(298.15)=14.0 / pKw(353.15)=12.6, [H2O]=55.5 M, pH 7-10, symmetry=False.",
+    "Undeclared/unverified risk #1: TS_F2 uses HF/3-21G gas-phase positive modes as placeholder thermo plus symmetric 1D Eckart fallback (no C3 product valley yet).",
+    "Undeclared/unverified risk #2: Alkaline race mixes explicit-water TS8 f_free (CH2O hydration) with continuum IEF-PCM K_add (CH2O + OH- -> CH2(OH)O-); explicit H-bonding error on OH- vs CH2(OH)O- is unmeasured.",
+    "Undeclared/unverified risk #3: Alkaline race still uses TZVPD pKa(GA)=9.54 rather than TZVPPD 9.15 (non-flipping, conservative against F2).",
+    "Undeclared/unverified risk #4: TS_R09_final uses Bofill-updated Hessian (maxF=0.204 eV/A, not exact-Hessian verified)."
+  ],
+  "risks_or_tar_warnings": [
+    "Fix line 947 sign bug (`- math.log10(qc.BULK_WATER_M)` -> `+ math.log10(qc.BULK_WATER_M)`) in src/rung4_exp23_s1_alkaline_race.py before citing any 353K_eps78p4 race numbers.",
+    "Alkaline selectivity verdict (F2 >> R09) is NOT robust yet: it relies on unrelaxed/placeholder TS_F2, Bofill-only TS_R09, and continuum K_add (explicit-water K_add uncertainty can flip the winner by >10^4x).",
+    "R2_deprot_GA (-0.533 kcal/mol TZVPPD-TZVPD) has not plateaued; consider explicit first-shell water molecules rather than solely larger continuum basis sets.",
+    "R_mgx_from_CH2O_GA is strongly downhill (-18.86 kcal/mol) and remains a major thermodynamic tar sink."
+  ],
+  "next_sprint_handoff": "1) Fix line 947 sign bug (`+ math.log10(55.5)`) and update alkaline race default to TZVPPD pKa(GA)=9.15 (plus keep 9.54 sensitivity). 2) Converge diffuse def2-SVPD TS_R09 and TS_F2 to maxF<0.03 with EXACT analytical Hessians + IRCs + C3 alkoxide product valley. 3) Run explicit-water microsolvation check on CH2O + OH- <-> CH2(OH)O- (K_add) to resolve the 18,548x continuum-vs-TS8 gap. 4) Complete TS_R08_w1 IRC + DHA/glyceraldehyde valleys."
+}

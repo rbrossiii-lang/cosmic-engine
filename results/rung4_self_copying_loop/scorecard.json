@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
   "rung": 4,
   "rung_name": "Self-Copying Loop (1 -> 2)",
-  "cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
-  "prior_cycle_id": "exp21_rung4_self_copying_loop_marathon",
-  "generated_utc": "2026-12-25T15:21:49Z",
-  "experiment": "experiments/exp22_rung4_formose_ts_and_irc.py",
+  "cycle_id": "exp23_rung4_alkaline_race_and_irc_s1",
+  "prior_cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
+  "generated_utc": "2026-12-25T22:13:36Z",
+  "experiment": "experiments/exp23_rung4_sprint1.py",
   "status": "PARTIAL_PROGRESS_IN_PROGRESS",
   "exit_gate_passed": false,
   "zero_biology_or_chemistry_lookup_tables": true,
@@ -50,7 +50,11 @@
     "playable_3d_html_toy_on_disk": true,
     "toy_html_min_75kb_offline_zero_cdn": true,
     "zero_biology_or_chemistry_lookup_tables": true,
-    "zero_fitted_rate_constants": true
+    "zero_fitted_rate_constants": true,
+    "anion_tzvppd_basis_ladder_verified": true,
+    "r11_rc_endpoint_maxF_lt_0p03_d4_closed": true,
+    "exp23_s1_sign_bug_line_947_fixed": true,
+    "alkaline_winner_robust_across_K_add_models": false
   },
   "headline_metrics": {
     "exp21_s2_valleys_n_imag_0": 9,
@@ -61,12 +65,12 @@
       "glycolaldehyde",
       "glycolaldehyde_enolate"
     ],
-    "pending_valleys_count": 8,
+    "pending_valleys_count": 4,
     "rung4_ts_saddles_n_imag_1": 4,
-    "rung4_ts_irc_verified": 1,
-    "rung4_saddles_awaiting_irc": 3,
+    "rung4_ts_irc_verified": 2,
+    "rung4_saddles_awaiting_irc": 2,
     "ode_dft_ts_coverage": "5/11",
-    "ode_irc_coverage": "2/11",
+    "ode_irc_coverage": "3/11",
     "ccsdt_valley_checks": 3,
     "ccsdt_ts_checks": 2,
     "ccsdt_total_checks": 5,
@@ -79,7 +83,7 @@
     "glycolaldehyde_pKa_TZVPD_SVPD_298K_55p5M": 9.54,
     "glycolaldehyde_pKa_TZVPD_SVPD_353K_eps60p9_55p5M": 8.97,
     "ts_r11_dipole_tzvp_debye": 13.047,
-    "ts_r11_t_half_unimol_298K": "5.33e+11 yr",
+    "ts_r11_t_half_unimol_298K": "5.08e+11 yr",
     "ts_r08_w1_t_half_Wigner_55p5M_298K": "4.46e+10 yr",
     "ts_f1_enol_w1_t_half_Wigner_55p5M_298K": "2.17e+13 yr",
     "ts_r08_taut_t_half_Wigner_55p5M_298K": "0.09 us",
@@ -101,7 +105,31 @@
       "exp21_s3_ts_r08w1_wall_s": 496.25
     },
     "toy_html_bytes": 131335,
-    "toy_html_external_cdns": 0
+    "toy_html_external_cdns": 0,
+    "exp23_s1_verified_valleys_n_imag_0": 17,
+    "newly_added_valleys_exp23_s1": [
+      "CH2_OH_2",
+      "HOCH2CN",
+      "MGX",
+      "Z_enediol"
+    ],
+    "in_progress_unverified_ts_scaffolds": 2,
+    "glycolaldehyde_pKa_TZVPPD_SVPD_298K_55p5M": 9.15,
+    "ts_r11_rc_polished_maxF_eV_A": 0.007323,
+    "ts_r08_taut_t_half_eckart_cplx_298K": "686.18 ps",
+    "ts_r08_taut_t_half_55p5M_298K": "24.50 ns",
+    "ts_r08_taut_irc_closure_err_298K_kcal_mol": 1.78e-15,
+    "ts_r09_prelim_bofill_dG_1M_298K_kcal_mol": 14.179,
+    "ts_r09_prelim_bofill_dG_1M_353K_eps60p9_kcal_mol": 15.518,
+    "ts_r09_prelim_k_cap_298K_M1_s1": 843.99,
+    "r_mgx_from_CH2O_GA_298K_kcal_mol": -18.8556,
+    "exp23_s1_wall_times_s": {
+      "irc_taut_r08w1_s": 306.64,
+      "valleys_and_tzvppd_s": 293.44,
+      "alkaline_race_initial_finalize_s": 264.47,
+      "r09_bofill_polish_s": 420.71,
+      "r09_damped_bofill_final_s": 431.69
+    }
   },
   "valleys_upgrade_summary": {
     "exp21_s2_count": 9,
@@ -116,10 +144,6 @@
     "n_reactions_evaluated": 11,
     "n_balance_errors": 0,
     "pending_species": [
-      "HOCH2CN",
-      "CH2_OH_2",
-      "Z_enediol",
-      "MGX",
       "DHA",
       "glyceraldehyde",
       "erythrulose",
@@ -166,7 +190,16 @@
       "eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0091
     },
     "exp22_s1_valleys_total_wall_s": 203.13,
-    "exp22_s1_valleys_summed_species_wall_s": 1440.59
+    "exp22_s1_valleys_summed_species_wall_s": 1440.59,
+    "exp23_s1_count": 17,
+    "newly_added_in_exp23_s1": [
+      "CH2_OH_2",
+      "HOCH2CN",
+      "MGX",
+      "Z_enediol"
+    ],
+    "n_unlocked_reactions_evaluated_exp23_s1": 6,
+    "exp23_s1_valleys_wall_s": 293.44
   },
   "verified_valleys": [
     {
@@ -199,6 +232,38 @@
       "dG_opt_1M_298K_sigma_ideal_ha": -114.41228366027697,
       "dG_tzvp_1M_298K_sigma_ideal_ha": -114.55197370246553,
       "dG_tzvpd_1M_298K_sigma_ideal_ha": -114.55313433646272
+    },
+    {
+      "name": "CH2_OH_2",
+      "canonical_name": "CH2_OH_2",
+      "promoted_in_exp22": false,
+      "promoted_in_exp23_s1": true,
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+      "group": "hydration_mask",
+      "formula": "CH4O2",
+      "n_atoms": 7,
+      "n_electrons": 26,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "basis_sp": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 341.98,
+      "max_force_eV_A": 0.002328,
+      "E_opt_ha": -190.8125705810219,
+      "E_svpd_ha": -190.8413439063049,
+      "E_svpd_eps60p9_ha": -190.84127592984495,
+      "E_tzvp_ha": -191.04899638643903,
+      "E_tzvp_eps60p9_ha": -191.04892933466598,
+      "E_tzvpd_ha": -191.05213366311668,
+      "E_tzvpd_eps60p9_ha": -191.052067061452,
+      "dipole_com_debye": 0.1852,
+      "dipole_origin": "center_of_mass",
+      "sigma_pyscf": 1,
+      "sigma_ideal": 2,
+      "dG_opt_1M_298K_sigma_ideal_ha": -190.77698770992515,
+      "dG_tzvp_1M_298K_sigma_ideal_ha": -191.01341351534228,
+      "dG_tzvpd_1M_298K_sigma_ideal_ha": -191.01655079201993
     },
     {
       "name": "CH2_OH_O_minus_SVPD",
@@ -480,6 +545,70 @@
       "dG_tzvpd_1M_298K_sigma_ideal_ha": null
     },
     {
+      "name": "HOCH2CN",
+      "canonical_name": "HOCH2CN",
+      "promoted_in_exp22": false,
+      "promoted_in_exp23_s1": true,
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+      "group": "strecker_sink",
+      "formula": "C2H3NO",
+      "n_atoms": 7,
+      "n_electrons": 30,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "basis_sp": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 222.07,
+      "max_force_eV_A": 0.005943,
+      "E_opt_ha": -207.8129073053423,
+      "E_svpd_ha": null,
+      "E_svpd_eps60p9_ha": null,
+      "E_tzvp_ha": -208.06181867968868,
+      "E_tzvp_eps60p9_ha": -208.06172342070252,
+      "E_tzvpd_ha": null,
+      "E_tzvpd_eps60p9_ha": null,
+      "dipole_com_debye": 4.4773,
+      "dipole_origin": "center_of_mass",
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "dG_opt_1M_298K_sigma_ideal_ha": -207.78578431576634,
+      "dG_tzvp_1M_298K_sigma_ideal_ha": -208.03469569011273,
+      "dG_tzvpd_1M_298K_sigma_ideal_ha": null
+    },
+    {
+      "name": "MGX",
+      "canonical_name": "MGX",
+      "promoted_in_exp22": false,
+      "promoted_in_exp23_s1": true,
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+      "group": "tar_mgx_sink",
+      "formula": "C3H4O2",
+      "n_atoms": 9,
+      "n_electrons": 38,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "basis_sp": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 89.16,
+      "max_force_eV_A": 0.006617,
+      "E_opt_ha": -266.95864365319966,
+      "E_svpd_ha": null,
+      "E_svpd_eps60p9_ha": null,
+      "E_tzvp_ha": -267.2718578275495,
+      "E_tzvp_eps60p9_ha": -267.2718035307445,
+      "E_tzvpd_ha": null,
+      "E_tzvpd_eps60p9_ha": null,
+      "dipole_com_debye": 1.2645,
+      "dipole_origin": "center_of_mass",
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "dG_opt_1M_298K_sigma_ideal_ha": -266.9198145511876,
+      "dG_tzvp_1M_298K_sigma_ideal_ha": -267.23302872553745,
+      "dG_tzvpd_1M_298K_sigma_ideal_ha": null
+    },
+    {
       "name": "OH_minus_SVPD",
       "canonical_name": "OH_minus",
       "promoted_in_exp22": false,
@@ -509,6 +638,38 @@
       "dG_opt_1M_298K_sigma_ideal_ha": -75.88967384078443,
       "dG_tzvp_1M_298K_sigma_ideal_ha": null,
       "dG_tzvpd_1M_298K_sigma_ideal_ha": -75.9753018208716
+    },
+    {
+      "name": "Z_enediol",
+      "canonical_name": "Z_enediol",
+      "promoted_in_exp22": false,
+      "promoted_in_exp23_s1": true,
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+      "group": "formose_C2_intermediate",
+      "formula": "C2H4O2",
+      "n_atoms": 8,
+      "n_electrons": 32,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "basis_sp": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 125.31,
+      "max_force_eV_A": 0.007292,
+      "E_opt_ha": -228.86717898596197,
+      "E_svpd_ha": -228.89562707978604,
+      "E_svpd_eps60p9_ha": -228.89555649082178,
+      "E_tzvp_ha": -229.14306233546733,
+      "E_tzvp_eps60p9_ha": -229.14298964650112,
+      "E_tzvpd_ha": -229.14635019130384,
+      "E_tzvpd_eps60p9_ha": -229.1462796668037,
+      "dipole_com_debye": 3.2344,
+      "dipole_origin": "center_of_mass",
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "dG_opt_1M_298K_sigma_ideal_ha": -228.83034063085043,
+      "dG_tzvp_1M_298K_sigma_ideal_ha": -229.1062239803558,
+      "dG_tzvpd_1M_298K_sigma_ideal_ha": -229.1095118361923
     },
     {
       "name": "glycolaldehyde",
@@ -591,9 +752,9 @@
       "irc_matches_target_equation": true,
       "both_endpoints_n_imag_0": true,
       "exact_fragment_formula_match": true,
-      "irc_closure_err_298K_kcal_mol": 0.0,
-      "irc_closure_err_353K_eps78p4_kcal_mol": 1.78e-15,
-      "irc_closure_err_353K_eps60p9_kcal_mol": 5.33e-15,
+      "irc_closure_err_298K_kcal_mol": 3.55e-15,
+      "irc_closure_err_353K_eps78p4_kcal_mol": 0.0,
+      "irc_closure_err_353K_eps60p9_kcal_mol": 1.78e-15,
       "irc_frames_count": 15,
       "n_imag": 1,
       "imag_freq_cm1": -454.65,
@@ -609,19 +770,205 @@
       "dE_pcm_tzvp_complex_kcal_mol": 42.5927,
       "bsse_sep_tzvp_minus_svp_kcal_mol": -1.7742,
       "bsse_complex_tzvp_minus_svp_kcal_mol": -4.2201,
-      "dG_dag_fwd_complex_298K_tzvp_kcal_mol": 44.0239,
+      "dG_dag_fwd_complex_298K_tzvp_kcal_mol": 43.9955,
       "dG_dag_sep_1M_298K_tzvp_kcal_mol": 48.0385,
       "kappa_wigner_298K": 1.2006,
       "kappa_eckart_298K": 1.2347,
-      "t_half_unimol_complex_298K": "5.33e+11 yr",
-      "t_half_unimol_complex_353K_eps78p4": "5.96e+06 yr",
-      "t_half_unimol_complex_353K_eps60p9": "7.10e+06 yr",
+      "t_half_unimol_complex_298K": "5.08e+11 yr",
+      "t_half_unimol_complex_353K_eps78p4": "5.36e+06 yr",
+      "t_half_unimol_complex_353K_eps60p9": "6.38e+06 yr",
       "t_half_sep_1M_298K": "4.67e+14 yr",
       "rc_endpoint_n_imag": 0,
-      "rc_endpoint_max_force_eV_A": 0.075267,
+      "rc_endpoint_max_force_eV_A": 0.007323,
       "pc_endpoint_n_imag": 0,
       "pc_endpoint_max_force_eV_A": 0.008058,
-      "caveat_rc_force": "RC (plus endpoint) reached N_imag=0 (min_f=+45.5 cm^-1) with max_f=0.0753 eV/A after 16 LQA + 25 BFGS steps (flat H-bond orientational basin); extra 10-step BFGS polish recommended in Sprint #2."
+      "caveat_rc_force": null,
+      "exp23_s1_polish_source": "results/rung4_self_copying_loop/exp23_s1_irc_taut_r08w1.json",
+      "safdi_d4_status": "CLOSED",
+      "both_endpoints_maxF_lt_0p03": true,
+      "rc_endpoint_old_max_force_eV_A": 0.075267,
+      "rc_endpoint_min_real_freq_cm1": 59.75,
+      "rc_polish_dE_svp_kcal_mol": -0.2058,
+      "irc_closure_err_298K_svp_kcal_mol": 5.33e-15
+    },
+    {
+      "id": "TS_R08_taut",
+      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
+      "category": "parasitic_HCN_hydrolysis_tautomerization",
+      "ring_type": "6-membered cyclic +1 H2O imino-alcohol -> formamide proton-relay",
+      "source_file": "results/rung4_self_copying_loop/exp22_s1_ts_f1_r08taut.json",
+      "n_atoms": 9,
+      "charge": 0,
+      "spin": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "status": "COMPLETE_IRC_VERIFIED",
+      "ts_verified": true,
+      "converged_tight_0p015": true,
+      "converged_rubric_0p030": true,
+      "irc_verified": true,
+      "irc_closure_err_kcal_mol": null,
+      "n_imag": 1,
+      "imag_freq_cm1": -1562.1,
+      "min_real_freq_cm1": 260.98,
+      "max_force_eV_A": 0.00148,
+      "rms_force_eV_A": 0.00066,
+      "E_svp_ha": -246.13064492383657,
+      "E_tzvp_eps78p4_ha": -246.42764844458213,
+      "E_tzvp_eps60p9_ha": -246.42756855739333,
+      "dipole_svp_debye": 3.353,
+      "dipole_tzvp_debye": 3.5871,
+      "dE_pcm_svp_sep_kcal_mol": -4.399,
+      "dE_pcm_tzvp_sep_kcal_mol": 4.8327,
+      "dE_pcm_tzvp_eps60p9_sep_kcal_mol": 4.81,
+      "bsse_sep_tzvp_minus_svp_kcal_mol": 9.056,
+      "dG_dag_sep_1M_298K_tzvp_kcal_mol": 11.1118,
+      "dG_dag_sep_55p5M_298K_tzvp_kcal_mol": 8.7322,
+      "dG_dag_sep_55p5M_353K_eps60p9_kcal_mol": 9.8724,
+      "h2o_sigma_ideal_applied": 2,
+      "kappa_wigner_298K": 3.3681,
+      "t_half_Wigner_55p5M_298K": "0.09 us",
+      "t_half_Wigner_55p5M_353K_eps60p9": "0.05 us",
+      "key_distances_A": {
+        "O4-H5": 1.2095,
+        "H5-O6": 1.2372,
+        "O6-H8": 1.1893,
+        "H8-N2": 1.3269,
+        "C0-N2": 1.3024,
+        "C0-O4": 1.2882
+      },
+      "h_imag_participation": {
+        "1": 0.004,
+        "3": 0.0133,
+        "5": 0.4218,
+        "7": 0.0009,
+        "8": 0.5103
+      },
+      "exp23_s1_irc_source": "results/rung4_self_copying_loop/exp23_s1_irc_taut_r08w1.json",
+      "irc_matches_target_equation": true,
+      "both_endpoints_n_imag_0": true,
+      "both_endpoints_maxF_lt_0p03": true,
+      "irc_orientation": "plus_is_reactant",
+      "irc_frames_count": 15,
+      "endpoint_distance_rmsd_A": 0.241,
+      "rc_endpoint_n_imag": 0,
+      "rc_endpoint_max_force_eV_A": 0.011415,
+      "rc_endpoint_min_real_freq_cm1": 194.35,
+      "pc_endpoint_n_imag": 0,
+      "pc_endpoint_max_force_eV_A": 0.01491,
+      "pc_endpoint_min_real_freq_cm1": 152.55,
+      "irc_closure_err_298K_kcal_mol": 1.78e-15,
+      "irc_closure_err_353K_eps78p4_kcal_mol": 1.78e-15,
+      "irc_closure_err_353K_eps60p9_kcal_mol": 1.78e-15,
+      "dG_dag_fwd_complex_298K_tzvp_kcal_mol": 6.6137,
+      "dG_rxn_sep_1M_298K_tzvp_kcal_mol": -16.22,
+      "h2o_sigma2_verification_298K": {
+        "RT_ln2_kcal_mol": 0.4107,
+        "expected_ddG_dag_kcal_mol": -0.4107,
+        "dG_dag_1M_sigma1_kcal_mol": 11.5225,
+        "dG_dag_1M_sigma2_kcal_mol": 11.1118,
+        "actual_ddG_dag_sig2_minus_sig1_kcal_mol": -0.4107,
+        "speedup_ratio_k_sig2_over_k_sig1": 2.0,
+        "verified_exact": true
+      },
+      "h2o_sigma2_verification_353K": {
+        "RT_ln2_kcal_mol": 0.4864,
+        "expected_ddG_dag_kcal_mol": -0.4864,
+        "dG_dag_1M_sigma1_kcal_mol": 13.2089,
+        "dG_dag_1M_sigma2_kcal_mol": 12.7225,
+        "actual_ddG_dag_sig2_minus_sig1_kcal_mol": -0.4864,
+        "speedup_ratio_k_sig2_over_k_sig1": 2.0,
+        "verified_exact": true
+      },
+      "kappa_eckart_298K": 11.4558,
+      "t_half_unimol_complex_298K": "686.18 ps",
+      "t_half_Wigner_complex_298K": "2.33 ns",
+      "t_half_55p5M_298K": "24.50 ns",
+      "t_half_55p5M_353K_eps60p9": "21.73 ns",
+      "t_half_unimol_complex_353K_eps60p9": "309.16 ps",
+      "connectivity_proof": {
+        "reactant_isomer": "HN=CHOH",
+        "product_isomer": "HCONH2",
+        "reactant_fragments": [
+          "CH3NO",
+          "H2O"
+        ],
+        "product_fragments": [
+          "CH3NO",
+          "H2O"
+        ],
+        "indexed_bonds_broken": [
+          "O4-H5",
+          "O6-H8"
+        ],
+        "indexed_bonds_formed": [
+          "H5-O6",
+          "N2-H8"
+        ],
+        "reactant_key_distances_A": {
+          "O4_H5_A": 1.0026,
+          "H5_O6_A": 1.7095,
+          "O6_H8_A": 0.9916,
+          "H8_N2_A": 1.8619,
+          "C0_N2_A": 1.2779,
+          "C0_O4_A": 1.3268
+        },
+        "ts_key_distances_A": {
+          "O4_H5_A": 1.2095,
+          "H5_O6_A": 1.2372,
+          "O6_H8_A": 1.1893,
+          "H8_N2_A": 1.3269,
+          "C0_N2_A": 1.3024,
+          "C0_O4_A": 1.2882
+        },
+        "product_key_distances_A": {
+          "O4_H5_A": 1.8754,
+          "H5_O6_A": 0.9828,
+          "O6_H8_A": 2.0878,
+          "H8_N2_A": 1.0237,
+          "C0_N2_A": 1.338,
+          "C0_O4_A": 1.2339
+        },
+        "reactant_heavy_H_counts": {
+          "CH3NO": {
+            "C0": 1,
+            "N2": 1,
+            "O4": 1
+          },
+          "H2O": {
+            "O6": 2
+          }
+        },
+        "product_heavy_H_counts": {
+          "CH3NO": {
+            "C0": 1,
+            "N2": 2,
+            "O4": 0
+          },
+          "H2O": {
+            "O6": 2
+          }
+        },
+        "reactant_element_pair_sig": [
+          "C-H",
+          "C-N",
+          "C-O",
+          "H-N",
+          "H-O",
+          "H-O",
+          "H-O"
+        ],
+        "product_element_pair_sig": [
+          "C-H",
+          "C-N",
+          "C-O",
+          "H-N",
+          "H-N",
+          "H-O",
+          "H-O"
+        ],
+        "note": "HN=CHOH and HCONH2 share formula CH3NO; isomer identity proven via atom-bonded H counts (O4:1->0, N2:1->2) and C=N/C=O bond length inversion."
+      }
     },
     {
       "id": "TS_R08_w1",
@@ -713,62 +1060,396 @@
         "9": 0.0714,
         "10": 0.0001
       }
-    },
-    {
-      "id": "TS_R08_taut",
-      "equation": "HN=CHOH + H2O -> HCONH2 + H2O",
-      "category": "parasitic_HCN_hydrolysis_tautomerization",
-      "ring_type": "6-membered cyclic +1 H2O imino-alcohol -> formamide proton-relay",
-      "source_file": "results/rung4_self_copying_loop/exp22_s1_ts_f1_r08taut.json",
-      "n_atoms": 9,
-      "charge": 0,
-      "spin": 0,
-      "opt_basis": "def2-SVP",
-      "sp_basis": "def2-TZVP",
-      "status": "TS_VERIFIED_N_IMAG_1_IRC_PENDING",
-      "ts_verified": true,
-      "converged_tight_0p015": true,
-      "converged_rubric_0p030": true,
-      "irc_verified": false,
-      "irc_closure_err_kcal_mol": null,
-      "n_imag": 1,
-      "imag_freq_cm1": -1562.1,
-      "min_real_freq_cm1": 260.98,
-      "max_force_eV_A": 0.00148,
-      "rms_force_eV_A": 0.00066,
-      "E_svp_ha": -246.13064492383657,
-      "E_tzvp_eps78p4_ha": -246.42764844458213,
-      "E_tzvp_eps60p9_ha": -246.42756855739333,
-      "dipole_svp_debye": 3.353,
-      "dipole_tzvp_debye": 3.5871,
-      "dE_pcm_svp_sep_kcal_mol": -4.399,
-      "dE_pcm_tzvp_sep_kcal_mol": 4.841,
-      "dE_pcm_tzvp_eps60p9_sep_kcal_mol": 4.81,
-      "bsse_sep_tzvp_minus_svp_kcal_mol": 9.24,
-      "dG_dag_sep_1M_298K_tzvp_kcal_mol": 11.133,
-      "dG_dag_sep_55p5M_298K_tzvp_kcal_mol": 8.753,
-      "dG_dag_sep_55p5M_353K_eps60p9_kcal_mol": 9.895,
-      "h2o_sigma_ideal_applied": 2,
-      "kappa_wigner_298K": 3.368,
-      "t_half_Wigner_55p5M_298K": "0.09 us",
-      "t_half_Wigner_55p5M_353K_eps60p9": "0.05 us",
-      "key_distances_A": {
-        "O4-H5": 1.2095,
-        "H5-O6": 1.2372,
-        "O6-H8": 1.1893,
-        "H8-N2": 1.3269,
-        "C0-N2": 1.3024,
-        "C0-O4": 1.2882
-      },
-      "h_imag_participation": {
-        "1": 0.004,
-        "3": 0.0133,
-        "5": 0.4218,
-        "7": 0.0009,
-        "8": 0.5103
-      }
     }
   ],
+  "in_progress_scaffolds": [
+    {
+      "id": "TS_R09_cannizzaro_anion",
+      "equation": "CH2(OH)O- + CH2O -> HCOOH + CH3O-",
+      "reaction_class": "parasitic_Cannizzaro_intermolecular_hydride_transfer",
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_r09_final.json",
+      "progression_sources": [
+        "results/rung4_self_copying_loop/exp23_s1_alkaline_race.json",
+        "results/rung4_self_copying_loop/exp23_s1_alkaline_race_r09_polish.json",
+        "results/rung4_self_copying_loop/exp23_s1_r09_final.json"
+      ],
+      "status": "IN_PROGRESS_BOFILL_UNVERIFIED_TS",
+      "ts_verified": false,
+      "irc_verified": false,
+      "hess_is_exact_verified": false,
+      "hess_source": "Bofill-updated from step-0 exact DF-B3LYP/def2-SVPD analytical Hessian",
+      "n_atoms": 10,
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "n_imag": 1,
+      "imag_freq_cm1": -1076.26,
+      "min_real_cm1": 53.11,
+      "max_force_eV_A": 0.20354,
+      "rms_force_eV_A": 0.12773,
+      "progression": {
+        "init_step0_maxF": 0.94607,
+        "init_step0_n_imag": 3,
+        "init_step0_dG_298K": 17.717,
+        "polish_step9_maxF": 0.23439,
+        "polish_step9_n_imag": 2,
+        "polish_step9_dG_298K": 14.742,
+        "final_best_step": 9,
+        "final_maxF": 0.20354,
+        "final_n_imag": 1,
+        "final_nu_star_cm1": -1076.26,
+        "final_hess_exact": false,
+        "final_ts_verified": false,
+        "final_dG_298K": 14.179,
+        "final_dG_353K_eps60p9": 15.518
+      },
+      "dE_elec_svpd_eps78p4_kcal_mol": 3.176,
+      "dE_elec_tzvpd_eps78p4_kcal_mol": 5.598,
+      "svpd_to_tzvpd_shift_kcal_mol": 2.422,
+      "dG_dag_1M_298K_tzvpd_kcal_mol": 14.179,
+      "dG_dag_1M_353K_tzvpd_eps60p9_kcal_mol": 15.518,
+      "kappa_eckart_298K": 3.358,
+      "kappa_wigner_298K": 2.124,
+      "k_bimol_diff_capped_298K_M1_s1": 843.99,
+      "k_bimol_diff_capped_353K_eps60p9_M1_s1": 4274.1,
+      "t_half_direct_1M_298K": "821.27 us",
+      "t_half_direct_1M_353K_eps60p9": "162.17 us",
+      "checkpoint_pkl": "results/rung4_self_copying_loop/checkpoints/_pkl_exp23/exp23_TS_R09_final_state.pkl",
+      "remaining_work": "Relax maxF 0.204 -> <0.03 eV/A, run final exact analytical SVPD Hessian (n_imag=1), and bidirectional IRC."
+    },
+    {
+      "id": "TS_F2_aldol_enolate_CH2O",
+      "equation": "HOCH=CHO- + CH2O -> [HOCH2-CH(O-)-CHO]",
+      "reaction_class": "constructive_formose_enolate_aldol_CC_coupling",
+      "source_file": "results/rung4_self_copying_loop/exp23_s1_alkaline_race.json",
+      "status": "IN_PROGRESS_UNRELAXED_PLACEHOLDER_THERMO",
+      "ts_verified": false,
+      "irc_verified": false,
+      "hess_is_exact_verified": false,
+      "thermo_source": "DISCLOSED_PLACEHOLDER_HF321G_GAS_FREQS_PENDING_SVPD_EXACT_HESSIAN",
+      "eckart_mode_298K": "symmetric_1D_Eckart_fallback_no_C3_product_valley",
+      "n_atoms": 11,
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "n_imag": 2,
+      "imag_freq_cm1": -334.88,
+      "min_real_cm1": 124.26,
+      "max_force_eV_A": 1.92091,
+      "rms_force_eV_A": 0.86203,
+      "dE_elec_svpd_eps78p4_kcal_mol": -2.716,
+      "dE_elec_tzvpd_eps78p4_kcal_mol": 0.129,
+      "svpd_to_tzvpd_shift_kcal_mol": 2.844,
+      "dG_dag_1M_298K_tzvpd_approx_kcal_mol": 14.987,
+      "dG_dag_1M_353K_tzvpd_eps60p9_approx_kcal_mol": 16.853,
+      "kappa_eckart_298K_sym_fallback": 1.174,
+      "k_bimol_diff_capped_298K_approx_M1_s1": 75.44,
+      "k_bimol_diff_capped_353K_eps60p9_approx_M1_s1": 309.63,
+      "t_half_direct_1M_298K_approx": "9.19 ms",
+      "t_half_direct_1M_353K_eps60p9_approx": "2.24 ms",
+      "remaining_work": "Relax DF-B3LYP/def2-SVPD geometry (maxF 1.92 -> <0.03 eV/A), run exact analytical Hessian (n_imag=1), optimize C3 alkoxide product valley, and bidirectional IRC."
+    }
+  ],
+  "tzvppd_basis_ladder": {
+    "source_file": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+    "method": "DF-B3LYP/def2-TZVPPD SP (def2-universal-jkfit, IEF-PCM eps=78.4, grid=3, leb=17, conv_tol=1e-9)",
+    "geometry_source": "results/rung4_self_copying_loop/exp22_s1_valleys.json",
+    "safdi_d1_status": "CLOSED_VIA_TZVPD_AND_TZVPPD_LADDER_GA_FLAGGED",
+    "ladder_reactions": {
+      "R9_cannizzaro_alkaline": {
+        "label": "2 CH2O + OH- -> HCOO- + CH3OH",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "dE_SVPD_kcal_mol": -60.3723,
+        "dE_TZVPD_kcal_mol": -57.6093,
+        "dE_TZVPPD_kcal_mol": -57.6345,
+        "shift_TZVPD_minus_SVPD_kcal_mol": 2.763,
+        "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.0252,
+        "shift_TZVPPD_minus_SVPD_kcal_mol": 2.7378,
+        "dG_1M_298K_SVPD_kcal_mol": -48.6914,
+        "dG_1M_298K_TZVPD_kcal_mol": -45.9283,
+        "dG_1M_298K_TZVPPD_kcal_mol": -45.9535
+      },
+      "R9_formic_deprot": {
+        "label": "HCOOH + OH- -> HCOO- + H2O",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "dE_SVPD_kcal_mol": -29.6191,
+        "dE_TZVPD_kcal_mol": -28.9665,
+        "dE_TZVPPD_kcal_mol": -29.0109,
+        "shift_TZVPD_minus_SVPD_kcal_mol": 0.6526,
+        "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.0444,
+        "shift_TZVPPD_minus_SVPD_kcal_mol": 0.6082,
+        "dG_1M_298K_SVPD_kcal_mol": -30.5297,
+        "dG_1M_298K_TZVPD_kcal_mol": -29.877,
+        "dG_1M_298K_TZVPPD_kcal_mol": -29.9214
+      },
+      "R2_deprot_GA": {
+        "label": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "dE_SVPD_kcal_mol": -6.9934,
+        "dE_TZVPD_kcal_mol": -7.532,
+        "dE_TZVPPD_kcal_mol": -8.0649,
+        "shift_TZVPD_minus_SVPD_kcal_mol": -0.5386,
+        "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.5329,
+        "shift_TZVPPD_minus_SVPD_kcal_mol": -1.0715,
+        "dG_1M_298K_SVPD_kcal_mol": -7.9295,
+        "dG_1M_298K_TZVPD_kcal_mol": -8.4682,
+        "dG_1M_298K_TZVPPD_kcal_mol": -9.001
+      },
+      "R9_methoxide_protonation": {
+        "label": "CH3O- + H2O -> CH3OH + OH-",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "dE_SVPD_kcal_mol": -1.6233,
+        "dE_TZVPD_kcal_mol": -1.9143,
+        "dE_TZVPPD_kcal_mol": -1.9143,
+        "shift_TZVPD_minus_SVPD_kcal_mol": -0.291,
+        "shift_TZVPPD_minus_TZVPD_kcal_mol": 0.0,
+        "shift_TZVPPD_minus_SVPD_kcal_mol": -0.291,
+        "dG_1M_298K_SVPD_kcal_mol": -0.489,
+        "dG_1M_298K_TZVPD_kcal_mol": -0.7799,
+        "dG_1M_298K_TZVPPD_kcal_mol": -0.7799
+      }
+    },
+    "glycolaldehyde_pka_ladder": {
+      "reaction": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+      "dG_1M_298K_SVPD_kcal_mol": -7.9295,
+      "dG_1M_298K_TZVPD_kcal_mol": -8.4682,
+      "dG_1M_298K_TZVPPD_kcal_mol": -9.001,
+      "pKa_298K_55p5M_H2O_SVPD": 9.93,
+      "pKa_298K_55p5M_H2O_TZVPD": 9.54,
+      "pKa_298K_55p5M_H2O_TZVPPD": 9.15,
+      "pKa_298K_1M_H2O_TZVPPD": 7.4,
+      "shift_pKa_TZVPPD_minus_TZVPD": -0.391,
+      "pKw_298K": 14.0
+    },
+    "basis_convergence_note": "R9_cannizzaro_alkaline (-0.025 kcal/mol), R9_formic_deprot (-0.044), and R9_methoxide_protonation (0.000) plateau cleanly at TZVPD -> TZVPPD. R2_deprot_GA (-0.533 kcal/mol; pKa 9.93 -> 9.54 -> 9.15) has NOT plateaued, pointing to explicit first-shell water microsolvation in Sprint #2.",
+    "newly_unlocked_valleys_reactions_exp23_s1": [
+      {
+        "id": "R1_hyd",
+        "label": "CH2O + H2O -> CH2(OH)2",
+        "stoich": {
+          "CH2O": -1,
+          "H2O": -1,
+          "CH2_OH_2": 1
+        },
+        "has_anion": false,
+        "basis_balanced_sp": "def2-TZVP",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": -9.3638,
+        "dE_SVPD_kcal_mol": -11.208,
+        "dE_TZVPD_kcal_mol": -8.8114,
+        "svpd_vs_tzvpd_spread_kcal_mol": null,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": 3.5146,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": 5.0522,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": 5.0289,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0233,
+        "rung3_TS8_ref_dG_kcal_mol": -4.14,
+        "diff_vs_rung3_TS8_kcal_mol": 7.6546
+      },
+      {
+        "id": "R9_methanediol_deprot",
+        "label": "CH2(OH)2 + OH- -> CH2(OH)O- + H2O",
+        "stoich": {
+          "CH2_OH_2": -1,
+          "OH_minus": -1,
+          "CH2_OH_O_minus": 1,
+          "H2O": 1
+        },
+        "has_anion": true,
+        "basis_balanced_sp": "def2-TZVPD",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": null,
+        "dE_SVPD_kcal_mol": -4.3597,
+        "dE_TZVPD_kcal_mol": -4.2977,
+        "svpd_vs_tzvpd_spread_kcal_mol": 0.062,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": -7.3236,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": -7.6238,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": -7.6389,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0151
+      },
+      {
+        "id": "R2_enol_neutral",
+        "label": "glycolaldehyde -> Z_enediol",
+        "stoich": {
+          "glycolaldehyde": -1,
+          "Z_enediol": 1
+        },
+        "has_anion": false,
+        "basis_balanced_sp": "def2-TZVP",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": 7.5172,
+        "dE_SVPD_kcal_mol": 6.9359,
+        "dE_TZVPD_kcal_mol": 7.1231,
+        "svpd_vs_tzvpd_spread_kcal_mol": null,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": 7.4193,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": 7.3261,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": 7.3307,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": 0.0046
+      },
+      {
+        "id": "R2_enolate_to_Z_enediol",
+        "label": "glycolaldehyde_enolate + H2O -> Z_enediol + OH-",
+        "stoich": {
+          "glycolaldehyde_enolate": -1,
+          "H2O": -1,
+          "Z_enediol": 1,
+          "OH_minus": 1
+        },
+        "has_anion": true,
+        "basis_balanced_sp": "def2-TZVPD",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": null,
+        "dE_SVPD_kcal_mol": 13.9293,
+        "dE_TZVPD_kcal_mol": 14.6552,
+        "svpd_vs_tzvpd_spread_kcal_mol": 0.7259,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": 15.4934,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": 15.5403,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": 15.6199,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": 0.0796
+      },
+      {
+        "id": "R8_R11_strecker",
+        "label": "CH2O + HCN -> HOCH2CN",
+        "stoich": {
+          "CH2O": -1,
+          "HCN": -1,
+          "HOCH2CN": 1
+        },
+        "has_anion": false,
+        "basis_balanced_sp": "def2-TZVP",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": -17.5323,
+        "dE_SVPD_kcal_mol": null,
+        "dE_TZVPD_kcal_mol": null,
+        "svpd_vs_tzvpd_spread_kcal_mol": null,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": -5.9941,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": -4.6204,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": -4.6225,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0021
+      },
+      {
+        "id": "R_mgx_from_CH2O_GA",
+        "label": "glycolaldehyde + CH2O -> MGX + H2O",
+        "stoich": {
+          "glycolaldehyde": -1,
+          "CH2O": -1,
+          "MGX": 1,
+          "H2O": 1
+        },
+        "has_anion": false,
+        "basis_balanced_sp": "def2-TZVP",
+        "atoms_ok": true,
+        "charge_ok": true,
+        "spin_ok": true,
+        "all_endpoints_n_imag_0": true,
+        "dE_TZVP_kcal_mol": -18.6284,
+        "dE_SVPD_kcal_mol": null,
+        "dE_TZVPD_kcal_mol": null,
+        "svpd_vs_tzvpd_spread_kcal_mol": null,
+        "dG_rxn_1M_298K_eps78p4_kcal_mol": -18.8556,
+        "dG_rxn_1M_353K_eps78p4_kcal_mol": -18.8706,
+        "dG_rxn_1M_353K_eps60p9_kcal_mol": -18.8623,
+        "eps_shift_353K_60p9_minus_78p4_kcal_mol": 0.0083
+      }
+    ]
+  },
+  "alkaline_race_sensitivity": {
+    "status": "PRELIMINARY_SENSITIVITY_NOT_FINAL_VERDICT",
+    "caveat": "Uses Bofill-only TS_R09 (maxF=0.204 eV/A, n_imag=1, ts_verified=false) and unrelaxed TS_F2 (maxF=1.92 eV/A, n_imag=2, HF/3-21G placeholder thermo, ts_verified=false). Explicit-water K_add uncertainty flips the 298 K winner by >10^4x.",
+    "source_files": [
+      "results/rung4_self_copying_loop/exp23_s1_r09_final.json",
+      "results/rung4_self_copying_loop/expert_board/exp23_s1_safdi_blind_auditor.json"
+    ],
+    "safdi_exp23_s1_sign_bug_fix": {
+      "location": "src/rung4_exp23_s1_alkaline_race.py:947",
+      "description": "Fixed `- math.log10(qc.BULK_WATER_M)` -> `+ math.log10(qc.BULK_WATER_M)` in 353K_eps78p4 control block.",
+      "source_verification": {
+        "file": "src/rung4_exp23_s1_alkaline_race.py",
+        "line": 947,
+        "fixed_in_source": true,
+        "code_excerpt": "pka_ga_353_78 = pkw_353 + (dG_ga_353_78 / (R_KCAL_MOL_K * 353.15 * math.log(10.0))) + math.log10(qc.BULK_WATER_M)"
+      },
+      "buggy_pKa_GA_353K_eps78p4": 5.528,
+      "corrected_pKa_GA_353K_eps78p4": 9.017,
+      "error_pH_units": -3.489,
+      "pH7_ratio_buggy": 270100.8,
+      "pH7_ratio_corrected": 2659.4,
+      "inflation_factor_pH7": 101.57,
+      "note": "Saved exp23_s1 JSON artifacts retain original pre-fix 353K_eps78p4 control block; primary 298K_eps78p4 (9.54) and 353K_eps60p9 (8.97) blocks were never affected."
+    },
+    "model_1_pure_continuum_K_add": {
+      "description": "Direct continuum IEF-PCM def2-TZVPD//def2-SVPD K_add = exp(-dG_add_1M/RT) for CH2O + OH- -> CH2(OH)O-.",
+      "K_add_298K_M1": 243.81,
+      "dG_add_1M_298K_kcal_mol": -3.257,
+      "K_add_353K_eps60p9_M1": 18.724,
+      "pKa_GA_baseline_TZVPD_298K": 9.54,
+      "pKa_GA_TZVPPD_298K": 9.15,
+      "ratios_rF2_over_rR09_1to1": {
+        "298K_eps78p4_pKa9p54_pH7": 11344.0,
+        "298K_eps78p4_pKa9p54_pH8": 11058.0,
+        "298K_eps78p4_pKa9p54_pH9": 8830.5,
+        "298K_eps78p4_pKa9p54_pH10": 2929.3,
+        "298K_eps78p4_TZVPPD_pKa9p15_pH9": 16351.8,
+        "298K_eps78p4_TZVPPD_pKa9p15_pH10": 3456.7,
+        "353K_eps60p9_pKa8p97_pH7": 2606.6,
+        "353K_eps60p9_pKa8p97_pH8": 2379.6,
+        "353K_eps60p9_pKa8p97_pH9": 1271.8,
+        "353K_eps60p9_pKa8p97_pH10": 224.95
+      },
+      "winner_298K": "formose_F2_aldol",
+      "safdi_cross_check": {
+        "pH9_pKa9p15": 16351.6,
+        "pH10_pKa9p15": 3456.7
+      }
+    },
+    "model_2_mixed_TS8_Khyd_x_continuum_Kdep": {
+      "description": "Explicit-water TS8 hydration K_hyd=(1-f_free)/f_free multiplied by continuum def2-TZVPD CH2(OH)2 deprotonation K_dep = exp(-dG_1M/RT)/55.5 M.",
+      "K_hyd_TS8_298K": 1075.02,
+      "K_dep_continuum_55p5M_298K_M1": 4206.71,
+      "K_add_mixed_298K_M1": 4522295.2,
+      "ratio_mixed_over_continuum_K_add": 18548.4,
+      "ratios_rF2_over_rR09_1to1_298K_pKa9p54_fixed_ffree": {
+        "pH9": 0.476,
+        "pH10": 0.158
+      },
+      "ratios_rF2_over_rR09_1to1_298K_pKa9p54_mass_conserved": {
+        "pH9": 0.496,
+        "pH10": 0.224,
+        "note": "Exact CH2O reservoir balance [CH2O_tot]=[CH2O_free]*(1/f_free + K_add*[OH-]) accounts for CH2(OH)O- buffering; still decisively favors Cannizzaro (<1)."
+      },
+      "safdi_cross_check": {
+        "K_add_mixed_M1": 4522109.6,
+        "pH9": 0.476,
+        "pH10": 0.158
+      },
+      "winner_298K": "cannizzaro_R09_FLIPPED",
+      "decisive_next_test": "Explicit-water microsolvation of CH2(OH)O-(H2O)n & OH-(H2O)3 (plus CH2(OH)2 + OH-(H2O)n) in exp23 Sprint #2 to settle the 18,548x winner-flipping gap."
+    }
+  },
   "ccsdt_checks": {
     "source_file": "results/rung4_self_copying_loop/exp22_s2_ccsdt_r08taut.json",
     "level": "Gas-phase exact-integral RHF -> frozen-core MP2 -> CCSD -> CCSD(T)/cc-pVDZ",
@@ -1177,7 +1858,8 @@
         "barrier_note": "TS8_CH2O_3H2O_w2",
         "thermo_status": "VERIFIED_PYSCF_CLUSTER_VALLEY",
         "thermo_source": "results/rung3_quantum_hill_referee/scorecard.json",
-        "clebsch_gordan_spin_ok": true
+        "clebsch_gordan_spin_ok": true,
+        "monomer_ch2oh2_valley_source": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json"
       },
       {
         "rxn_id": "R2_enol",
@@ -1186,8 +1868,8 @@
         "barrier_status": "VERIFIED_PYSCF_TS_ONLY_IRC_PENDING",
         "barrier_source": "results/rung4_self_copying_loop/exp22_s1_ts_f1_r08taut.json",
         "barrier_note": "TS_F1_enol_w1 (neutral water-cat channel; OH-/Mg2+ pending)",
-        "thermo_status": "EXPLORATORY_THERMO_ESTIMATE",
-        "thermo_source": "Z_enediol pending in exp22_s1_valleys.json",
+        "thermo_status": "VERIFIED_PYSCF_VALLEY",
+        "thermo_source": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
         "clebsch_gordan_spin_ok": true
       },
       {
@@ -1238,9 +1920,9 @@
         "rxn_id": "R7_R08_taut",
         "equation": "HN_CHOH <-> HCONH2",
         "role": "hcn_drain",
-        "barrier_status": "VERIFIED_PYSCF_TS_ONLY_IRC_PENDING",
-        "barrier_source": "results/rung4_self_copying_loop/exp22_s1_ts_f1_r08taut.json",
-        "barrier_note": "TS_R08_taut",
+        "barrier_status": "VERIFIED_PYSCF_IRC",
+        "barrier_source": "results/rung4_self_copying_loop/exp23_s1_irc_taut_r08w1.json",
+        "barrier_note": "TS_R08_taut bidirectional IRC verified (686.18 ps cplx / 24.50 ns at 55.5 M, H2O sigma=2 exact)",
         "thermo_status": "VERIFIED_PYSCF_VALLEY",
         "thermo_source": "results/rung4_self_copying_loop/exp22_s1_valleys.json",
         "clebsch_gordan_spin_ok": true
@@ -1250,10 +1932,10 @@
         "equation": "CH2O + HCN <-> HOCH2CN",
         "role": "hcn_drain",
         "barrier_status": "VERIFIED_PYSCF_IRC",
-        "barrier_source": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
-        "barrier_note": "TS_R11_strecker_uncat (RC maxF=0.0753 eV/A caveat)",
+        "barrier_source": "results/rung4_self_copying_loop/exp23_s1_irc_taut_r08w1.json",
+        "barrier_note": "TS_R11_strecker_uncat bidirectional IRC verified; RC polished maxF=0.00732 eV/A (Safdi D4 closed)",
         "thermo_status": "VERIFIED_PYSCF_VALLEY",
-        "thermo_source": "results/rung4_self_copying_loop/exp22_s1_irc_r11_r08.json",
+        "thermo_source": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
         "clebsch_gordan_spin_ok": true
       },
       {
@@ -1276,7 +1958,8 @@
         "barrier_note": "pending_TS_R10_mgx_dehyd_w1 (HF seed n_imag=5)",
         "thermo_status": "EXPLORATORY_THERMO_ESTIMATE",
         "thermo_source": "MGX/C3 pending",
-        "clebsch_gordan_spin_ok": true
+        "clebsch_gordan_spin_ok": true,
+        "thermo_note": "MGX valley verified in exp23 S1; C3 (glyceraldehyde/DHA) pending"
       },
       {
         "rxn_id": "R11_c5_tar",
@@ -2270,6 +2953,17 @@
       },
       "D3_h2o_sigma_ideal_2_finding": "IMPORTANT AUDIT CATCH: Safdi S1 flagged adding +RT ln(2) to dG\u2021 of TS_F1_enol_w1 and TS_R08_taut assuming PySCF C1 (sigma=1) had been used. Direct JSON provenance checks prove all three TS files (exp22_s1_ts_f1_r08taut.json H2O G_corr=0.00643151 Ha, sprint3_ts_r08w1.json rot_sym=2, exp22_s1_irc_r11_r08.json CH2O rot_sym=2) ALREADY applied exact sigma_ideal=2. Adding +RT ln(2) on top reverts H2O to uncorrected C1 (sigma=1), doubling t1/2 from 2.17e+13 -> 4.34e+13 yr (TS_F1_enol_w1) and 0.086 -> 0.173 us (TS_R08_taut). Both exact sigma=2 and conservative sigma=1 (+RT ln 2) bounds are reported side-by-side.",
       "D4_TS_R11_RC_max_force_eV_A": 0.075267
+    },
+    "exp23_sprint1_audit": {
+      "source_file": "results/rung4_self_copying_loop/expert_board/exp23_s1_safdi_blind_auditor.json",
+      "verdict": "VETO_FIX_REQUIRED",
+      "exit_gate_recommendation": "KEEP_IN_PROGRESS",
+      "spine_guard_check_drift": "PASS",
+      "spine_guard_self_test": "PASS (7/7 canaries, 0 false alarms)",
+      "sign_bug_line_947_fixed": true,
+      "safdi_d4_closed": true,
+      "safdi_d1_tzvppd_ladder_added": true,
+      "decisive_finding": "Mixed TS8 K_hyd(1075) x continuum K_dep(4207) = K_add 4.52e6 M^-1 (18,548x above continuum 243.81) flips 298 K winner to Cannizzaro (rF2/rR09=0.48 pH 9 / 0.16 pH 10)."
     }
   },
   "hf321g_sprint2_seeds": {
@@ -2373,15 +3067,14 @@
     ]
   },
   "next_run_handoff": {
-    "target_cycle": "exp23_rung4_catalytic_ts_and_valleys",
+    "target_cycle": "exp23_rung4_sprint2_microsolvation_and_ts_closure",
     "priority_queue": [
-      "1. Complete TS_R08_w1 bidirectional IRC + endpoint Hessians (and add physical eps=60.9 SP at 353.15 K) from saved Rung 4 checkpoint.",
-      "2. Converge TS_R09_cannizzaro_anion (CH2(OH)O- + CH2O -> HCOOH + CH3O-) at mandatory def2-SVPD opt/Hess/IRC + def2-TZVPD SP (exp22 HF/3-21G seed n_imag=3).",
-      "3. Converge alkaline/enolate formose C-C coupling & fission: TS_F2_aldol_enolate_CH2O and TS_F5_retro_aldol_C4 at def2-SVPD/TZVPD (exp22 HF/3-21G seed n_imag=3).",
-      "4. Converge Mg2+-chelated enolization TS_F1_enol_Mg2plus (exp22 HF/3-21G seed n_imag=5) to test whether divalent metal catalysis cracks the 2.17e+13 yr pH 7 neutral enolization wall.",
-      "5. Converge parasitic dehydration TS_R10_mgx_dehyd_w1 (exp22 HF/3-21G seed n_imag=5) and finish IRCs for TS_F1_enol_w1 and TS_R08_taut (+ 10-step BFGS polish on TS_R11 RC endpoint maxF 0.0753 -> <0.03 eV/A).",
-      "6. Relax and verify N_imag=0 for the remaining 8 neutral/anion valleys (HOCH2CN, CH2_OH_2, Z_enediol, MGX, DHA, glyceraldehyde, erythrulose, C3_enolate), using def2-SVPD/TZVPD for C3_enolate.",
-      "7. Add 353.15 K RRHO barrier for R1_hyd (TS8), run diffuse-basis CCSD(T) check on zwitterionic TS_R11_strecker_uncat (T1=0.0246), and def2-TZVPPD spot-check on R9_cannizzaro_alkaline (+2.76 kcal/mol SVPD/TZVPD spread)."
+      "1. TS_R09_cannizzaro_anion final polish (maxF 0.204 -> <0.03 eV/A) + exact analytical def2-SVPD Hessian (n_imag=1) + bidirectional IRC from exp23_TS_R09_final_state.pkl.",
+      "2. TS_F2_aldol_enolate_CH2O DF-B3LYP/def2-SVPD relaxation (maxF 1.92 -> <0.03 eV/A) + exact analytical Hessian (n_imag=1) + C3 alkoxide product valley + bidirectional IRC.",
+      "3. Decisive explicit-water microsolvation check of CH2(OH)O-(H2O)3 & OH-(H2O)3 (and CH2(OH)2 + OH-(H2O)3) to settle the 18,548x continuum-vs-TS8 K_add winner flip (formose vs Cannizzaro) and GA pKa non-plateau.",
+      "4. Complete TS_R08_w1 bidirectional IRC + endpoint Hessians (and confirm eps=60.9 SP at 353.15 K).",
+      "5. Converge TS_F5_retro_aldol_C4 (def2-SVPD/TZVPD) and TS_F1_enol_Mg2plus (divalent metal check against the 2.17e+13 yr pH 7 neutral enolization wall).",
+      "6. Relax and verify N_imag=0 for remaining 4 pending valleys: DHA, glyceraldehyde, erythrulose, and C3_enolate (def2-SVPD/TZVPD)."
     ],
     "pkl_checkpoints_on_disk": [
       {
@@ -2399,6 +3092,18 @@
       {
         "path": "results/rung4_self_copying_loop/checkpoints/_pkl_exp22/exp22_f1_step_a.pkl",
         "bytes": 10758
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/_pkl_exp23/exp23_TS_R09_cannizzaro_anion_svpd_state.pkl",
+        "bytes": 372963
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/_pkl_exp23/exp23_TS_R09_final_state.pkl",
+        "bytes": 553828
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/_pkl_exp23/exp23_TS_R09_svpd_polished_state.pkl",
+        "bytes": 553513
       },
       {
         "path": "results/rung4_self_copying_loop/checkpoints/exp22_s1_TS_R11_strecker_uncat_irc_minus.pkl",
@@ -2435,23 +3140,47 @@
       {
         "path": "results/rung4_self_copying_loop/checkpoints/exp22_s1_mon_HN_CHOH.pkl",
         "bytes": 4397
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_TS_R08_taut_irc_minus.pkl",
+        "bytes": 13424
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_TS_R08_taut_irc_minus_state.pkl",
+        "bytes": 117584
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_TS_R08_taut_irc_plus.pkl",
+        "bytes": 12388
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_TS_R08_taut_irc_plus_state.pkl",
+        "bytes": 115951
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_mon_HCONH2.pkl",
+        "bytes": 4373
+      },
+      {
+        "path": "results/rung4_self_copying_loop/checkpoints/exp23_s1_r11_rc_polished.pkl",
+        "bytes": 18496
       }
     ]
   },
   "transparent_caveats": [
-    "EXIT GATE STRICTLY NOT PASSED (PARTIAL_PROGRESS_IN_PROGRESS): 1/8 Rung 4 transition states have completed bidirectional IRC closure (TS_R11_strecker_uncat IRC-verified; TS_R08_w1, TS_F1_enol_w1, TS_R08_taut awaiting IRC); 5/11 ODE reactions carry DFT TS barriers (incl. neutral R2_enol) and 2/11 are IRC-verified.",
-    "CCSD(T) TS-ONLY MAE DISCLOSURE: Combined 5-check MAE = 3.4658 kcal/mol passes <= 4.0 (3 valleys MAE = 2.7529), but the 2-TS subset alone is 4.5351 kcal/mol (> 4.0), driven by zwitterionic TS_R11_strecker_uncat (-7.5241 kcal/mol, T1 = 0.024566). Derived sum HCN + H2O -> HCONH2 is excluded from MAE; R7_R08_taut shares HN_CHOH with R_hcn_hydrolysis_step1.",
-    "D1 ANION BASIS SPREAD (RESOLVED BY TZVPD MANDATE): Bare def2-SVPD exceeds the 0.5 kcal/mol spread threshold on 3 steps (R2_deprot_GA, R9_cannizzaro_alkaline, R9_formic_deprot); all anionic reaction free energies mandate def2-TZVPD//def2-SVPD single points.",
-    "D2 / BUG-S3-02 NEUTRAL BSSE JUMPS: Bare def2-SVP underestimates H-bonded barriers severely (TS_R08_w1 +14.5358, TS_R08_taut +9.2400 sign flip, TS_F1_enol_w1 +7.8170 kcal/mol vs def2-TZVP); bare def2-SVP barriers are banned from ODE ingestion.",
-    "D3 H2O ROTATIONAL SYMMETRY (SIGMA=2) SIGN NOTE: All three exp22/exp21 H-bond TS files already applied exact sigma_ideal=2 for H2O/CH2O reactants. Raising reactant H2O from sigma=1 to sigma=2 lowers dG\u2021 by -0.4107 kcal/mol (2.0x faster, NOT slower) relative to raw C1 (sigma=1).",
-    "D4 & MEDIUM DISCLOSURES: TS_R11 RC endpoint maxF=0.075267 eV/A (> 0.030 preferred, N_imag=0); R1_hyd at 353.15 K reuses TS8's 298.15 K dG\u2021 cluster barrier (16.9461 kcal/mol); TS_R08_w1 eps=60.9 SP in exp22_s2_kinetics_and_fixes.json reused eps=78.4 (fresh eps=60.9 in exp22_s1_irc_r11_r08.json gives dG\u2021=44.9372 vs 44.9790 kcal/mol).",
-    "METHANEDIOL-CORRECTED FORMOSE DRIVING FORCE & DILUTE PENALTY: Net 2 CH2(OH)2(1M) -> C2(1M) + 2 H2O(55.5M) is only -0.5767 kcal/mol downhill (zero RT ln 55.5 double-counting confirmed by Safdi S2). K_eff = 2.6468 M^-1 gives 27.68% C conversion at 0.1 M total CH2O, falling to 0.52% at 1 mM.",
-    "HF/3-21G SPRINT #2 SEEDS: All 4 seeds in checkpoints/exp22_hf321g_seeds.json carry n_imag = 3..5 (seed_n_imag_1_verified = false) and require DFT P-RFO refinement."
+    "EXIT GATE STRICTLY NOT PASSED (PARTIAL_PROGRESS_IN_PROGRESS): 2/8 Rung 4 transition states have completed bidirectional IRC closure (TS_R11_strecker_uncat & TS_R08_taut; TS_R08_w1 & TS_F1_enol_w1 TS-only); 5/11 ODE reactions carry DFT TS barriers and 3/11 are IRC-verified.",
+    "IN-PROGRESS UNVERIFIED TS SCAFFOLDS: TS_R09_cannizzaro_anion (Bofill n_imag=1, maxF=0.204 eV/A, hess_exact=false) and TS_F2_aldol_enolate_CH2O (n_imag=2, maxF=1.92 eV/A, HF/3-21G gas-phase placeholder thermo, symmetric Eckart fallback) are strictly marked ts_verified=false.",
+    "WINNER-FLIPPING K_add UNCERTAINTY (18,548x): Pure continuum K_add=243.81 M^-1 favors formose F2 (rF2/rR09=8.8e3 pH 9 / 2.9e3 pH 10 at 298 K; 1.64e4 at pH 9 with TZVPPD pKa=9.15), whereas mixed TS8 K_hyd=1075 x continuum K_dep=4207 = 4.52e6 M^-1 flips 298 K winner to Cannizzaro (rF2/rR09=0.48 pH 9 / 0.16 pH 10). Explicit-water microsolvation in Sprint #2 is decisive.",
+    "SAFDI EXP23 S1 SIGN-BUG FIX & D1/D4 CLOSURES: Fixed `-` -> `+ math.log10(qc.BULK_WATER_M)` at src/rung4_exp23_s1_alkaline_race.py:947 (353K_eps78p4 pKa(GA) 5.528 -> 9.017; primary 298K/353K_eps60p9 unaffected). TS_R11 RC polish (maxF 0.0753 -> 0.00732 eV/A) closed Safdi D4. TZVPPD ladder confirmed Cannizzaro/formic/methoxide plateau (<=0.044 kcal/mol) while R2_deprot_GA (-0.533 kcal/mol; pKa 9.93 -> 9.54 -> 9.15) still needs explicit water.",
+    "CCSD(T) TS-ONLY MAE DISCLOSURE (preserved from exp22): Combined 5-check MAE = 3.4658 kcal/mol passes <= 4.0 (3 valleys MAE = 2.7529), while 2-TS subset alone is 4.5351 kcal/mol (> 4.0), driven by zwitterionic TS_R11_strecker_uncat (-7.5241 kcal/mol, T1 = 0.024566).",
+    "NEUTRAL BSSE & METHANEDIOL SINK DISCLOSURES (preserved): Bare def2-SVP underestimates H-bonded barriers (TS_R08_w1 +14.54, TS_R08_taut +9.06/+9.24, TS_F1_enol_w1 +7.82 kcal/mol vs TZVP) and is banned from ODE ingestion. Net 2 CH2(OH)2(1M) -> C2(1M) + 2 H2O(55.5M) = -0.5767 kcal/mol; R_mgx_from_CH2O_GA = -18.8556 kcal/mol (strong tar sink).",
+    "D3 H2O ROTATIONAL SYMMETRY (SIGMA=2) VERIFIED EXACT: TS_R08_taut IRC verifies H2O sigma=2 lowers dG\u2021 by exactly -0.4107 kcal/mol at 298.15 K (-0.4864 at 353.15 K, 2.000x faster). CH2(OH)2 C2 symmetry sigma=2 (+0.4107 kcal/mol) applied identically."
   ],
   "deliverables": {
     "scorecard_json": "results/rung4_self_copying_loop/scorecard.json",
     "offline_3d_html_lab": "docs/toys/rung4_self_copying_loop.html",
     "toy_html_bytes": 131335,
-    "toy_html_external_cdns": 0
+    "toy_html_external_cdns": 0,
+    "toy_html_exists": true
   }
 }
