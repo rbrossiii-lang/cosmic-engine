@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px; height: 560px; overflow: hidden;
+    background: #FFFFFF; color: #111111;
+    font-family: "Inter", "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+  <rect width="960" height="560" fill="#FFFFFF" />
+
+  <!-- Single declarative sentence-case heading -->
+  <text x="48" y="48" font-size="21.5" font-weight="600" fill="#111111" letter-spacing="-0.02em">
+    At neutral pH 7, key origins reactions freeze past the age of the universe
+  </text>
+
+  <!-- Minimal inline legend directly aligned top-right -->
+  <circle cx="548" cy="79" r="4.5" fill="#1D5F8A" />
+  <text x="558" y="83" font-size="11.5" fill="#575B5F">Faster than 80 yr</text>
+  <circle cx="672" cy="79" r="4.5" fill="#B24A3B" />
+  <text x="682" y="83" font-size="11.5" fill="#575B5F">Past universe age</text>
+  <circle cx="798" cy="79" r="4.5" fill="#FFFFFF" stroke="#B24A3B" stroke-width="1.8" />
+  <text x="808" y="83" font-size="11.5" fill="#575B5F">With water mask</text>
+
+  <!-- Scale mapping: log10(t_half / s) in [-9, 28] -> x in [272, 901] => 17.0 px per decade -->
+  <!-- x(v) = 272 + (v + 9) * 17.0 -->
+  <!-- Check landmarks:
+       -8 -> 289
+       -4 -> 357
+        0 -> 425
+        4 -> 493
+        8 -> 561
+       12 -> 629
+       16 -> 697
+       20 -> 765
+       24 -> 833
+       28 -> 901
+       Human lifetime 80 yr = 2.525e9 s -> 9.402 -> 584.8
+       Age of universe 13.8B yr = 4.355e17 s -> 17.639 -> 724.9
+       TS_R08_taut (86.4 ns) = 8.639e-8 s -> -7.064 -> 304.9
+       TS8 (0.146 s) = 0.1457 s -> -0.837 -> 410.8
+       TS_R08_w1 (44.7B yr) = 1.409e18 s -> 18.149 -> 733.5
+       TS_F1_enol_w1 (21.7T yr) = 6.841e20 s -> 20.835 -> 779.2
+       TS_R11 unmasked (4.67Q yr) = 1.474e23 s -> 23.168 -> 818.9
+       TS_R11 masked (5.03e18 yr) = 1.586e26 s -> 26.200 -> 870.4
+  -->
+
+  <!-- Vertical reference grid hairlines at major uniform log ticks -->
+  <line x1="289" y1="126" x2="289" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="357" y1="126" x2="357" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="425" y1="126" x2="425" y2="482" stroke="#E2E6EA" stroke-width="1" />
+  <line x1="493" y1="126" x2="493" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="561" y1="126" x2="561" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="629" y1="126" x2="629" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="697" y1="126" x2="697" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="765" y1="126" x2="765" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="833" y1="126" x2="833" y2="482" stroke="#F0F2F5" stroke-width="1" />
+  <line x1="901" y1="126" x2="901" y2="482" stroke="#F0F2F5" stroke-width="1" />
+
+  <!-- Landmark vertical hairlines -->
+  <!-- 1 human lifetime (80 yr) -->
+  <line x1="584.8" y1="122" x2="584.8" y2="482" stroke="#8C939A" stroke-width="1.2" stroke-dasharray="4,3" />
+  <text x="584.8" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#575B5F">1 human lifetime</text>
+  <text x="584.8" y="119" text-anchor="middle" font-size="10.5" fill="#7A8086">80 yr</text>
+
+  <!-- Age of the universe (13.8B yr) -->
+  <line x1="724.9" y1="122" x2="724.9" y2="482" stroke="#111111" stroke-width="1.4" />
+  <text x="724.9" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">Age of the universe</text>
+  <text x="724.9" y="119" text-anchor="middle" font-size="10.5" fill="#575B5F">13.8 billion yr</text>
+
+  <!-- Row 1: TS_R08_taut -->
+  <line x1="272" y1="166" x2="901" y2="166" stroke="#ECEFF2" stroke-width="1" />
+  <text x="256" y="162" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Formimidic acid → formamide</text>
+  <text x="256" y="179" text-anchor="end" font-size="11" fill="#7A8086">TS_R08_taut · H₂O-assisted flip</text>
+  <circle cx="304.9" cy="166" r="6" fill="#1D5F8A" stroke="#FFFFFF" stroke-width="1.5" />
+  <rect x="316" y="154" width="128" height="22" fill="#FFFFFF" />
+  <text x="319" y="170" font-size="12.5" font-weight="600" fill="#1D5F8A">86 ns</text>
+  <text x="357" y="170" font-size="11" fill="#575B5F">(8.64×10⁻⁸ s)</text>
+
+  <!-- Row 2: TS8 hydration mask -->
+  <line x1="272" y1="236" x2="901" y2="236" stroke="#ECEFF2" stroke-width="1" />
+  <text x="256" y="232" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Formaldehyde water-mask snap</text>
+  <text x="256" y="249" text-anchor="end" font-size="11" fill="#7A8086">TS8 (Rung 3) · locks 99.91% of food</text>
+  <circle cx="410.8" cy="236" r="6" fill="#1D5F8A" stroke="#FFFFFF" stroke-width="1.5" />
+  <rect x="422" y="224" width="54" height="22" fill="#FFFFFF" />
+  <text x="426" y="240" font-size="12.5" font-weight="600" fill="#1D5F8A">0.15 s</text>
+
+  <!-- Row 3: TS_R08_w1 cyanide breakdown -->
+  <line x1="272" y1="306" x2="901" y2="306" stroke="#ECEFF2" stroke-width="1" />
+  <text x="256" y="302" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Cyanide breakdown</text>
+  <text x="256" y="319" text-anchor="end" font-size="11" fill="#7A8086">TS_R08_w1 · HCN + 2 H₂O</text>
+  <circle cx="733.5" cy="306" r="6" fill="#B24A3B" stroke="#FFFFFF" stroke-width="1.5" />
+  <rect x="744" y="294" width="144" height="22" fill="#FFFFFF" />
+  <text x="747" y="310" font-size="12.5" font-weight="600" fill="#B24A3B">44.7B yr</text>
+  <text x="802" y="310" font-size="11" fill="#575B5F">(1.41×10¹⁸ s)</text>
+
+  <!-- Row 4: TS_F1_enol_w1 neutral sugar loop start -->
+  <line x1="272" y1="376" x2="901" y2="376" stroke="#ECEFF2" stroke-width="1" />
+  <text x="256" y="372" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Neutral sugar loop start</text>
+  <text x="256" y="389" text-anchor="end" font-size="11" fill="#7A8086">TS_F1_enol_w1 · water-bridged</text>
+  <circle cx="779.2" cy="376" r="6" fill="#B24A3B" stroke="#FFFFFF" stroke-width="1.5" />
+  <!-- Place label cleanly to the left of universe line? Or right? Right of 779 has 122px, put concise above dot + seconds below -->
+  <rect x="789" y="364" width="128" height="22" fill="#FFFFFF" />
+  <text x="792" y="380" font-size="12.5" font-weight="600" fill="#B24A3B">21.7T yr</text>
+  <text x="847" y="380" font-size="11" fill="#575B5F">(6.84×10²⁰ s)</text>
+
+  <!-- Row 5: TS_R11 Strecker C-C (unmasked 4.67Q yr -> masked 5.03e18 yr) -->
+  <line x1="272" y1="446" x2="901" y2="446" stroke="#ECEFF2" stroke-width="1" />
+  <text x="256" y="442" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Uncatalyzed Strecker C–C</text>
+  <text x="256" y="459" text-anchor="end" font-size="11" fill="#7A8086">TS_R11 · CH₂O + HCN at 0.1 M</text>
+  <!-- Horizontal water-mask slowdown segment -->
+  <line x1="818.9" y1="446" x2="864.4" y2="446" stroke="#B24A3B" stroke-width="1.6" stroke-dasharray="3,2.5" />
+  <polygon points="864,446 857.5,442.5 857.5,449.5" fill="#B24A3B" />
+  <!-- Solid dot unmasked -->
+  <circle cx="818.9" cy="446" r="6" fill="#B24A3B" stroke="#FFFFFF" stroke-width="1.5" />
+  <!-- Open dot masked -->
+  <circle cx="870.4" cy="446" r="6" fill="#FFFFFF" stroke="#B24A3B" stroke-width="2.1" />
+  <!-- Crisp non-overlapping annotations strictly clear of universe line (x=724.9) -->
+  <rect x="752" y="407" width="72" height="30" fill="#FFFFFF" />
+  <text x="818.9" y="420" text-anchor="end" font-size="12" font-weight="600" fill="#B24A3B">4.67Q yr</text>
+  <text x="818.9" y="433" text-anchor="end" font-size="9.8" fill="#575B5F">unmasked</text>
+  <text x="818.9" y="468" text-anchor="end" font-size="10.2" fill="#575B5F">(1.47×10²³ s)</text>
+  <rect x="836" y="407" width="84" height="18" fill="#FFFFFF" />
+  <text x="876" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B24A3B">5.03×10¹⁸ yr</text>
+  <text x="844.6" y="438" text-anchor="middle" font-size="9.5" fill="#B24A3B">1,076×</text>
+  <rect x="846" y="456" width="60" height="16" fill="#FFFFFF" />
+  <text x="876" y="468" text-anchor="middle" font-size="10.2" fill="#B24A3B">with mask</text>
+
+  <!-- Quiet callout connecting fast flip vs slow breakdown -->
+  <text x="304.9" y="141" text-anchor="start" font-size="10.5" fill="#7A8086">Fastest step · room temperature (25 °C), pH 7</text>
+
+  <!-- X-axis baseline & uniform log10 ticks -->
+  <line x1="272" y1="482" x2="908" y2="482" stroke="#111111" stroke-width="1.2" />
+  <g font-size="11" fill="#575B5F" text-anchor="middle">
+    <line x1="289" y1="482" x2="289" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="289" y="504">10⁻⁸</text>
+
+    <line x1="357" y1="482" x2="357" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="357" y="504">10⁻⁴</text>
+
+    <line x1="425" y1="482" x2="425" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="425" y="504">1 s</text>
+
+    <line x1="493" y1="482" x2="493" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="493" y="504">10⁴</text>
+
+    <line x1="561" y1="482" x2="561" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="561" y="504">10⁸</text>
+
+    <line x1="629" y1="482" x2="629" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="629" y="504">10¹²</text>
+
+    <line x1="697" y1="482" x2="697" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="697" y="504">10¹⁶</text>
+
+    <line x1="765" y1="482" x2="765" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="765" y="504">10²⁰</text>
+
+    <line x1="833" y1="482" x2="833" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="833" y="504">10²⁴</text>
+
+    <line x1="901" y1="482" x2="901" y2="488" stroke="#111111" stroke-width="1" />
+    <text x="901" y="504">10²⁸</text>
+  </g>
+
+  <text x="590" y="531" text-anchor="middle" font-size="12" fill="#575B5F">
+    Reaction half-life in liquid water at 25 °C, pH 7 (seconds, uniform log₁₀ scale; exact σ = 2 symmetry for H₂O)
+  </text>
+</svg>
+</body>
+</html>

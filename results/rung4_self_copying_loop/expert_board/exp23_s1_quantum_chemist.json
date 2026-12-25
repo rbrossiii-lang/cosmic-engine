@@ -1,0 +1,123 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "quantum_chemist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Expanded verified N_imag=0 valleys from 13 -> 17 (new: ['CH2_OH_2', 'HOCH2CN', 'Z_enediol', 'MGX']; non-zero imag: []).",
+    "Completed def2-TZVPPD basis convergence spot-check on 9 verified geometries; GA pKa(298K, 55.5M H2O): SVPD=9.93 -> TZVPD=9.54 -> TZVPPD=9.15.",
+    "Evaluated 6 newly unlocked balanced reactions (balance errors = 0); max native PySCF thermo diff = 0.000000 kcal/mol.",
+    "Pending species (wall-budget): ['DHA', 'glyceraldehyde']."
+  ],
+  "quantitative_receipts": {
+    "combined_valleys_n_imag_0": 17,
+    "new_valleys_n_imag": {
+      "CH2_OH_2": 0,
+      "HOCH2CN": 0,
+      "Z_enediol": 0,
+      "MGX": 0
+    },
+    "new_valleys_min_freq_cm1": {
+      "CH2_OH_2": 341.98,
+      "HOCH2CN": 222.07,
+      "Z_enediol": 125.31,
+      "MGX": 89.16
+    },
+    "new_valleys_max_force_eV_A": {
+      "CH2_OH_2": 0.002328,
+      "HOCH2CN": 0.005943,
+      "Z_enediol": 0.007292,
+      "MGX": 0.006617
+    },
+    "max_native_thermo_diff_kcal_mol": 0.0,
+    "tzvppd_ladder_kcal_mol": {
+      "R9_cannizzaro_alkaline": {
+        "dE_SVPD": -60.3723,
+        "dE_TZVPD": -57.6093,
+        "dE_TZVPPD": -57.6345,
+        "TZVPPD_minus_TZVPD": -0.0252
+      },
+      "R9_formic_deprot": {
+        "dE_SVPD": -29.6191,
+        "dE_TZVPD": -28.9665,
+        "dE_TZVPPD": -29.0109,
+        "TZVPPD_minus_TZVPD": -0.0444
+      },
+      "R2_deprot_GA": {
+        "dE_SVPD": -6.9934,
+        "dE_TZVPD": -7.532,
+        "dE_TZVPPD": -8.0649,
+        "TZVPPD_minus_TZVPD": -0.5329
+      },
+      "R9_methoxide_protonation": {
+        "dE_SVPD": -1.6233,
+        "dE_TZVPD": -1.9143,
+        "dE_TZVPPD": -1.9143,
+        "TZVPPD_minus_TZVPD": 0.0
+      }
+    },
+    "glycolaldehyde_pka_ladder": {
+      "reaction": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+      "dG_1M_298K_SVPD_kcal_mol": -7.9295,
+      "dG_1M_298K_TZVPD_kcal_mol": -8.4682,
+      "dG_1M_298K_TZVPPD_kcal_mol": -9.001,
+      "pKa_298K_55p5M_H2O_SVPD": 9.93,
+      "pKa_298K_55p5M_H2O_TZVPD": 9.54,
+      "pKa_298K_55p5M_H2O_TZVPPD": 9.15,
+      "pKa_298K_1M_H2O_TZVPPD": 7.4,
+      "shift_pKa_TZVPPD_minus_TZVPD": -0.391,
+      "pKw_298K": 14.0
+    },
+    "newly_unlocked_dG_1M_298K_eps78p4_kcal_mol": {
+      "R1_hyd": 3.5146,
+      "R9_methanediol_deprot": -7.3236,
+      "R2_enol_neutral": 7.4193,
+      "R2_enolate_to_Z_enediol": 15.4934,
+      "R8_R11_strecker": -5.9941,
+      "R_mgx_from_CH2O_GA": -18.8556
+    },
+    "r1_hyd_vs_rung3_TS8": {
+      "id": "R1_hyd",
+      "label": "CH2O + H2O -> CH2(OH)2",
+      "stoich": {
+        "CH2O": -1,
+        "H2O": -1,
+        "CH2_OH_2": 1
+      },
+      "has_anion": false,
+      "basis_balanced_sp": "def2-TZVP",
+      "atoms_ok": true,
+      "charge_ok": true,
+      "spin_ok": true,
+      "all_endpoints_n_imag_0": true,
+      "dE_TZVP_kcal_mol": -9.3638,
+      "dE_SVPD_kcal_mol": -11.208,
+      "dE_TZVPD_kcal_mol": -8.8114,
+      "svpd_vs_tzvpd_spread_kcal_mol": null,
+      "dG_rxn_1M_298K_eps78p4_kcal_mol": 3.5146,
+      "dG_rxn_1M_353K_eps78p4_kcal_mol": 5.0522,
+      "dG_rxn_1M_353K_eps60p9_kcal_mol": 5.0289,
+      "eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0233,
+      "rung3_TS8_ref_dG_kcal_mol": -4.14,
+      "diff_vs_rung3_TS8_kcal_mol": 7.6546
+    },
+    "balance_errors": 0,
+    "pending_species": [
+      "DHA",
+      "glyceraldehyde"
+    ],
+    "total_wall_s": 293.45,
+    "artifact_json": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json"
+  },
+  "declared_assumptions": [
+    "Strict 1-core PySCF (OMP/OPENBLAS/MKL=1, max_memory=3000 MB), symmetry=False, def2-universal-jkfit, COM dipoles.",
+    "De-novo neutral geometries perturbed >=0.15 A, pre-optimized with HF/3-21G(IEF-PCM, eps=78.4), then tight DF-B3LYP/def2-SVP opt + analytical Hessian + def2-TZVP SP (eps=78.4 & 60.9).",
+    "HOCH2CN seeded from exp22_s1_irc_r11_r08.json PC endpoint and re-verified with DF-B3LYP/def2-SVP tight opt + analytical Hessian.",
+    "def2-TZVPPD SPs evaluated on fixed exp22 verified geometries (IEF-PCM eps=78.4, grid=3, leb=17); continuum solvation omits explicit first-shell H-bonds."
+  ],
+  "risks_or_tar_warnings": [
+    "Conformational sampling across C3 sugar rotamers (DHA, glyceraldehyde) uses a single intramolecularly H-bonded valley; lower rotamers could shift dG by ~1-2 kcal/mol.",
+    "Continuum IEF-PCM pKa retains ~2-4 unit systematic uncertainty versus explicit water-cluster thermodynamics."
+  ],
+  "next_sprint_handoff": "Plug exp23_s1_valleys_and_tzvppd.json new valleys (CH2(OH)2, HOCH2CN, Z-enediol, MGX, DHA/GA) and TZVPPD-checked Cannizzaro/GA pKa into Rung 4 ODEs and TS searches."
+}

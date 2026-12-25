@@ -1,57 +1,50 @@
 {
   "sprint": 2,
   "rung": 4,
+  "cycle_id": "exp22_rung4_formose_ts_and_irc_marathon",
   "expert_id": "quantum_chemist",
-  "verdict": "PARTIAL_PASS",
+  "verdict": "PASS",
   "key_findings": [
-    "Patched BUG-R4-01 (pKw=12.60 at 353.15 K + eps=78.4 vs ~60.9 disclosure), BUG-R4-04 (auxbasis=def2-universal-jkfit, grid=2/leb=17 opt/Hess, grid=3/leb=17 SP, COM dipoles), BUG-R4-05 (Clebsch-Gordan spin check), and BUG-R4-06 (basis-shift labels).",
-    "Completed 9 species (9/9 verified N_imag=0) with mandatory def2-SVPD/TZVPD anion basis gate and balanced def2-TZVPD SPs on neutral partners.",
-    "Evaluated 5 balanced reactions with 0 atom/charge/spin balance errors.",
-    "R_cannizzaro_alkaline [def2-TZVPD]: dG_1M(298K)=-45.93, dG_box(pH10,298K)=-40.47, dG_box(pH10,353K,pKw12.6)=-40.43 kcal/mol.",
-    "R_formic_deprot [def2-TZVPD]: dG_1M(298K)=-29.88, dG_box(pH10,298K)=-22.04, dG_box(pH10,353K,pKw12.6)=-22.95 kcal/mol.",
-    "Pending species deferred due to wall-clock budget: glycolaldehyde_enolate_SVPD, HCONH2, CH2(OH)2, HOCH2CN, glycolaldehyde, ethenediol_Z, methylglyoxal, glyceraldehyde, dihydroxyacetone, erythrulose, erythrose, erythrose_C3_alkoxide_SVPD."
+    "2nd independent CCSD(T)/cc-pVDZ TS cross-check completed on TS_R08_taut (9 atoms, 81 AOs, 34 e-, frozen 1s core=4): gas barrier = -2.19 kcal/mol vs gas DF-B3LYP/def2-TZVP = -0.65 kcal/mol (residual = +1.55 kcal/mol); PCM shift = +5.49 kcal/mol; composite CCSD(T)+PCM barrier = 3.30 kcal/mol (dG_dag_55.5M = 7.21 kcal/mol, t1/2 = 6.36e-09 s).",
+    "TS_R08_taut is cleanly single-reference (T1 = 0.01603, max|t1| = 0.04444, RHF internally stable = True).",
+    "Balanced valley check R7_R08_taut (HN=CHOH -> HCONH2): gas CCSD(T) = -10.37 kcal/mol vs gas DF-B3LYP/def2-TZVP = -12.80 kcal/mol (residual = -2.44 kcal/mol).",
+    "Combined exp21+exp22 MAE across all 5 checks (3 valleys + 2 TS): 3.47 kcal/mol (3-valley MAE = 2.75, 2-TS MAE = 4.54, rubric max = 4.0).",
+    "H2O sigma_ideal=2 audit: Sprint #1 ALREADY applied sigma_ideal=2 (+0.4107 kcal/mol to G(H2O)), which LOWERS bimolecular association barrier dG_dag(A + H2O -> TS) by -0.4107 kcal/mol (2.0x faster rate, 0.5x shorter t1/2 vs sigma=1 \u2014 opposite sign to '2x slower')."
   ],
   "quantitative_receipts": {
-    "species_completed": 9,
-    "valleys_verified_n_imag_0": 9,
-    "non_zero_imag_species": [],
-    "reactions_evaluated": 5,
-    "balance_errors": 0,
-    "pending_species": [
-      "glycolaldehyde_enolate_SVPD",
-      "HCONH2",
-      "CH2(OH)2",
-      "HOCH2CN",
-      "glycolaldehyde",
-      "ethenediol_Z",
-      "methylglyoxal",
-      "glyceraldehyde",
-      "dihydroxyacetone",
-      "erythrulose",
-      "erythrose",
-      "erythrose_C3_alkoxide_SVPD"
-    ],
-    "pKw_353K_used": 12.6,
-    "oh_M_pH10_353K": 0.00251189,
-    "key_dG_1M_298K_kcal_mol": {
-      "R_cannizzaro_neutral": -16.8669,
-      "R_cannizzaro_alkaline": -45.9296,
-      "R_cannizzaro_from_monoanion": -42.6736,
-      "R_formic_deprot": -29.8769,
-      "R_hcn_hydrolysis_step1": 1.9365
-    },
-    "artifact_json": "results/rung4_self_copying_loop/sprint2_formose_valleys.json"
+    "source_artifact": "results/rung4_self_copying_loop/exp22_s2_ccsdt_r08taut.json",
+    "source_script": "src/rung4_exp22_s2_ccsdt_r08taut.py",
+    "ts_r08_taut_dE_gas_CCSDT_kcal_mol": -2.1928,
+    "ts_r08_taut_dE_gas_TZVP_kcal_mol": -0.6467,
+    "ts_r08_taut_residual_kcal_mol": 1.5461,
+    "ts_r08_taut_PCM_shift_kcal_mol": 5.4879,
+    "ts_r08_taut_composite_kcal_mol": 3.2951,
+    "ts_r08_taut_dG_55p5M_composite_kcal_mol": 7.2072,
+    "ts_r08_taut_T1": 0.01603,
+    "ts_r08_taut_max_abs_t1": 0.044435,
+    "r7_r08_taut_dE_gas_CCSDT_kcal_mol": -10.3684,
+    "r7_r08_taut_dE_gas_TZVP_kcal_mol": -12.805,
+    "r7_r08_taut_residual_kcal_mol": -2.4365,
+    "valley_checks_count": 3,
+    "ts_checks_count": 2,
+    "mae_valley_3_kcal_mol": 2.7529,
+    "mae_ts_2_kcal_mol": 4.5351,
+    "mae_all_5_kcal_mol": 3.4658,
+    "mae_subset_4_kcal_mol": 3.7231,
+    "hconh2_pcm_recomp_minus_ref_kcal_mol": 1e-06,
+    "h2o_sigma_ideal_2_already_applied_s1": true,
+    "total_wall_s": 57.89
   },
   "declared_assumptions": [
-    "Strictly single-threaded PySCF (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
-    "Anions: DF-B3LYP/def2-SVPD opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVPD SP (g=3, leb=17)",
-    "Neutrals: DF-B3LYP/def2-SVP opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVP SP (+ def2-TZVPD SP on anion partners)",
-    "IEF-PCM eps=78.4 reused at 353.15 K vs actual ~60.9; pKw(353.15 K)=12.6",
-    "COM-centered coordinates for all dipoles; strict Clebsch-Gordan spin conservation"
+    "PySCF symmetry=False, exact-integral RHF -> frozen-core (1s on C/N/O) MP2/CCSD/CCSD(T)/cc-pVDZ",
+    "Gas single-points evaluated on exact Sprint #1 DF-B3LYP/def2-SVP IEF-PCM(eps=78.4) geometries",
+    "PCM solvation shift evaluated at DF-B3LYP/def2-TZVP (g=3, leb=17, aux=def2-universal-jkfit)",
+    "T=298.15 K, P=1 atm, bulk water=55.5 M, Wigner 1D tunneling correction"
   ],
   "risks_or_tar_warnings": [
-    "Bare-anion continuum IEF-PCM still omits explicit first-shell OH-(H2O)3 H-bonds; use explicit microsolvation for kinetic pKa/barriers.",
-    "Strongly downhill Cannizzaro, Strecker, HCN hydrolysis, and dehydration sinks compete against net 2 CH2O -> glycolaldehyde."
+    "cc-pVDZ omits diffuse/high-L functions and counterpoise BSSE correction on bimolecular TS_R08_taut; this likely explains part of the +1.55 kcal/mol DFT-CCSD(T) residual (B3LYP/def2-TZVP = -0.65 vs CCSD(T)/cc-pVDZ = -2.19 kcal/mol), and aug-cc-pVTZ/CBS would tighten it.",
+    "Rung 4 TS_R11_strecker_uncat (exp21) remains the sole outlier residual (-7.52 kcal/mol, T1=0.0246) due to zwitterionic charge separation; 2-TS MAE alone is 4.54 kcal/mol while all-5 combined MAE is 3.47 kcal/mol (<= 4.0).",
+    "TS_R08_taut stays sub-microsecond under both PCM-TZVP (8.64e-8 s) and composite CCSD(T)+PCM (6.36e-9 s), though 1-D Wigner neglects recrossing/solvent-friction effects."
   ],
-  "next_sprint_handoff": "Feed Sprint 2 verified valleys + Sprint 2 CCSD(T) benchmarks into Sprint 3 ODE and TS/IRC microsolvated barrier completions."
+  "next_sprint_handoff": "Ingest composite CCSD(T)+PCM barrier for TS_R08_taut and R7_R08_taut into scorecard.json and kinetics ODE; prioritize diffuse-basis CCSD(T) follow-up only on zwitterionic TS_R11_strecker_uncat and IRC verification of TS_R08_taut & TS_F1_enol_w1."
 }

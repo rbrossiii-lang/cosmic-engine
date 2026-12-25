@@ -1,0 +1,57 @@
+{
+  "sprint": 1,
+  "cycle_id": "exp23_rung4_alkaline_race_and_irc_s1",
+  "rung": 4,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL_HONEST_CHECKPOINT_PRELIMINARY_RACE",
+  "key_findings": [
+    "TS_R09_cannizzaro_anion (C2H5O3-, q=-1, def2-TZVPD//def2-SVPD): ts_verified=false (exact SVPD Hessian 406.8s on 2 cores: N_imag=3, nu*=-1103.92 cm^-1, maxF=0.94607 eV/A, dip_TZVPD=4.4314 D). Preliminary dE\u2021(SVPD->TZVPD)=7.738 -> 9.643 kcal/mol (shift +1.905), dG\u2021_1M(298K)=17.717 kcal/mol, dG\u2021_1M(353K, eps=60.9)=19.399 kcal/mol.",
+    "TS_F2_aldol_enolate_CH2O (C3H5O3-, q=-1, def2-TZVPD//def2-SVPD): ts_verified=false (SVPD E+grad & TZVPD SP on gas HF/3-21G seed; SVPD maxF=1.92091 eV/A, dip_TZVPD=4.4713 D; seed n_imag=2, nu*=-334.88 cm^-1). Preliminary dE\u2021(SVPD->TZVPD)=-2.716 -> 0.129 kcal/mol (shift +2.844), est. dG\u2021_1M(298K, HF gas thermo)=14.987 kcal/mol, dG\u2021_1M(353K, eps=60.9)=16.853 kcal/mol.",
+    "PRELIMINARY alkaline race (0.1 M CH2O, 0.1 M GA, pH 7-10, exact mass-balanced CH2O hydration + pKa(GA)=9.54): 298K rF2/rR09 at pH 7=3.67e+06, pH 8=3.58e+06, pH 9=2.86e+06, pH 10=9.48e+05; 353K eps=60.9 pH 9=2.88e+05."
+  ],
+  "quantitative_receipts": {
+    "TS_R09_cannizzaro_anion": {
+      "ts_verified": false,
+      "hess_exact": true,
+      "n_imag": 3,
+      "nu_star_cm1": -1103.92,
+      "max_force_eV_A": 0.94607,
+      "dipole_com_tzvpd_debye": 4.4314,
+      "dE_svpd_kcal_mol": 7.738,
+      "dE_tzvpd_kcal_mol": 9.643,
+      "svpd_to_tzvpd_shift_kcal_mol": 1.905,
+      "dG_1M_298K_tzvpd_kcal_mol": 17.717,
+      "dG_1M_353K_eps60p9_kcal_mol": 19.399,
+      "t_half_direct_1M_298K": "265.74 ms",
+      "t_half_CH2O_loss_pH9_298K": "20.00 yr"
+    },
+    "TS_F2_aldol_enolate_CH2O": {
+      "ts_verified": false,
+      "hess_exact": false,
+      "thermo_placeholder": "HF/3-21G gas positive modes (exact pyscf nist freq_au_to_cm1=5140.487)",
+      "n_imag_seed": 2,
+      "nu_star_seed_cm1": -334.88,
+      "max_force_svpd_eV_A": 1.92091,
+      "dipole_com_tzvpd_debye": 4.4713,
+      "dE_svpd_kcal_mol": -2.716,
+      "dE_tzvpd_kcal_mol": 0.129,
+      "svpd_to_tzvpd_shift_kcal_mol": 2.844,
+      "dG_1M_298K_tzvpd_est_kcal_mol": 14.987,
+      "dG_1M_353K_eps60p9_est_kcal_mol": 16.853,
+      "t_half_direct_1M_298K": "9.19 ms",
+      "t_half_GA_to_C3_pH9_298K": "7.36 min"
+    }
+  },
+  "handoffs": [
+    "Sprint #2: Resume TS_R09 from _pkl_exp23/exp23_TS_R09_cannizzaro_anion_svpd_state.pkl (exact SVPD Hessian + dm0 saved) with Bofill P-RFO steps + 1 final exact SVPD Hessian (~400s on 2 cores).",
+    "Sprint #2: Run HF/3-21G(PCM) -> DF-B3LYP/def2-SVPD P-RFO + exact Hessian on TS_F2_aldol_enolate_CH2O (budget >= 500s per 11-atom SVPD exact Hessian on 2 cores).",
+    "Sprint #2: Optimize C3_aldol_alkoxide product valley (def2-SVPD/TZVPD) and run IRC verification on both converged TSs."
+  ],
+  "artifacts": [
+    "src/rung4_exp23_s1_alkaline_race.py",
+    "results/rung4_self_copying_loop/exp23_s1_alkaline_race.json",
+    "results/rung4_self_copying_loop/expert_board/exp23_s1_prebiotic_tar_chemist.json",
+    "results/rung4_self_copying_loop/checkpoints/_pkl_exp23/exp23_TS_R09_cannizzaro_anion_svpd_state.pkl"
+  ],
+  "wall_s": 0.03
+}

@@ -1,0 +1,38 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp23_rung4_alkaline_race_and_irc_s1",
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "key_findings": [
+    "Safdi D4 CLOSED: TS_R11 RC maxF 0.0753 -> 0.0073 eV/A (N_imag=0, min_f=59.8 cm-1, dE=-0.206 kcal/mol); TZVP(78.4) dG\u2021_cplx(298K)=44.00 kcal/mol.",
+    "TS_R08_taut IRC verified=True (exact_eq=True): HN=CHOH -> HCONH2, broken=['O4-H5', 'O6-H8'], formed=['H5-O6', 'N2-H8']. TZVP(78.4) dG\u2021_cplx(298K)=6.61 kcal/mol (t1/2=686.18 ps, Eckart_asymmetric_1D), H2O sigma=2 lowers dG\u2021 by -0.4107 kcal/mol (2.000x).",
+    "TS_R08_w1 status=PENDING_NEXT_SPRINT irc_verified=False."
+  ],
+  "quantitative_receipts": {
+    "ts_irc_verified_this_module": [
+      "TS_R11_strecker_uncat",
+      "TS_R08_taut"
+    ],
+    "n_irc_verified_this_module": 2,
+    "r11_safdi_d4_closed": true,
+    "taut_h2o_sigma2_verified": true,
+    "r08_w1_status": "PENDING_NEXT_SPRINT",
+    "monomers_verified_n_imag_0": [
+      "HCN",
+      "H2O",
+      "HN=CHOH",
+      "CH2O",
+      "HCONH2"
+    ],
+    "total_scf_calls": 11,
+    "total_wall_s": 306.64
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP (def2-universal-jkfit, grid=2, leb=17, IEF-PCM eps=78.4, symmetry=False, max_memory=3000 MB) for opt/Hess/IRC; def2-TZVP (grid=3, leb=17) SP at eps=78.4 (298.15 K) and eps=60.9 (353.15 K).",
+    "pKw(298.15 K)=14.00, pKw(353.15 K)=12.60; quantum_core.choose_primary_tunneling & diffusion_capped_rate.",
+    "H2O rotational symmetry sigma=2 raises G(H2O) by +RT ln(2) = +0.4107 kcal/mol at 298.15 K, lowering separated-monomer dG\u2021 by -0.4107 kcal/mol (2x faster per reactant H2O).",
+    "Zero fitted rates, zero biology lookup tables, zero hardcoded /home/ paths."
+  ],
+  "output_json": "results/rung4_self_copying_loop/exp23_s1_irc_taut_r08w1.json"
+}
