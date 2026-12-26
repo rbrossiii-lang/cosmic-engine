@@ -1,0 +1,63 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist_shard_b",
+  "verdict": "PARTIAL_PASS",
+  "artifact_paths": {
+    "runner_script": "src/rung4_s4_valleys_shard_b.py",
+    "results_shard_json": "results/rung4_self_copying_loop/sprint4_formose_valleys_b.json",
+    "run_log": "results/rung4_self_copying_loop/sprint4_valleys_b.log"
+  },
+  "key_findings": [
+    "CH3O_minus_SVPD (q=-1, 5 atoms, 18 e-) verified as a strict N_imag=0 (strict < -0.5 cm^-1 count = 0) diffuse-basis valley via DF-B3LYP/def2-TZVPD//def2-SVPD + IEF-PCM(eps=78.4 & 60.9, def2-universal-jkfit, symmetry=False): perturbed 0.1785 A RMSD -> converged in 13 BFGS steps (exact_fmax=0.003392 eV/A), recovering C3v geometry (C-O=1.3732 A, C-H=[1.1235, 1.1236, 1.1235] A, sigma_detected=3/ideal=3), 9 real modes (min 1085.452 cm^-1), COM dipole 3.5097 D (eps=78.4) and 3.5010 D (eps=60.9), total 168.5 s (opt=71.8 s, hess=72.3 s, dual-eps SP=19.0 s with dm0 reuse).",
+    "Merging Shard B read-only with sprint4_formose_valleys.json lifts verified valleys 11 -> 12 (5/5 diffuse anions strictly def2-SVPD/TZVPD, zero non-diffuse anion energies) and balanced reactions 5 -> 7 (0 [C,H,O,N], charge, or Clebsch-Gordan spin errors).",
+    "New Cannizzaro elementary thermochemistry (def2-TZVPD balanced): R9c_cannizzaro_hydride (CH2O + CH2(OH)O- -> HCOOH + CH3O-) gives dG298(1M)=-12.0175 kcal/mol, dG353(1M, eps=60.9)=-11.8706 kcal/mol (dEps=-0.0060 kcal/mol); R9d_CH3O_protonate (CH3O- + H2O -> CH3OH + OH-) gives dG298(1M)=-0.7792 kcal/mol, dG298(55.5M H2O, pH 7)=-12.7086 kcal/mol, dG353(1M, eps=60.9)=-0.7684 kcal/mol (dEps=+0.0201 kcal/mol).",
+    "CH3OH uniform def2-TZVPD pKa: bare-OH- continuum pKa=16.32 (298.15 K) and 14.82 (353.15 K, eps=60.9), dpKa_rel_HCOOH=+22.47 (298.15 K) and +19.06 (353.15 K, eps=60.9).",
+    "HOCH2CN (7 atoms, pert=0.175 A) hit the ~590 s harness command timeout (exit -1) after ~420 s in attempt-0 Cartesian BFGS on 1 contended CPU core (2 sibling SMEs active); CH3O_minus_SVPD was already atomically checkpointed. Pending Shard B species: HOCH2CN, CH2(OH)2, glycolaldehyde, Z_enediol."
+  ],
+  "quantitative_receipts": {
+    "n_shard_species_completed": 1,
+    "n_shard_species_verified_n_imag_0": 1,
+    "n_shard_anions_diffuse_verified": 1,
+    "n_merged_with_s4_ref_valleys": 12,
+    "n_merged_reactions_evaluated": 7,
+    "n_balance_errors": 0,
+    "CH3O_minus_SVPD_E_svpd_ha": -115.14906453144846,
+    "CH3O_minus_SVPD_E_tzvpd_ha": -115.27613704369409,
+    "CH3O_minus_SVPD_E_tzvpd_eps60p9_ha": -115.27566238858046,
+    "CH3O_minus_SVPD_G_tzvpd_298K_1M_sig3_ha": -115.25788525463813,
+    "CH3O_minus_SVPD_G_tzvpd_353K_eps60p9_1M_sig3_ha": -115.26136484829811,
+    "CH3O_minus_SVPD_ZPE_kcal_mol": 22.88594,
+    "CH3O_minus_SVPD_dipole_com_debye": 3.5097,
+    "CH3O_minus_SVPD_min_freq_cm1": 1085.452,
+    "CH3O_minus_SVPD_C_O_A": 1.3732,
+    "CH3O_minus_SVPD_wall_s": 168.48,
+    "R9c_cannizzaro_hydride_dG_298K_1M_kcal_mol": -12.0175,
+    "R9c_cannizzaro_hydride_dG_353K_1M_eps60p9_kcal_mol": -11.8706,
+    "R9d_CH3O_protonate_dG_298K_1M_kcal_mol": -0.7792,
+    "R9d_CH3O_protonate_dG_298K_box_pH7_kcal_mol": -12.7086,
+    "R9d_CH3O_protonate_dG_353K_1M_eps60p9_kcal_mol": -0.7684,
+    "CH3OH_pKa_bare_OH_continuum_298K": 16.32,
+    "CH3OH_dpKa_rel_HCOOH_298K": 22.47,
+    "CH3OH_dpKa_rel_HCOOH_353K_eps60p9": 19.06,
+    "pending_shard_species": [
+      "HOCH2CN",
+      "CH2(OH)2",
+      "glycolaldehyde",
+      "Z_enediol"
+    ]
+  },
+  "declared_assumptions": [
+    "Mandatory diffuse basis for anions (charge < 0): DF-B3LYP/def2-SVPD opt/Hess + def2-TZVPD SPs; neutrals: def2-SVP opt/Hess + def2-TZVP (+ def2-TZVPD for pKa partners); IEF-PCM(leb=17, grid=2 opt/Hess, grid=3 SP, auxbasis=def2-universal-jkfit), symmetry=False.",
+    "Attempt-0 BFGS used conv_tol=1e-8 for speed; final COM-centered SCF, exact gradient check, analytical Hessian, retry polish, and all dual-eps SPs used exact conv_tol=1e-9 (with dm0 reused across eps=78.4 -> 60.9 within the same basis).",
+    "353.15 K energies evaluate SPs at eps=60.9 on 298.15 K geometries/Hessians; sigma_ideal=3 for CH3O- applied once via RT ln(3/1).",
+    "Did NOT modify src/rung4_s4_formose_valleys.py or results/rung4_self_copying_loop/sprint4_formose_valleys.json."
+  ],
+  "risks_or_tar_warnings": [
+    "Bare-continuum CH3OH vs HCOOH relative acidity (dpKa_rel_HCOOH=+22.47 at 298.15 K) overestimates the localized-alkoxide vs delocalized-carboxylate gap because continuum IEF-PCM omits explicit first-shell H-bonds (stabilizing localized CH3O- much more than resonance-delocalized HCOO-); use explicit microsolvation before quoting absolute alkoxide pKa values.",
+    "R9c hydride transfer (CH2O + CH2(OH)O- -> HCOOH + CH3O-) is -12.02 kcal/mol exergonic followed by R9d protonation (-12.71 kcal/mol at pH 7, 55.5 M H2O), reinforcing Cannizzaro as an irreversible thermodynamic drain once hydride TS clears.",
+    "Cartesian BFGS on 7-8 atom molecules (HOCH2CN, CH2(OH)2, glycolaldehyde, Z_enediol) exceeded ~420 s on 1 contended core (exit -1 at ~590 s total command cap); geomeTRIC/berny are not installed in .venv-cosmo."
+  ],
+  "next_sprint_handoff": "Run src/rung4_s4_valleys_shard_b.py --resume --only <species> ONE species per command (or add per-step BFGS logging + grid=1 pre-relaxation before grid=2 opt/Hess at conv_tol=1e-9) for HOCH2CN, CH2(OH)2, glycolaldehyde, and Z_enediol, then merge sprint4_formose_valleys_b.json into sprint4_formose_valleys.json."
+}

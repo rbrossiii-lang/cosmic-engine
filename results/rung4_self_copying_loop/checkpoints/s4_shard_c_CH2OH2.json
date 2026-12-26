@@ -1,0 +1,231 @@
+{
+  "label": "CH2OH2",
+  "name": "methanediol",
+  "formula": "CH4O2",
+  "smiles": "OCO",
+  "role": "valley",
+  "symbols": [
+    "C",
+    "O",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+  ],
+  "n_atoms": 7,
+  "charge": 0,
+  "spin": 0,
+  "sigma_ideal": 2,
+  "symmetry_disabled": true,
+  "auxbasis": "def2-universal-jkfit",
+  "selected_conformer": "gauche_gauche_C2",
+  "conformer_screen_stage1": [
+    {
+      "conformer": "gauche_gauche_C2",
+      "seed": 4102,
+      "perturbation_rms_ang": 0.1889,
+      "perturbation_min_atom_ang": 0.1613,
+      "stage1_energy_ha": -188.86072478853646,
+      "rel_kcal_mol": 0.0,
+      "stage1_n_steps": 30,
+      "stage1_wall_s": 34.83,
+      "dihedrals": {
+        "dihedral_H3_O1_C_O2_deg": 62.3,
+        "dihedral_H4_O2_C_O1_deg": 62.09
+      }
+    },
+    {
+      "conformer": "gauche_trans_C1",
+      "seed": 4119,
+      "perturbation_rms_ang": 0.2007,
+      "perturbation_min_atom_ang": 0.1646,
+      "stage1_energy_ha": -188.8546760202728,
+      "rel_kcal_mol": 3.7957,
+      "stage1_n_steps": 22,
+      "stage1_wall_s": 26.85,
+      "dihedrals": {
+        "dihedral_H3_O1_C_O2_deg": 63.07,
+        "dihedral_H4_O2_C_O1_deg": 153.19
+      }
+    }
+  ],
+  "stage1_method": "RHF/3-21G IEF-PCM(eps=78.4, grid=1, leb=11, fmax=0.03)",
+  "opt_method": "DF-B3LYP/def2-SVP IEF-PCM(eps=78.4, grid=2, leb=17, fmax=0.008)",
+  "opt_basis": "def2-SVP",
+  "sp_basis": "def2-TZVP",
+  "xc": "B3LYP",
+  "solvent_model": "IEF-PCM",
+  "eps_opt": 78.4,
+  "grid_level_opt": 2,
+  "lebedev_order_opt": 17,
+  "n_ao_opt": 62,
+  "converged": true,
+  "scf_converged": true,
+  "n_steps_stage2": 11,
+  "n_evals_stage2": 12,
+  "max_force_eV_A": 0.005427,
+  "rms_force_eV_A": 0.002058,
+  "coords_ang": [
+    [
+      -0.035221,
+      -0.101871,
+      -0.03679
+    ],
+    [
+      1.126181,
+      0.680387,
+      -0.086374
+    ],
+    [
+      -1.212988,
+      0.656249,
+      0.00112
+    ],
+    [
+      -0.062888,
+      -0.738303,
+      0.866788
+    ],
+    [
+      0.00605,
+      -0.750996,
+      -0.93077
+    ],
+    [
+      1.171001,
+      1.195591,
+      0.73434
+    ],
+    [
+      -1.26695,
+      1.159837,
+      -0.826228
+    ]
+  ],
+  "energy_ha_opt": -190.81252494502536,
+  "dipole_debye_opt": 0.3075,
+  "dipole_vec_debye_opt": [
+    0.0005,
+    0.3075,
+    0.0003
+  ],
+  "dipole_origin": "center_of_mass",
+  "n_imag": 0,
+  "hessian_attempts": 1,
+  "n_modes": 15,
+  "is_linear": false,
+  "min_real_freq_cm1": 344.75,
+  "freqs_cm1": [
+    344.75,
+    400.79,
+    558.96,
+    1011.67,
+    1051.83,
+    1074.73,
+    1204.11,
+    1367.17,
+    1387.93,
+    1443.63,
+    1495.92,
+    3006.23,
+    3059.89,
+    3767.71,
+    3769.19
+  ],
+  "thermo_298K": {
+    "T_K": 298.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 2,
+    "ZPE_ha": 0.05682778271155773,
+    "ZPE_kcal_mol": 35.66,
+    "H_corr_kcal_mol": 38.6553,
+    "S_tot_cal_molK": 62.4976,
+    "G_corr_1atm_kcal_mol": 20.0216,
+    "dG_1atm_to_1M_kcal_mol": 1.8943,
+    "dG_sigma_ideal_kcal_mol": 0.4107,
+    "G_corr_1M_pyscf_kcal_mol": 21.916,
+    "G_corr_1M_sigma_ideal_kcal_mol": 22.3266,
+    "G_1atm_ha": -190.78061843976772,
+    "G_1M_pyscf_ha": -190.77759963523363,
+    "G_1M_sigma_ideal_ha": -190.7769451761547,
+    "G_1M_ha": -190.7769451761547,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "thermo_353K": {
+    "T_K": 353.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 2,
+    "ZPE_ha": 0.05682778271155773,
+    "ZPE_kcal_mol": 35.66,
+    "H_corr_kcal_mol": 39.4532,
+    "S_tot_cal_molK": 64.9499,
+    "G_corr_1atm_kcal_mol": 16.5162,
+    "dG_1atm_to_1M_kcal_mol": 2.3626,
+    "dG_sigma_ideal_kcal_mol": 0.4864,
+    "G_corr_1M_pyscf_kcal_mol": 18.8787,
+    "G_corr_1M_sigma_ideal_kcal_mol": 19.3652,
+    "G_1atm_ha": -190.78620476601444,
+    "G_1M_pyscf_ha": -190.78243974588705,
+    "G_1M_sigma_ideal_ha": -190.78166455815025,
+    "G_1M_ha": -190.78166455815025,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "sp_primary": {
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "solvent_model": "IEF-PCM",
+    "auxbasis": "def2-universal-jkfit",
+    "grid_level": 2,
+    "lebedev_order": 17,
+    "n_ao": 117,
+    "eps_78_4": {
+      "eps": 78.4,
+      "energy_ha": -191.0489295850868,
+      "converged": true,
+      "dipole_debye": 0.209,
+      "dipole_vec_debye": [
+        0.0015,
+        0.209,
+        0.001
+      ],
+      "wall_s": 16.47
+    },
+    "eps_60_9": {
+      "eps": 60.9,
+      "energy_ha": -191.04886303154404,
+      "converged": true,
+      "dm0_reused": true,
+      "dipole_debye": 0.2086,
+      "dipole_vec_debye": [
+        0.0016,
+        0.2086,
+        0.001
+      ],
+      "wall_s": 11.07
+    },
+    "delta_eps_60_9_minus_78_4_kcal_mol": 0.0418,
+    "wall_s_total": 27.54
+  },
+  "energy_ha_sp_eps784": -191.0489295850868,
+  "energy_ha_sp_eps609": -191.04886303154404,
+  "dipole_debye_sp_eps784": 0.209,
+  "dipole_debye_sp_eps609": 0.2086,
+  "G_1M_composite_298K_eps784_ha": -191.01334981621613,
+  "G_1M_composite_353K_eps609_ha": -191.01800264466894,
+  "G_1M_composite_298K_eps784_pyscf_sigma_ha": -191.01400427529506,
+  "G_1M_composite_353K_eps609_pyscf_sigma_ha": -191.01877783240573,
+  "wall_s_stage2": 95.59,
+  "wall_s_hessian": 72.41,
+  "wall_s_total": 257.23,
+  "timestamp_utc": "2026-12-26T14:45:33Z",
+  "dihedrals_opt": {
+    "dihedral_H3_O1_C_O2_deg": 63.37,
+    "dihedral_H4_O2_C_O1_deg": 63.2
+  },
+  "sigma_ideal_note": "C2 gauche-gauche global minimum verified by O-H dihedrals; +RT ln(2) applied over PySCF symmetry=False (sym_number=1)."
+}

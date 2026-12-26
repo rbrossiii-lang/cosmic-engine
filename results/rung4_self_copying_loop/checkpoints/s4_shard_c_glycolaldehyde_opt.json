@@ -1,0 +1,106 @@
+{
+  "label": "glycolaldehyde",
+  "name": "glycolaldehyde",
+  "formula": "C2H4O2",
+  "smiles": "OCC=O",
+  "role": "valley",
+  "symbols": [
+    "C",
+    "O",
+    "H",
+    "C",
+    "O",
+    "H",
+    "H",
+    "H"
+  ],
+  "n_atoms": 8,
+  "charge": 0,
+  "spin": 0,
+  "sigma_ideal": 1,
+  "symmetry_disabled": true,
+  "auxbasis": "def2-universal-jkfit",
+  "selected_conformer": "intramol_Hbond_syn_from_ckpt",
+  "conformer_screen_stage1": [
+    {
+      "conformer": "intramol_Hbond_syn_from_ckpt",
+      "seed": 4103,
+      "perturbation_rms_ang": 0.1925,
+      "perturbation_min_atom_ang": 0.1685,
+      "stage1_energy_ha": -226.49802549800592,
+      "rel_kcal_mol": 0.0,
+      "stage1_n_steps": 21,
+      "stage1_wall_s": 45.26
+    }
+  ],
+  "stage1_method": "RHF/3-21G IEF-PCM(eps=78.4, grid=1, leb=11, fmax=0.03)",
+  "stage15_steps": 21,
+  "stage15_wall_s": 148.2,
+  "opt_method": "DF-B3LYP/def2-SVP IEF-PCM(eps=78.4, grid=2, leb=17, fmax=0.008)",
+  "opt_basis": "def2-SVP",
+  "sp_basis": "def2-TZVP",
+  "xc": "B3LYP",
+  "solvent_model": "IEF-PCM",
+  "eps_opt": 78.4,
+  "grid_level_opt": 2,
+  "lebedev_order_opt": 17,
+  "n_ao_opt": 76,
+  "converged": true,
+  "scf_converged": true,
+  "n_steps_stage2": 7,
+  "n_evals_stage2": 8,
+  "max_force_eV_A": 0.007717,
+  "rms_force_eV_A": 0.002706,
+  "coords_ang": [
+    [
+      -0.000483,
+      0.004585,
+      -0.036796
+    ],
+    [
+      0.171327,
+      1.199069,
+      -0.159175
+    ],
+    [
+      -1.020084,
+      -0.443012,
+      0.019872
+    ],
+    [
+      1.159013,
+      -0.950268,
+      0.049037
+    ],
+    [
+      2.388632,
+      -0.292051,
+      -0.03502
+    ],
+    [
+      1.046464,
+      -1.513854,
+      0.999601
+    ],
+    [
+      1.027368,
+      -1.69978,
+      -0.759865
+    ],
+    [
+      2.173892,
+      0.655563,
+      -0.115629
+    ]
+  ],
+  "energy_ha_opt": -228.88003193791485,
+  "dipole_debye_opt": 2.936,
+  "dipole_vec_debye_opt": [
+    -1.9869,
+    -2.1454,
+    0.2639
+  ],
+  "dipole_origin": "center_of_mass",
+  "wall_s_stage2": 103.18,
+  "wall_s_opt_total": 296.64
+}

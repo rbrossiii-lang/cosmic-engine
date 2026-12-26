@@ -1,0 +1,115 @@
+{
+  "label": "glycolaldehyde_enolate_SVPD",
+  "coords_ang": [
+    [
+      -0.025232,
+      0.071062,
+      -0.040748
+    ],
+    [
+      -0.132337,
+      1.376955,
+      -0.04602
+    ],
+    [
+      -0.942766,
+      -0.553324,
+      -0.067449
+    ],
+    [
+      1.15699,
+      -0.601703,
+      -0.003753
+    ],
+    [
+      2.36118,
+      0.114923,
+      0.030941
+    ],
+    [
+      1.276196,
+      -1.683237,
+      0.002726
+    ],
+    [
+      2.087132,
+      1.048286,
+      0.017026
+    ]
+  ],
+  "energy_ha_opt": -228.41409349914312,
+  "dipole_debye_opt": 3.2005,
+  "dipole_vec_debye_opt": [
+    1.658,
+    -2.7371,
+    0.0477
+  ],
+  "max_force_eV_A": 0.006788,
+  "rms_force_eV_A": 0.002746,
+  "n_imag": 0,
+  "hessian_attempts": 1,
+  "n_modes": 15,
+  "is_linear": false,
+  "min_real_freq_cm1": 200.41,
+  "freqs_cm1": [
+    200.41,
+    435.42,
+    509.26,
+    612.03,
+    791.3,
+    885.71,
+    987.65,
+    1121.09,
+    1222.94,
+    1308.24,
+    1399.47,
+    1643.43,
+    2945.29,
+    3218.88,
+    3684.98
+  ],
+  "thermo_298K": {
+    "T_K": 298.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 1,
+    "ZPE_ha": 0.04776429436484569,
+    "ZPE_kcal_mol": 29.9725,
+    "H_corr_kcal_mol": 33.2481,
+    "S_tot_cal_molK": 66.4881,
+    "G_corr_1atm_kcal_mol": 13.4246,
+    "dG_1atm_to_1M_kcal_mol": 1.8943,
+    "dG_sigma_ideal_kcal_mol": 0.0,
+    "G_corr_1M_pyscf_kcal_mol": 15.319,
+    "G_corr_1M_sigma_ideal_kcal_mol": 15.319,
+    "G_1atm_ha": -228.39269996591943,
+    "G_1M_pyscf_ha": -228.38968116138534,
+    "G_1M_sigma_ideal_ha": -228.38968116138534,
+    "G_1M_ha": -228.38968116138534,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "thermo_353K": {
+    "T_K": 353.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 1,
+    "ZPE_ha": 0.04776429436484569,
+    "ZPE_kcal_mol": 29.9725,
+    "H_corr_kcal_mol": 34.1656,
+    "S_tot_cal_molK": 69.308,
+    "G_corr_1atm_kcal_mol": 9.6895,
+    "dG_1atm_to_1M_kcal_mol": 2.3626,
+    "dG_sigma_ideal_kcal_mol": 0.0,
+    "G_corr_1M_pyscf_kcal_mol": 12.0521,
+    "G_corr_1M_sigma_ideal_kcal_mol": 12.0521,
+    "G_1atm_ha": -228.3986522786328,
+    "G_1M_pyscf_ha": -228.3948872585054,
+    "G_1M_sigma_ideal_ha": -228.3948872585054,
+    "G_1M_ha": -228.3948872585054,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "wall_s_hessian": 357.88,
+  "wall_s_hess_total": 383.93
+}

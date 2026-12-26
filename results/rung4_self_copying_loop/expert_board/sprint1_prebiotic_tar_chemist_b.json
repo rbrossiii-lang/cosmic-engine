@@ -1,0 +1,133 @@
+{
+  "sme_role": "[SME-3B] Prebiotic Tar Chemist",
+  "run_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": "sprint1_continuation",
+  "timestamp_utc": "2026-12-26T15:45:00Z",
+  "status": "COMPLETE",
+  "script": "src/rung4_s4_r11_irc_and_taut_dft.py",
+  "output_json": "results/rung4_self_copying_loop/sprint4_r11_irc_and_taut.json",
+  "untouched_files_verified": [
+    "results/rung4_self_copying_loop/sprint4_ts_strecker_and_taut.json"
+  ],
+  "checkpoints_written": [
+    "results/rung4_self_copying_loop/checkpoints/s4b_irc_TS_R11_strecker_uncat_plus.json",
+    "results/rung4_self_copying_loop/checkpoints/s4b_irc_TS_R11_strecker_uncat_minus.json",
+    "results/rung4_self_copying_loop/checkpoints/s4b_seed_TS_R08_taut_hf321g_pcm_polished.json",
+    "results/rung4_self_copying_loop/checkpoints/s4b_ts_TS_R08_taut_prfo.json",
+    "results/rung4_self_copying_loop/checkpoints/s4_ts_TS_R08_taut.json"
+  ],
+  "compute_protocol": {
+    "threads": 1,
+    "memory_limit_mb": 3500,
+    "method_opt": "DF-B3LYP/def2-SVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=2)",
+    "method_sp": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4 & 60.9, leb=17, grid=3)",
+    "symmetry": false,
+    "endpoint_fmax_eV_A": 0.008,
+    "ts_fmax_eV_A": 0.015,
+    "lookup_tables": false,
+    "pkl_dependencies": false
+  },
+  "key_findings": {
+    "TS_R11_strecker_uncat": {
+      "irc_verified": true,
+      "ts_hessian_recomputed": false,
+      "integrator": "mass_weighted_damped_BFGS_IRC_with_EckartProj",
+      "integrator_method_note": "Raw explicit EulerPC (s=0.03-0.12) oscillated across the stiff 3474 cm^-1 O-H stretch wall (cos=-0.96). Switching to damped mass-weighted BFGS IRC with Eckart projection and initial +/-0.08 bohr*amu^(1/2) steps gave 0 rejections on both IRC branches.",
+      "step0_closure_plus_kcal_mol": -0.01581,
+      "step0_closure_minus_kcal_mol": -0.01558,
+      "step0_harmonic_pred_kcal_mol": -0.01571,
+      "plus_endpoint": {
+        "identity": "CH2O...HCN neutral encounter complex",
+        "energy_svp_ha": -207.788592,
+        "energy_tzvp_78_ha": -208.037278,
+        "energy_tzvp_60_ha": -208.037203,
+        "n_imag": 0,
+        "lowest_freq_cm1": 60.32,
+        "max_force_eV_A": 0.00599,
+        "dipole_com_debye": 6.2653,
+        "key_distances_A": {
+          "C0_C4_A": 3.7465,
+          "C0_O1_A": 1.2101,
+          "O1_H6_A": 1.9357,
+          "C4_H6_A": 1.0985,
+          "C4_N5_A": 1.1564
+        },
+        "native_thermo_diff_kcal_mol": 0.00612
+      },
+      "minus_endpoint": {
+        "identity": "HOCH2CN (glycolonitrile)",
+        "energy_svp_ha": -207.812903,
+        "energy_tzvp_78_ha": -208.061820,
+        "n_imag": 0,
+        "lowest_freq_cm1": 220.98,
+        "max_force_eV_A": 0.00561,
+        "dipole_com_debye": 4.131,
+        "key_distances_A": {
+          "C0_C4_A": 1.4818,
+          "C0_O1_A": 1.4028,
+          "O1_H6_A": 0.9695,
+          "C4_H6_A": 2.6965,
+          "C4_N5_A": 1.1589
+        },
+        "native_thermo_diff_kcal_mol": 0.00638
+      },
+      "connectivity_verdict": "Direct single-step connection between CH2O...HCN and HOCH2CN via the polar ion-pair-like saddle [CH2OH+...CN-]‡ (mu=12.27 D, nu*=-454.74 cm^-1); no intermediate zwitterion minimum.",
+      "barriers_and_thermo": {
+        "dE_fwd_svp_kcal_mol": 47.02,
+        "dE_fwd_tzvp_78_kcal_mol": 42.80,
+        "dE_fwd_tzvp_60_kcal_mol": 42.9219,
+        "basis_jump_fwd_kcal_mol": -4.2201,
+        "dE_rev_tzvp_78_kcal_mol": 58.2009,
+        "dE_rxn_tzvp_78_kcal_mol": -15.4009,
+        "dG_dag_fwd_tzvp_298K_kcal_mol": 43.9251,
+        "dG_dag_rev_tzvp_298K_kcal_mol": 54.0335,
+        "dG_rxn_tzvp_298K_kcal_mol": -10.1084,
+        "kappa_wigner_298K": 1.2006
+      }
+    },
+    "TS_R08_taut": {
+      "ts_verified": true,
+      "irc_verified": false,
+      "irc_status_note": "Deferred cleanly after hitting marathon wall-clock budget; verified TS checkpoint with normalized imag_mode_cart is ready for immediate r08_plus/r08_minus stages.",
+      "energy_svp_ha": -246.130644,
+      "energy_tzvp_78_ha": -246.427629,
+      "energy_tzvp_60_ha": -246.427549,
+      "dielectric_shift_60_minus_78_kcal_mol": 0.0502,
+      "n_imag": 1,
+      "imag_freq_cm1": -1562.45,
+      "freqs_cm1_low4": [-1562.45, 261.23, 529.64, 548.29],
+      "max_force_eV_A": 0.011242,
+      "rms_force_eV_A": 0.005874,
+      "dipole_com_debye": 3.357,
+      "imag_mode_cart_norm": 1.0,
+      "prfo_steps": 7,
+      "key_distances_A": {
+        "C0_N2_A": 1.3024,
+        "C0_O4_A": 1.2882,
+        "O4_H5_A": 1.2097,
+        "H5_O6_A": 1.2369,
+        "O6_H8_A": 1.1892,
+        "N2_H8_A": 1.3276
+      },
+      "imag_mode_double_proton_relay_mw2_fraction": {
+        "H5": 0.4212,
+        "H8": 0.5109,
+        "sum_H5_H8": 0.9321
+      },
+      "native_thermo_diff_kcal_mol": 0.00596
+    }
+  },
+  "dead_ends_and_lessons": [
+    "Explicit mass-weighted EulerPC (s=0.03-0.12) oscillates across stiff O-H stretches (cos=-0.96); damped mw-BFGS IRC with live curvature learning on rejected steps eliminates bouncing with 0 rejections.",
+    "Always split 9-atom DF-B3LYP P-RFO and analytical Hessian into separate CLI stages so each command completes comfortably inside the 600 s tool execution timeout; orphaned PID 18539 from an earlier timeout was cleanly terminated."
+  ],
+  "open_risks": [
+    "TS_R11_strecker_uncat shows a -4.22 kcal/mol SVP->TZVP basis jump due to strong zwitterionic polarity (mu=12.27 D); a matched def2-TZVPD diffuse SP check is recommended before locking final kinetics.",
+    "TS_R08_taut requires bidirectional IRC closure (r08_plus/r08_minus) to confirm HN=CHOH...H2O <-> HCONH2...H2O connectivity."
+  ],
+  "next_recommendations": [
+    "Run `--stage r08_plus`, `--stage r08_minus`, and `--stage r08_combine` from saved `s4_ts_TS_R08_taut.json` (plus monomer/complex barrier + Eckart tunneling since |nu*|=1562.45 cm^-1 < 1800 cm^-1).",
+    "Compare `TS_R11_strecker_uncat` (42.80 kcal/mol TZVP) directly against water-assisted `TS_R11_strecker_w1` to quantify catalysis of glycolonitrile formation vs competing formose/Strecker tar channels."
+  ]
+}

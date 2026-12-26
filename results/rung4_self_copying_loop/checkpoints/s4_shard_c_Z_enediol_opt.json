@@ -1,0 +1,116 @@
+{
+  "label": "Z_enediol",
+  "name": "Z_1_2_ethenediol",
+  "formula": "C2H4O2",
+  "smiles": "O/C=C\\O",
+  "role": "valley",
+  "symbols": [
+    "C",
+    "C",
+    "O",
+    "O",
+    "H",
+    "H",
+    "H",
+    "H"
+  ],
+  "n_atoms": 8,
+  "charge": 0,
+  "spin": 0,
+  "sigma_ideal": 1,
+  "symmetry_disabled": true,
+  "auxbasis": "def2-universal-jkfit",
+  "selected_conformer": "Z_Hbond_in_out",
+  "conformer_screen_stage1": [
+    {
+      "conformer": "Z_Hbond_in_out",
+      "seed": 4105,
+      "perturbation_rms_ang": 0.1831,
+      "perturbation_min_atom_ang": 0.1715,
+      "stage1_energy_ha": -226.48881750471566,
+      "rel_kcal_mol": 0.0,
+      "stage1_n_steps": 23,
+      "stage1_wall_s": 46.16
+    },
+    {
+      "conformer": "Z_open_out_out",
+      "seed": 4122,
+      "perturbation_rms_ang": 0.1844,
+      "perturbation_min_atom_ang": 0.1616,
+      "stage1_energy_ha": -226.4833411507284,
+      "rel_kcal_mol": 3.4365,
+      "stage1_n_steps": 21,
+      "stage1_wall_s": 41.4
+    }
+  ],
+  "stage1_method": "RHF/3-21G IEF-PCM(eps=78.4, grid=1, leb=11, fmax=0.03)",
+  "stage15_steps": 19,
+  "stage15_wall_s": 131.64,
+  "opt_method": "DF-B3LYP/def2-SVP IEF-PCM(eps=78.4, grid=2, leb=17, fmax=0.008)",
+  "opt_basis": "def2-SVP",
+  "sp_basis": "def2-TZVP",
+  "xc": "B3LYP",
+  "solvent_model": "IEF-PCM",
+  "eps_opt": 78.4,
+  "grid_level_opt": 2,
+  "lebedev_order_opt": 17,
+  "n_ao_opt": 76,
+  "converged": true,
+  "scf_converged": true,
+  "n_steps_stage2": 5,
+  "n_evals_stage2": 6,
+  "max_force_eV_A": 0.005399,
+  "rms_force_eV_A": 0.002163,
+  "coords_ang": [
+    [
+      0.133039,
+      -0.039566,
+      -0.053746
+    ],
+    [
+      1.473114,
+      -0.066485,
+      -0.004942
+    ],
+    [
+      -0.617012,
+      1.100003,
+      -0.12278
+    ],
+    [
+      2.18476,
+      1.107977,
+      -0.052598
+    ],
+    [
+      -0.460222,
+      -0.955895,
+      -0.049395
+    ],
+    [
+      2.026134,
+      -1.007527,
+      0.050872
+    ],
+    [
+      -0.012514,
+      1.859879,
+      -0.102937
+    ],
+    [
+      3.107055,
+      0.940236,
+      0.184176
+    ]
+  ],
+  "energy_ha_opt": -228.8674575559163,
+  "dipole_debye_opt": 3.1701,
+  "dipole_vec_debye_opt": [
+    3.0426,
+    -0.6818,
+    0.5723
+  ],
+  "dipole_origin": "center_of_mass",
+  "wall_s_stage2": 77.34,
+  "wall_s_opt_total": 296.54
+}

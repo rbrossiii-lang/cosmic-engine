@@ -1,0 +1,5 @@
+=== exp22 Rung 4 Sprint 1 [SME-1B] Shard B (budget=690s, 1 core) ===
+  [START] CH3O_minus_SVPD        n= 5 q=-1 basis=def2-SVPD->def2-TZVPD (+TZVPD=True) pert_rmsd=0.178A src=ideal_internal_coords
+    [OPT-0] CH3O_minus_SVPD: conv=True steps=13 exact_fmax=0.00339 eV/A (77.1s)
+  [DONE]  CH3O_minus_SVPD        N_imag=0(strict=0) steps=13 bonds_ok=True sig_det=3/id=3 dip_com=3.510D diag={'C_O_bond_A': 1.3732, 'C_H_bonds_A': [1.1235, 1.1236, 1.1235]} min_f=1085.5cm-1 (opt=71.8s hess=72.3s sp=19.0s tot=168.5s)
+  [START] HOCH2CN                n= 7 q=+0 basis=def2-SVP->def2-TZVP (+TZVPD=False) pert_rmsd=0.175A src=ideal_internal_coords

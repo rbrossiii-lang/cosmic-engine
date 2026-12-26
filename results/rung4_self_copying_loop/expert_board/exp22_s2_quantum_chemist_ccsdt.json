@@ -1,0 +1,107 @@
+{
+  "sprint": 2,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist_sme1d",
+  "verdict": "PASS_WITH_DISCLOSURES",
+  "key_findings": [
+    "Rubric gate min_ccsdt_ts_checks=2 CLEARED via TS_R08_w1 (HCN + 2 H2O -> TS_R08_w1, 9 atoms, q=0, spin=0, T1=0.016512 <= 0.020, D1=0.062883): gas dE_sep(CCSD(T)/cc-pVDZ)=25.4247 vs DF-B3LYP/def2-TZVP=24.6555 kcal/mol (residual=-0.7692 kcal/mol; PCM shift=+7.1307; composite CCSD(T)+PCM=32.5554 vs PCM DF-B3LYP/TZVP=31.7862 kcal/mol).",
+    "IRC-endpoint CCSD(T)/cc-pVDZ checks on RC_R08_w1 (T1=0.010946) and PC_R08_w1 (T1=0.012652) expose +4.2321/+4.3103 kcal/mol complex-binding residuals (DF-B3LYP/TZVP - CCSD(T)/cc-pVDZ), consistent with cc-pVDZ H-bond BSSE + missing dispersion at B3LYP/TZVP; thus RC->TS residual=-5.0013 kcal/mol (composite=40.1651 vs PCM 35.1638) and PC->TS residual=-1.0626 kcal/mol (composite=41.8200 vs PCM 40.7574).",
+    "5 independent balanced valley reactions (R_hcn_hydrolysis_step1, R_cannizzaro_neutral, R7_R08_taut, R8_R11_strecker, R1_hyd; 0 atom/charge/spin balance errors) yield DF-B3LYP/TZVP vs CCSD(T)/cc-pVDZ MAE=2.1285 kcal/mol (down from 2.9111 on 2 valleys), max|res|=4.0169 (R_hcn_hydrolysis_step1), max T1=0.017123 (all 5 strictly <= 0.020).",
+    "Diffuse CCSD(T)/def2-SVPD check on zwitterionic TS_R11_strecker_uncat (gas mu=9.45-9.51 D DFT, 11.59 D RHF; PCM mu=13.05-13.16 D) lowers gas dE_sep from 67.5896 (cc-pVDZ) to 64.1569 kcal/mol (-3.43 kcal/mol), nearly halving the residual from -7.5316 to -4.0989 kcal/mol (vs TZVP; -4.2906 vs TZVPD, -4.7094 vs SVPD) and nudging T1 from 0.024566 -> 0.023686 (max|t1| 0.066123 -> 0.061772, D1 0.101672 -> 0.094412; <= 0.025 rubric cap, > 0.020 strict Lee-Taylor).",
+    "Updated 2-TS separated MAE drops from 4.1504 kcal/mol (bare cc-pVDZ) to 2.4341 kcal/mol (TZVP) / 2.5299 kcal/mol (TZVPD) with diffuse CCSD(T)/def2-SVPD on TS_R11 (combined 7-entry valley+TS MAE=2.2432 kcal/mol <= 4.0 PASS). Exact monomer parity vs sprint2_ccsdt_and_metal.json verified to 0.00000 kcal/mol on all 6 monomers; Sprint 3 TS_R11 CCSD(T)/cc-pVDZ reproduced to 0.0000 kcal/mol; DF-B3LYP minus exact-JK reaction deltas <= 0.0104 kcal/mol."
+  ],
+  "quantitative_receipts": {
+    "artifact_json": "results/rung4_self_copying_loop/exp22_s2_ccsdt_checks.json",
+    "script": "src/exp22_s2_ccsdt_checks.py",
+    "n_species_cc_pVDZ": 13,
+    "n_species_def2_SVPD": 3,
+    "n_valley_reactions": 5,
+    "n_independent_ts_checks": 2,
+    "balance_errors": 0,
+    "monomer_parity_max_diff_kcal_mol": 0.0,
+    "df_minus_exactJK_max_rxn_diff_kcal_mol": 0.0104,
+    "valley_mae_DF-B3LYP_TZVP_vs_CCSDT_DZ_kcal_mol": 2.1285,
+    "valley_mae_MP2_DZ_vs_CCSDT_DZ_kcal_mol": 1.6089,
+    "valley_mae_B3LYP_DZ_vs_CCSDT_DZ_kcal_mol": 4.8949,
+    "valley_max_T1_cc_pVDZ": 0.017123,
+    "valley_residuals_kcal_mol": {
+      "R_hcn_hydrolysis_step1": -4.0169,
+      "R_cannizzaro_neutral": -1.8168,
+      "R7_R08_taut": -2.4433,
+      "R8_R11_strecker": -1.738,
+      "R1_hyd": -0.6276
+    },
+    "derived_R_hcn_hydrolysis_full_residual_kcal_mol": -6.4603,
+    "TS_R08_w1_sep": {
+      "dE_gas_CCSDT_cc_pVDZ_kcal_mol": 25.4247,
+      "dE_gas_DF_B3LYP_TZVP_kcal_mol": 24.6555,
+      "residual_kcal_mol": -0.7692,
+      "dE_PCM_DF_B3LYP_TZVP_kcal_mol": 31.7862,
+      "pcm_shift_kcal_mol": 7.1307,
+      "composite_CCSDT_plus_PCM_kcal_mol": 32.5554,
+      "r08_matched_monomer_dE_PCM_diff_kcal_mol": 0.0025,
+      "T1_TS": 0.016512,
+      "max_abs_t1_TS": 0.029266,
+      "D1_TS": 0.062883
+    },
+    "TS_R08_w1_irc_endpoints": {
+      "RC_to_TS_dE_gas_CCSDT_DZ_kcal_mol": 40.6585,
+      "RC_to_TS_residual_kcal_mol": -5.0013,
+      "RC_to_TS_composite_kcal_mol": 40.1651,
+      "PC_to_TS_dE_gas_CCSDT_DZ_kcal_mol": 40.4774,
+      "PC_to_TS_residual_kcal_mol": -1.0626,
+      "PC_to_TS_composite_kcal_mol": 41.82,
+      "RC_binding_residual_kcal_mol": 4.2321,
+      "PC_binding_residual_kcal_mol": 4.3103,
+      "T1_RC": 0.010946,
+      "T1_PC": 0.012652
+    },
+    "TS_R11_strecker_uncat": {
+      "cc_pVDZ_dE_gas_CCSDT_kcal_mol": 67.5896,
+      "cc_pVDZ_residual_DF_TZVP_kcal_mol": -7.5316,
+      "cc_pVDZ_residual_exactJK_TZVP_kcal_mol": -7.5241,
+      "cc_pVDZ_composite_kcal_mol": 48.199,
+      "cc_pVDZ_T1": 0.024566,
+      "cc_pVDZ_max_abs_t1": 0.066123,
+      "cc_pVDZ_D1": 0.101672,
+      "def2_SVPD_dE_gas_CCSDT_kcal_mol": 64.1569,
+      "def2_SVPD_residual_DF_SVPD_kcal_mol": -4.7094,
+      "def2_SVPD_residual_DF_TZVP_kcal_mol": -4.0989,
+      "def2_SVPD_residual_DF_TZVPD_kcal_mol": -4.2906,
+      "def2_SVPD_composite_plus_PCM_TZVPD_kcal_mol": 44.8989,
+      "def2_SVPD_T1": 0.023686,
+      "def2_SVPD_max_abs_t1": 0.061772,
+      "def2_SVPD_D1": 0.094412,
+      "dipole_gas_TZVPD_D": 9.5147,
+      "dipole_PCM_TZVPD_D": 13.1617
+    },
+    "ts_sep_mae_cc_pVDZ_kcal_mol": 4.1504,
+    "ts_sep_mae_with_R11_def2_SVPD_TZVP_kcal_mol": 2.4341,
+    "ts_sep_mae_with_R11_def2_SVPD_TZVPD_kcal_mol": 2.5299,
+    "all_7_with_R11_def2_SVPD_mae_kcal_mol": 2.2432,
+    "rubric_gates": {
+      "min_ccsdt_valley_checks_ge_2": true,
+      "min_ccsdt_ts_checks_ge_2": true,
+      "valley_mae_le_4p0": true,
+      "valley_max_T1_le_0p025": true,
+      "ts_sep_cc_pVDZ_mae_le_4p0": false,
+      "ts_sep_with_R11_def2_SVPD_mae_le_4p0": true,
+      "TS_R08_w1_T1_le_0p025": true,
+      "TS_R11_T1_def2_SVPD_le_0p025": true
+    }
+  },
+  "declared_assumptions": [
+    "Strictly single-threaded PySCF (OMP/OPENBLAS/MKL=1, lib.num_threads(1), max_memory=5000 MB) with symmetry=False and zero lookup tables.",
+    "Frozen 1s cores for C/N/O (H all correlated); Lee-Taylor T1 verified identically against PySCF get_t1_diagnostic().",
+    "Gas-phase single-points evaluated on Sprint 4 IEF-PCM-relaxed DF-B3LYP/def2-SVP geometries (s4v for H2O/HCN/CH2O/HCOOH/HN_CHOH/CH3OH/HCONH2/CH2(OH)2, s4c for HOCH2CN, s4_r08 for TS_R08_w1/RC/PC, s4_strecker for TS_R11_strecker_uncat).",
+    "PCM solvation shifts derived consistently as dE_PCM(DF-B3LYP/TZVP[D], eps=78.4) - dE_gas(DF-B3LYP/TZVP[D]).",
+    "aug-cc-pVDZ skipped after def2-SVPD finished (~10.5 min cumulative runtime) to respect sibling-worker budget; def2-SVPD fully tests diffuse polarization on TS_R11."
+  ],
+  "risks_or_tar_warnings": [
+    "Systematic mild B3LYP delocalization bias: DF-B3LYP/TZVP lies below CCSD(T) on all 5 valleys (-0.63 to -4.02 kcal/mol; summed HCN+H2O->HCONH2 = -6.46 kcal/mol) and both TSs (-0.77, -4.10 kcal/mol), raising composite CCSD(T)+PCM barriers by +0.77 (TS_R08_w1) and +4.29 kcal/mol (TS_R11).",
+    "TS_R11_strecker_uncat still exhibits T1=0.023686 (D1=0.094412, max|t1|=0.061772) at def2-SVPD (> 0.020 strict single-ref, <= 0.025 preferred cap) due to unsolvated gas-phase zwitterion character (RHF vs B3LYP dipole gap ~2.2 D); uncatalyzed Strecker remains kinetically dead (~44.9 kcal/mol composite).",
+    "Complexed cc-pVDZ IRC-endpoint binding energies for RC_R08_w1 and PC_R08_w1 carry ~4.2-4.3 kcal/mol BSSE/dispersion offset vs DF-B3LYP/TZVP; prefer separated-monomer checks or counterpoise/CBS/D3BJ corrections when benchmarking non-covalent pre-complexes."
+  ],
+  "next_sprint_handoff": "Feed composite CCSD(T)+PCM shifts (+0.77 on TS_R08_w1, +4.29 on TS_R11, and HCN hydrolysis valley error disclosure) into Sprint 3/4 uncertainty bars and ODE sensitivity sweep; optionally run counterpoise-corrected CCSD(T)/aug-cc-pVDZ or D3BJ check on H-bonded pre-complexes (RC_R08_w1, PC_R08_w1) and TS_R08_taut / TS_F1_enol_w1 once converged."
+}

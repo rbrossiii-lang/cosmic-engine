@@ -1,0 +1,102 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "verdict": "PASS_WITH_WARNINGS",
+  "bugs_requiring_veto": [],
+  "warnings": [
+    {
+      "id": "WARN-S1-01",
+      "severity": "minor_consistency",
+      "area": "cross_shard_grid_and_duplicate_species",
+      "finding": "Shard C (src/rung4_s4_valleys_shard_c.py) ran Stage 4 def2-TZVP/TZVPD single points at grid_level=2 whereas Shards A/B, TS_R08_w1, TS_R11, and TS_R08_taut used grid_level=3; additionally, Shard A reused sprint1 opt/Hessian geometries at lebedev_order=11 for 9 anchor species vs lebedev_order=17 for new species. Cross-shard duplicate methanediol (Shard A CH2(OH)2 vs Shard C CH2OH2) differs by +0.0141 kcal/mol in E_TZVP(78.4) and +0.0033 kcal/mol in G_298K. Total entries across A+B+C are 18 (12+1+5), representing 17 unique N_imag=0 species (do not double-count methanediol).",
+      "recommendation": "Deduplicate CH2(OH)2 vs CH2OH2 and harmonize Shard C SPs to grid_level=3 before the final Sprint 4 ODE compilation."
+    },
+    {
+      "id": "WARN-S1-02",
+      "severity": "physics_assumption",
+      "area": "R1_hyd_continuum_vs_TS8_microsolvated_sign_flip",
+      "finding": "Shard A bare-monomer continuum R1_hyd (CH2O + H2O -> CH2(OH)2) yields dG_298K_55.5M = +1.1699 kcal/mol (+2.2470 kcal/mol at 353.15 K), opposite in sign to Rung 3 explicitly microsolvated TS8_CH2O_3H2O_w2 (-4.1356 kcal/mol at 298.15 K; -3.5556 kcal/mol at 353.15 K -> f_free=0.6265%). Electronic dE_78.4 is strongly exothermic (-9.3359 kcal/mol); the sign flip stems purely from gas-phase ideal translational/rotational entropy loss without explicit H-bond clustering.",
+      "recommendation": "Do not replace Rung 3 TS8 hydration equilibrium (f_free=0.6265% at 353 K) with bare-monomer R1_hyd in the Sprint 4 ODE without explicit caging/microsolvation disclosure."
+    },
+    {
+      "id": "WARN-S1-03",
+      "severity": "physics_assumption",
+      "area": "bare_anion_continuum_relative_pKa",
+      "finding": "Shard B rightly discloses bare OH- lack of first-shell H-bonds, but its note that relative dpKa_rel_HCOOH cancels bare OH- and H2O does not cancel localized alkoxide H-bond deficiency: computed dpKa_rel_HCOOH(CH3OH) = 22.47 (vs ~11.8 experimental, ~10.7 pKa-unit residual error) because CH3O- lacks explicit H-bonds relative to delocalized HCOO-.",
+      "recommendation": "Do not feed raw continuum bare-anion pKa / dpKa_rel_HCOOH of localized alkoxides (CH3OH, glycolaldehyde) into the Sprint 4 ODE without explicit-solvation uncertainty disclosure."
+    },
+    {
+      "id": "WARN-S1-04",
+      "severity": "numerical_convergence",
+      "area": "force_thresholds_soft_modes_and_BSSE",
+      "finding": "TS_R08_w1 reactant converged at max_force=0.010134 eV/A (slightly above 0.008 eV/A target; N_imag=0, f0=+46.75 cm^-1) and TS_R08_taut at max_force=0.011242 eV/A (within its declared 0.015 eV/A cap; irc_verified=False). The 46.75 cm^-1 soft mode in TS_R08_w1 reactant causes a 0.6856 kcal/mol RRHO vs qRRHO shift on dG‡_fwd (37.5362 vs 36.8506 kcal/mol). TS_R08_w1 separated-monomer barrier jumps +14.5484 kcal/mol from def2-SVP (17.2353) to def2-TZVP (31.7837 kcal/mol), confirming raw def2-SVP barriers are unsafe for H-bonded water-assisted saddles.",
+      "recommendation": "Always report TZVP/TZVPD-upgraded separated-monomer barriers and RRHO vs qRRHO brackets together; finish IRC/polish for TS_R08_taut and TS_F1_enol_w1 in Sprint 2."
+    },
+    {
+      "id": "WARN-S1-05",
+      "severity": "methodology_completeness",
+      "area": "reference_state_and_TZVPD_neutral_coverage",
+      "finding": "TS_R08_w1 unimolecular RC->TS (t_half=1.02e6 yr @ 298 K) vs separated HCN + 2 H2O (55.5 M, dG‡=42.9932 kcal/mol, t_half=1.02e10 yr @ 298 K) spans 4 orders of magnitude due to +10.2164 kcal/mol 1 M binding entropy penalty (-4.7593 kcal/mol at 55.5 M). TS_R11 IRC endpoints (plus, minus), HOCH2CN, and Z_enediol lack def2-TZVPD SPs (acceptable for neutrals; TS_R11 itself verified TZVPD-TZVP = -0.0589 kcal/mol).",
+      "recommendation": "Use consistent separated-monomer reference states inside Sprint 4 mass-action ODE rate constants and add def2-TZVPD SPs on neutral partners only where paired with anions."
+    },
+    {
+      "id": "WARN-S1-06",
+      "severity": "rubric_schedule",
+      "area": "sprint1_expected_incomplete_gates",
+      "finding": "Pending locked_rubric.json items expected for Sprints 2-4: 0 CCSD(T) valley/TS checks yet (need >=2 each), 2/8 IRC-verified TSs complete (TS_R08_w1, TS_R11_strecker_uncat), TS_R08_taut TS-only (ts_verified=True, irc_verified=False), TS_F1_enol_w1 unverified (ts_verified=False, irc_verified=False, maxF=0.069945 eV/A).",
+      "recommendation": "Execute CCSD(T) benchmarks on valleys and TSs and complete TS_R08_taut, TS_F1_enol_w1, TS_R11_w1, plus diffuse-anion/Mg2+ catalyzed channels in Sprints 2-3."
+    }
+  ],
+  "key_findings": [
+    "All 17 unique valleys (18 entries across A=12, B=1, C=5 with duplicate CH2(OH)2/CH2OH2 matching to 0.0141 kcal/mol E_TZVP and 0.0033 kcal/mol G_298K) pass N_imag=0, min_real_freq>0 (lowest 50.10 cm^-1 Z_enediol), atom/charge/spin/electron parity, 3N-6/3N-5 mode count, symmetry=False, COM dipole, dual eps=78.4/60.9 SPs, and exact rotational symmetry corrections (H2O=2, CH2O=2, HCOO-=2, CH2(OH)2=2, CH2OH2=2, CH3O-=3, HCN=1 linear, Z_enediol=1 verified C=C=1.3412 A, O-C-C-O=-1.42 deg).",
+    "Zero non-diffuse anion leaks across all 6 anions (OH-, HCOO-, CH2(OH)O-, CN-, CH3O-, glycolaldehyde_enolate): all optimized at def2-SVPD and SP-upgraded at def2-TZVPD (eps=78.4 & 60.9) via quantum_core.choose_basis_for_charge; def2-TZVP lines in Shard A/B scripts are strictly inside `if not is_anion:` blocks.",
+    "TS_R08_w1 independently reproduced: atom/q/spin C1H5N1O2 q=0 2S=0 34e-, fragments CHN+2H2O -> CH3NO+H2O, N_imag=(0,1,-1278.56,0), BSSE jump +14.5484 kcal/mol (sep) / +6.8565 (RC), eps(60.9-78.4) shift +0.0056 (unimol) / -0.0419 (55.5M) kcal/mol, dG‡_1M=47.7525, dG‡_55.5M=42.9932 kcal/mol, kappa_Wigner=2.5862 vs 2.5866 (298 K) and 2.1306 vs 2.1309 (353 K), independent 1D asymmetric Eckart quadrature=11.3616 vs 11.3723 (298 K, 0.09%) and 4.3517 vs 4.3537 (353 K), t_half=3.2057e13 s (1.02e6 yr unimol) / 3.2061e17 s (1.02e10 yr 55.5M), closure err=4.88e-15 kcal/mol, native thermo diffs 0.00559/0.00631 kcal/mol.",
+    "TS_R11_strecker_uncat independently reproduced across both JSONs (SP diff 1.59e-12 Ha): vs sep CH2O+HCN dE_SVP=42.4391, TZVP78=40.6649, TZVP60=40.7717 (+0.1068), TZVPD78=40.6061 (-0.0589); IRC endpoints CH2O...HCN (N_imag=0, f0=+60.32 cm^-1) and HOCH2CN (N_imag=0, f0=+220.98 cm^-1, matches Shard C HOCH2CN within -0.0017 kcal/mol at TZVP78), dE‡_fwd/rev/rxn=42.8000/58.2009/-15.4009 kcal/mol (TZVP78), step0 harmonic diffs -9e-5/+1.4e-4 kcal/mol, dG closure 3.55e-15 kcal/mol, kappa_Wigner=1.2006 exact.",
+    "TS_R08_taut honestly flagged ts_verified=True, irc_verified=False (N_imag=1, -1562.45 cm^-1, maxF=0.011242 eV/A) and TS_F1_enol_w1 honestly flagged ts_verified=False, irc_verified=False (exact Hessian N_imag=1, -1227.18 cm^-1, maxF=0.069945 eV/A pending spectator OH torsion polish).",
+    "Rung 3 TS8_CH2O_3H2O_w2 TZVP anchor confirmed directly against sprint2_water_bridges_and_ccsdt.json: 298.15 K t_half_ref=0.14565392 s vs recomp 0.14566301 s (err=2.71e-5 dex <= 0.05 dex); 353.15 K dG_rxn=-3.5556 kcal/mol -> K_hyd=158.624 -> f_free=0.6265% exact.",
+    "All Shard A/B/C balanced reactions (R1_hyd, R6, R7, R7b, R9, R9b, R9c, R9d), pKa entries (HCOOH, HCN, CH3OH), and Z_enediol-GA (+6.8293 kcal/mol 298 K; +6.6423 kcal/mol 353 K eps=60.9) match independent stdlib arithmetic within <=5e-5 kcal/mol rounding.",
+    "Hygiene scan across all 7 src/rung4_s4_*.py scripts and 6 result JSONs: 0 hardcoded /home/ paths, 0 symmetry=True, 0 FixAtoms, 0 fitted rates/lookup tables, 0 .pkl dependencies, all scripts import src/quantum_core.py. spine_guard.py check-drift and self-test (7/7 canaries, 0 false alarms) both passed."
+  ],
+  "quantitative_receipts": {
+    "unique_valleys_verified_n_imag_0": 17,
+    "valley_entries_audited_total": 18,
+    "duplicate_valley_pair": "CH2(OH)2 (Shard A) vs CH2OH2 (Shard C): dE_TZVP78=+0.0141 kcal/mol, dG_298K=+0.0033 kcal/mol",
+    "anions_diffuse_verified": "6/6 (OH-, HCOO-, CH2(OH)O-, CN-, CH3O-, glycolaldehyde_enolate)",
+    "irc_verified_ts_count_s1": 2,
+    "ts_only_partial_count_s1": 1,
+    "ts_unverified_partial_count_s1": 1,
+    "ts_r08_w1_bsse_jump_sep_kcal_mol": 14.5484,
+    "ts_r08_w1_eps_shift_353K_unimol_kcal_mol": 0.0056,
+    "ts_r08_w1_eps_shift_353K_55p5M_kcal_mol": -0.0419,
+    "ts_r08_w1_closure_err_298K_kcal_mol": 4.88e-15,
+    "ts_r08_w1_kappa_wigner_298K_indep_vs_rep": [2.5862, 2.5866],
+    "ts_r08_w1_kappa_eckart_298K_indep_vs_rep": [11.3616, 11.3723],
+    "ts_r08_w1_t_half_298K_unimol_s": 32056885693007.023,
+    "ts_r08_w1_t_half_298K_55p5M_s": 3.206091949432392e+17,
+    "ts_r11_tzvpd_minus_tzvp_kcal_mol": -0.0589,
+    "ts_r11_eps_shift_sep_kcal_mol": 0.1068,
+    "ts_r11_irc_fwd_rev_rxn_tzvp78_kcal_mol": [42.8000, 58.2009, -15.4009],
+    "ts_r11_hoch2cn_vs_shard_c_tzvp78_kcal_mol": -0.0017,
+    "ts_r11_step0_harm_err_kcal_mol": [-9e-05, 0.00014],
+    "rung3_ts8_t_half_err_dex": 2.709e-05,
+    "rung3_ts8_f_free_353K_pct": 0.6265,
+    "z_enediol_minus_ga_298K_kcal_mol": 6.8293,
+    "z_enediol_minus_ga_353K_eps60p9_kcal_mol": 6.6423,
+    "spine_guard_drift": "PASS",
+    "spine_guard_self_test": "PASS (7/7 planted bugs caught, 0 false alarms)"
+  },
+  "declared_assumptions": [
+    "Audit executed strictly read-only in a fresh blind context (no PySCF runs, no solver edits).",
+    "Independent Eckart 1D asymmetric quadrature verified using exact hbar*omega = h*c*|nu*| and Gauss-Legendre integration over 400 nodes per side.",
+    "Rotational symmetry numbers verified directly from 3D coordinates via principal-axis Cn rotation matching (tolerance 0.05 A).",
+    "353.15 K liquid-water pKw=12.60 (Marshall & Franck 1981) and eps=60.90 (Malmberg & Maryott 1956) checked against src/quantum_core.py."
+  ],
+  "risks_or_tar_warnings": [
+    "Uncatalyzed HCN hydrolysis (TS_R08_w1 t_half_55.5M = 1.02e10 yr @ 298 K) and uncatalyzed Strecker (TS_R11 t_half = 4.80e15 yr @ 0.1 M, 298 K) are astronomically slow at ambient neutral water; Sprint 2-3 must resolve lower-barrier OH-, water-cluster, or Mg2+-assisted channels.",
+    "Cross-shard grid mismatch (grid_level=2 in Shard C SPs vs 3 in A/B) and duplicate methanediol key names risk double-counting if unmerged.",
+    "Bare-monomer R1_hyd sign flip (+1.17 vs -4.14 kcal/mol) and localized alkoxide dpKa_rel error (~10.7 pKa units on CH3OH) would bias the Sprint 4 ODE if ingested blindly."
+  ],
+  "next_sprint_handoff": "Proceed to Sprint 2 with no veto fixes required: (1) harmonize Shard C SPs to grid_level=3 and deduplicate CH2(OH)2/CH2OH2; (2) complete IRC+polish for TS_R08_taut and TS_F1_enol_w1 plus TS_R11_w1; (3) run CCSD(T) benchmarks on Rung 4 valleys and TSs (plus diffuse CCSD(T) on zwitterionic TS_R11); (4) enforce separated-monomer reference states, TS8 hydration equilibrium (not bare R1_hyd), and explicit-solvation caveats on alkoxide pKa in the Sprint 4 ODE."
+}

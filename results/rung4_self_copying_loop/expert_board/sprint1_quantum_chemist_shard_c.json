@@ -1,0 +1,141 @@
+{
+  "expert": "quantum_chemist",
+  "seat": "SME-1C",
+  "sprint": "sprint1_fast_path_valley_shard_c",
+  "active_rung": 4,
+  "experiment": "exp22_rung4_self_copying_loop_marathon",
+  "timestamp_utc": "2026-12-26T15:35:50Z",
+  "status": "PASS",
+  "artifacts": [
+    "src/rung4_s4_valleys_shard_c.py",
+    "results/rung4_self_copying_loop/sprint4_formose_valleys_c.json"
+  ],
+  "checklist_audit": {
+    "symmetry_false": true,
+    "perturbed_start_ge_0_15_A": true,
+    "auxbasis_def2_universal_jkfit": true,
+    "com_dipole_debye_used": true,
+    "zero_non_diffuse_anions": true,
+    "all_n_imag_zero": true,
+    "fmax_opt_eV_A": 0.008,
+    "glycolaldehyde_tzvpd_sp_included": true,
+    "ch2oh2_sigma_ideal_2_applied": true
+  },
+  "species_summary": [
+    {
+      "label": "HOCH2CN",
+      "formula": "C2H3NO",
+      "charge": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 221.37,
+      "max_force_eV_A": 0.00677,
+      "sigma_ideal": 1,
+      "energy_ha_opt": -207.81289977099522,
+      "energy_ha_sp_eps784": -208.061817768531,
+      "energy_ha_sp_eps609": -208.06172271783652,
+      "energy_ha_tzvpd_eps784": null,
+      "energy_ha_tzvpd_eps609": null,
+      "G_1M_298K_eps784_ha": -208.0346899209047,
+      "G_1M_353K_eps609_ha": -208.0398363412639,
+      "dipole_debye_sp_eps784": 4.4973,
+      "wall_s_total": 372.45
+    },
+    {
+      "label": "CH2OH2",
+      "formula": "CH4O2",
+      "charge": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 344.75,
+      "max_force_eV_A": 0.005427,
+      "sigma_ideal": 2,
+      "energy_ha_opt": -190.81252494502536,
+      "energy_ha_sp_eps784": -191.0489295850868,
+      "energy_ha_sp_eps609": -191.04886303154404,
+      "energy_ha_tzvpd_eps784": null,
+      "energy_ha_tzvpd_eps609": null,
+      "G_1M_298K_eps784_ha": -191.01334981621613,
+      "G_1M_353K_eps609_ha": -191.01800264466894,
+      "dipole_debye_sp_eps784": 0.209,
+      "wall_s_total": 257.23
+    },
+    {
+      "label": "glycolaldehyde",
+      "formula": "C2H4O2",
+      "charge": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 182.1,
+      "max_force_eV_A": 0.007717,
+      "sigma_ideal": 1,
+      "energy_ha_opt": -228.8800319381783,
+      "energy_ha_sp_eps784": -229.15506898305287,
+      "energy_ha_sp_eps609": -229.15500382696567,
+      "energy_ha_tzvpd_eps784": -229.15773093610133,
+      "energy_ha_tzvpd_eps609": -229.15766476474502,
+      "G_1M_298K_eps784_ha": -229.11816958922915,
+      "G_1M_353K_eps609_ha": -229.1234425205298,
+      "dipole_debye_sp_eps784": 3.2509,
+      "wall_s_total": 589.45
+    },
+    {
+      "label": "glycolaldehyde_enolate_SVPD",
+      "formula": "C2H3O2-",
+      "charge": -1,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "n_imag": 0,
+      "min_real_freq_cm1": 200.41,
+      "max_force_eV_A": 0.006788,
+      "sigma_ideal": 1,
+      "energy_ha_opt": -228.41409349914312,
+      "energy_ha_sp_eps784": -228.66410331610666,
+      "energy_ha_sp_eps609": -228.66369737780747,
+      "energy_ha_tzvpd_eps784": -228.66410331610666,
+      "energy_ha_tzvpd_eps609": -228.66369737780747,
+      "G_1M_298K_eps784_ha": -228.63969097834888,
+      "G_1M_353K_eps609_ha": -228.64449113716975,
+      "dipole_debye_sp_eps784": 3.1556,
+      "wall_s_total": 859.78
+    },
+    {
+      "label": "Z_enediol",
+      "formula": "C2H4O2",
+      "charge": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVP",
+      "n_imag": 0,
+      "min_real_freq_cm1": 50.1,
+      "max_force_eV_A": 0.005399,
+      "sigma_ideal": 1,
+      "energy_ha_opt": -228.8674575559163,
+      "energy_ha_sp_eps784": -229.14318316743731,
+      "energy_ha_sp_eps609": -229.14310922118477,
+      "energy_ha_tzvpd_eps784": null,
+      "energy_ha_tzvpd_eps609": null,
+      "G_1M_298K_eps784_ha": -229.10728635856756,
+      "G_1M_353K_eps609_ha": -229.1128572730374,
+      "dipole_debye_sp_eps784": 3.2932,
+      "wall_s_total": 877.05
+    }
+  ],
+  "derived_checks": {
+    "glycolaldehyde_deprotonation_uniform_TZVPD": {
+      "dG_enolate_minus_neutral_298K_eps784_kcal_mol": 301.9203,
+      "dG_enolate_minus_neutral_353K_eps609_kcal_mol": 302.2163,
+      "note": "Raw (G[enolate-, TZVPD] - G[neutral, TZVPD]) for uniform-basis pKa coupling to G[H+] or G[H2O]-G[OH-]."
+    },
+    "keto_enol_Z_enediol_minus_glycolaldehyde_TZVP": {
+      "dG_298K_eps784_kcal_mol": 6.8293,
+      "dG_353K_eps609_kcal_mol": 6.6423
+    }
+  },
+  "caveats": [
+    "Harmonic frequencies and RRHO corrections computed at DF-B3LYP/{def2-SVP|def2-SVPD} IEF-PCM(eps=78.4) and reused with eps=60.9 single points at 353.15 K.",
+    "Implicit IEF-PCM lacks explicit first-shell water H-bonding; pair with explicit-water/CCSD(T) checks when ranking tight barriers or absolute pKa."
+  ]
+}

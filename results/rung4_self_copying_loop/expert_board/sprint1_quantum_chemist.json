@@ -1,68 +1,51 @@
 {
   "sprint": 1,
   "rung": 4,
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
   "expert_id": "quantum_chemist",
-  "verdict": "WARN",
+  "verdict": "PARTIAL_PASS",
+  "artifact_paths": {
+    "solver_script": "src/rung4_s4_formose_valleys.py",
+    "results_json": "results/rung4_self_copying_loop/sprint4_formose_valleys.json"
+  },
   "key_findings": [
-    "Completed 8 species (8/8 verified N_imag=0, strict_1cm1=0 true quantum valleys, bonds_match_template=True) at DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=11, grid=3) with symmetry=False and DF-B3LYP/def2-TZVP PCM single-point upgrades.",
-    "Verified 4 balanced reactions with 0 atom/charge/spin conservation errors.",
-    "Neutral Cannizzaro tar drain (2 CH2O + H2O -> HCOOH + CH3OH): dG_1M(TZVP//SVP, qRRHO, sigma_ideal) = -16.74 kcal/mol; dG_box(55.5 M H2O) = -19.12 kcal/mol.",
-    "HCN hydrolysis step 1 (HCN + H2O -> HN=CHOH): dG_1M = +1.96 kcal/mol; dG_box(55.5 M H2O) = -0.42 kcal/mol (nearly thermoneutral in bulk water).",
-    "Formic acid deprotonation / OH- basis-set audit (HCOOH + OH- -> HCOO- + H2O): dE jumped +16.58 kcal/mol from def2-SVP (-51.33) to def2-TZVP (-34.75 kcal/mol), giving dG_box(55.5 M) = -32.91 kcal/mol (vs ~-14 kcal/mol aqueous benchmark). Bare OH- without diffuse functions or explicit H-bond waters causes ~19 kcal/mol over-exergonicity in alkaline Cannizzaro (-52.03 kcal/mol at 1 M OH-, -42.48 at pH 7).",
-    "PySCF native thermo detected sigma=1 instead of ideal sigma=2 on distorted H2O, CH2O, and HCOO_minus (RT ln 2 = 0.4107 kcal/mol disclosed and corrected separately, zero double-counting).",
-    "Deferred 16 remaining species to Sprint 2 (--resume ready) due to 1-CPU 13-min budget: HCONH2, methanediol_monoanion, CH2(OH)2, HOCH2CN, glycolaldehyde_enolate, glycolaldehyde, ethenediol_Z, ethenediol_E, methylglyoxal, glyceraldehyde_alkoxide, glyceraldehyde, dihydroxyacetone, c3_enetriol, erythrose_C3_alkoxide, erythrulose, erythrose."
+    "11/11 uniform-tier valleys verified N_imag=0 (strict < -0.5 cm^-1 count = 0) with symmetry=False, def2-universal-jkfit, COM dipoles via quantum_core.com_dipole_debye, and dual eps=78.4 (298.15 K) + eps=60.9 (353.15 K) SPs — exceeding locked_rubric min_verified_valleys_n_imag_0=10.",
+    "4/4 anions (OH-, HCOO-, CH2(OH)O-, CN-) strictly use mandatory diffuse def2-SVPD opt/Hess + def2-TZVPD SP (zero non-diffuse anion energies). HCN upgraded with def2-TZVPD at both eps=78.4 and eps=60.9.",
+    "2 brand-new N_imag=0 valleys added from >=0.165 A RMSD perturbed coordinates: CN_minus_SVPD (q=-1, 1 real mode 2199.1 cm^-1, dip_com=0.431 D, 7 BFGS steps, 36.5 s) and HCONH2 (q=0, 12 real modes, min 339.4 cm^-1, dip_com=5.332 D, 24 BFGS steps, 257.3 s).",
+    "5/5 complete reactions pass exact [C,H,O,N], charge, and Clebsch-Gordan spin balance (0 errors): R6_R08_w1 dG298(55.5M)=-0.44 kcal/mol, R7_R08_taut (HN=CHOH->HCONH2) dG298(1M)=-16.22 kcal/mol, R7b_R08_overall (HCN+H2O->HCONH2) dG298(55.5M)=-16.66 kcal/mol, R9_cannizzaro dG298(55.5M)=-19.25 kcal/mol, R9b_cannizzaro_alkaline dG298(pH7)=-36.38 kcal/mol.",
+    "BUG-R4-01 dielectric sensitivity closed on these 11 valleys: 353.15 K shift (eps=60.9 minus eps=78.4) is -0.036 to +0.018 kcal/mol for neutral reactions and -0.088 kcal/mol for alkaline Cannizzaro.",
+    "Uniform def2-TZVPD pKa analysis: relative dpKa(HCN - HCOOH) = +4.44 (298.15 K) and +3.70 (353.15 K, eps=60.9), canceling bare OH-/H2O offset; absolute bare-OH- continuum pKa gives -6.16 (HCOOH) and -1.71 (HCN), reflecting expected ~9-11 unit missing-H-bond offset on bare OH-.",
+    "1-core runtime cap (OMP_NUM_THREADS=1, 10-min command ceiling) interrupted CH2(OH)2 after checkpointing HCONH2; 11 larger species (CH2(OH)2, HOCH2CN, glycolaldehyde, Z_enediol, MGX, CH3O_minus_SVPD, glycolaldehyde_enolate_SVPD, glyceraldehyde, dihydroxyacetone, C3_enolate_SVPD, erythrulose) and 15 dependent reactions remain cleanly resumable via --resume --only."
   ],
   "quantitative_receipts": {
-    "species_completed": 8,
-    "valleys_verified_n_imag_0": 8,
-    "non_zero_imag_species": [],
-    "reactions_evaluated": 4,
-    "balance_errors": 0,
-    "sigma_disclosures": [
-      "H2O: pyscf=1 vs ideal=2",
-      "CH2O: pyscf=1 vs ideal=2",
-      "HCOO_minus: pyscf=1 vs ideal=2"
-    ],
-    "water_55p5M_shift_kcal_mol_298K": 2.3796,
-    "pending_species": [
-      "HCONH2",
-      "methanediol_monoanion",
-      "CH2(OH)2",
-      "HOCH2CN",
-      "glycolaldehyde_enolate",
-      "glycolaldehyde",
-      "ethenediol_Z",
-      "ethenediol_E",
-      "methylglyoxal",
-      "glyceraldehyde_alkoxide",
-      "glyceraldehyde",
-      "dihydroxyacetone",
-      "c3_enetriol",
-      "erythrose_C3_alkoxide",
-      "erythrulose",
-      "erythrose"
-    ],
-    "key_dG_box_H2O_55p5M_kcal_mol": {
-      "R_cannizzaro_neutral": -19.1217,
-      "R_cannizzaro_alkaline": -52.0303,
-      "R_formic_deprot": -32.9086,
-      "R_hcn_hydrolysis_step1": -0.4175
-    },
-    "artifact_json": "results/rung4_self_copying_loop/sprint1_formose_valleys.json"
+    "n_species_completed": 11,
+    "n_species_verified_n_imag_0": 11,
+    "n_new_valleys_converged": 2,
+    "n_s2_valleys_refreshed_eps60p9": 9,
+    "n_anions_diffuse_verified": 4,
+    "n_non_diffuse_anion_energies": 0,
+    "n_reactions_evaluated_balanced": 5,
+    "n_balance_errors": 0,
+    "R7_R08_taut_dG_298K_1M_kcal_mol": -16.2159,
+    "R7b_R08_overall_dG_298K_55p5M_kcal_mol": -16.659,
+    "R9b_cannizzaro_alkaline_dG_353K_eps60p9_pH10_kcal_mol": -40.5212,
+    "R9b_eps_shift_353K_60p9_minus_78p4_kcal_mol": -0.0883,
+    "dpKa_HCN_minus_HCOOH_298K_tzvpd": 4.44,
+    "dpKa_HCN_minus_HCOOH_353K_eps60p9_tzvpd": 3.7,
+    "CN_minus_SVPD_E_tzvpd_ha": -93.00584085613413,
+    "HCONH2_E_tzvp_ha": -169.98715428169095,
+    "n_pending_species": 11
   },
   "declared_assumptions": [
-    "Single-threaded PySCF 2.15.1 (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
-    "Initial coordinates perturbed 0.16-0.21 A in 3D from VSEPR templates",
-    "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, lebedev_order=11, grid_level=3) optimizations & analytical Hessians",
-    "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4, lebedev_order=11, grid_level=3) single-point electronic energies",
-    "Native pyscf.hessian.thermo.thermo(mf, har['freq_au'], T, 101325.0) \u2014 zero double-counting of RT ln(sigma); sigma_ideal adjustment reported separately",
-    "No diffusion/basis-set diffuse functions on anions yet (def2-TZVP lacks diffuse functions; Sprint 2/3 should cross-check def2-TZVPD or CCSD(T) on anions/TS)",
-    "Did NOT read stale nested fields from Rung 3 sprint1_relay_scaffolds.json"
+    "DF-B3LYP/def2-TZVP//def2-SVP (neutrals) and DF-B3LYP/def2-TZVPD//def2-SVPD (all anions + pKa partners), IEF-PCM(leb=17, grid=2 opt/Hess, grid=3 SP), auxbasis=def2-universal-jkfit, symmetry=False.",
+    "353.15 K SP energies evaluated at physical water eps=60.9 using 298.15 K geometries/Hessians; pKw(353.15 K)=12.60 via quantum_core.water_pkw.",
+    "Bare-anion continuum IEF-PCM lacks explicit OH-(H2O)3 first-shell H-bonds (~9-11 pKa-unit systematic offset on absolute pKa); dpKa_rel_HCOOH cancels bare OH- and H2O.",
+    "Rotational symmetry corrected once via RT ln(sigma_ideal / sigma_pyscf); dipole_origin=center_of_mass via quantum_core.com_dipole_debye."
   ],
   "risks_or_tar_warnings": [
-    "Anions (OH-, HCOO-, C2H3O2-, CH2(OH)O-) lack diffuse basis functions at def2-SVP/def2-TZVP; add def2-TZVPD + explicit H2O checks in Sprint 2.",
-    "Formose thermodynamic gain competes against strongly downhill Cannizzaro (2 CH2O -> HCOOH + CH3OH), HCN hydrolysis, and Strecker cyanohydrin traps.",
-    "Continuum IEF-PCM alone omits explicit H-bond stabilization of OH- and alkoxides; barrier heights require explicit microsolvated H2O bridges in Sprint 2."
+    "HCN hydrolysis to formamide (HCN + H2O -> HCONH2) is strongly exergonic (-16.66 kcal/mol at 298.15 K, 55.5 M H2O; tautomerization step -16.22 kcal/mol) — confirms HCONH2 is an irreversible thermodynamic sink once R08_w1/R08_taut clear.",
+    "Alkaline Cannizzaro remains strongly exergonic at 353.15 K, eps=60.9, pH 10 (-40.52 kcal/mol).",
+    "Formose C2/C3/C4, Z_enediol, HOCH2CN, MGX, CH2(OH)2, CH3O-, glycolaldehyde_enolate_SVPD, and C3_enolate_SVPD are still pending because single-core Cartesian BFGS + analytical IEF-PCM(leb=17) Hessian took ~257 s for 6-atom HCONH2 (C3/C4 will require ~6-15 min each on 1 core)."
   ],
-  "next_sprint_handoff": "Relaxed XYZ coords for 8 verified N_imag=0 valleys saved in results/rung4_self_copying_loop/sprint1_formose_valleys.json. Finish pending C3/C4 species (HCONH2, methanediol_monoanion, CH2(OH)2, HOCH2CN, glycolaldehyde_enolate, glycolaldehyde, ethenediol_Z, ethenediol_E, methylglyoxal, glyceraldehyde_alkoxide, glyceraldehyde, dihydroxyacetone, c3_enetriol, erythrose_C3_alkoxide, erythrulose, erythrose) first, then locate transition states."
+  "next_sprint_handoff": "Resume src/rung4_s4_formose_valleys.py --resume in parallel sharded 1-core workers using --only (e.g., shard A: CH2(OH)2,HOCH2CN,glycolaldehyde; shard B: Z_enediol,MGX,CH3O_minus_SVPD; shard C: glycolaldehyde_enolate_SVPD; shard D: glyceraldehyde,dihydroxyacetone,C3_enolate_SVPD,erythrulose) writing separate JSON shards then merging, so R1-R5, R8, R9c/d, R10, and GA/CH2(OH)2/CH3OH/C3 pKas complete cleanly without hitting a 10-min single-command ceiling."
 }

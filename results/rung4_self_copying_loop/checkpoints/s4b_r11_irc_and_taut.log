@@ -1,0 +1,190 @@
+[14:26:58 | +0.0s] START [SME-3B] rung4_s4_r11_irc_and_taut_dft.py (fmax_ep=0.008, fmax_ts=0.015, budget=12.0m, 1-core)
+[14:26:58 | +0.0s] === TASK 1: TS_R11_strecker_uncat Bidirectional Mass-Weighted EulerPC IRC (7 atoms) ===
+[14:27:09 | +11.0s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.713661 conv=True cyc=10
+[14:27:12 | +14.3s] [TS_R11] loaded E_ckpt=-207.71366055 E_eval=-207.71366055 (diff=-0.00000 kcal/mol) maxF=0.0045 nu*=-454.74 mode_dot=1.000000 dip_COM=12.274D
+[14:27:21 | +23.8s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.713686 conv=True cyc=7
+[14:27:25 | +27.4s]   [TS_R11_strecker_uncat IRC plus #0] ds0=0.08 dE_TS=-0.0158 kcal (harm=-0.0157) maxF=0.0408 g_mw=0.00067 dist={'C0_C4_A': 2.8054, 'C0_O1_A': 1.252, 'O1_H6_A': 0.9933, 'C4_H6_A': 2.4965, 'C4_N5_A': 1.1737, 'N5_H6_A': 3.5687}
+[14:27:34 | +36.2s]   [scf#3] def2-SVP N=7 eps=78.4 g=2 E=-207.713517 conv=True cyc=8
+[14:27:50 | +52.4s]   [TS_R11_strecker_uncat IRC plus #1] REJECT dE=+0.1062 cos=-0.21 -> shrink s=0.060
+[14:28:18 | +79.9s]   [TS_R11_strecker_uncat IRC plus #2] REJECT dE=+0.0149 cos=-0.18 -> shrink s=0.030
+[14:28:43 | +104.9s]   [TS_R11_strecker_uncat IRC plus #3] s=0.11 E=-207.713690 dE_TS=-0.02 maxF=0.1545 cos=-0.10 [C] dist={'C0_C4_A': 2.8075, 'C0_O1_A': 1.252, 'O1_H6_A': 0.9899, 'C4_H6_A': 2.4895, 'C4_N5_A': 1.1735, 'N5_H6_A': 3.5628}
+[14:29:08 | +130.3s]   [TS_R11_strecker_uncat IRC plus #4] REJECT dE=+0.0166 cos=-0.96 -> shrink s=0.030
+[14:29:32 | +154.2s]   [TS_R11_strecker_uncat IRC plus #5] s=0.14 E=-207.713691 dE_TS=-0.02 maxF=0.3175 cos=-0.94 [C] dist={'C0_C4_A': 2.8092, 'C0_O1_A': 1.2518, 'O1_H6_A': 0.9866, 'C4_H6_A': 2.4826, 'C4_N5_A': 1.1739, 'N5_H6_A': 3.5575}
+[14:29:45 | +167.2s]   [TS_R11_strecker_uncat IRC plus #6] REJECT dE=+0.2373 cos=-0.97 -> shrink s=0.030
+[14:29:45 | +167.2s]   [TS_R11_strecker_uncat IRC plus] DONE reason=branch_wall_clock_cap steps=2 s_arc=0.14 E_end=-207.713691 (dE_TS=-0.02 kcal) maxF=0.3175 corr=5 rej=4 (152.9s)
+[14:29:57 | +179.7s]   [TS_R11_strecker_uncat IRC minus #0] ds0=0.08 dE_TS=-0.0156 kcal (harm=-0.0157) maxF=0.0443 g_mw=0.00066 dist={'C0_C4_A': 2.7939, 'C0_O1_A': 1.2532, 'O1_H6_A': 0.9912, 'C4_H6_A': 2.5404, 'C4_N5_A': 1.1738, 'N5_H6_A': 3.6082}
+[14:30:07 | +189.9s]   [scf#15] def2-SVP N=7 eps=78.4 g=2 E=-207.713493 conv=True cyc=8
+[14:30:24 | +206.4s]   [TS_R11_strecker_uncat IRC minus #1] REJECT dE=+0.1208 cos=-0.23 -> shrink s=0.060
+[14:30:49 | +231.2s]   [TS_R11_strecker_uncat IRC minus #2] REJECT dE=+0.0183 cos=-0.20 -> shrink s=0.030
+[14:31:14 | +256.5s]   [TS_R11_strecker_uncat IRC minus #3] s=0.11 E=-207.713688 dE_TS=-0.02 maxF=0.1744 cos=-0.12 [C] dist={'C0_C4_A': 2.7918, 'C0_O1_A': 1.2535, 'O1_H6_A': 0.9871, 'C4_H6_A': 2.549, 'C4_N5_A': 1.1736, 'N5_H6_A': 3.6163}
+[14:31:37 | +279.7s]   [TS_R11_strecker_uncat IRC minus #4] REJECT dE=+0.0414 cos=-0.96 -> shrink s=0.030
+[14:32:05 | +307.3s]   [TS_R11_strecker_uncat IRC minus #5] s=0.14 E=-207.713680 dE_TS=-0.01 maxF=0.3664 cos=-0.94 [C] dist={'C0_C4_A': 2.7895, 'C0_O1_A': 1.2538, 'O1_H6_A': 0.9826, 'C4_H6_A': 2.5572, 'C4_N5_A': 1.1741, 'N5_H6_A': 3.6246}
+[14:32:21 | +323.0s]   [TS_R11_strecker_uncat IRC minus #6] REJECT dE=+0.2338 cos=-0.98 -> shrink s=0.030
+[14:32:21 | +323.0s]   [TS_R11_strecker_uncat IRC minus] DONE reason=branch_wall_clock_cap steps=2 s_arc=0.14 E_end=-207.713680 (dE_TS=-0.01 kcal) maxF=0.3664 corr=5 rej=4 (155.8s)
+[14:33:19 | +381.8s]   [scf#30] def2-SVP N=7 eps=78.4 g=2 E=-207.713776 conv=True cyc=7
+[14:36:35 | +577.5s]   [scf#45] def2-SVP N=7 eps=78.4 g=2 E=-207.758963 conv=True cyc=9
+[14:38:16 | +0.0s] START [SME-3B] stage=r11_plus (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[14:38:16 | +0.0s] === STAGE r11_plus: TS_R11 mw-BFGS IRC (E_ckpt=-207.71366055, nu*=-454.74, dot=1.000000) ===
+[14:38:29 | +12.3s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.713686 conv=True cyc=10
+[14:38:33 | +16.2s]   [TS_R11_strecker_uncat mwIRC plus #0] ds0=0.08 dE_TS=-0.0158 kcal (harm=-0.0157) maxF=0.0408 dist={'C0_C4_A': 2.8054, 'C0_O1_A': 1.252, 'O1_H6_A': 0.9933, 'C4_H6_A': 2.4965, 'C4_N5_A': 1.1737, 'N5_H6_A': 3.5687}
+[14:38:40 | +23.6s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.713690 conv=True cyc=6
+[14:38:44 | +27.0s]   [TS_R11_strecker_uncat mwIRC plus #1] s=0.09 E=-207.713690 dE_TS=-0.02 maxF=0.0501 cos=+1.00 dist={'C0_C4_A': 2.806, 'C0_O1_A': 1.252, 'O1_H6_A': 0.9924, 'C4_H6_A': 2.4945, 'C4_N5_A': 1.1736, 'N5_H6_A': 3.567}
+[14:38:55 | +38.2s]   [TS_R11_strecker_uncat mwIRC plus #2] s=0.21 E=-207.713808 dE_TS=-0.09 maxF=0.1471 cos=+0.54 dist={'C0_C4_A': 2.8146, 'C0_O1_A': 1.2511, 'O1_H6_A': 0.9919, 'C4_H6_A': 2.4618, 'C4_N5_A': 1.1732, 'N5_H6_A': 3.5376}
+[14:39:08 | +51.3s]   [TS_R11_strecker_uncat mwIRC plus #3] s=0.36 E=-207.714129 dE_TS=-0.29 maxF=0.2977 cos=+0.32 dist={'C0_C4_A': 2.825, 'C0_O1_A': 1.2501, 'O1_H6_A': 0.9908, 'C4_H6_A': 2.4213, 'C4_N5_A': 1.1731, 'N5_H6_A': 3.5018}
+[14:39:46 | +89.8s]   [TS_R11_strecker_uncat mwIRC plus #6] s=0.81 E=-207.716242 dE_TS=-1.62 maxF=0.3969 cos=+0.61 dist={'C0_C4_A': 2.8566, 'C0_O1_A': 1.2478, 'O1_H6_A': 1.0025, 'C4_H6_A': 2.2995, 'C4_N5_A': 1.1726, 'N5_H6_A': 3.392}
+[14:40:21 | +124.2s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.719614 conv=True cyc=8
+[14:40:24 | +127.6s]   [TS_R11_strecker_uncat mwIRC plus #9] s=1.26 E=-207.719614 dE_TS=-3.74 maxF=0.6706 cos=+0.94 dist={'C0_C4_A': 2.888, 'C0_O1_A': 1.2462, 'O1_H6_A': 1.0256, 'C4_H6_A': 2.1803, 'C4_N5_A': 1.1727, 'N5_H6_A': 3.284}
+[14:41:02 | +165.8s]   [TS_R11_strecker_uncat mwIRC plus #12] s=1.71 E=-207.723199 dE_TS=-5.99 maxF=1.1694 cos=+0.50 dist={'C0_C4_A': 2.9193, 'C0_O1_A': 1.2444, 'O1_H6_A': 1.0591, 'C4_H6_A': 2.0629, 'C4_N5_A': 1.1735, 'N5_H6_A': 3.1776}
+[14:41:40 | +203.9s]   [TS_R11_strecker_uncat mwIRC plus #15] s=2.16 E=-207.726717 dE_TS=-8.19 maxF=1.5655 cos=+0.32 dist={'C0_C4_A': 2.9501, 'C0_O1_A': 1.2422, 'O1_H6_A': 1.1043, 'C4_H6_A': 1.9405, 'C4_N5_A': 1.1745, 'N5_H6_A': 3.0662}
+[14:42:21 | +244.6s]   [TS_R11_strecker_uncat mwIRC plus #18] s=3.01 E=-207.734026 dE_TS=-12.78 maxF=1.5307 cos=+0.27 dist={'C0_C4_A': 3.0043, 'C0_O1_A': 1.2382, 'O1_H6_A': 1.2327, 'C4_H6_A': 1.6876, 'C4_N5_A': 1.1771, 'N5_H6_A': 2.8302}
+[14:42:32 | +255.3s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.737838 conv=True cyc=9
+[14:43:02 | +286.0s]   [TS_R11_strecker_uncat mwIRC plus #21] s=4.06 E=-207.746350 dE_TS=-20.51 maxF=2.4966 cos=+0.19 dist={'C0_C4_A': 3.0714, 'C0_O1_A': 1.2393, 'O1_H6_A': 1.4349, 'C4_H6_A': 1.3864, 'C4_N5_A': 1.1835, 'N5_H6_A': 2.5345}
+[14:43:40 | +323.4s]   [TS_R11_strecker_uncat mwIRC plus #24] s=5.04 E=-207.772025 dE_TS=-36.62 maxF=2.2904 cos=+0.79 dist={'C0_C4_A': 3.1257, 'C0_O1_A': 1.2223, 'O1_H6_A': 1.7314, 'C4_H6_A': 1.0907, 'C4_N5_A': 1.1654, 'N5_H6_A': 2.2067}
+[14:43:53 | +336.0s]   [TS_R11_strecker_uncat mwIRC plus] OPT DONE reason=opt_wall_clock_cap acc=25 rej=0 s_arc=5.39 E=-207.780120 (dE_TS=-41.70 kcal) maxF=1.2956 -> running EXACT analytical Hessian...
+[14:46:46 | +509.2s]   [TS_R11_strecker_uncat EP plus] SAVED s4b_irc_TS_R11_strecker_uncat_plus.json E_svp=-207.780120 E_tzvp78=-208.028702 N_imag=1 f0=-62.7 maxF=1.2953 dip_COM=5.569D frags=['CH2O', 'CHN'] dist={'C0_C4_A': 3.119, 'C0_O1_A': 1.211, 'O1_H6_A': 1.7235, 'C4_H6_A': 1.1236, 'C4_N5_A': 1.1566, 'N5_H6_A': 2.2471} (509.2s)
+[14:46:46 | +509.2s] DONE stage=r11_plus wall_s=509.2s scf=29
+[14:47:39 | +0.0s] START [SME-3B] stage=r11_plus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[14:47:39 | +0.0s] === STAGE finish TS_R11_strecker_uncat_plus: start E=-207.780120 maxF=1.2953 -> fmax=0.008 eV/A ===
+[14:47:51 | +11.5s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.780120 conv=True cyc=9
+[14:48:02 | +23.3s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.781594 conv=True cyc=8
+[14:49:32 | +113.1s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.786437 conv=True cyc=7
+[14:51:29 | +229.5s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.787485 conv=True cyc=7
+[14:53:25 | +346.2s]   [scf#30] def2-SVP N=7 eps=78.4 g=2 E=-207.787951 conv=True cyc=8
+[14:55:25 | +466.1s]   [scf#40] def2-SVP N=7 eps=78.4 g=2 E=-207.788529 conv=True cyc=7
+[14:58:13 | +0.0s] START [SME-3B] stage=r11_minus (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[14:58:13 | +0.0s] === STAGE r11_minus: TS_R11 mw-BFGS IRC (E_ckpt=-207.71366055, nu*=-454.74, dot=1.000000) ===
+[14:58:25 | +11.6s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.713685 conv=True cyc=10
+[14:58:28 | +14.8s]   [TS_R11_strecker_uncat mwIRC minus #0] ds0=0.08 dE_TS=-0.0156 kcal (harm=-0.0157) maxF=0.0443 dist={'C0_C4_A': 2.7939, 'C0_O1_A': 1.2532, 'O1_H6_A': 0.9912, 'C4_H6_A': 2.5404, 'C4_N5_A': 1.1738, 'N5_H6_A': 3.6082}
+[14:58:35 | +22.0s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.713689 conv=True cyc=6
+[14:58:38 | +25.1s]   [TS_R11_strecker_uncat mwIRC minus #1] s=0.09 E=-207.713689 dE_TS=-0.02 maxF=0.0591 cos=+1.00 dist={'C0_C4_A': 2.7933, 'C0_O1_A': 1.2533, 'O1_H6_A': 0.9901, 'C4_H6_A': 2.5428, 'C4_N5_A': 1.1737, 'N5_H6_A': 3.6104}
+[14:58:51 | +37.4s]   [TS_R11_strecker_uncat mwIRC minus #2] s=0.20 E=-207.713793 dE_TS=-0.08 maxF=0.1512 cos=+0.54 dist={'C0_C4_A': 2.7851, 'C0_O1_A': 1.254, 'O1_H6_A': 0.987, 'C4_H6_A': 2.5739, 'C4_N5_A': 1.1734, 'N5_H6_A': 3.6384}
+[14:59:04 | +50.5s]   [TS_R11_strecker_uncat mwIRC minus #3] s=0.38 E=-207.714152 dE_TS=-0.31 maxF=0.3778 cos=+0.32 dist={'C0_C4_A': 2.7718, 'C0_O1_A': 1.2553, 'O1_H6_A': 0.9807, 'C4_H6_A': 2.6243, 'C4_N5_A': 1.1735, 'N5_H6_A': 3.6845}
+[14:59:47 | +94.1s]   [TS_R11_strecker_uncat mwIRC minus #6] s=0.92 E=-207.716567 dE_TS=-1.82 maxF=0.5769 cos=+0.69 dist={'C0_C4_A': 2.7325, 'C0_O1_A': 1.2602, 'O1_H6_A': 0.9832, 'C4_H6_A': 2.7737, 'C4_N5_A': 1.1735, 'N5_H6_A': 3.8191}
+[15:00:24 | +131.1s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.719887 conv=True cyc=8
+[15:00:29 | +135.3s]   [TS_R11_strecker_uncat mwIRC minus #9] s=1.46 E=-207.719887 dE_TS=-3.91 maxF=0.8532 cos=+0.54 dist={'C0_C4_A': 2.6916, 'C0_O1_A': 1.2659, 'O1_H6_A': 0.996, 'C4_H6_A': 2.9207, 'C4_N5_A': 1.1746, 'N5_H6_A': 3.9518}
+[15:01:08 | +174.4s]   [TS_R11_strecker_uncat mwIRC minus #12] s=2.00 E=-207.722874 dE_TS=-5.78 maxF=1.3751 cos=+0.20 dist={'C0_C4_A': 2.6436, 'C0_O1_A': 1.2723, 'O1_H6_A': 1.0133, 'C4_H6_A': 3.0517, 'C4_N5_A': 1.1764, 'N5_H6_A': 4.0669}
+[15:01:52 | +218.3s]   [TS_R11_strecker_uncat mwIRC minus #15] s=2.86 E=-207.727507 dE_TS=-8.69 maxF=1.8055 cos=+0.15 dist={'C0_C4_A': 2.5499, 'C0_O1_A': 1.2843, 'O1_H6_A': 1.0236, 'C4_H6_A': 3.2145, 'C4_N5_A': 1.1794, 'N5_H6_A': 4.2016}
+[15:02:32 | +258.5s]   [TS_R11_strecker_uncat mwIRC minus #18] s=4.36 E=-207.737997 dE_TS=-15.27 maxF=1.6385 cos=+0.18 dist={'C0_C4_A': 2.3592, 'C0_O1_A': 1.3116, 'O1_H6_A': 1.0164, 'C4_H6_A': 3.393, 'C4_N5_A': 1.1821, 'N5_H6_A': 4.3276}
+[15:02:43 | +270.1s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.741854 conv=True cyc=9
+[15:03:16 | +302.5s]   [TS_R11_strecker_uncat mwIRC minus #21] s=5.86 E=-207.748673 dE_TS=-21.97 maxF=1.6452 cos=+0.51 dist={'C0_C4_A': 2.1379, 'C0_O1_A': 1.3287, 'O1_H6_A': 0.97, 'C4_H6_A': 3.4407, 'C4_N5_A': 1.1748, 'N5_H6_A': 4.3496}
+[15:03:58 | +345.2s]   [TS_R11_strecker_uncat mwIRC minus #24] s=7.36 E=-207.759976 dE_TS=-29.06 maxF=2.7405 cos=+0.25 dist={'C0_C4_A': 1.8844, 'C0_O1_A': 1.3533, 'O1_H6_A': 0.9579, 'C4_H6_A': 3.4189, 'C4_N5_A': 1.1707, 'N5_H6_A': 4.3537}
+[15:04:14 | +361.1s]   [TS_R11_strecker_uncat mwIRC minus] OPT DONE reason=opt_wall_clock_cap acc=25 rej=0 s_arc=7.86 E=-207.763922 (dE_TS=-31.54 kcal) maxF=3.0705 -> running EXACT analytical Hessian...
+[15:04:14 | +361.1s]   [TS_R11_strecker_uncat EP minus] maxF=3.0705 > 0.025 -> skipping premature Hessian; saving unconverged endpoint for *_finish stage.
+[15:04:14 | +361.1s] DONE stage=r11_minus wall_s=361.1s scf=26
+[15:04:23 | +0.0s] START [SME-3B] stage=r11_minus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:04:23 | +0.0s] === STAGE finish TS_R11_strecker_uncat_minus: start E=-207.763922 maxF=3.0705 -> fmax=0.008 eV/A (280s cap, live ckpt) ===
+[15:04:33 | +10.6s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.763922 conv=True cyc=10
+[15:04:47 | +24.6s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.758147 conv=True cyc=9
+[15:04:51 | +27.9s]   [TS_R11_strecker_uncat fin minus #1] REJ dE=+3.624 candF=4.1280 trust=0.50
+[15:05:03 | +39.9s]   [TS_R11_strecker_uncat fin minus #2] E=-207.771074 (dE=-4.488) maxF=2.7505 dist={'C0_C4_A': 1.7724, 'C0_O1_A': 1.3813, 'O1_H6_A': 0.9516, 'C4_H6_A': 3.3413, 'C4_N5_A': 1.174, 'N5_H6_A': 4.3019}
+[15:05:16 | +53.1s]   [TS_R11_strecker_uncat fin minus #3] E=-207.778174 (dE=-4.456) maxF=2.2942 dist={'C0_C4_A': 1.7397, 'C0_O1_A': 1.3999, 'O1_H6_A': 0.9899, 'C4_H6_A': 3.2832, 'C4_N5_A': 1.1776, 'N5_H6_A': 4.2577}
+[15:05:32 | +68.8s]   [TS_R11_strecker_uncat fin minus #4] E=-207.785453 (dE=-4.568) maxF=2.0913 dist={'C0_C4_A': 1.6991, 'C0_O1_A': 1.419, 'O1_H6_A': 0.989, 'C4_H6_A': 3.1879, 'C4_N5_A': 1.1783, 'N5_H6_A': 4.1818}
+[15:06:13 | +109.8s]   [TS_R11_strecker_uncat fin minus #7] E=-207.803969 (dE=-3.212) maxF=1.7815 dist={'C0_C4_A': 1.5529, 'C0_O1_A': 1.451, 'O1_H6_A': 0.985, 'C4_H6_A': 2.8879, 'C4_N5_A': 1.1719, 'N5_H6_A': 3.9334}
+[15:06:37 | +134.1s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.809499 conv=True cyc=8
+[15:06:53 | +150.5s]   [TS_R11_strecker_uncat fin minus #10] E=-207.810157 (dE=-0.413) maxF=0.8419 dist={'C0_C4_A': 1.4798, 'C0_O1_A': 1.3913, 'O1_H6_A': 0.9663, 'C4_H6_A': 2.7764, 'C4_N5_A': 1.1637, 'N5_H6_A': 3.8186}
+[15:07:33 | +190.4s]   [TS_R11_strecker_uncat fin minus #13] E=-207.811227 (dE=-0.274) maxF=0.4625 dist={'C0_C4_A': 1.4863, 'C0_O1_A': 1.3987, 'O1_H6_A': 0.9716, 'C4_H6_A': 2.8121, 'C4_N5_A': 1.1581, 'N5_H6_A': 3.8135}
+[15:08:13 | +230.2s]   [TS_R11_strecker_uncat fin minus #16] E=-207.812624 (dE=-0.218) maxF=0.3141 dist={'C0_C4_A': 1.4749, 'C0_O1_A': 1.409, 'O1_H6_A': 0.9694, 'C4_H6_A': 2.7159, 'C4_N5_A': 1.1574, 'N5_H6_A': 3.6316}
+[15:08:45 | +262.5s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.812829 conv=True cyc=7
+[15:08:48 | +264.9s]   [TS_R11_strecker_uncat fin minus #19] E=-207.812829 (dE=-0.014) maxF=0.1204 dist={'C0_C4_A': 1.4849, 'C0_O1_A': 1.4014, 'O1_H6_A': 0.9693, 'C4_H6_A': 2.6923, 'C4_N5_A': 1.1596, 'N5_H6_A': 3.6022}
+[15:09:11 | +288.0s]   [TS_R11_strecker_uncat fin minus] SAVED reason=fin_wall_clock_cap acc=20 rej=1 E=-207.812881 maxF=0.1437 dist={'C0_C4_A': 1.4843, 'C0_O1_A': 1.4023, 'O1_H6_A': 0.9699, 'C4_H6_A': 2.7047, 'C4_N5_A': 1.16, 'N5_H6_A': 3.6134}
+[15:09:11 | +288.0s] DONE stage=r11_minus_finish wall_s=288.0s scf=22
+[15:09:18 | +0.0s] START [SME-3B] stage=r11_minus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:09:18 | +0.0s] === STAGE finish TS_R11_strecker_uncat_minus: start E=-207.812881 maxF=0.1437 -> fmax=0.008 eV/A (280s cap, live ckpt) ===
+[15:09:28 | +10.6s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.812881 conv=True cyc=10
+[15:09:44 | +25.8s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.812874 conv=True cyc=7
+[15:09:48 | +29.7s]   [TS_R11_strecker_uncat fin minus #1] E=-207.812874 (dE=+0.004) maxF=0.1960 dist={'C0_C4_A': 1.4847, 'C0_O1_A': 1.4026, 'O1_H6_A': 0.9669, 'C4_H6_A': 2.7033, 'C4_N5_A': 1.1579, 'N5_H6_A': 3.6103}
+[15:10:00 | +41.6s]   [TS_R11_strecker_uncat fin minus #2] E=-207.812884 (dE=-0.006) maxF=0.1870 dist={'C0_C4_A': 1.4838, 'C0_O1_A': 1.4026, 'O1_H6_A': 0.9716, 'C4_H6_A': 2.7049, 'C4_N5_A': 1.1578, 'N5_H6_A': 3.6107}
+[15:10:11 | +53.6s]   [TS_R11_strecker_uncat fin minus #3] E=-207.812866 (dE=+0.011) maxF=0.2835 dist={'C0_C4_A': 1.481, 'C0_O1_A': 1.4026, 'O1_H6_A': 0.9681, 'C4_H6_A': 2.7021, 'C4_N5_A': 1.161, 'N5_H6_A': 3.6102}
+[15:10:49 | +91.3s]   [TS_R11_strecker_uncat fin minus #6] E=-207.812895 (dE=-0.009) maxF=0.0302 dist={'C0_C4_A': 1.4822, 'C0_O1_A': 1.4027, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.7038, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.6093}
+[15:11:14 | +116.2s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.812901 conv=True cyc=5
+[15:11:17 | +118.9s]   [TS_R11_strecker_uncat fin minus #9] E=-207.812901 (dE=-0.001) maxF=0.0222 dist={'C0_C4_A': 1.4819, 'C0_O1_A': 1.4028, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.7045, 'C4_N5_A': 1.159, 'N5_H6_A': 3.6044}
+[15:11:51 | +152.8s]   [TS_R11_strecker_uncat fin minus #12] E=-207.812902 (dE=-0.000) maxF=0.0188 dist={'C0_C4_A': 1.4827, 'C0_O1_A': 1.4029, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.7018, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.5996}
+[15:12:25 | +187.0s]   [TS_R11_strecker_uncat fin minus #15] E=-207.812903 (dE=-0.000) maxF=0.0112 dist={'C0_C4_A': 1.482, 'C0_O1_A': 1.4029, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.6968, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.5926}
+[15:12:46 | +208.0s]   [TS_R11_strecker_uncat fin minus #17] E=-207.812903 (dE=-0.000) maxF=0.0061 dist={'C0_C4_A': 1.4818, 'C0_O1_A': 1.4028, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.6965, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.5915}
+[15:12:46 | +208.0s]   [TS_R11_strecker_uncat fin minus] SAVED reason=converged_fmax acc=17 rej=0 E=-207.812903 maxF=0.0061 dist={'C0_C4_A': 1.4818, 'C0_O1_A': 1.4028, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.6965, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.5915}
+[15:12:46 | +208.0s] === STAGE hess TS_R11_strecker_uncat_minus: E_prev=-207.812903 maxF_prev=0.0061 ===
+[15:15:40 | +382.5s]   [scf#20] def2-TZVP N=7 eps=78.4 g=3 E=-208.061820 conv=True cyc=10
+[15:16:17 | +419.5s]   [TS_R11_strecker_uncat HESS minus] SAVED E_svp=-207.812903 E_tzvp78=-208.061820 N_imag=0 f0=221.0 maxF=0.0056 dip_COM=4.131D frags=['C2H3NO'] dist={'C0_C4_A': 1.4818, 'C0_O1_A': 1.4028, 'O1_H6_A': 0.9695, 'C4_H6_A': 2.6965, 'C4_N5_A': 1.1589, 'N5_H6_A': 3.5915} (211.6s)
+[15:16:17 | +419.5s] DONE stage=r11_minus_finish wall_s=419.5s scf=21
+[15:16:25 | +0.0s] START [SME-3B] stage=r11_plus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:16:25 | +0.0s] === STAGE finish TS_R11_strecker_uncat_plus: start E=-207.780120 maxF=1.2953 -> fmax=0.008 eV/A (280s cap, live ckpt) ===
+[15:16:36 | +11.0s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.780120 conv=True cyc=9
+[15:16:49 | +23.9s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.780138 conv=True cyc=8
+[15:16:53 | +28.0s]   [TS_R11_strecker_uncat fin plus #1] E=-207.780138 (dE=-0.011) maxF=2.8413 dist={'C0_C4_A': 3.1188, 'C0_O1_A': 1.2093, 'O1_H6_A': 1.7798, 'C4_H6_A': 1.0529, 'C4_N5_A': 1.1614, 'N5_H6_A': 2.199}
+[15:17:05 | +39.9s]   [TS_R11_strecker_uncat fin plus #2] E=-207.783503 (dE=-2.112) maxF=1.6770 dist={'C0_C4_A': 3.1279, 'C0_O1_A': 1.2102, 'O1_H6_A': 1.7278, 'C4_H6_A': 1.1291, 'C4_N5_A': 1.1483, 'N5_H6_A': 2.274}
+[15:17:17 | +51.7s]   [TS_R11_strecker_uncat fin plus #3] REJ dE=+2.551 candF=3.6642 trust=0.50
+[15:17:29 | +64.4s]   [TS_R11_strecker_uncat fin plus #4] E=-207.784734 (dE=-0.772) maxF=0.6355 dist={'C0_C4_A': 3.1317, 'C0_O1_A': 1.2112, 'O1_H6_A': 1.7481, 'C4_H6_A': 1.1032, 'C4_N5_A': 1.1587, 'N5_H6_A': 2.2582}
+[15:18:08 | +102.7s]   [TS_R11_strecker_uncat fin plus #7] E=-207.785374 (dE=-0.186) maxF=0.6510 dist={'C0_C4_A': 3.1593, 'C0_O1_A': 1.2113, 'O1_H6_A': 1.7691, 'C4_H6_A': 1.1063, 'C4_N5_A': 1.1605, 'N5_H6_A': 2.2658}
+[15:18:28 | +123.3s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.786735 conv=True cyc=8
+[15:18:45 | +139.9s]   [TS_R11_strecker_uncat fin plus #10] E=-207.787093 (dE=-0.225) maxF=0.2893 dist={'C0_C4_A': 3.2968, 'C0_O1_A': 1.2105, 'O1_H6_A': 1.8703, 'C4_H6_A': 1.0973, 'C4_N5_A': 1.1572, 'N5_H6_A': 2.2542}
+[15:19:20 | +174.9s]   [TS_R11_strecker_uncat fin plus #13] E=-207.787356 (dE=-0.011) maxF=0.0992 dist={'C0_C4_A': 3.3674, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.926, 'C4_H6_A': 1.0981, 'C4_N5_A': 1.1558, 'N5_H6_A': 2.2534}
+[15:19:59 | +214.3s]   [TS_R11_strecker_uncat fin plus #16] E=-207.787577 (dE=-0.073) maxF=0.1955 dist={'C0_C4_A': 3.4634, 'C0_O1_A': 1.21, 'O1_H6_A': 1.9897, 'C4_H6_A': 1.095, 'C4_N5_A': 1.1547, 'N5_H6_A': 2.2494}
+[15:20:34 | +248.9s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.787804 conv=True cyc=8
+[15:20:37 | +252.3s]   [TS_R11_strecker_uncat fin plus #19] E=-207.787804 (dE=-0.045) maxF=0.0858 dist={'C0_C4_A': 3.4884, 'C0_O1_A': 1.2105, 'O1_H6_A': 1.9675, 'C4_H6_A': 1.0979, 'C4_N5_A': 1.1567, 'N5_H6_A': 2.2539}
+[15:21:16 | +291.3s]   [TS_R11_strecker_uncat fin plus #22] E=-207.787890 (dE=-0.024) maxF=0.1354 dist={'C0_C4_A': 3.5431, 'C0_O1_A': 1.2103, 'O1_H6_A': 1.9823, 'C4_H6_A': 1.0968, 'C4_N5_A': 1.1561, 'N5_H6_A': 2.2518}
+[15:21:16 | +291.3s]   [TS_R11_strecker_uncat fin plus] SAVED reason=fin_wall_clock_cap acc=21 rej=1 E=-207.787890 maxF=0.1354 dist={'C0_C4_A': 3.5431, 'C0_O1_A': 1.2103, 'O1_H6_A': 1.9823, 'C4_H6_A': 1.0968, 'C4_N5_A': 1.1561, 'N5_H6_A': 2.2518}
+[15:21:16 | +291.3s] DONE stage=r11_plus_finish wall_s=291.3s scf=23
+[15:21:23 | +0.0s] START [SME-3B] stage=r11_plus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:21:23 | +0.0s] === STAGE finish TS_R11_strecker_uncat_plus: start E=-207.787890 maxF=0.1354 -> fmax=0.008 eV/A (280s cap, live ckpt) ===
+[15:21:36 | +12.9s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.787890 conv=True cyc=10
+[15:21:50 | +26.6s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.787903 conv=True cyc=6
+[15:21:54 | +31.1s]   [TS_R11_strecker_uncat fin plus #1] E=-207.787903 (dE=-0.008) maxF=0.1113 dist={'C0_C4_A': 3.5429, 'C0_O1_A': 1.21, 'O1_H6_A': 1.9816, 'C4_H6_A': 1.0976, 'C4_N5_A': 1.1566, 'N5_H6_A': 2.2533}
+[15:22:08 | +45.1s]   [TS_R11_strecker_uncat fin plus #2] E=-207.787926 (dE=-0.015) maxF=0.1339 dist={'C0_C4_A': 3.5413, 'C0_O1_A': 1.2093, 'O1_H6_A': 1.982, 'C4_H6_A': 1.0972, 'C4_N5_A': 1.1572, 'N5_H6_A': 2.254}
+[15:22:19 | +56.0s]   [TS_R11_strecker_uncat fin plus #3] E=-207.787945 (dE=-0.012) maxF=0.1087 dist={'C0_C4_A': 3.5415, 'C0_O1_A': 1.21, 'O1_H6_A': 1.9824, 'C4_H6_A': 1.0966, 'C4_N5_A': 1.1555, 'N5_H6_A': 2.2517}
+[15:22:55 | +92.1s]   [TS_R11_strecker_uncat fin plus #6] E=-207.788108 (dE=-0.068) maxF=0.1257 dist={'C0_C4_A': 3.5306, 'C0_O1_A': 1.2108, 'O1_H6_A': 1.9542, 'C4_H6_A': 1.0963, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2526}
+[15:23:30 | +127.0s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.788183 conv=True cyc=8
+[15:23:34 | +131.1s]   [TS_R11_strecker_uncat fin plus #9] E=-207.788183 (dE=-0.017) maxF=0.0429 dist={'C0_C4_A': 3.531, 'C0_O1_A': 1.21, 'O1_H6_A': 1.9372, 'C4_H6_A': 1.0981, 'C4_N5_A': 1.1563, 'N5_H6_A': 2.2542}
+[15:24:13 | +170.5s]   [TS_R11_strecker_uncat fin plus #12] E=-207.788237 (dE=-0.025) maxF=0.1584 dist={'C0_C4_A': 3.5376, 'C0_O1_A': 1.2122, 'O1_H6_A': 1.9165, 'C4_H6_A': 1.1006, 'C4_N5_A': 1.1566, 'N5_H6_A': 2.2571}
+[15:24:52 | +209.3s]   [TS_R11_strecker_uncat fin plus #15] E=-207.788377 (dE=-0.021) maxF=0.0785 dist={'C0_C4_A': 3.574, 'C0_O1_A': 1.211, 'O1_H6_A': 1.8927, 'C4_H6_A': 1.1003, 'C4_N5_A': 1.1559, 'N5_H6_A': 2.2562}
+[15:25:29 | +245.5s]   [TS_R11_strecker_uncat fin plus #18] E=-207.788401 (dE=-0.007) maxF=0.0602 dist={'C0_C4_A': 3.593, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.893, 'C4_H6_A': 1.0985, 'C4_N5_A': 1.1561, 'N5_H6_A': 2.2545}
+[15:25:37 | +254.1s]   [scf#20] def2-SVP N=7 eps=78.4 g=2 E=-207.788454 conv=True cyc=7
+[15:26:11 | +287.6s]   [TS_R11_strecker_uncat fin plus #21] E=-207.788549 (dE=-0.025) maxF=0.2772 dist={'C0_C4_A': 3.7386, 'C0_O1_A': 1.2094, 'O1_H6_A': 1.9283, 'C4_H6_A': 1.0965, 'C4_N5_A': 1.1543, 'N5_H6_A': 2.2506}
+[15:26:11 | +287.6s]   [TS_R11_strecker_uncat fin plus] SAVED reason=fin_wall_clock_cap acc=21 rej=0 E=-207.788549 maxF=0.2772 dist={'C0_C4_A': 3.7386, 'C0_O1_A': 1.2094, 'O1_H6_A': 1.9283, 'C4_H6_A': 1.0965, 'C4_N5_A': 1.1543, 'N5_H6_A': 2.2506}
+[15:26:11 | +287.6s] DONE stage=r11_plus_finish wall_s=287.6s scf=22
+[15:26:31 | +0.0s] START [SME-3B] stage=r11_plus_finish (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:26:31 | +0.0s] === STAGE finish TS_R11_strecker_uncat_plus: start E=-207.788549 maxF=0.2772 -> fmax=0.008 eV/A (280s cap, live ckpt) ===
+[15:26:43 | +12.0s]   [scf#1] def2-SVP N=7 eps=78.4 g=2 E=-207.788549 conv=True cyc=10
+[15:26:55 | +24.0s]   [scf#2] def2-SVP N=7 eps=78.4 g=2 E=-207.788574 conv=True cyc=7
+[15:26:58 | +26.6s]   [TS_R11_strecker_uncat fin plus #1] E=-207.788574 (dE=-0.015) maxF=0.0984 dist={'C0_C4_A': 3.738, 'C0_O1_A': 1.2096, 'O1_H6_A': 1.9253, 'C4_H6_A': 1.0987, 'C4_N5_A': 1.1557, 'N5_H6_A': 2.2543}
+[15:27:08 | +37.3s]   [TS_R11_strecker_uncat fin plus #2] E=-207.788580 (dE=-0.004) maxF=0.0594 dist={'C0_C4_A': 3.738, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.9247, 'C4_H6_A': 1.0988, 'C4_N5_A': 1.1566, 'N5_H6_A': 2.2553}
+[15:27:19 | +48.4s]   [TS_R11_strecker_uncat fin plus #3] E=-207.788583 (dE=-0.002) maxF=0.0606 dist={'C0_C4_A': 3.7382, 'C0_O1_A': 1.2104, 'O1_H6_A': 1.9242, 'C4_H6_A': 1.0991, 'C4_N5_A': 1.1568, 'N5_H6_A': 2.2559}
+[15:27:53 | +81.8s]   [TS_R11_strecker_uncat fin plus #6] E=-207.788586 (dE=-0.000) maxF=0.0175 dist={'C0_C4_A': 3.7388, 'C0_O1_A': 1.2102, 'O1_H6_A': 1.9254, 'C4_H6_A': 1.0987, 'C4_N5_A': 1.1563, 'N5_H6_A': 2.255}
+[15:28:21 | +110.4s]   [scf#10] def2-SVP N=7 eps=78.4 g=2 E=-207.788587 conv=True cyc=4
+[15:28:27 | +115.9s]   [TS_R11_strecker_uncat fin plus #9] E=-207.788587 (dE=-0.000) maxF=0.0197 dist={'C0_C4_A': 3.7391, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.926, 'C4_H6_A': 1.0987, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2551}
+[15:28:58 | +147.2s]   [TS_R11_strecker_uncat fin plus #12] E=-207.788589 (dE=-0.001) maxF=0.0338 dist={'C0_C4_A': 3.7415, 'C0_O1_A': 1.2105, 'O1_H6_A': 1.9292, 'C4_H6_A': 1.0988, 'C4_N5_A': 1.1565, 'N5_H6_A': 2.2553}
+[15:29:30 | +178.8s]   [TS_R11_strecker_uncat fin plus #15] E=-207.788592 (dE=-0.000) maxF=0.0155 dist={'C0_C4_A': 3.7464, 'C0_O1_A': 1.2103, 'O1_H6_A': 1.9356, 'C4_H6_A': 1.0985, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2549}
+[15:29:40 | +188.9s]   [TS_R11_strecker_uncat fin plus #16] E=-207.788592 (dE=-0.000) maxF=0.0078 dist={'C0_C4_A': 3.7465, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.9357, 'C4_H6_A': 1.0985, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2549}
+[15:29:40 | +188.9s]   [TS_R11_strecker_uncat fin plus] SAVED reason=converged_fmax acc=16 rej=0 E=-207.788592 maxF=0.0078 dist={'C0_C4_A': 3.7465, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.9357, 'C4_H6_A': 1.0985, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2549}
+[15:29:40 | +188.9s] === STAGE hess TS_R11_strecker_uncat_plus: E_prev=-207.788592 maxF_prev=0.0078 ===
+[15:33:04 | +393.4s]   [scf#20] def2-TZVP N=7 eps=60.9 g=3 E=-208.037203 conv=True cyc=10
+[15:33:04 | +393.4s]   [TS_R11_strecker_uncat HESS plus] SAVED E_svp=-207.788592 E_tzvp78=-208.037278 N_imag=0 f0=60.3 maxF=0.0060 dip_COM=6.265D frags=['CH2O', 'CHN'] dist={'C0_C4_A': 3.7465, 'C0_O1_A': 1.2101, 'O1_H6_A': 1.9357, 'C4_H6_A': 1.0985, 'C4_N5_A': 1.1564, 'N5_H6_A': 2.2549} (204.5s)
+[15:33:04 | +393.4s] DONE stage=r11_plus_finish wall_s=393.4s scf=20
+[15:33:17 | +0.0s] START [SME-3B] stage=r11_combine (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:33:17 | +0.0s] === STAGE r11_combine ===
+[15:33:52 | +35.9s]   [scf#1] def2-TZVP N=7 eps=78.4 g=3 E=-207.969071 conv=True cyc=11
+[15:34:30 | +73.3s]   [scf#2] def2-TZVP N=7 eps=60.9 g=3 E=-207.968803 conv=True cyc=11
+[15:34:30 | +73.3s] [r11_combine] plus='CH2O...HCN neutral encounter complex (C-C=3.75 A, C-H=1.10 A, mu=6.27 D)' | minus='HOCH2CN (glycolonitrile, covalent C-C formed)' | irc_verified=True | dE_tz78(+/-)=42.8/58.2009
+[15:34:30 | +73.3s] DONE stage=r11_combine wall_s=73.3s scf=2
+[15:35:01 | +0.0s] START [SME-3B] stage=r08_prfo (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:35:42 | +41.3s]   [HF/3-21G PCM seed] E=-243.575627 N_imag=1 nu0=-1717.4 nu1=277.3 max_f=0.7658 (41.3s)
+[15:35:42 | +41.3s]   [TS_R08_taut] polishing HF/3-21G PCM seed (max_f=0.766, N_imag=1)...
+[15:35:47 | +46.5s]     [TS_R08_taut hf-pcm#0] E=-243.576024 max_f=0.4843
+[15:36:37 | +96.6s]   [HF/3-21G PCM seed] E=-243.576213 N_imag=1 nu0=-1718.7 nu1=310.2 max_f=0.0474 (41.6s)
+[15:36:55 | +114.5s]   [scf#1] def2-SVP N=9 eps=78.4 g=2 E=-246.127333 conv=True cyc=10
+[15:37:03 | +122.2s]   [TS_R08_taut prfo#0] E=-246.127333 maxF=1.7055 rmsF=0.8726 trust=0.0600 dist={'C0_N2_A': 1.284, 'C0_O4_A': 1.3072, 'O4_H5_A': 1.1761, 'H5_O6_A': 1.2566, 'O6_H8_A': 1.1913, 'N2_H8_A': 1.3117}
+[15:37:19 | +138.6s]   [scf#2] def2-SVP N=9 eps=78.4 g=2 E=-246.129422 conv=True cyc=8
+[15:37:26 | +145.0s]   [TS_R08_taut prfo#1] E=-246.129422 maxF=0.8683 rmsF=0.4604 trust=0.0690 dist={'C0_N2_A': 1.2928, 'C0_O4_A': 1.2985, 'O4_H5_A': 1.1831, 'H5_O6_A': 1.2549, 'O6_H8_A': 1.193, 'N2_H8_A': 1.3144}
+[15:37:50 | +169.5s]   [TS_R08_taut prfo#2] E=-246.130286 maxF=0.4503 rmsF=0.2851 trust=0.0793 dist={'C0_N2_A': 1.2973, 'C0_O4_A': 1.2932, 'O4_H5_A': 1.1963, 'H5_O6_A': 1.244, 'O6_H8_A': 1.1908, 'N2_H8_A': 1.3204}
+[15:38:14 | +193.3s]   [TS_R08_taut prfo#3] E=-246.130608 maxF=0.2350 rmsF=0.1079 trust=0.0800 dist={'C0_N2_A': 1.3027, 'C0_O4_A': 1.2875, 'O4_H5_A': 1.2153, 'H5_O6_A': 1.2266, 'O6_H8_A': 1.1832, 'N2_H8_A': 1.3334}
+[15:38:33 | +212.1s]   [TS_R08_taut prfo#4] E=-246.130635 maxF=0.0736 rmsF=0.0338 trust=0.0800 dist={'C0_N2_A': 1.3026, 'C0_O4_A': 1.288, 'O4_H5_A': 1.213, 'H5_O6_A': 1.2316, 'O6_H8_A': 1.1858, 'N2_H8_A': 1.3308}
+[15:38:54 | +233.8s]   [TS_R08_taut prfo#5] E=-246.130644 maxF=0.0315 rmsF=0.0165 trust=0.0800 dist={'C0_N2_A': 1.3024, 'C0_O4_A': 1.2882, 'O4_H5_A': 1.2095, 'H5_O6_A': 1.2381, 'O6_H8_A': 1.1898, 'N2_H8_A': 1.3272}
+[15:39:17 | +256.5s]   [TS_R08_taut prfo#6] E=-246.130645 maxF=0.0192 rmsF=0.0089 trust=0.0800 dist={'C0_N2_A': 1.3024, 'C0_O4_A': 1.2882, 'O4_H5_A': 1.2099, 'H5_O6_A': 1.2366, 'O6_H8_A': 1.1888, 'N2_H8_A': 1.3277}
+[15:39:36 | +275.7s]   [TS_R08_taut prfo#7] E=-246.130644 maxF=0.0113 rmsF=0.0055 trust=0.0800 dist={'C0_N2_A': 1.3024, 'C0_O4_A': 1.2882, 'O4_H5_A': 1.2097, 'H5_O6_A': 1.2369, 'O6_H8_A': 1.1892, 'N2_H8_A': 1.3276}
+[15:39:36 | +275.7s] [r08_prfo] DONE best_maxF=0.0113 E=-246.130644 conv=True (275.7s)
+[15:39:36 | +275.7s] DONE stage=r08_prfo wall_s=275.7s scf=8
+[15:39:43 | +0.0s] START [SME-3B] stage=r08_hess (fmax_ep=0.008, fmax_ts=0.015, 1-core)
+[15:39:43 | +0.0s] [r08_hess] running EXACT DF-B3LYP/def2-SVP analytical Hessian (N=9, prev maxF=0.0113)...
+[15:40:00 | +17.2s]   [scf#1] def2-SVP N=9 eps=78.4 g=2 E=-246.130644 conv=True cyc=10
+[15:43:59 | +255.6s]   [scf#2] def2-TZVP N=9 eps=78.4 g=3 E=-246.427629 conv=True cyc=10
+[15:44:43 | +299.4s] [r08_hess] SAVED verified=True N_imag=1 nu*=-1562.45 cm-1 maxF=0.0112 dip_COM=3.357D E_svp=-246.130644 E_tzvp78=-246.427629 E_tzvp60=-246.427549 (299.4s)
+[15:44:43 | +299.4s] DONE stage=r08_hess wall_s=299.4s scf=3

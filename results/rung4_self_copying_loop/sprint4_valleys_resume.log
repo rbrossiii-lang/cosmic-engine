@@ -1,0 +1,25 @@
+=== exp22 Rung 4 Sprint 1 [SME-1]: Expanded Formose Valleys (budget=480s, 1 core) ===
+Resumed 9 valleys from sprint4_formose_valleys.json
+  [START] CN_minus_SVPD                n= 2 q=-1 basis=def2-SVPD->def2-TZVPD pert_rmsd=0.166A src=ideal_internal_coords
+  [DONE]  CN_minus_SVPD                N_imag=0(strict=0) steps=7 bonds_ok=True dip_com=0.431D hbond=[] min_f=2199.1cm-1 (36.5s)
+  [START] HCONH2                       n= 6 q=+0 basis=def2-SVP->def2-TZVP pert_rmsd=0.175A src=ideal_internal_coords
+  [DONE]  HCONH2                       N_imag=0(strict=0) steps=24 bonds_ok=True dip_com=5.332D hbond=[] min_f=339.4cm-1 (257.3s)
+  [START] CH2(OH)2                     n= 7 q=+0 basis=def2-SVP->def2-TZVP pert_rmsd=0.176A src=ideal_internal_coords
+  [DONE]  CH2(OH)2                     N_imag=0(strict=0) steps=32 bonds_ok=True dip_com=0.185D hbond=[] min_f=345.6cm-1 (461.6s)
+  [BUDGET] Stopping before HOCH2CN (elapsed=755.4s + est=35s > 480s)
+
+=== SUMMARY (755.4s) ===
+Verified N_imag=0 valleys: 12/12
+Diffuse anions verified:   4/4
+Balanced reactions:        6 (errors=0)
+Pending species:           ['HOCH2CN', 'glycolaldehyde', 'Z_enediol', 'MGX', 'CH3O_minus_SVPD', 'glycolaldehyde_enolate_SVPD', 'glyceraldehyde', 'dihydroxyacetone', 'C3_enolate_SVPD', 'erythrulose']
+  R1_hyd                   [def2-TZVP ] dG298(1M)=  +3.55 dG298(box)=  +1.17 dG353(e60.9)=  +5.07 (dEps=-0.02)
+  R6_R08_w1                [def2-TZVP ] dG298(1M)=  +1.94 dG298(box)=  -0.44 dG353(e60.9)=  +3.29 (dEps=-0.04)
+  R7_R08_taut              [def2-TZVP ] dG298(1M)= -16.22 dG298(box)= -16.22 dG353(e60.9)= -16.25 (dEps=+0.02)
+  R7b_R08_overall          [def2-TZVP ] dG298(1M)= -14.28 dG298(box)= -16.66 dG353(e60.9)= -12.97 (dEps=-0.02)
+  R9_cannizzaro            [def2-TZVP ] dG298(1M)= -16.87 dG298(box)= -19.25 dG353(e60.9)= -15.50 (dEps=-0.02)
+  R9b_cannizzaro_alkaline  [def2-TZVPD] dG298(1M)= -45.93 dG298(box)= -36.38 dG353(e60.9)= -44.72 (dEps=-0.09)
+pKa (uniform def2-TZVPD):
+  HCOOH            bareOH_pKa298=-6.16 dpKa_rel_HCOOH_298=0.0 dpKa_rel_HCOOH_353=0.0
+  HCN              bareOH_pKa298=-1.71 dpKa_rel_HCOOH_298=4.44 dpKa_rel_HCOOH_353=3.7
+  CH2(OH)2         bareOH_pKa298=10.35 dpKa_rel_HCOOH_298=16.51 dpKa_rel_HCOOH_353=13.84

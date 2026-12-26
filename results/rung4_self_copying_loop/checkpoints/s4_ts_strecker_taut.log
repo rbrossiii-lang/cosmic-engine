@@ -1,0 +1,13 @@
+[14:07:01 | +0.0s] === exp22 Rung 4 Sprint 1 [SME-3] START | soft_budget=11.2 min ===
+[14:07:03 | +2.0s]   [scf#1] def2-SVP q=0 N=4 eps=78.4 g=2 E=-114.420785 conv=True cyc=8
+[14:07:05 | +4.4s]   [scf#2] def2-SVP q=0 N=4 eps=78.4 g=2 E=-114.420900 conv=True cyc=6
+[14:07:08 | +6.9s]   [scf#3] def2-SVP q=0 N=4 eps=78.4 g=2 E=-114.420914 conv=True cyc=6
+[14:07:10 | +9.1s]   [scf#4] def2-SVP q=0 N=4 eps=78.4 g=2 E=-114.420930 conv=True cyc=6
+[14:07:42 | +41.4s]   [scf#10] def2-TZVP q=0 N=4 eps=78.4 g=3 E=-114.560601 conv=True cyc=8
+[14:07:49 | +48.2s] [monomer CH2O] E_svp=-114.420932 E_tzvp(78.4)=-114.560601 E_tzvp(60.9)=-114.560561 N_imag=0 min_f=1203.7 dip_COM=2.673D tx=+0.0034
+[14:08:19 | +78.8s] [monomer HCN] E_svp=-93.360359 E_tzvp(78.4)=-93.473274 E_tzvp(60.9)=-93.473215 N_imag=0 min_f=796.1 dip_COM=3.551D tx=+0.0027
+[14:08:33 | +92.0s]   [scf#20] def2-SVP q=0 N=7 eps=78.4 g=2 E=-207.797693 conv=True cyc=9
+[14:10:41 | +220.7s]   [scf#30] def2-SVP q=0 N=7 eps=78.4 g=2 E=-207.807977 conv=True cyc=6
+[14:12:33 | +332.0s]   [scf#40] def2-SVP q=0 N=7 eps=78.4 g=2 E=-207.808090 conv=True cyc=5
+[14:16:26 | +565.8s]   [scf#50] def2-SVP q=0 N=7 eps=78.4 g=2 E=-207.807757 conv=True cyc=9
+[14:18:27 | +686.9s]   [scf#60] def2-SVP q=0 N=7 eps=78.4 g=2 E=-207.812189 conv=True cyc=6

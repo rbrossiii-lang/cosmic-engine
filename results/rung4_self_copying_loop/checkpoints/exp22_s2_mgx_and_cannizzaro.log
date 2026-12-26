@@ -1,0 +1,102 @@
+[16:15:09Z] [MGX] Start: 9 atoms q=0, perturb min/max/rmsd = {'initial_perturb_min_A': 0.1621, 'initial_perturb_max_A': 0.2196, 'initial_perturb_rmsd_A': 0.1917}, bonds=['C-C', 'C-C', 'C-H', 'C-H', 'C-H', 'C-H', 'C-O', 'C-O']
+[16:15:15Z] [MGX_RHF321G] step 00: E=-263.9837806 Ha maxF=15.09537 eV/A
+[16:15:38Z] [MGX_RHF321G] step 05: E=-264.1453676 Ha maxF=1.73103 eV/A
+[16:15:56Z] [MGX_RHF321G] step 10: E=-264.1532681 Ha maxF=0.33141 eV/A
+[16:16:14Z] [MGX_RHF321G] step 15: E=-264.1541437 Ha maxF=0.20882 eV/A
+[16:16:33Z] [MGX_RHF321G] step 20: E=-264.1544657 Ha maxF=0.16036 eV/A
+[16:16:49Z] [MGX_RHF321G] step 25: E=-264.1544993 Ha maxF=0.01577 eV/A
+[16:16:49Z] [MGX] Stage 1 RHF/3-21G PCM done: steps=25, E=-264.1544993, wall=100.4s
+[16:17:03Z] [MGX_SVP_g1] step 00: E=-266.9566792 Ha maxF=1.20285 eV/A
+[16:17:28Z] [MGX_SVP_g1] step 02: E=-266.9580370 Ha maxF=0.76212 eV/A
+[16:17:53Z] [MGX_SVP_g1] step 04: E=-266.9583854 Ha maxF=0.13344 eV/A
+[16:18:15Z] [MGX_SVP_g1] step 06: E=-266.9584748 Ha maxF=0.14438 eV/A
+[16:18:34Z] [MGX_SVP_g1] step 08: E=-266.9585219 Ha maxF=0.06565 eV/A
+[16:18:53Z] [MGX_SVP_g1] step 10: E=-266.9585562 Ha maxF=0.07669 eV/A
+[16:19:11Z] [MGX_SVP_g1] step 12: E=-266.9585872 Ha maxF=0.07150 eV/A
+[16:19:30Z] [MGX_SVP_g1] step 14: E=-266.9586097 Ha maxF=0.05558 eV/A
+[16:19:51Z] [MGX_SVP_g1] step 16: E=-266.9586215 Ha maxF=0.02516 eV/A
+[16:20:10Z] [MGX_SVP_g2] step 00: E=-266.9587323 Ha maxF=0.02267 eV/A
+[16:20:29Z] [MGX_SVP_g2] step 01: E=-266.9587335 Ha maxF=0.02041 eV/A
+[16:20:48Z] [MGX_SVP_g2] step 02: E=-266.9587363 Ha maxF=0.02786 eV/A
+[16:21:06Z] [MGX_SVP_g2] step 03: E=-266.9587368 Ha maxF=0.01391 eV/A
+[16:21:25Z] [MGX_SVP_g2] step 04: E=-266.9587373 Ha maxF=0.01743 eV/A
+[16:21:40Z] [MGX_SVP_g2] step 05: E=-266.9587377 Ha maxF=0.01190 eV/A
+[16:22:01Z] [MGX_SVP_g2] step 06: E=-266.9587379 Ha maxF=0.01025 eV/A
+[16:22:22Z] [MGX_SVP_g2] step 07: E=-266.9587381 Ha maxF=0.00848 eV/A
+[16:22:41Z] [MGX_SVP_g2] step 08: E=-266.9587384 Ha maxF=0.00820 eV/A
+[16:22:58Z] [MGX_SVP_g2] step 09: E=-266.9587386 Ha maxF=0.01064 eV/A
+[16:23:13Z] [MGX_SVP_g2] step 10: E=-266.9587390 Ha maxF=0.01451 eV/A
+[16:23:30Z] [MGX_SVP_g2] step 11: E=-266.9587395 Ha maxF=0.01345 eV/A
+[16:23:47Z] [MGX_SVP_g2] step 12: E=-266.9587399 Ha maxF=0.01261 eV/A
+[16:24:07Z] [MGX_SVP_g2] step 13: E=-266.9587402 Ha maxF=0.01074 eV/A
+[16:24:24Z] [MGX_SVP_g2] step 14: E=-266.9587406 Ha maxF=0.01328 eV/A
+[16:24:42Z] [MGX_SVP_g2] step 15: E=-266.9587410 Ha maxF=0.01624 eV/A
+[16:25:01Z] [MGX_SVP_g2] step 16: E=-266.9587414 Ha maxF=0.00993 eV/A
+[16:25:20Z] [MGX_SVP_g2] step 17: E=-266.9587415 Ha maxF=0.00750 eV/A
+[16:25:20Z] [MGX] Stage 2 DF-B3LYP/def2-SVP PCM done: steps=16+17, maxF=0.00750 eV/A, wall=510.7s
+[16:25:29Z] [MGX] Reusing converged opt checkpoint.
+[16:25:51Z] [MGX] Tight SCF done (21.8s), E=-266.95874152 Ha; starting exact Hessian...
+[16:30:05Z] [MGX] Exact Hessian (253.4s): N_imag=0, all_neg=[], min3=[84.977, 135.955, 249.541]
+[16:31:35Z] [MGX] def2-TZVP SPs: E78=-267.27186807, E60=-267.27181355, dip=1.262 D, wall=89.9s
+[16:31:35Z] [MGX] Full checkpoint saved -> /home/antigravity/rbrossiii-lang/cosmic-engine/results/rung4_self_copying_loop/checkpoints/exp22_s2_MGX.json (total 954.3s)
+[16:31:35Z] [DONE] Wrote /home/antigravity/rbrossiii-lang/cosmic-engine/results/rung4_self_copying_loop/exp22_s2_mgx_and_cannizzaro.json and /home/antigravity/rbrossiii-lang/cosmic-engine/results/rung4_self_copying_loop/expert_board/exp22_s2_cannizzaro_mgx.json (total 365.2s)
+[16:31:41Z] [TS_R09] Mandatory diffuse anion tier enforced: def2-SVPD -> def2-TZVPD
+[16:31:41Z] [TS_R09] Anti seed built: d(C1-Ht)=1.350 A, d(C2-Ht)=1.350 A, O1...O3=4.057 A, dih(O1-C1-C2-O3)=161.1 deg
+[16:31:41Z] [TS_R09] Step 2a: Constrained RHF/3-21++G IEF-PCM pre-opt (fixing C1, Ht, C2)...
+[16:35:01Z] [TS_R09] Step 2a done: steps=18, E=-301.633900, wall=200.7s
+[16:35:01Z] [TS_R09] Step 2b: RHF/3-21++G exact Hessian + Baker P-RFO...
+[16:36:46Z] [TS_R09] Pre-check RHF/3-21++G Hessian (104.3s): N_imag=1, imag=[-1932.526], hydride=True (Ht_frac=0.787, align=0.9995)
+[16:36:58Z] [TS_R09_RHF321ppG] P-RFO start: E=-301.6339002 Ha, maxF=0.43233 eV/A (comp=0.42323), eval=12.1s, H=provided_init
+[16:37:09Z] [TS_R09_RHF321ppG] step 01: E=-301.6347997 maxF=0.18132 eV/A (comp=0.17905) nNeg=1 eval=-0.4617 dCH=(1.3241,1.3207) trust=0.275 10.5s
+[16:37:20Z] [TS_R09_RHF321ppG] step 02: E=-301.6351973 maxF=0.14967 eV/A (comp=0.11560) nNeg=1 eval=-0.4617 dCH=(1.3078,1.3041) trust=0.300 11.0s
+[16:37:30Z] [TS_R09_RHF321ppG] step 03: E=-301.6353310 maxF=0.20411 eV/A (comp=0.15332) nNeg=1 eval=-0.4617 dCH=(1.2989,1.2973) trust=0.300 10.4s
+[16:37:40Z] [TS_R09_RHF321ppG] step 04: E=-301.6353465 maxF=0.15448 eV/A (comp=0.13968) nNeg=1 eval=-0.4617 dCH=(1.2981,1.2962) trust=0.300 9.8s
+[16:37:50Z] [TS_R09_RHF321ppG] step 05: E=-301.6351755 maxF=0.25009 eV/A (comp=0.24517) nNeg=2 eval=-0.4618 dCH=(1.2956,1.2931) trust=0.195 10.4s
+[16:38:01Z] [TS_R09_RHF321ppG] step 06: E=-301.6353387 maxF=0.11665 eV/A (comp=0.11164) nNeg=1 eval=-0.4617 dCH=(1.2974,1.2945) trust=0.244 10.5s
+[16:38:11Z] [TS_R09_RHF321ppG] step 07: E=-301.6353598 maxF=0.07211 eV/A (comp=0.06082) nNeg=1 eval=-0.4617 dCH=(1.2997,1.2981) trust=0.244 10.0s
+[16:38:21Z] [TS_R09_RHF321ppG] step 08: E=-301.6353070 maxF=0.09551 eV/A (comp=0.09453) nNeg=1 eval=-0.4617 dCH=(1.2952,1.2934) trust=0.158 10.9s
+[16:38:32Z] [TS_R09_RHF321ppG] step 09: E=-301.6352940 maxF=0.14606 eV/A (comp=0.13861) nNeg=2 eval=-0.4617 dCH=(1.2974,1.2952) trust=0.103 10.2s
+[16:38:41Z] [TS_R09_RHF321ppG] step 10: E=-301.6353378 maxF=0.09534 eV/A (comp=0.07864) nNeg=1 eval=-0.4617 dCH=(1.2988,1.2963) trust=0.129 9.3s
+[16:38:51Z] [TS_R09_RHF321ppG] step 11: E=-301.6353638 maxF=0.01800 eV/A (comp=0.01772) nNeg=1 eval=-0.4617 dCH=(1.2996,1.2967) trust=0.129 10.4s
+[16:39:00Z] [TS_R09_RHF321ppG] step 12: E=-301.6353648 maxF=0.00997 eV/A (comp=0.00901) nNeg=1 eval=-0.4617 dCH=(1.2996,1.2971) trust=0.129 8.9s
+[16:40:49Z] [TS_R09] RHF/3-21++G seed summary: conv=True steps=12 maxF=0.00997 N_imag=2 imag=[-1730.646, -28.811] hydride=True dCH=(1.2996,1.2971) hess_s=108.1s total_seed_s=547.7s
+[16:40:55Z] [TS_R09] Mandatory diffuse anion tier enforced: def2-SVPD -> def2-TZVPD
+[16:40:55Z] [TS_R09] Reusing completed RHF/3-21++G TS seed checkpoint.
+[16:40:55Z] [TS_R09] Step 2c: DF-B3LYP/def2-SVPD IEF-PCM(eps=78.4, grid=2, leb=17) Baker P-RFO...
+[16:42:02Z] [TS_R09_SVPD] P-RFO start: E=-304.7700711 Ha, maxF=2.94325 eV/A (comp=2.19742), eval=67.1s, H=provided_init
+[16:42:56Z] [TS_R09_SVPD] step 01: E=-304.7747048 maxF=0.60632 eV/A (comp=0.46559) nNeg=2 eval=-0.3449 dCH=(1.3227,1.3462) trust=0.250 53.3s
+[16:43:49Z] [TS_R09_SVPD] step 02: E=-304.7746639 maxF=0.23907 eV/A (comp=0.23329) nNeg=2 eval=-0.3324 dCH=(1.333,1.3691) trust=0.163 53.3s
+[16:44:41Z] [TS_R09_SVPD] step 03: E=-304.7746789 maxF=0.32345 eV/A (comp=0.29205) nNeg=2 eval=-0.3325 dCH=(1.3334,1.3662) trust=0.163 51.8s
+[16:45:39Z] [TS_R09_SVPD] step 04: E=-304.7747601 maxF=0.29404 eV/A (comp=0.25292) nNeg=1 eval=-0.3323 dCH=(1.3206,1.3608) trust=0.203 57.8s
+[16:46:28Z] [TS_R09_SVPD] step 05: E=-304.7747820 maxF=0.33514 eV/A (comp=0.28056) nNeg=2 eval=-0.3304 dCH=(1.3225,1.3554) trust=0.254 48.9s
+[16:47:21Z] [TS_R09_SVPD] step 06: E=-304.7747464 maxF=0.20278 eV/A (comp=0.19673) nNeg=1 eval=-0.3303 dCH=(1.3204,1.3543) trust=0.165 53.0s
+[16:48:09Z] [TS_R09_SVPD] step 07: E=-304.7747532 maxF=0.19797 eV/A (comp=0.18607) nNeg=1 eval=-0.3300 dCH=(1.3165,1.3557) trust=0.165 48.1s
+[16:48:09Z] [TS_R09_SVPD] Wall budget 420s reached at step 7; stopping cleanly.
+[16:49:27Z] [TS_R09_g1_hess] SCF done (28.9s) E=-304.77376875; computing exact SVPD g1/l11 Hessian...
+[16:56:27Z] [TS_R09_g1_hess] Done (420.6s): N_imag=3, imag=[-771.724, -217.071, -153.522], min5=[52.24, 278.116, 383.196, 460.164, 560.356], hydride=True (Ht_frac=0.5833, align=0.9953)
+[16:57:41Z] [TS_R09_SVPD_exH] P-RFO start: E=-304.7747532 Ha, maxF=0.19804 eV/A (comp=0.18613), eval=67.6s, H=provided_init
+[16:58:33Z] [TS_R09_SVPD_exH] step 01: E=-304.7745248 maxF=0.06881 eV/A (comp=0.05724) nNeg=4 eval=-0.0792 dCH=(1.2867,1.3959) trust=0.091 51.5s
+[16:59:23Z] [TS_R09_SVPD_exH] step 02: E=-304.7745488 maxF=0.03873 eV/A (comp=0.03713) nNeg=3 eval=-0.0807 dCH=(1.2788,1.4017) trust=0.091 50.8s
+[17:00:15Z] [TS_R09_SVPD_exH] step 03: E=-304.7745509 maxF=0.05324 eV/A (comp=0.04819) nNeg=3 eval=-0.0801 dCH=(1.2794,1.4073) trust=0.091 52.0s
+[17:01:06Z] [TS_R09_SVPD_exH] step 04: E=-304.7745658 maxF=0.03337 eV/A (comp=0.03081) nNeg=3 eval=-0.0802 dCH=(1.273,1.4041) trust=0.091 50.5s
+[17:01:57Z] [TS_R09_SVPD_exH] step 05: E=-304.7745668 maxF=0.04280 eV/A (comp=0.03530) nNeg=2 eval=-0.0800 dCH=(1.2747,1.4116) trust=0.091 51.6s
+[17:02:46Z] [TS_R09_SVPD_exH] step 06: E=-304.7745736 maxF=0.03081 eV/A (comp=0.02672) nNeg=2 eval=-0.0800 dCH=(1.2746,1.41) trust=0.091 48.3s
+[17:03:37Z] [TS_R09_SVPD_exH] step 07: E=-304.7745809 maxF=0.03158 eV/A (comp=0.02508) nNeg=2 eval=-0.0798 dCH=(1.2749,1.4072) trust=0.091 51.5s
+[17:04:29Z] [TS_R09_SVPD_exH] step 08: E=-304.7745813 maxF=0.04717 eV/A (comp=0.03567) nNeg=1 eval=-0.0798 dCH=(1.2751,1.4072) trust=0.091 51.4s
+[17:04:29Z] [TS_R09_SVPD_exH] Wall budget 450s reached at step 8; stopping cleanly.
+[17:06:19Z] [TS_R09_SVPD_tight] P-RFO start: E=-304.7745813 Ha, maxF=0.04750 eV/A (comp=0.03592), eval=71.1s, H=provided_init
+[17:07:07Z] [TS_R09_SVPD_tight] step 01: E=-304.7745801 maxF=0.02654 eV/A (comp=0.02348) nNeg=4 eval=-0.0792 dCH=(1.2727,1.4068) trust=0.045 47.6s
+[17:07:59Z] [TS_R09_SVPD_tight] step 02: E=-304.7745785 maxF=0.06213 eV/A (comp=0.04697) nNeg=3 eval=-0.0791 dCH=(1.2732,1.4069) trust=0.060 51.7s
+[17:08:57Z] [TS_R09_SVPD_tight] step 03: E=-304.7745727 maxF=0.04451 eV/A (comp=0.03975) nNeg=3 eval=-0.0791 dCH=(1.2778,1.4097) trust=0.060 58.9s
+[17:09:51Z] [TS_R09_SVPD_tight] step 04: E=-304.7745744 maxF=0.02388 eV/A (comp=0.02348) nNeg=3 eval=-0.0790 dCH=(1.2751,1.4065) trust=0.060 53.5s
+[17:10:43Z] [TS_R09_SVPD_tight] step 05: E=-304.7745801 maxF=0.01939 eV/A (comp=0.01881) nNeg=3 eval=-0.0790 dCH=(1.2751,1.4063) trust=0.075 51.9s
+[17:11:31Z] [TS_R09_SVPD_tight] step 06: E=-304.7745812 maxF=0.01326 eV/A (comp=0.01005) nNeg=2 eval=-0.0789 dCH=(1.2748,1.4063) trust=0.075 48.6s
+[17:12:00Z] [TS_R09] Mandatory diffuse anion tier enforced: def2-SVPD -> def2-TZVPD
+[17:12:00Z] [TS_R09] Reusing completed RHF/3-21++G TS seed checkpoint.
+[17:12:00Z] [TS_R09] Reusing completed def2-SVPD Baker P-RFO checkpoint.
+[17:12:00Z] [TS_R09] Step 2d: Tight SCF (1e-9) + exact DF-B3LYP/def2-SVPD g2/l17 Hessian...
+[17:12:49Z] [TS_R09] Final tight SCF done: E=-304.77458119 Ha, dip=0.875 D; starting exact Hessian...
+[17:25:14Z] [TS_R09] Exact def2-SVPD g2/l17 Hessian (745.6s): N_imag=1, freqs_imag=[-662.71], min5_real=[20.352, 65.626, 144.299, 309.51, 354.233], hydride=True (Ht_frac=0.5354, align=0.9867)
+[17:25:14Z] [TS_R09] Step 2e: Dual DF-B3LYP/def2-TZVPD SPs (eps=78.4 & 60.9, grid=3, leb=17)...
+[17:28:09Z] [TS_R09] def2-TZVPD SPs: E78=-305.10882774275285, E60=-305.10842143960156, dip=0.8762472413530527, wall=174.5s
+[17:28:09Z] [DONE] Wrote /home/antigravity/rbrossiii-lang/cosmic-engine/results/rung4_self_copying_loop/exp22_s2_mgx_and_cannizzaro.json and /home/antigravity/rbrossiii-lang/cosmic-engine/results/rung4_self_copying_loop/expert_board/exp22_s2_cannizzaro_mgx.json (total 968.6s)

@@ -1,0 +1,116 @@
+{
+  "name": "CH2O",
+  "sigma": 2,
+  "stationary": {
+    "label": "s4_mon_CH2O",
+    "symbols": [
+      "C",
+      "O",
+      "H",
+      "H"
+    ],
+    "charge": 0,
+    "spin": 0,
+    "coords_ang": [
+      [
+        -0.60233438,
+        0.0,
+        0.0
+      ],
+      [
+        0.60347732,
+        -0.0,
+        -0.0
+      ],
+      [
+        -1.20059299,
+        0.94403562,
+        0.0
+      ],
+      [
+        -1.20059299,
+        -0.94403562,
+        -0.0
+      ]
+    ],
+    "energy_ha": -114.4209321527,
+    "xc": "B3LYP",
+    "basis": "def2-SVP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 78.4,
+    "grid_level": 2,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "converged": true,
+    "n_steps": 7,
+    "max_force_eV_A": 0.002074,
+    "rms_force_eV_A": 0.001309,
+    "dipole_com_debye": 2.6727,
+    "dipole_com_vec_debye": [
+      -2.6727,
+      0.0,
+      0.0
+    ],
+    "dipole_origin": "center_of_mass",
+    "n_imag": 0,
+    "imag_freq_cm1": 1203.7,
+    "freqs_cm1": [
+      1203.7,
+      1261.15,
+      1520.3,
+      1830.4,
+      2901.0,
+      2971.77
+    ],
+    "is_linear": false,
+    "wall_s": 33.13
+  },
+  "sp_78": {
+    "energy_ha": -114.56060110233136,
+    "basis": "def2-TZVP",
+    "auxbasis": "def2-universal-jkfit",
+    "eps": 78.4,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "dipole_com_debye": 2.9999,
+    "dipole_com_vec_debye": [
+      -2.9999,
+      -0.0,
+      -0.0
+    ],
+    "dipole_origin": "center_of_mass",
+    "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+    "symmetry": false,
+    "wall_s": 6.54
+  },
+  "sp_60": {
+    "energy_ha": -114.56056113484397,
+    "basis": "def2-TZVP",
+    "auxbasis": "def2-universal-jkfit",
+    "eps": 60.9,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "dipole_com_debye": 2.9959,
+    "dipole_com_vec_debye": [
+      -2.9959,
+      0.0,
+      -0.0
+    ],
+    "dipole_origin": "center_of_mass",
+    "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=60.9, leb=17, grid=3)",
+    "symmetry": false,
+    "wall_s": 6.73
+  },
+  "native_thermo_crosscheck": {
+    "T_K": 298.15,
+    "rot_sym": 2,
+    "native_sym_number": 2,
+    "n_modes_real_pos": 6,
+    "n_imag_filtered": 0,
+    "G_native_pyscf_1atm_ha": -114.41532605,
+    "G_custom_hr_1atm_ha": -114.4153207,
+    "diff_hr_minus_native_kcal_mol": 0.00336,
+    "within_0p05_kcal_mol": true
+  }
+}

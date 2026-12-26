@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "expert_id": "prebiotic_tar_chemist_sme3d",
+  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "sprint": 2,
+  "rung": 4,
+  "artifact_main": "results/rung4_self_copying_loop/exp22_s2_mgx_and_cannizzaro.json",
+  "script": "src/exp22_s2_mgx_and_cannizzaro.py",
+  "diffuse_anion_policy_verified": true,
+  "non_diffuse_anion_energies_used": 0,
+  "mgx_summary": {
+    "verified_n_imag_0": true,
+    "n_imag": 0,
+    "basis_opt": "def2-SVP",
+    "basis_sp": "def2-TZVP",
+    "E_tzvp_eps78p4_ha": -267.27186807179686,
+    "E_tzvp_eps60p9_ha": -267.2718135450172,
+    "G_tzvp_298K_1M_qrrho_ha": -267.23282573111203,
+    "G_tzvp_353K_eps60p9_1M_qrrho_ha": -267.23862747766043,
+    "dipole_com_debye": 1.2625,
+    "max_force_eV_A": 0.007497,
+    "wall_s": 954.34
+  },
+  "ts_r09_summary": {
+    "ts_verified": true,
+    "irc_verified": false,
+    "opt_converged": true,
+    "max_force_eV_A": 0.013264,
+    "basis_opt": "def2-SVPD",
+    "basis_sp": "def2-TZVPD",
+    "n_imag": 1,
+    "nu_imag_cm1": -662.71,
+    "hydride_shuttle_verified": true,
+    "C1_Ht_A": 1.2748,
+    "C2_Ht_A": 1.4063,
+    "O1_O3_A": 4.2677,
+    "E_tzvpd_eps78p4_ha": -305.10882774275285,
+    "E_tzvpd_eps60p9_ha": -305.10842143960156,
+    "dG_fwd_298K_1M_qrrho_kcal_mol": 11.6604,
+    "dG_rev_298K_1M_qrrho_kcal_mol": 23.6779,
+    "dG_fwd_353K_1M_qrrho_eps60p9_kcal_mol": 13.1224,
+    "eps_shift_353K_kcal_mol": -0.0877,
+    "kinetics": {
+      "298K_eps78p4": {
+        "T_K": 298.15,
+        "dG_act_qrrho_kcal_mol": 11.6604,
+        "kappa_wigner": 1.4261,
+        "kappa_eckart": 1.5613,
+        "primary_tunneling_model": "Eckart_asymmetric_1D",
+        "kappa_primary": 1.5613,
+        "eckart_breakdown": false,
+        "eckart_note": null,
+        "k_TST_M1_s1": 17625.97507146282,
+        "k_tun_M1_s1": 27520.150047472256,
+        "k_eff_diff_capped_M1_s1": 27520.041853803523
+      },
+      "353K_eps60p9": {
+        "T_K": 353.15,
+        "dG_act_qrrho_kcal_mol": 13.1224,
+        "kappa_wigner": 1.3037,
+        "kappa_eckart": 1.3743,
+        "primary_tunneling_model": "Eckart_asymmetric_1D",
+        "kappa_primary": 1.3743,
+        "eckart_breakdown": false,
+        "eckart_note": null,
+        "k_TST_M1_s1": 55724.76208059646,
+        "k_tun_M1_s1": 76584.99084617927,
+        "k_eff_diff_capped_M1_s1": 76584.28345297855
+      }
+    },
+    "wall_s": 968.55
+  },
+  "declared_limitations": [
+    "TS_R09_cannizzaro_OH IRC verification deferred (imag_mode_cart saved in pure JSON for follow-up IRC).",
+    "Bare-anion continuum IEF-PCM lacks explicit first-shell water H-bonds (note ~7-11 pKa shift on absolute bare-anion thermodynamics; hydride transfer is charge-conserved q=-1 -> q=-1).",
+    "Only the anti O1/O3 conformer of TS_R09_cannizzaro_OH was explored; syn/cyclic H-bonded conformer remains unchecked."
+  ]
+}

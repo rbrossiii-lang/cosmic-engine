@@ -1,0 +1,218 @@
+{
+  "label": "HOCH2CN",
+  "name": "glycolonitrile",
+  "formula": "C2H3NO",
+  "smiles": "OCC#N",
+  "role": "valley",
+  "symbols": [
+    "C",
+    "C",
+    "N",
+    "O",
+    "H",
+    "H",
+    "H"
+  ],
+  "n_atoms": 7,
+  "charge": 0,
+  "spin": 0,
+  "sigma_ideal": 1,
+  "symmetry_disabled": true,
+  "auxbasis": "def2-universal-jkfit",
+  "selected_conformer": "gauche_OH_CN",
+  "conformer_screen_stage1": [
+    {
+      "conformer": "gauche_OH_CN",
+      "seed": 4101,
+      "perturbation_rms_ang": 0.1931,
+      "perturbation_min_atom_ang": 0.1774,
+      "stage1_energy_ha": -205.62858967193762,
+      "rel_kcal_mol": 0.0,
+      "stage1_n_steps": 28,
+      "stage1_wall_s": 49.65
+    },
+    {
+      "conformer": "anti_OH_CN",
+      "seed": 4118,
+      "perturbation_rms_ang": 0.1872,
+      "perturbation_min_atom_ang": 0.1696,
+      "stage1_energy_ha": -205.62674482664468,
+      "rel_kcal_mol": 1.1577,
+      "stage1_n_steps": 15,
+      "stage1_wall_s": 26.57
+    }
+  ],
+  "stage1_method": "RHF/3-21G IEF-PCM(eps=78.4, grid=1, leb=11, fmax=0.03)",
+  "opt_method": "DF-B3LYP/def2-SVP IEF-PCM(eps=78.4, grid=2, leb=17, fmax=0.008)",
+  "opt_basis": "def2-SVP",
+  "sp_basis": "def2-TZVP",
+  "xc": "B3LYP",
+  "solvent_model": "IEF-PCM",
+  "eps_opt": 78.4,
+  "grid_level_opt": 2,
+  "lebedev_order_opt": 17,
+  "n_ao_opt": 71,
+  "converged": true,
+  "scf_converged": true,
+  "n_steps_stage2": 12,
+  "n_evals_stage2": 13,
+  "max_force_eV_A": 0.00677,
+  "rms_force_eV_A": 0.0029,
+  "coords_ang": [
+    [
+      0.053532,
+      0.071408,
+      -0.003425
+    ],
+    [
+      1.53298,
+      -0.018835,
+      -0.009005
+    ],
+    [
+      2.691496,
+      -0.047154,
+      -0.003138
+    ],
+    [
+      -0.405363,
+      1.395644,
+      -0.064326
+    ],
+    [
+      -0.314281,
+      -0.479868,
+      0.880882
+    ],
+    [
+      -0.313022,
+      -0.46195,
+      -0.895206
+    ],
+    [
+      -0.289576,
+      1.802876,
+      0.807865
+    ]
+  ],
+  "energy_ha_opt": -207.81289977099522,
+  "dipole_debye_opt": 4.1563,
+  "dipole_vec_debye_opt": [
+    -3.7613,
+    -0.4044,
+    1.7215
+  ],
+  "dipole_origin": "center_of_mass",
+  "n_imag": 0,
+  "hessian_attempts": 1,
+  "n_modes": 15,
+  "is_linear": false,
+  "min_real_freq_cm1": 221.37,
+  "freqs_cm1": [
+    221.37,
+    297.91,
+    394.93,
+    594.5,
+    893.16,
+    971.05,
+    1095.17,
+    1215.06,
+    1381.23,
+    1391.7,
+    1435.91,
+    2368.09,
+    3036.36,
+    3104.46,
+    3780.7
+  ],
+  "thermo_298K": {
+    "T_K": 298.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 1,
+    "ZPE_ha": 0.05053338674638489,
+    "ZPE_kcal_mol": 31.7102,
+    "H_corr_kcal_mol": 35.0767,
+    "S_tot_cal_molK": 66.906,
+    "G_corr_1atm_kcal_mol": 15.1287,
+    "dG_1atm_to_1M_kcal_mol": 1.8943,
+    "dG_sigma_ideal_kcal_mol": 0.0,
+    "G_corr_1M_pyscf_kcal_mol": 17.023,
+    "G_corr_1M_sigma_ideal_kcal_mol": 17.023,
+    "G_1atm_ha": -207.788790727903,
+    "G_1M_pyscf_ha": -207.7857719233689,
+    "G_1M_sigma_ideal_ha": -207.7857719233689,
+    "G_1M_ha": -207.7857719233689,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "thermo_353K": {
+    "T_K": 353.15,
+    "P_atm": 1.0,
+    "sym_number_pyscf": 1,
+    "sigma_ideal": 1,
+    "ZPE_ha": 0.05053338674638489,
+    "ZPE_kcal_mol": 31.7102,
+    "H_corr_kcal_mol": 35.9823,
+    "S_tot_cal_molK": 69.69,
+    "G_corr_1atm_kcal_mol": 11.3713,
+    "dG_1atm_to_1M_kcal_mol": 2.3626,
+    "dG_sigma_ideal_kcal_mol": 0.0,
+    "G_corr_1M_pyscf_kcal_mol": 13.7339,
+    "G_corr_1M_sigma_ideal_kcal_mol": 13.7339,
+    "G_1atm_ha": -207.79477841455,
+    "G_1M_pyscf_ha": -207.7910133944226,
+    "G_1M_sigma_ideal_ha": -207.7910133944226,
+    "G_1M_ha": -207.7910133944226,
+    "n_freq_total": 15,
+    "n_freq_real_positive": 15
+  },
+  "sp_primary": {
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "solvent_model": "IEF-PCM",
+    "auxbasis": "def2-universal-jkfit",
+    "grid_level": 2,
+    "lebedev_order": 17,
+    "n_ao": 142,
+    "eps_78_4": {
+      "eps": 78.4,
+      "energy_ha": -208.061817768531,
+      "converged": true,
+      "dipole_debye": 4.4973,
+      "dipole_vec_debye": [
+        -4.1038,
+        -0.4867,
+        1.774
+      ],
+      "wall_s": 30.6
+    },
+    "eps_60_9": {
+      "eps": 60.9,
+      "energy_ha": -208.06172271783652,
+      "converged": true,
+      "dm0_reused": true,
+      "dipole_debye": 4.491,
+      "dipole_vec_debye": [
+        -4.0982,
+        -0.4856,
+        1.7714
+      ],
+      "wall_s": 13.34
+    },
+    "delta_eps_60_9_minus_78_4_kcal_mol": 0.0596,
+    "wall_s_total": 43.94
+  },
+  "energy_ha_sp_eps784": -208.061817768531,
+  "energy_ha_sp_eps609": -208.06172271783652,
+  "dipole_debye_sp_eps784": 4.4973,
+  "dipole_debye_sp_eps609": 4.491,
+  "G_1M_composite_298K_eps784_ha": -208.0346899209047,
+  "G_1M_composite_353K_eps609_ha": -208.0398363412639,
+  "G_1M_composite_298K_eps784_pyscf_sigma_ha": -208.0346899209047,
+  "G_1M_composite_353K_eps609_pyscf_sigma_ha": -208.0398363412639,
+  "wall_s_stage2": 149.93,
+  "wall_s_hessian": 102.34,
+  "wall_s_total": 372.45,
+  "timestamp_utc": "2026-12-26T14:41:00Z"
+}

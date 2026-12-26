@@ -1,0 +1,21 @@
+=== exp22 Rung 4 Sprint 1 [SME-1]: Expanded Formose Valleys (budget=660s, 1 core) ===
+  [S2-REFRESH] H2O                      q=+0 E_tzvp_60=-76.47340795717133 E_tzvpd_60=-76.4762694850636 (5.4s)
+  [S2-REFRESH] HCN                      q=+0 E_tzvp_60=-93.47321849145928 E_tzvpd_60=-93.47354145870534 (17.4s)
+  [S2-REFRESH] CH2O                     q=+0 E_tzvp_60=-114.5605620641537 E_tzvpd_60=-114.56172103616281 (13.3s)
+  [S2-REFRESH] HCOOH                    q=+0 E_tzvp_60=-189.85892482056965 E_tzvpd_60=-189.8606647497217 (42.4s)
+  [S2-REFRESH] HN_CHOH                  q=+0 E_tzvp_60=-169.96182577929642 E_tzvpd_60=None (21.9s)
+  [S2-REFRESH] CH3OH                    q=+0 E_tzvp_60=-115.78258727682538 E_tzvpd_60=-115.7847284435679 (30.1s)
+  [S2-REFRESH] OH_minus_SVPD            q=-1 E_tzvp_60=None E_tzvpd_60=-75.97022014344206 (1.6s)
+  [S2-REFRESH] HCOO_minus_SVPD          q=-1 E_tzvp_60=None E_tzvpd_60=-189.4008807749797 (20.1s)
+  [S2-REFRESH] CH2(OH)O_minus_SVPD      q=-1 E_tzvp_60=None E_tzvpd_60=-190.5528906327888 (27.9s)
+  [START] CN_minus_SVPD                n= 2 q=-1 basis=def2-SVPD->def2-TZVPD pert_rmsd=0.166A src=ideal_internal_coords
+Traceback (most recent call last):
+  File "/home/antigravity/rbrossiii-lang/cosmic-engine/src/rung4_s4_formose_valleys.py", line 1248, in <module>
+    main()
+  File "/home/antigravity/rbrossiii-lang/cosmic-engine/src/rung4_s4_formose_valleys.py", line 1214, in main
+    rec = run_single_valley(spec)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/rbrossiii-lang/cosmic-engine/src/rung4_s4_formose_valleys.py", line 704, in run_single_valley
+    calc.attach(atoms)
+    ^^^^^^^^^^^
+AttributeError: 'QuantumCorePCMCalculator' object has no attribute 'attach'

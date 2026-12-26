@@ -1,0 +1,122 @@
+{
+  "sme_role": "SME-3C_prebiotic_tar_chemist",
+  "run_id": "exp22_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": "sprint2",
+  "timestamp_utc": "2026-12-26T17:13:11Z",
+  "status": "COMPLETE_WITH_R11W1_IRC_DEFERRED",
+  "script": "src/exp22_s2_r08taut_irc_and_r11w1.py",
+  "output_json": "results/rung4_self_copying_loop/exp22_s2_r08taut_irc_and_r11w1.json",
+  "untouched_files_verified": [
+    "results/rung4_self_copying_loop/checkpoints/s4_ts_TS_R08_taut.json",
+    "results/rung4_self_copying_loop/checkpoints/s4_seed_TS_R11_strecker_w1_hf321g_pcm.json",
+    "src/rung4_s4_r11_irc_and_taut_dft.py",
+    "src/quantum_core.py"
+  ],
+  "checkpoints_written": [
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_ts_TS_R08_taut_hess.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_irc_TS_R08_taut_plus.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_irc_TS_R08_taut_minus.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_seed_TS_R11_strecker_w1_hf321g_pcm_polished.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_ts_TS_R11_strecker_w1_prfo.json",
+    "results/rung4_self_copying_loop/checkpoints/exp22_s2_ts_TS_R11_strecker_w1.json"
+  ],
+  "compute_protocol": {
+    "threads": 1,
+    "pyscf_max_memory_mb": 3500,
+    "symmetry": false,
+    "df_auxbasis": "def2-universal-jkfit",
+    "opt_level": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=17, grid=2)",
+    "sp_level": "DF-B3LYP/def2-TZVP + IEF-PCM(eps=78.4 & 60.9, leb=17, grid=3)",
+    "dipole_origin": "center_of_mass",
+    "zero_pkl_reliance": true,
+    "fmax_endpoint_target_eV_A": 0.008,
+    "fmax_ts_target_eV_A": 0.015
+  },
+  "key_findings": {
+    "TS_R08_taut": {
+      "ts_verified": true,
+      "irc_verified": true,
+      "endpoints": "RC=HN=CHOH...H2O (N_imag=0, f0=+194.8 cm^-1, maxF=0.0061 eV/A, mu=2.767 D) <-> PC=HCONH2...H2O (N_imag=0, f0=+154.7 cm^-1, maxF=0.0213 eV/A, mu=4.820 D)",
+      "nu_imag_cm1": -1562.45,
+      "dE_fwd_tzvp78_kcal_mol": 9.9976,
+      "dE_rev_tzvp78_kcal_mol": 23.9871,
+      "dE_rxn_tzvp78_kcal_mol": -13.9895,
+      "dG_dag_fwd_rrho_298K_kcal_mol": 6.6426,
+      "dG_dag_fwd_qrrho_298K_kcal_mol": 6.6449,
+      "dG_rxn_rrho_298K_kcal_mol": -14.8422,
+      "primary_tunneling": "Eckart_asymmetric_1D",
+      "kappa_eckart_298K": 11.5187,
+      "kappa_wigner_298K": 3.3687,
+      "t_half_fwd_298K": "716.48 ps",
+      "t_half_rev_298K": "54.28 s",
+      "t_half_fwd_353K_eps60p9": "321.76 ps",
+      "irc_closure_err_max_kcal_mol": 3.55e-15,
+      "native_thermo_max_diff_kcal_mol": 0.00638,
+      "bsse_jump_fwd_complex_tzvp_minus_svp_kcal_mol": 1.719,
+      "KIE_H5_H8_298K_eckart": 30.3485,
+      "KIE_H5_H8_298K_wigner": 16.3483,
+      "vs_TS_R08_w1_log10_rate_ratio_298K": 22.651,
+      "vs_TS_R08_w1_dE_TS_diff_kcal_mol": -36.4344,
+      "rate_determining_verdict": "HCN hydration (TS_R08_w1) is overwhelmingly rate-determining; water-assisted imidic-acid -> formamide tautomerization (TS_R08_taut) is effectively instantaneous relative to HCN hydration (Curtin-Hammett / fast downstream sink to HCONH2)."
+    },
+    "TS_R11_strecker_w1": {
+      "ts_verified": true,
+      "irc_verified": false,
+      "n_imag": 1,
+      "imag_freq_cm1": -685.99,
+      "max_force_eV_A": 0.01325,
+      "rms_force_eV_A": 0.006318,
+      "energy_svp_ha": -284.1232420998,
+      "energy_tzvp78_ha": -284.46899557915754,
+      "energy_tzvp60_ha": -284.4688183038087,
+      "dipole_com_svp_debye": 7.7739,
+      "dipole_com_tzvp78_debye": 8.2442,
+      "dipole_com_tzvp60_debye": 8.2332,
+      "imag_mode_participation_mw2": {
+        "C0": 0.1086,
+        "O1": 0.0116,
+        "H2": 0.0022,
+        "H3": 0.0012,
+        "C4": 0.1848,
+        "N5": 0.0057,
+        "H6": 0.0305,
+        "O7": 0.0564,
+        "H8": 0.598,
+        "H9": 0.001
+      },
+      "key_distances_A": {
+        "C0_C4_A": 2.4163,
+        "C0_O1_A": 1.2477,
+        "O1_H8_A": 1.1919,
+        "H8_O7_A": 1.2317,
+        "O7_H6_A": 1.0099,
+        "H6_C4_A": 1.9038,
+        "C4_N5_A": 1.1712,
+        "N5_H6_A": 2.9892,
+        "O1_H6_A": 2.5029
+      },
+      "native_thermo_diff_298K_kcal_mol": 0.00727,
+      "dE_sep_tzvp78_kcal_mol": 24.0675,
+      "ddE_sep_vs_uncat_tzvp78_kcal_mol": -16.5974,
+      "dipole_drop_vs_uncat_tzvp78_debye": -4.8028
+    }
+  },
+  "dead_ends_and_lessons": [
+    "RHF/3-21G IEF-PCM polish shifted TS_R11_strecker_w1 toward a loose proton-transfer complex (C0-C4=2.55 A, nu*=-404 cm^-1, mu=10.28 D), whereas DF-B3LYP/def2-SVP Baker P-RFO pulled it right back into a concerted 6-membered water-relay TS (C0-C4=2.42 A, nu*=-686 cm^-1, mu=7.77 D SVP / 8.24 D TZVP).",
+    "Refreshing Bofill Hessian with one exact DF-B3LYP/def2-SVP Hessian at maxF=0.132 eV/A converged TS_R11_strecker_w1 to maxF=0.0129 eV/A in just 4 P-RFO steps (142 s).",
+    "Detected monomer_H2O.json originally used lebedev_order=11; recomputed exact DF-B3LYP/def2-TZVP (leb=17, grid=3) and def2-SVP (leb=17, grid=2) H2O SPs so separated-monomer barriers are strictly method-matched.",
+    "HCONH2...H2O (TS_R08_taut PC) reached maxF=0.0213 eV/A with energy flat within 0.009 kcal/mol across 16 steps and verified N_imag=0 (f0=+154.7 cm^-1) before wall-clock cap; disclosed transparently vs 0.008 eV/A target."
+  ],
+  "open_risks": [
+    "TS_R11_strecker_w1 has irc_verified=False; must run bidirectional damped mw-BFGS IRC to confirm whether it directly connects CH2O...HCN...H2O to HOCH2CN...H2O or lands on a CH2OH+...CN-...H2O intermediate.",
+    "TS_R11_strecker_w1 -16.60 kcal/mol lowering is electronic only (def2-TZVP, eps=78.4); exact 3-body ZPE/entropic penalty at [H2O]=55.5 M awaits RC/PC Hessians and IRC.",
+    "TS_R08_taut PC_R08_taut maxF=0.0213 eV/A (above 0.008 eV/A target, though N_imag=0 and E flat to 0.009 kcal/mol) and RC_R08_taut lies 5.67 kcal/mol below PC_R08_w1 (conformer difference of HN=CHOH...H2O).",
+    "BSSE disclosure uses complex-referenced SVP->TZVP jump; counterpoise/DLPNO-CCSD(T) checks recommended for Strecker tar-vs-formose branching."
+  ],
+  "next_recommendations": [
+    "Run bidirectional damped mw-BFGS IRC on checkpoints/exp22_s2_ts_TS_R11_strecker_w1.json (imag_mode_cart saved) to verify connectivity and exact 55.5 M water-corrected dG\u2021, H/D KIE (H6+H8), and tar-vs-formose branching.",
+    "Optional 1-2 Newton-step polish on exp22_s2_irc_TS_R08_taut_minus.json (exact Hessian already saved) to lower maxF from 0.0213 to <=0.008 eV/A.",
+    "Check TS_R11_strecker_w1 against DLPNO-CCSD(T) / CCSD(T) (like TS_R08_w1) given -16.60 kcal/mol DFT lowering and polar relay character (8.24 D)."
+  ]
+}

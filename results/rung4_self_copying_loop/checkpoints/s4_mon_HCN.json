@@ -1,0 +1,108 @@
+{
+  "name": "HCN",
+  "sigma": 1,
+  "stationary": {
+    "label": "s4_mon_HCN",
+    "symbols": [
+      "H",
+      "C",
+      "N"
+    ],
+    "charge": 0,
+    "spin": 0,
+    "coords_ang": [
+      [
+        -0.0,
+        -0.0,
+        -1.64237701
+      ],
+      [
+        -0.0,
+        0.0,
+        -0.55835805
+      ],
+      [
+        0.0,
+        -0.0,
+        0.59698398
+      ]
+    ],
+    "energy_ha": -93.3603593923,
+    "xc": "B3LYP",
+    "basis": "def2-SVP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 78.4,
+    "grid_level": 2,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "converged": true,
+    "n_steps": 4,
+    "max_force_eV_A": 0.002785,
+    "rms_force_eV_A": 0.001981,
+    "dipole_com_debye": 3.5512,
+    "dipole_com_vec_debye": [
+      -0.0,
+      -0.0,
+      -3.5512
+    ],
+    "dipole_origin": "center_of_mass",
+    "n_imag": 0,
+    "imag_freq_cm1": 796.15,
+    "freqs_cm1": [
+      796.15,
+      796.15,
+      2215.7,
+      3410.27
+    ],
+    "is_linear": true,
+    "wall_s": 21.83
+  },
+  "sp_78": {
+    "energy_ha": -93.47327406663058,
+    "basis": "def2-TZVP",
+    "auxbasis": "def2-universal-jkfit",
+    "eps": 78.4,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "dipole_com_debye": 3.8735,
+    "dipole_com_vec_debye": [
+      -0.0,
+      -0.0,
+      -3.8735
+    ],
+    "dipole_origin": "center_of_mass",
+    "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=78.4, leb=17, grid=3)",
+    "symmetry": false,
+    "wall_s": 3.07
+  },
+  "sp_60": {
+    "energy_ha": -93.47321539229827,
+    "basis": "def2-TZVP",
+    "auxbasis": "def2-universal-jkfit",
+    "eps": 60.9,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "dipole_com_debye": 3.8684,
+    "dipole_com_vec_debye": [
+      0.0,
+      -0.0,
+      -3.8684
+    ],
+    "dipole_origin": "center_of_mass",
+    "method": "DF-B3LYP/def2-TZVP (def2-universal-jkfit) + IEF-PCM(eps=60.9, leb=17, grid=3)",
+    "symmetry": false,
+    "wall_s": 4.44
+  },
+  "native_thermo_crosscheck": {
+    "T_K": 298.15,
+    "rot_sym": 1,
+    "native_sym_number": 1,
+    "n_modes_real_pos": 4,
+    "n_imag_filtered": 0,
+    "G_native_pyscf_1atm_ha": -93.3632882,
+    "G_custom_hr_1atm_ha": -93.36328387,
+    "diff_hr_minus_native_kcal_mol": 0.00272,
+    "within_0p05_kcal_mol": true
+  }
+}
