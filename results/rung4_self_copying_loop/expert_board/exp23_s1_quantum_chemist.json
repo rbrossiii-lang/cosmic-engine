@@ -1,0 +1,41 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp23_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist",
+  "verdict": "PARTIAL",
+  "key_findings": [
+    "TS_R09_cannizzaro_OH Hessian verified (N_imag=1, nu*=-662.71 cm^-1, mode dot=1.000000); +/-0.10 bohr*amu^1/2 step0 matched harmonic curvature (plus -0.0394, minus -0.0622 vs -0.0521 kcal/mol).",
+    "Bidirectional IRC descent confirmed exact anti-conformer Cannizzaro connectivity with NO spontaneous proton transfer: plus -> CH2(OH)O-\u00b7CH2O (33 BFGS steps, dE_TZVPD_TS=-4.695 kcal/mol, -0.723 kcal/mol vs sepR, C2..Ht=2.111 A, O1..O3=4.707 A, dip=6.250 D); minus -> HCOOH\u00b7CH3O- (32 BFGS steps, dE_TZVPD_TS=-15.750 kcal/mol, +1.843 kcal/mol vs sepP, C1..Ht=2.359 A, O2..H2=0.976 A, O3..H2=4.484 A, dip=12.520 D).",
+    "Subsequent deprotonation HCOOH + CH3O- -> HCOO- + CH3OH is exothermic by -30.880 kcal/mol (def2-TZVPD eps=78.4) but occurs after hydride transfer in the anti conformer.",
+    "irc_verified remains FALSE honestly because anti-conformer fragments are drifting apart and hit the ~590 s per-command cap before maxF<=0.015 eV/A and endpoint analytical Hessians (N_imag=0).",
+    "Neutral C3 valleys glyceraldehyde and dihydroxyacetone are cleanly checkpointed at DF-B3LYP/def2-SVP Stage 2 step 14 (maxF=0.270 and 0.157 eV/A; persistent bfgs_H saved); preliminary E_SVP(DHA - GA) = -5.7831 kcal/mol. erythrulose, C3_enolate_SVPD, and C3_alkoxide_SVPD seeds verified (nfrag=1, >=0.15 A perturbed) and pending."
+  ],
+  "quantitative_receipts": {
+    "irc_verified": false,
+    "endpoints_n_imag_zero": false,
+    "spontaneous_proton_transfer": false,
+    "zero_non_diffuse_anion_energies": true,
+    "plus_maxF_eV_A": 0.43294,
+    "minus_maxF_eV_A": 0.43784,
+    "plus_dE_tzvpd_vs_TS_kcal_mol": -4.6953,
+    "minus_dE_tzvpd_vs_TS_kcal_mol": -15.7503,
+    "elec_closure_err_kcal_mol": 0.0,
+    "sep_HCOOH_CH3O-_dG298_qrrho_kcal_mol": 11.6604,
+    "sep_HCOOH_CH3O-_k_eff_298K_M1_s1": 27520.041853803523,
+    "sep_HCOOH_CH3O-_k_eff_353K_M1_s1": 76584.28345297855,
+    "sink_minus_HCOOH_CH3O-_dE_tzvpd_kcal_mol": -30.8795,
+    "c3_c4_valleys_verified_n_imag_0": 0,
+    "c3_c4_valleys_in_progress": 2
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, DF-B3LYP/def2-universal-jkfit, IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), 1 M standard state.",
+    "Mandatory diffuse anion basis: def2-SVPD opt/Hessian + def2-TZVPD SP for all charge < 0 species; neutral C3/C4 valleys use def2-SVP opt/Hessian + def2-TZVP & def2-TZVPD SPs.",
+    "Operational note: VM enforces a ~590 s wall cap per single background command; chunked pure-JSON checkpoints with persistent bfgs_H preserve all intermediate progress."
+  ],
+  "risks_or_tar_warnings": [
+    "Anti O1/O3 TS_R09 conformer dissociates after hydride transfer without H-bond trapping; syn/cyclic H-bonded TS conformer remains untested and could couple directly to proton transfer (HCOO-\u00b7CH3OH).",
+    "GA, DHA, erythrulose, C3_enolate_SVPD, and C3_alkoxide_SVPD still require final convergence + N_imag=0 analytical Hessians in Sprint #2."
+  ],
+  "next_sprint_handoff": "Resume exp23_s1_cannizzaro_irc_and_c3c4_valleys.py --phase valleys (GA & DHA resume at step 14 with saved bfgs_H, then erythrulose, C3_enolate_SVPD, C3_alkoxide_SVPD), and optionally freeze O1..O3 or optimize the syn Cannizzaro conformer to close N_imag=0 IRC endpoints cleanly."
+}

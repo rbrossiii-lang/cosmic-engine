@@ -1,0 +1,80 @@
+{
+  "rc_eps78p4": {
+    "energy_ha": -305.6311525165142,
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 78.4,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "dipole_com_debye": 3.9843,
+    "dipole_com_vec_debye": [
+      -2.2694,
+      -2.9259,
+      -1.471
+    ],
+    "dipole_origin": "center_of_mass",
+    "wall_s": 86.66
+  },
+  "rc_eps60p9": {
+    "energy_ha": -305.6310496266066,
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 60.9,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "dipole_com_debye": 3.9805,
+    "dipole_com_vec_debye": [
+      -2.267,
+      -2.923,
+      -1.4699
+    ],
+    "dipole_origin": "center_of_mass",
+    "dm0_reused": true,
+    "wall_s": 42.22
+  },
+  "pc_eps78p4": {
+    "energy_ha": -305.6232852498058,
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 78.4,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "dipole_com_debye": 4.5806,
+    "dipole_com_vec_debye": [
+      3.277,
+      -2.7917,
+      -1.5651
+    ],
+    "dipole_origin": "center_of_mass",
+    "wall_s": 83.52
+  },
+  "pc_eps60p9": {
+    "energy_ha": -305.6231803543831,
+    "basis": "def2-TZVP",
+    "xc": "B3LYP",
+    "df_auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps": 60.9,
+    "grid_level": 3,
+    "lebedev_order": 17,
+    "symmetry": false,
+    "dipole_com_debye": 4.5737,
+    "dipole_com_vec_debye": [
+      3.2721,
+      -2.7876,
+      -1.5626
+    ],
+    "dipole_origin": "center_of_mass",
+    "dm0_reused": true,
+    "wall_s": 42.41
+  }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 520px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 42px 52px 32px 52px; width: 960px; height: 520px; background: #FFFFFF; }
+  h1 {
+    font-size: 22px; line-height: 1.24; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 12px 0; color: #111111;
+  }
+  .legend {
+    display: flex; align-items: center; gap: 22px;
+    font-size: 12px; color: #575B5F; margin-bottom: 10px;
+  }
+  .leg { display: inline-flex; align-items: center; gap: 6px; }
+  .dot-bare { width: 11px; height: 11px; border-radius: 50%; border: 2.2px solid #C97A70; background: #FFFFFF; display: inline-block; }
+  .dot-w1 { width: 11px; height: 11px; border-radius: 50%; background: #B54B3E; display: inline-block; }
+  .tick-f1 { width: 3px; height: 12px; background: #0F6278; display: inline-block; }
+</style></head>
+<body><div class="canvas">
+  <h1>One helper water speeds the Strecker drain 68.8 million&#215; at 25 °C</h1>
+  <div class="legend">
+    <span class="leg"><span class="dot-bare"></span>Bare Strecker (no helper water)</span>
+    <span class="leg"><span class="dot-w1"></span>With 1 helper water molecule</span>
+    <span class="leg"><span class="tick-f1"></span>Neutral sugar copying start (55.5 M benchmark)</span>
+  </div>
+
+  <!--
+    Scale: log10(years) from 3.5 to 16.5 (uniform 40 px per decade)
+    x(L) = 236 + (L - 3.5) * 40
+    Ticks:
+      4  -> 256  (10 thousand yr)
+      7  -> 376  (10 million yr)
+      10 -> 496  (10 billion yr)
+      13 -> 616  (10 trillion yr)
+      16 -> 736  (10 quadrillion yr)
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-left:-52px; width:960px; margin-top:14px;">
+    <defs>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M0 1 L9 5 L0 9 z" fill="#B54B3E"/>
+      </marker>
+    </defs>
+
+    <!-- Grid hairlines -->
+    <line x1="256" y1="22" x2="256" y2="212" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="376" y1="22" x2="376" y2="212" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="496" y1="22" x2="496" y2="212" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="616" y1="22" x2="616" y2="212" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="736" y1="22" x2="736" y2="212" stroke="#ECEFF2" stroke-width="1"/>
+
+    <!-- Direction hint -->
+    <text x="236" y="14" font-size="11" fill="#575B5F">&#8592; Faster (shorter wait)</text>
+    <text x="748" y="14" text-anchor="end" font-size="11" fill="#575B5F">Slower &#8594;</text>
+
+    <!-- ROW A: 25 C room-temp water -->
+    <text x="220" y="76" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">25 °C water</text>
+    <text x="220" y="93" text-anchor="end" font-size="11.5" fill="#575B5F">Room temperature, 0.1 M</text>
+
+    <!-- Neutral copying benchmark tick (25 C) -->
+    <line x1="605.7" y1="58" x2="605.7" y2="100" stroke="#0F6278" stroke-width="2.6"/>
+    <text x="605.7" y="49" text-anchor="middle" font-size="11" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Sugar copying: 5.54T yr</text>
+
+    <!-- Connecting arrow Bare -> +1 water -->
+    <line x1="714" y1="79" x2="422" y2="79" stroke="#B54B3E" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+    <circle cx="723.2" cy="79" r="7.5" fill="#FFFFFF" stroke="#C97A70" stroke-width="2.5"/>
+    <circle cx="409.7" cy="79" r="7.5" fill="#B54B3E"/>
+
+    <!-- Direct endpoint labels (25 C) -->
+    <text x="723.2" y="109" text-anchor="middle" font-size="11.5" font-weight="600" fill="#575B5F">4.80Q yr</text>
+    <text x="723.2" y="122" text-anchor="middle" font-size="10.5" fill="#7D848B">bare</text>
+    <text x="409.7" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B54B3E">69.8M yr</text>
+    <text x="409.7" y="122" text-anchor="middle" font-size="10.5" fill="#B54B3E">+1 water</text>
+
+    <!-- Right-hand multiplier summary (25 C) -->
+    <text x="780" y="76" font-size="18" font-weight="700" fill="#B54B3E">68.8 million&#215;</text>
+    <text x="780" y="94" font-size="11.5" fill="#575B5F">faster (7.8 orders of mag.)</text>
+
+    <!-- Row divider -->
+    <line x1="52" y1="136" x2="908" y2="136" stroke="#ECEFF2" stroke-width="1"/>
+
+    <!-- ROW B: 80 C hot vent -->
+    <text x="220" y="175" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">80 °C hot vent</text>
+    <text x="220" y="192" text-anchor="end" font-size="11.5" fill="#575B5F">Warm vent water, 0.1 M</text>
+
+    <!-- Neutral copying benchmark tick (80 C) -->
+    <line x1="434.3" y1="158" x2="434.3" y2="198" stroke="#0F6278" stroke-width="2.6"/>
+    <text x="434.3" y="151" text-anchor="middle" font-size="11" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">Sugar copying: 286M yr</text>
+
+    <!-- Connecting arrow Bare -> +1 water -->
+    <line x1="519" y1="178" x2="303" y2="178" stroke="#B54B3E" stroke-width="2.6" marker-end="url(#arrowRed)"/>
+    <circle cx="527.8" cy="178" r="7.5" fill="#FFFFFF" stroke="#C97A70" stroke-width="2.5"/>
+    <circle cx="290.4" cy="178" r="7.5" fill="#B54B3E"/>
+
+    <!-- Direct endpoint labels (80 C) -->
+    <text x="527.8" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#575B5F">62.3B yr</text>
+    <text x="290.4" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B54B3E">72,600 yr</text>
+
+    <!-- Right-hand multiplier summary (80 C) -->
+    <text x="780" y="175" font-size="18" font-weight="700" fill="#B54B3E">858,000&#215;</text>
+    <text x="780" y="193" font-size="11.5" fill="#575B5F">faster (5.9 orders of mag.)</text>
+
+    <!-- Axis -->
+    <line x1="236" y1="216" x2="752" y2="216" stroke="#111111" stroke-width="1.2"/>
+
+    <line x1="256" y1="216" x2="256" y2="222" stroke="#111111" stroke-width="1.2"/>
+    <text x="256" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10 thousand yr</text>
+
+    <line x1="376" y1="216" x2="376" y2="222" stroke="#111111" stroke-width="1.2"/>
+    <text x="376" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10 million yr</text>
+
+    <line x1="496" y1="216" x2="496" y2="222" stroke="#111111" stroke-width="1.2"/>
+    <text x="496" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10 billion yr</text>
+
+    <line x1="616" y1="216" x2="616" y2="222" stroke="#111111" stroke-width="1.2"/>
+    <text x="616" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10 trillion yr</text>
+
+    <line x1="736" y1="216" x2="736" y2="222" stroke="#111111" stroke-width="1.2"/>
+    <text x="736" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10 quadrillion yr</text>
+
+    <text x="496" y="256" text-anchor="middle" font-size="11" fill="#575B5F">Reaction half-life in liquid water (log scale, uniform 1,000&#215; spacing per tick)</text>
+
+    <line x1="52" y1="274" x2="908" y2="274" stroke="#D8DCE0" stroke-width="1"/>
+  </svg>
+
+  <div style="display:flex; gap:40px; margin-top:14px;">
+    <div style="flex:1;">
+      <div style="font-size:24px; font-weight:600; color:#0F6278; letter-spacing:-0.015em;">3 &#8594; 4 of 6</div>
+      <div style="font-size:12.5px; color:#575B5F; margin-top:5px; line-height:1.4;">full downhill-path checked hilltops<br>neutral sugar start closed today</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:24px; font-weight:600; color:#111111; letter-spacing:-0.015em;">2 remaining</div>
+      <div style="font-size:12.5px; color:#575B5F; margin-top:5px; line-height:1.4;">directional downhill confirmed<br>endpoints awaiting final polish</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:24px; font-weight:600; color:#111111; letter-spacing:-0.015em;">Stays separate</div>
+      <div style="font-size:12.5px; color:#575B5F; margin-top:5px; line-height:1.4;">alkaline drain proton check<br>then drops sharply downstream</div>
+    </div>
+  </div>
+</div></body></html>

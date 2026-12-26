@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 500px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 42px 52px 34px 52px; width: 960px; height: 500px; background: #FFFFFF; }
+  h1 {
+    font-size: 22px; line-height: 1.24; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 18px 0; color: #111111;
+  }
+</style></head>
+<body><div class="canvas">
+  <h1>Steps 1 to 3 are complete, and step 4 now has 4 of 6 hilltops fully path-checked</h1>
+  <svg width="960" height="278" viewBox="0 0 960 278" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-left:-52px; width:960px;">
+    <!-- Connector lines -->
+    <line x1="86" y1="106" x2="401.2" y2="106" stroke="#0F6278" stroke-width="3.2"/>
+    <line x1="401.2" y1="106" x2="558.8" y2="106" stroke="#0F6278" stroke-width="2.6" stroke-dasharray="6,5"/>
+    <line x1="558.8" y1="106" x2="874" y2="106" stroke="#D8DCE0" stroke-width="2.2"/>
+
+    <!-- Step 1 -->
+    <circle cx="86.0" cy="106" r="17" fill="#0F6278"/>
+    <path d="M79.3 106.2 L83.8 110.7 L93.0 101.3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="86.0" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111111">Quarks to atoms</text>
+    <text x="86.0" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6278">Done</text>
+    <text x="86.0" y="212" text-anchor="middle" font-size="11.5" fill="#575B5F">6 core life atoms</text>
+    <text x="86.0" y="228" text-anchor="middle" font-size="11.5" fill="#575B5F">verified blind</text>
+
+    <!-- Step 2 -->
+    <circle cx="243.6" cy="106" r="17" fill="#0F6278"/>
+    <path d="M236.9 106.2 L241.4 110.7 L250.6 101.3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="243.6" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111111">Water and</text>
+    <text x="243.6" y="171" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111111">raw food</text>
+    <text x="243.6" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6278">Done</text>
+    <text x="243.6" y="212" text-anchor="middle" font-size="11.5" fill="#575B5F">9 food molecules</text>
+    <text x="243.6" y="228" text-anchor="middle" font-size="11.5" fill="#575B5F">from scrambled starts</text>
+
+    <!-- Step 3 -->
+    <circle cx="401.2" cy="106" r="17" fill="#0F6278"/>
+    <path d="M394.5 106.2 L399.0 110.7 L408.2 101.3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="401.2" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111111">Reaction stopwatch</text>
+    <text x="401.2" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6278">Done</text>
+    <text x="401.2" y="212" text-anchor="middle" font-size="11.5" fill="#575B5F">17 verified</text>
+    <text x="401.2" y="228" text-anchor="middle" font-size="11.5" fill="#575B5F">reaction hilltops</text>
+
+    <!-- Step 4 (Active) -->
+    <text x="558.8" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6278">Active step</text>
+    <circle cx="558.8" cy="106" r="24" fill="#FFFFFF" stroke="#0F6278" stroke-width="1.6" stroke-opacity="0.3"/>
+    <circle cx="558.8" cy="106" r="17.5" fill="#FFFFFF" stroke="#0F6278" stroke-width="3.2"/>
+    <text x="558.8" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#0F6278">4</text>
+    <text x="558.8" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111111">Self-copying loop</text>
+    <text x="558.8" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6278">In progress</text>
+    <text x="558.8" y="212" text-anchor="middle" font-size="11.5" fill="#575B5F">4 of 6 hills path-checked</text>
+    <text x="558.8" y="228" text-anchor="middle" font-size="11.5" fill="#575B5F">18 stable valleys</text>
+
+    <!-- Step 5 (Locked) -->
+    <circle cx="716.4" cy="106" r="16.5" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="2"/>
+    <text x="716.4" y="111" text-anchor="middle" font-size="13" font-weight="500" fill="#8A9097">5</text>
+    <text x="716.4" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6B7280">Bubble wall</text>
+    <text x="716.4" y="171" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6B7280">and memory</text>
+    <text x="716.4" y="190" text-anchor="middle" font-size="12" font-weight="500" fill="#8A9097">Locked</text>
+    <text x="716.4" y="212" text-anchor="middle" font-size="11.5" fill="#7D848B">Keep copies together</text>
+    <text x="716.4" y="228" text-anchor="middle" font-size="11.5" fill="#7D848B">across divisions</text>
+
+    <!-- Step 6 (Locked) -->
+    <circle cx="874.0" cy="106" r="16.5" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="2"/>
+    <text x="874.0" y="111" text-anchor="middle" font-size="13" font-weight="500" fill="#8A9097">6</text>
+    <text x="874.0" y="154" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6B7280">Smaller and</text>
+    <text x="874.0" y="171" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6B7280">tougher</text>
+    <text x="874.0" y="190" text-anchor="middle" font-size="12" font-weight="500" fill="#8A9097">Locked</text>
+    <text x="874.0" y="212" text-anchor="middle" font-size="11.5" fill="#7D848B">Shrink atoms, survive</text>
+    <text x="874.0" y="228" text-anchor="middle" font-size="11.5" fill="#7D848B">harder side drains</text>
+
+    <line x1="52" y1="258" x2="908" y2="258" stroke="#D8DCE0" stroke-width="1"/>
+  </svg>
+
+  <div style="display:flex; gap:44px; margin-top:12px;">
+    <div style="flex:1;">
+      <div style="font-size:31px; font-weight:600; color:#0F6278; letter-spacing:-0.02em;">4 of 6</div>
+      <div style="font-size:13px; color:#575B5F; margin-top:6px; line-height:1.42;">step 4 hilltops full downhill-path checked<br>2 more have directional descent confirmed</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:31px; font-weight:600; color:#111111; letter-spacing:-0.02em;">18</div>
+      <div style="font-size:13px; color:#575B5F; margin-top:6px; line-height:1.42;">verified stable molecular valleys<br>including 6 wide-cloud negative ions</div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-size:31px; font-weight:600; color:#111111; letter-spacing:-0.02em;">0</div>
+      <div style="font-size:13px; color:#575B5F; margin-top:6px; line-height:1.42;">biology shortcuts or fitted rates used<br>step 4 closes once full loop checks pass</div>
+    </div>
+  </div>
+</div></body></html>

@@ -1,0 +1,94 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp23_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "audit_timestamp_utc": "2026-12-26T23:32:00Z",
+  "verdict": "PASS_WITH_WARNINGS",
+  "spine_guard_checks": {
+    "check_drift_exit_code": 0,
+    "self_test_exit_code": 0,
+    "canary_caught": "7/7"
+  },
+  "code_hygiene_audit": {
+    "scripts_checked": [
+      "src/exp23_s1_ts_f1_irc_and_r08pc.py",
+      "src/exp23_s1_ts_r11w1_irc.py",
+      "src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py"
+    ],
+    "hardcoded_home_paths": 0,
+    "symmetry_true_occurrences": 0,
+    "pickle_or_pkl_usage": 0,
+    "fitted_rates_or_lookup_tables": 0,
+    "all_import_quantum_core": true,
+    "all_anions_strictly_diffuse_svpd_tzvpd": true,
+    "ase_fixatoms_or_constraints": 0,
+    "notes": [
+      "ts_r11w1 L41 only mentions '.pkl' in a docstring ('zero .pkl'); .tmp hits are atomic JSON temp files.",
+      "ts_f1 L412-420 projects back Cartesian O-H chord stretches ((4,7),(1,9),(8,5),(8,10)) ONLY while max_f > 0.04 eV/A; completely disabled on final BFGS steps and analytical Hessians.",
+      "cannizzaro L1551/L1589/L1861 records stale seed_method label 'RHF/3-21(++)G IEF-PCM' while Stage 1 actually runs gas-phase RHF/sto-3g pre-clean (zero RHF energies enter thermo; 0 valleys completed yet)."
+    ]
+  },
+  "veto_bugs": [],
+  "key_findings": [
+    "spine_guard.py check-drift and self-test both exited 0 (7/7 planted bugs caught, 0 false alarms); all 3 scripts pass hygiene with zero /home/ paths, symmetry=True, pickle, fitted rates, FixAtoms, or non-diffuse anion basis leaks.",
+    "Independent from-scratch Landau-Lifshitz/Johnston-Heicklen asymmetric 1D Eckart quadrature matches both hr.compute_eckart_kappa and Cannizzaro eckart_kappa to <= 2.8e-11 across all 7 reaction/T points, confirming compute_eckart_kappa(V1, V2, nu_imag, T) arg order is exact.",
+    "TS_F1_enol_w1 bidirectional IRC closure verified from raw Hessian checkpoints: RC N_imag=0 (maxF=0.008508 eV/A, f0=+19.69 cm^-1), PC N_imag=0 (maxF=0.006930 eV/A, f0=+65.89 cm^-1), closure <= 5.33e-15 kcal/mol, atom/charge/spin balanced (C2H6O3, 2S=0), Eyring clocks exact (298 K complex 2.08e+10 yr, 55.5 M 5.54e+12 yr; 353 K eps=60.9 complex 1.37e+06 yr, 55.5 M 2.86e+08 yr). TS_R08_taut PC polish verified (maxF=0.001040 eV/A, N_imag=0, dE_TZVP78=-0.02035 kcal/mol, t1/2_rev=56.40 s @ 298 K, 628.98 ms @ 353 K eps=60.9).",
+    "TS_R11_strecker_w1 honestly declares irc_verified=false (minus maxF=0.9030, plus maxF=0.0971 eV/A after pre-nudge PC Hessian N_imag=1 f0=-51.79 cm^-1). Raw TS Hessian N_imag=1 (nu*=-685.99 cm^-1). Recomputed 3-body TZVP 298 K (dE‡_sep=24.0661, dE_rxn=-17.5342, dG‡_1M=39.9166, dG‡_55.5M=37.5369, kE=1.6582, t1/2 1M=6.98e+06 yr, 0.1M=6.98e+07 yr, hydrated-masked=7.75e+10 yr, speedup=6.88e+07x primary / 6.04e+07x Wigner-matched) and 353 K eps=60.9 (dG‡_55.5M=39.6522, t1/2 1M=7.26e+03 yr, 0.1M=7.26e+04 yr, speedup=8.58e+05x) match exactly.",
+    "TS_R09_cannizzaro_OH honestly declares irc_verified=false and endpoints_n_imag_zero=false with strictly diffuse def2-TZVPD//def2-SVPD across all anions and neutral partners. Raw minus coords (C1-Ht=2.3585 A, C2-Ht=1.1278 A, O2-H2=0.9761 A, O3-H2=4.4843 A, O1-O3=4.8434 A) confirm zero spontaneous proton transfer on the anti branch. Recomputed dE_TZVPD (plus-TS=-4.6953, minus-TS=-15.7503, plus-sepR=-0.7232, minus-sepP=+1.8425, HCOOH+CH3O-->HCOO-+CH3OH=-30.8795 kcal/mol), closure=0.0, and k_eff(298 K)=27520.04 M^-1 s^-1 match exactly. C3/C4 partial checkpoints confirmed (verified_n_imag_0=0; GA/DHA step 14 w/ bfgs_H; prelim DHA-GA=-5.7831 kcal/mol)."
+  ],
+  "quantitative_receipts": {
+    "eckart_max_diff_vs_indep_quad": 2.78e-11,
+    "f1_rc_n_imag_rediag": 0,
+    "f1_rc_f0_cm1": 19.69,
+    "f1_rc_maxF_eV_A": 0.008508,
+    "f1_pc_n_imag_rediag": 0,
+    "f1_pc_f0_cm1": 65.91,
+    "f1_pc_maxF_eV_A": 0.00693,
+    "f1_ts_nu_pyscf_vs_hr_cm1": [-1236.39, -1236.56],
+    "f1_kappa_E_pyscf_vs_hr_298K": [9.1471, 9.1558],
+    "f1_max_el_closure_kcal_mol": 5.33e-15,
+    "f1_dG_cpx_and_55p5M_298K": [43.2906, 46.5982],
+    "f1_t_half_cpx_and_55p5M_298K_yr": ["2.084e+10", "5.540e+12"],
+    "f1_t_half_cpx_and_55p5M_353K_60p9_yr": ["1.369e+06", "2.860e+08"],
+    "r08_pc_maxF_eV_A": 0.00104,
+    "r08_pc_dE_tzvp78_vs_exp22_kcal_mol": -0.02035,
+    "r08_t_half_rev_298K_and_353K": ["56.40 s", "628.98 ms"],
+    "r11w1_ts_n_imag_rediag": 1,
+    "r11w1_ts_nu_cm1": -685.99,
+    "r11w1_irc_verified": false,
+    "r11w1_dE_fwd_sep_svp_tzvp_kcal_mol": [16.0638, 24.0661],
+    "r11w1_bsse_jump_kcal_mol": 8.0023,
+    "r11w1_dG_1M_and_55p5M_298K": [39.9166, 37.5369],
+    "r11w1_kappa_W_and_E_298K": [1.4566, 1.6582],
+    "r11w1_t_half_1M_0p1M_masked_298K": ["6.98e+06 yr", "6.98e+07 yr", "7.75e+10 yr"],
+    "r11w1_speedup_298K_prim_vs_wig": [68800762.85, 60436436.30],
+    "r11w1_vs_F1_rate_ratio_exp22_vs_exp23": [79933.7, 79417.2],
+    "r09_irc_verified": false,
+    "r09_spontaneous_pt_anti": false,
+    "r09_minus_raw_O2H2_O3H2_O1O3_A": [0.9761, 4.4843, 4.8434],
+    "r09_dE_tzvpd_plus_minus_vs_TS": [-4.6953, -15.7503],
+    "r09_dE_tzvpd_plus_sepR_minus_sepP": [-0.7232, 1.8425],
+    "r09_proton_transfer_sink_dE_tzvpd_kcal_mol": -30.8795,
+    "r09_sep_dG298_qrrho_exact_kcal_mol": 11.66036781,
+    "r09_sep_k_TST_298K_M1_s1": 17625.9751,
+    "r09_sep_k_eff_298K_M1_s1": 27520.04,
+    "c3c4_verified_n_imag_0": 0,
+    "c3c4_prelim_DHA_minus_GA_svp_kcal_mol": -5.7831
+  },
+  "declared_assumptions": [
+    "Default ambient water box (T=298.15 K eps=78.4 pKw=14.00; vent sweep T=353.15 K eps=60.9 pKw=12.60; 1 M std state, [H2O]=55.5 M, symmetry=False) respected across all 3 scripts.",
+    "TS_F1_enol_w1 RC/PC optimization uses an early-step O-H chord-stretch projection guard only for max_f > 0.04 eV/A; final BFGS steps and analytical Hessians are strictly unconstrained.",
+    "TS_R11_strecker_w1 primary speedup compares Eckart-corrected w1 (kappa_E=1.6582) vs Wigner-only uncat (kappa_W=1.2006) while transparently disclosing Wigner-matched speedup (6.04e+07x at 298 K, 8.00e+05x at 353 K).",
+    "TS_R09_cannizzaro_OH uses bare-anion IEF-PCM continuum without explicit first-shell waters and traces only the anti O1/O3 conformer (disclosed)."
+  ],
+  "risks_or_tar_warnings": [
+    "WARNING [Metadata]: exp23_s1_cannizzaro_irc_and_c3c4_valleys.py L1551/L1861 labels seed_method as 'RHF/3-21(++)G IEF-PCM' while L1589 actually executes gas-phase RHF/sto-3g pre-clean. Fix before Sprint #2 valleys complete.",
+    "WARNING [Procedural]: exp23_s1_ts_f1_irc_and_r08pc.py L412-420 O-H chord guard for max_f > 0.04 eV/A should be disclosed explicitly (though disabled well before convergence & Hessians).",
+    "WARNING [Cross-ref Drift]: exp23_s1_ts_r11w1_irc.py compares against exp22 TS_F1_enol_w1 (5.58e+12 yr, 2.87e+08 yr) rather than newly converged exp23 TS_F1_enol_w1 (5.54e+12 yr, 2.86e+08 yr; 0.6% rate-ratio diff: 79,934x vs 79,417x). Re-sync when wiring the Rung 4 ODE.",
+    "WARNING [Chemistry/Basis]: TS_R11_strecker_w1 shows +8.0023 kcal/mol SVP->TZVP barrier jump (needs CCSD(T)/DLPNO-CCSD(T) check) and outruns neutral formose enolization even if CH2O is 99.91% hydrated.",
+    "WARNING [Handoff Constraint]: exp23_s1_quantum_chemist.json L40 suggests 'optionally freeze O1..O3' for Sprint #2 Cannizzaro IRC polish. Do NOT apply coordinate freezes in promoted IRC endpoints or Hessians; optimize the syn/cyclic H-bonded conformer instead.",
+    "WARNING [Minor Nuance]: TS_F1 TS imag_freq_cm1 differs slightly between PySCF thermo (-1236.39) and hr.harmonic_analysis (-1236.56) from atomic-mass rounding (0.09% kappa_E shift: 9.1471 vs 9.1558)."
+  ],
+  "next_sprint_handoff": "Patch the stale seed_method label in exp23_s1_cannizzaro_irc_and_c3c4_valleys.py (L1551/L1861) and resume GA/DHA/erythrulose/C3-enolate/C3-alkoxide valleys without freezes; finish unconstrained tight polish + N_imag=0 Hessians for TS_R11_strecker_w1 (from saved checkpoints) and trace the syn Cannizzaro conformer; schedule CCSD(T) check on TS_R11_strecker_w1 (+8.00 kcal/mol BSSE jump) and re-link ODE to converged exp23 TS_F1_enol_w1."
+}

@@ -1,0 +1,56 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "run_id": "exp23_rung4_self_copying_loop_marathon",
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PASS_DIRECTIONAL_IRC_COMPLETE_3BODY_KINETICS",
+  "timestamp_utc": "2026-12-26T23:28:22Z",
+  "script": "src/exp23_s1_ts_r11w1_irc.py",
+  "output_json": "results/rung4_self_copying_loop/exp23_s1_ts_r11w1_irc.json",
+  "key_findings": [
+    "TS_R11_strecker_w1 (ts_verified=True, N_imag=1, nu*=-685.99 cm^-1) bidirectional IRC established clean directional connectivity on both branches (step0 harmonic diff +0.00029 minus / +0.00673 plus kcal/mol): minus -> CH2O...HCN...H2O (C0-C4=2.968 A, H6-C4=1.104 A, dE_TS=-23.88 kcal/mol, maxF=0.9030 eV/A); plus -> HOCH2CN...H2O (C0-C4=1.484 A, O1-H8=0.989 A, dE_TS=-45.43 kcal/mol, maxF=0.0971 eV/A; earlier Hessian f0=-51.79 cm^-1 H2O rotation, E_tzvp78=-284.542336 Ha).",
+    "Honestly flagged irc_verified=False at the 80-min marathon wrap-up cap pending final tight polish (<=0.008 eV/A) and N_imag=0 endpoint Hessians.",
+    "Exact 3-body TZVP (55.5 M H2O) 298.15 K eps=78.4: dE\u2021_sep=24.07, dG\u2021_bimol_RRHO=37.54 (qRRHO=37.77) kcal/mol, kappa_W=1.4566, kappa_E=1.6582 (Eckart_asymmetric_1D), t1/2(1M)=6.98e+06 yr, t1/2(0.1M pfo)=6.98e+07 yr (speedup 6.88e+07x vs uncat 4.80e15 yr).",
+    "Exact 3-body TZVP (55.5 M H2O) 353.15 K eps=60.9: dG\u2021_bimol_RRHO=39.65 (qRRHO=40.00) kcal/mol, t1/2(1M)=7.26e+03 yr, t1/2(0.1M pfo)=7.26e+04 yr (speedup 8.58e+05x vs uncat).",
+    "DANGEROUSLY FAST TAR SINK: +1 H2O water-relay drops 3-body Strecker dG\u2021 (55.5 M H2O) to 37.54 kcal/mol RRHO (37.77 qRRHO) at 298.15 K \u2014 10.50 kcal/mol below uncat (6.88e+07x speedup vs 4.80e15 yr!) and 9.06 kcal/mol BELOW neutral formose enolization TS_F1_enol_w1 (t1/2=6.98e+07 yr @ 0.1 M free CH2O, 7.75e+10 yr if CH2O hydration-masked, vs F1 5.58e+12 yr). At 353.15 K (eps=60.9), dG\u2021=39.65 kcal/mol (8.13 kcal/mol below F1, t1/2=7.26e+04 yr vs F1 2.87e+08 yr). Because CH2O+HCN->HOCH2CN is strongly exergonic (dG_rxn=-5.99 kcal/mol), it irreversibly drains CH2O+HCN unless HCN is excluded or formose is strongly catalyzed (OH-/Mg2+)."
+  ],
+  "quantitative_receipts": {
+    "ts_verified": true,
+    "irc_verified": false,
+    "irc_directional_descent_verified": true,
+    "rc_minus_maxF_eV_A": 0.902976,
+    "rc_minus_C0_C4_A": 2.9679,
+    "rc_minus_dE_TS_svp_kcal_mol": -23.88021,
+    "pc_plus_maxF_eV_A": 0.097078,
+    "pc_plus_C0_C4_A": 1.4843,
+    "pc_plus_dE_TS_svp_kcal_mol": -45.43089,
+    "pc_plus_hess_N_imag_pre_nudge": 1,
+    "tzvp_298K_dG_bimol_55p5M_rrho_kcal_mol": 37.5369,
+    "tzvp_298K_dG_bimol_55p5M_qrrho_kcal_mol": 37.7674,
+    "tzvp_298K_dG_rxn_1M_rrho_kcal_mol": -5.9852,
+    "tzvp_298K_t_half_1M_rrho": "6.98e+06 yr",
+    "tzvp_298K_t_half_0p1M_pfo_rrho": "6.98e+07 yr",
+    "tzvp_298K_t_half_0p1M_pfo_hydrated_masked_rrho": "7.75e+10 yr",
+    "tzvp_298K_kappa_wigner": 1.4566,
+    "tzvp_298K_kappa_eckart": 1.6582,
+    "tzvp_298K_primary_tunneling": "Eckart_asymmetric_1D",
+    "speedup_vs_uncat_298K_primary_rrho": 68800762.85290004,
+    "speedup_vs_uncat_298K_wigner_matched_rrho": 60436436.29654349,
+    "tzvp_353K_eps60p9_dG_bimol_55p5M_rrho_kcal_mol": 39.6522,
+    "tzvp_353K_eps60p9_t_half_1M_rrho": "7.26e+03 yr",
+    "tzvp_353K_eps60p9_t_half_0p1M_pfo_rrho": "7.26e+04 yr",
+    "speedup_vs_uncat_353K_eps60p9_primary_rrho": 858022.6200423525,
+    "bsse_jump_fwd_sep_kcal_mol": 8.0023
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-TZVP (grid=3, leb=17, def2-universal-jkfit)//DF-B3LYP/def2-SVP (grid=2, leb=17), IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), symmetry=False, 1 core, mol.max_memory=3000 MB.",
+    "3-body kinetics use [H2O]=55.5 M (-RT ln 55.5) and Grimme qRRHO (omega0=100 cm^-1, alpha=4) alongside RRHO; sigma=2 for CH2O & H2O, sigma=1 for HCN, HOCH2CN, TS.",
+    "CH2O hydration masking (~99.91% CH2(OH)2 at 298.15 K, ~1110x slower free-CH2O rate) disclosed separately while keeping primary speedup apples-to-apples with free-CH2O uncat TS_R11_strecker_uncat."
+  ],
+  "risks_or_tar_warnings": [
+    "DANGEROUSLY FAST TAR SINK: +1 H2O water-relay drops 3-body Strecker dG\u2021 (55.5 M H2O) to 37.54 kcal/mol RRHO (37.77 qRRHO) at 298.15 K \u2014 10.50 kcal/mol below uncat (6.88e+07x speedup vs 4.80e15 yr!) and 9.06 kcal/mol BELOW neutral formose enolization TS_F1_enol_w1 (t1/2=6.98e+07 yr @ 0.1 M free CH2O, 7.75e+10 yr if CH2O hydration-masked, vs F1 5.58e+12 yr). At 353.15 K (eps=60.9), dG\u2021=39.65 kcal/mol (8.13 kcal/mol below F1, t1/2=7.26e+04 yr vs F1 2.87e+08 yr). Because CH2O+HCN->HOCH2CN is strongly exergonic (dG_rxn=-5.99 kcal/mol), it irreversibly drains CH2O+HCN unless HCN is excluded or formose is strongly catalyzed (OH-/Mg2+).",
+    "Large SVP->TZVP separated barrier jump (+8.00 kcal/mol) flags strong basis/H-bond sensitivity; run CCSD(T)/DLPNO-CCSD(T) check.",
+    "irc_verified=False pending tight polish + N_imag=0 Hessians on both saved IRC checkpoints (exp23_s1_r11w1_irc_plus.json and exp23_s1_r11w1_irc_minus.json)."
+  ],
+  "next_sprint_handoff": "Finish tight polish + N_imag=0 Hessians from saved checkpoints/exp23_s1_r11w1_irc_{plus,minus}.json, run CCSD(T) check on TS_R11_strecker_w1, and feed Strecker +1 H2O rate (with CH2O hydration equilibrium) into Rung 4 mass-action ODE vs catalyzed formose (OH-/Mg2+)."
+}

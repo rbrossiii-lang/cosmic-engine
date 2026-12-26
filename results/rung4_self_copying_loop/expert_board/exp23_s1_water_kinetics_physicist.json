@@ -1,0 +1,53 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "water_kinetics_physicist",
+  "cycle_id": "exp23_rung4_self_copying_loop_marathon",
+  "verdict": "PASS",
+  "key_findings": [
+    "TS_F1_enol_w1 bidirectional IRC CLOSED (irc_verified=True): RC glycolaldehyde\u00b7H2O maxF=0.00851 eV/A, N_imag=0, f0=19.7 cm^-1; PC Z-enediol\u00b7H2O maxF=0.00693 eV/A, N_imag=0, f0=65.9 cm^-1; max closure err=2.66e-15 kcal/mol.",
+    "TS_F1_enol_w1 DF-B3LYP/def2-TZVP//def2-SVP kinetics (Eckart 1D primary via quantum_core.choose_primary_tunneling): complex-referenced 298.15 K eps=78.4 dG\u2021=43.291 kcal/mol (t1/2=2.08e+10 yr, kappa_E=9.16, joint H/D KIE_Eck=16.55); separated 55.5 M 298.15 K dG\u2021=46.598 kcal/mol (t1/2=5.54e+12 yr); 353.15 K eps=60.9 complex t1/2=1.37e+06 yr, 55.5 M t1/2=2.86e+08 yr.",
+    "TS_R08_taut PC (HCONH2\u00b7H2O) polished from maxF=0.02132 -> 0.00104 eV/A (N_imag=0, f0=153.1 cm^-1): dE_PC(TZVP/78.4)=-0.0204 kcal/mol, ddG_rxn(298 K)=-0.0227 kcal/mol, t1/2_rev(298 K)=54.28 s -> 56.40 s (353 K eps=60.9: 628.98 ms)."
+  ],
+  "quantitative_receipts": {
+    "f1_irc_verified": true,
+    "f1_rc_maxF_eV_A": 0.008508,
+    "f1_rc_n_imag": 0,
+    "f1_rc_min_freq_cm1": 19.69,
+    "f1_pc_maxF_eV_A": 0.00693,
+    "f1_pc_n_imag": 0,
+    "f1_pc_min_freq_cm1": 65.89,
+    "f1_max_closure_err_kcal_mol": 2.66e-15,
+    "f1_dG_dag_complex_298K_kcal_mol": 43.2906,
+    "f1_t_half_complex_298K": "2.08e+10 yr",
+    "f1_dG_dag_55p5M_298K_kcal_mol": 46.5982,
+    "f1_t_half_55p5M_298K": "5.54e+12 yr",
+    "f1_dG_dag_complex_353K_eps60p9_kcal_mol": 44.0329,
+    "f1_t_half_complex_353K_eps60p9": "1.37e+06 yr",
+    "f1_dG_dag_55p5M_353K_eps60p9_kcal_mol": 47.7819,
+    "f1_t_half_55p5M_353K_eps60p9": "2.86e+08 yr",
+    "f1_joint_KIE_TST_Wig_Eck_298K": [
+      5.1345,
+      6.8762,
+      16.5517
+    ],
+    "r08_pc_maxF_eV_A": 0.00104,
+    "r08_pc_n_imag": 0,
+    "r08_pc_dE_tzvp78_vs_exp22_kcal_mol": -0.02035,
+    "r08_ddG_rxn_298K_vs_exp22_kcal_mol": -0.0227,
+    "r08_t_half_fwd_298K": "716.53 ps",
+    "r08_t_half_rev_298K": "56.40 s",
+    "r08_t_half_rev_353K_eps60p9": "628.98 ms"
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVP (auxbasis=def2-universal-jkfit, IEF-PCM eps=78.4, grid=2, leb=17, symmetry=False, max_memory=3000 MB) for endpoint optimization and analytical Hessians.",
+    "DF-B3LYP/def2-TZVP (grid=3, leb=17) single points at eps=78.4 (298.15 K) and eps=60.9 (353.15 K physical water reference).",
+    "Reused verified TS_F1_enol_w1 TS Hessian/TZVP SPs and matched g=3 monomers (GA, Z-enediol, H2O) from exp22 after exact coordinate consistency verification (< 1e-5 A).",
+    "Temperature-dependent pKw(T) via quantum_core.water_pkw (14.00 @ 298.15 K, 12.60 @ 353.15 K) and Eckart/Wigner switch via quantum_core.choose_primary_tunneling."
+  ],
+  "risks_or_tar_warnings": [
+    "Even with exact IRC closure, neutral +1 H2O glycolaldehyde enolization (TS_F1_enol_w1) remains kinetically frozen in warm water \u2014 base (OH-) or Mg2+ catalysis is strictly required for the formose 1->2 loop.",
+    "Complex-referenced unimolecular barrier differs from separated-monomer (55.5 M) barrier by the RC binding free energy (reported transparently side-by-side)."
+  ],
+  "next_sprint_handoff": "Feed verified TS_F1_enol_w1 (irc_verified=true) and polished TS_R08_taut PC into the Rung 4 ODE and prioritize OH-/Mg2+-catalyzed formose enolization + aldol transition states."
+}

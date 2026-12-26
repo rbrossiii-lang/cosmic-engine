@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 620px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 38px 52px 30px 52px; width: 960px; height: 620px; background: #FFFFFF; }
+  h1 {
+    font-size: 22px; line-height: 1.24; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 14px 0; color: #111111;
+  }
+  .legend {
+    display: flex; align-items: center; gap: 24px;
+    font-size: 12.5px; color: #575B5F; margin-bottom: 10px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-bar { width: 16px; height: 8px; background: #7D848B; display: inline-block; }
+  .swatch-red { width: 10px; height: 8px; background: #B54B3E; display: inline-block; }
+  .swatch-teal { width: 10px; height: 8px; background: #0F6278; display: inline-block; }
+  .swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #575B5F; background: #FFFFFF; display: inline-block; }
+  .swatch-dash { width: 16px; height: 0; border-top: 1.5px dashed #8A9097; display: inline-block; }
+</style></head>
+<body><div class="canvas">
+  <h1>One helper water makes a side drain 80,000&#215; faster than neutral copying</h1>
+  <div class="legend">
+    <span class="leg-item"><span class="swatch-teal"></span>Sugar loop / cyanide relay</span>
+    <span class="leg-item"><span class="swatch-red"></span>Strecker drain hazard</span>
+    <span class="leg-item"><span class="swatch-bar"></span>25 °C room-temp bar</span>
+    <span class="leg-item"><span class="swatch-dot"></span>80 °C hot vent</span>
+    <span class="leg-item"><span class="swatch-dash"></span>Universe age (13.8B yr)</span>
+  </div>
+
+  <!--
+    Scale: log10(seconds) from -10.5 to +26.5 (uniform 14.5 px per decade)
+    x(L) = 302 + (L - (-10.5)) * 14.5
+    Ticks (6-decade uniform steps):
+      -9  -> 323.75  (10^-9 s  = 1 billionth s)
+      -3  -> 410.75  (10^-3 s  = 1 thousandth s)
+      +3  -> 497.75  (10^3 s   = 17 min)
+      +9  -> 584.75  (10^9 s   = 32 yr)
+      +15 -> 671.75  (10^15 s  = 32M yr)
+      +21 -> 758.75  (10^21 s  = 32T yr)
+    Universe age (13.8B yr): log10(s) = 17.6390 -> x = 710.0
+  -->
+  <svg width="960" height="474" viewBox="0 0 960 474" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-left:-52px; width:960px; margin-top:6px;">
+    <!-- Axis direction hint & universe reference label -->
+    <text x="302" y="20" font-size="11.5" fill="#575B5F">&#8592; Faster reactions</text>
+    <text x="710.0" y="20" text-anchor="middle" font-size="11.5" font-weight="500" fill="#575B5F">Age of universe (13.8B yr)</text>
+    <text x="908" y="20" text-anchor="end" font-size="11.5" fill="#575B5F">Slower reactions &#8594;</text>
+
+    <!-- Uniform grid hairlines -->
+    <line x1="323.75" y1="30" x2="323.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="410.75" y1="30" x2="410.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="497.75" y1="30" x2="497.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="584.75" y1="30" x2="584.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="671.75" y1="30" x2="671.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="758.75" y1="30" x2="758.75" y2="394" stroke="#ECEFF2" stroke-width="1"/>
+
+    <!-- Baseline x0 -->
+    <line x1="302" y1="30" x2="302" y2="394" stroke="#111111" stroke-width="1.2"/>
+    <!-- Universe age vertical dashed hairline -->
+    <line x1="710.0" y1="28" x2="710.0" y2="394" stroke="#8A9097" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+    <!-- Row 1: Cyanide intermediate snaps shut -->
+    <text x="290" y="54" text-anchor="end" font-size="12.5" font-weight="600" fill="#111111">Cyanide relay snaps shut</text>
+    <text x="290" y="69" text-anchor="end" font-size="11" fill="#575B5F">Full path checked</text>
+    <rect x="302" y="50" width="19.7" height="10" fill="#0F6278" rx="1"/>
+    <circle cx="316.6" cy="55" r="4.5" fill="#FFFFFF" stroke="#0F6278" stroke-width="2"/>
+    <text x="331" y="59" font-size="12" font-weight="600" fill="#0F6278">716 ps <tspan font-weight="400" fill="#575B5F">(0.72 billionths of a sec)</tspan></text>
+    <text x="316.6" y="76" text-anchor="start" font-size="10.5" fill="#575B5F">80 °C: 322 ps</text>
+
+    <!-- Row 2: Same step backward -->
+    <text x="290" y="106" text-anchor="end" font-size="12.5" font-weight="500" fill="#111111">Same step running backward</text>
+    <text x="290" y="121" text-anchor="end" font-size="11" fill="#575B5F">Polished endpoint</text>
+    <rect x="302" y="102" width="177.6" height="10" fill="#7D848B" rx="1"/>
+    <circle cx="451.3" cy="107" r="4.5" fill="#FFFFFF" stroke="#575B5F" stroke-width="2"/>
+    <text x="488" y="111" font-size="12" font-weight="600" fill="#111111">56.4 s</text>
+    <text x="451.3" y="128" text-anchor="middle" font-size="10.5" fill="#575B5F">80 °C: 0.63 s</text>
+
+    <!-- Row 3: Strecker drain + 1 helper water (FOCAL #B54B3E) -->
+    <line x1="52" y1="138" x2="908" y2="138" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="290" y="159" text-anchor="end" font-size="12.5" font-weight="700" fill="#B54B3E">Strecker drain + 1 helper water</text>
+    <text x="290" y="174" text-anchor="end" font-size="11" fill="#575B5F">0.1 M, descent confirmed</text>
+    <rect x="302" y="155" width="374.7" height="12" fill="#B54B3E" rx="1"/>
+    <circle cx="633.5" cy="161" r="5" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2.2"/>
+    <text x="686" y="165" font-size="12.5" font-weight="700" fill="#B54B3E" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">69.8 million yr</text>
+    <text x="633.5" y="182" text-anchor="middle" font-size="10.5" font-weight="500" fill="#B54B3E" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 72,600 yr</text>
+    <text x="786" y="164" font-size="11" font-weight="600" fill="#B54B3E" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">(80,000&#215; faster than</text>
+    <text x="786" y="177" font-size="11" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">neutral copying below)</text>
+
+    <!-- Row 4: Cyanide cracks open -->
+    <line x1="52" y1="191" x2="908" y2="191" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="290" y="211" text-anchor="end" font-size="12.5" font-weight="500" fill="#111111">Cyanide cracks open in water</text>
+    <text x="290" y="226" text-anchor="end" font-size="11" fill="#575B5F">55.5 M, full path checked</text>
+    <rect x="302" y="207" width="406.1" height="10" fill="#9AA1A8" rx="1"/>
+    <circle cx="659.4" cy="212" r="4.5" fill="#FFFFFF" stroke="#575B5F" stroke-width="2"/>
+    <text x="717" y="216" font-size="12" font-weight="600" fill="#111111" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">10.2 billion yr</text>
+    <text x="659.4" y="233" text-anchor="middle" font-size="10.5" fill="#575B5F">80 °C: 4.43M yr</text>
+
+    <!-- Row 5: Neutral sugar copying, pre-paired -->
+    <text x="290" y="263" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F6278">Neutral sugar copying, paired</text>
+    <text x="290" y="278" text-anchor="end" font-size="11" fill="#575B5F">Pre-paired start, full path checked</text>
+    <rect x="302" y="259" width="410.6" height="10" fill="#0F6278" fill-opacity="0.72" rx="1"/>
+    <circle cx="652.0" cy="264" r="4.5" fill="#FFFFFF" stroke="#0F6278" stroke-width="2"/>
+    <text x="722" y="268" font-size="12" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">20.8 billion yr</text>
+    <text x="652.0" y="285" text-anchor="middle" font-size="10.5" fill="#0F6278">80 °C: 1.37M yr</text>
+
+    <!-- Row 6: Neutral sugar copying, separated -->
+    <text x="290" y="315" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F6278">Neutral sugar copying, separated</text>
+    <text x="290" y="330" text-anchor="end" font-size="11" fill="#575B5F">55.5 M water, full path checked</text>
+    <rect x="302" y="311" width="445.8" height="10" fill="#0F6278" rx="1"/>
+    <circle cx="685.6" cy="316" r="4.5" fill="#FFFFFF" stroke="#0F6278" stroke-width="2"/>
+    <text x="757" y="320" font-size="12" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">5.54 trillion yr</text>
+    <text x="685.6" y="337" text-anchor="middle" font-size="10.5" fill="#0F6278" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">80 °C: 286M yr</text>
+
+    <!-- Row 7: Bare Strecker drain -->
+    <text x="290" y="367" text-anchor="end" font-size="12.5" font-weight="500" fill="#111111">Bare Strecker drain, no helper</text>
+    <text x="290" y="382" text-anchor="end" font-size="11" fill="#575B5F">0.1 M, full path checked</text>
+    <rect x="302" y="363" width="488.4" height="10" fill="#D49A92" rx="1"/>
+    <circle cx="719.5" cy="368" r="4.5" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2"/>
+    <text x="799" y="372" font-size="12" font-weight="600" fill="#111111">4.80 quadrillion yr</text>
+    <text x="719.5" y="389" text-anchor="middle" font-size="10.5" fill="#575B5F" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">80 °C: 62.3B yr</text>
+
+    <!-- Bottom uniform log axis -->
+    <line x1="302" y1="398" x2="846" y2="398" stroke="#111111" stroke-width="1.2"/>
+
+    <line x1="323.75" y1="398" x2="323.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="323.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#8315;&#8313; s</text>
+    <text x="323.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">1 ns</text>
+
+    <line x1="410.75" y1="398" x2="410.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="410.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#8315;&#179; s</text>
+    <text x="410.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">1 ms</text>
+
+    <line x1="497.75" y1="398" x2="497.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="497.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#179; s</text>
+    <text x="497.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">17 min</text>
+
+    <line x1="584.75" y1="398" x2="584.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="584.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#8313; s</text>
+    <text x="584.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">32 yr</text>
+
+    <line x1="671.75" y1="398" x2="671.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="671.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#185;&#8309; s</text>
+    <text x="671.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">32M yr</text>
+
+    <line x1="758.75" y1="398" x2="758.75" y2="404" stroke="#111111" stroke-width="1.2"/>
+    <text x="758.75" y="420" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#178;&#185; s</text>
+    <text x="758.75" y="435" text-anchor="middle" font-size="10.5" fill="#575B5F">32T yr</text>
+
+    <text x="574" y="460" text-anchor="middle" font-size="11.5" fill="#575B5F">Half-life in liquid water (log scale, uniform 10&#8310;&#215; spacing per tick)</text>
+  </svg>
+</div></body></html>

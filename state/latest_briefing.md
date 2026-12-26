@@ -1,38 +1,25 @@
-## 📍 YOU ARE HERE — The Quantum Protocell Ladder
-`✅ Rung 1: Atoms` → `✅ Rung 2: Water & Food` → `✅ Rung 3: Reaction Stopwatch` → **`📍 Rung 4: Self-Copying Loop (1 → 2)`** → `🔒 Rung 5: Bubble Wall + Memory` → `🔒 Rung 6: Smaller & Tougher`
+**📍 You are here:** ✅ Rung 1 (Quarks → Atoms) → ✅ Rung 2 (Water & Food) → ✅ Rung 3 (Hill Referee) → **📍 Rung 4 (Self-Copying Loop 1 → 2)** → 🔒 Rung 5 (Bubble Wall + Memory) → 🔒 Rung 6 (Tougher Arena)
 
-**Scoreboard:** Rung 1–3 complete. Active Rung 4 holds 18 stable molecules and 6 verified hills. Three hills now pass full downhill path checks.
+**Scoreboard:** Rungs 1–3 complete. Rung 4 holds 18 verified stable molecules and 6 reaction hilltops (4 fully traced down both sides).
 
-### 1. The Big Goal
-Using the real Schrödinger equation with zero biology shortcuts, we are finding the smallest chemical loop in water that copies itself faster than tar destroys it, wraps in a bubble wall, and stores simple memory.
+**1. The Big Goal:** Starting strictly from basic physics rules with zero biology shortcuts, we want to prove the smallest ring of molecules in liquid water that copies itself faster than side reactions turn it into useless tar.
 
-### 2. What We Did & Why
-Before testing whether a self-copying sugar ring works, we timed how fast food breaks down in plain water, how fast the first copying step runs, and how fast the main alkaline food-drain trap eats food. We also checked our simulator against tougher gold-standard math.
+**2. What We Did Today & Why:** We finished full downhill checks on two key hilltops and measured how one helper water molecule changes a competing food-stealing trap. Before building a self-copying ring, we must prove whether neutral sugar-copying can outrun side drains.
 
-### 3. What We Found
-- **Cyanide waits, then snaps:** Plain water takes 10 billion years to crack cyanide, then closes the next step in under one billionth of a second.
-- **Helper water lowers hills:** Adding one water molecule sharply cuts the Strecker joining barrier.
-- **Plain water stalls copying:** Neutral copying stays frozen, while the alkaline drain destroys food in milliseconds once active.
+**3. What We Found:** Neutral sugar-copying stayed locked behind a multi-billion-year hill even after both downhill sides were checked. Meanwhile, adding one helper water sped up the competing cyanide-plus-formaldehyde drain nearly 69 million times, letting it steal food roughly 80,000 times faster than neutral sugar-copying. Our alkaline food drain also stayed separate during the initial slide, before dropping sharply downstream.
 
-### 4. What's Next & Why
-Next we test whether mild bases or magnesium helpers outrun that food-drain trap. Rung 4 stays open until every loop step passes full path checks.
+**4. What's Next & Why:** Next we test base and magnesium helpers on sugar-copying to see if real catalysts unlock fast copying that beats both drains.
 
-<details><summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>
+<details>
+<summary><b>Technical Receipts & Code Links (Optional Peek Under the Hood)</b></summary>
 
-### `exp22_rung4_self_copying_loop_marathon` — Honest Status: `PARTIAL_PROGRESS_IN_PROGRESS` (`active_rung = 4`, `exit_gate_passed = false`)
-
-| Check / Species | Tier / Status | Key Metric | Plain Reading |
-| :--- | :--- | :--- | :--- |
-| **Verified `N_imag = 0` Valleys** | `18` unique (`6/6` diffuse `def2-SVPD→TZVPD` anions) | Dual `ε = 78.4 / 60.9` SPs, `symmetry=False` | Doubled from `9` → `18`, incl. `MGX`, `HOCH2CN`, `HCONH2`, `CH2(OH)2`, `GA`, `Z-enediol`, `GA_enolate_SVPD`, `CH3O-`, `CN-`. |
-| **`TS_R08_w1`** (`HCN + 2 H₂O → HN=CHOH + H₂O`) | **`IRC ✓`** (`closure = 4.88e-15 kcal/mol`) | `ΔG‡(55.5 M) = 42.99 kcal/mol`, `t½ = 1.02×10¹⁰ yr` (`25 °C`) / `4.43 Myr` (`80 °C`, `ε=60.9`), `KIE = 31.88` | Neutral `HCN` hydrolysis frozen; `BSSE +14.55 kcal/mol` disclosed. |
-| **`TS_R08_taut`** (`HN=CHOH + H₂O → HCONH₂ + H₂O`) | **`IRC ✓`** (`closure ≤ 3.55e-15`) | `ΔG‡_fwd = +6.64`, `ΔG_rxn = −14.84 kcal/mol`, `t½ = 716.48 ps` (`321.76 ps` @ `80 °C`) | `4.47×10²²×` faster than `TS_R08_w1`; snaps shut irreversibly. |
-| **`TS_R11_strecker_uncat`** (`CH₂O + HCN → HOCH₂CN`) | **`IRC ✓`** (`step0 err ≤ 1.4e-4`) | `ΔE‡_fwd = 42.80`, `ΔE_rxn = −15.40 kcal/mol`, `μ = 13.16 D` (`TZVPD`), `t½(0.1 M) = 4.80×10¹⁵ yr` | Direct polar crossing, no zwitterion well. |
-| **`TS_R11_strecker_w1`** (`+1 H₂O` Strecker) | **`TS ✓`** (`N_imag = 1`, `ν* = −685.99 cm⁻¹`, IRC pending) | `ΔE‡_sep = 24.07 kcal/mol` (`−16.60 kcal/mol`, `−4.80 D` vs uncat) | Helper water collapses Strecker hill dramatically. |
-| **`TS_F1_enol_w1`** (`HOCH₂CHO + H₂O → Z-enediol + H₂O`) | **`TS ✓`** (`N_imag = 1`, `ν* = −1236.39 cm⁻¹`, both descents done) | `ΔG‡(55.5 M) = 46.60 kcal/mol`, `t½ = 5.58×10¹² yr` (`2.87×10⁸ yr` @ `80 °C`) | Neutral enolization frozen; base / `Mg²⁺` mandatory. |
-| **`TS_R09_cannizzaro_OH`** (`CH₂(OH)O⁻ + CH₂O → HCOOH + CH₃O⁻`) | **`TS ✓`** (`def2-TZVPD//SVPD`, `ν* = −662.71 cm⁻¹`, IRC pending) | `ΔE‡_fwd = +3.97`, `ΔG‡_fwd(298 K, 1 M, qRRHO) = +11.66 kcal/mol`, `k_eff = 2.75×10⁴ M⁻¹ s⁻¹` | Fast alkaline food drain (`ΔG_rxn = −12.02 kcal/mol`). |
-| **`CCSD(T)` Cross-Checks** | `5` valleys + `2` TSs (`PASS`) | Valley `MAE = 2.13 kcal/mol` (`max T₁ = 0.0171`); 2-TS `MAE = 2.43` (`def2-SVPD`) / `4.15` (`cc-pVDZ`) | `TS_R08_w1` res `−0.77` (`T₁=0.0165`); `TS_R11` `SVPD` res `−4.10` (`T₁=0.0237 ≤ 0.025`). |
-
-- **Safdi Blind Audits (`[SME-5]` x2):** Sprint #1 `PASS_WITH_WARNINGS` (0 veto bugs). Sprint #2 physics/arithmetic `PASS` (`VETO-S2-01`: hardcoded `/home/` path in docstring `src/exp22_s2_mgx_and_cannizzaro.py:21` fixed; `spine_guard.py check-drift` & `self-test` 7/7 pass).
-- **Files:** [`experiments/exp22_rung4_self_copying_loop.py`](experiments/exp22_rung4_self_copying_loop.py) · [`results/rung4_self_copying_loop/scorecard.json`](results/rung4_self_copying_loop/scorecard.json) · [`src/quantum_core.py`](src/quantum_core.py) · [`docs/toys/rung4_self_copying_loop.html`](docs/toys/rung4_self_copying_loop.html) · [`docs/report/index.html`](docs/report/index.html)
+- **Cycle:** `exp23_rung4_self_copying_loop_marathon` (Rung 4 `IN_PROGRESS`, `exit_gate_passed = false`; blind Safdi audit: **`PASS_WITH_WARNINGS`, `0` veto bugs**; `spine_guard check-drift` & `self-test` 7/7 pass; `1` long marathon sprint, `89.5 min` active wall-clock).
+- **`TS_F1_enol_w1` (`irc_verified = true`, 4/8 Rung 4 IRC TSs):** `HOCH2-CHO + H2O -> Z-HOCH=CHOH + H2O`, `DF-B3LYP/def2-TZVP//def2-SVP` (`IEF-PCM`), RC `maxF = 0.008508 eV/Å` (`N_imag = 0`, `f0 = +19.69 cm^-1`), PC `maxF = 0.006930 eV/Å` (`N_imag = 0`, `f0 = +65.89 cm^-1`), closure `<= 2.66e-15 kcal/mol`. `298.15 K (eps=78.4)`: complex `dG‡_RRHO = 43.29 kcal/mol` (`qRRHO 42.44`, `kappa_E = 9.16`, `t1/2 = 2.08e+10 yr`); separated `55.5 M`: `dG‡ = 46.60 kcal/mol`, `t1/2 = 5.54e+12 yr`. `353.15 K (eps=60.9)`: `1.37e+06 yr` complex / `2.86e+08 yr` separated.
+- **`TS_R08_taut` PC polished:** `HCONH2·H2O` `maxF = 0.021318 -> 0.001040 eV/Å`, `N_imag = 0`, `dE = -0.0204 kcal/mol`, `t1/2_fwd = 716.53 ps`, `t1/2_rev = 56.40 s` (`628.98 ms` @ `353.15 K`).
+- **`TS_R11_strecker_w1` (`ts_verified = true`, `irc_directional_descent_verified = true`, `irc_verified = false`):** `+1 H2O` 3-body `dE‡_sep = 24.07 kcal/mol` (`+8.00 kcal/mol` `SVP->TZVP` BSSE jump disclosed), `dG‡_bimol(55.5 M) = 37.54 kcal/mol` RRHO (`kappa_E = 1.66`), `t1/2(0.1 M) = 6.98e+07 yr` (`6.88e+07x` speedup vs uncat `4.80e+15 yr`; `7.26e+04 yr` @ `353.15 K`, `eps=60.9`), `7.99e+04x` faster than neutral `TS_F1_enol_w1`.
+- **`TS_R09_cannizzaro_OH` (`ts_verified = true`, `irc_directional_descent_verified = true`, `irc_verified = false`, strictly `def2-TZVPD//def2-SVPD`):** Anti branch descends cleanly to `HCOOH·CH3O-` (`-15.75 kcal/mol` vs TS, zero spontaneous PT); downstream `HCOOH + CH3O- -> HCOO- + CH3OH` is `-30.88 kcal/mol`. `dG‡_qRRHO = 11.66 kcal/mol`, `k_eff = 2.75e+04 M^-1 s^-1` (`298 K`).
+- **C3/C4 Valleys:** Step-14 resumable BFGS checkpoints for `glyceraldehyde` and `dihydroxyacetone` (`DHA - GA = -5.78 kcal/mol` prelim); `erythrulose`, `C3_enolate_SVPD`, `C3_alkoxide_SVPD` seeds ready.
+- **Safdi Audit Warnings Logged:** (1) stale `3-21(++)G` label on gas `RHF/sto-3g` Cannizzaro seed docstring, (2) `TS_F1` O-H chord guard active only when `maxF > 0.04 eV/Å`, (3) `r11w1` compares to `exp22` `F1` (`5.58e+12`) vs `exp23` (`5.54e+12 yr`), (4) syn Cannizzaro conformer to trace unconstrained (never freeze `O1..O3`).
+- **Code & Data:** [`experiments/exp23_rung4_self_copying_loop.py`](experiments/exp23_rung4_self_copying_loop.py) · [`src/exp23_s1_ts_f1_irc_and_r08pc.py`](src/exp23_s1_ts_f1_irc_and_r08pc.py) · [`src/exp23_s1_ts_r11w1_irc.py`](src/exp23_s1_ts_r11w1_irc.py) · [`src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py`](src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py) · [`scorecard.json`](results/rung4_self_copying_loop/scorecard.json) · [`exp23_s1_safdi_blind_auditor.json`](results/rung4_self_copying_loop/expert_board/exp23_s1_safdi_blind_auditor.json) · [Evening Reader Page](https://rbrossiii-lang.github.io/cosmic-engine/report/) · [3D Rung 4 Lab](https://rbrossiii-lang.github.io/cosmic-engine/toys/rung4_self_copying_loop.html)
 
 </details>

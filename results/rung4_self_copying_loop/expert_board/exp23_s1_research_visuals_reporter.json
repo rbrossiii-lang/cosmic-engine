@@ -1,0 +1,63 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp23_rung4_self_copying_loop_marathon",
+  "report_slot": "Evening Progress Brief (Dec 26, 2026 — 5:00 PM ET)",
+  "expert_id": "research_visuals_reporter",
+  "timestamp_utc": "2026-12-26T23:38:00Z",
+  "verdict": "PASS",
+  "visuals": [
+    {
+      "filename": "01_project_roadmap_exp23.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/01_project_roadmap_exp23.html",
+      "report_copy": "docs/report/01_project_roadmap_exp23.png",
+      "method": "standalone_html_svg_chrome_2x",
+      "size_px": [1920, 1000],
+      "audit_passed": true
+    },
+    {
+      "filename": "02_reaction_race_exp23.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/02_reaction_race_exp23.html",
+      "report_copy": "docs/report/02_reaction_race_exp23.png",
+      "method": "standalone_html_svg_chrome_2x",
+      "size_px": [1920, 1240],
+      "audit_passed": true
+    },
+    {
+      "filename": "03_helper_water_drop_exp23.png",
+      "html_source": "results/rung4_self_copying_loop/visuals/03_helper_water_drop_exp23.html",
+      "report_copy": "docs/report/03_helper_water_drop_exp23.png",
+      "method": "standalone_html_svg_chrome_2x",
+      "size_px": [1920, 1040],
+      "audit_passed": true
+    },
+    {
+      "filename": "04_tar_drain_vs_sugar_loop_exp23.png",
+      "html_source": null,
+      "report_copy": "docs/report/04_tar_drain_vs_sugar_loop_exp23.png",
+      "method": "nano_banana_generate_image_pure_white_blend",
+      "size_px": [1248, 832],
+      "audit_passed": true
+    }
+  ],
+  "reader_page": "docs/report/index.html",
+  "checks_passed": {
+    "sole_data_source_scorecard_json": true,
+    "pure_ffffff_ground_zero_boxes_pills_shadows": true,
+    "restrained_palette_teal_and_semantic_brick_red": true,
+    "zero_phd_acronyms_on_charts_or_above_details": true,
+    "uniform_log_axis_ticks_verified": true,
+    "all_4_pngs_visually_audited_via_view_file": true,
+    "orphan_headlines_removed": true,
+    "crossing_line_halos_verified": true,
+    "nano_banana_zero_text_zero_cartoon_faces": true,
+    "docs_report_pngs_mirrored_and_lightbox_enabled": true,
+    "state_rubric_scorecard_untouched": true
+  },
+  "audit_notes": [
+    "Pass 1 visual audit flagged single-word orphan wrapped headlines on 02_reaction_race_exp23.png and 03_helper_water_drop_exp23.png, tight crossing-line halos on 80 C labels near the 13.8B yr universe-age hairline, ambiguous 'decades' wording on 03_helper_water_drop_exp23.png, tight bottom padding on 02_reaction_race_exp23.png, and gate wording on 01_project_roadmap_exp23.png.",
+    "All flagged issues were fixed, 01/02/03 were re-rendered at 2x via headless Chrome (02 canvas bumped to 960x620), and all three updated PNGs passed Pass 2 visual audit via view_file with zero clipping, overlap, or truncation.",
+    "04_tar_drain_vs_sugar_loop_exp23.png (Nano Banana, smooth edge blend to pure #FFFFFF) verified free of text, letters, numbers, borders, and cartoon faces.",
+    "Disclosed subtle scorecard note in <details>: headline TS_F1_enol_w1 5.54e+12 yr (Eckart kappa=9.1558) vs primary_s 5.58e+12 yr (kappa=9.0959, 0.6%), and TS_R11_strecker_w1 speedup vs exp22 F1 (7.99e+04x) vs exp23 F1 (79,417x); also noted verified_ts_saddles array contains 4 IRC-verified + 2 directional-descent pending saddles (6 total)."
+  ]
+}
