@@ -1548,7 +1548,7 @@ def _run_valley_worker(args: Tuple[str, int, int]) -> Dict[str, Any]:
     spin = int(meta["spin"])
     sigma_ideal = int(meta["sigma_ideal"])
     opt_basis, sp_primary = qc.choose_basis_for_charge(charge)
-    rhf_basis = "3-21++G" if charge < 0 else "3-21G"
+    rhf_basis = "sto-3g"
     bonds_init = bond_type_list(syms, coords_init)
 
     opt_path = CKPT_DIR / f"exp23_s1_valley_{name}_opt.json"
@@ -1858,7 +1858,7 @@ def _run_valley_worker(args: Tuple[str, int, int]) -> Dict[str, Any]:
         ),
         "symmetry_pyscf_flag": False,
         "dipole_origin": "center_of_mass",
-        "seed_method": f"RHF/{rhf_basis} IEF-PCM(eps=78.4, leb=11) [geometry seed ONLY; zero RHF energies in thermo]",
+        "seed_method": f"RHF/{rhf_basis} gas [geometry seed ONLY; zero RHF energies in thermo]",
         "initial_perturb": meta["perturb"],
         "symbols": syms,
         "coords_ang": [[round(float(z), 8) for z in row] for row in coords],

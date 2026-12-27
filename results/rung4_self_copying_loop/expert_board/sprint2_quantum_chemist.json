@@ -1,57 +1,49 @@
 {
   "sprint": 2,
   "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "quantum_chemist",
-  "verdict": "PARTIAL_PASS",
+  "verdict": "PARTIAL",
   "key_findings": [
-    "Patched BUG-R4-01 (pKw=12.60 at 353.15 K + eps=78.4 vs ~60.9 disclosure), BUG-R4-04 (auxbasis=def2-universal-jkfit, grid=2/leb=17 opt/Hess, grid=3/leb=17 SP, COM dipoles), BUG-R4-05 (Clebsch-Gordan spin check), and BUG-R4-06 (basis-shift labels).",
-    "Completed 9 species (9/9 verified N_imag=0) with mandatory def2-SVPD/TZVPD anion basis gate and balanced def2-TZVPD SPs on neutral partners.",
-    "Evaluated 5 balanced reactions with 0 atom/charge/spin balance errors.",
-    "R_cannizzaro_alkaline [def2-TZVPD]: dG_1M(298K)=-45.93, dG_box(pH10,298K)=-40.47, dG_box(pH10,353K,pKw12.6)=-40.43 kcal/mol.",
-    "R_formic_deprot [def2-TZVPD]: dG_1M(298K)=-29.88, dG_box(pH10,298K)=-22.04, dG_box(pH10,353K,pKw12.6)=-22.95 kcal/mol.",
-    "Pending species deferred due to wall-clock budget: glycolaldehyde_enolate_SVPD, HCONH2, CH2(OH)2, HOCH2CN, glycolaldehyde, ethenediol_Z, methylglyoxal, glyceraldehyde, dihydroxyacetone, erythrulose, erythrose, erythrose_C3_alkoxide_SVPD."
+    "Persisted symbols in s2_partial, opt, and hess checkpoint payloads in src/exp24_s1_c3c4_valleys.py (Sprint #1 Safdi note).",
+    "Progress across 5 C3/C4 valleys: 5/5 seeded+, 0/5 opt-converged (maxF <= 0.015 eV/A), 0/5 analytical-Hessian N_imag=0 verified.",
+    "glyceraldehyde (def2-SVP, q=0): stage=s2_partial_from_exp23, step=14, maxF=0.270028, E=-343.3250086853965.",
+    "dihydroxyacetone (def2-SVP, q=0): stage=s2_partial, step=32, maxF=0.028578, E=-343.33456596237204.",
+    "C3_enolate_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
+    "C3_alkoxide_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
+    "erythrulose (def2-SVP, q=0): stage=s1_seed_ready."
   ],
   "quantitative_receipts": {
-    "species_completed": 9,
-    "valleys_verified_n_imag_0": 9,
-    "non_zero_imag_species": [],
-    "reactions_evaluated": 5,
-    "balance_errors": 0,
-    "pending_species": [
-      "glycolaldehyde_enolate_SVPD",
-      "HCONH2",
-      "CH2(OH)2",
-      "HOCH2CN",
-      "glycolaldehyde",
-      "ethenediol_Z",
-      "methylglyoxal",
-      "glyceraldehyde",
-      "dihydroxyacetone",
-      "erythrulose",
-      "erythrose",
-      "erythrose_C3_alkoxide_SVPD"
-    ],
-    "pKw_353K_used": 12.6,
-    "oh_M_pH10_353K": 0.00251189,
-    "key_dG_1M_298K_kcal_mol": {
-      "R_cannizzaro_neutral": -16.8669,
-      "R_cannizzaro_alkaline": -45.9296,
-      "R_cannizzaro_from_monoanion": -42.6736,
-      "R_formic_deprot": -29.8769,
-      "R_hcn_hydrolysis_step1": 1.9365
+    "exp23_seed_label_fixed": true,
+    "s2_partial_symbols_persisted": true,
+    "zero_non_diffuse_anion_energies": true,
+    "symmetry_disabled": true,
+    "c3_c4_valleys_target": 5,
+    "c3_c4_valleys_seeded_or_further": 5,
+    "c3_c4_valleys_opt_converged": 0,
+    "c3_c4_valleys_verified_n_imag_0": 0,
+    "species_stages": {
+      "glyceraldehyde": "s2_partial_from_exp23",
+      "dihydroxyacetone": "s2_partial",
+      "C3_enolate_SVPD": "s1_seed_ready",
+      "C3_alkoxide_SVPD": "s1_seed_ready",
+      "erythrulose": "s1_seed_ready"
     },
-    "artifact_json": "results/rung4_self_copying_loop/sprint2_formose_valleys.json"
+    "reaction_thermochemistry_available": [],
+    "dha_minus_ga_kcal_mol": null,
+    "erythrulose_minus_2GA_kcal_mol": null,
+    "c3_alkoxide_minus_ga_enolate_CH2O_kcal_mol": null
   },
   "declared_assumptions": [
-    "Strictly single-threaded PySCF (OMP/MKL/OPENBLAS=1, lib.num_threads(1)) with symmetry=False",
-    "Anions: DF-B3LYP/def2-SVPD opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVPD SP (g=3, leb=17)",
-    "Neutrals: DF-B3LYP/def2-SVP opt/Hess (g=2, leb=17, def2-universal-jkfit) + def2-TZVP SP (+ def2-TZVPD SP on anion partners)",
-    "IEF-PCM eps=78.4 reused at 353.15 K vs actual ~60.9; pKw(353.15 K)=12.6",
-    "COM-centered coordinates for all dipoles; strict Clebsch-Gordan spin conservation"
+    "PySCF symmetry=False, DF-B3LYP (def2-universal-jkfit), IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), 1 M standard state.",
+    "Strict diffuse basis for anions: def2-SVPD opt/Hessian + def2-TZVPD SP for C3_enolate_SVPD and C3_alkoxide_SVPD (q=-1); neutrals use def2-SVP -> def2-TZVP & def2-TZVPD.",
+    "C3_alkoxide_SVPD (HOCH2-CH(O-)-CHO, C3H5O3-) is strictly atom-conserving with glycolaldehyde_enolate- (C2H3O2-) + CH2O and is an intramolecular H-shift tautomer of direct aldol adduct O=CH-CH(OH)-CH2O-.",
+    "1-CPU-core budget (OMP_NUM_THREADS=1, mol.max_memory=3000) with pure-JSON checkpoints; unverified molecules stay honestly marked partial (never inflated to N_imag=0)."
   ],
   "risks_or_tar_warnings": [
-    "Bare-anion continuum IEF-PCM still omits explicit first-shell OH-(H2O)3 H-bonds; use explicit microsolvation for kinetic pKa/barriers.",
-    "Strongly downhill Cannizzaro, Strecker, HCN hydrolysis, and dehydration sinks compete against net 2 CH2O -> glycolaldehyde."
+    "Reference glycolaldehyde and glycolaldehyde_enolate_SVPD SPs in sprint4_formose_valleys_c.json were evaluated at grid=2 while CH2O and exp24 SPs use grid=3; refresh monomers to grid=3 before final publication.",
+    "Single relaxed conformers per C3/C4 sugar; intramolecular H-bond conformer ensembles remain a declared caveat.",
+    "Direct aldol C3-alkoxide adduct O=CH-CH(OH)-CH2O- should also be connected via the base-catalyzed aldol TS IRC in subsequent sprints."
   ],
-  "next_sprint_handoff": "Feed Sprint 2 verified valleys + Sprint 2 CCSD(T) benchmarks into Sprint 3 ODE and TS/IRC microsolvated barrier completions."
+  "next_sprint_handoff": "Resume remaining incomplete species in src/exp24_s1_c3c4_valleys.py from pure-JSON checkpoints (glyceraldehyde if unfinished, plus C3_enolate_SVPD, C3_alkoxide_SVPD, and erythrulose)."
 }

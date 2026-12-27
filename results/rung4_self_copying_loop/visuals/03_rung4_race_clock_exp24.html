@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rung 4 room-temperature half-life race</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 560px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 960px;
+    height: 560px;
+    padding: 34px 42px 26px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 23.5px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #111111;
+  }
+  .caption {
+    font-size: 11.8px;
+    line-height: 1.4;
+    color: #575B5F;
+    font-style: italic;
+  }
+  svg {
+    display: block;
+    width: 876px;
+    height: 444px;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Base catalysis shifts sugar-copying ahead of competing leaks at pH 7</h1>
+
+  <svg viewBox="0 0 876 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Log-scale clock-time chart of room-temperature pH 7 reaction half-lives">
+    <!-- Minimal inline legend -->
+    <g transform="translate(278, 12)" font-size="11.8" fill="#575B5F">
+      <circle cx="0" cy="0" r="4.6" fill="#0B5CAD"/>
+      <text x="10" y="4" fill="#111111">Sugar-copying start</text>
+
+      <circle cx="136" cy="0" r="4.6" fill="#B44C2F"/>
+      <text x="146" y="4" fill="#111111">Competing leak / drain</text>
+
+      <circle cx="292" cy="0" r="4.6" fill="#575B5F"/>
+      <text x="302" y="4" fill="#575B5F">HCN relay</text>
+
+      <circle cx="386" cy="0" r="4.6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+      <text x="396" y="4" fill="#575B5F">Hollow = preliminary / scan crest</text>
+    </g>
+
+    <!-- Log10(seconds) mapping: range [-10, +24.5] (34.5 decades) across x = 278 to 806 (528 px -> 15.3043 px/decade)
+         x(L) = 278 + (L + 10) * 15.30435
+         Tick positions:
+           1 ns      (-9.000) -> 293.3
+           1 ms      (-3.000) -> 385.1
+           1 s       ( 0.000) -> 431.0
+           1 min     (+1.778) -> 458.3
+           1 yr      (+7.499) -> 545.8
+           10^6 yr   (+13.499)-> 637.6
+           13.8 Gyr  (+17.639)-> 701.0  (age of universe!)
+           10^12 yr  (+19.499)-> 729.5
+           10^16 yr  (+23.499)-> 790.7
+         Data points:
+           HCN taut (716.48 ps):         -9.145 -> 291.1
+           Base F1 scan crest (2.88 ms): -2.540 -> 392.2
+           Cannizzaro anti+syn (3.15m):  +2.276 -> 465.9
+           Cannizzaro anti (4.20 min):   +2.401 -> 467.8
+           Strecker w1 0.1M (69.8M yr):  +15.343-> 665.8
+           Neutral F1 55.5M (5.54T yr):  +20.245-> 740.8
+           Strecker uncat 0.1M (4.80Qyr):+23.180-> 785.8 -->
+
+    <!-- Quiet vertical tick gridlines -->
+    <g stroke="#ECEFF2" stroke-width="1">
+      <line x1="293.3" y1="50" x2="293.3" y2="394"/>
+      <line x1="385.1" y1="50" x2="385.1" y2="394"/>
+      <line x1="431.0" y1="50" x2="431.0" y2="394"/>
+      <line x1="545.8" y1="50" x2="545.8" y2="394"/>
+      <line x1="637.6" y1="50" x2="637.6" y2="394"/>
+      <line x1="729.5" y1="50" x2="729.5" y2="394"/>
+      <line x1="790.7" y1="50" x2="790.7" y2="394"/>
+    </g>
+
+    <!-- Age of Universe vertical landmark (13.8 billion yr) -->
+    <line x1="701.0" y1="45" x2="701.0" y2="394" stroke="#9AA1A8" stroke-width="1.2" stroke-dasharray="4,3.5"/>
+    <text x="701.0" y="40" text-anchor="middle" font-size="10.5" fill="#575B5F" font-weight="500">Age of Universe (13.8B yr)</text>
+
+    <!-- Horizontal guide rows (y = 74, 124, 174, 224, 274, 324, 374) -->
+    <g stroke="#F1F3F5" stroke-width="1">
+      <line x1="278" y1="99" x2="806" y2="99"/>
+      <line x1="278" y1="149" x2="806" y2="149"/>
+      <line x1="278" y1="199" x2="806" y2="199"/>
+      <line x1="278" y1="249" x2="806" y2="249"/>
+      <line x1="278" y1="299" x2="806" y2="299"/>
+      <line x1="278" y1="349" x2="806" y2="349"/>
+    </g>
+
+    <!-- Subtle vertical axis line at left origin (100 ps) -->
+    <line x1="278" y1="50" x2="278" y2="394" stroke="#D8DCE0" stroke-width="1.2"/>
+
+    <!-- Row 1: HCN tautomerization step (716 ps, verified) -->
+    <g>
+      <text x="264" y="71" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">HCN tautomerization step</text>
+      <text x="264" y="86" text-anchor="end" font-size="10.8" fill="#575B5F">Verified hilltop &amp; path</text>
+      <line x1="278" y1="74" x2="291.1" y2="74" stroke="#575B5F" stroke-width="2.2"/>
+      <circle cx="291.1" cy="74" r="5.6" fill="#575B5F" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="303" y="78" font-size="12.5" font-weight="600" fill="#111111" class="halo">716 ps</text>
+    </g>
+
+    <!-- Row 2: Base-assisted sugar-copying start (2.88 ms, scan-crest bound) -->
+    <g>
+      <text x="264" y="121" text-anchor="end" font-size="12.8" font-weight="600" fill="#0B5CAD">Base-assisted sugar-copying start</text>
+      <text x="264" y="136" text-anchor="end" font-size="10.8" fill="#0B5CAD">Scan-crest bound · pending exact proof</text>
+      <line x1="278" y1="124" x2="386" y2="124" stroke="#0B5CAD" stroke-width="2.0" stroke-dasharray="4,3"/>
+      <circle cx="392.2" cy="124" r="6.2" fill="#FFFFFF" stroke="#0B5CAD" stroke-width="2.6"/>
+      <text x="406" y="128" font-size="12.8" font-weight="700" fill="#0B5CAD" class="halo">2.88 ms (~87,400× faster than anti leak)</text>
+    </g>
+
+    <!-- Row 3: Alkaline Cannizzaro leak, anti + syn (3.15 min, preliminary) -->
+    <g>
+      <text x="264" y="171" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">Cannizzaro leak, anti + cyclic syn</text>
+      <text x="264" y="186" text-anchor="end" font-size="10.8" fill="#575B5F">Preliminary · syn path check pending</text>
+      <line x1="278" y1="174" x2="459.5" y2="174" stroke="#B44C2F" stroke-width="1.9" stroke-dasharray="4,3"/>
+      <circle cx="465.9" cy="174" r="6" fill="#FFFFFF" stroke="#B44C2F" stroke-width="2.4"/>
+      <text x="479" y="178" font-size="12.5" font-weight="600" fill="#B44C2F" class="halo">3.15 min (+33% vs anti)</text>
+    </g>
+
+    <!-- Row 4: Alkaline Cannizzaro leak, anti (4.20 min, verified hilltop, dir. descent) -->
+    <g>
+      <text x="264" y="221" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">Cannizzaro leak, anti</text>
+      <text x="264" y="236" text-anchor="end" font-size="10.8" fill="#575B5F">Verified hilltop, directional descent</text>
+      <line x1="278" y1="224" x2="467.8" y2="224" stroke="#B44C2F" stroke-width="2.2"/>
+      <circle cx="467.8" cy="224" r="5.8" fill="#B44C2F" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="481" y="228" font-size="12.5" font-weight="600" fill="#B44C2F" class="halo">4.20 min</text>
+    </g>
+
+    <!-- Row 5: Water-assisted Strecker drain (0.1 M, PC verified) -->
+    <g>
+      <text x="264" y="271" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">Water-assisted Strecker drain (0.1 M)</text>
+      <text x="264" y="286" text-anchor="end" font-size="10.8" fill="#575B5F">Product valley verified · RC pending</text>
+      <line x1="278" y1="274" x2="659.5" y2="274" stroke="#B44C2F" stroke-width="1.9" stroke-dasharray="4,3"/>
+      <circle cx="665.8" cy="274" r="6" fill="#FFFFFF" stroke="#B44C2F" stroke-width="2.4"/>
+      <text x="653" y="265" text-anchor="end" font-size="12.3" font-weight="600" fill="#B44C2F" class="halo">69.8 million yr</text>
+    </g>
+
+    <!-- Row 6: Neutral water-assisted sugar-copying start (55.5 M, verified) -->
+    <g>
+      <text x="264" y="321" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">Neutral sugar-copying start (55.5 M)</text>
+      <text x="264" y="336" text-anchor="end" font-size="10.8" fill="#575B5F">Verified hilltop &amp; full path</text>
+      <line x1="278" y1="324" x2="740.8" y2="324" stroke="#0B5CAD" stroke-width="2.2"/>
+      <circle cx="740.8" cy="324" r="5.8" fill="#0B5CAD" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="728" y="314" text-anchor="end" font-size="12.5" font-weight="600" fill="#0B5CAD" class="halo">5.54 trillion yr</text>
+    </g>
+
+    <!-- Row 7: Uncatalyzed Strecker drain (0.1 M, verified) -->
+    <g>
+      <text x="264" y="371" text-anchor="end" font-size="12.8" font-weight="500" fill="#111111">Uncatalyzed Strecker drain (0.1 M)</text>
+      <text x="264" y="386" text-anchor="end" font-size="10.8" fill="#575B5F">Verified hilltop &amp; full path</text>
+      <line x1="278" y1="374" x2="785.8" y2="374" stroke="#B44C2F" stroke-width="2.2"/>
+      <circle cx="785.8" cy="374" r="5.8" fill="#B44C2F" stroke="#FFFFFF" stroke-width="1.4"/>
+      <text x="772" y="367" text-anchor="end" font-size="12.5" font-weight="600" fill="#B44C2F" class="halo">4.80 quadrillion yr</text>
+    </g>
+
+    <!-- X-axis baseline & log ticks -->
+    <line x1="278" y1="394" x2="806" y2="394" stroke="#D8DCE0" stroke-width="1.3"/>
+    <g stroke="#B8BDC3" stroke-width="1.2">
+      <line x1="293.3" y1="394" x2="293.3" y2="400"/>
+      <line x1="385.1" y1="394" x2="385.1" y2="400"/>
+      <line x1="431.0" y1="394" x2="431.0" y2="400"/>
+      <line x1="545.8" y1="394" x2="545.8" y2="400"/>
+      <line x1="637.6" y1="394" x2="637.6" y2="400"/>
+      <line x1="729.5" y1="394" x2="729.5" y2="400"/>
+      <line x1="790.7" y1="394" x2="790.7" y2="400"/>
+    </g>
+    <g font-size="11.5" fill="#575B5F" text-anchor="middle">
+      <text x="293.3" y="415">1 ns</text>
+      <text x="385.1" y="415">1 ms</text>
+      <text x="431.0" y="415">1 s</text>
+      <text x="545.8" y="415">1 yr</text>
+      <text x="637.6" y="415">10⁶ yr</text>
+      <text x="729.5" y="415">10¹² yr</text>
+      <text x="790.7" y="415">10¹⁶ yr</text>
+    </g>
+    <text x="542" y="436" text-anchor="middle" font-size="12" fill="#575B5F">Half-life at 25 °C (log scale, shorter is faster ← → slower)</text>
+  </svg>
+
+  <p class="caption">OH⁻-dependent rates evaluated at pH 7 ([OH⁻] = 10⁻⁷ M scale); bare continuum OH⁻ lacks explicit first-shell waters, so base-assisted sugar-copying and Cannizzaro remain subject to microsolvation checks.</p>
+</div>
+</body>
+</html>

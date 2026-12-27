@@ -1,0 +1,41 @@
+{
+  "grid_level": 2,
+  "lebedev_order": 17,
+  "basis": "def2-SVPD",
+  "charge": -1,
+  "eps": 78.4,
+  "energy_ha": -304.7895616179037,
+  "dipole_com_debye": 6.0753,
+  "max_force_eV_A": 0.137574,
+  "rms_force_eV_A": 0.039767,
+  "atom_force_norms_eV_A": {
+    "0_C": 0.02244,
+    "1_O": 0.0379,
+    "2_H": 0.03585,
+    "3_C": 0.03024,
+    "4_O": 0.06943,
+    "5_H": 0.02609,
+    "6_H": 0.01271,
+    "7_H": 0.04141,
+    "8_O": 0.13038,
+    "9_H": 0.13757
+  },
+  "top_force_atom": "9_H",
+  "wall_s": 72.33,
+  "dE_g2_minus_g1_kcal_mol": -0.4746,
+  "metrics": {
+    "d_C1_O1_A": 1.2419,
+    "d_C1_C2_A": 1.4402,
+    "d_C2_O4_A": 1.4209,
+    "d_C2_H5_A": 1.2861,
+    "d_H5_OOH_A": 1.3886,
+    "r_PT_A": -0.1024,
+    "d_OOH_HOH_A": 0.9694,
+    "d_O4_H7_A": 0.9721,
+    "d_O1_H7_A": 2.1867,
+    "d_OOH_H7_A": 3.8989,
+    "d_OOH_O4_A": 3.3313,
+    "ang_C2_H5_OOH_deg": 173.06,
+    "dih_O1_C1_C2_O4_deg": -13.33
+  }
+}

@@ -1,0 +1,81 @@
+[14:07:39 | +0.0s] START exp24_s1 stage=polish_plus (threads=1, max_memory=3000MB)
+[14:08:08 | +29.0s]   [scf#1] def2-SVP N=10 eps=78.4 g=2 E=-284.195641 conv=True cyc=11
+[14:08:18 | +39.4s] === EXP24 POLISH plus (src=exp23_s1_r11w1_irc_plus.json, B=regularized_exact_exp23_s1_r11w1_hess_plus.json) === E=-284.195641 dE_TS=-45.43 maxF=0.0971 -> 0.008
+[14:08:37 | +58.0s]   [scf#2] def2-SVP N=10 eps=78.4 g=2 E=-284.195606 conv=True cyc=7
+[14:08:45 | +66.6s]   [pol plus #1] REJ dE=+0.022 candF=0.3419 dx=0.015A trust=0.050A
+[14:09:13 | +94.5s]   [pol plus #1] E=-284.195641 dE=+0.000 dE_TS=-45.43 maxF=0.1110 dx=0.006 cos=+0.22 C0-C4=1.485 O1-H8=0.989 H6-C4=3.433
+[14:09:40 | +121.7s]   [pol plus #2] E=-284.195634 dE=+0.004 dE_TS=-45.43 maxF=0.2393 dx=0.018 cos=+0.20 C0-C4=1.485 O1-H8=0.989 H6-C4=3.437
+[14:10:00 | +141.8s]   [scf#5] def2-SVP N=10 eps=78.4 g=2 E=-284.195653 conv=True cyc=7
+[14:10:10 | +151.2s]   [pol plus #3] E=-284.195653 dE=-0.012 dE_TS=-45.44 maxF=0.0410 dx=0.009 cos=+0.19 C0-C4=1.485 O1-H8=0.989 H6-C4=3.439
+[14:10:39 | +180.2s]   [pol plus #4] E=-284.195656 dE=-0.002 dE_TS=-45.44 maxF=0.0362 dx=0.004 cos=+0.19 C0-C4=1.485 O1-H8=0.989 H6-C4=3.440
+[14:11:10 | +211.4s]   [pol plus #5] E=-284.195665 dE=-0.006 dE_TS=-45.45 maxF=0.0226 dx=0.011 cos=+0.25 C0-C4=1.485 O1-H8=0.989 H6-C4=3.445
+[14:11:38 | +239.5s]   [pol plus #6] E=-284.195677 dE=-0.007 dE_TS=-45.45 maxF=0.0189 dx=0.015 cos=+0.40 C0-C4=1.485 O1-H8=0.989 H6-C4=3.454
+[14:12:03 | +264.5s]   [pol plus #7] E=-284.195691 dE=-0.009 dE_TS=-45.46 maxF=0.0241 dx=0.019 cos=+0.47 C0-C4=1.485 O1-H8=0.989 H6-C4=3.466
+[14:12:24 | +285.5s]   [scf#10] def2-SVP N=10 eps=78.4 g=2 E=-284.195705 conv=True cyc=7
+[14:12:36 | +297.1s]   [pol plus #8] E=-284.195705 dE=-0.009 dE_TS=-45.47 maxF=0.0206 dx=0.019 cos=+0.43 C0-C4=1.485 O1-H8=0.989 H6-C4=3.479
+[14:13:06 | +327.8s]   [pol plus #9] E=-284.195718 dE=-0.008 dE_TS=-45.48 maxF=0.0104 dx=0.018 cos=+0.45 C0-C4=1.485 O1-H8=0.989 H6-C4=3.492
+[14:13:36 | +357.4s]   [pol plus #10] E=-284.195728 dE=-0.006 dE_TS=-45.49 maxF=0.0365 dx=0.017 cos=+0.70 C0-C4=1.485 O1-H8=0.989 H6-C4=3.504
+[14:14:07 | +388.1s]   [pol plus #11] E=-284.195739 dE=-0.006 dE_TS=-45.49 maxF=0.0107 dx=0.016 cos=+0.23 C0-C4=1.485 O1-H8=0.989 H6-C4=3.515
+[14:14:38 | +419.4s]   [pol plus #12] E=-284.195747 dE=-0.005 dE_TS=-45.50 maxF=0.0263 dx=0.014 cos=+0.71 C0-C4=1.485 O1-H8=0.989 H6-C4=3.524
+[14:14:57 | +438.8s]   [scf#15] def2-SVP N=10 eps=78.4 g=2 E=-284.195754 conv=True cyc=6
+[14:15:06 | +447.5s]   [pol plus #13] E=-284.195754 dE=-0.005 dE_TS=-45.50 maxF=0.0204 dx=0.013 cos=+0.27 C0-C4=1.485 O1-H8=0.989 H6-C4=3.533
+[14:15:06 | +447.5s] === EXP24 POLISH plus DONE === reason=wall_clock_cap acc=13 rej=1 E=-284.195754 maxF=0.0204 ident=HOCH2CN...H2O (glycolonitrile product complex) (447.5s)
+[14:15:06 | +447.5s] DONE exp24_s1 stage=polish_plus wall_s=447.5s
+[14:15:17 | +0.0s] START exp24_s1 stage=bsse_check (threads=1, max_memory=3000MB)
+[14:15:17 | +0.0s] === STAGE bsse_check: diagnosing SVP->TZVP +8.00 kcal/mol jump ===
+[14:15:34 | +16.6s]   [B3LYP/def2-SVP] dE_fwd_sep=+19.6263 kcal/mol (16.6s)
+[14:15:59 | +42.3s]   [B3LYP/def2-SVPD] dE_fwd_sep=+26.0599 kcal/mol (25.7s)
+[14:16:37 | +79.4s]   [B3LYP/def2-TZVP] dE_fwd_sep=+26.8517 kcal/mol (37.1s)
+[14:17:22 | +125.1s]   [B3LYP/def2-TZVPD] dE_fwd_sep=+28.3264 kcal/mol (45.7s)
+[14:17:56 | +159.3s]   [CP B3LYP/def2-SVP] BSSE=-9.1462 -> CP-corrected dE=28.7725 kcal/mol (34.2s)
+[14:18:53 | +216.1s]   [CP B3LYP/def2-SVPD] BSSE=-2.3670 -> CP-corrected dE=28.4269 kcal/mol (56.7s)
+[14:18:53 | +216.1s] === BSSE CHECK SAVED (216.1s) ===
+[14:18:53 | +216.1s] DONE exp24_s1 stage=bsse_check wall_s=216.1s
+[14:19:05 | +0.0s] START exp24_s1 stage=combine (threads=1, max_memory=3000MB)
+[14:19:05 | +0.0s] === STAGE combine: assembling exp24 TS_R11_strecker_w1 IRC & BSSE closure ===
+[14:19:05 | +0.0s] === COMBINE DONE === irc_verified=False RC(maxF=0.90298,N_imag=None) PC(maxF=0.02044,N_imag=None)
+[14:19:05 | +0.0s] DONE exp24_s1 stage=combine wall_s=0.0s
+[14:51:45 | +0.0s] START exp24_s1 stage=polish_plus (threads=1, max_memory=3000MB)
+[14:52:16 | +31.0s]   [scf#1] def2-SVP N=10 eps=78.4 g=2 E=-284.195754 conv=True cyc=11
+[14:52:26 | +40.8s] === EXP24 POLISH plus (src=exp24_s1_r11w1_irc_plus.json, B=resumed_cart_B) === E=-284.195754 dE_TS=-45.50 maxF=0.0204 -> 0.008
+[14:52:48 | +63.0s]   [scf#2] def2-SVP N=10 eps=78.4 g=2 E=-284.195762 conv=True cyc=7
+[14:52:56 | +71.3s]   [pol plus #1] E=-284.195762 dE=-0.005 dE_TS=-45.51 maxF=0.0073 dx=0.013 cos=+0.32 C0-C4=1.485 O1-H8=0.989 H6-C4=3.541
+[14:52:56 | +71.3s] === EXP24 POLISH plus DONE === reason=converged_fmax acc=1 rej=0 E=-284.195762 maxF=0.0073 ident=HOCH2CN...H2O (glycolonitrile product complex) (71.3s)
+[14:52:56 | +71.3s] DONE exp24_s1 stage=polish_plus wall_s=71.3s
+[14:53:04 | +0.0s] START exp24_s1 stage=hess_plus (threads=1, max_memory=3000MB)
+[14:53:04 | +0.0s] === EXP24 HESS plus === E_prev=-284.195762 maxF_prev=0.0073
+[14:53:32 | +27.9s]   [scf#1] def2-SVP N=10 eps=78.4 g=2 E=-284.195762 conv=True cyc=11
+[14:59:04 | +359.9s] === EXP24 HESS plus SAVED === E_svp=-284.195762 N_imag=0 f0=38.29 maxF=0.00721 mu=3.712D ident=HOCH2CN...H2O (glycolonitrile product complex) (359.9s)
+[14:59:04 | +359.9s] DONE exp24_s1 stage=hess_plus wall_s=359.9s
+[14:59:11 | +0.0s] START exp24_s1 stage=polish_minus (threads=1, max_memory=3000MB)
+[14:59:38 | +26.9s]   [scf#1] def2-SVP N=10 eps=78.4 g=2 E=-284.161298 conv=True cyc=11
+[14:59:47 | +35.4s] === EXP24 POLISH minus (src=exp23_s1_r11w1_irc_minus.json, B=lindh_model_cart) === E=-284.161298 dE_TS=-23.88 maxF=0.9030 -> 0.008
+[15:00:10 | +58.7s]   [scf#2] def2-SVP N=10 eps=78.4 g=2 E=-284.156068 conv=True cyc=9
+[15:00:17 | +66.1s]   [pol minus #1] REJ dE=+3.282 candF=2.7949 dx=0.140A trust=0.070A
+[15:00:53 | +101.5s]   [pol minus #1] E=-284.163297 dE=-1.255 dE_TS=-25.14 maxF=0.3779 dx=0.070 cos=+0.44 C0-C4=3.030 O1-H8=1.908 H6-C4=1.115
+[15:00:53 | +101.5s] === EXP24 POLISH minus DONE === reason=wall_clock_cap acc=1 rej=1 E=-284.163297 maxF=0.3779 ident=CH2O...HCN...H2O (neutral reactant complex) (101.5s)
+[15:00:53 | +101.5s] DONE exp24_s1 stage=polish_minus wall_s=101.5s
+[15:01:00 | +0.0s] START exp24_s1 stage=combine (threads=1, max_memory=3000MB)
+[15:01:00 | +0.0s] === STAGE combine: assembling exp24 TS_R11_strecker_w1 IRC & BSSE closure ===
+[15:01:00 | +0.0s] === COMBINE DONE === irc_verified=False RC(maxF=0.37789,N_imag=None) PC(maxF=0.00721,N_imag=0)
+[15:01:00 | +0.0s] DONE exp24_s1 stage=combine wall_s=0.0s
+[15:03:39 | +0.0s] START exp24_s1 stage=polish_minus (threads=1, max_memory=3000MB)
+[15:04:09 | +29.5s]   [scf#1] def2-SVP N=10 eps=78.4 g=2 E=-284.163297 conv=True cyc=11
+[15:04:16 | +36.9s] === EXP24 POLISH minus (src=exp24_s1_r11w1_irc_minus.json, B=resumed_cart_B) === E=-284.163297 dE_TS=-25.14 maxF=0.3779 -> 0.008
+[15:04:43 | +63.3s]   [scf#2] def2-SVP N=10 eps=78.4 g=2 E=-284.161951 conv=True cyc=10
+[15:04:50 | +71.0s]   [pol minus #1] REJ dE=+0.845 candF=1.7726 dx=0.140A trust=0.070A
+[15:05:24 | +104.9s]   [pol minus #1] E=-284.164142 dE=-0.530 dE_TS=-25.67 maxF=0.3076 dx=0.070 cos=+0.38 C0-C4=3.071 O1-H8=1.915 H6-C4=1.116
+[15:05:59 | +139.1s]   [pol minus #2] E=-284.164914 dE=-0.484 dE_TS=-26.15 maxF=0.2260 dx=0.088 cos=+0.42 C0-C4=3.132 O1-H8=1.915 H6-C4=1.114
+[15:06:23 | +163.7s]   [scf#5] def2-SVP N=10 eps=78.4 g=2 E=-284.165572 conv=True cyc=9
+[15:06:32 | +172.3s]   [pol minus #3] E=-284.165572 dE=-0.413 dE_TS=-26.56 maxF=0.3116 dx=0.109 cos=+0.35 C0-C4=3.220 O1-H8=1.917 H6-C4=1.111
+[15:07:05 | +205.6s]   [pol minus #4] E=-284.166089 dE=-0.325 dE_TS=-26.89 maxF=0.4596 dx=0.118 cos=+0.27 C0-C4=3.338 O1-H8=1.920 H6-C4=1.109
+[15:07:37 | +237.4s]   [pol minus #5] E=-284.166453 dE=-0.228 dE_TS=-27.11 maxF=0.2667 dx=0.086 cos=+0.17 C0-C4=3.415 O1-H8=1.927 H6-C4=1.105
+[15:08:04 | +264.4s]   [pol minus #6] E=-284.166736 dE=-0.178 dE_TS=-27.29 maxF=0.2799 dx=0.067 cos=+0.18 C0-C4=3.470 O1-H8=1.922 H6-C4=1.105
+[15:08:35 | +295.2s]   [pol minus #7] E=-284.167041 dE=-0.192 dE_TS=-27.48 maxF=0.2798 dx=0.081 cos=+0.20 C0-C4=3.521 O1-H8=1.913 H6-C4=1.107
+[15:09:02 | +322.3s]   [scf#10] def2-SVP N=10 eps=78.4 g=2 E=-284.167321 conv=True cyc=9
+[15:09:11 | +331.1s]   [pol minus #8] E=-284.167321 dE=-0.175 dE_TS=-27.66 maxF=0.2473 dx=0.087 cos=+0.20 C0-C4=3.574 O1-H8=1.899 H6-C4=1.110
+[15:09:41 | +361.3s]   [pol minus #9] E=-284.167548 dE=-0.142 dE_TS=-27.80 maxF=0.2355 dx=0.047 cos=+0.22 C0-C4=3.619 O1-H8=1.893 H6-C4=1.109
+[15:09:41 | +361.3s] === EXP24 POLISH minus DONE === reason=wall_clock_cap acc=9 rej=1 E=-284.167548 maxF=0.2355 ident=CH2O...HCN...H2O (neutral reactant complex) (361.3s)
+[15:09:41 | +361.3s] DONE exp24_s1 stage=polish_minus wall_s=361.3s
+[15:10:06 | +0.0s] === STAGE combine: assembling exp24 TS_R11_strecker_w1 IRC & BSSE closure ===
+[15:10:06 | +0.0s] === COMBINE DONE === irc_verified=False RC(maxF=0.23550,N_imag=None) PC(maxF=0.00721,N_imag=0)

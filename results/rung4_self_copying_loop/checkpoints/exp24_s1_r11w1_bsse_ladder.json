@@ -1,0 +1,77 @@
+{
+  "reaction": "CH2O + HCN + H2O -> TS_R11_strecker_w1 (gas-phase at PCM/def2-SVP geometries)",
+  "symmetry": false,
+  "b3lyp_basis_ladder": {
+    "def2-SVP": {
+      "energies_ha": {
+        "CH2O": -114.41543486482519,
+        "HCN": -93.35205279632476,
+        "H2O": -76.35830776029484,
+        "TS": -284.09451895148266
+      },
+      "dE_fwd_sep_kcal_mol": 19.6263,
+      "wall_s": 16.58
+    },
+    "def2-SVPD": {
+      "energies_ha": {
+        "CH2O": -114.42671133756329,
+        "HCN": -93.35787363864789,
+        "H2O": -76.38019232991955,
+        "TS": -284.1232481816288
+      },
+      "dE_fwd_sep_kcal_mol": 26.0599,
+      "wall_s": 25.75
+    },
+    "def2-TZVP": {
+      "energies_ha": {
+        "CH2O": -114.55406389771537,
+        "HCN": -93.46385882053659,
+        "H2O": -76.46279236667829,
+        "TS": -284.43792411894003
+      },
+      "dE_fwd_sep_kcal_mol": 26.8517,
+      "wall_s": 37.06
+    },
+    "def2-TZVPD": {
+      "energies_ha": {
+        "CH2O": -114.55500413190649,
+        "HCN": -93.4641811825852,
+        "H2O": -76.46663055924397,
+        "TS": -284.44067485889775
+      },
+      "dE_fwd_sep_kcal_mol": 28.3264,
+      "wall_s": 45.69
+    }
+  },
+  "dfmp2_basis_ladder": {},
+  "ccsdt_basis_ladder": {},
+  "cp_bsse_b3lyp": {
+    "def2-SVP": {
+      "basis": "def2-SVP",
+      "fragment_bsse_Eghost_minus_Eown_kcal_mol": {
+        "CH2O": -2.6895,
+        "HCN": -0.4954,
+        "H2O": -5.9613
+      },
+      "total_bsse_Eghost_minus_Eown_kcal_mol": -9.1462,
+      "cp_correction_to_dE_fwd_kcal_mol": 9.1462,
+      "dE_fwd_raw_kcal_mol": 19.6263,
+      "dE_fwd_cp_corrected_kcal_mol": 28.7725,
+      "wall_s": 34.25
+    },
+    "def2-SVPD": {
+      "basis": "def2-SVPD",
+      "fragment_bsse_Eghost_minus_Eown_kcal_mol": {
+        "CH2O": -0.7432,
+        "HCN": -0.8368,
+        "H2O": -0.787
+      },
+      "total_bsse_Eghost_minus_Eown_kcal_mol": -2.367,
+      "cp_correction_to_dE_fwd_kcal_mol": 2.367,
+      "dE_fwd_raw_kcal_mol": 26.0599,
+      "dE_fwd_cp_corrected_kcal_mol": 28.4269,
+      "wall_s": 56.71
+    }
+  },
+  "updated_utc": "2026-12-27T14:18:53Z"
+}

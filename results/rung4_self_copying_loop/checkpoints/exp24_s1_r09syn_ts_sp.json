@@ -1,0 +1,20 @@
+{
+  "label": "TS_R09_syn",
+  "basis_sp": "def2-TZVPD",
+  "method_sp": "DF-B3LYP/def2-TZVPD + IEF-PCM(grid=3, leb=17, def2-universal-jkfit)",
+  "E_tzvpd_eps78p4_ha": -305.11041447105464,
+  "E_tzvpd_eps60p9_ha": -305.1099857797006,
+  "dipole_eps78p4_com_debye": 5.6122,
+  "dipole_eps78p4_com_vec_debye": [
+    4.6616,
+    -1.8783,
+    -2.4976
+  ],
+  "dipole_eps60p9_com_debye": 5.5981,
+  "dipole_eps60p9_com_vec_debye": [
+    4.6504,
+    -1.8741,
+    -2.4901
+  ],
+  "wall_s": 191.57
+}

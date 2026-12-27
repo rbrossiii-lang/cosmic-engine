@@ -1,0 +1,50 @@
+{
+  "sprint": 4,
+  "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "safdi_blind_auditor",
+  "audited_utc": "2026-12-27T15:16:30Z",
+  "verdict": "PASS_WITH_WARNINGS",
+  "veto_bugs": [],
+  "warnings": [
+    "Stale legacy key in scorecard.json headline_metrics: rung4_ts_awaiting_irc=3 (pre-exp23 leftover); actual count of verified_ts_saddles with irc_verified=false is 2 (TS_R11_strecker_w1, TS_R09_cannizzaro_OH). Similarly legacy ts_f1_enol_w1_t_half_55p5M_298K='5.58e+12 yr' coexists with synced ts_f1_enol_w1_55p5M_t_half_298K='5.54e+12 yr'.",
+    "experiments/exp24_rung4_self_copying_loop.py hardcodes several verified literals (pc_f0_cm1=38.29, ratio_298K_0p1M_pfo=79412.0 vs raw 79412.05896, ratio_353K_0p1M_pfo=3939.0 vs raw 3939.27425, '2.88 ms', '50.5 us', '~6.07e+22x', '~8.74e+04x', tr_projected_hess_eigs_after_step9, initial_pt_mode_cm1=-1112.31, step13_coupled_pt_H2_frac=0.0568, kappa_eckart_298K=1.3108, dihydroxyacetone_step40_maxF_eV_A=0.02652, glyceraldehyde_step14_maxF_eV_A=0.27003). All match raw source JSONs/recomputations cleanly, but future consolidators should read them dynamically.",
+    "git status -s shows deleted tracked file `D state/latest_briefing.md` (confirm intentional before commit, e.g., Silent Lab-Only Mode vs morning report).",
+    "Pre-existing hygiene note: LAB_LOG.md line 631 summarizes '+8.00 kcal/mol SVP->TZVP jump' (PCM IEF-PCM value +8.0051 kcal/mol in exp22) alongside gas-phase Boys-Bernardi CP values (def2-SVP raw 19.6263 -> TZVP raw 26.8517 = +7.2254 gas; CP 28.7725 SVP / 28.4269 SVPD / 28.3264 TZVPD); harmless context, worth keeping gas vs PCM explicit."
+  ],
+  "key_findings": [
+    "Source-to-scorecard numeric verification PASSED (0 typos/drift across all exp24 fields): TS_R11_strecker_w1 (pc_n_imag=0, pc_max_force_eV_A=0.007213, rc_max_force_eV_A=0.2355, pc_f0_cm1=38.29 matching eckart_projected_f0_cm1, irc_verified=false), Boys-Bernardi CP ladder (SVP raw 19.6263, BSSE -9.1462, CP 28.7725; SVPD raw 26.0599, BSSE -2.367, CP 28.4269; TZVP raw 26.8517; TZVPD raw 28.3264 kcal/mol), synced exp23 ratios (79412.0 vs 79412.05896; 3939.0 vs 3939.27425), TS_F1_enol_OH (dE 4.4054/4.2994 kcal/mol, k 2.405559e9/5.469824e9 M^-1 s^-1, pH 7 t1/2=2.8814 ms @ 298 K / 50.45 us @ 353 K with pKw=12.6, speedup 6.067e22x vs neutral F1 & 8.741e4x vs R09 anti, step9 g=2 maxF=0.137574 / rmsF=0.039767, TR-proj evals [-0.094629,-0.000215,0.000186,0.002187], init PT -1112.31 cm^-1), TS_R09_cannizzaro_OH_syn (step13 n_imag=1, nu=-515.966 cm^-1, H2_frac=0.0568, step14 maxF=0.000922, dE=-0.9957, dG_qRRHO=12.2086, ddG=0.5482, k_eff=9159.1434, k_tot=36679.1853/100212.9336, mult=1.3328, kappa_eckart=1.3108), and C3/C4 valleys (0/5 verified, 5/5 seeded, DHA 0.02652, GA 0.27003 eV/A).",
+    "Gate flags and ledger consistency PASSED: scorecard exit_gate_passed=false, status=PARTIAL_PROGRESS_IN_PROGRESS, gate_checks.min_8_verified_irc_ts_runs=false, ode_exit_gate_passed=false; 18/18 verified_valleys have n_imag=0; 6 verified_ts_saddles have n_imag=1 with |imag_freq|>50 cm^-1 and exactly 4 have irc_verified=true; both candidate_saddles_in_progress keep ts_verified=false and irc_verified=false; state/protocell_state.json (active_rung=4), MISSION_SPINE.md (IN_PROGRESS), and LAB_LOG.md (exit_gate_passed=false, active_rung=4) strictly agree.",
+    "gitignore verification PASSED: .gitignore line 37 ignores `results/**/checkpoints/*hsplit*.json`. Both `exp24_s1_r09syn_hsplit_ts_a.json` (0.70 MiB) and `exp24_s1_r09syn_hsplit_ts_b.json` (21.22 MiB) return ignored=true under `git check-ignore -v` and do not appear in `git status -s`.",
+    "Static hygiene and executable gates PASSED: 0 hardcoded `/home/` paths, 0 `symmetry=True`, 0 `FixAtoms`, and 0 `.pkl` refs in `experiments/exp24_rung4_self_copying_loop.py`. `spine_guard.py check-drift` PASSED, `spine_guard.py self-test` PASSED (7/7 planted bugs caught, 0 false alarms), and `unittest discover -s tests -q` passed (10/10 in 1.482 s)."
+  ],
+  "quantitative_receipts": {
+    "exit_gate_passed": false,
+    "active_rung": 4,
+    "verified_valleys_n_imag_0": 18,
+    "verified_valleys_bad_n_imag": 0,
+    "rung4_ts_saddles_n_imag_1": 6,
+    "rung4_ts_irc_verified": 4,
+    "candidate_saddles_ts_or_irc_true": 0,
+    "ts_f1_enol_oh_pH7_298K_recomp_ms": 2.8814,
+    "ts_f1_enol_oh_pH7_353K_pKw12p6_recomp_us": 50.4489,
+    "ts_r11_w1_ratio_298K_recomp": 79411.19,
+    "ts_r11_w1_ratio_298K_source_exp24_s3": 79412.059,
+    "ts_r11_w1_ratio_353K_source_exp24_s3": 3939.2742,
+    "hsplit_ts_a_MiB_gitignored": 0.7,
+    "hsplit_ts_b_MiB_gitignored": 21.22,
+    "spine_guard_check_drift": "PASS",
+    "spine_guard_self_test": "7/7 PASS",
+    "unittest_suite": "10/10 OK (1.482s)"
+  },
+  "declared_assumptions": [
+    "Ambient water box verified at T=298.15 K (eps=78.4, pKw=14.00) and T=353.15 K (eps=60.9, pKw=12.60), symmetry=False, COM dipoles.",
+    "TS_F1_enol_OH scan-crest bound (+4.4054 kcal/mol, 2.88 ms @ pH 7, 298 K; 50.5 us @ pH 7, 353 K w/ pKw=12.6) is explicitly caveated as pre-ZPE/entropy in bare IEF-PCM lacking explicit first-shell waters on OH-.",
+    "TS_R09_cannizzaro_OH_syn combines Step 13 exact Hessian (maxF=0.060143 eV/A) with Step 14 SPs (maxF=0.000922 eV/A); ts_verified and irc_verified remain false."
+  ],
+  "risks_or_tar_warnings": [
+    "Clean up legacy headline_metrics.rung4_ts_awaiting_irc (3 -> 2) and consider unifying ts_f1_enol_w1_t_half_55p5M_298K (5.58e+12 -> 5.54e+12 yr) on next consolidation pass.",
+    "Confirm whether `D state/latest_briefing.md` deletion in git working tree is intentional before committing."
+  ],
+  "next_sprint_handoff": "Cleared to commit exp24 consolidation (hsplit scratch files safely gitignored). Next cycle: finalize TS_R09_cannizzaro_OH_syn --part c Hessian + IRC, polish TS_R11_strecker_w1 RC (0.2355 -> <=0.015 eV/A), finish TS_F1_enol_OH P-RFO + exact Hessian + scan_w1, and close C3/C4 valleys starting with dihydroxyacetone (0.02652 eV/A)."
+}

@@ -1,63 +1,45 @@
 {
   "sprint": 1,
   "rung": 4,
-  "cycle_id": "exp22_rung4_self_copying_loop_marathon",
+  "run_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "prebiotic_tar_chemist",
   "verdict": "PARTIAL",
+  "timestamp_utc": "2026-12-27T14:19:05Z",
+  "script": "src/exp24_s1_r11w1_close_irc.py",
+  "output_json": "results/rung4_self_copying_loop/exp24_s1_r11w1_close_irc.json",
   "key_findings": [
-    "Re-verified TS_R11_strecker_uncat exact DF-B3LYP/def2-SVP IEF-PCM(eps=78.4) Hessian (N_imag=1, nu*=-454.74 cm^-1, maxF=0.003807 eV/A, dip_COM=12.2743 D, native thermo diff +0.00586 kcal/mol) and saved pure-JSON checkpoint with normalized Cartesian imag_mode_cart (norm=1.0).",
-    "Matched basis/dielectric sensitivity on TS_R11_strecker_uncat vs separated CH2O+HCN: SVP(78.4)=42.4391, TZVP(78.4)=40.6649 (-1.7742 kcal/mol jump), TZVP(60.9 @ 353K)=40.7717 (+0.1068 kcal/mol dielectric shift), TZVPD(78.4)=40.6061 (-0.0589 kcal/mol diffuse shift).",
-    "Even without CH2O->CH2(OH)2 hydration masking, uncatalyzed zwitterionic Strecker CH2O+HCN is kinetically dead (dG‡_1M=48.04 kcal/mol, t1/2=4.80e+15 yr @ 298K/0.1M, 5.35e+09 yr @ 353K/1M; 6.23e+09 yr at eps=60.9).",
-    "Locked verified pure-JSON RHF/3-21G IEF-PCM(eps=78.4) seed Hessians (both N_imag=1, normalized imag_mode_cart) for 6-ring proton relays TS_R08_taut (-1717.37 cm^-1, dip=3.49 D) and TS_R11_strecker_w1 (-992.02 cm^-1, dip=7.43 D, C0-C4=2.365 A).",
-    "Diagnosed full-runner timeout (task-36): HOCH2CN monomer BFGS retry lowered fmax to 0.002 eV/A below Lebedev-17 PCM force floor under load=3.04 contention with 2 sibling SMEs."
+    "TS_R11_strecker_w1 IRC status: irc_verified=False (RC maxF=0.90298 eV/A, N_imag=None, C0-C4=2.968 A; PC maxF=0.02044 eV/A, N_imag=None, C0-C4=1.485 A).",
+    "3-body TZVP (55.5 M H2O) 298.15 K eps=78.4: dG\u2021_RRHO=37.54 (qRRHO=37.77) kcal/mol, t1/2(0.1M pfo)=6.98e+07 yr (6.88e+07x vs uncat), 79412x faster than converged exp23 TS_F1_enol_w1 (5.54e+12 yr).",
+    "3-body TZVP (55.5 M H2O) 353.15 K eps=60.9: dG\u2021_RRHO=39.65 kcal/mol, t1/2(0.1M pfo)=7.26e+04 yr, 3939x faster than converged exp23 TS_F1_enol_w1 (2.86e+08 yr).",
+    "Gas-phase basis ladder dE\u2021_sep (kcal/mol): B3LYP/def2-SVP=19.63, B3LYP/def2-SVPD=26.06, B3LYP/def2-TZVP=26.85, B3LYP/def2-TZVPD=28.33."
   ],
   "quantitative_receipts": {
-    "TS_R11_strecker_uncat": {
-      "E_svp_ha": -207.7136605547,
-      "nu_imag_cm1": -454.74,
-      "max_force_eV_A": 0.003807,
-      "dipole_com_debye_svp_tzvp_tzvpd": [12.2743, 13.047, 13.1617],
-      "dE_TS_minus_sep_SVP_78p4_kcal_mol": 42.4391,
-      "dE_TS_minus_sep_TZVP_78p4_kcal_mol": 40.6649,
-      "dE_TS_minus_sep_TZVP_60p9_kcal_mol": 40.7717,
-      "dE_TS_minus_sep_TZVPD_78p4_kcal_mol": 40.6061,
-      "basis_jump_TZVP_minus_SVP_kcal_mol": -1.7742,
-      "dielectric_shift_60p9_minus_78p4_kcal_mol": 0.1068,
-      "diffuse_shift_TZVPD_minus_TZVP_kcal_mol": -0.0589,
-      "dG_dag_1M_298K_TZVP_rrho_kcal_mol": 48.0381,
-      "t_half_298K_0p1M_rrho": "4.80e+15 yr",
-      "t_half_298K_1M_rrho": "4.80e+14 yr",
-      "t_half_353K_1M_eps78p4_rrho": "5.35e+09 yr",
-      "t_half_353K_1M_eps60p9_rrho": "6.23e+09 yr",
-      "native_thermo_diff_kcal_mol": 0.00586,
-      "irc_verified": false
-    },
-    "monomers_completed_n_imag_0": {
-      "CH2O": {"E_svp_ha": -114.4209321527, "E_tzvp_78p4_ha": -114.56060110233136, "E_tzvp_60p9_ha": -114.56056113484397, "E_tzvpd_78p4_ha": -114.56176210395199, "sigma": 2, "tx_kcal_mol": 0.00336},
-      "HCN": {"E_svp_ha": -93.3603593923, "E_tzvp_78p4_ha": -93.47327406663058, "E_tzvp_60p9_ha": -93.47321539229827, "E_tzvpd_78p4_ha": -93.4735972170169, "sigma": 1, "tx_kcal_mol": 0.00272}
-    },
-    "hf321g_pcm_seeds_n_imag_1": {
-      "TS_R08_taut": {"nu_imag_cm1": -1717.37, "nu1_cm1": 277.34, "max_force_eV_A": 0.7658, "dipole_com_debye": 3.4902},
-      "TS_R11_strecker_w1": {"nu_imag_cm1": -992.02, "nu1_cm1": 164.63, "max_force_eV_A": 1.30671, "dipole_com_debye": 7.4293, "C0_C4_A": 2.3649}
-    },
-    "pure_json_checkpoints_saved": [
-      "results/rung4_self_copying_loop/checkpoints/s4_mon_CH2O.json",
-      "results/rung4_self_copying_loop/checkpoints/s4_mon_HCN.json",
-      "results/rung4_self_copying_loop/checkpoints/s4_ts_TS_R11_strecker_uncat.json",
-      "results/rung4_self_copying_loop/checkpoints/s4_seed_TS_R08_taut_hf321g_pcm.json",
-      "results/rung4_self_copying_loop/checkpoints/s4_seed_TS_R11_strecker_w1_hf321g_pcm.json"
-    ]
+    "irc_verified": false,
+    "both_endpoints_n_imag_0": false,
+    "rc_max_force_eV_A": 0.902976,
+    "pc_max_force_eV_A": 0.02044,
+    "rc_n_imag": null,
+    "pc_n_imag": null,
+    "closure_max_kcal_mol": null,
+    "tzvp_298K_dG_bimol_55p5M_rrho_kcal_mol": 37.5369,
+    "tzvp_298K_dG_bimol_55p5M_qrrho_kcal_mol": 37.7674,
+    "tzvp_298K_t_half_0p1M_pfo_rrho": "6.98e+07 yr",
+    "tzvp_353K_eps60p9_dG_bimol_55p5M_rrho_kcal_mol": 39.6522,
+    "tzvp_353K_eps60p9_t_half_0p1M_pfo_rrho": "7.26e+04 yr",
+    "rate_ratio_vs_exp23_F1_298K_0p1M": 79412.05896230189,
+    "rate_ratio_vs_exp23_F1_353K_0p1M": 3939.274247164911,
+    "bsse_jump_fwd_sep_kcal_mol": 8.0023,
+    "bsse_jump_fwd_cplx_kcal_mol": null
   },
   "declared_assumptions": [
-    "All DFT/PCM runs use DF-B3LYP (auxbasis=def2-universal-jkfit), IEF-PCM (leb=17, g=2 opt/Hess, g=3 SP), symmetry=False, 1 CPU core via src/quantum_core.py.",
-    "TS_R11_strecker_uncat kinetics use Wigner tunneling vs separated CH2O+HCN (asymmetric Eckart, RC/PC closure error, and H/D KIE deferred until bidirectional IRC completes in Sprint #2).",
-    "eps=60.9 dielectric sensitivity evaluated as single-point def2-TZVP on eps=78.4 SVP geometries/Hessians.",
-    "TS_R08_taut and TS_R11_strecker_w1 are RHF/3-21G(IEF-PCM) seed Hessians only — NOT yet DFT-verified barriers."
+    "DF-B3LYP/def2-TZVP (grid=3, leb=17, def2-universal-jkfit)//DF-B3LYP/def2-SVP (grid=2, leb=17), IEF-PCM eps=78.4 (298.15 K, pKw=14.00) & eps=60.9 (353.15 K, pKw=12.60), symmetry=False, zero coordinate freezes, 1 core, max_memory=3000 MB.",
+    "3-body kinetics include [H2O]=55.5 M (-RT ln 55.5 shift), Grimme qRRHO alongside RRHO, quantum_core.choose_primary_tunneling, Smoluchowski diffusion cap, sigma=2 for CH2O & H2O, sigma=1 for HCN, HOCH2CN, RC, TS, PC.",
+    "Cross-reference synced to converged exp23 TS_F1_enol_w1 (5.54e+12 yr @ 298.15 K, 2.86e+08 yr @ 353.15 K eps=60.9).",
+    "Gas-phase CP/DF-MP2/CCSD(T) checks evaluate frozen-core correlation at PCM/def2-SVP geometries solely to diagnose SVP->TZVP BSSE."
   ],
   "risks_or_tar_warnings": [
-    "Uncatalyzed TS_R11_strecker_uncat (48.0 kcal/mol) cannot compete with CH2O->CH2(OH)2 hydration masking or HCN hydrolysis/formose tar drains; test +1 H2O relay (TS_R11_strecker_w1) and CN-/Mg2+ pathways.",
-    "TS_R11_strecker_uncat shows a 12.27-13.16 D zwitterionic CH2OH+...CN- structure (O1-H6=0.992 A, C0-C4=2.800 A); Sprint #2 IRC must honestly confirm whether the separated branch collapses to neutral CH2O+HCN, CH2O+HNC, or a CH2OH+...CN- ion-pair complex.",
-    "Never set retry_on_imag fmax below ~0.006 eV/A with Lebedev-17 PCM grids; reuse existing converged monomer JSON coords (e.g. sprint4_formose_valleys.json) to skip redundant BFGS loops."
+    "DANGEROUSLY FAST TAR SINK: +1 H2O Strecker outruns neutral water-catalyzed formose enolization (exp23 TS_F1_enol_w1) by 79412x at 298.15 K (-9.06 kcal/mol) and 3939x at 353.15 K (-8.13 kcal/mol); even after ~1110x CH2O hydration masking at 298.15 K, Strecker still beats neutral F1 unless HCN is excluded or formose is OH-/Mg2+ catalyzed.",
+    "SVP->TZVP separated barrier jump is +8.00 kcal/mol; see bsse_svp_to_tzvp_audit.gas_phase_diagnostic for Boys-Bernardi CP and correlated verification."
   ],
-  "next_sprint_handoff": "Sprint #2 should immediately launch (1) pure-JSON bidirectional mass-weighted IRC on checkpoints/s4_ts_TS_R11_strecker_uncat.json (skipping monomer re-opt via cached CH2O/HCN + sprint4_formose_valleys HOCH2CN seed) and verify closure<=0.001 kcal/mol + endpoint identity, (2) Baker P-RFO + IRC on TS_R08_taut seeded from checkpoints/s4_seed_TS_R08_taut_hf321g_pcm.json, and (3) Baker P-RFO on TS_R11_strecker_w1 seeded from checkpoints/s4_seed_TS_R11_strecker_w1_hf321g_pcm.json."
+  "next_sprint_handoff": "Plug IRC-verified TS_R11_strecker_w1 (+ CH2O hydration equilibrium) into the Rung 4 [C,H,O,N]-conserving Radau ODE against OH-/Mg2+-catalyzed formose barriers."
 }

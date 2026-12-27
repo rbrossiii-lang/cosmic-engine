@@ -3,9 +3,9 @@
   "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
   "rung": 4,
   "rung_name": "Self-Copying Loop (1 -> 2)",
-  "cycle_id": "exp23_rung4_self_copying_loop_marathon",
-  "generated_utc": "2026-12-26T23:33:22Z",
-  "experiment": "experiments/exp23_rung4_self_copying_loop.py",
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "generated_utc": "2026-12-27T15:14:00Z",
+  "experiment": "experiments/exp24_rung4_self_copying_loop.py",
   "status": "PARTIAL_PROGRESS_IN_PROGRESS",
   "exit_gate_passed": false,
   "zero_biology_or_chemistry_lookup_tables": true,
@@ -72,7 +72,7 @@
     "verified_anions_diffuse_svpd_tzvpd": 6,
     "rung4_ts_saddles_n_imag_1": 6,
     "rung4_ts_irc_verified": 4,
-    "rung4_ts_awaiting_irc": 3,
+    "rung4_ts_awaiting_irc": 2,
     "rung3_inherited_hydration_mask_anchor": "TS8_CH2O_3H2O_w2",
     "free_CH2O_fraction_298K_TS8": 0.000929,
     "free_CH2O_fraction_353K_TS8": 0.006265,
@@ -115,7 +115,33 @@
     ],
     "c3c4_prelim_dha_minus_ga_svp_kcal_mol": -5.7831,
     "exp23_s1_safdi_audit_verdict": "PASS_WITH_WARNINGS",
-    "exp23_s1_safdi_veto_bugs": 0
+    "exp23_s1_safdi_veto_bugs": 0,
+    "rung4_candidate_saddles_in_progress": 2,
+    "ts_r11_w1_pc_n_imag": 0,
+    "ts_r11_w1_pc_max_force_eV_A": 0.007213,
+    "ts_r11_w1_rc_max_force_eV_A": 0.2355,
+    "ts_r11_w1_bsse_svp_kcal_mol": -9.1462,
+    "ts_r11_w1_cp_svp_dE_kcal_mol": 28.7725,
+    "ts_r11_w1_bsse_svpd_kcal_mol": -2.367,
+    "ts_r11_w1_cp_svpd_dE_kcal_mol": 28.4269,
+    "ts_r11_w1_gas_tzvpd_dE_kcal_mol": 28.3264,
+    "ts_r11_w1_vs_exp23_f1_rate_ratio_298K": "7.94e+04x",
+    "ts_r11_w1_vs_exp23_f1_rate_ratio_353K": "3.94e+03x",
+    "ts_f1_enol_oh_scan_crest_298K_kcal_mol": 4.4054,
+    "ts_f1_enol_oh_scan_crest_353K_kcal_mol": 4.2994,
+    "ts_f1_enol_oh_scan_crest_t_half_pH7_298K": "2.88 ms",
+    "ts_f1_enol_oh_step9_g2_maxF_eV_A": 0.137574,
+    "ts_r09_syn_dE_minus_anti_298K_kcal_mol": -0.9957,
+    "ts_r09_syn_dG_qrrho_298K_kcal_mol": 12.2086,
+    "ts_r09_syn_k_total_298K_M_inv_s_inv": 36679.19,
+    "ts_r09_syn_k_total_353K_M_inv_s_inv": 100212.93,
+    "ts_r09_syn_step14_maxF_eV_A": 0.000922,
+    "exp24_safdi_audit_verdicts": [
+      "PASS_WITH_WARNINGS",
+      "PASS_WITH_WARNINGS",
+      "PASS"
+    ],
+    "exp24_safdi_veto_bugs": 0
   },
   "verified_valleys": [
     {
@@ -815,6 +841,28 @@
         "dE_rxn_sep_svp_kcal_mol": -19.8345,
         "dE_rxn_sep_tzvp78_kcal_mol": -17.5342,
         "bsse_jump_rxn_sep_kcal_mol": 2.3003
+      },
+      "source_file_exp24": "results/rung4_self_copying_loop/exp24_s3_r11w1_close_irc.json",
+      "pc_n_imag": 0,
+      "pc_max_force_eV_A": 0.007213,
+      "rc_max_force_eV_A": 0.2355,
+      "pc_f0_cm1": 38.29,
+      "bsse_cp_audit_exp24": {
+        "source_file": "results/rung4_self_copying_loop/checkpoints/exp24_s1_r11w1_bsse_ladder.json",
+        "b3lyp_def2_SVP_raw_kcal_mol": 19.6263,
+        "b3lyp_def2_SVP_bsse_kcal_mol": -9.1462,
+        "b3lyp_def2_SVP_cp_kcal_mol": 28.7725,
+        "b3lyp_def2_SVPD_raw_kcal_mol": 26.0599,
+        "b3lyp_def2_SVPD_bsse_kcal_mol": -2.367,
+        "b3lyp_def2_SVPD_cp_kcal_mol": 28.4269,
+        "b3lyp_def2_TZVP_raw_kcal_mol": 26.8517,
+        "b3lyp_def2_TZVPD_raw_kcal_mol": 28.3264
+      },
+      "vs_exp23_TS_F1_enol_w1_synced": {
+        "ratio_298K_0p1M_pfo": 79412.0,
+        "ratio_353K_0p1M_pfo": 3939.0,
+        "f1_exp23_298K_t_half": "5.54e+12 yr",
+        "f1_exp23_353K_t_half": "2.86e+08 yr"
       }
     },
     {
@@ -2493,19 +2541,19 @@
   },
   "next_run_handoff": {
     "priority_queue": [
-      "1. Launch base- and Mg2+-catalyzed formose loop saddles (def2-SVPD/TZVPD): TS_F1_enol_OH (GA + OH- -> enolate + H2O), TS_F2_aldol_enolate_CH2O (C2- + CH2O -> C3-), TS_F3_aldol2 (C3- + CH2O -> C4-), and TS_F4_retro_aldol (C4 -> 2 C2, the 1->2 cleavage step!).",
-      "2. Finish C3/C4 valleys from saved exp23_s1 step-14 BFGS checkpoints (glyceraldehyde, dihydroxyacetone) + erythrulose, C3_enolate_SVPD, C3_alkoxide_SVPD -> jumps verified valleys 18 -> 23.",
-      "3. Close TS_R11_strecker_w1 endpoints from saved exp23_s1 checkpoints (jumps 4 -> 5 IRC TSs) + run CCSD(T)/def2-SVPD check on +8.00 kcal/mol BSSE jump; trace syn conformer of TS_R09_cannizzaro_OH (do NOT freeze O1..O3!).",
-      "4. Fix stale seed_method label in src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py L1551/L1861 and active O-H chord guard in TS_F1 helper before reusing.",
-      "5. Feed verified base/Mg2+ formose barriers + pH-coupled Cannizzaro equilibrium into the [C,H,O,N]-conserving Radau ODE and re-evaluate Exit Gate once >=8 IRC-verified Rung 4 TSs and all 11 ODE steps carry PySCF barriers."
+      "1. Finalize TS_F1_enol_OH: finish OH- rotation (trust<=0.10, g=2) -> exact N_imag=1 Hessian -> TZVPD SPs -> IRC -> explicit +1 H2O scan_w1 to check real aqueous barrier.",
+      "2. Finalize TS_R09_cannizzaro_OH_syn: run --phase hess_split --target ts --part c (consumes local 21 MiB hsplit scratch) to verify Step 14 N_imag=1, then bidirectional IRC to confirm HCOO-\u00b7CH3OH formation.",
+      "3. Finish TS_R11_strecker_w1 RC (maxF 0.2355 -> <=0.015 eV/A + hess_minus N_imag=0 + TZVP SPs -> flips #5/8 IRC TS!).",
+      "4. Close dihydroxyacetone (step 40, maxF=0.02652 eV/A -> tol=1e-9 + N_imag=0 Hessian) then glyceraldehyde, C3_enolate_SVPD, C3_alkoxide_SVPD, and erythrulose (18 -> 23 valleys).",
+      "5. Launch TS_F2_aldol_OH (from saved gas seed s2_formose_hf321g_TS_F2_aldol_enolate_CH2O_gas.json) and C4 retro-aldol cleavage TS_F4, then plug all verified barriers into the [C,H,O,N]-conserving Radau ODE."
     ]
   },
   "transparent_caveats": [
-    "EXIT GATE STRICTLY OPEN (PARTIAL_PROGRESS_IN_PROGRESS): 4/8 Rung 4 transition states are 100% IRC-verified (TS_R08_w1, TS_R08_taut, TS_R11_strecker_uncat, TS_F1_enol_w1) plus 2 saddles with verified directional IRC descent awaiting endpoint polish (TS_R11_strecker_w1, TS_R09_cannizzaro_OH). Base/Mg2+-catalyzed formose F1_OH..F4 steps remain pending.",
-    "STRECKER WATER-BRIDGE TAR DISCOVERY: +1 H2O accelerates Strecker C-C capture 6.88e+07x at 298 K (4.80e+15 yr -> 6.98e+07 yr at 0.1 M; 7.26e+04 yr at 353 K eps=60.9), putting Strecker 8.0e+04x faster than neutral formose enolization (TS_F1_enol_w1). Note +8.00 kcal/mol SVP->TZVP BSSE jump warrants CCSD(T) check.",
-    "CANNIZZARO ANTI-CONFORMER & pH CAVEAT: Anti TS_R09_cannizzaro_OH descends cleanly to HCOOH\u00b7CH3O- with NO spontaneous proton transfer (downstream HCOOH + CH3O- -> HCOO- + CH3OH is -30.88 kcal/mol downhill); net aqueous rate depends on pH, CH2(OH)2 pKa, 99.91% CH2O hydration mask at 25 C, and syn-conformer check.",
-    "CCSD(T) DUAL DISCLOSURE (inherited from exp22): Non-diffuse CCSD(T)/cc-pVDZ gives 2-TS MAE 4.1504 kcal/mol (>4.0) due to zwitterionic TS_R11 (-7.53, T1=0.0246); diffuse CCSD(T)/def2-SVPD drops 2-TS MAE to 2.4341 kcal/mol (<=4.0 PASS, T1=0.0237).",
-    "SAFDI BLIND AUDIT (exp23 Sprint #1): Verdict PASS_WITH_WARNINGS (0 veto bugs). Minor warnings logged: stale '3-21(++)G' docstring/label on gas RHF/sto-3g seed in Cannizzaro script, TS_F1 O-H chord guard active only for maxF>0.04, and r11w1 references exp22 F1 (5.58e+12 yr) vs exp23 F1 (5.54e+12 yr, 0.6%)."
+    "EXIT GATE STRICTLY OPEN (PARTIAL_PROGRESS_IN_PROGRESS): 18 verified N_imag=0 valleys, 6 verified N_imag=1 TS saddles (4/8 100% IRC-verified). exp24 adds TS_R11_strecker_w1 verified PC (N_imag=0, maxF=0.00721 eV/A), full CP-BSSE resolution, TS_F1_enol_OH scan + 9 P-RFO steps, and TS_R09_cannizzaro_OH_syn Step 14 polish (0.000922 eV/A), keeping unclosed flags honestly false.",
+    "TS_F1_enol_OH BARRIER CAVEAT: +4.41 kcal/mol (2.88 ms @ pH 7) is a pre-ZPE/entropy 1D scan-crest bound in bare IEF-PCM continuum without explicit first-shell waters on OH-; exact saddle verification and scan_w1 microsolvation remain mandatory before entering the ODE.",
+    "TS_R09_cannizzaro_OH_syn CAVEAT: Step 13 exact Hessian verified N_imag=1 (-515.97 cm^-1) with in-phase PT coupling, and Step 14 reached 0.000922 eV/A, but Step 14 Hessian (--part c) and IRC remain pending so ts_verified=false and irc_verified=false.",
+    "TS_R11_strecker_w1 BSSE RESOLVED: Boys-Bernardi CP shows def2-SVP BSSE = -9.15 kcal/mol (CP +28.77 vs gas TZVPD +28.33 kcal/mol) and def2-SVPD BSSE = -2.37 kcal/mol (CP +28.43 kcal/mol). RC polish sits at 0.2355 eV/A awaiting convergence + hess_minus.",
+    "SAFDI BLIND AUDITS (exp24 Sprints 1-3): PASS_WITH_WARNINGS / PASS_WITH_WARNINGS / PASS (0 veto bugs across all 3 audits; all S1/S2 metadata notes addressed)."
   ],
   "deliverables": {
     "scorecard_json": "results/rung4_self_copying_loop/scorecard.json",
@@ -2516,6 +2564,133 @@
     "exp23_s1_f1_and_r08pc": "results/rung4_self_copying_loop/exp23_s1_ts_f1_irc_and_r08pc.json",
     "exp23_s1_r11w1": "results/rung4_self_copying_loop/exp23_s1_ts_r11w1_irc.json",
     "exp23_s1_cannizzaro_and_c3c4": "results/rung4_self_copying_loop/exp23_s1_cannizzaro_irc_and_c3c4_valleys.json",
-    "exp23_s1_safdi_audit": "results/rung4_self_copying_loop/expert_board/exp23_s1_safdi_blind_auditor.json"
+    "exp23_s1_safdi_audit": "results/rung4_self_copying_loop/expert_board/exp23_s1_safdi_blind_auditor.json",
+    "exp24_experiment": "experiments/exp24_rung4_self_copying_loop.py",
+    "exp24_r11w1_close_irc": "results/rung4_self_copying_loop/exp24_s3_r11w1_close_irc.json",
+    "exp24_r11w1_bsse_ladder": "results/rung4_self_copying_loop/checkpoints/exp24_s1_r11w1_bsse_ladder.json",
+    "exp24_c3c4_valleys": "results/rung4_self_copying_loop/exp24_s3_c3c4_valleys.json",
+    "exp24_ts_f1_enol_oh": "results/rung4_self_copying_loop/exp24_s3_ts_f1_enol_oh.json",
+    "exp24_cannizzaro_syn": "results/rung4_self_copying_loop/exp24_s1_cannizzaro_syn.json",
+    "exp24_safdi_audits": [
+      "results/rung4_self_copying_loop/expert_board/sprint1_safdi_blind_auditor.json",
+      "results/rung4_self_copying_loop/expert_board/sprint2_safdi_blind_auditor.json",
+      "results/rung4_self_copying_loop/expert_board/sprint3_safdi_blind_auditor.json"
+    ]
+  },
+  "candidate_saddles_in_progress": [
+    {
+      "id": "TS_F1_enol_OH",
+      "equation": "HOCH2-CHO + OH- -> [HOCH=CHO]- + H2O",
+      "category": "base_catalyzed_formose_enolization",
+      "source_file": "results/rung4_self_copying_loop/exp24_s3_ts_f1_enol_oh.json",
+      "basis_tier": "DF-B3LYP/def2-TZVPD//def2-SVPD (strictly diffuse, q=-1)",
+      "ts_verified": false,
+      "irc_verified": false,
+      "scan_is_barrierless": false,
+      "scan_crest_dE_298K_kcal_mol": 4.4054,
+      "scan_crest_dE_353K_kcal_mol": 4.2994,
+      "scan_crest_k_298K_M_inv_s_inv": 2405559305.1852045,
+      "scan_crest_k_353K_M_inv_s_inv": 5469823814.256105,
+      "scan_crest_t_half_pH7_298K": "2.88 ms",
+      "scan_crest_t_half_pH7_353K": "50.5 us",
+      "scan_crest_speedup_vs_neutral_F1_298K": "~6.07e+22x",
+      "scan_crest_speedup_vs_R09_anti_298K": "~8.74e+04x",
+      "prfo_step9_g2_max_force_eV_A": 0.137574,
+      "prfo_step9_g2_rms_force_eV_A": 0.039767,
+      "tr_projected_hess_eigs_after_step9": [
+        -0.094629,
+        -0.000215,
+        0.000186,
+        0.002187
+      ],
+      "initial_pt_mode_cm1": -1112.31,
+      "caveat": "Scan-crest bound omits ZPE/entropy/tunneling and bare IEF-PCM OH- lacks explicit first-shell waters (overestimates basicity). Final exact Hessian + IRC + scan_w1 queued."
+    },
+    {
+      "id": "TS_R09_cannizzaro_OH_syn",
+      "equation": "CH2(OH)O- + CH2O -> HCOO- + CH3OH (cyclic syn H-bonded conformer)",
+      "category": "parasitic_alkaline_cannizzaro_drain_syn",
+      "source_file": "results/rung4_self_copying_loop/exp24_s1_cannizzaro_syn.json",
+      "basis_tier": "DF-B3LYP/def2-TZVPD//def2-SVPD (strictly diffuse, q=-1)",
+      "ts_verified": false,
+      "irc_verified": false,
+      "step13_hess_n_imag": 1,
+      "step13_hess_nu_imag_cm1": -515.966,
+      "step13_coupled_pt_H2_frac": 0.0568,
+      "step14_max_force_eV_A": 0.000922,
+      "dE_syn_minus_anti_298K_kcal_mol": -0.9957,
+      "dG_syn_298K_qrrho_kcal_mol": 12.2086,
+      "ddG_syn_minus_anti_298K_kcal_mol": 0.5482,
+      "k_eff_syn_298K_M_inv_s_inv": 9159.143421574125,
+      "k_total_parallel_298K_M_inv_s_inv": 36679.18527537765,
+      "parallel_drain_multiplier_298K": 1.3328,
+      "k_total_parallel_353K_M_inv_s_inv": 100212.93357999015,
+      "kappa_eckart_298K": 1.3108,
+      "caveat": "Step 14 polished to 0.000922 eV/A; final Step 14 Hessian (--part c) and IRC pending so ts_verified and irc_verified remain false."
+    }
+  ],
+  "c3c4_valleys_in_progress": {
+    "source_file": "results/rung4_self_copying_loop/exp24_s3_c3c4_valleys.json",
+    "exp23_seed_method_label_fixed": true,
+    "s2_partial_symbols_persisted": true,
+    "verified_n_imag_0": 0,
+    "seeded_or_further": 5,
+    "status_by_species": {
+      "glyceraldehyde": {
+        "stage": "s2_partial_from_exp23",
+        "basis_opt": "def2-SVP",
+        "basis_sp_primary": "def2-TZVP",
+        "charge": 0,
+        "verified_n_imag_0": false,
+        "max_force_eV_A": 0.270028,
+        "opt2_steps": 14,
+        "E_opt_ha": -343.3250086853965,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp23_s1_valley_glyceraldehyde_s2_partial.json"
+      },
+      "dihydroxyacetone": {
+        "stage": "s2_partial",
+        "basis_opt": "def2-SVP",
+        "basis_sp_primary": "def2-TZVP",
+        "charge": 0,
+        "verified_n_imag_0": false,
+        "max_force_eV_A": 0.026518,
+        "rms_force_eV_A": 0.015393,
+        "opt2_steps": 40,
+        "E_opt_ha": -343.33458863868805,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_dihydroxyacetone_s2_partial.json"
+      },
+      "C3_enolate_SVPD": {
+        "stage": "s1_seed_ready",
+        "basis_opt": "def2-SVPD",
+        "basis_sp_primary": "def2-TZVPD",
+        "charge": -1,
+        "verified_n_imag_0": false,
+        "opt1_steps": 25,
+        "n_fragments_after_s1": 1,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_C3_enolate_SVPD_s1_seed.json"
+      },
+      "C3_alkoxide_SVPD": {
+        "stage": "s1_seed_ready",
+        "basis_opt": "def2-SVPD",
+        "basis_sp_primary": "def2-TZVPD",
+        "charge": -1,
+        "verified_n_imag_0": false,
+        "opt1_steps": 25,
+        "n_fragments_after_s1": 1,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_C3_alkoxide_SVPD_s1_seed.json"
+      },
+      "erythrulose": {
+        "stage": "s1_seed_ready",
+        "basis_opt": "def2-SVP",
+        "basis_sp_primary": "def2-TZVP",
+        "charge": 0,
+        "verified_n_imag_0": false,
+        "opt1_steps": 25,
+        "n_fragments_after_s1": 1,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_erythrulose_s1_seed.json"
+      }
+    },
+    "dihydroxyacetone_step40_maxF_eV_A": 0.02652,
+    "glyceraldehyde_step14_maxF_eV_A": 0.27003
   }
 }

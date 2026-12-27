@@ -1,0 +1,61 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "expert_id": "minimal_cell_biophysicist",
+  "verdict": "PARTIAL_ADVANCE",
+  "key_findings": [
+    "Located the unconstrained cyclic/syn H-bonded Cannizzaro TS conformer (TS_R09_cannizzaro_OH_syn, q=-1, spin=0, O3...H2=1.849 A, O2...O3=2.709 A, O2-H2=0.984 A, dipole=5.612 D vs 0.876 D anti) strictly at DF-B3LYP/def2-SVPD -> def2-TZVPD with symmetry=False and zero FixAtoms.",
+    "Exact analytical DF-B3LYP/def2-SVPD Hessian on Step 13 (maxF=0.06014 eV/A) confirmed N_imag=1 (nu*=-515.97 cm^-1 vs -662.71 cm^-1 anti), stiff cyclic modes [73.88, 134.59, 237.01] cm^-1, hydride shuttle (Ht_frac=0.495, align=0.9124), and concerted O2-H2->O3 proton-transfer coupling (H2_frac=0.0568, dq_O2_H2=+0.0530, dq_O3_H2=-0.2421, in phase with C1->Ht->C2).",
+    "Step 14 polished in 1 exact-Hessian Baker P-RFO step to maxF=0.000922 eV/A (E_svpd=-304.77593324 Ha, dE=-0.00086 kcal/mol vs Step 13); exact def2-TZVPD SPs on Step 14 are -1.00 kcal/mol BELOW anti electronically (eps=78.4: -305.1104145 vs -305.1088277 Ha; dE_fwd=2.98 vs 3.97 kcal/mol), yet cyclic ring stiffening + ZPE (+0.73 kcal/mol) flip the free-energy ordering via entropy-enthalpy compensation: dG\u2021_298K_qRRHO = 12.21 kcal/mol vs 11.66 anti (+0.55 kcal/mol), giving k_eff(syn)=9.16e+03 vs 2.75e+04 M^-1 s^-1 (k_syn/k_anti=0.333; k_total=3.67e+04 M^-1 s^-1, 1.33x parallel drain).",
+    "At 353.15 K (eps=60.9, pKw=12.60), syn dG\u2021_qRRHO=13.86 vs 13.12 kcal/mol anti (+0.74 kcal/mol; k_syn=2.36e+04 vs 7.66e+04 M^-1 s^-1, k_total=1.00e+05 M^-1 s^-1). Zero closure errors (0.00000000 kcal/mol) across all E and G checks."
+  ],
+  "quantitative_receipts": {
+    "ts_name": "TS_R09_cannizzaro_OH_syn",
+    "basis_tier": "svpd_tzvpd",
+    "ts_verified": false,
+    "irc_verified": false,
+    "spontaneous_proton_transfer_irc_confirmed": false,
+    "concerted_pt_mode_coupled_step13": true,
+    "step13_n_imag": 1,
+    "step13_nu_imag_cm1": -515.966,
+    "step13_real_min3_cm1": [
+      73.877,
+      134.592,
+      237.01
+    ],
+    "step14_max_force_eV_A": 0.000922,
+    "E_svpd_step14_ha": -304.77593324,
+    "E_tzvpd_eps78p4_ha": -305.11041447105464,
+    "E_tzvpd_eps60p9_ha": -305.10998578,
+    "dipole_tzvpd_eps78p4_com_debye": 5.612,
+    "dE_syn_minus_anti_eps78p4_kcal_mol": -0.9957,
+    "dG_fwd_298K_qrrho_kcal_mol": 12.2086,
+    "anti_dG_fwd_298K_qrrho_kcal_mol": 11.6604,
+    "ddG_syn_minus_anti_298K_kcal_mol": 0.5482,
+    "kappa_eckart_298K": 1.3108,
+    "k_eff_syn_298K_M1_s1": 9159.14,
+    "k_eff_anti_298K_M1_s1": 27520.04,
+    "k_ratio_syn_over_anti_298K": 0.3328,
+    "k_total_parallel_298K_M1_s1": 36679.19,
+    "dG_fwd_353K_eps60p9_qrrho_kcal_mol": 13.8605,
+    "k_eff_syn_353K_M1_s1": 23628.65,
+    "k_total_parallel_353K_M1_s1": 100212.93,
+    "max_closure_err_kcal_mol": 0.0,
+    "hsplit_step14_parts_saved": [
+      "a",
+      "b"
+    ],
+    "output_json": "results/rung4_self_copying_loop/exp24_s1_cannizzaro_syn.json"
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVPD -> def2-TZVPD with def2-universal-jkfit, IEF-PCM(eps=78.4 at 298.15 K pKw=14.00; eps=60.9 at 353.15 K pKw=12.60), symmetry=False, COM dipoles, zero FixAtoms.",
+    "Split analytical PCM Hessian verified to 2.12e-10 Ha/bohr^2 vs kernel() using equilibrium_solvation=True; Step 13 Hessian paired with Step 14 SPs (dE=-0.00086 kcal/mol) until Step 14 part c finishes.",
+    "Bare OH- continuum pKa(CH2(OH)2)=10.35 in sprint4_formose_valleys lacks explicit OH-(H2O)3 first-shell H-bonds (~7-11 pKa-unit systematic offset); survival window t_1/2 values depend strongly on explicit-water speciation.",
+    "RHF/3-21++G used strictly as geometry/curvature seed; zero RHF energies enter thermodynamics or barriers."
+  ],
+  "risks_or_tar_warnings": [
+    "Syn pathway adds +33% parallel Cannizzaro flux (1.33x total rate) and couples hydride transfer directly to O2-H2->O3 proton transfer; even though entropy keeps it slightly slower than anti, baseline Cannizzaro (3.67e+04 M^-1 s^-1 on [CH2(OH)O-]) remains a severe alkaline tar drain that narrows the minimal-cell survival window to neutral/mildly alkaline pH or requires fast catalytic formose capture / selective bubble-wall CH2O dosing (Rung 5).",
+    "ts_verified and irc_verified MUST stay false until Step 14 hess_split part c and unconstrained bidirectional IRC + N_imag=0 endpoint Hessians complete."
+  ],
+  "next_sprint_handoff": "Resume src/exp24_s1_cannizzaro_syn.py directly with: (1) --phase hess_split --target ts --part c (~300 s; consumes saved hsplit_ts_a/b.json to flip ts_verified=True on maxF=0.000922 eV/A), (2) --phase irc_plus and --phase irc_minus + endpoint N_imag=0 Hessians to test whether the coupled syn mode descends barrierlessly into HCOO-\u00b7CH3OH, and (3) fold k_total = 3.67e+04 M^-1 s^-1 (298 K) / 1.00e+05 M^-1 s^-1 (353 K) into the [C,H,O,N]-conserving ODE competition against base-catalyzed formose TS_F1/TS_F2."
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strecker basis overlap error resolution</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 560px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 960px;
+    height: 560px;
+    padding: 36px 46px 28px 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #111111;
+  }
+  .caption {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #575B5F;
+    font-style: italic;
+  }
+  svg {
+    display: block;
+    width: 868px;
+    height: 432px;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Correcting basis overlap erases the Strecker barrier jump</h1>
+
+  <svg viewBox="0 0 868 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal dumbbell chart comparing raw and overlap-corrected Strecker barriers across basis sets">
+    <defs>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0B5CAD"/>
+      </marker>
+    </defs>
+
+    <!-- Minimal inline legend -->
+    <g transform="translate(232, 22)" font-size="12.5">
+      <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#575B5F" stroke-width="2"/>
+      <text x="12" y="4.2" fill="#575B5F">Raw gas-phase barrier</text>
+
+      <circle cx="190" cy="0" r="5.5" fill="#0B5CAD"/>
+      <text x="202" y="4.2" fill="#111111" font-weight="500">Overlap-corrected (counterpoise)</text>
+
+      <line x1="436" y1="0" x2="458" y2="0" stroke="#111111" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="466" y="4.2" fill="#575B5F">Large diffuse reference</text>
+    </g>
+
+    <!-- X-axis scale: 18 to 31 kcal/mol across x = 232 to 804 (13 units -> 44 px per kcal/mol)
+         18 -> 232
+         20 -> 320
+         22 -> 408
+         24 -> 496
+         26 -> 584
+         28 -> 672
+         28.3264 -> 686.4
+         28.4269 -> 690.8
+         28.7725 -> 706.0
+         26.8517 -> 621.5
+         26.0599 -> 586.6
+         19.6263 -> 303.6
+         30 -> 760 -->
+
+    <!-- Quiet vertical gridlines -->
+    <g stroke="#EBEEF1" stroke-width="1">
+      <line x1="232" y1="62" x2="232" y2="364"/>
+      <line x1="320" y1="62" x2="320" y2="364"/>
+      <line x1="408" y1="62" x2="408" y2="364"/>
+      <line x1="496" y1="62" x2="496" y2="364"/>
+      <line x1="584" y1="62" x2="584" y2="364"/>
+      <line x1="672" y1="62" x2="672" y2="364"/>
+      <line x1="760" y1="62" x2="760" y2="364"/>
+    </g>
+
+    <!-- Subtle shaded convergence band [28.33, 28.77] -->
+    <rect x="686.4" y="62" width="19.6" height="302" fill="#0B5CAD" opacity="0.07"/>
+
+    <!-- Dashed vertical reference line at 28.33 kcal/mol (def2-TZVPD) -->
+    <line x1="686.4" y1="54" x2="686.4" y2="364" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="696" y="68" font-size="11.5" fill="#111111" font-weight="500">All three align within 0.45</text>
+    <text x="696" y="82" font-size="11" fill="#575B5F">(28.33–28.77 kcal/mol)</text>
+
+    <!-- Quiet row separators -->
+    <g stroke="#F0F2F4" stroke-width="1">
+      <line x1="12" y1="150" x2="804" y2="150"/>
+      <line x1="12" y1="224" x2="804" y2="224"/>
+      <line x1="12" y1="298" x2="804" y2="298"/>
+    </g>
+
+    <!-- Row 1: Small basis (def2-SVP) y = 112 -->
+    <g>
+      <text x="214" y="108" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">Small basis</text>
+      <text x="214" y="125" text-anchor="end" font-size="12" fill="#575B5F">def2-SVP</text>
+
+      <!-- Connector line raw 19.63 (303.6) -> CP 28.77 (706.0) -->
+      <line x1="311" y1="112" x2="695" y2="112" stroke="#0B5CAD" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+      <text x="498" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="#0B5CAD" class="halo">+9.15 overlap correction</text>
+
+      <!-- Raw marker -->
+      <circle cx="303.6" cy="112" r="5.8" fill="#FFFFFF" stroke="#575B5F" stroke-width="2.1"/>
+      <text x="303.6" y="135" text-anchor="middle" font-size="12.5" font-weight="500" fill="#575B5F">19.63</text>
+
+      <!-- CP marker -->
+      <circle cx="706.0" cy="112" r="6.6" fill="#0B5CAD" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="720" y="116.5" font-size="13.5" font-weight="700" fill="#0B5CAD">28.77</text>
+    </g>
+
+    <!-- Row 2: Small + diffuse (def2-SVPD) y = 187 -->
+    <g>
+      <text x="214" y="183" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">Small + diffuse</text>
+      <text x="214" y="200" text-anchor="end" font-size="12" fill="#575B5F">def2-SVPD</text>
+
+      <!-- Connector line raw 26.06 (586.6) -> CP 28.43 (690.8) -->
+      <line x1="594" y1="187" x2="680" y2="187" stroke="#0B5CAD" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+      <text x="637" y="177" text-anchor="middle" font-size="12" font-weight="600" fill="#0B5CAD" class="halo">+2.37</text>
+
+      <!-- Raw marker -->
+      <circle cx="586.6" cy="187" r="5.8" fill="#FFFFFF" stroke="#575B5F" stroke-width="2.1"/>
+      <text x="586.6" y="210" text-anchor="middle" font-size="12.5" font-weight="500" fill="#575B5F">26.06</text>
+
+      <!-- CP marker -->
+      <circle cx="690.8" cy="187" r="6.6" fill="#0B5CAD" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="706" y="191.5" font-size="13.5" font-weight="700" fill="#0B5CAD">28.43</text>
+    </g>
+
+    <!-- Row 3: Large basis (def2-TZVP) y = 261 -->
+    <g>
+      <text x="214" y="257" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">Large basis</text>
+      <text x="214" y="274" text-anchor="end" font-size="12" fill="#575B5F">def2-TZVP</text>
+
+      <!-- Raw only marker: 26.85 (621.5) -->
+      <circle cx="621.5" cy="261" r="5.8" fill="#FFFFFF" stroke="#575B5F" stroke-width="2.1"/>
+      <text x="621.5" y="284" text-anchor="middle" font-size="12.5" font-weight="500" fill="#575B5F">26.85 (raw)</text>
+    </g>
+
+    <!-- Row 4: Large + diffuse (def2-TZVPD) y = 335 -->
+    <g>
+      <text x="214" y="331" text-anchor="end" font-size="13.5" font-weight="600" fill="#111111">Large + diffuse</text>
+      <text x="214" y="348" text-anchor="end" font-size="12" fill="#575B5F">def2-TZVPD (ref.)</text>
+
+      <!-- Raw reference marker: 28.33 (686.4) -->
+      <circle cx="686.4" cy="335" r="6.4" fill="#111111" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="702" y="339.5" font-size="13.5" font-weight="700" fill="#111111">28.33 (raw ref.)</text>
+    </g>
+
+    <!-- X-axis line and ticks -->
+    <line x1="232" y1="364" x2="804" y2="364" stroke="#D8DCE0" stroke-width="1.3"/>
+    <g stroke="#B8BDC3" stroke-width="1.2">
+      <line x1="232" y1="364" x2="232" y2="370"/>
+      <line x1="320" y1="364" x2="320" y2="370"/>
+      <line x1="408" y1="364" x2="408" y2="370"/>
+      <line x1="496" y1="364" x2="496" y2="370"/>
+      <line x1="584" y1="364" x2="584" y2="370"/>
+      <line x1="672" y1="364" x2="672" y2="370"/>
+      <line x1="760" y1="364" x2="760" y2="370"/>
+    </g>
+    <g font-size="12" fill="#575B5F" text-anchor="middle">
+      <text x="232" y="388">18</text>
+      <text x="320" y="388">20</text>
+      <text x="408" y="388">22</text>
+      <text x="496" y="388">24</text>
+      <text x="584" y="388">26</text>
+      <text x="672" y="388">28</text>
+      <text x="760" y="388">30</text>
+    </g>
+    <text x="518" y="416" text-anchor="middle" font-size="12.5" fill="#575B5F">Gas-phase electronic forward barrier, CH₂O + HCN + H₂O → TS (kcal/mol)</text>
+  </svg>
+
+  <p class="caption">Before overlap correction, jumping from small to large basis caused a spurious +7.23 kcal/mol leap in gas (+8.00 kcal/mol in simulated water). Correcting fragment overlap eliminates the artifact; the helper water alone accounted for −5.96 of the −9.15 kcal/mol small-basis error.</p>
+</div>
+</body>
+</html>

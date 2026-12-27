@@ -1,0 +1,82 @@
+[2026-12-27T14:07:37Z] [SEED] Screening 10 syn/cyclic candidates at RHF/3-21++G IEF-PCM(eps=78.4, leb=11)...
+[2026-12-27T14:07:45Z] [SEED-screen] dih0_b0       : E=-301.624217 O3H2=2.767 O2O3=3.532 O2H2O3=136.3 C1HtC2=170.7 dih=0.0
+[2026-12-27T14:07:52Z] [SEED-screen] dih0_b12      : E=-301.625678 O3H2=2.419 O2O3=3.249 O2H2O3=143.3 C1HtC2=165.6 dih=-0.0
+[2026-12-27T14:07:59Z] [SEED-screen] dih0_b20      : E=-301.627179 O3H2=2.172 O2O3=3.040 O2H2O3=148.2 C1HtC2=158.8 dih=0.0
+[2026-12-27T14:08:06Z] [SEED-screen] dih25_b12     : E=-301.625114 O3H2=2.491 O2O3=3.304 O2H2O3=141.3 C1HtC2=165.6 dih=24.0
+[2026-12-27T14:08:12Z] [SEED-screen] dihm25_b12    : E=-301.624892 O3H2=2.491 O2O3=3.304 O2H2O3=141.3 C1HtC2=165.6 dih=-24.0
+[2026-12-27T14:08:21Z] [SEED-screen] dih15_b18_p   : E=-301.624730 O3H2=2.186 O2O3=3.037 O2H2O3=145.7 C1HtC2=160.1 dih=14.1
+[2026-12-27T14:08:28Z] [SEED-screen] dihm15_b18_p  : E=-301.624433 O3H2=2.187 O2O3=3.037 O2H2O3=145.6 C1HtC2=160.1 dih=-14.1
+[2026-12-27T14:08:35Z] [SEED-screen] dih0_b25_h10  : E=-301.627182 O3H2=1.984 O2O3=2.852 O2H2O3=147.8 C1HtC2=153.8 dih=-0.0
+[2026-12-27T14:08:42Z] [SEED-screen] dih40_b15     : E=-301.624497 O3H2=2.514 O2O3=3.316 O2H2O3=140.0 C1HtC2=163.2 dih=38.1
+[2026-12-27T14:08:48Z] [SEED-screen] dihm40_b15    : E=-301.624132 O3H2=2.514 O2O3=3.316 O2H2O3=140.0 C1HtC2=163.2 dih=-38.1
+[2026-12-27T14:08:48Z] [SEED-prfo] Candidate #1: dih0_b25_h10 (initial exact RHF/3-21++G Hessian)...
+[2026-12-27T14:10:41Z] [SEED-prfo] dih0_b25_h10 init H (112.2s): N_imag=3 imag=[-1521.137, -242.851, -72.988] hydride=True O3H2=1.9838
+[2026-12-27T14:10:53Z] [R09syn_RHF_dih0_b25_h10] P-RFO start: E=-301.6271818 maxF=3.55606 eV/A (comp=2.65255) O3H2=1.984 O2O3=2.852 dCH=(1.275,1.357) ang=153.8 eval=12.6s H=provided_init
+[2026-12-27T14:11:05Z] [R09syn_RHF_dih0_b25_h10] step 01: E=-301.6342562 maxF=1.78706 (comp=1.36480) nNeg=3 eval=-0.2898 dCH=(1.280,1.351) O3H2=1.883 O2H2=0.980 trust=0.250 11.8s
+[2026-12-27T14:11:16Z] [R09syn_RHF_dih0_b25_h10] step 02: E=-301.6373074 maxF=0.45537 (comp=0.39670) nNeg=3 eval=-0.2901 dCH=(1.278,1.362) O3H2=1.747 O2H2=0.994 trust=0.280 10.8s
+[2026-12-27T14:11:27Z] [R09syn_RHF_dih0_b25_h10] step 03: E=-301.6378989 maxF=0.48552 (comp=0.40161) nNeg=2 eval=-0.2898 dCH=(1.284,1.382) O3H2=1.655 O2H2=0.992 trust=0.280 11.1s
+[2026-12-27T14:11:38Z] [R09syn_RHF_dih0_b25_h10] step 04: E=-301.6380419 maxF=0.41140 (comp=0.35204) nNeg=3 eval=-0.2897 dCH=(1.281,1.392) O3H2=1.709 O2H2=1.005 trust=0.280 10.8s
+[2026-12-27T14:11:48Z] [R09syn_RHF_dih0_b25_h10] step 05: E=-301.6384688 maxF=0.17503 (comp=0.15935) nNeg=2 eval=-0.2898 dCH=(1.286,1.380) O3H2=1.706 O2H2=0.996 trust=0.280 10.7s
+[2026-12-27T14:11:59Z] [R09syn_RHF_dih0_b25_h10] step 06: E=-301.6387077 maxF=0.28830 (comp=0.26062) nNeg=1 eval=-0.2899 dCH=(1.282,1.390) O3H2=1.676 O2H2=1.002 trust=0.280 10.3s
+[2026-12-27T14:12:09Z] [R09syn_RHF_dih0_b25_h10] step 07: E=-301.6388785 maxF=0.21341 (comp=0.18687) nNeg=1 eval=-0.2900 dCH=(1.284,1.389) O3H2=1.696 O2H2=1.004 trust=0.280 10.3s
+[2026-12-27T14:12:19Z] [R09syn_RHF_dih0_b25_h10] step 08: E=-301.6389345 maxF=0.13552 (comp=0.12183) nNeg=1 eval=-0.2899 dCH=(1.288,1.390) O3H2=1.688 O2H2=0.999 trust=0.280 10.5s
+[2026-12-27T14:12:32Z] [R09syn_RHF_dih0_b25_h10] step 09: E=-301.6388165 maxF=0.44114 (comp=0.33056) nNeg=2 eval=-0.2895 dCH=(1.298,1.386) O3H2=1.702 O2H2=1.009 trust=0.182 12.6s
+[2026-12-27T14:12:43Z] [R09syn_RHF_dih0_b25_h10] step 10: E=-301.6387499 maxF=0.33846 (comp=0.30882) nNeg=2 eval=-0.2897 dCH=(1.288,1.390) O3H2=1.716 O2H2=0.993 trust=0.118 10.6s
+[2026-12-27T14:12:43Z] [R09syn_RHF_dih0_b25_h10] Step 10: refreshing exact Hessian...
+[2026-12-27T14:13:42Z] [SEED-prfo] Optimizing winning syn/cyclic seed dih0_b25_h10 at RHF/3-21++G IEF-PCM(eps=78.4, leb=11)...
+[2026-12-27T14:15:34Z] [SEED-prfo] dih0_b25_h10 init H (112.7s): N_imag=3 imag=[-1521.137, -242.851, -72.988] hydride=True O3H2=1.9838 O2O3=2.8518
+[2026-12-27T14:15:47Z] [R09syn_RHF_dih0_b25_h10] P-RFO start: E=-301.6271818 maxF=3.55606 eV/A (comp=2.65255) O3H2=1.984 O2O3=2.852 dCH=(1.275,1.357) ang=153.8 eval=12.5s H=provided_init
+[2026-12-27T14:15:58Z] [R09syn_RHF_dih0_b25_h10] step 01: E=-301.6347477 maxF=1.60688 (comp=1.23701) nNeg=3 eval=-0.2898 dCH=(1.281,1.351) O3H2=1.873 O2H2=0.981 trust=0.275 11.0s
+[2026-12-27T14:16:08Z] [R09syn_RHF_dih0_b25_h10] step 02: E=-301.6374928 maxF=0.28463 (comp=0.26948) nNeg=3 eval=-0.2902 dCH=(1.278,1.364) O3H2=1.723 O2H2=0.997 trust=0.280 10.6s
+[2026-12-27T14:16:19Z] [R09syn_RHF_dih0_b25_h10] step 03: E=-301.6379222 maxF=0.50530 (comp=0.42589) nNeg=2 eval=-0.2897 dCH=(1.284,1.383) O3H2=1.658 O2H2=0.992 trust=0.280 10.9s
+[2026-12-27T14:16:30Z] [R09syn_RHF_dih0_b25_h10] step 04: E=-301.6380034 maxF=0.44475 (comp=0.38340) nNeg=3 eval=-0.2894 dCH=(1.281,1.392) O3H2=1.708 O2H2=1.005 trust=0.280 10.6s
+[2026-12-27T14:16:42Z] [R09syn_RHF_dih0_b25_h10] step 05: E=-301.6384417 maxF=0.15316 (comp=0.12854) nNeg=2 eval=-0.2895 dCH=(1.284,1.381) O3H2=1.706 O2H2=0.997 trust=0.280 11.6s
+[2026-12-27T14:16:53Z] [R09syn_RHF_dih0_b25_h10] step 06: E=-301.6386797 maxF=0.28034 (comp=0.25600) nNeg=1 eval=-0.2896 dCH=(1.282,1.391) O3H2=1.671 O2H2=1.002 trust=0.280 11.0s
+[2026-12-27T14:17:03Z] [R09syn_RHF_dih0_b25_h10] step 07: E=-301.6388510 maxF=0.27949 (comp=0.22952) nNeg=1 eval=-0.2896 dCH=(1.284,1.389) O3H2=1.698 O2H2=1.006 trust=0.280 10.8s
+[2026-12-27T14:17:14Z] [R09syn_RHF_dih0_b25_h10] step 08: E=-301.6388845 maxF=0.20153 (comp=0.18240) nNeg=1 eval=-0.2896 dCH=(1.286,1.392) O3H2=1.687 O2H2=0.997 trust=0.280 10.2s
+[2026-12-27T14:17:25Z] [R09syn_RHF_dih0_b25_h10] step 09: E=-301.6387623 maxF=0.49740 (comp=0.37022) nNeg=2 eval=-0.2889 dCH=(1.300,1.385) O3H2=1.701 O2H2=1.010 trust=0.182 11.2s
+[2026-12-27T14:17:35Z] [R09syn_RHF_dih0_b25_h10] step 10: E=-301.6389607 maxF=0.16791 (comp=0.13896) nNeg=1 eval=-0.2895 dCH=(1.292,1.385) O3H2=1.693 O2H2=1.003 trust=0.228 10.4s
+[2026-12-27T14:17:45Z] [R09syn_RHF_dih0_b25_h10] step 11: E=-301.6389594 maxF=0.14257 (comp=0.12626) nNeg=1 eval=-0.2891 dCH=(1.289,1.389) O3H2=1.697 O2H2=0.999 trust=0.148 9.9s
+[2026-12-27T14:17:54Z] [R09syn_RHF_dih0_b25_h10] step 12: E=-301.6389809 maxF=0.03990 (comp=0.03575) nNeg=1 eval=-0.2888 dCH=(1.290,1.389) O3H2=1.700 O2H2=0.999 trust=0.148 9.2s
+[2026-12-27T14:18:04Z] [R09syn_RHF_dih0_b25_h10] step 13: E=-301.6389343 maxF=0.13071 (comp=0.11762) nNeg=1 eval=-0.2893 dCH=(1.291,1.388) O3H2=1.686 O2H2=1.000 trust=0.096 9.4s
+[2026-12-27T14:18:13Z] [R09syn_RHF_dih0_b25_h10] step 14: E=-301.6389814 maxF=0.02169 (comp=0.02099) nNeg=1 eval=-0.2892 dCH=(1.290,1.389) O3H2=1.696 O2H2=0.999 trust=0.120 9.4s
+[2026-12-27T14:18:22Z] [R09syn_RHF_dih0_b25_h10] step 15: E=-301.6389842 maxF=0.02392 (comp=0.02040) nNeg=1 eval=-0.2892 dCH=(1.290,1.388) O3H2=1.699 O2H2=0.999 trust=0.120 8.9s
+[2026-12-27T14:18:30Z] [R09syn_RHF_dih0_b25_h10] step 16: E=-301.6389847 maxF=0.01212 (comp=0.01210) nNeg=1 eval=-0.2892 dCH=(1.291,1.388) O3H2=1.700 O2H2=0.999 trust=0.120 8.4s
+[2026-12-27T14:18:30Z] [SEED-DONE] dih0_b25_h10 (288.7s): conv=True steps=16 maxF=0.01212 O3H2=1.700 O2H2=0.999 O2O3=2.578 dCH=(1.291,1.388) ang=146.6
+[2026-12-27T14:19:43Z] [R09syn_SVPD] P-RFO start: E=-304.7732821 maxF=2.65814 eV/A (comp=1.95168) O3H2=1.700 O2O3=2.578 dCH=(1.291,1.388) ang=146.6 eval=65.6s H=provided_init
+[2026-12-27T14:20:42Z] [R09syn_SVPD] step 01: E=-304.7761052 maxF=0.73221 (comp=0.62737) nNeg=1 eval=-0.2458 dCH=(1.268,1.442) O3H2=1.741 O2H2=0.997 trust=0.250 59.2s
+[2026-12-27T14:21:43Z] [R09syn_SVPD] step 02: E=-304.7757526 maxF=0.47617 (comp=0.39973) nNeg=2 eval=-0.2194 dCH=(1.274,1.499) O3H2=1.791 O2H2=0.990 trust=0.163 60.8s
+[2026-12-27T14:22:37Z] [R09syn_SVPD] step 03: E=-304.7760507 maxF=0.32817 (comp=0.27476) nNeg=2 eval=-0.2126 dCH=(1.254,1.486) O3H2=1.780 O2H2=0.989 trust=0.203 54.2s
+[2026-12-27T14:23:57Z] [R09syn_SVPD] step 04: E=-304.7759913 maxF=0.25377 (comp=0.24917) nNeg=1 eval=-0.2067 dCH=(1.242,1.494) O3H2=1.812 O2H2=0.987 trust=0.132 79.7s
+[2026-12-27T14:24:58Z] [R09syn_SVPD] step 05: E=-304.7759500 maxF=0.18706 (comp=0.17388) nNeg=1 eval=-0.1986 dCH=(1.241,1.510) O3H2=1.804 O2H2=0.986 trust=0.165 61.2s
+[2026-12-27T14:25:56Z] [R09syn_SVPD] step 06: E=-304.7759489 maxF=0.12694 (comp=0.11549) nNeg=1 eval=-0.1905 dCH=(1.242,1.515) O3H2=1.825 O2H2=0.985 trust=0.107 58.2s
+[2026-12-27T14:25:56Z] [R09syn_SVPD] Wall budget 400s reached after 6 steps; checkpointing.
+[2026-12-27T14:26:04Z] [PRFO] Resuming from exp24_s1_r09syn_prfo.json (step=6, maxF=0.12694)...
+[2026-12-27T14:27:17Z] [R09syn_SVPD] P-RFO start: E=-304.7759489 maxF=0.12712 eV/A (comp=0.11556) O3H2=1.825 O2O3=2.692 dCH=(1.242,1.515) ang=146.2 eval=73.7s H=provided_init
+[2026-12-27T14:28:13Z] [R09syn_SVPD] step 07: E=-304.7759288 maxF=0.08700 (comp=0.08117) nNeg=1 eval=-0.1865 dCH=(1.235,1.526) O3H2=1.827 O2H2=0.985 trust=0.070 55.6s
+[2026-12-27T14:29:01Z] [R09syn_SVPD] step 08: E=-304.7759291 maxF=0.09854 (comp=0.08995) nNeg=2 eval=-0.1755 dCH=(1.236,1.523) O3H2=1.830 O2H2=0.985 trust=0.070 48.4s
+[2026-12-27T14:29:55Z] [R09syn_SVPD] step 09: E=-304.7759278 maxF=0.05614 (comp=0.04900) nNeg=1 eval=-0.1718 dCH=(1.234,1.535) O3H2=1.838 O2H2=0.983 trust=0.060 53.9s
+[2026-12-27T14:30:59Z] [R09syn_SVPD] step 10: E=-304.7759262 maxF=0.07667 (comp=0.06540) nNeg=2 eval=-0.1669 dCH=(1.232,1.542) O3H2=1.843 O2H2=0.985 trust=0.060 63.4s
+[2026-12-27T14:31:49Z] [R09syn_SVPD] step 11: E=-304.7759240 maxF=0.03861 (comp=0.03502) nNeg=2 eval=-0.1676 dCH=(1.232,1.545) O3H2=1.850 O2H2=0.982 trust=0.060 50.1s
+[2026-12-27T14:32:41Z] [R09syn_SVPD] step 12: E=-304.7759286 maxF=0.05189 (comp=0.04362) nNeg=2 eval=-0.1681 dCH=(1.232,1.544) O3H2=1.850 O2H2=0.982 trust=0.075 51.9s
+[2026-12-27T14:33:33Z] [R09syn_SVPD] step 13: E=-304.7759319 maxF=0.06013 (comp=0.05081) nNeg=1 eval=-0.1679 dCH=(1.233,1.542) O3H2=1.849 O2H2=0.984 trust=0.075 51.9s
+[2026-12-27T14:33:33Z] [R09syn_SVPD] Wall budget 420s reached after 7 steps; checkpointing.
+[2026-12-27T14:36:55Z] [HSPLIT ts-a] SCF+grad (69.1s) E=-304.77593187 maxF=0.060143 dip=5.735 D
+[2026-12-27T14:39:58Z] [HSPLIT ts-a] de_solvent done in 183.2s
+[2026-12-27T14:42:32Z] [HSPLIT ts-a] de_part+de_nuc done in 153.6s; saving...
+[2026-12-27T14:42:32Z] [HSPLIT ts-a DONE] total=406.0s
+[2026-12-27T14:44:59Z] [HSPLIT ts-b] make_h1 done in 83.7s; shape=(10, 3, 149, 149)
+[2026-12-27T14:45:00Z] [HSPLIT ts-b DONE] total=142.8s
+[2026-12-27T14:51:03Z] [HSPLIT ts-c] Updated exp24_s1_r09syn_prfo.json with exact analytical Hessian for polish steps.
+[2026-12-27T14:51:03Z] [HSPLIT ts-c DONE] (mo1=302.9s, hess_tot=723.5s) ts_verified=False N_imag=1 imag=[-515.966] real_min3=[73.877, 134.592, 237.01] maxF=0.06014 hydride=True Ht_frac=0.495 pt_coupled=True O3H2=1.849 O2H2=0.984
+[2026-12-27T14:51:11Z] [PRFO] Resuming from exp24_s1_r09syn_prfo.json (step=13, maxF=0.06013)...
+[2026-12-27T14:52:23Z] [R09syn_SVPD] P-RFO start: E=-304.7759319 maxF=0.06014 eV/A (comp=0.05085) O3H2=1.849 O2O3=2.709 dCH=(1.233,1.542) ang=146.0 eval=72.0s H=provided_init
+[2026-12-27T14:53:11Z] [R09syn_SVPD] step 14: E=-304.7759332 maxF=0.00098 (comp=0.00072) nNeg=1 eval=-0.0399 dCH=(1.234,1.538) O3H2=1.852 O2H2=0.983 trust=0.140 47.8s
+[2026-12-27T14:54:26Z] [HSPLIT ts-a] SCF+grad (67.8s) E=-304.77593324 maxF=0.000922 dip=5.692 D
+[2026-12-27T14:57:17Z] [HSPLIT ts-a] de_solvent done in 170.4s
+[2026-12-27T14:59:22Z] [HSPLIT ts-a] de_part+de_nuc done in 125.5s; saving...
+[2026-12-27T14:59:22Z] [HSPLIT ts-a DONE] total=363.8s
+[2026-12-27T15:01:28Z] [HSPLIT ts-b] make_h1 done in 69.7s; shape=(10, 3, 149, 149)
+[2026-12-27T15:01:30Z] [HSPLIT ts-b DONE] total=122.6s
+[2026-12-27T15:04:55Z] [SP TS_R09_syn] (191.6s) E78=-305.11041447 E60=-305.10998578 dip=5.612/5.598 D
+[2026-12-27T15:05:25Z] [ANALYZE] Wrote results/rung4_self_copying_loop/exp24_s1_cannizzaro_syn.json | ts_verified=False irc_verified=False spont_PT=False | syn dG298=12.209 vs anti 11.660 (ddG=+0.548) k_syn/k_anti=0.333

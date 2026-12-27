@@ -1,0 +1,68 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "run_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PARTIAL",
+  "timestamp_utc": "2026-12-27T15:10:06Z",
+  "script": "src/exp24_s1_r11w1_close_irc.py",
+  "output_json": "results/rung4_self_copying_loop/exp24_s3_r11w1_close_irc.json",
+  "updated_s1_output_json": "results/rung4_self_copying_loop/exp24_s1_r11w1_close_irc.json",
+  "key_findings": [
+    "TS_R11_strecker_w1 IRC status: irc_verified=False (RC maxF=0.23550 eV/A, N_imag=None, C0-C4=3.619 A; PC maxF=0.00721 eV/A, N_imag=0, C0-C4=1.485 A).",
+    "Sprint 3 polish_minus advanced RC (CH2O...HCN...H2O) 9 accepted steps (1 rejected; 10 total exp24 steps): maxF 0.37789 -> 0.2355 eV/A, E -284.163297 -> -284.167548 Ha (dE_TS=-27.80 kcal/mol, C0-C4=3.619 A, O1-H8=1.893 A, H6-C4=1.109 A); hit 7.5-min sprint cap before <=0.015 eV/A, so RC Hessian, def2-TZVP SPs (PC=False, RC=False), and closure remain pending; irc_verified stays False.",
+    "3-body TZVP (55.5 M H2O) 298.15 K eps=78.4: dG\u2021_RRHO=37.54 (qRRHO=37.77) kcal/mol, t1/2(0.1M pfo)=6.98e+07 yr, t1/2(1M equimolar 1/kA0)=1.01e+07 yr (6.88e+07x vs uncat), 79412x faster than converged exp23 TS_F1_enol_w1 (5.54e+12 yr).",
+    "3-body TZVP (55.5 M H2O) 353.15 K eps=60.9: dG\u2021_RRHO=39.65 kcal/mol, t1/2(0.1M pfo)=7.26e+04 yr, t1/2(1M equimolar 1/kA0)=1.05e+04 yr, 3939x faster than converged exp23 TS_F1_enol_w1 (2.86e+08 yr).",
+    "Gas-phase basis ladder dE\u2021_sep (kcal/mol): B3LYP/def2-SVP=19.63, B3LYP/def2-SVPD=26.06, B3LYP/def2-TZVP=26.85, B3LYP/def2-TZVPD=28.33.",
+    "Re-verified Safdi PC Hessian note: raw unprojected 30x30 Hessian has 3 small negative TR modes [-46.46, -37.27, -26.0] cm^-1 (asym_max=8.28e-10 Ha/bohr^2); Eckart TR projection confirms N_imag=0 (f0=+38.29 cm^-1)."
+  ],
+  "quantitative_receipts": {
+    "irc_verified": false,
+    "both_endpoints_n_imag_0": false,
+    "rc_max_force_eV_A": 0.2355,
+    "pc_max_force_eV_A": 0.007213,
+    "rc_n_imag": null,
+    "pc_n_imag": 0,
+    "closure_max_kcal_mol": null,
+    "tzvp_298K_dG_bimol_55p5M_rrho_kcal_mol": 37.5369,
+    "tzvp_298K_dG_bimol_55p5M_qrrho_kcal_mol": 37.7674,
+    "tzvp_298K_t_half_1M_pfo_ln2_over_k_rrho": "6.98e+06 yr",
+    "tzvp_298K_t_half_1M_equimolar_1_over_kA0_rrho": "1.01e+07 yr",
+    "tzvp_298K_t_half_0p1M_pfo_rrho": "6.98e+07 yr",
+    "tzvp_298K_t_half_0p1M_equimolar_1_over_kA0_rrho": "1.01e+08 yr",
+    "tzvp_353K_eps60p9_dG_bimol_55p5M_rrho_kcal_mol": 39.6522,
+    "tzvp_353K_eps60p9_t_half_0p1M_pfo_rrho": "7.26e+04 yr",
+    "tzvp_353K_eps60p9_t_half_1M_equimolar_1_over_kA0_rrho": "1.05e+04 yr",
+    "rate_ratio_vs_exp23_F1_298K_0p1M": 79412.05896230189,
+    "rate_ratio_vs_exp23_F1_353K_0p1M": 3939.274247164911,
+    "bsse_jump_fwd_sep_kcal_mol": 8.0023,
+    "bsse_jump_fwd_cplx_kcal_mol": null,
+    "rc_energy_ha": -284.167547754,
+    "rc_dE_TS_svp_kcal_mol": -27.8022,
+    "rc_C0_C4_A": 3.619,
+    "rc_O1_H8_A": 1.8929,
+    "rc_H6_C4_A": 1.1088,
+    "rc_polish_s3_accepted_steps": 9,
+    "rc_polish_s3_rejected_steps": 1,
+    "rc_polish_total_exp24_steps": 10,
+    "pc_unprojected_neg_tr_modes_cm1": [
+      -46.46,
+      -37.27,
+      -26.0
+    ],
+    "pc_hess_asym_max_ha_bohr2": 8.28e-10
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-TZVP (grid=3, leb=17, def2-universal-jkfit)//DF-B3LYP/def2-SVP (grid=2, leb=17), IEF-PCM eps=78.4 (298.15 K, pKw=14.00) & eps=60.9 (353.15 K, pKw=12.60), symmetry=False, zero coordinate freezes, 1 core, max_memory=3000 MB.",
+    "3-body kinetics include [H2O]=55.5 M (-RT ln 55.5 shift), Grimme qRRHO alongside RRHO, quantum_core.choose_primary_tunneling, Smoluchowski diffusion cap, sigma=2 for CH2O & H2O, sigma=1 for HCN, HOCH2CN, RC, TS, PC.",
+    "Cross-reference synced to converged exp23 TS_F1_enol_w1 (5.54e+12 yr @ 298.15 K, 2.86e+08 yr @ 353.15 K eps=60.9).",
+    "Gas-phase CP/DF-MP2/CCSD(T) checks evaluate frozen-core correlation at PCM/def2-SVP geometries solely to diagnose SVP->TZVP BSSE.",
+    "Safdi Sprint 1 note resolved: t_half_1M_bimol_* explicitly labeled pseudo-first-order ln(2)/(k*1M) alongside exact equimolar 2nd-order 1/(k*[A0]) fields.",
+    "PC unprojected IEF-PCM Hessian shows 3 small negative TR modes [-46.46, -37.27, -26.0] cm^-1 (grid noise, asym_max=8.28e-10); Eckart projection verifies N_imag=0 (f0=+38.29 cm^-1)."
+  ],
+  "risks_or_tar_warnings": [
+    "DANGEROUSLY FAST TAR SINK: +1 H2O Strecker outruns neutral water-catalyzed formose enolization (exp23 TS_F1_enol_w1) by 79412x at 298.15 K (-9.06 kcal/mol) and 3939x at 353.15 K (-8.13 kcal/mol); even after ~1110x CH2O hydration masking at 298.15 K, Strecker still beats neutral F1 unless HCN is excluded or formose is OH-/Mg2+ catalyzed.",
+    "SVP->TZVP separated barrier jump is +8.00 kcal/mol; see bsse_svp_to_tzvp_audit.gas_phase_diagnostic for Boys-Bernardi CP and correlated verification."
+  ],
+  "next_sprint_handoff": "Resume `src/exp24_s1_r11w1_close_irc.py --stage polish_minus` from saved cart_B_matrix (maxF=0.2355 eV/A, C0-C4=3.619 A, E=-284.167548 Ha) to <=0.015 eV/A, then run `--stage hess_minus` (~6 min), `--stage sp_plus` (~2 min), `--stage sp_minus` (~2 min), and `--stage combine` to verify closure <=0.001 kcal/mol and flip irc_verified=true."
+}

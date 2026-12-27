@@ -1,0 +1,67 @@
+{
+  "sprint": 4,
+  "rung": 4,
+  "expert_id": "research_visuals_reporter",
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "brief_slot": "Morning (9:00 AM ET, 2026-12-27)",
+  "verdict": "PASS",
+  "visuals": [
+    "results/rung4_self_copying_loop/visuals/01_proton_transfer_crest_exp24.png",
+    "results/rung4_self_copying_loop/visuals/02_strecker_bsse_resolution_exp24.png",
+    "results/rung4_self_copying_loop/visuals/03_rung4_race_clock_exp24.png"
+  ],
+  "report_deliverables": [
+    "docs/report/index.html",
+    "docs/report/01_proton_transfer_crest_exp24.png",
+    "docs/report/02_strecker_bsse_resolution_exp24.png",
+    "docs/report/03_rung4_race_clock_exp24.png",
+    "results/rung4_self_copying_loop/visuals/report.md",
+    "state/latest_briefing.md"
+  ],
+  "checks_passed": {
+    "subtractive_white_canvas_no_boxes_no_matplotlib": true,
+    "rendered_2x_headless_chrome_and_inspected_via_view_file": true,
+    "zero_clipping_zero_overlap_verified_post_polish": true,
+    "verbatim_numbers_verified_against_source_jsons": true,
+    "rounding_fixes_applied_gas_jump_7p23_spread_0p45": true,
+    "preliminary_and_scan_crest_items_explicitly_hollow": true,
+    "spine_guard_check_briefing_exit_0": true,
+    "layer_a_prose_words": 199,
+    "layer_a_max_words": 230
+  },
+  "key_findings": [
+    "Generated 3 subtractive pure-#FFFFFF 2x PNG charts with inline HTML/SVG (no external URLs, no card boxes, focal blue #0B5CAD and muted terracotta #B44C2F only for leak/drain opposition).",
+    "Rendered calm full-width iPad/Safari reader at docs/report/index.html with 4-part newcomer narrative, tap-to-zoom lightbox, native comparison table, and collapsible technical receipts drawer.",
+    "state/latest_briefing.md passed scripts/spine_guard.py check-briefing cleanly (exit code 0, 199 prose words, zero banned jargon or raw energy units in Layer A)."
+  ],
+  "quantitative_receipts": {
+    "scan_crest_298K_kcal_mol": 4.4054,
+    "scan_crest_353K_kcal_mol": 4.2994,
+    "separated_product_298K_kcal_mol": -7.3784,
+    "strecker_cp_svp_kcal_mol": 28.7725,
+    "strecker_cp_svpd_kcal_mol": 28.4269,
+    "strecker_raw_tzvpd_kcal_mol": 28.3264,
+    "strecker_gas_jump_tzvp_minus_svp_kcal_mol": 7.2254,
+    "strecker_aligned_spread_kcal_mol": 0.4461,
+    "t_half_pH7_298K_base_f1_crest_ms": 2.8814,
+    "t_half_pH7_298K_cannizzaro_anti_min": 4.1978,
+    "t_half_pH7_298K_cannizzaro_anti_plus_syn_min": 3.1496,
+    "cannizzaro_parallel_multiplier_298K": 1.3328,
+    "f1_base_over_cannizzaro_anti_ratio": 87411.2,
+    "safdi_exp24_verdicts": [
+      "PASS_WITH_WARNINGS",
+      "PASS_WITH_WARNINGS",
+      "PASS"
+    ],
+    "safdi_exp24_veto_bugs": 0
+  },
+  "declared_assumptions": [
+    "OH- dependent pH 7 half-lives evaluated on the [OH-] = 10^-7 M scale; bare continuum OH- lacks explicit first-shell waters.",
+    "Preliminary scan-crest (TS_F1_enol_OH), pending-IRC cyclic syn Cannizzaro (TS_R09_cannizzaro_OH_syn), and pending-RC Strecker w1 (TS_R11_strecker_w1) are marked hollow/dashed and explicitly caveated.",
+    "No legacy cosmology files or unrelated expert cards were touched."
+  ],
+  "risks_or_tar_warnings": [
+    "Base-assisted proton transfer (+4.41 kcal/mol crest) and alkaline Cannizzaro both use bare continuum OH-; explicit microsolvation (+1 to +3 H2O) remains mandatory before ODE injection."
+  ],
+  "next_sprint_handoff": "Mirror updated docs/report/ and results/rung4_self_copying_loop/visuals/ in the next checkpoint commit; Evening brief awaits exact TS_F1_enol_OH and TS_R09_cannizzaro_OH_syn Hessians/IRC plus TS_R11_strecker_w1 RC closure."
+}

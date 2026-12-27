@@ -1,0 +1,73 @@
+{
+  "sprint": 3,
+  "rung": 4,
+  "expert_id": "water_kinetics_physicist",
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "target_id": "TS_F1_enol_OH",
+  "verdict": "PARTIAL_PASS_BOFILL_DOWN_TO_1_DOMINANT_MODE_OH_ROTATION_OPEN_TS_NOT_YET_VERIFIED",
+  "key_findings": [
+    "Resumed unconstrained Baker P-RFO + Bofill from step 2 -> step 9 (~27-35 s/step, 1 core): E dropped -0.353 kcal/mol (-304.788243 -> -304.788805 Ha; -1.522 kcal/mol vs r=0.00, +0.042 kcal/mol vs scan r=-0.80 at SVPD g=1), maxF ended at 0.1438 eV/A (down from 0.1928; step 6 spiked 0.9668 at sc=1.0, recovered at step 7 to 0.1408).",
+    "Post-step-9 Bofill Hessian collapsed ALL 3 extraneous soft negative modes: lowest 6 TR-proj eigenvalues [-0.094629, -0.000215, +0.000186, +0.002187, +0.008375, +0.013711] Ha/Bohr^2 (eval2 shrank 111x from -0.02399; only 1 mode < -1e-3, follow_overlap=0.99967).",
+    "Independent DF-B3LYP/def2-SVPD g=2/l=17 diagnostic at step 9 (72.3 s): E=-304.789562 Ha (dE_g2-g1=-0.475 kcal/mol), dip=6.075 D, rmsF=0.0398 eV/A, maxF=0.1376 eV/A (matches g=1 0.1438). Every glycolaldehyde/PT atom is <=0.069 eV/A (transferring H5=0.026 eV/A); 100% of remaining force sits on OH- (O8=0.130, H9=0.138 eV/A) rotating/approaching O4-H7 (d_OOH_H7 4.006->3.899 A, d_OOH_O4 3.390->3.331 A, dih -7.2->-13.3 deg).",
+    "Honest status: ts_verified=false and irc_verified=false retained. Exact g=1 Hessian (~407 s) + TZVPD SP pair (157-186 s) exceed the 7.5 min fast-closure cap after 240 s P-RFO + 72 s g=2 diagnostic; warm-water clocks remain Sprint 1 scan/diffusion bounds (298 K k_diff=7.00e9 M^-1 s^-1 -> t1/2=990 us @ pH 7 to 990 ns @ pH 10; scan-crest 2.41e9 M^-1 s^-1 -> 2.88 ms @ pH 7 vs verified TS_R09_cannizzaro_OH 2.75e4 M^-1 s^-1, 4.20 min @ pH 7, and canonical exp23_s1 TS_F1_enol_w1 RRHO 5.54e12 yr).",
+    "Fixed Sprint 2 Safdi audit L85 hardcode in src/exp24_s1_ts_f1_enol_oh.py via load_reference_baselines(), harmonizing exp24_s1 and exp24_s3 to read exp23_s1 RRHO (5.54e12 / 2.86e8 yr; complex 2.08e10 yr) and exp22_s2 RRHO (5.58e12 / 2.87e8 yr) / qRRHO (5.72e12 / 2.98e8 yr) dynamically."
+  ],
+  "quantitative_receipts": {
+    "ts_verified": false,
+    "irc_verified": false,
+    "all_anions_strictly_diffuse_svpd_tzvpd": true,
+    "symmetry_disabled": true,
+    "zero_fix_atoms": true,
+    "zero_pkl_files": true,
+    "safdi_s2_l85_hardcode_fixed": true,
+    "prfo_steps_done": 9,
+    "prfo_E_step9_ha_svpd_g1": -304.7888052808172,
+    "prfo_dE_step9_vs_r00_kcal_mol": -1.5224,
+    "prfo_dE_step9_vs_scan_m0p80_kcal_mol": 0.0419,
+    "prfo_dE_step9_vs_scan_p0p80_kcal_mol": 7.7386,
+    "prfo_step9_maxF_g1_eV_A": 0.143794,
+    "step9_diag_g2_E_ha": -304.7895616179037,
+    "step9_diag_g2_dE_vs_g1_kcal_mol": -0.4746,
+    "step9_diag_g2_maxF_eV_A": 0.137574,
+    "step9_diag_g2_rmsF_eV_A": 0.039767,
+    "step9_diag_g2_top_force_atom": "9_H",
+    "step9_diag_g2_H5_force_eV_A": 0.02609,
+    "step9_diag_g2_O8_force_eV_A": 0.13038,
+    "step9_diag_g2_H9_force_eV_A": 0.13757,
+    "post_step9_bofill_lowest6_evals": [
+      -0.094629,
+      -0.000215,
+      0.000186,
+      0.002187,
+      0.008375,
+      0.013711
+    ],
+    "post_step9_bofill_follow_overlap": 0.99967,
+    "step9_r_PT_A": -0.1024,
+    "step9_d_OOH_H7_A": 3.8989,
+    "step9_d_OOH_O4_A": 3.3313,
+    "step9_dih_deg": -13.33,
+    "ref_TS_R09_k_298K_M1_s1": 27520.04,
+    "ref_exp23_s1_F1_w1_RRHO_298K_yr": 5540000000000.0,
+    "ref_exp22_s2_F1_w1_RRHO_298K_yr": 5576020631904.311,
+    "ref_exp22_s2_F1_w1_qRRHO_298K_yr": 5719058769850.733,
+    "primary_artifact": "results/rung4_self_copying_loop/exp24_s3_ts_f1_enol_oh.json",
+    "updated_s1_artifact": "results/rung4_self_copying_loop/exp24_s1_ts_f1_enol_oh.json",
+    "diag_checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s3_f1_oh_step9_svpd_g2_diag.json",
+    "resume_checkpoint_prfo": "results/rung4_self_copying_loop/checkpoints/exp24_s1_f1_oh_prfo_bare.json",
+    "solver_script": "src/exp24_s1_ts_f1_enol_oh.py"
+  },
+  "declared_assumptions": [
+    "All 4 monomers evaluated apples-to-apples at DF-B3LYP/def2-TZVPD(grid=2, l=17)//def2-SVPD IEF-PCM(eps=78.4 & 60.9, aux=def2-universal-jkfit, symmetry=False).",
+    "Baker P-RFO + Bofill refinement run at DF-B3LYP/def2-SVPD IEF-PCM(eps=78.4, grid=1, leb=11, max_memory=3000 MB, 1 core); independent step-9 gradient check run at grid=2, leb=17.",
+    "Bare continuum OH- lacks explicit first-shell OH-(H2O)2..3 H-bonds, overestimating OH- basicity; +1 H2O microsolvation (--stage scan_w1) remains mandatory before ODE injection.",
+    "Temperature-dependent pKw(T) via quantum_core.water_pkw (14.00 @ 298.15 K, 12.60 @ 353.15 K) and eps(T) via quantum_core.water_dielectric_ref.",
+    "Zero FixAtoms, zero .pkl, zero /home/ paths; pure-JSON checkpoints preserved for Sprint 4."
+  ],
+  "risks_or_tar_warnings": [
+    "ts_verified=false remains open: remaining 0.138 eV/A force on OH- (O8/H9) indicates OH- is still rotating/sliding toward glycolaldehyde O4-H7 (possible intramolecular H-bond saddle or barrierless collapse into reactant/enolate complex).",
+    "Step 9 energy (-304.788805 Ha) is only +0.042 kcal/mol above scan r=-0.80 (-304.788872 Ha) at SVPD g=1; watch for collapse into reactant complex or need for +1 H2O microsolvation (--stage scan_w1) before ODE injection.",
+    "Bare continuum OH- overestimates basicity; keep bare OH- rates strictly quarantined as lower-bound diagnostics until scan_w1 is run."
+  ],
+  "next_sprint_handoff": "1) Allocate 12-min budget (1 core) to push prfo_bare with tighter trust<=0.10 Bohr (or switch to g=2, l=17 to avoid grid blips) until maxF<=0.015 eV/A, checking whether OH- settles on an H-bonded saddle or drifts to GA\u00b7OH- RC; 2) Once <=0.015 eV/A, run exact DF-B3LYP/def2-SVPD g=1 Hessian (~407 s) for N_imag==1 + def2-TZVPD SP pair (~170 s) + RRHO/qRRHO/Eckart/Wigner clocks; 3) Run unconstrained bidirectional IRC and --stage scan_w1 (+1 H2O)."
+}

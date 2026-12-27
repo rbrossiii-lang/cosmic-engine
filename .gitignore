@@ -34,3 +34,4 @@ state/.marathon_owner.json
 results/**/_ckpt*/
 results/**/_sme*_ckpt/
 results/**/*.partial.json
+results/**/checkpoints/*hsplit*.json

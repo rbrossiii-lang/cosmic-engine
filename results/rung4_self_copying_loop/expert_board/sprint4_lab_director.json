@@ -1,0 +1,29 @@
+{
+  "sprint": 4,
+  "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "lab_director",
+  "verdict": "PASS",
+  "key_findings": [
+    "Consolidated all audited Sprint 1-3 exp24 discoveries honestly via experiments/exp24_rung4_self_copying_loop.py into results/rung4_self_copying_loop/scorecard.json (exit_gate_passed remains strictly false).",
+    "Added results/**/checkpoints/*hsplit*.json to .gitignore so the 21.2 MiB resumable Step 14 Hessian checkpoint remains on disk without bloating GitHub.",
+    "Updated state/protocell_state.json, MISSION_SPINE.md, and LAB_LOG.md with exact audited numbers from Sprints 1-3 (0 veto bugs across 3 blind Safdi audits).",
+    "All 10 unit tests in tests/test_quantum_core.py passed in 1.46 s."
+  ],
+  "quantitative_receipts": {
+    "unit_tests_passed": "10/10",
+    "verified_valleys_n_imag_0": 18,
+    "verified_ts_saddles_n_imag_1": 6,
+    "irc_verified_ts_count": 4,
+    "candidates_in_progress": 2,
+    "safdi_veto_bugs_s1_to_s3": 0,
+    "exit_gate_passed": false
+  },
+  "declared_assumptions": [
+    "All unclosed TSs (TS_F1_enol_OH, TS_R09_cannizzaro_OH_syn, TS_R11_strecker_w1 RC) keep verified/irc_verified flags honestly false in scorecard.json."
+  ],
+  "risks_or_tar_warnings": [
+    "Bare IEF-PCM OH- lacks explicit first-shell waters; scan_w1 remains mandatory before plugging TS_F1_enol_OH into the Rung 4 ODE."
+  ],
+  "next_sprint_handoff": "Run Sprint #4 blind Safdi audit on scorecard consolidation + Morning research-visuals report."
+}

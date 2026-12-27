@@ -1,0 +1,48 @@
+[14:11:49Z] [C3_enolate_SVPD] Stage1 RHF/sto-3g gas seed done: steps=25, frags=1, wall=59.02s
+[14:12:49Z] [C3_alkoxide_SVPD] Stage1 RHF/sto-3g gas seed done: steps=25, frags=1, wall=59.80s
+[14:15:57Z] [erythrulose] Stage1 RHF/sto-3g gas seed done: steps=25, frags=1, wall=188.19s
+[14:15:57Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json and sprint1_quantum_chemist.json (verified_n_imag_0=0/5)
+[14:16:05Z] [dihydroxyacetone] Resuming def2-SVP g2/l17 from exp23_s1_valley_dihydroxyacetone_s2_partial.json (step=14, maxF=0.1566 eV/A)
+[14:16:05Z] [dihydroxyacetone] Loaded healthy bfgs_H (eig=[1.54, 162.42])
+[14:17:21Z] [dihydroxyacetone] S2 #15 (tol=1e-07): E=-343.33426062 maxF=0.15508 rmsF=0.06532 eV/A (wall+76.4s)
+[14:17:51Z] [dihydroxyacetone] S2 #16 (tol=1e-07): E=-343.33430256 maxF=0.11933 rmsF=0.06949 eV/A (wall+105.9s)
+[14:18:20Z] [dihydroxyacetone] S2 #17 (tol=1e-07): E=-343.33432256 maxF=0.07471 rmsF=0.04597 eV/A (wall+134.8s)
+[14:18:51Z] [dihydroxyacetone] S2 #18 (tol=1e-07): E=-343.33433599 maxF=0.08496 rmsF=0.03610 eV/A (wall+165.8s)
+[14:19:20Z] [dihydroxyacetone] S2 #19 (tol=1e-07): E=-343.33435001 maxF=0.06020 rmsF=0.03734 eV/A (wall+195.6s)
+[14:19:20Z] [dihydroxyacetone] Opt paused cleanly at step=19, maxF=0.06020, wall_total=1095.0s
+[14:19:20Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json and sprint1_quantum_chemist.json (verified_n_imag_0=0/5)
+[14:51:40Z] [dihydroxyacetone] Resuming def2-SVP g2/l17 from exp24_s1_c3c4_dihydroxyacetone_s2_partial.json (step=19, maxF=0.0602 eV/A)
+[14:51:40Z] [dihydroxyacetone] Loaded healthy bfgs_H (eig=[6.92, 160.79])
+[14:53:05Z] [dihydroxyacetone] S2 #20 (tol=1e-07): E=-343.33435694 maxF=0.05397 rmsF=0.02735 eV/A (wall+85.7s)
+[14:53:38Z] [dihydroxyacetone] S2 #21 (tol=1e-07): E=-343.33436920 maxF=0.05301 rmsF=0.03467 eV/A (wall+118.0s)
+[14:54:11Z] [dihydroxyacetone] S2 #22 (tol=1e-07): E=-343.33438156 maxF=0.08564 rmsF=0.04762 eV/A (wall+151.6s)
+[14:54:38Z] [dihydroxyacetone] S2 #23 (tol=1e-07): E=-343.33439790 maxF=0.12177 rmsF=0.05232 eV/A (wall+178.8s)
+[14:55:10Z] [dihydroxyacetone] S2 #24 (tol=1e-07): E=-343.33441590 maxF=0.08934 rmsF=0.04600 eV/A (wall+210.1s)
+[14:55:45Z] [dihydroxyacetone] S2 #25 (tol=1e-07): E=-343.33444474 maxF=0.08030 rmsF=0.05427 eV/A (wall+245.5s)
+[14:56:22Z] [dihydroxyacetone] S2 #26 (tol=1e-07): E=-343.33448178 maxF=0.10998 rmsF=0.07019 eV/A (wall+281.9s)
+[14:56:53Z] [dihydroxyacetone] S2 #27 (tol=1e-07): E=-343.33452411 maxF=0.12631 rmsF=0.06933 eV/A (wall+313.6s)
+[14:56:53Z] [dihydroxyacetone] Opt paused cleanly at step=27, maxF=0.12631, wall_total=1408.6s
+[14:57:07Z] [dihydroxyacetone] Resuming def2-SVP g2/l17 from exp24_s1_c3c4_dihydroxyacetone_s2_partial.json (step=27, maxF=0.1263 eV/A)
+[14:57:07Z] [dihydroxyacetone] Loaded healthy bfgs_H (eig=[0.70, 148.74])
+[14:58:19Z] [dihydroxyacetone] S2 #28 (tol=1e-07): E=-343.33454363 maxF=0.04821 rmsF=0.03376 eV/A (wall+72.6s)
+[14:58:48Z] [dihydroxyacetone] S2 #29 (tol=1e-07): E=-343.33455185 maxF=0.05799 rmsF=0.03121 eV/A (wall+101.6s)
+[14:59:14Z] [dihydroxyacetone] S2 #30 (tol=1e-07): E=-343.33455798 maxF=0.06769 rmsF=0.03189 eV/A (wall+127.4s)
+[14:59:44Z] [dihydroxyacetone] S2 #31 (tol=1e-07): E=-343.33456252 maxF=0.03084 rmsF=0.01967 eV/A (wall+157.5s)
+[15:00:16Z] [dihydroxyacetone] S2 #32 (tol=1e-07): E=-343.33456596 maxF=0.02858 rmsF=0.01778 eV/A (wall+189.0s)
+[15:00:16Z] [dihydroxyacetone] Opt paused cleanly at step=32, maxF=0.02858, wall_total=1597.6s
+[15:00:24Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json, exp24_s2_c3c4_valleys.json, and sprint2_quantum_chemist.json (verified_n_imag_0=0/5)
+[15:03:36Z] [dihydroxyacetone] Resuming def2-SVP g2/l17 from exp24_s1_c3c4_dihydroxyacetone_s2_partial.json (step=32, maxF=0.0286 eV/A)
+[15:03:36Z] [dihydroxyacetone] Loaded healthy bfgs_H (eig=[8.55, 154.31])
+[15:05:00Z] [dihydroxyacetone] S2 #33 (tol=1e-09): E=-343.33456753 maxF=0.02658 rmsF=0.01464 eV/A (wall+84.2s)
+[15:05:43Z] [dihydroxyacetone] S2 #34 (tol=1e-09): E=-343.33457080 maxF=0.02883 rmsF=0.01774 eV/A (wall+127.3s)
+[15:06:18Z] [dihydroxyacetone] S2 #35 (tol=1e-09): E=-343.33457257 maxF=0.02314 rmsF=0.01707 eV/A (wall+162.2s)
+[15:06:57Z] [dihydroxyacetone] S2 #36 (tol=1e-09): E=-343.33457620 maxF=0.03545 rmsF=0.02080 eV/A (wall+201.3s)
+[15:07:34Z] [dihydroxyacetone] S2 #37 (tol=1e-09): E=-343.33458131 maxF=0.03772 rmsF=0.02398 eV/A (wall+238.4s)
+[15:08:08Z] [dihydroxyacetone] S2 #38 (tol=1e-09): E=-343.33458528 maxF=0.03031 rmsF=0.01988 eV/A (wall+272.6s)
+[15:08:08Z] [dihydroxyacetone] Opt paused cleanly at step=38, maxF=0.03031, wall_total=1870.2s
+[15:08:19Z] [dihydroxyacetone] Resuming def2-SVP g2/l17 from exp24_s1_c3c4_dihydroxyacetone_s2_partial.json (step=38, maxF=0.0303 eV/A)
+[15:08:19Z] [dihydroxyacetone] Loaded healthy bfgs_H (eig=[1.58, 178.91])
+[15:09:41Z] [dihydroxyacetone] S2 #39 (tol=1e-07): E=-343.33458690 maxF=0.03336 rmsF=0.01478 eV/A (wall+81.8s)
+[15:10:12Z] [dihydroxyacetone] S2 #40 (tol=1e-07): E=-343.33458864 maxF=0.02652 rmsF=0.01539 eV/A (wall+113.6s)
+[15:10:12Z] [dihydroxyacetone] Opt paused cleanly at step=40, maxF=0.02652, wall_total=1983.8s
+[15:10:12Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json, exp24_s3_c3c4_valleys.json, and sprint3_quantum_chemist.json (verified_n_imag_0=0/5)

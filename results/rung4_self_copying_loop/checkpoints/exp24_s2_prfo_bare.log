@@ -1,0 +1,6 @@
+[14:51:55] [prfo_bare] Single-SCF + grad + exact initial Hessian (g=1, l=11)...
+[14:52:36] [prfo_bare] Init SCF+grad done in 41.2s: E=-304.7863791 maxF=0.52561 eV/A dip=5.269 D
+[14:59:23] [prfo_bare] Initial Hessian done in 407.4s: n_imag=4, imag=[-1112.306, -194.857, -151.19, -109.811], low_real=[131.758, 312.375, 385.316]
+[14:59:53] [prfo_bare] step 01: E=-304.7876222 maxF=0.21024 nNeg=4 eval=-0.0945 r=-0.044 dCH=1.3009 dHO=1.3452 29.8s
+[15:00:24] [prfo_bare] step 02: E=-304.7882426 maxF=0.19281 nNeg=4 eval=-0.0946 r=-0.088 dCH=1.2868 dHO=1.3743 30.9s
+[15:00:24] [prfo_bare] Wall budget reached at step 2.

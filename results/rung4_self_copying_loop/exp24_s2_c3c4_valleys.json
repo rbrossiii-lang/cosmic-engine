@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0-exp24-s2",
+  "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
+  "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "sprint": 2,
+  "expert_id": "quantum_chemist",
+  "generated_utc": "2026-12-27T15:00:24Z",
+  "exp23_seed_method_label_fixed": true,
+  "s2_partial_symbols_persisted": true,
+  "method_neutral_opt_hess": "DF-B3LYP/def2-SVP + IEF-PCM(eps=78.4, leb=17, grid=2, def2-universal-jkfit)",
+  "method_anion_opt_hess": "DF-B3LYP/def2-SVPD + IEF-PCM(eps=78.4, leb=17, grid=2, def2-universal-jkfit)",
+  "method_sp_neutral": "DF-B3LYP/def2-TZVP & def2-TZVPD + IEF-PCM(eps=78.4 & 60.9, leb=17, grid=3, def2-universal-jkfit)",
+  "method_sp_anion": "DF-B3LYP/def2-TZVPD + IEF-PCM(eps=78.4 & 60.9, leb=17, grid=3, def2-universal-jkfit)",
+  "zero_non_diffuse_anion_energies": true,
+  "zero_hardcoded_home_paths": true,
+  "symmetry_flag": false,
+  "dipole_origin": "center_of_mass",
+  "status_by_species": {
+    "glyceraldehyde": {
+      "stage": "s2_partial_from_exp23",
+      "basis_opt": "def2-SVP",
+      "basis_sp_primary": "def2-TZVP",
+      "charge": 0,
+      "verified_n_imag_0": false,
+      "max_force_eV_A": 0.270028,
+      "opt2_steps": 14,
+      "E_opt_ha": -343.3250086853965,
+      "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp23_s1_valley_glyceraldehyde_s2_partial.json"
+    },
+    "dihydroxyacetone": {
+      "stage": "s2_partial",
+      "basis_opt": "def2-SVP",
+      "basis_sp_primary": "def2-TZVP",
+      "charge": 0,
+      "verified_n_imag_0": false,
+      "max_force_eV_A": 0.028578,
+      "rms_force_eV_A": 0.017784,
+      "opt2_steps": 32,
+      "E_opt_ha": -343.33456596237204,
+      "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_dihydroxyacetone_s2_partial.json"
+    },
+    "C3_enolate_SVPD": {
+      "stage": "s1_seed_ready",
+      "basis_opt": "def2-SVPD",
+      "basis_sp_primary": "def2-TZVPD",
+      "charge": -1,
+      "verified_n_imag_0": false,
+      "opt1_steps": 25,
+      "n_fragments_after_s1": 1,
+      "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_C3_enolate_SVPD_s1_seed.json"
+    },
+    "C3_alkoxide_SVPD": {
+      "stage": "s1_seed_ready",
+      "basis_opt": "def2-SVPD",
+      "basis_sp_primary": "def2-TZVPD",
+      "charge": -1,
+      "verified_n_imag_0": false,
+      "opt1_steps": 25,
+      "n_fragments_after_s1": 1,
+      "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_C3_alkoxide_SVPD_s1_seed.json"
+    },
+    "erythrulose": {
+      "stage": "s1_seed_ready",
+      "basis_opt": "def2-SVP",
+      "basis_sp_primary": "def2-TZVP",
+      "charge": 0,
+      "verified_n_imag_0": false,
+      "opt1_steps": 25,
+      "n_fragments_after_s1": 1,
+      "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_c3c4_erythrulose_s1_seed.json"
+    }
+  },
+  "valleys_completed": [],
+  "valleys_opt_converged": [],
+  "valleys_verified_n_imag_0": [],
+  "valleys_seeded_or_further": [
+    "glyceraldehyde",
+    "dihydroxyacetone",
+    "C3_enolate_SVPD",
+    "C3_alkoxide_SVPD",
+    "erythrulose"
+  ],
+  "c3_c4_valleys": {},
+  "c3_c4_reaction_thermochemistry": {}
+}
