@@ -1,0 +1,65 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "quantum_chemist",
+  "verdict": "PARTIAL",
+  "key_findings": [
+    "glyceraldehyde (C3H6O3, q=0, def2-SVP->def2-TZVP): N_imag=0, maxF=0.01483 eV/A, E_TZVPD(78.4)=-343.737061 Ha.",
+    "dihydroxyacetone (C3H6O3, q=0, def2-SVP->def2-TZVP): N_imag=0, maxF=0.00571 eV/A, E_TZVPD(78.4)=-343.748834 Ha.",
+    "glyceraldehyde_to_dihydroxyacetone: dG(298K,eps=78.4)=-9.20 (RRHO) / -8.62 (qRRHO) kcal/mol; dG(353K,eps=60.9)=-9.49 / -8.72 kcal/mol.",
+    "glycolaldehyde_plus_CH2O_to_glyceraldehyde: dG(298K,eps=78.4)=+2.50 (RRHO) / +2.57 (qRRHO) kcal/mol; dG(353K,eps=60.9)=+4.24 / +4.36 kcal/mol.",
+    "glycolaldehyde_plus_CH2O_to_dihydroxyacetone: dG(298K,eps=78.4)=-6.71 (RRHO) / -6.04 (qRRHO) kcal/mol; dG(353K,eps=60.9)=-5.25 / -4.37 kcal/mol.",
+    "C3_aldol_alkoxide_SVPD saved cleanly as s1_partial checkpoint (maxF=0.1413 eV/A) for Sprint #2."
+  ],
+  "quantitative_receipts": {
+    "n_valleys_completed": 2,
+    "n_valleys_verified_n_imag_0": 2,
+    "verified_valley_names": [
+      "glyceraldehyde",
+      "dihydroxyacetone"
+    ],
+    "n_anions_strictly_diffuse_svpd_tzvpd": 0,
+    "zero_non_diffuse_anion_energies": true,
+    "partial_checkpoints": {
+      "C3_aldol_alkoxide_SVPD": {
+        "stage": "s1_partial",
+        "opt1_steps": 12,
+        "max_force_eV_A": 0.14129650524904783,
+        "E_s1_ha": -342.86477294452754,
+        "checkpoint": "results/rung4_self_copying_loop/checkpoints/exp24_s1_valley_C3_aldol_alkoxide_SVPD_s1_partial.json"
+      }
+    },
+    "reactions_dG_kcal_mol": {
+      "glyceraldehyde_to_dihydroxyacetone": {
+        "dG_298K_rrho": -9.2048,
+        "dG_298K_qrrho": -8.6158,
+        "dG_353K_eps60p9_rrho": -9.4873,
+        "dG_353K_eps60p9_qrrho": -8.7219
+      },
+      "glycolaldehyde_plus_CH2O_to_glyceraldehyde": {
+        "dG_298K_rrho": 2.4989,
+        "dG_298K_qrrho": 2.5724,
+        "dG_353K_eps60p9_rrho": 4.2383,
+        "dG_353K_eps60p9_qrrho": 4.355
+      },
+      "glycolaldehyde_plus_CH2O_to_dihydroxyacetone": {
+        "dG_298K_rrho": -6.7059,
+        "dG_298K_qrrho": -6.0434,
+        "dG_353K_eps60p9_rrho": -5.249,
+        "dG_353K_eps60p9_qrrho": -4.3669
+      }
+    }
+  },
+  "declared_assumptions": [
+    "PySCF symmetry=False, zero coordinate freezes, DF-B3LYP/def2-universal-jkfit, IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), 1 M aqueous standard state.",
+    "Strict diffuse anion tier: def2-SVPD opt/Hessian + def2-TZVPD(grid=3, leb=17) SP for all q=-1 species (zero non-diffuse evaluations on anions).",
+    "glycolaldehyde_enolate_SVPD and CH2O SPs recomputed at identical def2-TZVPD(grid=3, leb=17) tier so reaction energies have zero grid/basis mismatch.",
+    "Bare-anion continuum IEF-PCM omits explicit first-shell water H-bonds; conformer search limited to single unpinned relaxed minimum per species."
+  ],
+  "risks_or_tar_warnings": [
+    "C3/C4 polyols and alkoxides possess multiple intramolecular H-bond conformers; lowest-energy conformer screening and microsolvation remain future checks.",
+    "exp23_s1_cannizzaro_irc_and_c3c4_valleys.py stale seed_method metadata fixed to accurately state 'gas RHF/sto-3g pre-clean'."
+  ],
+  "next_sprint_handoff": "Resume saved checkpoint(s) for ['C3_aldol_alkoxide_SVPD', 'C3_enolate_SVPD', 'erythrulose'] in Sprint #2, and proceed with CCSD(T)/def2-SVPD cross-check on DHA vs GA and TS_F2_aldol_enolate_CH2O IRC."
+}

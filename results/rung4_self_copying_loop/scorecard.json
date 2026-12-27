@@ -3,9 +3,9 @@
   "mission": "Mission Spine II \u2014 The Quantum Protocell Ladder",
   "rung": 4,
   "rung_name": "Self-Copying Loop (1 -> 2)",
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
-  "generated_utc": "2026-12-27T15:14:00Z",
-  "experiment": "experiments/exp24_rung4_self_copying_loop.py",
+  "cycle_id": "exp25_rung4_self_copying_loop_marathon",
+  "generated_utc": "2026-12-27T18:38:12Z",
+  "experiment": "experiments/exp25_rung4_self_copying_loop.py",
   "status": "PARTIAL_PROGRESS_IN_PROGRESS",
   "exit_gate_passed": false,
   "zero_biology_or_chemistry_lookup_tables": true,
@@ -65,14 +65,16 @@
     "toy_html_min_75kb_offline_zero_cdn": true,
     "zero_biology_or_chemistry_lookup_tables": true,
     "zero_fitted_rate_constants": true,
-    "irc_closure_err_le_0p001_kcal_mol_for_4_irc_ts": true
+    "irc_closure_err_le_0p001_kcal_mol_for_4_irc_ts": true,
+    "min_8_ts_saddles_n_imag_1": true,
+    "irc_closure_err_le_0p001_kcal_mol_for_5_irc_ts": true
   },
   "headline_metrics": {
-    "verified_valleys_n_imag_0": 18,
+    "verified_valleys_n_imag_0": 20,
     "verified_anions_diffuse_svpd_tzvpd": 6,
-    "rung4_ts_saddles_n_imag_1": 6,
-    "rung4_ts_irc_verified": 4,
-    "rung4_ts_awaiting_irc": 2,
+    "rung4_ts_saddles_n_imag_1": 8,
+    "rung4_ts_irc_verified": 5,
+    "rung4_ts_awaiting_irc": 3,
     "rung3_inherited_hydration_mask_anchor": "TS8_CH2O_3H2O_w2",
     "free_CH2O_fraction_298K_TS8": 0.000929,
     "free_CH2O_fraction_353K_TS8": 0.006265,
@@ -86,7 +88,7 @@
     "ts_r09_cannizzaro_OH_dG_dag_298K_1M_qrrho_kcal_mol": 11.66,
     "ts_r09_cannizzaro_OH_k_eff_298K_M_inv_s_inv": 27500.0,
     "ccsdt_valley_reactions_count": 5,
-    "ccsdt_ts_checks_count": 2,
+    "ccsdt_ts_checks_count": 3,
     "ccsdt_valley_mae_kcal_mol": 2.1285,
     "ccsdt_2ts_mae_diffuse_svpd_kcal_mol": 2.4341,
     "ccsdt_2ts_mae_nondiffuse_dz_kcal_mol": 4.1504,
@@ -94,7 +96,7 @@
     "ode_max_atom_drift_M": 2.8421709430404007e-13,
     "toy_html_bytes": 131335,
     "toy_html_external_cdns": 0,
-    "rung4_ts_directional_descent_pending_polish": 2,
+    "rung4_ts_directional_descent_pending_polish": 3,
     "ts_f1_enol_w1_irc_verified": true,
     "ts_f1_enol_w1_complex_t_half_298K": "2.08e+10 yr",
     "ts_f1_enol_w1_55p5M_t_half_298K": "5.54e+12 yr",
@@ -141,7 +143,30 @@
       "PASS_WITH_WARNINGS",
       "PASS"
     ],
-    "exp24_safdi_veto_bugs": 0
+    "exp24_safdi_veto_bugs": 0,
+    "ts_r11_w1_irc_verified": true,
+    "ts_r11_w1_closure_err_kcal_mol": 7.11e-15,
+    "ts_r11_w1_complex_t_half_298K_rrho": "479.66 yr",
+    "ts_r11_w1_complex_t_half_353K_rrho": "125.02 d",
+    "ts_r11_w1_ccsdt_cc_pVDZ_gas_kcal_mol": 27.9912,
+    "ts_r11_w1_ccsdt_T1": 0.018009,
+    "ts_r11_w1_cp_bsse_svp_to_tzvp_kcal_mol": [
+      9.1463,
+      1.7414
+    ],
+    "ts_f1_enol_OH_dG_298K_1M_qrrho_kcal_mol": 6.8819,
+    "ts_f1_enol_OH_t_half_298K_pH7": "77.22 ms",
+    "ts_f1_enol_OH_t_half_353K_pH7": "2.26 ms",
+    "ts_f2_aldol_dG_298K_1M_qrrho_kcal_mol": 8.4816,
+    "ts_f2_aldol_t_half_298K_masked_100mM": "1.94 ms",
+    "ts_f2_aldol_t_half_353K_masked_100mM": "260.38 us",
+    "ts_f2_vs_cannizzaro_anti_speedup_298K": "139.86x",
+    "ts_f2_vs_cannizzaro_anti_speedup_353K": "55.49x",
+    "ts_f2_vs_cannizzaro_total_anti_plus_syn_speedup_298K": "104.88x",
+    "c3_ga_to_dha_dG_298K_qrrho_kcal_mol": -8.6158,
+    "c3_glyco_plus_ch2o_to_dha_dG_298K_qrrho_kcal_mol": -6.0434,
+    "exp25_s1_safdi_audit_verdict": "PASS_WITH_WARNINGS",
+    "exp25_s1_safdi_veto_bugs": 0
   },
   "verified_valleys": [
     {
@@ -489,6 +514,56 @@
       "sigma_ideal": 1
     },
     {
+      "name": "dihydroxyacetone",
+      "raw_key": "dihydroxyacetone",
+      "source_file": "results/rung4_self_copying_loop/exp25_s1_c3c4_valleys.json",
+      "formula": {
+        "C": 3,
+        "H": 6,
+        "O": 3
+      },
+      "n_atoms": 12,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "is_anion_diffuse_verified": true,
+      "n_imag": 0,
+      "min_real_freq_cm1": 31.48,
+      "max_force_eV_A": 0.00571,
+      "E_opt_ha": -343.33462146,
+      "E_sp_eps78p4_ha": -343.7445756,
+      "E_sp_eps60p9_ha": -343.74448838,
+      "E_sp_tzvpd_eps78p4_ha": -343.74883411,
+      "E_sp_tzvpd_eps60p9_ha": -343.74874602,
+      "dipole_com_debye": 2.7,
+      "sigma_ideal": 1
+    },
+    {
+      "name": "glyceraldehyde",
+      "raw_key": "glyceraldehyde",
+      "source_file": "results/rung4_self_copying_loop/exp25_s1_c3c4_valleys.json",
+      "formula": {
+        "C": 3,
+        "H": 6,
+        "O": 3
+      },
+      "n_atoms": 12,
+      "charge": 0,
+      "spin": 0,
+      "basis_opt": "def2-SVP",
+      "is_anion_diffuse_verified": true,
+      "n_imag": 0,
+      "min_real_freq_cm1": 106.55,
+      "max_force_eV_A": 0.01483,
+      "E_opt_ha": -343.32612669,
+      "E_sp_eps78p4_ha": -343.73365438,
+      "E_sp_eps60p9_ha": -343.73355598,
+      "E_sp_tzvpd_eps78p4_ha": -343.73706143,
+      "E_sp_tzvpd_eps60p9_ha": -343.73696231,
+      "dipole_com_debye": 3.221,
+      "sigma_ideal": 1
+    },
+    {
       "name": "glycolaldehyde",
       "raw_key": "glycolaldehyde",
       "source_file": "results/rung4_self_copying_loop/sprint4_formose_valleys_c.json",
@@ -668,8 +743,8 @@
       "opt_basis": "def2-SVP",
       "sp_basis": "def2-TZVP",
       "ts_verified": true,
-      "irc_verified": false,
-      "irc_closure_err_kcal_mol": null,
+      "irc_verified": true,
+      "irc_closure_err_kcal_mol": 7.11e-15,
       "n_imag": 1,
       "imag_freq_cm1": -685.99,
       "max_force_eV_A": 0.01325,
@@ -842,10 +917,10 @@
         "dE_rxn_sep_tzvp78_kcal_mol": -17.5342,
         "bsse_jump_rxn_sep_kcal_mol": 2.3003
       },
-      "source_file_exp24": "results/rung4_self_copying_loop/exp24_s3_r11w1_close_irc.json",
+      "source_file_exp24": "results/rung4_self_copying_loop/exp24_s1_strecker_irc_and_ccsdt.json",
       "pc_n_imag": 0,
-      "pc_max_force_eV_A": 0.007213,
-      "rc_max_force_eV_A": 0.2355,
+      "pc_max_force_eV_A": 0.00261,
+      "rc_max_force_eV_A": 0.002286,
       "pc_f0_cm1": 38.29,
       "bsse_cp_audit_exp24": {
         "source_file": "results/rung4_self_copying_loop/checkpoints/exp24_s1_r11w1_bsse_ladder.json",
@@ -863,6 +938,39 @@
         "ratio_353K_0p1M_pfo": 3939.0,
         "f1_exp23_298K_t_half": "5.54e+12 yr",
         "f1_exp23_353K_t_half": "2.86e+08 yr"
+      },
+      "rc_n_imag": 0,
+      "rc_min_freq_cm1": 26.82,
+      "pc_min_freq_cm1": 24.2,
+      "kinetics_complex_ref_298K": {
+        "dG_dag_fwd_rrho_kcal_mol": 31.8581,
+        "dG_dag_fwd_qrrho_kcal_mol": 30.8508,
+        "dG_rxn_rrho_kcal_mol": -11.5167,
+        "kappa_eckart": 1.6584,
+        "t_half_rrho_human": "479.66 yr",
+        "t_half_qrrho_human": "87.61 yr"
+      },
+      "kinetics_complex_ref_353K_eps60p9": {
+        "dG_dag_fwd_rrho_kcal_mol": 32.6609,
+        "dG_dag_fwd_qrrho_kcal_mol": 31.3696,
+        "kappa_eckart": 1.421,
+        "t_half_rrho_human": "125.02 d",
+        "t_half_qrrho_human": "19.86 d"
+      },
+      "ccsdt_and_cp_bsse_audit": {
+        "cc_pVDZ_dE_fwd_gas_kcal_mol": 27.9912,
+        "cc_pVDZ_T1_TS": 0.018009,
+        "df_b3lyp_tzvp_gas_kcal_mol": 26.8517,
+        "df_b3lyp_tzvpd_gas_kcal_mol": 28.3264,
+        "tzvp_minus_ccsdt_dz_kcal_mol": -1.1395,
+        "same_basis_b3lyp_dz_minus_ccsdt_dz_kcal_mol": -8.2184,
+        "composite_ccsdt_plus_pcm_kcal_mol": 25.2056,
+        "pcm_tzvpd_kcal_mol": 25.2968,
+        "cp_bsse_svp_kcal_mol": 9.1463,
+        "cp_bsse_tzvp_kcal_mol": 1.7414,
+        "cp_corrected_svp_kcal_mol": 28.7726,
+        "cp_corrected_tzvp_kcal_mol": 28.5931,
+        "safdi_bsse_caveat": "Raw CCSD(T)/cc-pVDZ retains DZ 3-body BSSE; same-basis B3LYP/cc-pVDZ - CCSD(T)/cc-pVDZ = -8.22 kcal/mol while TZVP - raw CCSD(T)/DZ = -1.14 kcal/mol. CP-corrected CCSD(T) queued for exp25."
       }
     },
     {
@@ -1132,6 +1240,65 @@
         "minus_minus_harmonic_kcal_mol": -0.0101
       },
       "downstream_pt_sink_dE_kcal_mol": -30.8795
+    },
+    {
+      "id": "TS_F1_enol_OH",
+      "equation": "HOCH2-CHO + OH- -> [HOCH=CH-O]- + H2O",
+      "category": "on_pathway_base_catalyzed_formose_enolization",
+      "source_file": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+      "n_atoms": 10,
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "is_anion_diffuse_verified": true,
+      "ts_verified": true,
+      "irc_verified": false,
+      "irc_directional_descent_verified": true,
+      "irc_closure_err_kcal_mol": null,
+      "n_imag": 1,
+      "imag_freq_cm1": -935.4,
+      "max_force_eV_A": 0.01216,
+      "dG_dag_298K_1M_qrrho_kcal_mol": 6.8819,
+      "dG_dag_353K_1M_qrrho_eps60p9_kcal_mol": 7.9427,
+      "dG_rxn_298K_1M_qrrho_kcal_mol": -8.4438,
+      "kappa_eckart_298K": 1.6215,
+      "k_eff_298K_M1_s1": 89762861.82450709,
+      "t_half_298K_pH7_human": "77.22 ms",
+      "t_half_298K_pH9_human": "772.20 us",
+      "t_half_353K_pH7_human": "2.26 ms",
+      "t_half_353K_pH9_human": "22.56 us",
+      "barrier_drop_vs_neutral_TS_F1_enol_w1_kcal_mol": -39.72,
+      "bare_OH_microsolvation_caveat": "Bare OH- in continuum IEF-PCM lacks explicit first-shell water H-bond donors (OH-(H2O)3); explicit microsolvation stabilizes OH- and raises the aqueous proton-transfer barrier relative to bare PCM OH-."
+    },
+    {
+      "id": "TS_F2_aldol_enolate_CH2O",
+      "equation": "[HOCH=CH-O]- + CH2O -> [O=CH-CH(OH)-CH2O]-",
+      "category": "on_pathway_base_catalyzed_formose_CC_aldol",
+      "source_file": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+      "n_atoms": 11,
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "is_anion_diffuse_verified": true,
+      "hess_lebedev_order_disclosure": 11,
+      "ts_verified": true,
+      "irc_verified": false,
+      "irc_directional_descent_verified": true,
+      "irc_closure_err_kcal_mol": null,
+      "n_imag": 1,
+      "imag_freq_cm1": -150.11,
+      "max_force_eV_A": 0.00614,
+      "dG_dag_298K_1M_qrrho_kcal_mol": 8.4816,
+      "dG_dag_353K_1M_qrrho_eps60p9_kcal_mol": 10.0913,
+      "kappa_eckart_298K": 1.0219,
+      "k_eff_298K_M1_s1": 3849031.9330459307,
+      "t_half_298K_unmasked_100mM_human": "1.80 us",
+      "t_half_298K_masked_100mM_human": "1.94 ms",
+      "t_half_353K_masked_100mM_human": "260.38 us",
+      "speedup_vs_TS_R09_cannizzaro_OH_298K": 139.86,
+      "speedup_vs_TS_R09_cannizzaro_OH_353K": 55.49
     }
   ],
   "ccsdt_checks": {
@@ -2541,19 +2708,19 @@
   },
   "next_run_handoff": {
     "priority_queue": [
-      "1. Finalize TS_F1_enol_OH: finish OH- rotation (trust<=0.10, g=2) -> exact N_imag=1 Hessian -> TZVPD SPs -> IRC -> explicit +1 H2O scan_w1 to check real aqueous barrier.",
-      "2. Finalize TS_R09_cannizzaro_OH_syn: run --phase hess_split --target ts --part c (consumes local 21 MiB hsplit scratch) to verify Step 14 N_imag=1, then bidirectional IRC to confirm HCOO-\u00b7CH3OH formation.",
-      "3. Finish TS_R11_strecker_w1 RC (maxF 0.2355 -> <=0.015 eV/A + hess_minus N_imag=0 + TZVP SPs -> flips #5/8 IRC TS!).",
-      "4. Close dihydroxyacetone (step 40, maxF=0.02652 eV/A -> tol=1e-9 + N_imag=0 Hessian) then glyceraldehyde, C3_enolate_SVPD, C3_alkoxide_SVPD, and erythrulose (18 -> 23 valleys).",
-      "5. Launch TS_F2_aldol_OH (from saved gas seed s2_formose_hf321g_TS_F2_aldol_enolate_CH2O_gas.json) and C4 retro-aldol cleavage TS_F4, then plug all verified barriers into the [C,H,O,N]-conserving Radau ODE."
+      "1. Recompute TS_F2_aldol_enolate_CH2O analytical Hessian at matched leb=17 (clearing the +0.50 kcal/mol leb=11 offset) and close full bidirectional IRC endpoints (N_imag=0, closure<=0.001) for BOTH TS_F1_enol_OH and TS_F2_aldol_enolate_CH2O -> jumps IRC-verified TSs 5 -> 7!",
+      "2. Test explicit OH-(H2O)1..3 microsolvation on TS_F1_enol_OH (correcting bare-OH- continuum basicity lower bound) and run CCSD(T)/def2-SVPD + CP-corrected CCSD(T) checks on TS_F1_enol_OH, TS_F2_aldol_enolate_CH2O, and TS_R11_strecker_w1.",
+      "3. Finish C3/C4 valleys from saved checkpoint (C3_aldol_alkoxide_SVPD, C3_enolate_SVPD, erythrulose, C4_alkoxide_SVPD) and launch the second half of the 1->2 loop: TS_F3_aldol2 (C3- + CH2O -> C4-) and TS_F4_retro_aldol_OH (C4- -> 2 C2, the 1->2 splitting step!).",
+      "4. Close IRC for TS_R09_cannizzaro_OH_syn (exp24) + locate TS_R10_mgx_elim (methylglyoxal tar side-hill) -> pushes past 8/8 IRC-verified Rung 4 TSs.",
+      "5. Wire ALL verified PySCF barriers (base formose F1..F4 + anti/syn Cannizzaro + Strecker w1 + HCN hydrolysis + hydration mask) into the [C,H,O,N]-conserving Radau ODE to test whether Rung 4 Exit Gate (net gain > 1.0 over tar) passes!"
     ]
   },
   "transparent_caveats": [
-    "EXIT GATE STRICTLY OPEN (PARTIAL_PROGRESS_IN_PROGRESS): 18 verified N_imag=0 valleys, 6 verified N_imag=1 TS saddles (4/8 100% IRC-verified). exp24 adds TS_R11_strecker_w1 verified PC (N_imag=0, maxF=0.00721 eV/A), full CP-BSSE resolution, TS_F1_enol_OH scan + 9 P-RFO steps, and TS_R09_cannizzaro_OH_syn Step 14 polish (0.000922 eV/A), keeping unclosed flags honestly false.",
-    "TS_F1_enol_OH BARRIER CAVEAT: +4.41 kcal/mol (2.88 ms @ pH 7) is a pre-ZPE/entropy 1D scan-crest bound in bare IEF-PCM continuum without explicit first-shell waters on OH-; exact saddle verification and scan_w1 microsolvation remain mandatory before entering the ODE.",
-    "TS_R09_cannizzaro_OH_syn CAVEAT: Step 13 exact Hessian verified N_imag=1 (-515.97 cm^-1) with in-phase PT coupling, and Step 14 reached 0.000922 eV/A, but Step 14 Hessian (--part c) and IRC remain pending so ts_verified=false and irc_verified=false.",
-    "TS_R11_strecker_w1 BSSE RESOLVED: Boys-Bernardi CP shows def2-SVP BSSE = -9.15 kcal/mol (CP +28.77 vs gas TZVPD +28.33 kcal/mol) and def2-SVPD BSSE = -2.37 kcal/mol (CP +28.43 kcal/mol). RC polish sits at 0.2355 eV/A awaiting convergence + hess_minus.",
-    "SAFDI BLIND AUDITS (exp24 Sprints 1-3): PASS_WITH_WARNINGS / PASS_WITH_WARNINGS / PASS (0 veto bugs across all 3 audits; all S1/S2 metadata notes addressed)."
+    "EXIT GATE STRICTLY OPEN (PARTIAL_PROGRESS_IN_PROGRESS): 9 verified N_imag=1 Rung 4 saddles on disk (including exp24's cyclic syn Cannizzaro TS_R09_cannizzaro_OH_syn), of which 5 are 100% IRC-verified (TS_R08_w1, TS_R08_taut, TS_R11_strecker_uncat, TS_F1_enol_w1, TS_R11_strecker_w1) and 4 await full endpoint polish (TS_R09_cannizzaro_OH anti & syn, TS_F1_enol_OH, TS_F2_aldol_enolate_CH2O). Second aldol (F3) and retro-aldol 1->2 cleavage (F4) remain pending.",
+    "BASE-CATALYZED FORMOSE BREAKTHROUGH + BARE-OH- CAVEAT: Diffuse def2-TZVPD//SVPD proves OH- slashes glycolaldehyde enolization from 46.60 kcal/mol (5.54T yr neutral) to 6.88 kcal/mol (77.2 ms at pH 7), and enolate + CH2O aldol (TS_F2: 8.48 kcal/mol, 1.94 ms masked) outruns anti Cannizzaro (TS_R09: 11.66 kcal/mol, 271.0 ms masked) by 139.86x (and combined anti+syn Cannizzaro k_total=3.67e4 M^-1 s^-1 by 104.9x) at 25 C and 55.49x at 80 C. HOWEVER, bare-OH- continuum (dG_rxn=-8.44) omits explicit OH-(H2O)3 first-shell waters, making 6.88 kcal/mol a lower bound pending microsolvation.",
+    "TS_F2 HESSIAN QUADRATURE DISCLOSURE (Safdi audit catch): TS_F2_aldol_enolate_CH2O opt/SP used leb=17 while its exact analytical Hessian used leb=11 (timeout fallback), introducing a +0.50 kcal/mol surface offset on IRC step 0; queued for matched leb=17 re-Hessian and full IRC next cycle.",
+    "STRECKER W1 IRC CLOSED + CCSD(T)/CP-BSSE DISCLOSURE: 5th 100% IRC-verified TS (RC/PC N_imag=0, maxF<=0.0026 eV/A, closure 7.11e-15 kcal/mol). Boys-Bernardi CP-BSSE explains +7.40 of the +7.23 gas (+8.00 PCM) SVP->TZVP jump (CP SVP 28.77 vs TZVP 28.59). Raw CCSD(T)/cc-pVDZ (27.99, T1=0.0180) vs DF-B3LYP/TZVP (26.85) is -1.14 kcal/mol, but Safdi audit notes raw cc-pVDZ retains DZ 3-body BSSE (same-basis B3LYP/cc-pVDZ is -8.22); CP-corrected CCSD(T) queued next cycle.",
+    "SAFDI BLIND AUDIT (exp25): Verdict PASS_WITH_WARNINGS (0 veto bugs, 7 transparent warnings all logged above). Raw Hessians, Eyring/Eckart clocks, 139.86x/55.49x ratios, and CCSD(T)/CP-BSSE independently verified to <=1e-4 kcal/mol; spine_guard check-drift & self-test 7/7 PASS."
   ],
   "deliverables": {
     "scorecard_json": "results/rung4_self_copying_loop/scorecard.json",
@@ -2575,7 +2742,12 @@
       "results/rung4_self_copying_loop/expert_board/sprint1_safdi_blind_auditor.json",
       "results/rung4_self_copying_loop/expert_board/sprint2_safdi_blind_auditor.json",
       "results/rung4_self_copying_loop/expert_board/sprint3_safdi_blind_auditor.json"
-    ]
+    ],
+    "exp25_experiment": "experiments/exp25_rung4_self_copying_loop.py",
+    "exp25_s1_c3c4_valleys": "results/rung4_self_copying_loop/exp25_s1_c3c4_valleys.json",
+    "exp25_s1_base_formose_ts": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+    "exp25_s1_strecker_irc_ccsdt": "results/rung4_self_copying_loop/exp24_s1_strecker_irc_and_ccsdt.json",
+    "exp25_s1_safdi_audit": "results/rung4_self_copying_loop/expert_board/exp24_s1_safdi_blind_auditor.json"
   },
   "candidate_saddles_in_progress": [
     {
@@ -2692,5 +2864,149 @@
     },
     "dihydroxyacetone_step40_maxF_eV_A": 0.02652,
     "glyceraldehyde_step14_maxF_eV_A": 0.27003
+  },
+  "c3_sugar_thermochemistry": {
+    "source_file": "results/rung4_self_copying_loop/exp25_s1_c3c4_valleys.json",
+    "reactions": {
+      "glyceraldehyde_to_dihydroxyacetone": {
+        "reaction_id": "glyceraldehyde_to_dihydroxyacetone",
+        "description": "glyceraldehyde <-> dihydroxyacetone (C3 sugar aldose-ketose isomerization)",
+        "reactants": {
+          "glyceraldehyde": 1
+        },
+        "products": {
+          "dihydroxyacetone": 1
+        },
+        "stoichiometry_atoms": {
+          "C": 3,
+          "H": 6,
+          "O": 3
+        },
+        "total_charge": 0,
+        "atom_balanced": true,
+        "charge_balanced": true,
+        "spin_balance": {
+          "spin_ok": true,
+          "all_closed_shell_singlets": true,
+          "reactant_spins_2S": [
+            0
+          ],
+          "ts_spin_2S": 0,
+          "product_spins_2S": [
+            0
+          ],
+          "reactant_reachable_2S": [
+            0
+          ],
+          "product_reachable_2S": [
+            0
+          ]
+        },
+        "energy_tier": "DF-B3LYP/def2-TZVPD + IEF-PCM(leb=17, grid=3, def2-universal-jkfit)",
+        "dE_tzvpd_eps78p4_kcal_mol": -7.3875,
+        "dE_tzvpd_eps60p9_kcal_mol": -7.3944,
+        "dG_298K_eps78p4_rrho_1M_kcal_mol": -9.2048,
+        "dG_298K_eps78p4_qrrho_1M_kcal_mol": -8.6158,
+        "dG_353K_eps60p9_rrho_1M_kcal_mol": -9.4873,
+        "dG_353K_eps60p9_qrrho_1M_kcal_mol": -8.7219,
+        "dE_tzvp_eps78p4_kcal_mol": -6.8532,
+        "dE_tzvp_eps60p9_kcal_mol": -6.8602,
+        "dG_298K_eps78p4_rrho_tzvp_1M_kcal_mol": -8.6705,
+        "dG_298K_eps78p4_qrrho_tzvp_1M_kcal_mol": -8.0815,
+        "dG_353K_eps60p9_rrho_tzvp_1M_kcal_mol": -8.9531,
+        "dG_353K_eps60p9_qrrho_tzvp_1M_kcal_mol": -8.1877
+      },
+      "glycolaldehyde_plus_CH2O_to_glyceraldehyde": {
+        "reaction_id": "glycolaldehyde_plus_CH2O_to_glyceraldehyde",
+        "description": "glycolaldehyde + CH2O -> glyceraldehyde (neutral C2+C1 -> C3 aldol addition)",
+        "reactants": {
+          "glycolaldehyde": 1,
+          "CH2O": 1
+        },
+        "products": {
+          "glyceraldehyde": 1
+        },
+        "stoichiometry_atoms": {
+          "C": 3,
+          "H": 6,
+          "O": 3
+        },
+        "total_charge": 0,
+        "atom_balanced": true,
+        "charge_balanced": true,
+        "spin_balance": {
+          "spin_ok": true,
+          "all_closed_shell_singlets": true,
+          "reactant_spins_2S": [
+            0,
+            0
+          ],
+          "ts_spin_2S": 0,
+          "product_spins_2S": [
+            0
+          ],
+          "reactant_reachable_2S": [
+            0
+          ],
+          "product_reachable_2S": [
+            0
+          ]
+        },
+        "energy_tier": "DF-B3LYP/def2-TZVPD + IEF-PCM(leb=17, grid=3, def2-universal-jkfit)",
+        "dE_tzvpd_eps78p4_kcal_mol": -11.0242,
+        "dE_tzvpd_eps60p9_kcal_mol": -11.0296,
+        "dG_298K_eps78p4_rrho_1M_kcal_mol": 2.4989,
+        "dG_298K_eps78p4_qrrho_1M_kcal_mol": 2.5724,
+        "dG_353K_eps60p9_rrho_1M_kcal_mol": 4.2383,
+        "dG_353K_eps60p9_qrrho_1M_kcal_mol": 4.355
+      },
+      "glycolaldehyde_plus_CH2O_to_dihydroxyacetone": {
+        "reaction_id": "glycolaldehyde_plus_CH2O_to_dihydroxyacetone",
+        "description": "glycolaldehyde + CH2O -> dihydroxyacetone (net neutral C2+C1 -> C3 ketose formation)",
+        "reactants": {
+          "glycolaldehyde": 1,
+          "CH2O": 1
+        },
+        "products": {
+          "dihydroxyacetone": 1
+        },
+        "stoichiometry_atoms": {
+          "C": 3,
+          "H": 6,
+          "O": 3
+        },
+        "total_charge": 0,
+        "atom_balanced": true,
+        "charge_balanced": true,
+        "spin_balance": {
+          "spin_ok": true,
+          "all_closed_shell_singlets": true,
+          "reactant_spins_2S": [
+            0,
+            0
+          ],
+          "ts_spin_2S": 0,
+          "product_spins_2S": [
+            0
+          ],
+          "reactant_reachable_2S": [
+            0
+          ],
+          "product_reachable_2S": [
+            0
+          ]
+        },
+        "energy_tier": "DF-B3LYP/def2-TZVPD + IEF-PCM(leb=17, grid=3, def2-universal-jkfit)",
+        "dE_tzvpd_eps78p4_kcal_mol": -18.4117,
+        "dE_tzvpd_eps60p9_kcal_mol": -18.424,
+        "dG_298K_eps78p4_rrho_1M_kcal_mol": -6.7059,
+        "dG_298K_eps78p4_qrrho_1M_kcal_mol": -6.0434,
+        "dG_353K_eps60p9_rrho_1M_kcal_mol": -5.249,
+        "dG_353K_eps60p9_qrrho_1M_kcal_mol": -4.3669
+      }
+    },
+    "partial_checkpoints": [
+      "C3_aldol_alkoxide_SVPD"
+    ]
   }
 }

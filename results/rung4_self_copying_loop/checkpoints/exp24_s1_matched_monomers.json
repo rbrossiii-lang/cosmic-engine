@@ -1,0 +1,333 @@
+{
+  "complete": true,
+  "sp_method": "DF-B3LYP/def2-TZVPD IEF-PCM(grid=3, leb=17, def2-universal-jkfit, symmetry=False)",
+  "monomers": {
+    "H2O": {
+      "source": "results/rung4_self_copying_loop/sprint4_formose_valleys.json",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "coords_ang": [
+        [
+          -0.0086742,
+          -0.0658628,
+          -0.0143194
+        ],
+        [
+          0.8089466,
+          0.4055012,
+          0.204444
+        ],
+        [
+          -0.6712688,
+          0.6398753,
+          0.0228337
+        ]
+      ],
+      "charge": 0,
+      "spin": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVPD",
+      "sp_grid_level": 3,
+      "sp_lebedev_order": 17,
+      "n_imag": 0,
+      "sigma_ideal": 2,
+      "E_opt_ha": -76.36747394561608,
+      "E_tzvpd_eps78p4_ha": -76.47632922264324,
+      "E_tzvpd_eps60p9_ha": -76.4762694850636,
+      "ZPE_ha": 0.021085079264746738,
+      "G_298K_1M_rrho_eps78p4_ha": -76.46989771502818,
+      "G_298K_1M_qrrho_eps78p4_ha": -76.4698977152044,
+      "G_353K_1M_rrho_eps60p9_ha": -76.4731101797597,
+      "G_353K_1M_qrrho_eps60p9_ha": -76.47311018130245,
+      "G_353K_1M_qrrho_eps78p4_ha": -76.47316991888209
+    },
+    "CH2O": {
+      "source": "results/rung4_self_copying_loop/sprint4_formose_valleys.json",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "coords_ang": [
+        [
+          -0.6013009,
+          -0.0250412,
+          -0.0227783
+        ],
+        [
+          0.6024657,
+          0.0250756,
+          0.0228009
+        ],
+        [
+          -1.2366997,
+          0.8929177,
+          -0.0767775
+        ],
+        [
+          -1.1607442,
+          -0.9925356,
+          -0.0137011
+        ]
+      ],
+      "charge": 0,
+      "spin": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVPD",
+      "sp_grid_level": 3,
+      "sp_lebedev_order": 17,
+      "n_imag": 0,
+      "sigma_ideal": 2,
+      "E_opt_ha": -114.42091196961887,
+      "E_tzvpd_eps78p4_ha": -114.56176264573978,
+      "E_tzvpd_eps60p9_ha": -114.56172103616281,
+      "ZPE_ha": 0.026627011528306956,
+      "G_298K_1M_rrho_eps78p4_ha": -114.55313433538488,
+      "G_298K_1M_qrrho_eps78p4_ha": -114.55313434925414,
+      "G_353K_1M_rrho_eps60p9_ha": -114.55699199780265,
+      "G_353K_1M_qrrho_eps60p9_ha": -114.55699202297183,
+      "G_353K_1M_qrrho_eps78p4_ha": -114.5570336325488
+    },
+    "OH_minus_SVPD": {
+      "source": "results/rung4_self_copying_loop/sprint4_formose_valleys.json",
+      "symbols": [
+        "O",
+        "H"
+      ],
+      "coords_ang": [
+        [
+          -0.0537664,
+          0.0137708,
+          0.013984
+        ],
+        [
+          0.8533823,
+          -0.2185708,
+          -0.2219537
+        ]
+      ],
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "sp_grid_level": 3,
+      "sp_lebedev_order": 17,
+      "n_imag": 0,
+      "sigma_ideal": 1,
+      "E_opt_ha": -75.88511380186216,
+      "E_tzvpd_eps78p4_ha": -75.97074178184475,
+      "E_tzvpd_eps60p9_ha": -75.97022014344206,
+      "ZPE_ha": 0.008675873791592431,
+      "G_298K_1M_rrho_eps78p4_ha": -75.97530181950667,
+      "G_298K_1M_qrrho_eps78p4_ha": -75.97530181933465,
+      "G_353K_1M_rrho_eps60p9_ha": -75.97769515675401,
+      "G_353K_1M_qrrho_eps60p9_ha": -75.97769515659526,
+      "G_353K_1M_qrrho_eps78p4_ha": -75.97821679499795
+    },
+    "glycolaldehyde": {
+      "source": "results/rung4_self_copying_loop/sprint4_formose_valleys_c.json (+ matched grid=3 TZVPD SP)",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H"
+      ],
+      "coords_ang": [
+        [
+          -0.000483,
+          0.004585,
+          -0.036796
+        ],
+        [
+          0.171327,
+          1.199069,
+          -0.159175
+        ],
+        [
+          -1.020084,
+          -0.443012,
+          0.019872
+        ],
+        [
+          1.159013,
+          -0.950268,
+          0.049037
+        ],
+        [
+          2.388632,
+          -0.292051,
+          -0.03502
+        ],
+        [
+          1.046464,
+          -1.513854,
+          0.999601
+        ],
+        [
+          1.027368,
+          -1.69978,
+          -0.759865
+        ],
+        [
+          2.173892,
+          0.655563,
+          -0.115629
+        ]
+      ],
+      "charge": 0,
+      "spin": 0,
+      "opt_basis": "def2-SVP",
+      "sp_basis": "def2-TZVPD",
+      "sp_grid_level": 3,
+      "sp_lebedev_order": 17,
+      "n_imag": 0,
+      "sigma_ideal": 1,
+      "E_opt_ha": -228.8800319381783,
+      "E_tzvpd_eps78p4_ha": -229.1577306311831,
+      "E_tzvpd_eps60p9_ha": -229.15766445979804,
+      "grid3_minus_shardc_grid2_kcal_mol": 0.00019,
+      "ZPE_ha": 0.06063372760832497,
+      "G_298K_1M_rrho_eps78p4_ha": -229.12083121002894,
+      "G_298K_1M_qrrho_eps78p4_ha": -229.12083338513264,
+      "G_353K_1M_rrho_eps60p9_ha": -229.1261031250483,
+      "G_353K_1M_qrrho_eps60p9_ha": -229.12609702740576,
+      "G_353K_1M_qrrho_eps78p4_ha": -229.12616319879083,
+      "sp_details": {
+        "basis": "def2-TZVPD",
+        "xc": "B3LYP",
+        "solvent_model": "IEF-PCM",
+        "auxbasis": "def2-universal-jkfit",
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "n_ao": 190,
+        "E_eps78p4_ha": -229.1577306311831,
+        "E_eps60p9_ha": -229.15766445979804,
+        "delta_eps_60p9_minus_78p4_kcal_mol": 0.0415,
+        "dipole_com_eps78p4_debye": 3.4064,
+        "dipole_com_vec_eps78p4_debye": [
+          -2.1397,
+          -2.6314,
+          0.3172
+        ],
+        "dipole_com_eps60p9_debye": 3.4007,
+        "dipole_com_vec_eps60p9_debye": [
+          -2.1364,
+          -2.6269,
+          0.3167
+        ],
+        "wall_s_eps78p4": 29.77,
+        "wall_s_eps60p9": 16.86,
+        "wall_s_total": 46.63
+      }
+    },
+    "glycolaldehyde_enolate_SVPD": {
+      "source": "results/rung4_self_copying_loop/sprint4_formose_valleys_c.json (+ matched grid=3 TZVPD SP)",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "coords_ang": [
+        [
+          -0.025232,
+          0.071062,
+          -0.040748
+        ],
+        [
+          -0.132337,
+          1.376955,
+          -0.04602
+        ],
+        [
+          -0.942766,
+          -0.553324,
+          -0.067449
+        ],
+        [
+          1.15699,
+          -0.601703,
+          -0.003753
+        ],
+        [
+          2.36118,
+          0.114923,
+          0.030941
+        ],
+        [
+          1.276196,
+          -1.683237,
+          0.002726
+        ],
+        [
+          2.087132,
+          1.048286,
+          0.017026
+        ]
+      ],
+      "charge": -1,
+      "spin": 0,
+      "opt_basis": "def2-SVPD",
+      "sp_basis": "def2-TZVPD",
+      "sp_grid_level": 3,
+      "sp_lebedev_order": 17,
+      "n_imag": 0,
+      "sigma_ideal": 1,
+      "E_opt_ha": -228.41409349914312,
+      "E_tzvpd_eps78p4_ha": -228.66410340199383,
+      "E_tzvpd_eps60p9_ha": -228.6636974639527,
+      "grid3_minus_shardc_grid2_kcal_mol": -5e-05,
+      "ZPE_ha": 0.0477642903269269,
+      "G_298K_1M_rrho_eps78p4_ha": -228.63969105499478,
+      "G_298K_1M_qrrho_eps78p4_ha": -228.63969354556235,
+      "G_353K_1M_rrho_eps60p9_ha": -228.6444912096457,
+      "G_353K_1M_qrrho_eps60p9_ha": -228.6444891854553,
+      "G_353K_1M_qrrho_eps78p4_ha": -228.64489512349644,
+      "sp_details": {
+        "basis": "def2-TZVPD",
+        "xc": "B3LYP",
+        "solvent_model": "IEF-PCM",
+        "auxbasis": "def2-universal-jkfit",
+        "grid_level": 3,
+        "lebedev_order": 17,
+        "n_ao": 181,
+        "E_eps78p4_ha": -228.66410340199383,
+        "E_eps60p9_ha": -228.6636974639527,
+        "delta_eps_60p9_minus_78p4_kcal_mol": 0.2547,
+        "dipole_com_eps78p4_debye": 3.1556,
+        "dipole_com_vec_eps78p4_debye": [
+          1.6961,
+          -2.6606,
+          0.049
+        ],
+        "dipole_com_eps60p9_debye": 3.1485,
+        "dipole_com_vec_eps60p9_debye": [
+          1.6939,
+          -2.6536,
+          0.049
+        ],
+        "wall_s_eps78p4": 28.5,
+        "wall_s_eps60p9": 13.32,
+        "wall_s_total": 41.82
+      }
+    }
+  },
+  "ga_deprotonation_by_bare_OH_thermo": {
+    "equation": "HOCH2-CHO + OH- -> [HOCH=CH-O]- + H2O",
+    "dG_rxn_298K_1M_qrrho_kcal_mol": -8.4438,
+    "dG_rxn_353K_1M_qrrho_eps60p9_kcal_mol": -8.6641,
+    "caveat": "Bare continuum OH- overestimates basicity (~10-15 kcal/mol) relative to first-shell microsolvated OH-(H2O)3; see water_kinetics_physicist caveat."
+  },
+  "wall_s": 88.49
+}

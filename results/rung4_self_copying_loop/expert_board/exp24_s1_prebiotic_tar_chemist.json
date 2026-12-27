@@ -1,0 +1,61 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "run_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PASS",
+  "timestamp_utc": "2026-12-27T18:17:00Z",
+  "script": "src/exp24_s1_strecker_irc_and_ccsdt.py",
+  "output_json": "results/rung4_self_copying_loop/exp24_s1_strecker_irc_and_ccsdt.json",
+  "key_findings": [
+    "5th 100% IRC-verified Rung 4 TS closed: TS_R11_strecker_w1 (nu*=-685.99 cm^-1) connects RC CH2O...HCN...H2O (N_imag=0, f0=26.8 cm^-1, maxF=0.00229 eV/A, C0-C4=4.477 A) <-> PC HOCH2CN...H2O (N_imag=0, f0=24.2 cm^-1, maxF=0.00261 eV/A, C0-C4=1.486 A), max closure err=7.11e-15 kcal/mol.",
+    "Complex-referenced TZVP kinetics (RC->TS->PC): 298.15 K eps=78.4 dE\u2021=29.82, dG\u2021_RRHO=31.86 (qRRHO=30.85) kcal/mol, t1/2=479.66 yr (qRRHO 87.61 yr); 353.15 K eps=60.9 dG\u2021_RRHO=32.66 kcal/mol, t1/2=125.02 d.",
+    "Separated 3-body TZVP kinetics (55.5 M H2O): 298.15 K dG\u2021_bimol=37.54 kcal/mol, t1/2(1M)=6.98e+06 yr, t1/2(0.1M)=6.98e+07 yr (hydrated-masked 7.75e+10 yr), 7.94e+04x faster than exp23 converged TS_F1_enol_w1 (5.54e+12 yr) [still 71.5x faster even after 1110x CH2O hydration masking]; 353.15 K eps=60.9 t1/2(0.1M)=7.26e+04 yr.",
+    "DF-B3LYP/def2-TZVP(D) UNDERESTIMATES the gas-phase +1 H2O Strecker barrier relative to CCSD(T)/cc-pVDZ by -1.14 kcal/mol (TZVP residual -1.14 kcal/mol; same-basis cc-pVDZ residual -8.22 kcal/mol). The +8.00 kcal/mol SVP->TZVP PCM jump is dominated by 3-body basis-set superposition error (gas CP-BSSE drops from +9.15 kcal/mol at def2-SVP to +1.74 kcal/mol at def2-TZVP, accounting for +7.40 kcal/mol of the +7.23 kcal/mol gas jump; CP-corrected SVP=28.77 vs CP-corrected TZVP=28.59 kcal/mol). Composite CCSD(T)/cc-pVDZ + PCM shift = 25.21 kcal/mol (vs PCM DF-B3LYP/def2-TZVP 24.07, TZVPD 25.30 kcal/mol)."
+  ],
+  "quantitative_receipts": {
+    "irc_verified": true,
+    "rc_n_imag": 0,
+    "pc_n_imag": 0,
+    "rc_min_freq_cm1": 26.82,
+    "pc_min_freq_cm1": 24.2,
+    "rc_maxF_eV_A": 0.002286,
+    "pc_maxF_eV_A": 0.00261,
+    "max_closure_err_kcal_mol": 7.11e-15,
+    "cplx_298K_tzvp78_dG_rrho_kcal_mol": 31.8581,
+    "cplx_298K_tzvp78_t_half": "479.66 yr",
+    "cplx_353K_tzvp60_dG_rrho_kcal_mol": 32.6609,
+    "cplx_353K_tzvp60_t_half": "125.02 d",
+    "sep_298K_tzvp78_dG_55p5M_rrho_kcal_mol": 37.5369,
+    "sep_298K_tzvp78_t_half_0p1M": "6.98e+07 yr",
+    "sep_298K_tzvp78_t_half_0p1M_hydrated_masked": "7.75e+10 yr",
+    "sep_353K_tzvp60_t_half_0p1M": "7.26e+04 yr",
+    "rate_ratio_strecker_0p1M_over_F1_298K": 79412.06,
+    "rate_ratio_strecker_0p1M_masked_over_F1_298K": 71.47,
+    "ccsdt_cc_pVDZ_dE_gas_kcal_mol": 27.9912,
+    "ccsdt_cc_pVDZ_T1_TS": 0.018009,
+    "ccsdt_cc_pVDZ_D1_TS": 0.078026,
+    "ccsdt_cc_pVDZ_max_abs_t1_TS": 0.055748,
+    "ccsdt_cc_pVDZ_composite_PCM_kcal_mol": 25.2056,
+    "dft_tzvp_minus_ccsdt_cc_pVDZ_kcal_mol": -1.1395,
+    "ccsdt_def2_SVPD_completed": false,
+    "ccsdt_def2_SVPD_dE_gas_kcal_mol": null,
+    "ccsdt_def2_SVPD_T1_TS": null,
+    "ccsdt_def2_SVPD_composite_PCM_TZVPD_kcal_mol": null,
+    "dft_tzvpd_minus_ccsdt_def2_SVPD_kcal_mol": null,
+    "cp_bsse_svp_kcal_mol": 9.1463,
+    "cp_bsse_tzvp_kcal_mol": 1.7414,
+    "dft_verdict_direction": "UNDERESTIMATES"
+  },
+  "declared_assumptions": [
+    "Strictly unconstrained DF-B3LYP/def2-SVP (grid=2, leb=17, def2-universal-jkfit, symmetry=False, ZERO freezes) IEF-PCM(eps=78.4) geometry optimization & analytical Hessians; DF-B3LYP/def2-TZVP (grid=3, leb=17) single points at eps=78.4 & eps=60.9.",
+    "Gas-phase RHF/MP2/CCSD/CCSD(T) at cc-pVDZ (+ def2-SVPD if completed) with frozen 1s cores on C/N/O (H all correlated), symmetry=False, composite PCM solvation shift from DF-B3LYP/def2-TZVP(D).",
+    "3-body kinetics use [H2O]=55.5 M (-RT ln 55.5), Grimme qRRHO alongside RRHO, aligned Eckart/Wigner switch (`quantum_core.choose_primary_tunneling`), and Smoluchowski diffusion cap.",
+    "CH2O hydration masking (99.91% CH2(OH)2 at 298.15 K -> ~1110x slower free-CH2O rate) is explicitly disclosed alongside free-CH2O rates."
+  ],
+  "risks_or_tar_warnings": [
+    "At neutral pH 7, +1 H2O Strecker glycolonitrile formation outruns neutral water-assisted formose enolization TS_F1_enol_w1 by 7.94e+04x (71.5x even with 99.91% CH2O hydration masking). Self-copying requires base/metal catalysis (OH- / Mg2+) or HCN separation.",
+    "DFT residual vs CCSD(T) (UNDERESTIMATES): wire both DFT and CCSD(T)-composite sensitivity bounds into the Rung 4 mass-action ODE."
+  ],
+  "next_sprint_handoff": "Plug this 100% IRC-verified TS_R11_strecker_w1 rate (with CCSD(T) barrier sensitivity band and explicit CH2O <-> CH2(OH)2 hydration masking) into the upgraded [C,H,O,N]-conserving Radau ODE alongside base-catalyzed formose TS_F1_enol_OH / TS_F2_aldol_enolate_CH2O and Cannizzaro TS_R09_cannizzaro_OH to map the exact (pH, T, [HCN]) window where self-copying gain > 1.0 outruns Strecker & Cannizzaro tar."
+}

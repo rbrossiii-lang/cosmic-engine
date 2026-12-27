@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0-exp24-s1-visuals",
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 1,
+  "expert_id": "research_visuals_reporter",
+  "brief_window": "Morning Progress Brief (Dec 27, 2026, 9:00 AM ET)",
+  "verdict": "PASS",
+  "style_standard": "research-visuals subtractive pure-#FFFFFF editorial (zero boxes, drop shadows, dark backdrops, all-caps kickers, decorative pills, or cartoon faces)",
+  "visuals": [
+    {
+      "id": "01_project_roadmap_exp24",
+      "type": "html_svg_2x_png",
+      "paths": [
+        "results/rung4_self_copying_loop/visuals/01_project_roadmap_exp24.png",
+        "docs/report/01_project_roadmap_exp24.png"
+      ],
+      "html_source": "results/rung4_self_copying_loop/visuals/01_project_roadmap_exp24.html",
+      "visually_inspected": true,
+      "summary": "6-step Mission Spine II progress ladder (Steps 1-3 done, Step 4 active with 20 verified molecules, 8 quantum hills, 5 full downhill-path checked, and 5.5T yr -> ms alkaline unlock)."
+    },
+    {
+      "id": "02_alkaline_unlock_showdown_exp24",
+      "type": "html_svg_2x_png",
+      "paths": [
+        "results/rung4_self_copying_loop/visuals/02_alkaline_unlock_showdown_exp24.png",
+        "docs/report/02_alkaline_unlock_showdown_exp24.png"
+      ],
+      "html_source": "results/rung4_self_copying_loop/visuals/02_alkaline_unlock_showdown_exp24.html",
+      "visually_inspected": true,
+      "summary": "Uniform log-scale reaction half-life showdown (25 C bars + 80 C open circles) spanning 1.94 ms alkaline C-C growth (140x faster than 271 ms Cannizzaro drain at 25 C, 55x at 80 C), 77.2 ms alkaline activation (pH 7 bare-ion bound), 69.8M yr Strecker + 1 water (480 yr bound), and 5.54T yr frozen neutral start."
+    },
+    {
+      "id": "03_c3_sugar_and_bsse_audit_exp24",
+      "type": "html_svg_2x_png",
+      "paths": [
+        "results/rung4_self_copying_loop/visuals/03_c3_sugar_and_bsse_audit_exp24.png",
+        "docs/report/03_c3_sugar_and_bsse_audit_exp24.png"
+      ],
+      "html_source": "results/rung4_self_copying_loop/visuals/03_c3_sugar_and_bsse_audit_exp24.html",
+      "visually_inspected": true,
+      "summary": "Two-panel scientific chart: left panel shows C3 sugar stability ladder (0.00 baseline -> +2.57 GA -> -6.04 DHA, -8.62 drop); right panel shows Boys-Bernardi CP-BSSE audit on TS_R11_strecker_w1 (CP def2-SVP 28.77 vs CP def2-TZVP 28.59, 0.18 agreement) next to raw CCSD(T)/cc-pVDZ (27.99, T1=0.018)."
+    },
+    {
+      "id": "04_alkaline_sugar_race_exp24",
+      "type": "nano_banana_editorial_plus_svg_typography_2x_png",
+      "paths": [
+        "results/rung4_self_copying_loop/visuals/04_alkaline_sugar_race_exp24.png",
+        "docs/report/04_alkaline_sugar_race_exp24.png"
+      ],
+      "html_source": "results/rung4_self_copying_loop/visuals/04_alkaline_sugar_race_exp24.html",
+      "visually_inspected": true,
+      "summary": "Nature/Quanta-style editorial science illustration on pure #FFFFFF showing OH- lifting a 2-carbon sugar onto a wide deep-teal fast-growth channel (1.94 ms, 140x faster) outrunning the narrow brick-red alkaline drain (271 ms)."
+    }
+  ],
+  "report_page_updated": "docs/report/index.html",
+  "checks_passed": {
+    "all_numbers_matched_scorecard_and_safdi_audit": true,
+    "all_4_pngs_visually_inspected_zero_clipping_zero_overlaps": true,
+    "pure_ffffff_subtractive_craft": true,
+    "native_html_table_used_no_table_png": true,
+    "honest_caveats_disclosed_bare_oh_leb11_cp_ccsdt": true,
+    "both_visuals_and_docs_report_synced": true
+  }
+}

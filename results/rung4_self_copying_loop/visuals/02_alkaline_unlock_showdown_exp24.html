@@ -1,0 +1,156 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 590px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 38px 52px 28px 52px; width: 960px; height: 590px; background: #FFFFFF; }
+  h1 {
+    font-size: 21.5px; line-height: 1.25; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 14px 0; color: #111111;
+  }
+  .legend {
+    display: flex; align-items: center; gap: 22px;
+    font-size: 12.5px; color: #575B5F; margin-bottom: 10px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch-teal { width: 12px; height: 8px; background: #0F6278; display: inline-block; }
+  .swatch-red { width: 12px; height: 8px; background: #B54B3E; display: inline-block; }
+  .swatch-gray { width: 12px; height: 8px; background: #9AA1A8; display: inline-block; }
+  .swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #575B5F; background: #FFFFFF; display: inline-block; }
+  .swatch-dash { width: 16px; height: 0; border-top: 1.5px dashed #8A9097; display: inline-block; }
+</style></head>
+<body><div class="canvas">
+  <h1>Mild alkaline water flips sugar growth from 5.54 trillion years to 1.94 milliseconds</h1>
+  <div class="legend">
+    <span class="leg-item"><span class="swatch-teal"></span>Alkaline sugar copying</span>
+    <span class="leg-item"><span class="swatch-red"></span>Competing side drains</span>
+    <span class="leg-item"><span class="swatch-gray"></span>Neutral baseline</span>
+    <span class="leg-item"><span class="swatch-dot"></span>80 °C warm vent</span>
+    <span class="leg-item"><span class="swatch-dash"></span>Age of universe (13.8B yr)</span>
+  </div>
+
+  <!--
+    Exact log10(seconds) uniform scale:
+    L_min = -4.5 (x0 = 286), 20.0 px per decade -> x(L) = 286 + (L + 4.5) * 20.0
+    Uniform 6-decade ticks:
+      L = -3  (1 ms)    -> x = 316.0
+      L = +3  (17 min)  -> x = 436.0
+      L = +9  (32 yr)   -> x = 556.0
+      L = +15 (32M yr)  -> x = 676.0
+      L = +21 (32T yr)  -> x = 796.0
+    Universe age 13.8B yr: L = 17.639 -> x = 728.8
+
+    Verified data points (from results/rung4_self_copying_loop/scorecard.json):
+    1. Alkaline sugar C-C growth (TS_F2_aldol_enolate_CH2O, masked 0.1 M):
+       25 C: 1.94 ms   (L = -2.7122) -> x = 321.8 (w = 35.8)
+       80 C: 0.26 ms   (L = -3.5844) -> x = 304.3
+       140x faster than alkaline food drain at 25 C; 55x at 80 C.
+    2. Alkaline sugar activation (TS_F1_enol_OH, pH 7, bare-ion lower bound):
+       25 C: 77.2 ms   (L = -1.1123) -> x = 353.8 (w = 67.8)
+       80 C: 2.26 ms   (L = -2.6459) -> x = 323.1
+    3. Alkaline food drain (TS_R09_cannizzaro_OH, masked 0.1 M):
+       25 C: 271 ms    (L = -0.5668) -> x = 364.7 (w = 78.7)
+       80 C: 14.5 ms   (L = -1.8401) -> x = 339.2
+    4. Strecker trap + 1 water (TS_R11_strecker_w1, 5th full-path checked, 0.1 M):
+       25 C: 69.8M yr  (L = 15.3427) -> x = 682.9 (w = 396.9)
+       80 C: 72,600 yr (L = 12.3600) -> x = 623.2
+       (bound complex: 480 yr at 25 C)
+    5. Neutral sugar start + 1 water (TS_F1_enol_w1, full-path checked, 55.5 M):
+       25 C: 5.54T yr  (L = 20.2426) -> x = 780.9 (w = 494.9)
+       80 C: 286M yr   (L = 15.9555) -> x = 695.1
+  -->
+  <svg width="960" height="446" viewBox="0 0 960 446" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-left:-52px; width:960px; margin-top:4px;">
+    <!-- Top direction cues -->
+    <text x="286" y="18" font-size="11.5" fill="#575B5F">&#8592; Faster reactions</text>
+    <text x="728.8" y="18" text-anchor="middle" font-size="11.5" font-weight="500" fill="#575B5F">Universe age (13.8B yr)</text>
+    <text x="908" y="18" text-anchor="end" font-size="11.5" fill="#575B5F">Frozen &#8594;</text>
+
+    <!-- Uniform grid hairlines -->
+    <line x1="316" y1="28" x2="316" y2="368" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="436" y1="28" x2="436" y2="368" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="556" y1="28" x2="556" y2="368" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="676" y1="28" x2="676" y2="368" stroke="#ECEFF2" stroke-width="1"/>
+    <line x1="796" y1="28" x2="796" y2="368" stroke="#ECEFF2" stroke-width="1"/>
+
+    <!-- Baseline x0 -->
+    <line x1="286" y1="28" x2="286" y2="368" stroke="#111111" stroke-width="1.2"/>
+    <!-- Universe age dashed line -->
+    <line x1="728.8" y1="26" x2="728.8" y2="368" stroke="#8A9097" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+    <!-- Row 1: Alkaline sugar C-C growth (FOCAL TEAL) -->
+    <text x="274" y="57" text-anchor="end" font-size="13" font-weight="700" fill="#0F6278">Alkaline sugar C&#8211;C growth</text>
+    <text x="274" y="73" text-anchor="end" font-size="11.2" fill="#575B5F">Water-masked 0.1 M food</text>
+    <rect x="286" y="51" width="35.8" height="12" fill="#0F6278" rx="1"/>
+    <circle cx="304.3" cy="57" r="4.8" fill="#FFFFFF" stroke="#0F6278" stroke-width="2.2"/>
+    <text x="331" y="61" font-size="13" font-weight="700" fill="#0F6278" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">1.94 ms</text>
+    <text x="394" y="61" font-size="11.5" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">140&#215; faster than alkaline drain at 25 °C</text>
+    <text x="331" y="78" font-size="11" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 0.26 ms (55&#215; faster than drain)</text>
+
+    <!-- Row 2: Alkaline sugar activation -->
+    <text x="274" y="121" text-anchor="end" font-size="13" font-weight="600" fill="#0F6278">Alkaline sugar activation</text>
+    <text x="274" y="137" text-anchor="end" font-size="11.2" fill="#575B5F">pH 7, bare-ion lower bound</text>
+    <rect x="286" y="116" width="67.8" height="11" fill="#0F6278" fill-opacity="0.78" rx="1"/>
+    <circle cx="323.1" cy="121.5" r="4.6" fill="#FFFFFF" stroke="#0F6278" stroke-width="2"/>
+    <text x="363" y="125.5" font-size="12.5" font-weight="600" fill="#0F6278" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">77.2 ms</text>
+    <text x="363" y="142" font-size="11" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 2.26 ms · explicit water shell check next</text>
+
+    <!-- Row 3: Alkaline food drain -->
+    <text x="274" y="185" text-anchor="end" font-size="13" font-weight="700" fill="#B54B3E">Alkaline food drain</text>
+    <text x="274" y="201" text-anchor="end" font-size="11.2" fill="#575B5F">Cannizzaro, water-masked</text>
+    <rect x="286" y="180" width="78.7" height="11" fill="#B54B3E" rx="1"/>
+    <circle cx="339.2" cy="185.5" r="4.6" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2.1"/>
+    <text x="374" y="189.5" font-size="12.5" font-weight="700" fill="#B54B3E" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">271 ms</text>
+    <text x="374" y="206" font-size="11" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 14.5 ms</text>
+
+    <!-- Quiet divider between millisecond alkaline regime and geologic neutral regime -->
+    <line x1="52" y1="224" x2="908" y2="224" stroke="#D8DCE0" stroke-width="1" stroke-dasharray="3,4"/>
+    <text x="908" y="217" text-anchor="end" font-size="11" font-weight="500" fill="#0F6278">Alkaline millisecond regime &#8593;</text>
+    <text x="908" y="239" text-anchor="end" font-size="11" font-weight="500" fill="#575B5F">Neutral water regime &#8595;</text>
+
+    <!-- Row 4: Strecker trap + 1 water -->
+    <text x="274" y="267" text-anchor="end" font-size="13" font-weight="600" fill="#B54B3E">Strecker trap + 1 water</text>
+    <text x="274" y="283" text-anchor="end" font-size="11.2" fill="#575B5F">Full path checked, 0.1 M</text>
+    <rect x="286" y="262" width="396.9" height="11" fill="#B54B3E" fill-opacity="0.72" rx="1"/>
+    <circle cx="623.2" cy="267.5" r="4.6" fill="#FFFFFF" stroke="#B54B3E" stroke-width="2"/>
+    <text x="692" y="271.5" font-size="12.5" font-weight="600" fill="#B54B3E" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">69.8 million yr</text>
+    <text x="623.2" y="288" text-anchor="middle" font-size="10.8" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 72,600 yr · 480 yr bound complex</text>
+
+    <!-- Row 5: Neutral sugar start -->
+    <text x="274" y="331" text-anchor="end" font-size="13" font-weight="600" fill="#111111">Neutral sugar start + 1 water</text>
+    <text x="274" y="347" text-anchor="end" font-size="11.2" fill="#575B5F">Full path checked, 55.5 M</text>
+    <rect x="286" y="326" width="494.9" height="11" fill="#9AA1A8" rx="1"/>
+    <circle cx="695.1" cy="331.5" r="4.6" fill="#FFFFFF" stroke="#575B5F" stroke-width="2"/>
+    <text x="790" y="335.5" font-size="12.5" font-weight="600" fill="#111111" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">5.54 trillion yr</text>
+    <text x="695.1" y="352" text-anchor="middle" font-size="10.8" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">80 °C: 286 million yr</text>
+
+    <!-- Bottom uniform log axis -->
+    <line x1="286" y1="372" x2="846" y2="372" stroke="#111111" stroke-width="1.2"/>
+
+    <line x1="316" y1="372" x2="316" y2="378" stroke="#111111" stroke-width="1.2"/>
+    <text x="316" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#8315;&#179; s</text>
+    <text x="316" y="409" text-anchor="middle" font-size="10.5" fill="#575B5F">1 ms</text>
+
+    <line x1="436" y1="372" x2="436" y2="378" stroke="#111111" stroke-width="1.2"/>
+    <text x="436" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#179; s</text>
+    <text x="436" y="409" text-anchor="middle" font-size="10.5" fill="#575B5F">17 min</text>
+
+    <line x1="556" y1="372" x2="556" y2="378" stroke="#111111" stroke-width="1.2"/>
+    <text x="556" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#8313; s</text>
+    <text x="556" y="409" text-anchor="middle" font-size="10.5" fill="#575B5F">32 yr</text>
+
+    <line x1="676" y1="372" x2="676" y2="378" stroke="#111111" stroke-width="1.2"/>
+    <text x="676" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#185;&#8309; s</text>
+    <text x="676" y="409" text-anchor="middle" font-size="10.5" fill="#575B5F">32M yr</text>
+
+    <line x1="796" y1="372" x2="796" y2="378" stroke="#111111" stroke-width="1.2"/>
+    <text x="796" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">10&#178;&#185; s</text>
+    <text x="796" y="409" text-anchor="middle" font-size="10.5" fill="#575B5F">32T yr</text>
+
+    <text x="566" y="434" text-anchor="middle" font-size="11.5" fill="#575B5F">Half-life in liquid water (log scale, uniform 10&#8310;&#215; spacing per tick; bars at 25 °C)</text>
+  </svg>
+</div></body></html>

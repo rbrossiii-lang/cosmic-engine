@@ -1,0 +1,80 @@
+{
+  "sprint": 1,
+  "rung": 4,
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "key_findings": [
+    "TS_F2_aldol_enolate_CH2O (11 atoms, C3H5O3-, q=-1): verified=True, N_imag=1, nu*=-150.106 cm^-1, maxF=0.006136 eV/A, C2-C3=2.2748 A; dG\u2021(298K,1M,QRRHO)=8.4816 kcal/mol (t1/2=1.80 us unmasked, 1.94 ms at 99.91% CH2O mask); 353K(eps=60.9): dG\u2021=10.0913 kcal/mol (t1/2=260.38 us masked).",
+    "TS_F1_enol_OH (10 atoms, C2H5O3-, q=-1): verified=True, N_imag=1, nu*=-935.397 cm^-1, maxF=0.012158 eV/A; dG\u2021(298K,1M,QRRHO)=6.8819 kcal/mol (pH7 t1/2=77.22 ms, pH9=772.20 us, pH10=77.22 us); 353K(eps=60.9): dG\u2021=7.9427 kcal/mol (pH7=2.26 ms, pH9=22.56 us)."
+  ],
+  "quantitative_receipts": {
+    "zero_non_diffuse_anion_energies": true,
+    "zero_coordinate_freezes": true,
+    "TS_F2_aldol_enolate_CH2O": {
+      "ts_verified": true,
+      "n_imag": 1,
+      "nu_imag_cm1": -150.106,
+      "max_force_eV_A": 0.006136,
+      "C2_C3_A": 2.2748,
+      "dG_298K_1M_qrrho_kcal_mol": 8.4816,
+      "dG_353K_1M_qrrho_eps60p9_kcal_mol": 10.0913,
+      "t_half_298K_unmasked_100mM": "1.80 us",
+      "t_half_298K_masked_100mM": "1.94 ms",
+      "t_half_353K_unmasked_100mM": "1.63 us",
+      "t_half_353K_masked_100mM": "260.38 us"
+    },
+    "TS_F1_enol_OH": {
+      "ts_verified": true,
+      "n_imag": 1,
+      "nu_imag_cm1": -935.397,
+      "max_force_eV_A": 0.012158,
+      "dG_298K_1M_qrrho_kcal_mol": 6.8819,
+      "dG_353K_1M_qrrho_eps60p9_kcal_mol": 7.9427,
+      "t_half_298K_pH7": "77.22 ms",
+      "t_half_298K_pH8": "7.72 ms",
+      "t_half_298K_pH9": "772.20 us",
+      "t_half_298K_pH10": "77.22 us",
+      "t_half_353K_pH7": "2.26 ms",
+      "t_half_353K_pH9": "22.56 us",
+      "t_half_353K_pH10": "2.26 us"
+    }
+  },
+  "reference_benchmarks": {
+    "TS_F1_enol_w1_neutral": {
+      "source": "results/rung4_self_copying_loop/exp22_s2_ts_f1_enol_w1.json",
+      "dG_298K_55p5M_kcal_mol": 46.5982,
+      "t_half_298K_human": "5.58e+12 yr",
+      "t_half_298K_s": 1.7596582869338348e+20,
+      "dG_353K_55p5M_eps60p9_kcal_mol": 47.7819,
+      "t_half_353K_eps60p9_human": "2.87e+08 yr",
+      "t_half_353K_eps60p9_s": 9042037540839844.0
+    },
+    "TS_R09_cannizzaro_OH_alkaline": {
+      "source": "results/rung4_self_copying_loop/exp22_s2_mgx_and_cannizzaro.json",
+      "nu_imag_cm1": -662.71,
+      "dG_298K_1M_qrrho_kcal_mol": 11.6604,
+      "k_eff_298K_M1_s1": 27520.041853803523,
+      "t_half_298K_unmasked_100mM_human": "251.87 us",
+      "t_half_298K_masked_100mM_human": "271.02 ms",
+      "dG_353K_1M_qrrho_eps60p9_kcal_mol": 13.1224,
+      "k_eff_353K_M1_s1": 76584.28345297855,
+      "t_half_353K_unmasked_100mM_human": "90.51 us",
+      "t_half_353K_masked_100mM_human": "14.45 ms"
+    }
+  },
+  "declared_assumptions": [
+    "DF-B3LYP/def2-SVPD opt & analytical Hessian (IEF-PCM eps=78.4, grid=2, leb=17, def2-universal-jkfit, symmetry=False)",
+    "Matched DF-B3LYP/def2-TZVPD SPs (eps=78.4 & eps=60.9, grid=3, leb=17, def2-universal-jkfit, symmetry=False) for all TSs and monomers",
+    "RHF/3-21++G IEF-PCM used solely for diffuse initial seed/Hessian acceleration; all promoted saddles/Hessians/SPs strictly DF-B3LYP/def2-SVPD & def2-TZVPD",
+    "Temperature-dependent pKw(298.15K)=14.00 and pKw(353.15K)=12.60 via quantum_core.water_pkw(T)",
+    "Primary tunneling via quantum_core.choose_primary_tunneling and Smoluchowski cap via quantum_core.diffusion_capped_rate",
+    "CH2O hydration mask anchors from Rung 3 TS8: 99.91% masked at 298.15 K and 99.37% masked at 353.15 K"
+  ],
+  "risks_or_tar_warnings": [
+    "Bare OH- in continuum IEF-PCM lacks explicit first-shell water H-bond donors (OH-(H2O)3), which stabilize OH- in bulk liquid water and raise the aqueous alpha-CH deprotonation barrier relative to bare PCM OH-.",
+    "Full bidirectional IRC endpoint relaxations (N_imag == 0 on both RC and PC, closure <0.001 kcal/mol) and CCSD(T)/def2-SVPD barrier verification remain for Sprint #2.",
+    "In alkaline water, base-catalyzed formose enolization + aldol races directly against TS_R09_cannizzaro_OH hydride disproportionation."
+  ],
+  "next_sprint_handoff": "Sprint #2: Complete bidirectional IRC relaxations to N_imag=0 endpoints for TS_F2_aldol_enolate_CH2O and TS_F1_enol_OH from exp24_s1_irc_* checkpoints, test explicit OH-(H2O)1..3 microsolvation on TS_F1_enol_OH, and run CCSD(T)/def2-SVPD wavefunction verification."
+}

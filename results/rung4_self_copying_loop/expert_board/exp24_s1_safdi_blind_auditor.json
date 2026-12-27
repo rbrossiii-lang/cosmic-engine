@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0-exp24-s1-audit",
+  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
+  "rung": 4,
+  "sprint": 1,
+  "expert_id": "safdi_blind_auditor",
+  "timestamp_utc": "2026-12-27T18:27:00Z",
+  "verdict": "PASS_WITH_WARNINGS",
+  "independent_audit_summary": "Fresh blind audit of all three Sprint #1 workers (SME-1 C3 valleys, SME-2 base-catalyzed formose TS_F1_enol_OH & TS_F2_aldol_enolate_CH2O, SME-3 TS_R11_strecker_w1 IRC + CCSD(T)/CP-BSSE). Ring-0 hygiene, spine_guard drift/canary self-test (7/7), diffuse anion basis policy, atom/charge/spin conservation, raw Hessian diagonalizations, thermochemistry, Eyring/Eckart/Smoluchowski kinetics, and raw Hartree CCSD(T)/CP-BSSE math are independently verified with ZERO veto-level physics or hygiene bugs. Seven concrete non-fatal warnings are logged for Sprint #2 remediation, led by (1) undisclosed leb=11 analytical Hessian on TS_F2 causing a +0.5046 kcal/mol E_opt shift and spurious -0.5038 kcal/mol IRC step-0 closure residual, (2) unquantified 3-body double-zeta BSSE inside raw CCSD(T)/cc-pVDZ (same-basis B3LYP vs CCSD(T) residual is -8.22 kcal/mol, not -1.14 kcal/mol), and (3) bare-OH- continuum basicity caveat on TS_F1_enol_OH (dG_rxn = -8.44 kcal/mol).",
+  "veto_bugs": [],
+  "warnings": [
+    {
+      "id": "W1_SME1_GLYCERALDEHYDE_FMAX",
+      "severity": "low",
+      "worker": "SME-1_quantum_chemist",
+      "file": "results/rung4_self_copying_loop/exp24_s1_c3c4_valleys.json",
+      "detail": "glyceraldehyde converged with N_imag=0 (f0=106.547 cm^-1) but stopped at maxF=0.014835 eV/A (converged_fmax_0p008=false), above the 0.008 eV/A target and 0.010 eV/A tight valley gate.",
+      "remediation": "Run 3-5 additional unconstrained BFGS polish steps in Sprint #2 to bring glyceraldehyde maxF <= 0.008 eV/A alongside completing C3_aldol_alkoxide_SVPD, C3_enolate_SVPD, and erythrulose."
+    },
+    {
+      "id": "W2_SME2_TS_F2_LEB11_HESS_UNDISCLOSED_MISMATCH",
+      "severity": "medium",
+      "worker": "SME-2_water_kinetics_physicist",
+      "file": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+      "detail": "TS_F2_aldol_enolate_CH2O analytical Hessian was computed at lebedev_order=11 (E_hess=-342.85294710 Ha) whereas P-RFO opt (E_prfo=-342.85375121 Ha), def2-TZVPD SP, and IRC steps used lebedev_order=17 — a +0.5046 kcal/mol grid jump NOT disclosed in top-level method_opt_hess or expert_board declared_assumptions (both claim leb=17). While SP-referenced dG‡ cancels E_opt and is accurate, the leb=11 vs leb=17 mismatch directly caused the spurious -0.50382 kcal/mol step0_closure_err in initial_irc_checkpoints.TS_F2_aldol_enolate_CH2O.",
+      "remediation": "Recompute exact analytical DF-B3LYP/def2-SVPD Hessian for TS_F2_aldol_enolate_CH2O at lebedev_order=17 in Sprint #2 before running full bidirectional IRC closure, and disclose any non-default grid in declared_assumptions."
+    },
+    {
+      "id": "W3_SME2_BARE_OH_CONTINUUM_BASICITY",
+      "severity": "medium",
+      "worker": "SME-2_water_kinetics_physicist",
+      "file": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+      "detail": "Bare OH- in continuum IEF-PCM omits 3 explicit first-shell water H-bond donors (OH-(H2O)3), making glycolaldehyde + OH- -> enolate + H2O overly exergonic (independently verified dG_rxn(298K,qRRHO) = -8.4438 kcal/mol, implying pKa ~ 9.5 vs experimental ~13-15) and likely underestimating the aqueous alpha-CH deprotonation barrier (6.88 kcal/mol). Honestly disclosed in risks_or_tar_warnings.",
+      "remediation": "Test explicit OH-(H2O)1..3 microsolvation on TS_F1_enol_OH and its reactants in Sprint #2 before locking pH-dependent formose enolization rates into the Rung 4 ODE."
+    },
+    {
+      "id": "W4_SME2_MISSING_EXPLICIT_IRC_VERIFIED_BOOL_AND_STEP_OVERSHOOT",
+      "severity": "low",
+      "worker": "SME-2_water_kinetics_physicist",
+      "file": "results/rung4_self_copying_loop/exp24_s1_base_formose_ts.json",
+      "detail": "Neither TS_F1_enol_OH nor TS_F2_aldol_enolate_CH2O carries an explicit boolean 'irc_verified': false field (though initial_irc_checkpoints.*.both_branches_descended_from_TS=false and risks_or_tar_warnings honestly state IRC is pending Sprint #2). Additionally, TS_F1_enol_OH plus-branch stepped uphill (+2.0674 kcal/mol, maxF=2.596 eV/A) due to a large Euler IRC step size.",
+      "remediation": "Add explicit 'irc_verified' booleans on every TS record and use smaller damped mass-weighted IRC steps (ds <= 0.05 bohr amu^1/2) plus unconstrained BFGS endpoint polish to N_imag=0 in Sprint #2."
+    },
+    {
+      "id": "W5_SME3_FALSE_NEGATIVE_FMAX_0P008_FLAG",
+      "severity": "low",
+      "worker": "SME-3_prebiotic_tar_chemist",
+      "file": "src/exp24_s1_strecker_irc_and_ccsdt.py",
+      "detail": "Line 2015 sets 'both_endpoints_fmax_le_0p008' using TARGET_FMAX_EV_A (0.0025 eV/A) instead of 0.008 eV/A, causing a false-negative False in exp24_s1_strecker_irc_and_ccsdt.json even though both RC (0.002286 eV/A) and PC (0.002610 eV/A) strictly pass <= 0.008 eV/A.",
+      "remediation": "Fix line 2015 threshold to 0.008 (or rename flag to both_endpoints_fmax_le_0p0025) when regenerating any summary."
+    },
+    {
+      "id": "W6_SME3_CCSDT_DZ_BSSE_AND_TZVPD_WORDING",
+      "severity": "medium",
+      "worker": "SME-3_prebiotic_tar_chemist",
+      "file": "results/rung4_self_copying_loop/exp24_s1_strecker_irc_and_ccsdt.json",
+      "detail": "Comparing near-BSSE-free gas DF-B3LYP/def2-TZVP (26.85 kcal/mol, CP-BSSE=1.74) against raw double-zeta CCSD(T)/cc-pVDZ (27.99 kcal/mol, def2-SVPD skipped) mixes different BSSE regimes: same-basis B3LYP/cc-pVDZ (19.77) vs CCSD(T)/cc-pVDZ (27.99) shows a -8.22 kcal/mol DFT underestimate, and CCSD(T)/cc-pVDZ itself retains substantial 3-body double-zeta BSSE that artificially lowers its raw barrier. Also dft_verdict_text states 'DF-B3LYP/def2-TZVP(D) UNDERESTIMATES ... by -1.14 kcal/mol' even though gas def2-TZVPD (28.33) is +0.34 kcal/mol above raw CCSD(T)/cc-pVDZ.",
+      "remediation": "Run 3-fragment Boys-Bernardi CP-corrected CCSD(T)/cc-pVDZ (and/or CCSD(T)/def2-SVPD) on TS_R11_strecker_w1 in Sprint #2 to establish a true BSSE-free coupled-cluster barrier bound for the Rung 4 ODE."
+    },
+    {
+      "id": "W7_CROSS_SME_CH2O_MASK_CONSTANT_DRIFT",
+      "severity": "low",
+      "worker": "SME-3_prebiotic_tar_chemist",
+      "file": "src/exp24_s1_strecker_irc_and_ccsdt.py",
+      "detail": "SME-2 uses exact Rung 3 TS8 FREE_CH2O_FRAC_298K=0.000929352 (1076.0x mask), whereas SME-3 hardcoded 0.0009 (1111.1x mask, 3.2% difference: masked Strecker/F1 ratio is 73.80x with exact TS8 constant vs 71.47x reported).",
+      "remediation": "Centralize FREE_CH2O_FRAC_298K and FREE_CH2O_FRAC_353K in src/quantum_core.py so all SMEs and the Sprint #2/3 Radau ODE share one exact Rung 3 TS8 anchor."
+    }
+  ],
+  "quantitative_receipts": {
+    "ring0_hygiene": {
+      "spine_guard_check_drift": "PASS",
+      "spine_guard_self_test": "PASS (7/7 ADMX salted canaries caught, 0 false alarms)",
+      "hardcoded_home_paths": 0,
+      "symmetry_true_hits": 0,
+      "pickle_hits": 0,
+      "coordinate_freeze_hits": 0,
+      "biology_lookup_or_fitted_rates": 0,
+      "all_3_scripts_import_quantum_core": true,
+      "all_anions_strictly_diffuse_svpd_tzvpd": true,
+      "exp23_stale_seed_method_fixed": true
+    },
+    "sme1_c3_valleys_independent_check": {
+      "glyceraldehyde_n_imag_indep": 0,
+      "glyceraldehyde_min_real_cm1": 106.547,
+      "glyceraldehyde_maxF_eV_A": 0.014835,
+      "dihydroxyacetone_n_imag_indep": 0,
+      "dihydroxyacetone_min_real_cm1": 31.485,
+      "dihydroxyacetone_maxF_eV_A": 0.00571,
+      "max_thermo_recompute_err_kcal_mol": 0.0,
+      "dG_GA_to_DHA_298K_rrho_qrrho": [-9.2048, -8.6158],
+      "dG_GA_to_DHA_353K_eps60p9_rrho_qrrho": [-9.4873, -8.7219],
+      "dG_glyco_CH2O_to_GA_298K_rrho_qrrho": [2.4989, 2.5724],
+      "dG_glyco_CH2O_to_GA_353K_eps60p9_rrho_qrrho": [4.2383, 4.355],
+      "dG_glyco_CH2O_to_DHA_298K_rrho_qrrho": [-6.7059, -6.0434],
+      "dG_glyco_CH2O_to_DHA_353K_eps60p9_rrho_qrrho": [-5.249, -4.3669],
+      "cross_sme_monomer_tzvpd_max_diff_kcal_mol": 0.0
+    },
+    "sme2_base_formose_ts_independent_check": {
+      "TS_F1_enol_OH": {
+        "n_imag_indep": 1,
+        "nu_imag_cm1_indep": -935.397,
+        "min_real_cm1_indep": 90.933,
+        "maxF_eV_A": 0.012158,
+        "C2_Ha_A": 1.2889,
+        "O3_Ha_A": 1.3821,
+        "Ha_disp_sq_frac": 0.9087,
+        "dE_eps78p4_kcal_mol": 2.6617,
+        "dG_298K_rrho_qrrho_kcal_mol": [6.6801, 6.8819],
+        "dG_353K_eps60p9_qrrho_kcal_mol": 7.9427,
+        "dG_rxn_298K_qrrho_kcal_mol": -8.4438,
+        "kappa_wigner_298K_indep": 1.849,
+        "kappa_eckart_298K_indep": 1.6215,
+        "k_eff_298K_rel_err": -2.28e-06,
+        "k_eff_353K_rel_err": -2.62e-06,
+        "t_half_298K_pH7_pH10": ["77.22 ms", "77.22 us"],
+        "t_half_353K_pH7_pH10": ["2.26 ms", "2.26 us"]
+      },
+      "TS_F2_aldol_enolate_CH2O": {
+        "n_imag_indep": 1,
+        "nu_imag_cm1_indep": -150.106,
+        "min_real_cm1_indep": 46.455,
+        "maxF_eV_A": 0.006136,
+        "C2_C3_A": 2.2748,
+        "dq_C2_C3": 0.971,
+        "hess_lebedev_order_actual": 11,
+        "opt_sp_lebedev_order_actual": 17,
+        "E_hess_leb11_minus_E_prfo_leb17_kcal_mol": 0.5046,
+        "dE_eps78p4_kcal_mol": -1.7932,
+        "V1_zpe_eps78p4_kcal_mol": 0.0545,
+        "dG_298K_rrho_qrrho_kcal_mol": [8.0453, 8.4816],
+        "dG_353K_eps60p9_qrrho_kcal_mol": 10.0913,
+        "t_half_298K_masked_99p91pct": "1.94 ms",
+        "t_half_353K_masked_99p37pct": "260.38 us",
+        "speedup_vs_TS_R09_cannizzaro_OH_298K_indep": 139.86,
+        "speedup_vs_TS_R09_cannizzaro_OH_353K_indep": 55.49
+      }
+    },
+    "sme3_strecker_irc_ccsdt_independent_check": {
+      "rc_n_imag_indep": 0,
+      "rc_min_real_cm1_indep": 26.812,
+      "rc_maxF_eV_A": 0.002286,
+      "pc_n_imag_indep": 0,
+      "pc_min_real_cm1_indep": 24.191,
+      "pc_maxF_eV_A": 0.00261,
+      "ts_n_imag_indep": 1,
+      "ts_nu_imag_cm1_indep": -685.85,
+      "electronic_closure_err_kcal_mol": 0.0,
+      "max_thermo_closure_err_kcal_mol": 7.11e-15,
+      "cplx_298K_tzvp78_dG_rrho_indep": 31.8586,
+      "cplx_353K_tzvp60_dG_rrho_indep": 32.6614,
+      "sep_298K_tzvp78_dG_55p5M_rrho": 37.5369,
+      "rate_ratio_strecker_0p1M_over_exp23_F1_298K_indep": 79411.19,
+      "rate_ratio_masked_0p0009_vs_exact_TS8": [71.47, 73.8],
+      "ccsdt_cc_pVDZ_dE_gas_indep": 27.9912,
+      "ccsdt_cc_pVDZ_T1_TS": 0.018009,
+      "ccsdt_cc_pVDZ_D1_TS": 0.078026,
+      "gas_dft_def2_SVP_g3_indep": 19.6263,
+      "gas_dft_cc_pVDZ_g3_indep": 19.7728,
+      "gas_dft_def2_TZVP_g3_indep": 26.8517,
+      "gas_dft_def2_TZVPD_g3_indep": 28.3264,
+      "pcm_dft_def2_TZVP_indep": 24.0661,
+      "pcm_dft_def2_TZVPD_indep": 25.2968,
+      "composite_ccsdt_cc_pVDZ_plus_PCM_TZVP_indep": 25.2056,
+      "cp_bsse_def2_SVP_indep": 9.1463,
+      "cp_bsse_def2_TZVP_indep": 1.7414,
+      "same_basis_B3LYP_minus_CCSDT_cc_pVDZ": -8.2184,
+      "max_raw_hartree_recompute_err_kcal_mol": 5e-05
+    }
+  },
+  "declared_assumptions": [
+    "Audit executed completely independently in a fresh subagent context using custom PySCF harmonic_analysis/thermo, Gauss-Legendre 1D Eckart quadrature, and raw Hartree differences from checkpoint files without modifying any solver or rubric files.",
+    "Small ~0.14 cm^-1 / ~0.0005 kcal/mol differences in SME-3 independent Hessian diagonalization reflect PySCF standard isotopic atomic masses vs ASE atomic_masses used in src/rung3_hill_referee.py (negligible: <0.1% on half-lives).",
+    "TS_F2_aldol_enolate_CH2O tunneling uses Wigner fallback (1.0219) when V1_zpe=0.0545 kcal/mol (<0.5 kcal/mol); raw Eckart quadrature gives 1.0712 (4.8% difference, physically safer to use Wigner near submerged V1~0)."
+  ],
+  "next_sprint_handoff": "Sprint #2 priorities from blind audit: (1) Re-run TS_F2_aldol_enolate_CH2O analytical Hessian at leb=17 and close bidirectional N_imag=0 IRCs + explicit irc_verified flags for TS_F1_enol_OH and TS_F2_aldol_enolate_CH2O; (2) Test explicit OH-(H2O)1..3 microsolvation on TS_F1_enol_OH to calibrate bare-PCM basicity; (3) Run CP-corrected CCSD(T)/cc-pVDZ (or def2-SVPD) on TS_R11_strecker_w1 so double-zeta BSSE does not mask the true DFT residual; (4) Polish glyceraldehyde to maxF <= 0.008 eV/A and finish C3_aldol_alkoxide_SVPD, C3_enolate_SVPD, and erythrulose; (5) Centralize FREE_CH2O_FRAC_298K/353K in src/quantum_core.py."
+}

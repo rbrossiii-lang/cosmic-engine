@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 550px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { padding: 36px 48px 26px 48px; width: 960px; height: 550px; background: #FFFFFF; }
+  h1 {
+    font-size: 20.5px; line-height: 1.25; font-weight: 600;
+    letter-spacing: -0.02em; margin: 0 0 22px 0; color: #111111;
+  }
+</style></head>
+<body><div class="canvas">
+  <h1>Growing sugars drop into a stable 3-carbon pocket; basis error explains the Strecker jump</h1>
+
+  <svg width="960" height="466" viewBox="0 0 960 466" xmlns="http://www.w3.org/2000/svg" style="display:block; margin-left:-48px; width:960px;">
+    <!-- Subtle vertical hairline dividing left and right panels -->
+    <line x1="480" y1="8" x2="480" y2="444" stroke="#D8DCE0" stroke-width="1"/>
+
+    <!-- ================= LEFT PANEL: C3 SUGAR STABILITY LADDER ================= -->
+    <text x="48" y="24" font-size="14.5" font-weight="600" fill="#111111">3-carbon sugar stability in water (25 °C)</text>
+    <text x="48" y="42" font-size="12" fill="#575B5F">Relative free energy (kcal/mol, qRRHO)</text>
+
+    <!-- Y gridlines & ticks (+6 to -9 kcal/mol, 20 px per kcal/mol) -->
+    <line x1="92" y1="80" x2="448" y2="80" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="84" y="84" text-anchor="end" font-size="11" fill="#575B5F">+6</text>
+
+    <line x1="92" y1="140" x2="448" y2="140" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="84" y="144" text-anchor="end" font-size="11" fill="#575B5F">+3</text>
+
+    <line x1="92" y1="200" x2="448" y2="200" stroke="#C5CBD2" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <text x="84" y="204" text-anchor="end" font-size="11" font-weight="600" fill="#111111">0</text>
+
+    <line x1="92" y1="260" x2="448" y2="260" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="84" y="264" text-anchor="end" font-size="11" fill="#575B5F">&#8722;3</text>
+
+    <line x1="92" y1="320" x2="448" y2="320" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="84" y="324" text-anchor="end" font-size="11" fill="#575B5F">&#8722;6</text>
+
+    <line x1="92" y1="380" x2="448" y2="380" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="84" y="384" text-anchor="end" font-size="11" fill="#575B5F">&#8722;9</text>
+
+    <!-- Y axis spine -->
+    <line x1="92" y1="74" x2="92" y2="386" stroke="#111111" stroke-width="1.2"/>
+
+    <!-- Step connectors -->
+    <line x1="186" y1="200.0" x2="224" y2="148.6" stroke="#B54B3E" stroke-width="1.4" stroke-dasharray="3,3"/>
+    <line x1="314" y1="148.6" x2="352" y2="320.8" stroke="#0F6278" stroke-width="1.6" stroke-dasharray="3,3"/>
+
+    <!-- Level 1: Glycolaldehyde + CH2O (baseline) -->
+    <line x1="104" y1="200.0" x2="186" y2="200.0" stroke="#575B5F" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="145" y="188" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111111">0.00</text>
+    <text x="145" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">2-carbon sugar</text>
+    <text x="145" y="235" text-anchor="middle" font-size="11.2" fill="#575B5F">+ CH&#8322;O start</text>
+
+    <!-- Level 2: Glyceraldehyde (+2.57) -->
+    <line x1="224" y1="148.6" x2="314" y2="148.6" stroke="#B54B3E" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="269" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#B54B3E">+2.57</text>
+    <text x="269" y="119" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">Glyceraldehyde</text>
+    <text x="269" y="167" text-anchor="middle" font-size="10.8" fill="#B54B3E">slightly uphill</text>
+
+    <!-- Level 3: Dihydroxyacetone (-6.04) -->
+    <line x1="352" y1="320.8" x2="444" y2="320.8" stroke="#0F6278" stroke-width="5" stroke-linecap="round"/>
+    <text x="398" y="308" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F6278">&#8722;6.04</text>
+    <text x="398" y="341" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0F6278">Dihydroxyacetone</text>
+    <text x="398" y="356" text-anchor="middle" font-size="10.8" fill="#575B5F">deep 3-carbon pocket</text>
+
+    <!-- Vertical drop annotation between GA (+2.57) and DHA (-6.04) -->
+    <defs>
+      <marker id="arrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F6278"/>
+      </marker>
+    </defs>
+    <line x1="269" y1="176" x2="269" y2="317" stroke="#0F6278" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+    <line x1="269" y1="320.8" x2="346" y2="320.8" stroke="#0F6278" stroke-width="1" stroke-dasharray="2,3"/>
+    <text x="260" y="253" text-anchor="end" font-size="12.5" font-weight="700" fill="#0F6278" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">&#8722;8.62 drop</text>
+    <text x="260" y="268" text-anchor="end" font-size="10.8" fill="#575B5F" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">pulls growth forward</text>
+
+    <!-- Quiet left footnote -->
+    <text x="48" y="420" font-size="11" fill="#575B5F">80 °C trend holds: +4.36 (GA) to &#8722;4.37 kcal/mol (DHA), &#8722;8.72 drop.</text>
+
+
+    <!-- ================= RIGHT PANEL: STRECKER BSSE & CCSD(T) AUDIT ================= -->
+    <text x="512" y="24" font-size="14.5" font-weight="600" fill="#111111">Strecker + 1 water basis &amp; gold-standard check</text>
+    <text x="512" y="42" font-size="12" fill="#575B5F">Gas-phase barrier height (kcal/mol) showing basis-set error</text>
+
+    <!-- Subtle hatch pattern for BSSE correction -->
+    <defs>
+      <pattern id="bsseHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#B54B3E" stroke-width="1.6" stroke-opacity="0.55"/>
+      </pattern>
+    </defs>
+
+    <!-- Y gridlines & ticks (0 to 35 kcal/mol, 8 px per kcal/mol) -->
+    <line x1="556" y1="120" x2="912" y2="120" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="548" y="124" text-anchor="end" font-size="11" fill="#575B5F">30</text>
+
+    <line x1="556" y1="200" x2="912" y2="200" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="548" y="204" text-anchor="end" font-size="11" fill="#575B5F">20</text>
+
+    <line x1="556" y1="280" x2="912" y2="280" stroke="#ECEFF2" stroke-width="1"/>
+    <text x="548" y="284" text-anchor="end" font-size="11" fill="#575B5F">10</text>
+
+    <line x1="556" y1="360" x2="912" y2="360" stroke="#111111" stroke-width="1.2"/>
+    <text x="548" y="364" text-anchor="end" font-size="11" fill="#575B5F">0</text>
+
+    <!-- Y axis spine -->
+    <line x1="556" y1="78" x2="556" y2="360" stroke="#111111" stroke-width="1.2"/>
+
+    <!-- Bar 1: Small basis (def2-SVP) raw + CP BSSE -->
+    <rect x="586" y="203.0" width="64" height="157.0" fill="#9AA1A8" rx="1"/>
+    <rect x="586" y="129.8" width="64" height="73.2" fill="url(#bsseHatch)" stroke="#B54B3E" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="618" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">28.77</text>
+    <text x="618" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#B54B3E" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">+9.15 BSSE</text>
+    <text x="618" y="222" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">19.63 raw</text>
+    <text x="618" y="378" text-anchor="middle" font-size="11.8" font-weight="600" fill="#111111">Small basis</text>
+    <text x="618" y="393" text-anchor="middle" font-size="10.8" fill="#575B5F">def2-SVP</text>
+
+    <!-- Bar 2: Large basis (def2-TZVP) raw + CP BSSE -->
+    <rect x="702" y="145.2" width="64" height="214.8" fill="#7D848B" rx="1"/>
+    <rect x="702" y="131.3" width="64" height="13.9" fill="url(#bsseHatch)" stroke="#B54B3E" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="734" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">28.59</text>
+    <text x="734" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">26.85 raw</text>
+    <text x="734" y="142" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B54B3E" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">+1.74</text>
+    <text x="734" y="378" text-anchor="middle" font-size="11.8" font-weight="600" fill="#111111">Large basis</text>
+    <text x="734" y="393" text-anchor="middle" font-size="10.8" fill="#575B5F">def2-TZVP</text>
+
+    <!-- Agreement callout bracket between CP-SVP (28.77) and CP-TZVP (28.59) -->
+    <path d="M 618 103 L 618 95 L 734 95 L 734 103" fill="none" stroke="#0F6278" stroke-width="1.5"/>
+    <text x="676" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F6278">CP-corrected agree within 0.18</text>
+
+    <!-- Bar 3: Gold-standard CCSD(T)/cc-pVDZ -->
+    <rect x="818" y="136.1" width="64" height="223.9" fill="#0F6278" rx="1"/>
+    <text x="850" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#0F6278">27.99</text>
+    <text x="850" y="156" text-anchor="middle" font-size="10.8" font-weight="600" fill="#FFFFFF">T&#8321; = 0.018</text>
+    <text x="850" y="378" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F6278">Gold-standard</text>
+    <text x="850" y="393" text-anchor="middle" font-size="10.8" fill="#575B5F">CCSD(T) raw DZ</text>
+
+    <!-- Quiet right footnotes (generous right margin) -->
+    <text x="512" y="420" font-size="11" fill="#575B5F">Hatched cap = Boys&#8211;Bernardi error (explains +8.0 jump in water).</text>
+    <text x="512" y="436" font-size="11" fill="#575B5F">Raw CCSD(T)/cc-pVDZ holds DZ BSSE; CP-CCSD(T) queued next.</text>
+  </svg>
+</div></body></html>

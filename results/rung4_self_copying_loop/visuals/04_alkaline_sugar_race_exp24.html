@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 960px; height: 640px;
+    background: #FFFFFF; color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Liberation Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas {
+    position: relative; width: 960px; height: 640px; background: #FFFFFF;
+    overflow: hidden;
+  }
+  .art {
+    position: absolute; left: 48px; top: 82px; width: 864px; height: 576px;
+    display: block; object-fit: contain;
+  }
+  h1 {
+    position: absolute; left: 48px; top: 32px; right: 48px; margin: 0;
+    font-size: 21px; line-height: 1.25; font-weight: 600;
+    letter-spacing: -0.02em; color: #111111; z-index: 2;
+  }
+  svg.overlay {
+    position: absolute; inset: 0; width: 960px; height: 640px; z-index: 3;
+    pointer-events: none;
+  }
+</style></head>
+<body><div class="canvas">
+  <h1>Mild alkaline water lifts a 2-carbon sugar onto a fast track that outruns the side drain</h1>
+  <img class="art" src="04_alkaline_sugar_race_art_draft.png" alt="Editorial illustration of alkaline hydroxide lifting a 2-carbon sugar onto a wide teal fast growth track outrunning a narrow red side drain" />
+
+  <!--
+    Art image sits at left=48, top=82, width=864, height=576 (scaled down slightly by 4% and shifted down 24px
+    to open generous whitespace below upper labels).
+  -->
+  <svg class="overlay" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg">
+    <!-- Left label: 2-carbon sugar -->
+    <text x="52" y="254" font-size="13.5" font-weight="600" fill="#111111">2-carbon sugar start</text>
+    <text x="52" y="272" font-size="11.8" fill="#575B5F">Glycolaldehyde in water</text>
+    <line x1="130" y1="282" x2="184" y2="346" stroke="#8A9097" stroke-width="1.1"/>
+    <circle cx="184" cy="346" r="2.6" fill="#575B5F"/>
+
+    <!-- Center-left label: OH- lift -->
+    <text x="335" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F6278">Alkaline lift (OH&#8315;)</text>
+    <text x="335" y="244" text-anchor="middle" font-size="11.8" fill="#575B5F">77.2 ms activation (pH 7 bound)</text>
+    <text x="335" y="260" text-anchor="middle" font-size="11.2" fill="#575B5F">replaces 5.54T yr neutral wait</text>
+    <line x1="335" y1="270" x2="335" y2="364" stroke="#0F6278" stroke-width="1.2"/>
+    <circle cx="335" cy="364" r="2.8" fill="#0F6278"/>
+
+    <!-- Upper-center label: Raw CH2O food -->
+    <text x="556" y="114" text-anchor="middle" font-size="13" font-weight="600" fill="#111111">Raw food (CH&#8322;O)</text>
+    <text x="556" y="131" text-anchor="middle" font-size="11.5" fill="#575B5F">joins activated sugar</text>
+    <line x1="556" y1="140" x2="564" y2="180" stroke="#8A9097" stroke-width="1.1"/>
+    <circle cx="564" cy="180" r="2.5" fill="#575B5F"/>
+
+    <!-- Upper-right label: Fast sugar growth track -->
+    <text x="908" y="100" text-anchor="end" font-size="14.5" font-weight="700" fill="#0F6278">Fast growth track &#183; 1.94 ms</text>
+    <text x="908" y="119" text-anchor="end" font-size="12" font-weight="600" fill="#0F6278">140&#215; faster than drain at 25 °C (55&#215; at 80 °C)</text>
+    <text x="908" y="136" text-anchor="end" font-size="11.5" fill="#575B5F">Builds 3-carbon sugars on the path to 1 &#8594; 2</text>
+
+    <!-- Bottom-left/center label: Competing alkaline drain -->
+    <text x="536" y="562" text-anchor="end" font-size="14" font-weight="700" fill="#B54B3E">Competing alkaline drain &#183; 271 ms</text>
+    <text x="536" y="581" text-anchor="end" font-size="11.8" fill="#575B5F">Cannizzaro side loss (14.5 ms at 80 °C)</text>
+    <text x="536" y="598" text-anchor="end" font-size="11.2" fill="#575B5F">taller barrier leaves only a thin trickle</text>
+    <line x1="546" y1="558" x2="622" y2="500" stroke="#B54B3E" stroke-width="1.2"/>
+    <circle cx="622" cy="500" r="2.8" fill="#B54B3E"/>
+  </svg>
+</div></body></html>

@@ -635,3 +635,13 @@ A chronological record of every autonomous research cycle. Each entry records: *
 - **Blind Safdi Audits (`[SME-5]` x3):** S1 `PASS_WITH_WARNINGS` (`0` veto), S2 `PASS_WITH_WARNINGS` (`0` veto), S3 **`PASS`** (`0` veto, `0` warnings).
 - **Artifacts:** `experiments/exp24_rung4_self_copying_loop.py` · `src/exp24_s1_{r11w1_close_irc,c3c4_valleys,ts_f1_enol_oh,cannizzaro_syn}.py` · `results/rung4_self_copying_loop/scorecard.json` · `results/rung4_self_copying_loop/visuals/*_exp24.png` · `docs/report/index.html`.
 
+
+
+## 2026-12-27 (Morning) — `exp25_rung4_self_copying_loop_marathon` (Rung 4 IN PROGRESS — Base-Catalyzed Formose Breakthrough, 5th IRC TS Closed & 20 Valleys)
+- **Status:** Honest `PARTIAL_PROGRESS_IN_PROGRESS` (`exit_gate_passed = false`, `active_rung = 4`, `153.0 min` active 4-core marathon compute across 3 parallel Science SMEs + fresh blind Safdi audit, layered cleanly on top of `exp24`).
+- **Key Verified Advances:**
+  1. **Base-Catalyzed Formose Saddles Converged (`N_imag = 1` exact analytical Hessians, strictly diffuse `def2-TZVPD//def2-SVPD` IEF-PCM):** `TS_F1_enol_OH` (`−935.40 cm⁻¹`, `maxF = 0.01216 eV/Å`, `dG‡ = +6.88 kcal/mol`, `t½ = 77.2 ms` @ `pH 7`; bare-`OH⁻` lower-bound caveat pending explicit `OH⁻(H₂O)₁₋₃`) slashes neutral `5.54T yr` wall by `39.7 kcal/mol`. `TS_F2_aldol_enolate_CH2O` (`−150.11 cm⁻¹`, `C2-C3 = 2.2748 Å`, `maxF = 0.00614 eV/Å`, `dG‡ = +8.48 kcal/mol`, **`1.94 ms`** water-masked @ `25 °C` / `260.4 µs` @ `80 °C`) outruns anti Cannizzaro by **`139.86×`** (and combined `exp24` anti+syn Cannizzaro `k_total = 3.67e4 M⁻¹ s⁻¹` by **`104.9×`**) at `25 °C` and **`55.49×`** at `80 °C` (`leb=11` Hessian fallback vs `leb=17` opt/SP disclosed).
+  2. **5th 100% IRC-Verified Rung 4 TS Closed (`TS_R11_strecker_w1`):** RC & PC both `N_imag = 0` (`maxF ≤ 0.0026 eV/Å`, closure `7.11e-15 kcal/mol`, complex `479.7 yr` @ `25 °C` / `125.0 d` @ `80 °C`), plus `CCSD(T)/cc-pVDZ` (`27.99`, `T₁ = 0.0180`; CP-`CCSD(T)` queued) and Boys-Bernardi CP (`SVP 28.77` vs `TZVP 28.59`).
+  3. **20 Verified Rung 4 Valleys (`18 -> 20`):** Converged unconstrained `N_imag = 0` `glyceraldehyde` (`+106.55 cm⁻¹`) and `dihydroxyacetone` (`+31.49 cm⁻¹`, `GA -> DHA = -8.62 kcal/mol` qRRHO, `glycolaldehyde + CH2O -> DHA = -6.04 kcal/mol`).
+- **Blind Safdi Audit (`[SME-5]`):** Verdict **`PASS_WITH_WARNINGS` (`0` veto bugs, `7` transparent warnings logged)**; `spine_guard check-drift` & `self-test` 7/7 pass.
+- **Artifacts:** `experiments/exp25_rung4_self_copying_loop.py` · `src/exp25_s1_c3c4_valleys.py` · `src/exp24_s1_base_formose_ts.py` · `src/exp24_s1_strecker_irc_and_ccsdt.py` · `results/rung4_self_copying_loop/scorecard.json` · `docs/report/index.html`.

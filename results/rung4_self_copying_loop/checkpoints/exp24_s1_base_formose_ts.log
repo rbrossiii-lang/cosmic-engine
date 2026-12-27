@@ -1,0 +1,241 @@
+[16:10:34Z] === START exp24_s1_base_formose_ts.py phase=monomers OMP_NUM_THREADS=2 ===
+[16:11:07Z] === START exp24_s1_base_formose_ts.py phase=monomers OMP_NUM_THREADS=2 ===
+[16:11:07Z] [PHASE 1] Computing matched grid=3 def2-TZVPD SP (eps=78.4 & 60.9) for glycolaldehyde...
+[16:11:54Z] [PHASE 1] glycolaldehyde: E_tzvpd(grid=3)=-229.1577306 Ha (grid3-grid2 = +0.0002 kcal/mol)
+[16:11:54Z] [PHASE 1] Computing matched grid=3 def2-TZVPD SP (eps=78.4 & 60.9) for glycolaldehyde_enolate_SVPD...
+[16:12:35Z] [PHASE 1] glycolaldehyde_enolate_SVPD: E_tzvpd(grid=3)=-228.6641034 Ha (grid3-grid2 = -0.0001 kcal/mol)
+[16:12:35Z] [PHASE 1] Reaction GA + OH- -> enolate + H2O: dG_rxn(298K,1M,QRRHO)=+2.631 kcal/mol, (353K,eps=60.9)=+3.283 kcal/mol
+[16:12:35Z] === DONE exp24_s1_base_formose_ts.py (verdict=PARTIAL, total=88.5s) ===
+[16:12:53Z] === START exp24_s1_base_formose_ts.py phase=ts_f2 OMP_NUM_THREADS=1 ===
+[16:12:53Z] [PHASE 1] Loaded cached matched grid=3 def2-TZVPD monomer library.
+[16:12:53Z] [PHASE 2] Running unconstrained DF-B3LYP/def2-SVPD IEF-PCM Baker P-RFO for TS_F2_aldol_enolate_CH2O...
+[16:12:54Z] === START exp24_s1_base_formose_ts.py phase=ts_f1 OMP_NUM_THREADS=1 ===
+[16:12:54Z] [PHASE 1] Loaded cached matched grid=3 def2-TZVPD monomer library.
+[16:12:54Z] [PHASE 3] Running honest 1D umbrella PES scan for bare TS_F1_enol_OH (DF-B3LYP/def2-SVPD IEF-PCM)...
+[16:14:07Z] [TS_F2_aldol] Computing initial exact Hessian (def2-SVPD, grid=2, leb=17)...
+[16:16:18Z] [TS_F1_enol_OH scan] q_tgt=-0.70 q=-0.704 E=-304.7919728 Ha maxF_true=0.2540 dCH=1.1434 dOH=1.8478 dO2H=0.9726 (204.4s)
+[16:19:43Z] [TS_F1_enol_OH scan] q_tgt=-0.45 q=-0.461 E=-304.7902484 Ha maxF_true=0.6049 dCH=1.1816 dOH=1.6429 dO2H=0.9718 (205.2s)
+[16:24:43Z] === START exp24_s1_base_formose_ts.py phase=ts_f2 OMP_NUM_THREADS=1 ===
+[16:24:43Z] [PHASE 1] Loaded cached matched grid=3 def2-TZVPD monomer library.
+[16:24:43Z] [PHASE 2A] Fast diffuse RHF/3-21++G IEF-PCM Hessian + P-RFO seed for TS_F2...
+[16:24:43Z] === START exp24_s1_base_formose_ts.py phase=ts_f1 OMP_NUM_THREADS=1 ===
+[16:24:43Z] [PHASE 1] Loaded cached matched grid=3 def2-TZVPD monomer library.
+[16:24:43Z] [PHASE 3] Running fast diffuse RHF/3-21++G + DFT-SP 1D umbrella PES scan for TS_F1_enol_OH...
+[16:26:38Z] [PHASE 2A] Initial RHF/3-21++G Hessian done in 115.1s
+[16:26:54Z] [TS_F2_RHF321ppG] P-RFO start: E=-339.3051311 Ha maxF=4.36814 eV/A eval=15.2s {'C2_C3_A': 1.9612, 'C1_C2_A': 1.4161, 'C1_O1_A': 1.2437, 'C3_O3_A': 1.2728, 'O2_HO2_A': 0.971, 'O1_HO2_A': 2.1318}
+[16:26:57Z] [TS_F1_enol_OH scan] q=-0.709 E_RHF=-301.686728 E_DFT=-304.789644 dCH=1.1129 dOH=1.8223 dO2H=0.9692 (133.2s)
+[16:27:06Z] [TS_F2_RHF321ppG] step 01: E=-339.3063456 maxF=2.09151 eV/A nNeg=2 eval=-0.1374 ov=0.944 trust=0.250 12.7s {'C2_C3_A': 2.0324, 'C1_C2_A': 1.4018, 'C1_O1_A': 1.2615, 'C3_O3_A': 1.289, 'O2_HO2_A': 0.9721, 'O1_HO2_A': 2.2159}
+[16:27:19Z] [TS_F2_RHF321ppG] step 02: E=-339.3056422 maxF=0.48666 eV/A nNeg=2 eval=-0.1416 ov=1.000 trust=0.280 12.9s {'C2_C3_A': 2.1214, 'C1_C2_A': 1.383, 'C1_O1_A': 1.2808, 'C3_O3_A': 1.2892, 'O2_HO2_A': 0.9721, 'O1_HO2_A': 2.3003}
+[16:27:31Z] [TS_F2_RHF321ppG] step 03: E=-339.3057594 maxF=0.25815 eV/A nNeg=2 eval=-0.1533 ov=0.999 trust=0.280 12.1s {'C2_C3_A': 2.1361, 'C1_C2_A': 1.381, 'C1_O1_A': 1.2922, 'C3_O3_A': 1.2868, 'O2_HO2_A': 0.9754, 'O1_HO2_A': 2.3756}
+[16:27:43Z] [TS_F2_RHF321ppG] step 04: E=-339.3059317 maxF=0.13523 eV/A nNeg=2 eval=-0.1543 ov=1.000 trust=0.280 12.2s {'C2_C3_A': 2.135, 'C1_C2_A': 1.3782, 'C1_O1_A': 1.2903, 'C3_O3_A': 1.2905, 'O2_HO2_A': 0.9679, 'O1_HO2_A': 2.363}
+[16:27:55Z] [TS_F2_RHF321ppG] step 05: E=-339.3060151 maxF=0.19822 eV/A nNeg=2 eval=-0.1544 ov=1.000 trust=0.280 11.7s {'C2_C3_A': 2.1371, 'C1_C2_A': 1.3755, 'C1_O1_A': 1.2904, 'C3_O3_A': 1.2922, 'O2_HO2_A': 0.974, 'O1_HO2_A': 2.3619}
+[16:28:07Z] [TS_F2_RHF321ppG] step 06: E=-339.3061180 maxF=0.23866 eV/A nNeg=2 eval=-0.1543 ov=1.000 trust=0.280 11.9s {'C2_C3_A': 2.141, 'C1_C2_A': 1.3781, 'C1_O1_A': 1.2917, 'C3_O3_A': 1.2932, 'O2_HO2_A': 0.9661, 'O1_HO2_A': 2.3608}
+[16:28:18Z] [TS_F2_RHF321ppG] step 07: E=-339.3062707 maxF=0.17628 eV/A nNeg=2 eval=-0.1544 ov=1.000 trust=0.280 10.7s {'C2_C3_A': 2.139, 'C1_C2_A': 1.3752, 'C1_O1_A': 1.2894, 'C3_O3_A': 1.2926, 'O2_HO2_A': 0.9732, 'O1_HO2_A': 2.3651}
+[16:28:29Z] [TS_F2_RHF321ppG] step 08: E=-339.3064461 maxF=0.21154 eV/A nNeg=2 eval=-0.1544 ov=1.000 trust=0.280 11.6s {'C2_C3_A': 2.1397, 'C1_C2_A': 1.3772, 'C1_O1_A': 1.2914, 'C3_O3_A': 1.293, 'O2_HO2_A': 0.9685, 'O1_HO2_A': 2.3679}
+[16:28:41Z] [TS_F2_RHF321ppG] step 09: E=-339.3066526 maxF=0.15364 eV/A nNeg=2 eval=-0.1544 ov=1.000 trust=0.280 11.5s {'C2_C3_A': 2.1381, 'C1_C2_A': 1.3759, 'C1_O1_A': 1.2889, 'C3_O3_A': 1.2914, 'O2_HO2_A': 0.9714, 'O1_HO2_A': 2.365}
+[16:28:41Z] [TS_F2_RHF321ppG] Wall budget 120s reached at step 9; stopping.
+[16:29:15Z] [TS_F1_enol_OH scan] q=-0.470 E_RHF=-301.683133 E_DFT=-304.787928 dCH=1.1489 dOH=1.6188 dO2H=0.9708 (138.1s)
+[16:30:47Z] [PHASE 2A] RHF/3-21++G TS_F2 seed done (125.8s): N_imag=2 imag=[-602.5, -4.833] {'C2_C3_A': 2.1381, 'C1_C2_A': 1.3759, 'C1_O1_A': 1.2889, 'C3_O3_A': 1.2914, 'O2_HO2_A': 0.9714, 'O1_HO2_A': 2.365}
+[16:30:47Z] [PHASE 2B] Running unconstrained DF-B3LYP/def2-SVPD IEF-PCM Baker P-RFO for TS_F2...
+[16:31:24Z] [TS_F1_enol_OH scan] q=-0.276 E_RHF=-301.678192 E_DFT=-304.785702 dCH=1.1996 dOH=1.4756 dO2H=0.9709 (129.8s)
+[16:31:42Z] [TS_F2_SVPD] P-RFO start: E=-342.8471210 Ha maxF=2.42751 eV/A eval=55.1s {'C2_C3_A': 2.1381, 'C1_C2_A': 1.3759, 'C1_O1_A': 1.2889, 'C3_O3_A': 1.2914, 'O2_HO2_A': 0.9714, 'O1_HO2_A': 2.365}
+[16:32:45Z] [TS_F2_SVPD] step 01: E=-342.8524690 maxF=0.43580 eV/A nNeg=2 eval=-0.1492 ov=0.906 trust=0.225 63.6s {'C2_C3_A': 2.1696, 'C1_C2_A': 1.3959, 'C1_O1_A': 1.2687, 'C3_O3_A': 1.2594, 'O2_HO2_A': 0.9731, 'O1_HO2_A': 2.305}
+[16:33:43Z] [TS_F1_enol_OH scan] q=-0.068 E_RHF=-301.673466 E_DFT=-304.785287 dCH=1.2926 dOH=1.3603 dO2H=0.9702 (138.7s)
+[16:33:48Z] [TS_F2_SVPD] step 02: E=-342.8527769 maxF=0.15091 eV/A nNeg=1 eval=-0.1470 ov=0.997 trust=0.280 62.5s {'C2_C3_A': 2.1943, 'C1_C2_A': 1.3974, 'C1_O1_A': 1.2703, 'C3_O3_A': 1.2602, 'O2_HO2_A': 0.9723, 'O1_HO2_A': 2.2507}
+[16:37:22Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_prfo OMP_NUM_THREADS=1 ===
+[16:37:22Z] [TS_F2_PRFO] Launching DF-B3LYP/def2-SVPD Baker P-RFO (start maxF=0.15091421692194645)...
+[16:37:23Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_prfo OMP_NUM_THREADS=1 ===
+[16:37:23Z] [TS_F1_PRFO] Fast 6-step RHF/3-21++G q=0.00 A pre-relax for TS_F1_enol_OH...
+[16:38:10Z] [TS_F1_PRFO] Pre-relax done (47.6s): {'C2_Ha_A': 1.3119, 'O3_Ha_A': 1.3278, 'C2_O3_A': 2.6397, 'O2_HOH_A': 0.9721, 'O3_HOH_A': 4.0795, 'C1_C2_A': 1.4457, 'C1_O1_A': 1.2509, 'C2_Ha_O3_deg': 179.2}
+[16:38:24Z] [TS_F2_SVPD] P-RFO start: E=-342.8527769 Ha maxF=0.15091 eV/A eval=61.3s {'C2_C3_A': 2.1943, 'C1_C2_A': 1.3974, 'C1_O1_A': 1.2703, 'C3_O3_A': 1.2602, 'O2_HO2_A': 0.9723, 'O1_HO2_A': 2.2507}
+[16:39:07Z] [TS_F1_PRFO] Initial RHF/3-21++G Hessian (56.9s) done.
+[16:39:09Z] [TS_F2_SVPD] step 01: E=-342.8528931 maxF=0.23896 eV/A nNeg=2 eval=-0.1492 ov=0.906 trust=0.225 45.8s {'C2_C3_A': 2.2019, 'C1_C2_A': 1.3972, 'C1_O1_A': 1.2704, 'C3_O3_A': 1.2599, 'O2_HO2_A': 0.9775, 'O1_HO2_A': 2.2293}
+[16:39:14Z] [TS_F1_RHF321ppG] P-RFO start: E=-301.6705394 Ha maxF=1.01056 eV/A eval=6.8s {'C2_Ha_A': 1.3119, 'O3_Ha_A': 1.3278, 'C2_O3_A': 2.6397, 'O2_HOH_A': 0.9721, 'O3_HOH_A': 4.0795, 'C1_C2_A': 1.4457, 'C1_O1_A': 1.2509, 'C2_Ha_O3_deg': 179.2}
+[16:39:20Z] [TS_F1_RHF321ppG] step 01: E=-301.6703018 maxF=0.59200 eV/A nNeg=1 eval=-0.1195 ov=0.946 trust=0.200 5.6s {'C2_Ha_A': 1.3448, 'O3_Ha_A': 1.2913, 'C2_O3_A': 2.636, 'O2_HOH_A': 0.972, 'O3_HOH_A': 4.0676, 'C1_C2_A': 1.438, 'C1_O1_A': 1.2543, 'C2_Ha_O3_deg': 178.6}
+[16:39:26Z] [TS_F1_RHF321ppG] step 02: E=-301.6707859 maxF=0.26543 eV/A nNeg=1 eval=-0.1249 ov=1.000 trust=0.250 6.1s {'C2_Ha_A': 1.364, 'O3_Ha_A': 1.2728, 'C2_O3_A': 2.636, 'O2_HOH_A': 0.9718, 'O3_HOH_A': 4.0427, 'C1_C2_A': 1.4314, 'C1_O1_A': 1.2588, 'C2_Ha_O3_deg': 177.2}
+[16:39:32Z] [TS_F1_RHF321ppG] step 03: E=-301.6714288 maxF=0.30027 eV/A nNeg=1 eval=-0.1261 ov=1.000 trust=0.280 6.0s {'C2_Ha_A': 1.3645, 'O3_Ha_A': 1.2732, 'C2_O3_A': 2.6359, 'O2_HOH_A': 0.9729, 'O3_HOH_A': 4.0222, 'C1_C2_A': 1.427, 'C1_O1_A': 1.261, 'C2_Ha_O3_deg': 175.8}
+[16:39:38Z] [TS_F1_RHF321ppG] step 04: E=-301.6717447 maxF=0.39017 eV/A nNeg=1 eval=-0.1250 ov=0.999 trust=0.280 6.3s {'C2_Ha_A': 1.361, 'O3_Ha_A': 1.2715, 'C2_O3_A': 2.6286, 'O2_HOH_A': 0.9775, 'O3_HOH_A': 4.0061, 'C1_C2_A': 1.4255, 'C1_O1_A': 1.2596, 'C2_Ha_O3_deg': 173.8}
+[16:39:44Z] [TS_F1_RHF321ppG] step 05: E=-301.6715595 maxF=0.52090 eV/A nNeg=1 eval=-0.1247 ov=1.000 trust=0.182 5.7s {'C2_Ha_A': 1.358, 'O3_Ha_A': 1.2742, 'C2_O3_A': 2.6283, 'O2_HOH_A': 0.9602, 'O3_HOH_A': 3.9421, 'C1_C2_A': 1.4259, 'C1_O1_A': 1.2629, 'C2_Ha_O3_deg': 173.8}
+[16:39:50Z] [TS_F1_RHF321ppG] step 06: E=-301.6714469 maxF=0.79304 eV/A nNeg=2 eval=-0.1246 ov=1.000 trust=0.118 6.1s {'C2_Ha_A': 1.3555, 'O3_Ha_A': 1.2788, 'C2_O3_A': 2.6287, 'O2_HOH_A': 0.9698, 'O3_HOH_A': 3.9234, 'C1_C2_A': 1.4246, 'C1_O1_A': 1.2611, 'C2_Ha_O3_deg': 172.5}
+[16:39:56Z] [TS_F1_RHF321ppG] step 07: E=-301.6716790 maxF=0.28990 eV/A nNeg=2 eval=-0.1250 ov=0.999 trust=0.118 5.7s {'C2_Ha_A': 1.353, 'O3_Ha_A': 1.2709, 'C2_O3_A': 2.6167, 'O2_HOH_A': 0.9712, 'O3_HOH_A': 3.9168, 'C1_C2_A': 1.426, 'C1_O1_A': 1.2572, 'C2_Ha_O3_deg': 171.5}
+[16:39:59Z] [TS_F2_SVPD] step 02: E=-342.8530116 maxF=0.26814 eV/A nNeg=2 eval=-0.1490 ov=1.000 trust=0.225 49.5s {'C2_C3_A': 2.2055, 'C1_C2_A': 1.397, 'C1_O1_A': 1.27, 'C3_O3_A': 1.2594, 'O2_HO2_A': 0.9673, 'O1_HO2_A': 2.2294}
+[16:40:01Z] [TS_F1_RHF321ppG] step 08: E=-301.6718018 maxF=0.25031 eV/A nNeg=2 eval=-0.1258 ov=0.998 trust=0.148 5.6s {'C2_Ha_A': 1.3623, 'O3_Ha_A': 1.2696, 'C2_O3_A': 2.625, 'O2_HOH_A': 0.9732, 'O3_HOH_A': 3.9632, 'C1_C2_A': 1.4265, 'C1_O1_A': 1.2604, 'C2_Ha_O3_deg': 171.7}
+[16:40:07Z] [TS_F1_RHF321ppG] step 09: E=-301.6719338 maxF=0.20405 eV/A nNeg=1 eval=-0.1263 ov=1.000 trust=0.185 5.4s {'C2_Ha_A': 1.36, 'O3_Ha_A': 1.2689, 'C2_O3_A': 2.6243, 'O2_HOH_A': 0.9735, 'O3_HOH_A': 4.009, 'C1_C2_A': 1.4262, 'C1_O1_A': 1.2539, 'C2_Ha_O3_deg': 173.2}
+[16:40:13Z] [TS_F1_RHF321ppG] step 10: E=-301.6719964 maxF=0.31515 eV/A nNeg=1 eval=-0.1266 ov=1.000 trust=0.185 6.0s {'C2_Ha_A': 1.3619, 'O3_Ha_A': 1.2684, 'C2_O3_A': 2.6276, 'O2_HOH_A': 0.9746, 'O3_HOH_A': 4.0609, 'C1_C2_A': 1.426, 'C1_O1_A': 1.2614, 'C2_Ha_O3_deg': 174.8}
+[16:40:45Z] [TS_F2_SVPD] step 03: E=-342.8531965 maxF=0.18139 eV/A nNeg=2 eval=-0.1488 ov=0.999 trust=0.225 46.0s {'C2_C3_A': 2.2166, 'C1_C2_A': 1.3963, 'C1_O1_A': 1.2715, 'C3_O3_A': 1.2564, 'O2_HO2_A': 0.9766, 'O1_HO2_A': 2.1987}
+[16:41:10Z] [TS_F1_PRFO] RHF/3-21++G seed done (56.8s): N_imag=1 imag=[-1718.85] {'C2_Ha_A': 1.3619, 'O3_Ha_A': 1.2684, 'C2_O3_A': 2.6276, 'O2_HOH_A': 0.9746, 'O3_HOH_A': 4.0609, 'C1_C2_A': 1.426, 'C1_O1_A': 1.2614, 'C2_Ha_O3_deg': 174.8}
+[16:41:10Z] [TS_F1_PRFO] Running unconstrained DF-B3LYP/def2-SVPD IEF-PCM Baker P-RFO for TS_F1_enol_OH...
+[16:41:32Z] [TS_F2_SVPD] step 04: E=-342.8533161 maxF=0.17424 eV/A nNeg=2 eval=-0.1486 ov=1.000 trust=0.225 47.3s {'C2_C3_A': 2.2288, 'C1_C2_A': 1.395, 'C1_O1_A': 1.2726, 'C3_O3_A': 1.257, 'O2_HO2_A': 0.9702, 'O1_HO2_A': 2.218}
+[16:41:54Z] [TS_F1_SVPD] P-RFO start: E=-304.7862006 Ha maxF=1.94675 eV/A eval=43.9s {'C2_Ha_A': 1.3619, 'O3_Ha_A': 1.2684, 'C2_O3_A': 2.6276, 'O2_HOH_A': 0.9746, 'O3_HOH_A': 4.0609, 'C1_C2_A': 1.426, 'C1_O1_A': 1.2614, 'C2_Ha_O3_deg': 174.8}
+[16:42:18Z] [TS_F2_SVPD] step 05: E=-342.8534370 maxF=0.13683 eV/A nNeg=1 eval=-0.1484 ov=1.000 trust=0.225 45.6s {'C2_C3_A': 2.241, 'C1_C2_A': 1.3944, 'C1_O1_A': 1.2722, 'C3_O3_A': 1.2541, 'O2_HO2_A': 0.9759, 'O1_HO2_A': 2.2022}
+[16:42:31Z] [TS_F1_SVPD] step 01: E=-304.7885255 maxF=0.86298 eV/A nNeg=1 eval=-0.1826 ov=0.863 trust=0.200 37.3s {'C2_Ha_A': 1.3328, 'O3_Ha_A': 1.3062, 'C2_O3_A': 2.6341, 'O2_HOH_A': 0.9726, 'O3_HOH_A': 4.0241, 'C1_C2_A': 1.4339, 'C1_O1_A': 1.2481, 'C2_Ha_O3_deg': 173.0}
+[16:43:06Z] [TS_F2_SVPD] step 06: E=-342.8535216 maxF=0.18682 eV/A nNeg=1 eval=-0.1484 ov=1.000 trust=0.225 48.3s {'C2_C3_A': 2.2533, 'C1_C2_A': 1.3931, 'C1_O1_A': 1.2747, 'C3_O3_A': 1.2547, 'O2_HO2_A': 0.9704, 'O1_HO2_A': 2.2198}
+[16:43:09Z] [TS_F1_SVPD] step 02: E=-304.7889222 maxF=0.43488 eV/A nNeg=1 eval=-0.1693 ov=0.989 trust=0.250 38.1s {'C2_Ha_A': 1.3002, 'O3_Ha_A': 1.3566, 'C2_O3_A': 2.6501, 'O2_HOH_A': 0.9791, 'O3_HOH_A': 3.9874, 'C1_C2_A': 1.4383, 'C1_O1_A': 1.2431, 'C2_Ha_O3_deg': 171.9}
+[16:43:54Z] [TS_F1_SVPD] step 03: E=-304.7891245 maxF=0.26208 eV/A nNeg=1 eval=-0.1691 ov=1.000 trust=0.250 45.4s {'C2_Ha_A': 1.2847, 'O3_Ha_A': 1.3915, 'C2_O3_A': 2.6694, 'O2_HOH_A': 0.9747, 'O3_HOH_A': 3.9621, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2444, 'C2_Ha_O3_deg': 171.8}
+[16:44:01Z] [TS_F2_SVPD] step 07: E=-342.8535972 maxF=0.12177 eV/A nNeg=1 eval=-0.1483 ov=1.000 trust=0.225 55.4s {'C2_C3_A': 2.2646, 'C1_C2_A': 1.3922, 'C1_O1_A': 1.2734, 'C3_O3_A': 1.2506, 'O2_HO2_A': 0.9759, 'O1_HO2_A': 2.2016}
+[16:44:39Z] [TS_F1_SVPD] step 04: E=-304.7888359 maxF=0.98183 eV/A nNeg=1 eval=-0.1706 ov=0.999 trust=0.163 44.2s {'C2_Ha_A': 1.2871, 'O3_Ha_A': 1.3975, 'C2_O3_A': 2.6771, 'O2_HOH_A': 0.9937, 'O3_HOH_A': 3.9149, 'C1_C2_A': 1.4408, 'C1_O1_A': 1.2395, 'C2_Ha_O3_deg': 171.5}
+[16:44:59Z] [TS_F2_SVPD] step 08: E=-342.8536208 maxF=0.36421 eV/A nNeg=1 eval=-0.1483 ov=1.000 trust=0.225 57.3s {'C2_C3_A': 2.2747, 'C1_C2_A': 1.3917, 'C1_O1_A': 1.2763, 'C3_O3_A': 1.2555, 'O2_HO2_A': 0.9709, 'O1_HO2_A': 2.2216}
+[16:44:59Z] [TS_F2_SVPD] Wall budget 450s reached at step 8; stopping cleanly.
+[16:44:59Z] [TS_F2_PRFO] Finished: converged=False steps=8 maxF=0.36421 eV/A (456.5s)
+[16:45:17Z] [TS_F1_SVPD] step 05: E=-304.7889523 maxF=0.64735 eV/A nNeg=2 eval=-0.1698 ov=0.998 trust=0.163 38.8s {'C2_Ha_A': 1.2931, 'O3_Ha_A': 1.3849, 'C2_O3_A': 2.6693, 'O2_HOH_A': 0.9604, 'O3_HOH_A': 3.8816, 'C1_C2_A': 1.4388, 'C1_O1_A': 1.2438, 'C2_Ha_O3_deg': 170.7}
+[16:45:50Z] [TS_F1_SVPD] step 06: E=-304.7891135 maxF=0.33828 eV/A nNeg=2 eval=-0.1699 ov=1.000 trust=0.163 32.1s {'C2_Ha_A': 1.291, 'O3_Ha_A': 1.3768, 'C2_O3_A': 2.6574, 'O2_HOH_A': 0.9744, 'O3_HOH_A': 3.8675, 'C1_C2_A': 1.4421, 'C1_O1_A': 1.2416, 'C2_Ha_O3_deg': 169.9}
+[16:45:58Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_polish OMP_NUM_THREADS=1 ===
+[16:45:58Z] [TS_F2_polish] Computing fast exact DF-B3LYP/def2-SVPD (grid=1, leb=11) Hessian to kill RHF->DFT O-H bounce...
+[16:46:30Z] [TS_F1_SVPD] step 07: E=-304.7892297 maxF=0.09456 eV/A nNeg=2 eval=-0.1700 ov=1.000 trust=0.203 40.1s {'C2_Ha_A': 1.2924, 'O3_Ha_A': 1.3796, 'C2_O3_A': 2.6633, 'O2_HOH_A': 0.9728, 'O3_HOH_A': 3.9, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2412, 'C2_Ha_O3_deg': 170.7}
+[16:47:22Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_polish OMP_NUM_THREADS=1 ===
+[16:47:22Z] [TS_F1_polish] Computing fast exact DF-B3LYP/def2-SVPD (grid=1, leb=11) Hessian to kill RHF->DFT O-H bounce...
+[16:55:10Z] [TS_F1_polish] Fast DFT Hessian done (467.3s): N_imag=3 imag=[-976.926, -199.489, -136.02] min_real=[80.572, 109.652, 310.451]
+[16:55:40Z] [TS_F1_polish] Polish P-RFO start (grid=2, leb=17): E=-304.7892297 maxF=0.09454 eV/A trust=0.080 (30.4s) {'C2_Ha_A': 1.2924, 'O3_Ha_A': 1.3796, 'C2_O3_A': 2.6633, 'O2_HOH_A': 0.9728, 'O3_HOH_A': 3.9, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2412, 'C2_Ha_O3_deg': 170.7}
+[16:56:25Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_polish OMP_NUM_THREADS=1 ===
+[16:56:26Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_polish OMP_NUM_THREADS=1 ===
+[16:57:18Z] [TS_F1_polish] Fast-polish P-RFO start (0.79*H_seed, grid=2, leb=17): E=-304.7892297 maxF=0.09451 eV/A trust=0.070 (52.1s) {'C2_Ha_A': 1.2924, 'O3_Ha_A': 1.3796, 'C2_O3_A': 2.6633, 'O2_HOH_A': 0.9728, 'O3_HOH_A': 3.9, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2412, 'C2_Ha_O3_deg': 170.7}
+[16:57:35Z] [TS_F2_polish] Fast-polish P-RFO start (0.79*H_seed, grid=2, leb=17): E=-342.8536208 maxF=0.36380 eV/A trust=0.090 (69.9s) {'C2_C3_A': 2.2747, 'C1_C2_A': 1.3917, 'C1_O1_A': 1.2763, 'C3_O3_A': 1.2555, 'O2_HO2_A': 0.9709, 'O1_HO2_A': 2.2216}
+[16:57:56Z] [TS_F1_polish] polish 01: E=-304.7892444 maxF=0.11975 eV/A nNeg=1 eval=-0.1442 ov=0.995 trust=0.070 37.5s {'C2_Ha_A': 1.2931, 'O3_Ha_A': 1.3789, 'C2_O3_A': 2.6643, 'O2_HOH_A': 0.9687, 'O3_HOH_A': 3.9133, 'C1_C2_A': 1.4394, 'C1_O1_A': 1.2409, 'C2_Ha_O3_deg': 171.3}
+[16:58:36Z] [TS_F1_polish] step 02 REJECTED (maxF 0.1197 -> 0.5183); halving trust=0.0350
+[16:58:37Z] [TS_F2_polish] step 01 REJECTED (maxF 0.3638 -> 0.7984); halving trust=0.0450
+[16:59:12Z] [TS_F1_polish] polish 03: E=-304.7892541 maxF=0.20409 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.039 36.3s {'C2_Ha_A': 1.293, 'O3_Ha_A': 1.3794, 'C2_O3_A': 2.6652, 'O2_HOH_A': 0.9753, 'O3_HOH_A': 3.9147, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2414, 'C2_Ha_O3_deg': 171.6}
+[16:59:30Z] [TS_F2_polish] polish 02: E=-342.8536534 maxF=0.20544 eV/A nNeg=1 eval=-0.1178 ov=0.994 trust=0.050 53.1s {'C2_C3_A': 2.2726, 'C1_C2_A': 1.3914, 'C1_O1_A': 1.2749, 'C3_O3_A': 1.2469, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2136}
+[16:59:50Z] [TS_F1_polish] polish 04: E=-304.7892760 maxF=0.02896 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.039 37.4s {'C2_Ha_A': 1.2928, 'O3_Ha_A': 1.3803, 'C2_O3_A': 2.6668, 'O2_HOH_A': 0.9715, 'O3_HOH_A': 3.9166, 'C1_C2_A': 1.4392, 'C1_O1_A': 1.2416, 'C2_Ha_O3_deg': 172.1}
+[17:00:24Z] [TS_F2_polish] polish 03: E=-342.8536469 maxF=0.12727 eV/A nNeg=2 eval=-0.1241 ov=0.978 trust=0.054 54.1s {'C2_C3_A': 2.2805, 'C1_C2_A': 1.3896, 'C1_O1_A': 1.2764, 'C3_O3_A': 1.2503, 'O2_HO2_A': 0.9752, 'O1_HO2_A': 2.2018}
+[17:00:27Z] [TS_F1_polish] polish 05: E=-304.7892795 maxF=0.08399 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.050 36.8s {'C2_Ha_A': 1.2924, 'O3_Ha_A': 1.3813, 'C2_O3_A': 2.6681, 'O2_HOH_A': 0.9723, 'O3_HOH_A': 3.916, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.2413, 'C2_Ha_O3_deg': 172.6}
+[17:01:06Z] [TS_F1_polish] polish 06: E=-304.7892715 maxF=0.14483 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.055 39.7s {'C2_Ha_A': 1.2914, 'O3_Ha_A': 1.3825, 'C2_O3_A': 2.6687, 'O2_HOH_A': 0.9718, 'O3_HOH_A': 3.9134, 'C1_C2_A': 1.4392, 'C1_O1_A': 1.2415, 'C2_Ha_O3_deg': 172.9}
+[17:01:14Z] [TS_F2_polish] polish 04: E=-342.8536496 maxF=0.08525 eV/A nNeg=2 eval=-0.1253 ov=0.997 trust=0.054 49.8s {'C2_C3_A': 2.281, 'C1_C2_A': 1.3907, 'C1_O1_A': 1.2756, 'C3_O3_A': 1.2479, 'O2_HO2_A': 0.9725, 'O1_HO2_A': 2.2039}
+[17:01:47Z] [TS_F1_polish] polish 07: E=-304.7892626 maxF=0.12509 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.061 40.9s {'C2_Ha_A': 1.2917, 'O3_Ha_A': 1.3848, 'C2_O3_A': 2.672, 'O2_HOH_A': 0.9721, 'O3_HOH_A': 3.907, 'C1_C2_A': 1.4392, 'C1_O1_A': 1.2418, 'C2_Ha_O3_deg': 173.4}
+[17:02:09Z] [TS_F2_polish] polish 05: E=-342.8536416 maxF=0.12757 eV/A nNeg=2 eval=-0.1255 ov=1.000 trust=0.060 55.0s {'C2_C3_A': 2.2827, 'C1_C2_A': 1.3907, 'C1_O1_A': 1.2762, 'C3_O3_A': 1.2502, 'O2_HO2_A': 0.9728, 'O1_HO2_A': 2.2105}
+[17:02:25Z] [TS_F1_polish] polish 08: E=-304.7892746 maxF=0.13796 eV/A nNeg=2 eval=-0.1443 ov=1.000 trust=0.067 38.0s {'C2_Ha_A': 1.2923, 'O3_Ha_A': 1.3834, 'C2_O3_A': 2.6705, 'O2_HOH_A': 0.9718, 'O3_HOH_A': 3.912, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 172.9}
+[17:03:01Z] [TS_F2_polish] polish 06: E=-342.8536607 maxF=0.10275 eV/A nNeg=2 eval=-0.1265 ov=0.995 trust=0.060 51.7s {'C2_C3_A': 2.2804, 'C1_C2_A': 1.3907, 'C1_O1_A': 1.2759, 'C3_O3_A': 1.2502, 'O2_HO2_A': 0.9728, 'O1_HO2_A': 2.2103}
+[17:03:02Z] [TS_F1_polish] polish 09: E=-304.7892855 maxF=0.03675 eV/A nNeg=1 eval=-0.1443 ov=1.000 trust=0.050 36.3s {'C2_Ha_A': 1.2916, 'O3_Ha_A': 1.382, 'C2_O3_A': 2.668, 'O2_HOH_A': 0.9718, 'O3_HOH_A': 3.9112, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.2413, 'C2_Ha_O3_deg': 172.6}
+[17:03:40Z] [TS_F1_polish] polish 10: E=-304.7892886 maxF=0.07580 eV/A nNeg=2 eval=-0.1444 ov=1.000 trust=0.050 38.0s {'C2_Ha_A': 1.2918, 'O3_Ha_A': 1.3824, 'C2_O3_A': 2.6681, 'O2_HOH_A': 0.9716, 'O3_HOH_A': 3.9094, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2423, 'C2_Ha_O3_deg': 172.3}
+[17:03:55Z] [TS_F2_polish] polish 07: E=-342.8536738 maxF=0.06275 eV/A nNeg=1 eval=-0.1265 ov=1.000 trust=0.060 54.6s {'C2_C3_A': 2.2748, 'C1_C2_A': 1.3915, 'C1_O1_A': 1.2748, 'C3_O3_A': 1.2498, 'O2_HO2_A': 0.9743, 'O1_HO2_A': 2.2149}
+[17:04:17Z] [TS_F1_polish] polish 11: E=-304.7892954 maxF=0.05456 eV/A nNeg=1 eval=-0.1444 ov=1.000 trust=0.050 37.2s {'C2_Ha_A': 1.2918, 'O3_Ha_A': 1.382, 'C2_O3_A': 2.6674, 'O2_HOH_A': 0.9716, 'O3_HOH_A': 3.9051, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2413, 'C2_Ha_O3_deg': 172.0}
+[17:04:17Z] [TS_F1_polish] Polish wall budget 460s reached at step 11; stopping cleanly.
+[17:04:17Z] [TS_F1_polish] Polish complete: converged=False maxF=0.05456 eV/A
+[17:04:46Z] [TS_F2_polish] polish 08: E=-342.8536720 maxF=0.08653 eV/A nNeg=2 eval=-0.1264 ov=1.000 trust=0.060 50.5s {'C2_C3_A': 2.2722, 'C1_C2_A': 1.3909, 'C1_O1_A': 1.2753, 'C3_O3_A': 1.2509, 'O2_HO2_A': 0.9715, 'O1_HO2_A': 2.2227}
+[17:04:46Z] [TS_F2_polish] Polish wall budget 460s reached at step 8; stopping cleanly.
+[17:04:46Z] [TS_F2_polish] Polish complete: converged=False maxF=0.08653 eV/A
+[17:05:06Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_exact_hess OMP_NUM_THREADS=2 ===
+[17:05:06Z] [TS_F1_exact_hess] Computing exact analytical DF-B3LYP/def2-SVPD (grid=2, leb=17) Hessian (OMP=2)...
+[17:12:50Z] [TS_F1_exact_hess] Exact Hessian done (463.9s): N_imag=2 imag=[-967.916, -20.528] min_real=[98.728, 139.771, 243.873]
+[17:13:06Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_snap OMP_NUM_THREADS=2 ===
+[17:13:35Z] [TS_F1_snap] Exact-Hessian snap start: E=-304.7892954 maxF=0.05451 eV/A (29.0s) {'C2_Ha_A': 1.2918, 'O3_Ha_A': 1.382, 'C2_O3_A': 2.6674, 'O2_HOH_A': 0.9716, 'O3_HOH_A': 3.9051, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2413, 'C2_Ha_O3_deg': 172.0}
+[17:13:56Z] [TS_F1_snap] snap 01: E=-304.7893192 maxF=0.08970 eV/A nNeg=1 eval=-0.0721 ov=0.830 trust=0.080 20.9s {'C2_Ha_A': 1.2918, 'O3_Ha_A': 1.3827, 'C2_O3_A': 2.6688, 'O2_HOH_A': 0.9717, 'O3_HOH_A': 3.8947, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2417, 'C2_Ha_O3_deg': 172.5}
+[17:14:17Z] [TS_F1_snap] snap 02: E=-304.7893300 maxF=0.16429 eV/A nNeg=1 eval=-0.0721 ov=1.000 trust=0.080 20.7s {'C2_Ha_A': 1.2917, 'O3_Ha_A': 1.3827, 'C2_O3_A': 2.669, 'O2_HOH_A': 0.9714, 'O3_HOH_A': 3.8882, 'C1_C2_A': 1.4395, 'C1_O1_A': 1.2418, 'C2_Ha_O3_deg': 172.7}
+[17:14:37Z] [TS_F1_snap] snap 03: E=-304.7893401 maxF=0.03567 eV/A nNeg=1 eval=-0.0721 ov=1.000 trust=0.080 20.3s {'C2_Ha_A': 1.291, 'O3_Ha_A': 1.383, 'C2_O3_A': 2.6678, 'O2_HOH_A': 0.972, 'O3_HOH_A': 3.8688, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 172.2}
+[17:14:59Z] [TS_F1_snap] snap 04 REJECTED (maxF 0.03567 -> 0.24752); trust=0.0400
+[17:15:22Z] [TS_F1_snap] snap 05: E=-304.7893434 maxF=0.11282 eV/A nNeg=2 eval=-0.0721 ov=1.000 trust=0.040 22.9s {'C2_Ha_A': 1.2912, 'O3_Ha_A': 1.3828, 'C2_O3_A': 2.6679, 'O2_HOH_A': 0.9712, 'O3_HOH_A': 3.8711, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.3}
+[17:15:47Z] [TS_F1_snap] snap 06: E=-304.7893494 maxF=0.07647 eV/A nNeg=2 eval=-0.0721 ov=1.000 trust=0.040 24.5s {'C2_Ha_A': 1.2912, 'O3_Ha_A': 1.3828, 'C2_O3_A': 2.6679, 'O2_HOH_A': 0.9712, 'O3_HOH_A': 3.8738, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.3}
+[17:16:12Z] [TS_F1_snap] snap 07: E=-304.7893545 maxF=0.10905 eV/A nNeg=1 eval=-0.0721 ov=1.000 trust=0.040 25.1s {'C2_Ha_A': 1.2911, 'O3_Ha_A': 1.3829, 'C2_O3_A': 2.6682, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8781, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.5}
+[17:16:35Z] [TS_F1_snap] snap 08: E=-304.7893624 maxF=0.07609 eV/A nNeg=1 eval=-0.0721 ov=1.000 trust=0.040 23.0s {'C2_Ha_A': 1.2911, 'O3_Ha_A': 1.3827, 'C2_O3_A': 2.6681, 'O2_HOH_A': 0.9711, 'O3_HOH_A': 3.8848, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.6}
+[17:16:54Z] [TS_F1_snap] snap 09: E=-304.7893689 maxF=0.11962 eV/A nNeg=1 eval=-0.0721 ov=1.000 trust=0.040 19.6s {'C2_Ha_A': 1.291, 'O3_Ha_A': 1.3828, 'C2_O3_A': 2.6685, 'O2_HOH_A': 0.9714, 'O3_HOH_A': 3.889, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.8}
+[17:17:15Z] [TS_F1_snap] snap 10: E=-304.7893797 maxF=0.06935 eV/A nNeg=2 eval=-0.0721 ov=1.000 trust=0.040 20.3s {'C2_Ha_A': 1.2909, 'O3_Ha_A': 1.3825, 'C2_O3_A': 2.6682, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8941, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 172.8}
+[17:17:34Z] [TS_F1_snap] snap 11: E=-304.7893880 maxF=0.12521 eV/A nNeg=2 eval=-0.0721 ov=1.000 trust=0.040 19.5s {'C2_Ha_A': 1.291, 'O3_Ha_A': 1.3826, 'C2_O3_A': 2.6686, 'O2_HOH_A': 0.9714, 'O3_HOH_A': 3.8972, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.0}
+[17:17:54Z] [TS_F1_snap] snap 12: E=-304.7894021 maxF=0.06929 eV/A nNeg=2 eval=-0.0721 ov=1.000 trust=0.040 20.4s {'C2_Ha_A': 1.2908, 'O3_Ha_A': 1.3824, 'C2_O3_A': 2.6683, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9002, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.1}
+[17:17:54Z] [TS_F1_snap] Snap complete: converged=False maxF=0.06929 eV/A
+[17:18:52Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_snap OMP_NUM_THREADS=1 ===
+[17:18:52Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_snap OMP_NUM_THREADS=1 ===
+[17:19:42Z] [TS_F1_snap] Adaptive snap start: E=-304.7894021 maxF=0.06931 eV/A trust=0.160 (49.5s) {'C2_Ha_A': 1.2908, 'O3_Ha_A': 1.3824, 'C2_O3_A': 2.6683, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9002, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.1}
+[17:19:56Z] [TS_F2_snap] Adaptive snap start: E=-342.8536720 maxF=0.08645 eV/A trust=0.160 (63.7s) {'C2_C3_A': 2.2722, 'C1_C2_A': 1.3909, 'C1_O1_A': 1.2753, 'C3_O3_A': 1.2509, 'O2_HO2_A': 0.9715, 'O1_HO2_A': 2.2227}
+[17:20:23Z] [TS_F1_snap] snap 01 REJECTED (maxF 0.06931 -> 0.55226); trust=0.0800
+[17:20:54Z] [TS_F2_snap] snap 01: E=-342.8535732 maxF=0.34899 eV/A nNeg=2 eval=-0.1266 sc=0.99 trust=0.120 58.1s {'C2_C3_A': 2.2691, 'C1_C2_A': 1.3921, 'C1_O1_A': 1.2742, 'C3_O3_A': 1.2491, 'O2_HO2_A': 0.9799, 'O1_HO2_A': 2.2208}
+[17:21:01Z] [TS_F1_snap] snap 02: E=-304.7894147 maxF=0.22168 eV/A nNeg=2 eval=-0.0721 sc=0.80 trust=0.100 37.6s {'C2_Ha_A': 1.2909, 'O3_Ha_A': 1.3825, 'C2_O3_A': 2.669, 'O2_HOH_A': 0.9714, 'O3_HOH_A': 3.9049, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.5}
+[17:21:36Z] [TS_F1_snap] snap 03: E=-304.7894418 maxF=0.07568 eV/A nNeg=1 eval=-0.0721 sc=0.98 trust=0.100 35.4s {'C2_Ha_A': 1.2905, 'O3_Ha_A': 1.3812, 'C2_O3_A': 2.6667, 'O2_HOH_A': 0.9712, 'O3_HOH_A': 3.9064, 'C1_C2_A': 1.4398, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 173.0}
+[17:21:43Z] [TS_F2_snap] snap 02: E=-342.8535458 maxF=0.25804 eV/A nNeg=2 eval=-0.1266 sc=0.97 trust=0.090 49.0s {'C2_C3_A': 2.2719, 'C1_C2_A': 1.3909, 'C1_O1_A': 1.2748, 'C3_O3_A': 1.2522, 'O2_HO2_A': 0.9685, 'O1_HO2_A': 2.2364}
+[17:22:19Z] [TS_F1_snap] snap 04 REJECTED (maxF 0.07568 -> 0.48550); trust=0.0500
+[17:22:39Z] [TS_F2_snap] snap 03: E=-342.8536383 maxF=0.10609 eV/A nNeg=2 eval=-0.1264 sc=0.85 trust=0.112 56.3s {'C2_C3_A': 2.272, 'C1_C2_A': 1.391, 'C1_O1_A': 1.2745, 'C3_O3_A': 1.2505, 'O2_HO2_A': 0.9711, 'O1_HO2_A': 2.2273}
+[17:22:55Z] [TS_F1_snap] snap 05: E=-304.7894460 maxF=0.18661 eV/A nNeg=2 eval=-0.0721 sc=0.49 trust=0.062 35.8s {'C2_Ha_A': 1.2907, 'O3_Ha_A': 1.3815, 'C2_O3_A': 2.6677, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9083, 'C1_C2_A': 1.4397, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.4}
+[17:23:32Z] [TS_F2_snap] snap 04: E=-342.8536839 maxF=0.05705 eV/A nNeg=1 eval=-0.1263 sc=0.96 trust=0.112 52.1s {'C2_C3_A': 2.2744, 'C1_C2_A': 1.3911, 'C1_O1_A': 1.2754, 'C3_O3_A': 1.2505, 'O2_HO2_A': 0.9727, 'O1_HO2_A': 2.2228}
+[17:23:34Z] [TS_F1_snap] snap 06: E=-304.7894602 maxF=0.02267 eV/A nNeg=2 eval=-0.0721 sc=0.62 trust=0.078 38.5s {'C2_Ha_A': 1.2905, 'O3_Ha_A': 1.3816, 'C2_O3_A': 2.6673, 'O2_HOH_A': 0.9712, 'O3_HOH_A': 3.905, 'C1_C2_A': 1.4397, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 173.1}
+[17:24:13Z] [TS_F1_snap] snap 07: E=-304.7894585 maxF=0.21938 eV/A nNeg=2 eval=-0.0721 sc=0.78 trust=0.098 38.9s {'C2_Ha_A': 1.29, 'O3_Ha_A': 1.3824, 'C2_O3_A': 2.668, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9042, 'C1_C2_A': 1.4398, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.4}
+[17:24:22Z] [TS_F2_snap] snap 05: E=-342.8536939 maxF=0.03066 eV/A nNeg=1 eval=-0.1262 sc=1.00 trust=0.112 50.1s {'C2_C3_A': 2.2741, 'C1_C2_A': 1.3911, 'C1_O1_A': 1.2743, 'C3_O3_A': 1.25, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2151}
+[17:24:55Z] [TS_F1_snap] snap 08: E=-304.7894819 maxF=0.03188 eV/A nNeg=2 eval=-0.0721 sc=0.97 trust=0.098 42.3s {'C2_Ha_A': 1.2897, 'O3_Ha_A': 1.3824, 'C2_O3_A': 2.6671, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8915, 'C1_C2_A': 1.4398, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.0}
+[17:25:22Z] [TS_F2_snap] snap 06: E=-342.8536822 maxF=0.09032 eV/A nNeg=1 eval=-0.1262 sc=1.00 trust=0.112 60.5s {'C2_C3_A': 2.2739, 'C1_C2_A': 1.3915, 'C1_O1_A': 1.2762, 'C3_O3_A': 1.2499, 'O2_HO2_A': 0.9736, 'O1_HO2_A': 2.2246}
+[17:25:44Z] [TS_F1_snap] snap 09: E=-304.7894591 maxF=0.40650 eV/A nNeg=2 eval=-0.0721 sc=0.96 trust=0.073 48.8s {'C2_Ha_A': 1.2895, 'O3_Ha_A': 1.383, 'C2_O3_A': 2.6682, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8973, 'C1_C2_A': 1.4398, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 173.4}
+[17:26:22Z] [TS_F2_snap] snap 07: E=-342.8536991 maxF=0.01721 eV/A nNeg=1 eval=-0.1262 sc=1.00 trust=0.112 59.6s {'C2_C3_A': 2.2734, 'C1_C2_A': 1.3912, 'C1_O1_A': 1.2749, 'C3_O3_A': 1.2498, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2189}
+[17:26:30Z] [TS_F1_snap] snap 10: E=-304.7895146 maxF=0.03400 eV/A nNeg=2 eval=-0.0722 sc=0.71 trust=0.092 46.6s {'C2_Ha_A': 1.2898, 'O3_Ha_A': 1.3819, 'C2_O3_A': 2.6667, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8921, 'C1_C2_A': 1.4399, 'C1_O1_A': 1.2421, 'C2_Ha_O3_deg': 173.0}
+[17:27:11Z] [TS_F2_snap] snap 08: E=-342.8537019 maxF=0.01885 eV/A nNeg=1 eval=-0.1262 sc=1.00 trust=0.112 49.6s {'C2_C3_A': 2.273, 'C1_C2_A': 1.3912, 'C1_O1_A': 1.2746, 'C3_O3_A': 1.2498, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2185}
+[17:27:11Z] [TS_F2_snap] Snap wall budget reached at step 8
+[17:27:11Z] [TS_F2_snap] Snap complete: converged=False maxF=0.01885 eV/A
+[17:27:14Z] [TS_F1_snap] snap 11: E=-304.7894827 maxF=0.37079 eV/A nNeg=2 eval=-0.0722 sc=0.91 trust=0.069 43.5s {'C2_Ha_A': 1.2888, 'O3_Ha_A': 1.383, 'C2_O3_A': 2.6672, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8943, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.3}
+[17:27:14Z] [TS_F1_snap] Snap wall budget reached at step 11
+[17:27:14Z] [TS_F1_snap] Snap complete: converged=False maxF=0.37079 eV/A
+[17:27:22Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_snap OMP_NUM_THREADS=1 ===
+[17:28:07Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_rot_snap OMP_NUM_THREADS=1 ===
+[17:28:07Z] [TS_F1_rot_snap] Scanning 6 dihedral angles of OH- H3 around Ha-O3 at DF-B3LYP/def2-SVPD SP...
+[17:28:27Z] [TS_F2_snap] Adaptive snap start: E=-342.8537019 maxF=0.01889 eV/A trust=0.160 (64.9s) {'C2_C3_A': 2.273, 'C1_C2_A': 1.3912, 'C1_O1_A': 1.2746, 'C3_O3_A': 1.2498, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2185}
+[17:28:43Z] [TS_F1_rot_snap] deg=  0.0: E=-304.7895328 Ha (dE=+0.000 kcal/mol)
+[17:29:18Z] [TS_F1_rot_snap] deg= 60.0: E=-304.7896164 Ha (dE=-0.052 kcal/mol)
+[17:29:21Z] [TS_F2_snap] snap 01: E=-342.8537091 maxF=0.12824 eV/A nNeg=2 eval=-0.1256 sc=1.00 trust=0.160 54.5s {'C2_C3_A': 2.2643, 'C1_C2_A': 1.3919, 'C1_O1_A': 1.2758, 'C3_O3_A': 1.2508, 'O2_HO2_A': 0.9741, 'O1_HO2_A': 2.223}
+[17:29:56Z] [TS_F1_rot_snap] deg=120.0: E=-304.7894714 Ha (dE=+0.091 kcal/mol)
+[17:30:17Z] [TS_F2_snap] snap 02: E=-342.8537088 maxF=0.23597 eV/A nNeg=2 eval=-0.1256 sc=0.99 trust=0.160 55.9s {'C2_C3_A': 2.2647, 'C1_C2_A': 1.3915, 'C1_O1_A': 1.2734, 'C3_O3_A': 1.251, 'O2_HO2_A': 0.9721, 'O1_HO2_A': 2.2239}
+[17:30:33Z] [TS_F1_rot_snap] deg=180.0: E=-304.7891919 Ha (dE=+0.266 kcal/mol)
+[17:31:09Z] [TS_F1_rot_snap] deg=240.0: E=-304.7889330 Ha (dE=+0.429 kcal/mol)
+[17:31:15Z] [TS_F2_snap] snap 03: E=-342.8536264 maxF=0.48568 eV/A nNeg=2 eval=-0.1256 sc=0.99 trust=0.120 58.4s {'C2_C3_A': 2.2589, 'C1_C2_A': 1.3919, 'C1_O1_A': 1.2747, 'C3_O3_A': 1.2512, 'O2_HO2_A': 0.9745, 'O1_HO2_A': 2.2177}
+[17:31:42Z] [TS_F1_rot_snap] deg=300.0: E=-304.7891634 Ha (dE=+0.284 kcal/mol)
+[17:31:42Z] [TS_F1_rot_snap] Best H3 dihedral=60.0 deg (E=-304.7896164 Ha); updating checkpoint & snapping...
+[17:32:11Z] [TS_F2_snap] snap 04: E=-342.8536085 maxF=0.53161 eV/A nNeg=2 eval=-0.1255 sc=0.95 trust=0.090 55.8s {'C2_C3_A': 2.2619, 'C1_C2_A': 1.3913, 'C1_O1_A': 1.2751, 'C3_O3_A': 1.2504, 'O2_HO2_A': 0.9722, 'O1_HO2_A': 2.2205}
+[17:32:59Z] [TS_F1_rot_snap] Clean 0.79*RHF/3-21++G Hessian at best H3 angle ready in 77.1s
+[17:33:18Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_tight_snap OMP_NUM_THREADS=1 ===
+[17:33:18Z] [TS_F2_tight] Refreshing local RHF/3-21++G Hessian at current TS_F2 geometry...
+[17:33:57Z] [TS_F1_rot_snap] Adaptive snap start: E=-304.7896164 maxF=0.09631 eV/A trust=0.160 (57.4s) {'C2_Ha_A': 1.2888, 'O3_Ha_A': 1.383, 'C2_O3_A': 2.6672, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.8943, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2419, 'C2_Ha_O3_deg': 173.3}
+[17:34:47Z] [TS_F1_rot_snap] snap 01: E=-304.7896897 maxF=0.16252 eV/A nNeg=2 eval=-0.0962 sc=0.72 trust=0.200 50.0s {'C2_Ha_A': 1.2868, 'O3_Ha_A': 1.3835, 'C2_O3_A': 2.6679, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9018, 'C1_C2_A': 1.4401, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 175.1}
+[17:35:31Z] [TS_F1_rot_snap] snap 02: E=-304.7897000 maxF=0.05477 eV/A nNeg=2 eval=-0.0962 sc=0.96 trust=0.200 44.0s {'C2_Ha_A': 1.2884, 'O3_Ha_A': 1.3851, 'C2_O3_A': 2.6726, 'O2_HOH_A': 0.9716, 'O3_HOH_A': 3.9533, 'C1_C2_A': 1.44, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 177.2}
+[17:35:34Z] [TS_F2_tight] Local RHF/3-21++G Hessian ready (135.8s): N_imag=2 imag=[-394.396, -91.179]
+[17:36:17Z] [TS_F1_rot_snap] snap 03: E=-304.7896667 maxF=0.22020 eV/A nNeg=1 eval=-0.0960 sc=0.93 trust=0.240 46.2s {'C2_Ha_A': 1.2874, 'O3_Ha_A': 1.384, 'C2_O3_A': 2.6702, 'O2_HOH_A': 0.9717, 'O3_HOH_A': 3.8866, 'C1_C2_A': 1.4399, 'C1_O1_A': 1.2429, 'C2_Ha_O3_deg': 176.6}
+[17:36:46Z] [TS_F2_tight] Start: E=-342.8536085 maxF=0.53158 eV/A (71.8s) {'C2_C3_A': 2.2619, 'C1_C2_A': 1.3913, 'C1_O1_A': 1.2751, 'C3_O3_A': 1.2504, 'O2_HO2_A': 0.9722, 'O1_HO2_A': 2.2205}
+[17:37:01Z] [TS_F1_rot_snap] snap 04: E=-304.7895011 maxF=0.44456 eV/A nNeg=1 eval=-0.0960 sc=1.00 trust=0.180 43.8s {'C2_Ha_A': 1.2892, 'O3_Ha_A': 1.3874, 'C2_O3_A': 2.6736, 'O2_HOH_A': 0.9769, 'O3_HOH_A': 3.8131, 'C1_C2_A': 1.4382, 'C1_O1_A': 1.2424, 'C2_Ha_O3_deg': 174.5}
+[17:37:41Z] [TS_F2_tight] step 01: E=-342.8537291 maxF=0.17555 eV/A (best=0.17555) nNeg=2 trust=0.0550 54.8s {'C2_C3_A': 2.2664, 'C1_C2_A': 1.3911, 'C1_O1_A': 1.2749, 'C3_O3_A': 1.2496, 'O2_HO2_A': 0.9727, 'O1_HO2_A': 2.2171}
+[17:37:47Z] [TS_F1_rot_snap] snap 05: E=-304.7895180 maxF=0.30974 eV/A nNeg=2 eval=-0.0963 sc=0.78 trust=0.135 46.6s {'C2_Ha_A': 1.2784, 'O3_Ha_A': 1.393, 'C2_O3_A': 2.6665, 'O2_HOH_A': 0.9653, 'O3_HOH_A': 3.8217, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2412, 'C2_Ha_O3_deg': 173.1}
+[17:38:33Z] [TS_F2_tight] step 02: E=-342.8537411 maxF=0.03526 eV/A (best=0.03526) nNeg=2 trust=0.0250 52.0s {'C2_C3_A': 2.2643, 'C1_C2_A': 1.3913, 'C1_O1_A': 1.2744, 'C3_O3_A': 1.2494, 'O2_HO2_A': 0.9729, 'O1_HO2_A': 2.2184}
+[17:38:36Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_tight_snap OMP_NUM_THREADS=1 ===
+[17:39:27Z] [TS_F2_tight] step 03: E=-342.8537446 maxF=0.03888 eV/A (best=0.03526) nNeg=2 trust=0.0250 54.5s {'C2_C3_A': 2.2658, 'C1_C2_A': 1.3912, 'C1_O1_A': 1.2744, 'C3_O3_A': 1.2493, 'O2_HO2_A': 0.9729, 'O1_HO2_A': 2.2175}
+[17:39:29Z] [TS_F1_tight] Start: E=-304.7895180 maxF=0.30975 eV/A (53.1s) {'C2_Ha_A': 1.2784, 'O3_Ha_A': 1.393, 'C2_O3_A': 2.6665, 'O2_HOH_A': 0.9653, 'O3_HOH_A': 3.8217, 'C1_C2_A': 1.44, 'C1_O1_A': 1.2412, 'C2_Ha_O3_deg': 173.1}
+[17:40:03Z] [TS_F1_tight] step 01: E=-304.7896177 maxF=0.10706 eV/A (best=0.10706) nNeg=2 trust=0.0550 34.1s {'C2_Ha_A': 1.2808, 'O3_Ha_A': 1.3912, 'C2_O3_A': 2.6674, 'O2_HOH_A': 0.9689, 'O3_HOH_A': 3.8411, 'C1_C2_A': 1.4399, 'C1_O1_A': 1.2413, 'C2_Ha_O3_deg': 173.4}
+[17:40:11Z] [TS_F2_tight] step 04: E=-342.8537475 maxF=0.02770 eV/A (best=0.02770) nNeg=1 trust=0.0250 43.4s {'C2_C3_A': 2.2681, 'C1_C2_A': 1.3911, 'C1_O1_A': 1.2746, 'C3_O3_A': 1.2492, 'O2_HO2_A': 0.9729, 'O1_HO2_A': 2.2173}
+[17:40:36Z] [TS_F1_tight] step 02: E=-304.7896566 maxF=0.10536 eV/A (best=0.10536) nNeg=2 trust=0.0550 33.1s {'C2_Ha_A': 1.2846, 'O3_Ha_A': 1.3877, 'C2_O3_A': 2.6688, 'O2_HOH_A': 0.969, 'O3_HOH_A': 3.8552, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.2417, 'C2_Ha_O3_deg': 174.1}
+[17:40:51Z] [TS_F2_tight] step 05: E=-342.8537493 maxF=0.02092 eV/A (best=0.02092) nNeg=1 trust=0.0250 40.1s {'C2_C3_A': 2.2702, 'C1_C2_A': 1.391, 'C1_O1_A': 1.2747, 'C3_O3_A': 1.2491, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2169}
+[17:41:10Z] [TS_F1_tight] step 03: E=-304.7896803 maxF=0.07915 eV/A (best=0.07915) nNeg=1 trust=0.0550 34.0s {'C2_Ha_A': 1.2865, 'O3_Ha_A': 1.3857, 'C2_O3_A': 2.6691, 'O2_HOH_A': 0.9705, 'O3_HOH_A': 3.8704, 'C1_C2_A': 1.4396, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 174.5}
+[17:41:33Z] [TS_F2_tight] step 06: E=-342.8537504 maxF=0.01706 eV/A (best=0.01706) nNeg=1 trust=0.0250 42.3s {'C2_C3_A': 2.2725, 'C1_C2_A': 1.3908, 'C1_O1_A': 1.2749, 'C3_O3_A': 1.249, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2169}
+[17:41:42Z] [TS_F1_tight] step 04: E=-304.7897023 maxF=0.03420 eV/A (best=0.03420) nNeg=1 trust=0.0250 31.5s {'C2_Ha_A': 1.2874, 'O3_Ha_A': 1.3835, 'C2_O3_A': 2.6686, 'O2_HOH_A': 0.9705, 'O3_HOH_A': 3.8845, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 175.1}
+[17:42:12Z] [TS_F1_tight] step 05: E=-304.7897093 maxF=0.02458 eV/A (best=0.02458) nNeg=1 trust=0.0250 30.0s {'C2_Ha_A': 1.2878, 'O3_Ha_A': 1.3832, 'C2_O3_A': 2.6688, 'O2_HOH_A': 0.9707, 'O3_HOH_A': 3.8906, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 175.4}
+[17:42:14Z] [TS_F2_tight] step 07: E=-342.8537512 maxF=0.00614 eV/A (best=0.00614) nNeg=1 trust=0.0250 40.8s {'C2_C3_A': 2.2748, 'C1_C2_A': 1.3907, 'C1_O1_A': 1.275, 'C3_O3_A': 1.2489, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2162}
+[17:42:14Z] [TS_F2_tight] Complete: converged=True best_maxF=0.00614 eV/A
+[17:42:42Z] [TS_F1_tight] step 06: E=-304.7897145 maxF=0.01755 eV/A (best=0.01755) nNeg=1 trust=0.0250 30.2s {'C2_Ha_A': 1.2882, 'O3_Ha_A': 1.3829, 'C2_O3_A': 2.6692, 'O2_HOH_A': 0.9709, 'O3_HOH_A': 3.8971, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 175.6}
+[17:42:55Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_sp_only OMP_NUM_THREADS=1 ===
+[17:42:55Z] [TS_F2_sp] Computing DF-B3LYP/def2-TZVPD SPs (eps=78.4 & 60.9, grid=3, leb=17, OMP=1)...
+[17:43:14Z] [TS_F1_tight] step 07: E=-304.7897185 maxF=0.01761 eV/A (best=0.01755) nNeg=1 trust=0.0250 31.9s {'C2_Ha_A': 1.2885, 'O3_Ha_A': 1.3825, 'C2_O3_A': 2.6692, 'O2_HOH_A': 0.9709, 'O3_HOH_A': 3.9017, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.242, 'C2_Ha_O3_deg': 175.8}
+[17:43:43Z] [TS_F1_tight] step 08: E=-304.7897213 maxF=0.01216 eV/A (best=0.01216) nNeg=1 trust=0.0250 28.9s {'C2_Ha_A': 1.2889, 'O3_Ha_A': 1.3821, 'C2_O3_A': 2.6694, 'O2_HOH_A': 0.9711, 'O3_HOH_A': 3.9069, 'C1_C2_A': 1.4393, 'C1_O1_A': 1.2421, 'C2_Ha_O3_deg': 176.0}
+[17:43:43Z] [TS_F1_tight] Complete: converged=True best_maxF=0.01216 eV/A
+[17:43:53Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_sp_only OMP_NUM_THREADS=1 ===
+[17:43:53Z] [TS_F1_sp] Computing DF-B3LYP/def2-TZVPD SPs (eps=78.4 & 60.9, grid=3, leb=17, OMP=1)...
+[17:45:44Z] [TS_F2_sp] TZVPD SP done (169.1s): E78=-343.2287236 Ha, E60=-343.2283593 Ha (dEps=+0.2286 kcal/mol)
+[17:46:01Z] [TS_F1_sp] TZVPD SP done (127.4s): E78=-305.1242307 Ha, E60=-305.1238079 Ha (dEps=+0.2653 kcal/mol)
+[17:46:11Z] === START exp24_s1_base_formose_ts.py phase=ts_f1_exact_hess OMP_NUM_THREADS=2 ===
+[17:46:11Z] [TS_F1_exact_hess] Computing exact analytical DF-B3LYP/def2-SVPD (grid=2, leb=17) Hessian (OMP=2)...
+[17:52:45Z] [TS_F1_exact_hess] Exact Hessian done (393.3s): N_imag=1 imag=[-935.397] min_real=[90.933, 107.523, 143.942]
+[17:52:55Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_exact_hess OMP_NUM_THREADS=2 ===
+[17:52:55Z] [TS_F2_exact_hess] Computing exact analytical DF-B3LYP/def2-SVPD (grid=2, leb=17) Hessian (OMP=2)...
+[18:03:49Z] === START exp24_s1_base_formose_ts.py phase=ts_f2_exact_hess OMP_NUM_THREADS=2 ===
+[18:03:49Z] [TS_F2_exact_hess] Computing exact analytical DF-B3LYP/def2-SVPD (grid=2, leb=11) Hessian (OMP=2)...
+[18:12:32Z] [TS_F2_exact_hess] Exact Hessian done (523.3s): N_imag=1 imag=[-150.106] min_real=[46.455, 118.739, 150.551]
+[18:12:42Z] === START exp24_s1_base_formose_ts.py phase=assemble OMP_NUM_THREADS=2 ===
+[18:12:42Z] [ASSEMBLE] TS_F2 verified=True N_imag=1 nu*=-150.11 dG298=56.746 dG353=63.309
+[18:12:42Z] [ASSEMBLE] TS_F1 verified=True N_imag=1 nu*=-935.40 dG298=66.221 dG353=73.108
+[18:12:42Z] [MERGE] Wrote exp24_s1_base_formose_ts.json and exp24_s1_water_kinetics_physicist.json (verdict=PASS)
+[18:14:31Z] === START exp24_s1_base_formose_ts.py phase=assemble OMP_NUM_THREADS=2 ===
+[18:14:31Z] [MONOMER-CHECK] glycolaldehyde: ZPE=38.0482 kcal/mol (diff=0.00004), G_1M diff vs shardC=0.00021 kcal/mol
+[18:14:31Z] [MONOMER-CHECK] glycolaldehyde_enolate_SVPD: ZPE=29.9725 kcal/mol (diff=0.00005), G_1M diff vs shardC=0.00005 kcal/mol
+[18:14:31Z] [MONOMER-CHECK] Verified GA + OH- -> enolate + H2O: dG_rxn(298K,1M,QRRHO)=-8.4438, (353K,eps=60.9)=-8.6641 kcal/mol
+[18:14:31Z] [ASSEMBLE] TS_F2 verified=True N_imag=1 nu*=-150.11 dG298=8.482 dG353=10.091
+[18:14:31Z] [ASSEMBLE] TS_F1 verified=True N_imag=1 nu*=-935.40 dG298=6.882 dG353=7.943
+[18:14:31Z] [MERGE] Wrote exp24_s1_base_formose_ts.json and exp24_s1_water_kinetics_physicist.json (verdict=PASS)
+[18:14:42Z] === START exp24_s1_base_formose_ts.py phase=irc OMP_NUM_THREADS=2 ===
+[18:15:12Z] [IRC TS_F2_aldol_enolate_CH2O plus] step 00 s=0.10: dE_TS=-0.507 kcal/mol maxF=0.0084 {'C2_C3_A': 2.2919, 'C1_C2_A': 1.3894, 'C1_O1_A': 1.2762, 'C3_O3_A': 1.2474, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2176}
+[18:15:41Z] [IRC TS_F2_aldol_enolate_CH2O minus] step 00 s=0.10: dE_TS=-0.508 kcal/mol maxF=0.0151 {'C2_C3_A': 2.2577, 'C1_C2_A': 1.3921, 'C1_O1_A': 1.2738, 'C3_O3_A': 1.2505, 'O2_HO2_A': 0.973, 'O1_HO2_A': 2.2149}
+[18:16:07Z] [IRC TS_F2_aldol_enolate_CH2O minus] step 01 s=0.25: dE_TS=+0.045 kcal/mol maxF=1.1873 {'C2_C3_A': 2.2398, 'C1_C2_A': 1.3981, 'C1_O1_A': 1.2662, 'C3_O3_A': 1.2559, 'O2_HO2_A': 0.969, 'O1_HO2_A': 2.2168}
+[18:16:31Z] [IRC TS_F1_enol_OH plus] step 00 s=0.10: dE_TS=-0.070 kcal/mol maxF=0.2182 {'C2_Ha_A': 1.2429, 'O3_Ha_A': 1.4326, 'C2_O3_A': 2.6737, 'O2_HOH_A': 0.9709, 'O3_HOH_A': 3.9115, 'C1_C2_A': 1.4438, 'C1_O1_A': 1.2388, 'C2_Ha_O3_deg': 175.8}
+[18:16:51Z] [IRC TS_F1_enol_OH plus] step 01 s=0.25: dE_TS=-0.173 kcal/mol maxF=0.5421 {'C2_Ha_A': 1.2062, 'O3_Ha_A': 1.486, 'C2_O3_A': 2.6897, 'O2_HOH_A': 0.9766, 'O3_HOH_A': 3.9262, 'C1_C2_A': 1.4534, 'C1_O1_A': 1.2315, 'C2_Ha_O3_deg': 175.0}
+[18:17:07Z] [IRC TS_F1_enol_OH plus] step 02 s=0.40: dE_TS=+2.067 kcal/mol maxF=2.5958 {'C2_Ha_A': 1.2032, 'O3_Ha_A': 1.492, 'C2_O3_A': 2.693, 'O2_HOH_A': 0.941, 'O3_HOH_A': 3.9069, 'C1_C2_A': 1.4509, 'C1_O1_A': 1.2349, 'C2_Ha_O3_deg': 175.3}
+[18:17:28Z] [IRC TS_F1_enol_OH minus] step 00 s=0.10: dE_TS=-0.132 kcal/mol maxF=0.2317 {'C2_Ha_A': 1.335, 'O3_Ha_A': 1.3317, 'C2_O3_A': 2.6652, 'O2_HOH_A': 0.9713, 'O3_HOH_A': 3.9023, 'C1_C2_A': 1.4347, 'C1_O1_A': 1.2453, 'C2_Ha_O3_deg': 176.3}
+[18:17:47Z] [IRC TS_F1_enol_OH minus] step 01 s=0.25: dE_TS=-1.018 kcal/mol maxF=0.7196 {'C2_Ha_A': 1.4102, 'O3_Ha_A': 1.2536, 'C2_O3_A': 2.6626, 'O2_HOH_A': 0.9741, 'O3_HOH_A': 3.8987, 'C1_C2_A': 1.4291, 'C1_O1_A': 1.2491, 'C2_Ha_O3_deg': 176.5}
+[18:18:06Z] [IRC TS_F1_enol_OH minus] step 02 s=0.40: dE_TS=-2.557 kcal/mol maxF=1.1375 {'C2_Ha_A': 1.4836, 'O3_Ha_A': 1.179, 'C2_O3_A': 2.6616, 'O2_HOH_A': 0.963, 'O3_HOH_A': 3.8878, 'C1_C2_A': 1.423, 'C1_O1_A': 1.2535, 'C2_Ha_O3_deg': 176.9}
+[18:18:06Z] [MERGE] Wrote exp24_s1_base_formose_ts.json and exp24_s1_water_kinetics_physicist.json (verdict=PASS)

@@ -1,0 +1,91 @@
+[16:11:04Z] [WAVE] Launching ['glyceraldehyde', 'dihydroxyacetone'] (max_workers=2, OMP_NUM_THREADS=1 each, wall_budget=480s)
+[16:11:04Z] [glyceraldehyde] Resuming Stage2 def2-SVP from exp23 step 14 (maxF=0.2700)
+[16:11:04Z] [dihydroxyacetone] Resuming Stage2 def2-SVP from exp23 step 14 (maxF=0.1566)
+[16:12:10Z] [dihydroxyacetone] S2 #15: E=-343.3342643 maxF=0.1692 eV/A
+[16:12:16Z] [glyceraldehyde] S2 #15: E=-343.3251179 maxF=0.3189 eV/A
+[16:12:40Z] [dihydroxyacetone] S2 #16: E=-343.3343026 maxF=0.1513 eV/A
+[16:12:45Z] [glyceraldehyde] S2 #16: E=-343.3252161 maxF=0.2187 eV/A
+[16:13:05Z] [dihydroxyacetone] S2 #17: E=-343.3343251 maxF=0.0902 eV/A
+[16:13:13Z] [glyceraldehyde] S2 #17: E=-343.3252905 maxF=0.1548 eV/A
+[16:14:31Z] [dihydroxyacetone] S2 #20: E=-343.3343720 maxF=0.0675 eV/A
+[16:14:48Z] [glyceraldehyde] S2 #20: E=-343.3254388 maxF=0.1061 eV/A
+[16:16:03Z] [dihydroxyacetone] S2 #23: E=-343.3344878 maxF=0.0871 eV/A
+[16:16:21Z] [glyceraldehyde] S2 #23: E=-343.3255985 maxF=0.1074 eV/A
+[16:17:29Z] [dihydroxyacetone] S2 #26: E=-343.3345433 maxF=0.0536 eV/A
+[16:17:57Z] [glyceraldehyde] S2 #26: E=-343.3259320 maxF=0.1510 eV/A
+[16:18:58Z] [dihydroxyacetone] S2 #29: E=-343.3345806 maxF=0.0367 eV/A
+[16:19:26Z] [glyceraldehyde] S2 #29: E=-343.3260598 maxF=0.0655 eV/A
+[16:19:26Z] [glyceraldehyde] Stage2 paused cleanly at step 29, maxF=0.0655, wall=501.9s
+[16:19:26Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:19:27Z] [dihydroxyacetone] Stage2 paused cleanly at step 30, maxF=0.0277, wall=503.0s
+[16:19:27Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:19:27Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:19:37Z] [WAVE] Launching ['glyceraldehyde', 'dihydroxyacetone'] (max_workers=2, OMP_NUM_THREADS=1 each, wall_budget=360s)
+[16:19:37Z] [glyceraldehyde] Resuming Stage2 def2-SVP from exp24 step 29 (maxF=0.0655)
+[16:19:37Z] [dihydroxyacetone] Resuming Stage2 def2-SVP from exp24 step 30 (maxF=0.0277)
+[16:20:33Z] [dihydroxyacetone] S2 #31: E=-343.3345895 maxF=0.0241 eV/A
+[16:20:41Z] [glyceraldehyde] S2 #30: E=-343.3260656 maxF=0.0629 eV/A
+[16:20:58Z] [dihydroxyacetone] S2 #32: E=-343.3345959 maxF=0.0319 eV/A
+[16:21:09Z] [glyceraldehyde] S2 #31: E=-343.3260728 maxF=0.0462 eV/A
+[16:21:27Z] [dihydroxyacetone] S2 #33: E=-343.3345966 maxF=0.0396 eV/A
+[16:21:36Z] [glyceraldehyde] S2 #32: E=-343.3260786 maxF=0.0463 eV/A
+[16:22:29Z] [dihydroxyacetone] S2 #36: E=-343.3346002 maxF=0.0275 eV/A
+[16:22:47Z] [glyceraldehyde] S2 #35: E=-343.3260982 maxF=0.0320 eV/A
+[16:23:40Z] [dihydroxyacetone] S2 #39: E=-343.3346046 maxF=0.0149 eV/A
+[16:23:58Z] [glyceraldehyde] S2 #38: E=-343.3261141 maxF=0.0301 eV/A
+[16:24:43Z] [dihydroxyacetone] S2 #42: E=-343.3346068 maxF=0.0139 eV/A
+[16:25:13Z] [glyceraldehyde] S2 #41: E=-343.3261216 maxF=0.0181 eV/A
+[16:25:38Z] [glyceraldehyde] Stage2 paused cleanly at step 42, maxF=0.0186, wall=360.7s
+[16:25:38Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:25:55Z] [dihydroxyacetone] S2 #45: E=-343.3346089 maxF=0.0150 eV/A
+[16:25:55Z] [dihydroxyacetone] Stage2 paused cleanly at step 45, maxF=0.0150, wall=378.4s
+[16:25:55Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:25:55Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (0/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[16:26:39Z] [WAVE] Launching ['glyceraldehyde', 'dihydroxyacetone'] (max_workers=2, OMP_NUM_THREADS=1 each, wall_budget=360s)
+[16:26:39Z] [dihydroxyacetone] Resuming Stage2 def2-SVP from exp24 step 45 (maxF=0.0150)
+[16:26:39Z] [glyceraldehyde] Resuming Stage2 def2-SVP from exp24 step 42 (maxF=0.0186)
+[16:27:40Z] [dihydroxyacetone] S2 #46: E=-343.3346093 maxF=0.0130 eV/A (|dE|=3.96e-07 Ha)
+[16:27:42Z] [glyceraldehyde] S2 #43: E=-343.3261240 maxF=0.0173 eV/A (|dE|=8.20e-07 Ha)
+[16:28:06Z] [dihydroxyacetone] S2 #47: E=-343.3346099 maxF=0.0215 eV/A (|dE|=6.17e-07 Ha)
+[16:28:09Z] [glyceraldehyde] S2 #44: E=-343.3261260 maxF=0.0160 eV/A (|dE|=2.00e-06 Ha)
+[16:28:31Z] [dihydroxyacetone] S2 flat-PES convergence at step 48: maxF=0.01296 eV/A, |dE|=1.93e-07 Ha -> proceeding to analytical Hessian.
+[16:28:31Z] [dihydroxyacetone] Stage2 def2-SVP CONVERGED: steps=48, E=-343.33461010, maxF=0.01296, wall=1892.2s
+[16:28:34Z] [glyceraldehyde] S2 flat-PES convergence at step 45: maxF=0.01484 eV/A, |dE|=6.91e-07 Ha -> proceeding to analytical Hessian.
+[16:28:34Z] [glyceraldehyde] Stage2 def2-SVP CONVERGED: steps=45, E=-343.32612669, maxF=0.01484, wall=1880.1s
+[16:28:39Z] [dihydroxyacetone] Running analytical def2-SVP g2/l17 Hessian (E=-343.33461010)...
+[16:28:43Z] [glyceraldehyde] Running analytical def2-SVP g2/l17 Hessian (E=-343.32612669)...
+[16:43:02Z] [WAVE] Launching ['glyceraldehyde', 'dihydroxyacetone'] (max_workers=2, OMP_NUM_THREADS=1 each, wall_budget=480s, stop_after=hess)
+[16:43:02Z] [dihydroxyacetone] Reusing converged opt checkpoint: E=-343.33461010, maxF=0.01296 eV/A
+[16:43:02Z] [glyceraldehyde] Reusing converged opt checkpoint: E=-343.32612669, maxF=0.01484 eV/A
+[16:43:31Z] [dihydroxyacetone] Running analytical def2-SVP g2/l17 Hessian (E=-343.33461010)...
+[16:43:32Z] [glyceraldehyde] Running analytical def2-SVP g2/l17 Hessian (E=-343.32612669)...
+[16:53:04Z] [dihydroxyacetone] Hessian done (602.0s): N_imag=1, neg=[-36.426], min4=[80.331, 214.68, 242.289, 288.026]
+[16:53:24Z] [glyceraldehyde] Hessian done (621.7s): N_imag=0, neg=[], min4=[106.547, 159.514, 220.198, 326.03]
+[16:56:10Z] [WAVE] Launching ['glyceraldehyde'] (max_workers=1, OMP_NUM_THREADS=1 each, wall_budget=480s, stop_after=all)
+[16:56:10Z] [glyceraldehyde] Reusing converged opt checkpoint: E=-343.32612669, maxF=0.01484 eV/A
+[16:56:10Z] [glyceraldehyde] Reusing Hessian checkpoint: N_imag=0
+[17:00:46Z] [dihydroxyacetone] Soft-mode retry #1 done: steps=18, E=-343.33462146, maxF=0.00571
+[17:00:53Z] [dihydroxyacetone] Running analytical def2-SVP g2/l17 Hessian (E=-343.33462146)...
+[17:01:48Z] [glyceraldehyde COMPLETE] q=0 def2-SVP N_imag=0 maxF=0.01484 E_TZVPD=-343.73706143 wall=337.6s
+[17:01:48Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (1/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:04:14Z] [REF_ALIGN] Aligned reference def2-TZVPD(g3/l17) SPs for ['glycolaldehyde_enolate_SVPD', 'CH2O', 'glycolaldehyde'] in 145.7s
+[17:04:14Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (1/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:04:35Z] [WAVE] Launching ['C3_aldol_alkoxide_SVPD'] (max_workers=1, OMP_NUM_THREADS=1 each, wall_budget=360s, stop_after=all)
+[17:04:35Z] [C3_aldol_alkoxide_SVPD] Starting fresh Stage1 def2-SVPD g1/l11 (perturb min=0.2596 A)...
+[17:05:42Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #1: E=-342.7762889 maxF=3.7274 eV/A
+[17:06:13Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #2: E=-342.8235580 maxF=6.9393 eV/A
+[17:06:46Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #3: E=-342.8375728 maxF=5.3039 eV/A
+[17:08:11Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #6: E=-342.8587569 maxF=1.0636 eV/A
+[17:09:30Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #9: E=-342.8634888 maxF=0.5090 eV/A
+[17:10:26Z] [dihydroxyacetone] Hessian done (579.3s): N_imag=0, neg=[], min4=[31.485, 83.27, 214.159, 233.752]
+[17:10:43Z] [C3_aldol_alkoxide_SVPD] S1(g1/l11) #12: E=-342.8647729 maxF=0.1413 eV/A
+[17:10:43Z] [C3_aldol_alkoxide_SVPD] Stage1 paused at step 12, maxF=0.1413, wall=367.6s
+[17:10:43Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (1/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:10:43Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (1/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:11:48Z] [WAVE] Launching ['dihydroxyacetone'] (max_workers=1, OMP_NUM_THREADS=1 each, wall_budget=480s, stop_after=all)
+[17:11:48Z] [dihydroxyacetone] Reusing converged opt checkpoint: E=-343.33462146, maxF=0.00571 eV/A
+[17:11:48Z] [dihydroxyacetone] Reusing Hessian checkpoint: N_imag=0
+[17:16:34Z] [dihydroxyacetone COMPLETE] q=0 def2-SVP N_imag=0 maxF=0.00571 E_TZVPD=-343.74883411 wall=286.2s
+[17:16:34Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (2/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:16:34Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (2/5 N_imag=0) and exp24_s1_quantum_chemist.json
+[17:16:59Z] [COMBINE] Wrote exp24_s1_c3c4_valleys.json (2/5 N_imag=0) and exp24_s1_quantum_chemist.json
