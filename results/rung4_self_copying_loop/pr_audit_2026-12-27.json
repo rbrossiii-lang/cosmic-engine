@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "audit_date_utc": "2026-12-27T18:39:00Z",
+  "auditor_role": "Read-Only GitHub PR Salvage Auditor",
+  "repo": "rbrossiii-lang/cosmic-engine",
+  "origin_main_snapshot": {
+    "sha": "5dab12ed4e6f85e48fbbcfbce91a6bd03d64fe4e",
+    "short_sha": "5dab12e",
+    "head_subject": "chore(handoff): add scripts/push_and_verify.sh with 403 retry and enforce verified main-branch push",
+    "verified_valleys_n_imag_0": 18,
+    "verified_ts_saddles_n_imag_1": 6,
+    "irc_verified_ts_saddles": 4,
+    "irc_verified_ids": [
+      "TS_R08_w1",
+      "TS_R08_taut",
+      "TS_R11_strecker_uncat",
+      "TS_F1_enol_w1"
+    ],
+    "awaiting_irc_ids": [
+      "TS_R11_strecker_w1",
+      "TS_R09_cannizzaro_OH"
+    ],
+    "candidate_saddles_in_progress": [
+      "TS_F1_enol_OH",
+      "TS_R09_cannizzaro_OH_syn"
+    ],
+    "ccsdt_valley_reactions_count": 5,
+    "ccsdt_valley_mae_kcal_mol": 2.1285,
+    "ccsdt_ts_checks_ids": [
+      "TS_R08_w1",
+      "TS_R11_strecker_uncat"
+    ],
+    "ccsdt_max_diffuse_ts_basis": "def2-SVPD",
+    "has_rung4_def2_tzvppd_sps": false,
+    "has_ts_r08_taut_ccsdt": false,
+    "has_ts_r11_aug_cc_pvdz_ccsdt": false,
+    "has_ts_f5_seed": false
+  },
+  "combined_ccsdt_projection_if_salvaged": {
+    "independent_5_valleys_mae_kcal_mol": 2.1285,
+    "independent_7pt_with_PR10_R11_augDZ_mae_kcal_mol": 1.8082,
+    "independent_8pt_with_PR10_R11_augDZ_and_PR11_R08taut_mae_kcal_mol": 1.7755,
+    "independent_3ts_mae_kcal_mol": 1.187,
+    "note": "PR #10 reported 7-pt MAE 2.485 kcal/mol because its 5-valley set included derived sum R_hcn_hydrolysis_net (MAE 3.0674). Recomputed cleanly against origin/main's 5 independent valleys (MAE 2.1285) yields 1.8082 (7-pt) and 1.7755 (8-pt), and 3-TS MAE 1.1870 kcal/mol (all <= 4.0 kcal/mol gate)."
+  },
+  "priority_salvage_ranking": [
+    {
+      "rank": 1,
+      "source_pr": 10,
+      "item": "CCSD(T)/aug-cc-pVDZ benchmark on TS_R11_strecker_uncat",
+      "path": "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json",
+      "unique_vs_main": true,
+      "audit_verdict": "VERIFIED_SALVAGE",
+      "impact": "Upgrades TS_R11 CCSD(T) from def2-SVPD to aug-cc-pVDZ; cuts DF-B3LYP/TZVPD residual from -4.29 to -1.25 kcal/mol."
+    },
+    {
+      "rank": 2,
+      "source_pr": 11,
+      "also_in_pr": 12,
+      "item": "CCSD(T)/cc-pVDZ benchmark on TS_R08_taut",
+      "path": "results/rung4_self_copying_loop/exp22_s2_ccsdt_r08taut.json",
+      "unique_vs_main": true,
+      "audit_verdict": "VERIFIED_SALVAGE",
+      "impact": "Adds 3rd independent CCSD(T) TS cross-check (T1=0.016030, residual +1.5461 kcal/mol)."
+    },
+    {
+      "rank": 3,
+      "source_pr": 12,
+      "item": "def2-TZVPPD 9-species SP basis convergence ladder & glycolaldehyde pKa ladder",
+      "path": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+      "unique_vs_main": true,
+      "audit_verdict": "VERIFIED_SALVAGE",
+      "impact": "Proves Cannizzaro/formate/methoxide converged (<0.05 kcal/mol) while R2_deprot_GA still shifts -0.5329 kcal/mol (pKa 9.93->9.54->9.15)."
+    },
+    {
+      "rank": 4,
+      "source_pr": 10,
+      "item": "TS_R08_taut_w1 gas-phase Boys-Bernardi CP BSSE (def2-SVP_gas)",
+      "path": "results/rung4_self_copying_loop/exp22_s3_ts_r08taut.json",
+      "unique_vs_main": true,
+      "audit_verdict": "OPTIONAL_SALVAGE_DIAGNOSTIC",
+      "impact": "Quantifies +8.5339 kcal/mol CP BSSE (with covalent-sharing caveat) absent on origin/main for TS_R08_taut."
+    },
+    {
+      "rank": 5,
+      "source_pr": 13,
+      "item": "TS_F5_retro_aldol_C4_to_2C2 unconverged HF/3-21G gas seed geometry",
+      "path": "results/rung4_self_copying_loop/exp22_s1_stoich_and_seeds.json",
+      "unique_vs_main": true,
+      "audit_verdict": "LOW_PRIORITY_SEED_ONLY",
+      "impact": "Optional starting coordinates only (q=-1, non-diffuse HF/3-21G, maxF=0.1995 eV/A, converged=false). Never use its energy/frequencies."
+    }
+  ],
+  "rung4_prs": {
+    "10": {
+      "branch": "exp22-rung4-marathon",
+      "head_sha": "549df8c6959d6f89727ad45c77d6ee067594af99",
+      "created_utc": "2026-12-24T23:35:08Z",
+      "recommendation": "SALVAGE_CHERRY_PICK_THEN_CLOSE",
+      "do_not_merge_branch": true,
+      "safdi_verdicts": {
+        "s1": "PASS (0 VETO)",
+        "s2": "PASS (0 VETO, 4 LOW)",
+        "s3": "PASS (0 VETO, 3 LOW)"
+      },
+      "unique_verified_salvage": {
+        "ts_r11_ccsdt_aug_cc_pvdz": {
+          "source_json": "results/rung4_self_copying_loop/exp22_s3_ccsdt_ts_and_valleys.json",
+          "source_script": "src/rung4_exp22_s3_ccsdt_ts.py",
+          "basis": "aug-cc-pVDZ",
+          "n_ao": 119,
+          "n_frozen_core_orb": 4,
+          "rhf_internal_stable": true,
+          "external_rhf_to_uhf_stable": true,
+          "T1_aug_cc_pVDZ": 0.023302,
+          "max_abs_t1_aug_cc_pVDZ": 0.056228,
+          "T1_le_0p020": false,
+          "T1_le_0p025_rubric_gate": true,
+          "dE_gas_kcal_mol": {
+            "RHF_aug-cc-pVDZ": 60.4251,
+            "MP2_aug-cc-pVDZ": 63.2908,
+            "B3LYP_exactJK_aug-cc-pVDZ": 57.7212,
+            "B3LYP_exactJK_def2-TZVPD": 59.8735,
+            "DF_B3LYP_gas_def2-TZVP": 60.0582,
+            "DF_B3LYP_gas_def2-TZVPD": 59.8665,
+            "DF_B3LYP_PCM_def2-TZVPD": 40.6085,
+            "CCSD_aug-cc-pVDZ": 62.3537,
+            "CCSD(T)_aug-cc-pVDZ": 61.1193
+          },
+          "residuals_kcal_mol": {
+            "s3_B3LYP_TZVP_minus_CCSDT_DZ_kcal_mol": -7.5241,
+            "B3LYP_DZ_minus_CCSDT_DZ_kcal_mol": -6.8354,
+            "MP2_DZ_minus_CCSDT_DZ_kcal_mol": 1.9957,
+            "MP2_augDZ_minus_CCSDT_augDZ_kcal_mol": 2.1715,
+            "B3LYP_augDZ_minus_CCSDT_augDZ_kcal_mol": -3.3981,
+            "B3LYP_TZVPD_minus_CCSDT_augDZ_kcal_mol": -1.2458,
+            "B3LYP_TZVP_minus_CCSDT_augDZ_kcal_mol": -1.0538,
+            "composite_CCSDT_augDZ_plus_PCM_TZVPD_shift_kcal_mol": 41.8613
+          },
+          "composite_CCSDT_augDZ_plus_PCM_TZVPD_kcal_mol": 41.8613,
+          "hygiene_note": "Strictly superior to origin/main CCSD(T)/def2-SVPD (+64.1569, res -4.2906, T1=0.023686). Shrinks DF-B3LYP/def2-TZVPD residual from -7.52 (DZ) and -4.29 (SVPD) to -1.25 kcal/mol."
+        },
+        "ts_r08_taut_cp_bsse_gas_svp": {
+          "source_json": "results/rung4_self_copying_loop/exp22_s3_ts_r08taut.json",
+          "BSSE_total_kcal_mol": 8.5339,
+          "BSSE_A_kcal_mol": 2.6438,
+          "BSSE_B_kcal_mol": 5.8902,
+          "E_int_raw_kcal_mol": -48.8827,
+          "E_int_CP_corrected_kcal_mol": -40.3488,
+          "caveat": "Gas-phase covalent proton-relay sharing caveat disclosed; diagnostic only."
+        }
+      },
+      "superseded_or_rejected": {
+        "valleys_14": "All 14 (including HOCH2CN; Z_enediol pending despite PR headline) are already in origin/main's 18 verified valleys.",
+        "ccsdt_5_valleys_mae_3p0674": "Derived sum R_hcn_hydrolysis_net was included in MAE; origin/main has 5 independent valleys (MAE 2.1285 kcal/mol).",
+        "ccsdt_7pt_mae_2p485": "Mixes biased 5-valley set + R08_w1 DZ + R11 TZVPD/aug-DZ. Clean recompute on origin/main valleys is 1.8082 kcal/mol.",
+        "ts_r08_w1_ccsdt_cc_pvdz": "Already in origin/main (T1=0.016512, res -0.7692 kcal/mol vs PR #10 -0.8122).",
+        "ts_r11_irc_3p55e15": "Both PR #10 (3.55e-15) and origin/main (0.00014) pass <=0.001 closure gate; origin/main already has TS_R11 IRC verified.",
+        "ts_r08_taut_w1_87p4ns": "irc_verified=false, Wigner-only; superseded by origin/main IRC-verified TS_R08_taut (err=1.78e-15, Eckart 716.48 ps).",
+        "ts_f1_enol_w1": "Unconverged (maxF=0.069945, ts_verified=false); superseded by origin/main IRC-verified TS_F1_enol_w1 (err=2.66e-15)."
+      }
+    },
+    "11": {
+      "branch": "exp22-morning-2026-12-25",
+      "head_sha": "839b9ca27c3eb07b9e9cd7d84f4325385c759e12",
+      "created_utc": "2026-12-25T15:24:09Z",
+      "recommendation": "SALVAGE_CHERRY_PICK_THEN_CLOSE",
+      "do_not_merge_branch": true,
+      "note_ancestor_of_pr12": "Both commits (708a77c, 839b9ca) are verbatim ancestors of PR #12.",
+      "safdi_verdicts": {
+        "s1": "PASS_WITH_WARNINGS (D1-D4 disclosed)",
+        "s2": "PASS (0 VETO)"
+      },
+      "unique_verified_salvage": {
+        "ts_r08_taut_ccsdt_cc_pvdz": {
+          "source_json": "results/rung4_self_copying_loop/exp22_s2_ccsdt_r08taut.json",
+          "source_script": "src/rung4_exp22_s2_ccsdt_r08taut.py",
+          "basis": "cc-pVDZ",
+          "n_frozen_core_1s": 4,
+          "rhf_internal_stable": true,
+          "T1_diagnostic": 0.01603,
+          "max_abs_t1": 0.044435,
+          "T1_le_0p020": true,
+          "T1_le_0p025_rubric_gate": true,
+          "dE_gas_CCSDT_cc_pVDZ_kcal_mol": -2.1928,
+          "dE_gas_B3LYP_def2_TZVP_kcal_mol": -0.6467,
+          "residual_TZVP_minus_CCSDT_kcal_mol": 1.5461,
+          "PCM_solvation_shift_TZVP_kcal_mol": 5.4879,
+          "composite_CCSDT_plus_PCM_shift_kcal_mol": 3.2951,
+          "hygiene_note": "Adds 3rd independent CCSD(T) TS cross-check (origin/main only checks TS_R08_w1 and TS_R11). Geometry from PR #11 TS_R08_taut (nu*=-1562.1 cm^-1, maxF=0.00148 eV/A), matching origin/main IRC-verified TS_R08_taut (nu*=-1562.45 cm^-1)."
+        }
+      },
+      "superseded_or_rejected": {
+        "valleys_13": "Superseded by origin/main's 18 verified valleys.",
+        "ts_r11_full_irc": "Superseded by origin/main IRC-verified TS_R11.",
+        "ts_f1_h7_polish": "ts_verified=true (maxF=0.00841) but irc_verified=false; superseded by origin/main IRC-verified TS_F1_enol_w1 (err=2.66e-15).",
+        "ts_r08_taut_opt": "irc_verified=false; superseded by origin/main IRC-verified TS_R08_taut (err=1.78e-15).",
+        "kinetics_and_fixes_ph7_ode": "Superseded by origin/main exp22-exp24 scorecard and TS8 anchor."
+      }
+    },
+    "12": {
+      "branch": "exp23-sprint1-alkaline-race",
+      "head_sha": "b71d10255bcdb4b2b34ac985d117410ae95063db",
+      "created_utc": "2026-12-25T22:14:18Z",
+      "recommendation": "SALVAGE_CHERRY_PICK_THEN_CLOSE",
+      "do_not_merge_branch": true,
+      "safdi_verdicts": {
+        "exp22_s1": "PASS_WITH_WARNINGS (inherited)",
+        "exp22_s2": "PASS (inherited)",
+        "exp23_s1": "VETO_FIX_REQUIRED"
+      },
+      "veto_audit_finding": {
+        "bug_location": "src/rung4_exp23_s1_alkaline_race.py:947",
+        "code_patched_in_head": true,
+        "json_outputs_regenerated": false,
+        "stale_bug_value_in_jsons": 5.528,
+        "corrected_expected_value": 9.017,
+        "error_pH_units": -3.489,
+        "inflation_factor_353K_eps78p4_pH7": 101.57,
+        "affected_stale_jsons": [
+          "results/rung4_self_copying_loop/exp23_s1_alkaline_race.json",
+          "results/rung4_self_copying_loop/exp23_s1_alkaline_race_r09_polish.json",
+          "results/rung4_self_copying_loop/exp23_s1_r09_final.json"
+        ],
+        "additional_winner_flip_warning": "Mixing explicit-water TS8 f_free with continuum IEF-PCM K_add yields 18,548x K_add gap, flipping 298K rF2/rR09 from 8,830 to 0.48 (pH 9)."
+      },
+      "unique_verified_salvage": {
+        "def2_tzvppd_9species_ladder": {
+          "source_json": "results/rung4_self_copying_loop/exp23_s1_valleys_and_tzvppd.json",
+          "source_script": "src/rung4_exp23_s1_valleys_and_tzvppd.py",
+          "method": "DF-B3LYP/def2-TZVPPD SP (def2-universal-jkfit, IEF-PCM eps=78.4, grid=3, leb=17, conv_tol=1e-9)",
+          "species": {
+            "OH_minus": {
+              "charge": -1,
+              "nao_tzvppd": 57,
+              "E_tzvpd_ha": -75.97074178194933,
+              "E_tzvppd_ha": -75.97195980008601,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -0.7643
+            },
+            "H2O": {
+              "charge": 0,
+              "nao_tzvppd": 74,
+              "E_tzvpd_ha": -76.47632922264332,
+              "E_tzvppd_ha": -76.47880028147416,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -1.5506
+            },
+            "CH2O": {
+              "charge": 0,
+              "nao_tzvppd": 111,
+              "E_tzvpd_ha": -114.56176264580462,
+              "E_tzvppd_ha": -114.56247891806939,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -0.4495
+            },
+            "HCOO_minus": {
+              "charge": -1,
+              "nao_tzvppd": 134,
+              "E_tzvpd_ha": -189.40130009826865,
+              "E_tzvppd_ha": -189.40170391253002,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -0.2534
+            },
+            "HCOOH": {
+              "charge": 0,
+              "nao_tzvppd": 151,
+              "E_tzvpd_ha": -189.86072654652975,
+              "E_tzvppd_ha": -189.8623126088687,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -0.9953
+            },
+            "CH3O_minus": {
+              "charge": -1,
+              "nao_tzvppd": 128,
+              "E_tzvpd_ha": -115.27613510268007,
+              "E_tzvppd_ha": -115.27716902715055,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -0.6488
+            },
+            "CH3OH": {
+              "charge": 0,
+              "nao_tzvppd": 145,
+              "E_tzvpd_ha": -115.7847731852028,
+              "E_tzvppd_ha": -115.78706011281272,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -1.4351
+            },
+            "glycolaldehyde_enolate": {
+              "charge": -1,
+              "nao_tzvppd": 205,
+              "E_tzvpd_ha": -228.6641172637029,
+              "E_tzvppd_ha": -228.66604582659053,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -1.2102
+            },
+            "glycolaldehyde": {
+              "charge": 0,
+              "nao_tzvppd": 222,
+              "E_tzvpd_ha": -229.1577016211491,
+              "E_tzvppd_ha": -229.16003410812743,
+              "diff_tzvppd_minus_tzvpd_kcal_mol": -1.4637
+            }
+          },
+          "ladder_reactions": [
+            {
+              "id": "R9_cannizzaro_alkaline",
+              "label": "2 CH2O + OH- -> HCOO- + CH3OH",
+              "dE_TZVPD_kcal_mol": -57.6093,
+              "dE_TZVPPD_kcal_mol": -57.6345,
+              "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.0252,
+              "shift_TZVPPD_minus_SVPD_kcal_mol": 2.7378
+            },
+            {
+              "id": "R9_formic_deprot",
+              "label": "HCOOH + OH- -> HCOO- + H2O",
+              "dE_TZVPD_kcal_mol": -28.9665,
+              "dE_TZVPPD_kcal_mol": -29.0109,
+              "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.0444,
+              "shift_TZVPPD_minus_SVPD_kcal_mol": 0.6082
+            },
+            {
+              "id": "R2_deprot_GA",
+              "label": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+              "dE_TZVPD_kcal_mol": -7.532,
+              "dE_TZVPPD_kcal_mol": -8.0649,
+              "shift_TZVPPD_minus_TZVPD_kcal_mol": -0.5329,
+              "shift_TZVPPD_minus_SVPD_kcal_mol": -1.0715
+            },
+            {
+              "id": "R9_methoxide_protonation",
+              "label": "CH3O- + H2O -> CH3OH + OH-",
+              "dE_TZVPD_kcal_mol": -1.9143,
+              "dE_TZVPPD_kcal_mol": -1.9143,
+              "shift_TZVPPD_minus_TZVPD_kcal_mol": 0.0,
+              "shift_TZVPPD_minus_SVPD_kcal_mol": -0.291
+            }
+          ],
+          "glycolaldehyde_pka_ladder": {
+            "reaction": "glycolaldehyde + OH- -> glycolaldehyde_enolate + H2O",
+            "dG_1M_298K_SVPD_kcal_mol": -7.9295,
+            "dG_1M_298K_TZVPD_kcal_mol": -8.4682,
+            "dG_1M_298K_TZVPPD_kcal_mol": -9.001,
+            "pKa_298K_55p5M_H2O_SVPD": 9.93,
+            "pKa_298K_55p5M_H2O_TZVPD": 9.54,
+            "pKa_298K_55p5M_H2O_TZVPPD": 9.15,
+            "pKa_298K_1M_H2O_TZVPPD": 7.4,
+            "shift_pKa_TZVPPD_minus_TZVPD": -0.391,
+            "pKw_298K": 14.0
+          }
+        },
+        "ts_r08_taut_ccsdt_cc_pvdz_inherited": "Identical to PR #11 exp22_s2_ccsdt_r08taut.json (salvage once from either PR #11 or #12)."
+      },
+      "superseded_or_rejected": {
+        "exp23_s1_alkaline_race_jsons": "REJECT \u2014 stale pKa_GA_used=5.528 sign bug still persisted in all 3 JSONs despite line 947 code patch.",
+        "TS_R09_cannizzaro_anion_r09_final": "REJECT \u2014 ts_verified=false, maxF=0.20354 eV/A, Bofill-only hess_is_exact_verified=false. Superseded by origin/main TS_R09_cannizzaro_OH (n_imag=1, maxF=0.013264 eV/A, def2-TZVPD//def2-SVPD) and syn candidate (step14 maxF=0.000922).",
+        "TS_F2_aldol_enolate_CH2O": "REJECT \u2014 ts_verified=false, n_imag=2, maxF=1.92091 eV/A, HF/3-21G gas placeholder thermo.",
+        "valleys_17": "4 new valleys (CH2_OH_2, HOCH2CN, Z_enediol, MGX) already exist in origin/main's 18.",
+        "exp23_s1_irc_taut_r08w1": "TS_R11 (RC polish 0.007323 eV/A) & TS_R08_taut bidirectional IRC both already IRC-verified in origin/main (corroboration only)."
+      }
+    },
+    "13": {
+      "branch": "exp22-evening-2026-12-25",
+      "head_sha": "d869a9b5d0a37d6f2442eaaff91dfe3deac40472",
+      "created_utc": "2026-12-25T23:34:05Z",
+      "recommendation": "CLOSE_SUPERSEDED",
+      "optional_low_priority_seed": {
+        "id": "TS_F5_retro_aldol_C4_to_2C2",
+        "source_json": "results/rung4_self_copying_loop/exp22_s1_stoich_and_seeds.json",
+        "level": "HF/3-21G (gas, 1 core)",
+        "charge": -1,
+        "n_atoms": 15,
+        "n_imag": 1,
+        "imag_freq_cm1": -317.9,
+        "max_force_eV_A": 0.199487,
+        "converged": false,
+        "ts_seed_verified": false,
+        "caveat": "Non-diffuse HF/3-21G gas seed for anion; starting geometry only (re-opt at def2-SVPD+IEF-PCM). Do NOT cite energies/frequencies."
+      },
+      "safdi_verdicts": {
+        "sprint4_safdi_blind_auditor": "PASS_WITH_WARNINGS (BUG-S4-01 & WARN-S4-01 still OPEN_FIX_IN_SPRINT2)"
+      },
+      "bug_fix_audit": {
+        "BUG-S3-01": "CLOSED_VERIFIED \u2014 already fixed on origin/main src/rung4_replication_kinetics.py.",
+        "BUG-S3-02": "CLOSED_VERIFIED \u2014 disclosure only; origin/main already has TS_R08_w1 BSSE.",
+        "BUG-S4-01": "OPEN in PR #13 (diagnostic pKa sign error 6.13 vs 9.62 in PR #13's exp22_s1_valleys.py).",
+        "WARN-S4-01": "OPEN in PR #13 (src/rung4_replication_kinetics.py still lacks exp22_*.json glob).",
+        "kinetics_py_diff_vs_main": "77 ins / 32 del; mostly delegates pkw_water/oh_molarity/k_diff_smoluchowski to quantum_core.py (optional code cleanup only)."
+      },
+      "superseded_or_rejected": {
+        "valleys_13": "Superseded by origin/main's 18 verified valleys.",
+        "irc_2_ts": "TS_R11 & TS_R08_w1 superseded by origin/main's 4 IRC-verified TSs (R08_w1, R08_taut, R11, F1).",
+        "other_4_seeds": "TS_F1_enol_w1, TS_R08_taut_w1, TS_Cannizzaro_OH superseded by DFT saddles on origin/main; TS_F2 already seeded on origin/main."
+      }
+    }
+  },
+  "legacy_cosmology_prs": [
+    {
+      "number": 1,
+      "created": "2026-12-13",
+      "branch": "cycle-6-exp07-bbn",
+      "files": 106,
+      "title": "Cycle 6 (Horizon II Phase 7): First Three Minutes C99 BBN Engine, 2,177 Counterfactuals & Red-Team",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    },
+    {
+      "number": 2,
+      "created": "2026-12-15",
+      "branch": "stage2-singularity-wall",
+      "files": 18,
+      "title": "Cycle 10 (Mission Spine Stage 2): Singularity Wall Curvature Blow-Up, Quantum Limits & Interactive Explorer",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    },
+    {
+      "number": 3,
+      "created": "2026-12-15",
+      "branch": "cycle-10/stage2-singularity-wall",
+      "files": 19,
+      "title": "Cycle 10 (Mission Spine Stage 2): Hitting the Singularity Wall",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    },
+    {
+      "number": 4,
+      "created": "2026-12-16",
+      "branch": "cycle-11-stage3-no-boundary",
+      "files": 18,
+      "title": "Cycle 11 (Mission Spine Stage 3): Hawking's No-Boundary Explorer & Quantum Cosmology Audit",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    },
+    {
+      "number": 5,
+      "created": "2026-12-17",
+      "branch": "cycle11/stage3-no-boundary",
+      "files": 18,
+      "title": "Cycle 11 (Mission Spine Stage 3): Hawking No-Boundary Instantons, WDW, Real BK18/DESI2/CAMB & FLT Red-Team",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    },
+    {
+      "number": 6,
+      "created": "2026-12-19",
+      "branch": "stage6-reality-check",
+      "files": 18,
+      "title": "Cycle 14 (Stage 6 FINALE): The Reality Check \u2014 Theories A vs B vs C + Interactive Simulator",
+      "protocell_files": 0,
+      "recommendation": "CLOSE_SUPERSEDED"
+    }
+  ]
+}

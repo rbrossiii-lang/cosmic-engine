@@ -80,3 +80,4 @@
 [2026-12-27T15:01:30Z] [HSPLIT ts-b DONE] total=122.6s
 [2026-12-27T15:04:55Z] [SP TS_R09_syn] (191.6s) E78=-305.11041447 E60=-305.10998578 dip=5.612/5.598 D
 [2026-12-27T15:05:25Z] [ANALYZE] Wrote results/rung4_self_copying_loop/exp24_s1_cannizzaro_syn.json | ts_verified=False irc_verified=False spont_PT=False | syn dG298=12.209 vs anti 11.660 (ddG=+0.548) k_syn/k_anti=0.333
+[2026-12-27T18:43:24Z] [HSPLIT ts-c DONE] (mo1=291.9s, hess_tot=657.5s) ts_verified=True N_imag=1 imag=[-520.601] real_min3=[74.516, 134.118, 235.514] maxF=0.00092 hydride=True Ht_frac=0.4945 pt_coupled=True O3H2=1.852 O2H2=0.983
