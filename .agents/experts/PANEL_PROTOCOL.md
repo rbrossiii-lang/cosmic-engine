@@ -35,29 +35,51 @@
 
 ---
 
+## Scoped-Worker Execution Contract (Planner -> Disjoint Workers -> Verifier)
+
+1. **Disjoint Sprint Plan (`state/sprint_plan.json`):**
+   - Before spawning parallel `BUILD_OR_FIX` workers in our shared workspace (`Workspace: "inherit"`), the Lab Director writes `state/sprint_plan.json` with `cycle_id`, `sprint`, `previous_step`, `next_step`, and `plan[]` (1–6 workers), naming each worker's **`worker_id`**, single scoped **`step`**, **disjoint `allowed_files` globs** (no two parallel workers may edit overlapping paths), and exact **`acceptance_check`** command. Validate with `cycle_graph.py check-plan`.
+2. **Read-Only Deep Design Pass (Hard / New-Rung Gate):**
+   - When entering a new Rung or tackling a high-cost mechanistic fork (e.g., closed `1 -> 2` loop architecture or bubble-wall + memory coupling), run a **read-only design pass** (*do not edit files*) that compares 2 competing candidate pathways, maps dependencies, defines per-stage acceptance checks, and lists every assumption that would flip the plan—before burning 4-core `PySCF` compute.
+3. **Two-Strike Fail-Fast Escalation (No Silent Thrashing):**
+   - If a tool call, SCF run, or saddle-point optimizer fails **twice** on the same approach inside a worker subagent, **stop immediately** and return `verdict: "FAIL"` with the exact error and `commands_run` to the Lab Director rather than burning sprint time looping.
+4. **Verifier Pass-or-Revise Loop:**
+   - `cycle_graph.py advance` mechanically enforces `allowed_files` against each worker's `files_changed`, checks freshness (`cycle_id` / `mtime`) of `sprint<k>_safdi_blind_auditor.json`, and bounces `VETO_FIX_REQUIRED` straight back to `BUILD_OR_FIX` without crediting the sprint.
+
+---
+
 ## Shared Expert Board Feed Schema (`results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json`)
 
 Every spawned SME subagent writes its machine-readable brief to the Shared Expert Board before returning a `<250-word` digest to the Lab Director:
 
 ```json
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 1,
-  "rung": 2,
+  "rung": 4,
   "expert_id": "quantum_chemist",
   "verdict": "PASS",
+  "files_changed": [
+    "src/exp26_s1_f1_w1.py",
+    "results/rung4_self_copying_loop/ts_f1_w1.json"
+  ],
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python src/exp26_s1_f1_w1.py",
+    "/home/antigravity/.venv-cosmo/bin/python -m unittest tests/test_quantum_core.py"
+  ],
   "key_findings": [
-    "All 9 feedstock molecules relaxed from 0.25 A scrambled 3D coordinates with symmetry=False to N_imag = 0 valleys."
+    "Converged unconstrained N_imag=1 saddle for TS_F1_enol_OH_w1 with diffuse def2-TZVPD//SVPD."
   ],
   "quantitative_receipts": {
-    "molecules_verified": 9,
-    "ccsd_t_vs_dft_mae_eV": 0.084
+    "n_imag": 1,
+    "imag_freq_cm1": -912.4
   },
   "declared_assumptions": [
-    "PySCF symmetry=False, T=298.15 K, ddCOSMO eps=78.4, 1 atm"
+    "PySCF symmetry=False, T=298.15 K, IEF-PCM eps=78.4, 1 atm -> 1 M"
   ],
   "risks_or_tar_warnings": [
-    "HCN hydrolysis requires explicit H2O proton-shuttle check on Rung 3."
+    "Explicit +2 H2O microsolvation check queued for next sprint."
   ],
-  "next_sprint_handoff": "Escalate basis to def2-TZVPPD + explicit H2O microsolvation check."
+  "next_sprint_handoff": "Run full LQA-IRC descent and CCSD(T) single-point verification."
 }
 ```

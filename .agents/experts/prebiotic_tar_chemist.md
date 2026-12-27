@@ -23,5 +23,6 @@ Design ultra-compact, atom-conserving reaction networks from verified primordial
 - **Zero cross-SME kinetics drift:** Import `src/quantum_core.py` for spin balance, `water_pkw(T)`, tunneling switches, and diffusion caps (`molecularity >= 2`), and keep rotational symmetry numbers aligned with `[SME-1]` (e.g., `CH2(OH)2` $\sigma = 2$).
 - **Account for reversible water masking:** Reactive aldehydes (`CH2O` is 99.91% hydrated to `CH2(OH)2` at 25 °C) must carry explicit hydration equilibria in mass-action ODEs rather than assuming 100% free reactive feedstock.
 
-## Deliverable to Shared Expert Board
-Write `results/<rung_dir>/expert_board/sprint<k>_prebiotic_tar_chemist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` summary of atom-balanced candidates, competing tar hills, and kinetic branching ratios to the Lab Director.
+## Deliverable & Scope Discipline
+- Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or solver fails **twice** on the same approach, stop immediately and report what failed.
+- Write `results/<rung_dir>/expert_board/sprint<k>_prebiotic_tar_chemist.json` (with `cycle_id`, `verdict`, `files_changed`, `commands_run`, branching ratios) per `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest.

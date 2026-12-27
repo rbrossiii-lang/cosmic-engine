@@ -30,26 +30,32 @@ git pull --rebase origin main
 ```
 Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`.agents/experts/PANEL_PROTOCOL.md`](../../experts/PANEL_PROTOCOL.md), inspect `active_rung`, `exit_gate`, and `dead_ends[]` (never repeat a dead end!), and call `lookup_skill` on `quantum-chemistry-habitability` (plus `bbn-nuclear-physics` if nuclear inputs are needed).
 
-### 2. Initialize Marathon & Pre-Lock Safdi Benchmark Rubric (`init` -> `PLAN` -> `BUILD_OR_FIX`)
+### 2. Initialize Marathon, Optional Deep Design & Pre-Lock Rubric (`init` -> `PLAN` -> `BUILD_OR_FIX`)
 ```bash
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py init --cycle-id <expNN_rungK_marathon_slug>
 ```
-Before advancing out of `PLAN`, write `state/locked_rubric.json` locking your independent reference benchmarks (analytical limits, NIST experimental constants, or gold-standard `CCSD(T)` wavefunction checks—never 3 `DFT` functionals sharing the same approximation error!), exact numerical `pass_thresholds`, and `ambient_box` (`temperature_K: 298.15`, `water_dielectric: 78.4`, `feedstock_molarity <= 1.0`, `pH: 7.0`, `pyscf_symmetry: false`). Then lock & enter Sprint #1:
+- **Optional Read-Only Deep Design Pass (recommended on new Rungs or hard architectural forks):** Before writing solver code, compare 2 competing candidate mechanisms (read-only — do not edit files), define per-stage acceptance checks, and list every assumption that would flip the plan.
+- Before advancing out of `PLAN`, write `state/locked_rubric.json` locking independent reference benchmarks (analytical limits, NIST experimental constants, or gold-standard `CCSD(T)` wavefunction checks—never 3 `DFT` functionals sharing the same approximation error!), exact numerical `pass_thresholds`, and `ambient_box` (`temperature_K: 298.15`, `water_dielectric: 78.4`, `feedstock_molarity <= 1.0`, `pH: 7.0`, `pyscf_symmetry: false`).
+- Then lock & enter Sprint `#1`:
 ```bash
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
 ```
 
-### 3. Execute 4+ Deep Sprints Across Isolated-Context Science SMEs (`BUILD_OR_FIX <-> DUAL_VETO_AUDIT`)
+### 3. Execute 4+ Deep Sprints Across Disjoint Scoped Science SMEs (`BUILD_OR_FIX <-> DUAL_VETO_AUDIT`)
 Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` sprints AND `>= 55` active minutes, wrap-up ceiling `75` min):
 
 - **In `BUILD_OR_FIX` (Sprint `#k`):**
-  - Spawn **2–3 parallel `self` subagents** (`Workspace: "inherit"`, `Model: "inherit"`), assigning each a specialized Science SME card from `.agents/experts/`:
+  - **Write & Verify `state/sprint_plan.json` BEFORE spawning workers:** Declare `cycle_id`, `sprint`, `previous_step`, `next_step`, and `plan[]` (1–6 workers), giving each worker one scoped `step`, **disjoint `allowed_files` globs** (no shared write targets across parallel workers), and one exact `acceptance_check` command. Validate with:
+    ```bash
+    /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py check-plan
+    ```
+  - Spawn **2–3 parallel `self` subagents** (`Workspace: "inherit"`, `Model: "inherit"`), handing each **only** its `.agents/experts/<expert_id>.md` card, its single scoped step, its `allowed_files`, its `acceptance_check`, and the **2-strike fail-fast rule** (*if a tool call or solver attempt fails twice on the same approach, stop immediately and report what failed*):
     - **`quantum_chemist`** (`.agents/experts/quantum_chemist.md`): `PySCF` `symmetry=False` 3D relaxations from scrambled coordinates, analytical Hessians (`0` imag freqs for valleys, `1` for hilltops), `MP2`/`CCSD(T)` wavefunction benchmarks.
     - **`water_kinetics_physicist`** (`.agents/experts/water_kinetics_physicist.md`): `ddCOSMO` + explicit `+1/+2 H2O` proton-relay shuttles, Wigner/Eckart quantum proton tunneling, and exact warm-water Eyring clock times (`seconds` vs `years`).
     - **`prebiotic_tar_chemist`** (`.agents/experts/prebiotic_tar_chemist.md`): atom-conserving reaction networks from verified feedstock + competing hydrolysis & tar side-hill sweeps.
     - **`minimal_cell_biophysicist`** (`.agents/experts/minimal_cell_biophysicist.md`): thermodynamic disequilibrium driving forces, dilution/osmotic bubble-wall physics (`Rung 5`), and Eigen replication-fidelity memory thresholds (strictly zero modern enzyme/DNA lookup tables!).
-  - Use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger calculations. Have every SME write its structured JSON brief to `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json` and return a `<250-word` digest to you.
-  - Once fresh files are written under `results/` (or `docs/toys/`), run:
+  - Use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger calculations. Have every SME write its structured JSON brief (including `cycle_id`, `files_changed`, `commands_run`, `verdict`) to `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json` and return a `<250-word` digest to you.
+  - Once fresh files & worker briefs pass file-lock checks, run:
     ```bash
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
@@ -57,12 +63,13 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
 - **In `DUAL_VETO_AUDIT` (Sprint `#k`):**
   - Spawn a **FRESH blind `self` subagent** (that did **not** write the solver code!) instructed to read `.agents/experts/safdi_blind_auditor.md`:
     1. Verify `state/locked_rubric.json` targets, `0` lookup cheats, `N_imag = 0` valleys / `N_imag = 1` hilltops, atom/charge conservation, and Eyring clock-time sign/magnitude sanity.
-    2. Hunt for **unasked assumptions** (temperature, pH, molarity, symmetry locks, frozen coordinates, arbitrary distance minima, or hardcoded `/home/...` paths) and file `results/<rung_dir>/expert_board/sprint<k>_safdi_blind_auditor.json`.
-  - Update `state/protocell_state.json` (`scoreboard`, `cycle_history`, `dead_ends` if falsified, and `active_rung` if Exit Gate passed). When a Rung completes mid-run, `git add`, `git commit`, `git pull --rebase origin main && git push origin main`, write the new Rung's `state/locked_rubric.json`, and climb straight into the next Rung!
+    2. Hunt for **unasked assumptions** (temperature, pH, molarity, symmetry locks, frozen coordinates, arbitrary distance minima, or hardcoded `/home/...` paths) and file `results/<rung_dir>/expert_board/sprint<k>_safdi_blind_auditor.json` with `cycle_id`, `verdict` (`PASS` / `PASS_WITH_WARNINGS` / `PASS_FALSIFIED` / `VETO_FIX_REQUIRED`), and `veto_bugs`.
+  - Update `state/protocell_state.json` (`scoreboard`, `cycle_history`, `dead_ends` if falsified, and `active_rung` if Exit Gate passed). When a Rung completes mid-run, commit & run `bash scripts/push_and_verify.sh`, write the new Rung's `state/locked_rubric.json`, run a Read-Only Deep Design pass, and climb straight into the next Rung!
   - Run:
     ```bash
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```
+    *(If the blind auditor returned `VETO_FIX_REQUIRED`, `cycle_graph.py` automatically bounces back to `BUILD_OR_FIX` without crediting the sprint so you fix the exact flagged bug first.)*
 
 ### 4. Synthesize With `research-visuals` on Morning & Evening Runs ONLY (`SYNTHESIS -> READY_TO_COMMIT`)
 - **Reporting Cadence (User Override Dec 23, 2026):**
@@ -78,7 +85,7 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
   /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
   ```
 
-### 5. Finalize, Rebase-Push & Report (`complete`)
+### 5. Finalize, Verified Push & Report (`complete`)
 - Run `/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py complete`
-- Clean temporary files, `git add`, `git commit`, and `git pull --rebase origin main && git push origin main`
-- On Morning & Evening runs, deliver the clean `research-visuals` progress report artifact (`results/<rung_dir>/visuals/report.md` + 2–4 crisp PNGs) alongside `state/latest_briefing.md`. On off-hour runs, post at most a 1-line silent checkpoint note.
+- Clean temporary files, `git add`, `git commit`, and `bash scripts/push_and_verify.sh` (verifies `origin/main == HEAD` byte-for-byte with 403 retry — never leave completed work on unmerged PR branches!).
+- On Morning & Evening runs, deliver the clean `research-visuals` brief **directly inline in chat** AND mirror it + PNGs to `docs/report/index.html` alongside `state/latest_briefing.md`. On off-hour runs, post at most a 1-line silent checkpoint note.

@@ -20,5 +20,6 @@ You bring the physical survival principles of **minimal living cells, early anae
 4. **Radical Atom-Economy Compression (`Rung 6`):**
    - Continuously ask: *Can one molecule do two jobs?* (e.g., a loop product that ALSO acts as a bubble-wall builder or metal-chelating catalyst, shaving dozens of atoms off the minimal organism!).
 
-## Deliverable to Shared Expert Board
-Write `results/<rung_dir>/expert_board/sprint<k>_minimal_cell_biophysicist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` physical architecture & cell-survival stress report to the Lab Director.
+## Deliverable & Scope Discipline
+- Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` (or stay read-only during Deep Design passes) and run your assigned `acceptance_check`. If a tool call fails **twice** on the same approach, stop immediately and report what failed.
+- Write `results/<rung_dir>/expert_board/sprint<k>_minimal_cell_biophysicist.json` (with `cycle_id`, `verdict`, `files_changed`, `commands_run`, architecture stress report) per `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest.

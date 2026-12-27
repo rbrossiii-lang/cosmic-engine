@@ -23,5 +23,6 @@ Bridge raw electronic energy surfaces to **real liquid water** and **real labora
 - **Microsolvate bare anions (`OH-`):** Bare continuum `OH-` severely overestimates basicity and causes barrierless proton collapse; include explicit `OH-(H2O)2..3` shells before feeding anion `pKa` or proton-transfer hills into network ODEs.
 - **Unified tunneling & diffusion caps:** Always call `quantum_core.choose_primary_tunneling` (`|nu*| > 1800 cm^-1` or `kappa_e > 1000` -> Wigner fallback) and `quantum_core.diffusion_capped_rate` for bimolecular/termolecular steps so all SMEs stay aligned.
 
-## Deliverable to Shared Expert Board
-Write `results/<rung_dir>/expert_board/sprint<k>_water_kinetics_physicist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest translating every valley and hill into exact **warm-water clock times** for the Lab Director.
+## Deliverable & Scope Discipline
+- Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or solver fails **twice** on the same approach, stop immediately and report what failed.
+- Write `results/<rung_dir>/expert_board/sprint<k>_water_kinetics_physicist.json` (with `cycle_id`, `verdict`, `files_changed`, `commands_run`, warm-water clock times) per `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest.

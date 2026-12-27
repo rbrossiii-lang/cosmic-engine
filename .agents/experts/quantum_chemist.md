@@ -26,5 +26,6 @@ Solve the real electronic Schrödinger equation (`PySCF` + `ASE`) from bare nucl
 - **Hessian transpose & TS thermo:** Always convert 2D `(3N,3N)` Hessians via `quantum_core.hess_2d_to_4d` (transpose `(0,2,1,3)`) and strip imaginary modes via `quantum_core.filter_positive_real_freqs_au` before `pyscf.hessian.thermo.thermo()`.
 - **Exact spin balance:** Always check reaction spin conservation with `quantum_core.verify_reaction_spin_balance` (Clebsch-Gordan reachable `2S`), never `% 2` electron-parity shortcuts.
 
-## Deliverable to Shared Expert Board
-Write `results/<rung_dir>/expert_board/sprint<k>_quantum_chemist.json` following `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` summary of verified numbers, imaginary-mode counts, and wavefunction residuals to the Lab Director.
+## Deliverable & Scope Discipline
+- Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or SCF/TS solver fails **twice** on the same approach, stop immediately and report what failed.
+- Write `results/<rung_dir>/expert_board/sprint<k>_quantum_chemist.json` (with `cycle_id`, `verdict`, `files_changed`, `commands_run`, receipts) per `.agents/experts/PANEL_PROTOCOL.md` and return a `<250-word` digest.
