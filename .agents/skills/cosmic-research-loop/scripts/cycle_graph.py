@@ -424,7 +424,7 @@ def cmd_complete() -> int:
     )
     print(
         f"✅ Marathon '{cid}' finalized ({sp_done} sprints, {el:.1f} min — GRAPH IDLE). "
-        "Run `git pull --rebase origin main && git push origin main` and output `state/latest_briefing.md`!"
+        "Run `bash scripts/push_and_verify.sh` to confirm origin/main == HEAD, then output `state/latest_briefing.md`!"
     )
     return 0
 
