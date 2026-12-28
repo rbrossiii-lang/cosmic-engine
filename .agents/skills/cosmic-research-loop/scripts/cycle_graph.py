@@ -17,11 +17,14 @@ Combines:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import fnmatch
 import hashlib
 import json
 import os
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,9 +38,50 @@ CYCLE_STATE_PATH = REPO_ROOT / "state" / "cycle_state.json"
 LOCKED_RUBRIC_PATH = REPO_ROOT / "state" / "locked_rubric.json"
 SPRINT_PLAN_PATH = REPO_ROOT / "state" / "sprint_plan.json"
 OWNER_PATH = REPO_ROOT / "state" / ".marathon_owner.json"
+MARATHON_LOCK_PATH = REPO_ROOT / "state" / ".marathon.lock"
 BRIEFING_PATH = REPO_ROOT / "state" / "latest_briefing.md"
 
 WATCHED_WORK_DIRS = ("results", "experiments", "src", "docs/toys")
+ACTIVE_LEASE_MINUTES = 90.0
+
+
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write text via same-directory temp file + fsync + atomic os.replace()."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_name = ""
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            mode="w",
+            encoding="utf-8",
+            delete=False,
+        ) as fh:
+            tmp_name = fh.name
+            fh.write(content)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, path)
+    except BaseException:
+        if tmp_name and os.path.exists(tmp_name):
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+        raise
+
+
+@contextlib.contextmanager
+def marathon_state_lock():
+    """Acquire an exclusive non-blocking advisory lock around state-mutating operations."""
+    MARATHON_LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with MARATHON_LOCK_PATH.open("a", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
 
 
 def load_cycle_state() -> dict:
@@ -47,8 +91,7 @@ def load_cycle_state() -> dict:
 
 
 def save_cycle_state(data: dict) -> None:
-    CYCLE_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    CYCLE_STATE_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    atomic_write_text(CYCLE_STATE_PATH, json.dumps(data, indent=2) + "\n")
 
 
 def get_marathon_cfg(pstate: dict) -> tuple[int, float, float]:
@@ -82,6 +125,14 @@ def compute_rubric_sha256() -> tuple[str, dict | None, str]:
     return digest, parsed, ""
 
 
+def _is_ignored_work_file(rel: str) -> bool:
+    parts = Path(rel).parts
+    if any(p.startswith(".") or p == "__pycache__" or "_ckpt" in p for p in parts):
+        return True
+    name = parts[-1] if parts else ""
+    return name.endswith((".pyc", ".pyo", ".partial.json")) or ("hsplit" in name and name.endswith(".json"))
+
+
 def latest_work_mtime() -> tuple[float, str]:
     best_mtime = 0.0
     best_rel = ""
@@ -91,17 +142,40 @@ def latest_work_mtime() -> tuple[float, str]:
             continue
         for root, _dirs, files in os.walk(base):
             for fname in files:
-                if fname.startswith(".") or fname.endswith(".pyc"):
-                    continue
                 fpath = Path(root) / fname
+                rel = str(fpath.relative_to(REPO_ROOT)).replace("\\", "/")
+                if _is_ignored_work_file(rel):
+                    continue
                 try:
                     mt = fpath.stat().st_mtime
                 except OSError:
                     continue
                 if mt > best_mtime:
                     best_mtime = mt
-                    best_rel = str(fpath.relative_to(REPO_ROOT))
+                    best_rel = rel
     return best_mtime, best_rel
+
+
+def modified_work_files_since(min_mtime: float) -> list[str]:
+    """Return repo-relative files under WATCHED_WORK_DIRS with mtime strictly > min_mtime."""
+    changed: list[str] = []
+    for rel_dir in WATCHED_WORK_DIRS:
+        base = REPO_ROOT / rel_dir
+        if not base.exists():
+            continue
+        for root, _dirs, files in os.walk(base):
+            for fname in files:
+                fpath = Path(root) / fname
+                rel = str(fpath.relative_to(REPO_ROOT)).replace("\\", "/")
+                if _is_ignored_work_file(rel):
+                    continue
+                try:
+                    mt = fpath.stat().st_mtime
+                except OSError:
+                    continue
+                if mt > min_mtime:
+                    changed.append(rel)
+    return sorted(changed)
 
 
 def elapsed_minutes(cstate: dict) -> float:
@@ -353,13 +427,52 @@ def cmd_check_plan() -> int:
     return 0
 
 
-def cmd_init(cycle_id: str) -> int:
+def validate_disk_changes_against_plan(
+    modified_files: list[str],
+    plan_data: dict,
+    sprint: int,
+) -> list[str]:
+    """Verify actual modified files on disk fall within the union of planned allowed_files."""
+    errors: list[str] = []
+    entries = plan_data.get("plan") or []
+    all_allowed: list[str] = []
+    planned_brief_suffixes: set[str] = set()
+    for entry in entries:
+        all_allowed.extend(entry.get("allowed_files") or [])
+        wid = str(entry.get("worker_id") or "").strip()
+        if wid:
+            planned_brief_suffixes.add(f"/expert_board/sprint{sprint}_{wid}.json")
+
+    for rel in modified_files:
+        norm = _normalize_rel_pattern(rel)
+        if any(norm.endswith(suf) for suf in planned_brief_suffixes):
+            continue
+        if not any(_path_matches_glob(norm, pat) for pat in all_allowed):
+            errors.append(
+                f"Unplanned disk modification detected: '{norm}' changed during Sprint #{sprint}, "
+                "outside all planned workers' `allowed_files`."
+            )
+    return errors
+
+
+def cmd_init(cycle_id: str, force: bool = False) -> int:
     low = cycle_id.lower()
     for kw in spine_guard.FORBIDDEN_EXPERIMENT_KEYWORDS:
         if kw in low:
             print(
                 f"❌ BLOCKED BY ANTI-DRIFT GATE: cycle_id '{cycle_id}' contains legacy cosmology keyword '{kw}'.\n"
                 "All runs are 100% locked onto Mission Spine II: The Quantum Protocell Ladder (MISSION_SPINE.md)!"
+            )
+            return 1
+
+    existing = load_cycle_state()
+    if existing.get("status") == "IN_PROGRESS" and not force:
+        active_el = elapsed_minutes(existing)
+        if active_el < ACTIVE_LEASE_MINUTES:
+            print(
+                f"❌ BLOCKED: Active marathon '{existing.get('cycle_id')}' is already IN_PROGRESS "
+                f"(step={existing.get('step')}, elapsed={active_el:.1f}/{ACTIVE_LEASE_MINUTES:.0f} min).\n"
+                "Wait for it to finish, resume it, or pass `--force` to explicitly override."
             )
             return 1
 
@@ -529,8 +642,11 @@ def cmd_advance() -> int:
                     )
                     continue
                 brief_errors.extend(validate_worker_brief(bdata, entry))
+            if os.environ.get("COSMIC_MARATHON_SKIP_DISK_DIFF_CHECK") != "1":
+                disk_changed = modified_work_files_since(prev_mt)
+                brief_errors.extend(validate_disk_changes_against_plan(disk_changed, plan_data, sp_cur))
             if brief_errors:
-                print(f"❌ BLOCKED AT SPRINT #{sp_cur} BUILD_OR_FIX: Worker brief / file-lock check failed:")
+                print(f"❌ BLOCKED AT SPRINT #{sp_cur} BUILD_OR_FIX: Worker brief / disk file-lock check failed:")
                 for err in brief_errors:
                     print(f"  - {err}")
                 return 1
@@ -539,7 +655,7 @@ def cmd_advance() -> int:
         cstate["last_verified_work_mtime"] = best_mt
         save_cycle_state(cstate)
         print(
-            f"✅ Sprint #{sp_cur} work & disjoint file locks verified ('{best_file}'). Advanced BUILD_OR_FIX -> DUAL_VETO_AUDIT.\n"
+            f"✅ Sprint #{sp_cur} work & disk-verified disjoint file locks passed ('{best_file}'). Advanced BUILD_OR_FIX -> DUAL_VETO_AUDIT.\n"
             "Now spawn `[SME-5] safdi_blind_auditor` (`.agents/experts/safdi_blind_auditor.md`) in a FRESH `self` subagent "
             "context that did NOT write the solver code:\n"
             "  1) Verify pre-locked benchmarks, N_imag=0 valleys / N_imag=1 hilltops, atom conservation, & Eyring clock signs.\n"
@@ -606,9 +722,14 @@ def cmd_advance() -> int:
 
         if not ready_to_wrap:
             nxt_sp = sp_done + 1
+            post_audit_mt, _ = latest_work_mtime()
             cstate["current_sprint"] = nxt_sp
             cstate["step"] = "BUILD_OR_FIX"
             cstate["sprint_started_epoch"] = time.time()
+            cstate["last_verified_work_mtime"] = max(
+                float(cstate.get("last_verified_work_mtime", 0.0)),
+                post_audit_mt,
+            )
             save_cycle_state(cstate)
             rem_min = max(0.0, min_minutes - el)
             rem_sp = max(0, min_sprints - sp_done)
@@ -713,6 +834,7 @@ def main() -> int:
     sub.add_parser("status")
     p_init = sub.add_parser("init")
     p_init.add_argument("--cycle-id", required=True)
+    p_init.add_argument("--force", action="store_true", help="Override an active IN_PROGRESS marathon lease")
     sub.add_parser("check-plan")
     sub.add_parser("advance")
     sub.add_parser("complete")
@@ -721,16 +843,22 @@ def main() -> int:
     args = parser.parse_args()
     if args.cmd == "status":
         return cmd_status()
-    if args.cmd == "init":
-        return cmd_init(args.cycle_id)
     if args.cmd == "check-plan":
         return cmd_check_plan()
-    if args.cmd == "advance":
-        return cmd_advance()
-    if args.cmd == "complete":
-        return cmd_complete()
     if args.cmd == "canary-test":
         return spine_guard.cmd_self_test(argparse.Namespace())
+
+    try:
+        with marathon_state_lock():
+            if args.cmd == "init":
+                return cmd_init(args.cycle_id, force=args.force)
+            if args.cmd == "advance":
+                return cmd_advance()
+            if args.cmd == "complete":
+                return cmd_complete()
+    except BlockingIOError:
+        print("❌ BLOCKED: Another `cycle_graph.py` process currently holds `state/.marathon.lock`. Try again shortly.")
+        return 1
     return 1
 
 

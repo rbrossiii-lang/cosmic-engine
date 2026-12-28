@@ -39,12 +39,12 @@
 
 1. **Disjoint Sprint Plan (`state/sprint_plan.json`):**
    - Before spawning parallel `BUILD_OR_FIX` workers in our shared workspace (`Workspace: "inherit"`), the Lab Director writes `state/sprint_plan.json` with `cycle_id`, `sprint`, `previous_step`, `next_step`, and `plan[]` (1–6 workers), naming each worker's **`worker_id`**, single scoped **`step`**, **disjoint `allowed_files` globs** (no two parallel workers may edit overlapping paths), and exact **`acceptance_check`** command. Validate with `cycle_graph.py check-plan`.
-2. **Read-Only Deep Design Pass (Hard / New-Rung Gate):**
-   - When entering a new Rung or tackling a high-cost mechanistic fork (e.g., closed `1 -> 2` loop architecture or bubble-wall + memory coupling), run a **read-only design pass** (*do not edit files*) that compares 2 competing candidate pathways, maps dependencies, defines per-stage acceptance checks, and lists every assumption that would flip the plan—before burning 4-core `PySCF` compute.
+2. **Mechanically Read-Only Deep Design Pass (Hard / New-Rung Gate):**
+   - When entering a new Rung or tackling a high-cost mechanistic fork (e.g., closed `1 -> 2` loop architecture or bubble-wall + memory coupling), dispatch a **mechanically write-disabled subagent** (`TypeName: "research"` or `define_subagent(..., enable_write_tools=False)`)—never relying on prose *"do not edit files"* hints alone—to compare 2 competing candidate pathways, map dependencies, define per-stage acceptance checks, and list every assumption that would flip the plan before burning 4-core `PySCF` compute.
 3. **Two-Strike Fail-Fast Escalation (No Silent Thrashing):**
    - If a tool call, SCF run, or saddle-point optimizer fails **twice** on the same approach inside a worker subagent, **stop immediately** and return `verdict: "FAIL"` with the exact error and `commands_run` to the Lab Director rather than burning sprint time looping.
-4. **Verifier Pass-or-Revise Loop:**
-   - `cycle_graph.py advance` mechanically enforces `allowed_files` against each worker's `files_changed`, checks freshness (`cycle_id` / `mtime`) of `sprint<k>_safdi_blind_auditor.json`, and bounces `VETO_FIX_REQUIRED` straight back to `BUILD_OR_FIX` without crediting the sprint.
+4. **Disk-Verified File Locks, Atomic State & Verifier Pass-or-Revise Loop:**
+   - `cycle_graph.py` writes state atomically (`os.replace`), guards concurrent runs via `state/.marathon.lock` (`fcntl.flock`) + a 90-min active-marathon lease, cross-checks **both** self-reported `files_changed` **and actual files modified on disk** against `allowed_files`, verifies freshness of `sprint<k>_safdi_blind_auditor.json`, and bounces `VETO_FIX_REQUIRED` straight back to `BUILD_OR_FIX` without crediting the sprint.
 
 ---
 

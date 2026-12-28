@@ -34,7 +34,7 @@ Read [`MISSION_SPINE.md`](../../../MISSION_SPINE.md) and [`.agents/experts/PANEL
 ```bash
 /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py init --cycle-id <expNN_rungK_marathon_slug>
 ```
-- **Optional Read-Only Deep Design Pass (recommended on new Rungs or hard architectural forks):** Before writing solver code, compare 2 competing candidate mechanisms (read-only — do not edit files), define per-stage acceptance checks, and list every assumption that would flip the plan.
+- **Optional Mechanically Read-Only Deep Design Pass (recommended on new Rungs or hard architectural forks):** Before writing solver code, spawn a write-disabled subagent (`TypeName: "research"` or `define_subagent(..., enable_write_tools=False)`) to compare 2 competing candidate mechanisms, define per-stage acceptance checks, and list every assumption that would flip the plan.
 - Before advancing out of `PLAN`, write `state/locked_rubric.json` locking independent reference benchmarks (analytical limits, NIST experimental constants, or gold-standard `CCSD(T)` wavefunction checks—never 3 `DFT` functionals sharing the same approximation error!), exact numerical `pass_thresholds`, and `ambient_box` (`temperature_K: 298.15`, `water_dielectric: 78.4`, `feedstock_molarity <= 1.0`, `pH: 7.0`, `pyscf_symmetry: false`).
 - Then lock & enter Sprint `#1`:
 ```bash
@@ -55,7 +55,7 @@ Repeat this loop until `cycle_graph.py advance` unlocks `SYNTHESIS` (`>= 4` spri
     - **`prebiotic_tar_chemist`** (`.agents/experts/prebiotic_tar_chemist.md`): atom-conserving reaction networks from verified feedstock + competing hydrolysis & tar side-hill sweeps.
     - **`minimal_cell_biophysicist`** (`.agents/experts/minimal_cell_biophysicist.md`): thermodynamic disequilibrium driving forces, dilution/osmotic bubble-wall physics (`Rung 5`), and Eigen replication-fidelity memory thresholds (strictly zero modern enzyme/DNA lookup tables!).
   - Use 4-core Python multiprocessing (`ProcessPoolExecutor(max_workers=4)`) so all 4 CPU cores stay saturated with real Schrödinger calculations. Have every SME write its structured JSON brief (including `cycle_id`, `files_changed`, `commands_run`, `verdict`) to `results/<rung_dir>/expert_board/sprint<k>_<expert_id>.json` and return a `<250-word` digest to you.
-  - Once fresh files & worker briefs pass file-lock checks, run:
+  - Once fresh files & worker briefs pass **actual disk-diff + self-reported** `allowed_files` checks, run:
     ```bash
     /home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py advance
     ```

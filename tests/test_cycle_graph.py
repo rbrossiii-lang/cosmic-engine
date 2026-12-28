@@ -412,5 +412,192 @@ class TestAuditorGateAndVetoBounce(unittest.TestCase):
                 self.assertEqual(after["step"], "DUAL_VETO_AUDIT")
 
 
+class TestDiskDiffAtomicAndLocking(unittest.TestCase):
+    def test_disk_diff_catches_unreported_out_of_scope_edit(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            state_dir = tmp / "state"
+            src_dir = tmp / "src"
+            board_dir = tmp / "results" / "rung4" / "expert_board"
+            state_dir.mkdir(parents=True)
+            src_dir.mkdir(parents=True)
+            board_dir.mkdir(parents=True)
+
+            cycle_state_file = state_dir / "cycle_state.json"
+            rubric_file = state_dir / "locked_rubric.json"
+            plan_file = state_dir / "sprint_plan.json"
+            lock_file = state_dir / ".marathon.lock"
+            rubric_file.write_text(
+                json.dumps(
+                    {
+                        "rung": 4,
+                        "independent_benchmarks": ["CCSD(T)"],
+                        "pass_thresholds": {"mae_kcal_mol": 3.0},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            now = time.time()
+            # Previous-sprint file (older than last_verified_work_mtime -> must be ignored)
+            old_file = src_dir / "old_sprint_file.py"
+            old_file.write_text("# old\n", encoding="utf-8")
+            os.utime(old_file, (now - 120, now - 120))
+
+            # Allowed file + secret out-of-scope file modified during THIS sprint
+            (src_dir / "exp99_s1_f1.py").write_text("# ok\n", encoding="utf-8")
+            secret_edit = src_dir / "quantum_core.py"
+            secret_edit.write_text("# sneaky edit\n", encoding="utf-8")
+
+            cycle_state_file.write_text(
+                json.dumps(
+                    {
+                        "status": "IN_PROGRESS",
+                        "cycle_id": "exp99_rung4_disk",
+                        "initial_rung": 4,
+                        "last_seen_rung": 4,
+                        "step": "BUILD_OR_FIX",
+                        "current_sprint": 1,
+                        "sprints_completed": 0,
+                        "started_at_epoch": now - 60,
+                        "sprint_started_epoch": now - 30,
+                        "last_verified_work_mtime": now - 60,
+                        "locked_rubric_sha256": "",
+                        "locked_rubric_rung": 4,
+                        "rejected_approaches": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            plan_file.write_text(
+                json.dumps(
+                    {
+                        "cycle_id": "exp99_rung4_disk",
+                        "sprint": 1,
+                        "previous_step": "Locked rubric",
+                        "plan": [
+                            {
+                                "worker_id": "quantum_chemist",
+                                "step": "Run TS_F1",
+                                "allowed_files": ["src/exp99_s1_f1.py"],
+                                "acceptance_check": "python src/exp99_s1_f1.py",
+                            }
+                        ],
+                        "next_step": "Blind audit Sprint 1",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            # Worker lies in its brief and omits src/quantum_core.py!
+            (board_dir / "sprint1_quantum_chemist.json").write_text(
+                json.dumps(
+                    {
+                        "cycle_id": "exp99_rung4_disk",
+                        "sprint": 1,
+                        "expert_id": "quantum_chemist",
+                        "verdict": "PASS",
+                        "files_changed": ["src/exp99_s1_f1.py"],
+                        "commands_run": ["python src/exp99_s1_f1.py"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            fake_pstate = {
+                "active_rung": 4,
+                "marathon_config": {
+                    "min_sprints_per_run": 4,
+                    "min_active_minutes": 55,
+                    "wrapup_cap_minutes": 75,
+                },
+                "rungs": [{"rung": 4, "required_scorecard": "results/rung4/scorecard.json"}],
+            }
+
+            with (
+                mock.patch.object(cg, "REPO_ROOT", tmp),
+                mock.patch.object(cg, "CYCLE_STATE_PATH", cycle_state_file),
+                mock.patch.object(cg, "LOCKED_RUBRIC_PATH", rubric_file),
+                mock.patch.object(cg, "SPRINT_PLAN_PATH", plan_file),
+                mock.patch.object(cg, "MARATHON_LOCK_PATH", lock_file),
+                mock.patch.object(cg.spine_guard, "load_state", return_value=fake_pstate),
+            ):
+                # Blocked because src/quantum_core.py was modified on disk outside allowed_files
+                self.assertEqual(cg.cmd_advance(), 1)
+
+                # Once the out-of-scope file is reverted (older mtime / removed), advance succeeds
+                secret_edit.unlink()
+                self.assertEqual(cg.cmd_advance(), 0)
+
+    def test_atomic_write_text_replaces_cleanly_without_leftover_temps(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            target = Path(td) / "cycle_state.json"
+            cg.atomic_write_text(target, '{"status": "IDLE"}\n')
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), {"status": "IDLE"})
+            self.assertEqual([p.name for p in Path(td).iterdir()], ["cycle_state.json"])
+
+    def test_nonblocking_flock_rejects_concurrent_holder(self) -> None:
+        import fcntl
+
+        with tempfile.TemporaryDirectory() as td:
+            lock_file = Path(td) / ".marathon.lock"
+            with mock.patch.object(cg, "MARATHON_LOCK_PATH", lock_file):
+                with lock_file.open("a") as holder:
+                    fcntl.flock(holder.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    with self.assertRaises(BlockingIOError):
+                        with cg.marathon_state_lock():
+                            pass
+                    fcntl.flock(holder.fileno(), fcntl.LOCK_UN)
+                # Once released, acquiring succeeds cleanly
+                with cg.marathon_state_lock():
+                    pass
+
+    def test_cmd_init_blocks_overlapping_active_marathon_unless_forced(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            state_dir = tmp / "state"
+            state_dir.mkdir(parents=True)
+            cycle_state_file = state_dir / "cycle_state.json"
+            lock_file = state_dir / ".marathon.lock"
+            now = time.time()
+            cycle_state_file.write_text(
+                json.dumps(
+                    {
+                        "status": "IN_PROGRESS",
+                        "cycle_id": "exp98_active_run",
+                        "step": "BUILD_OR_FIX",
+                        "started_at_epoch": now - 600,  # 10 min ago -> active!
+                    }
+                ),
+                encoding="utf-8",
+            )
+            fake_pstate = {
+                "active_rung": 4,
+                "dead_ends": [],
+                "marathon_config": {
+                    "min_sprints_per_run": 4,
+                    "min_active_minutes": 55,
+                    "wrapup_cap_minutes": 75,
+                },
+                "rungs": [{"rung": 4, "required_scorecard": "results/rung4/scorecard.json"}],
+            }
+            with (
+                mock.patch.object(cg, "REPO_ROOT", tmp),
+                mock.patch.object(cg, "CYCLE_STATE_PATH", cycle_state_file),
+                mock.patch.object(cg, "LOCKED_RUBRIC_PATH", state_dir / "locked_rubric.json"),
+                mock.patch.object(cg, "SPRINT_PLAN_PATH", state_dir / "sprint_plan.json"),
+                mock.patch.object(cg, "BRIEFING_PATH", state_dir / "latest_briefing.md"),
+                mock.patch.object(cg, "MARATHON_LOCK_PATH", lock_file),
+                mock.patch.object(cg.spine_guard, "load_state", return_value=fake_pstate),
+            ):
+                # Refuses to clobber active marathon without force
+                self.assertEqual(cg.cmd_init("exp99_overlap_attempt"), 1)
+                still = json.loads(cycle_state_file.read_text(encoding="utf-8"))
+                self.assertEqual(still["cycle_id"], "exp98_active_run")
+
+                # Explicit force=True overrides
+                self.assertEqual(cg.cmd_init("exp99_forced_override", force=True), 0)
+                replaced = json.loads(cycle_state_file.read_text(encoding="utf-8"))
+                self.assertEqual(replaced["cycle_id"], "exp99_forced_override")
+
+
 if __name__ == "__main__":
     unittest.main()

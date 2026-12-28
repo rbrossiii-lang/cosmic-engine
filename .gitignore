@@ -31,6 +31,7 @@ state/cycle_state.json
 state/locked_rubric.json
 state/sprint_plan.json
 state/.marathon_owner.json
+state/.marathon.lock
 .scratch_*
 results/**/_ckpt*/
 results/**/_sme*_ckpt/
