@@ -31,7 +31,7 @@
 
 **Weekly RSI-Light Maintenance (`Sunday 7:00 PM ET` or Post-Rung):** Dispatch **`[SME-7] lab_hr_improver`** (`.agents/experts/lab_hr_improver.md`) to turn the week's `safdi_blind_auditor` bugs into crisp 1-line SME card rules, prune stale/conflicting instructions, consolidate duplicated boilerplate into `src/quantum_core.py`, and flag the single biggest bottleneck on `active_rung`—never modifying the Mission Spine II scientific goal or rubric gates.
 
-**Shared Verified Primitives (`src/quantum_core.py`):** All builder SMEs (`[SME-1]`–`[SME-4]`) MUST import shared quantum/aqueous utilities from `src/quantum_core.py` (diffuse anion basis selection, `def2-universal-jkfit` DF-solvent SCF builder, `2D <-> 4D` Hessian conversion, positive-mode TS thermo filter, COM dipoles, exact Clebsch-Gordan spin balance, `water_pkw(T)`, aligned Eckart/Wigner switch, and diffusion caps) rather than re-implementing them per file.
+**Shared Verified Primitives (`src/quantum_core.py`):** All builder SMEs (`[SME-1]`–`[SME-4]`) MUST import shared quantum/aqueous utilities from `src/quantum_core.py` (diffuse anion basis selection, `def2-universal-jkfit` DF-solvent SCF builder, `2D <-> 4D` Hessian conversion, positive-mode TS thermo filter, COM dipoles, exact Clebsch-Gordan spin balance, `water_pkw(T)`, aligned Eckart/Wigner switch, diffusion caps, exact free CH2O fractions `FREE_CH2O_FRAC_298K/353K`, `std_1atm_to_1m_kcal`, `formula_counts`, and `format_xyz`) rather than re-implementing them per file.
 
 ---
 

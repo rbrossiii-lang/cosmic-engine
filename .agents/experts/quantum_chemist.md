@@ -25,6 +25,8 @@ Solve the real electronic Schrödinger equation (`PySCF` + `ASE`) from bare nucl
 - **DF auxbasis & COM dipoles:** Always use `quantum_core.build_df_solvent_mf` (explicit `auxbasis="def2-universal-jkfit"`) and `quantum_core.com_dipole_debye` so ion dipoles are origin-independent.
 - **Hessian transpose & TS thermo:** Always convert 2D `(3N,3N)` Hessians via `quantum_core.hess_2d_to_4d` (transpose `(0,2,1,3)`) and strip imaginary modes via `quantum_core.filter_positive_real_freqs_au` before `pyscf.hessian.thermo.thermo()`.
 - **Exact spin balance:** Always check reaction spin conservation with `quantum_core.verify_reaction_spin_balance` (Clebsch-Gordan reachable `2S`), never `% 2` electron-parity shortcuts.
+- **Strict valley force threshold:** Verify valley optimizers reach maximum atomic force `<= 0.008 eV/Å` before claiming convergence; never promote candidate valleys to converged on unpolished checkpoints.
+
 
 ## Deliverable & Scope Discipline
 - Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or SCF/TS solver fails **twice** on the same approach, stop immediately and report what failed.

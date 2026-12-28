@@ -186,5 +186,53 @@ class TestPySCFCoreIntegration(unittest.TestCase):
         self.assertLess(th["G_tot_ha"], float(mf.e_tot) + 0.02)
 
 
+class TestSharedKineticsAndStructureHelpers(unittest.TestCase):
+    def test_formaldehyde_hydration_free_fractions(self) -> None:
+        self.assertAlmostEqual(qc.FREE_CH2O_FRAC_298K, 0.000929352, places=8)
+        self.assertAlmostEqual(qc.FREE_CH2O_FRAC_353K, 0.006264723, places=8)
+        self.assertAlmostEqual(qc.free_ch2o_fraction(298.15), qc.FREE_CH2O_FRAC_298K, places=8)
+        self.assertAlmostEqual(qc.free_ch2o_fraction(353.15), qc.FREE_CH2O_FRAC_353K, places=8)
+        self.assertGreater(qc.free_ch2o_fraction(353.15), qc.free_ch2o_fraction(298.15) * 6.5)
+
+        with self.assertRaises(ValueError):
+            qc.free_ch2o_fraction(250.0)
+        with self.assertRaises(ValueError):
+            qc.free_ch2o_fraction(400.0)
+
+    def test_std_1atm_to_1m_kcal_thermodynamics(self) -> None:
+        dG_298 = qc.std_1atm_to_1m_kcal(298.15)
+        dG_353 = qc.std_1atm_to_1m_kcal(353.15)
+        # 1 atm -> 1 M ideal compression is +1.89 kcal/mol at 298.15 K
+        self.assertAlmostEqual(dG_298, 1.894, delta=0.01)
+        self.assertAlmostEqual(dG_353, 2.361, delta=0.02)
+        self.assertGreater(dG_353, dG_298)
+
+        with self.assertRaises(ValueError):
+            qc.std_1atm_to_1m_kcal(-10.0)
+
+    def test_formula_counts_and_formula_str(self) -> None:
+        syms_glycolaldehyde = ["C", "H", "O", "C", "H", "H", "H", "O"]
+        counts = qc.formula_counts(syms_glycolaldehyde)
+        self.assertEqual(counts, {"C": 2, "H": 4, "O": 2})
+
+        self.assertEqual(qc.formula_str(syms_glycolaldehyde), "C2H4O2")
+        self.assertEqual(qc.formula_str(syms_glycolaldehyde, charge=-1), "C2H4O2-")
+        self.assertEqual(qc.formula_str(syms_glycolaldehyde, charge=-2), "C2H4O22-")
+        self.assertEqual(qc.formula_str(syms_glycolaldehyde, charge=+1), "C2H4O2+")
+        self.assertEqual(qc.formula_str(["H", "H", "O"]), "H2O")
+
+    def test_format_xyz_structure(self) -> None:
+        symbols = ["O", "H", "H"]
+        coords = np.array([[0.0, 0.0, 0.0], [0.0, 0.757, 0.586], [0.0, -0.757, 0.586]], dtype=float)
+        xyz_str = qc.format_xyz(symbols, coords, comment="water molecule")
+        lines = xyz_str.strip().splitlines()
+        self.assertEqual(lines[0], "3")
+        self.assertEqual(lines[1], "water molecule")
+        self.assertEqual(len(lines), 5)
+        self.assertTrue(lines[2].startswith("O"))
+        self.assertTrue(lines[3].startswith("H"))
+
+
 if __name__ == "__main__":
     unittest.main()
+

@@ -22,6 +22,9 @@ Design ultra-compact, atom-conserving reaction networks from verified primordial
 ## Hard-Won Traps (Never Repeat — Compiled From Rung 3/4 Audits)
 - **Zero cross-SME kinetics drift:** Import `src/quantum_core.py` for spin balance, `water_pkw(T)`, tunneling switches, and diffusion caps (`molecularity >= 2`), and keep rotational symmetry numbers aligned with `[SME-1]` (e.g., `CH2(OH)2` $\sigma = 2$).
 - **Account for reversible water masking:** Reactive aldehydes (`CH2O` is 99.91% hydrated to `CH2(OH)2` at 25 °C) must carry explicit hydration equilibria in mass-action ODEs rather than assuming 100% free reactive feedstock.
+- **Import exact hydration fractions:** Always import `FREE_CH2O_FRAC_298K` and `FREE_CH2O_FRAC_353K` from `src/quantum_core.py`; never hardcode approximate constants like `0.0009` across kinetics or ODE scripts.
+- **Matched-basis BSSE disclosure:** Never compare raw double-zeta `CCSD(T)/cc-pVDZ` against triple-zeta `DFT/def2-TZVP` without Boys-Bernardi counterpoise (CP) correction or basis-matched controls.
+
 
 ## Deliverable & Scope Discipline
 - Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or solver fails **twice** on the same approach, stop immediately and report what failed.

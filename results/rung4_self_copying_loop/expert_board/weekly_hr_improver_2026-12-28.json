@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-28",
+  "rung": 4,
+  "expert_id": "lab_hr_improver",
+  "mode": "weekly_rsi_maintenance",
+  "mission_goal_modified": false,
+  "sme_scores": {
+    "quantum_chemist": {
+      "first_pass_audit_rate": 0.83,
+      "sprints_evaluated": 6,
+      "notes": "Strong valley and CCSD(T) delivery; 1 advisory on max_force <= 0.008 eV/A target threshold."
+    },
+    "water_kinetics_physicist": {
+      "first_pass_audit_rate": 0.83,
+      "sprints_evaluated": 6,
+      "notes": "Excellent IRC tracking & base formose saddles; 1 non-fatal Lebedev grid mismatch and schema boolean omission noted."
+    },
+    "prebiotic_tar_chemist": {
+      "first_pass_audit_rate": 0.67,
+      "sprints_evaluated": 6,
+      "notes": "Strecker & Cannizzaro channels mapped; 1 docstring path veto (exp22) and 1 ZPE unit bug (exp20) patched."
+    },
+    "minimal_cell_biophysicist": {
+      "first_pass_audit_rate": 1.0,
+      "sprints_evaluated": 4,
+      "notes": "Dilution bounds and conservation laws respected across ODE networks; zero vetoes."
+    },
+    "research_visuals_reporter": {
+      "first_pass_audit_rate": 1.0,
+      "sprints_evaluated": 7,
+      "notes": "Subtractive white research-visuals PNGs and newcomer-first briefs delivered cleanly on schedule."
+    }
+  },
+  "bugs_compiled_into_rules": [
+    {
+      "source_bugs": ["W1_SME1_GLYCERALDEHYDE_FMAX"],
+      "bucket": "Portability/Hygiene",
+      "target_card": ".agents/experts/quantum_chemist.md",
+      "rule_added": "Strict valley force threshold: verify valley optimizers reach max_force <= 0.008 eV/A before claiming convergence."
+    },
+    {
+      "source_bugs": ["W2_SME2_TS_F2_LEB11_HESS_UNDISCLOSED_MISMATCH", "W4_SME2_MISSING_EXPLICIT_IRC_VERIFIED_BOOL_AND_STEP_OVERSHOOT"],
+      "bucket": "Thermo/Sign/Hessian Bug",
+      "target_card": ".agents/experts/water_kinetics_physicist.md",
+      "rule_added": "Harmonized DFT integration grids (lebedev_order=17 default) and explicit 'ts_verified' / 'irc_verified' boolean flags."
+    },
+    {
+      "source_bugs": ["W7_CROSS_SME_CH2O_MASK_CONSTANT_DRIFT", "W6_SME3_CCSDT_DZ_BSSE_AND_TZVPD_WORDING"],
+      "bucket": "Cross-SME Drift",
+      "target_card": ".agents/experts/prebiotic_tar_chemist.md",
+      "rule_added": "Import exact hydration fractions (FREE_CH2O_FRAC_298K/353K) from src/quantum_core.py and require matched-basis CP-BSSE disclosure."
+    }
+  ],
+  "rule_conflicts_cleaned": [
+    "Confirmed AGENTS.md, AUTOMATION_PROMPT.md, PANEL_PROTOCOL.md, and SKILL.md align on active_rung=4, twice-daily reporting, and weekly HR pass.",
+    "Verified all 7 SME cards remain strictly lean: quantum_chemist (33 lines), water_kinetics_physicist (31 lines), prebiotic_tar_chemist (31 lines), minimal_cell_biophysicist (25 lines), safdi_blind_auditor (25 lines), media_storyteller (26 lines), lab_hr_improver (37 lines) — all <= 45 lines.",
+    "Updated PANEL_PROTOCOL.md shared primitives list with new quantum_core helpers."
+  ],
+  "shared_toolkit_updates": [
+    "Added FREE_CH2O_FRAC_298K (0.000929352) and FREE_CH2O_FRAC_353K (0.006264723) exact hydration fractions + free_ch2o_fraction(T_K) interpolation helper to src/quantum_core.py.",
+    "Added std_1atm_to_1m_kcal(T_K) standard-state ideal-to-solution compression free energy helper (+1.894 kcal/mol at 298.15 K) to src/quantum_core.py.",
+    "Added formula_counts, formula_str (Hill-system with charge suffix), and format_xyz to src/quantum_core.py.",
+    "Added comprehensive unit test coverage in tests/test_quantum_core.py (25/25 tests passing 100%)."
+  ],
+  "top_bottleneck_scout": {
+    "active_rung": 4,
+    "bottleneck": "Converging shallow transition-state saddles and IRC descents in continuum liquid water (e.g., TS_F2 aldol C-C addition with nu* = -150 cm^-1 and microsolvated OH-(H2O)1..3 clusters) where Cartesian coordinates produce soft non-reaction modes and slow P-RFO convergence on 4 CPU cores.",
+    "recommendation": "Option A (recommended for now): Keep current pure PySCF + ASE Cartesian P-RFO stack with HF/3-21G pre-seeding and 1D scans (proven to converge TS_F1 and TS_F2); Option B (future consideration): Evaluate adding Delocalized Internal Coordinate (DLC) saddle optimization (e.g. Sella) if multi-water microsolvated clusters hit Cartesian mode-mixing stalls."
+  }
+}

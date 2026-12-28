@@ -22,6 +22,9 @@ Bridge raw electronic energy surfaces to **real liquid water** and **real labora
 - **Temperature-dependent $pK_w(T)$ & $\varepsilon(T)$ disclosure:** Always call `quantum_core.water_pkw(T_K)` (`14.00` at 298.15 K, `12.60` at 353.15 K — never freeze `pKw = 14.0` in hot water!) and disclose `quantum_core.water_dielectric_ref(T_K)` whenever fixed `eps = 78.4` is reused above 298 K.
 - **Microsolvate bare anions (`OH-`):** Bare continuum `OH-` severely overestimates basicity and causes barrierless proton collapse; include explicit `OH-(H2O)2..3` shells before feeding anion `pKa` or proton-transfer hills into network ODEs.
 - **Unified tunneling & diffusion caps:** Always call `quantum_core.choose_primary_tunneling` (`|nu*| > 1800 cm^-1` or `kappa_e > 1000` -> Wigner fallback) and `quantum_core.diffusion_capped_rate` for bimolecular/termolecular steps so all SMEs stay aligned.
+- **Harmonized DFT integration grids:** Always match Lebedev grid order across optimization, analytical Hessian, and single points (default `lebedev_order = 17`); never run `leb = 11` Hessians without explicit disclosure.
+- **Explicit saddle status flags:** Every candidate saddle JSON output MUST explicitly include `"ts_verified": bool` and `"irc_verified": bool` (never omit or imply via nested checkpoints).
+
 
 ## Deliverable & Scope Discipline
 - Edit **only** your assigned `allowed_files` from `state/sprint_plan.json` and run your assigned `acceptance_check`. If a tool call or solver fails **twice** on the same approach, stop immediately and report what failed.

@@ -37,6 +37,14 @@ K_DIFF_WATER_298K = 7.0e9  # Conservative room-temperature aqueous encounter rat
 ECKART_BREAKDOWN_CM1 = 1800.0
 ECKART_BREAKDOWN_KAPPA = 1000.0
 
+R_KCAL_MOL_K = 1.98720425864083e-3
+R_L_ATM_MOL_K = 0.082057366080960
+
+# Formaldehyde hydration equilibrium free fractions (Rung 3 TS8 benchmark)
+# CH2O(aq) + H2O <-> CH2(OH)2(aq): 99.91% masked at 298.15 K, 99.37% masked at 353.15 K
+FREE_CH2O_FRAC_298K = 0.0009293522686287102
+FREE_CH2O_FRAC_353K = 0.006264722708526963
+
 # Marshall & Franck (1981) / IAPWS 1-atm liquid water pKw(T) anchors
 _PKW_T_K = np.array([273.15, 298.15, 323.15, 353.15, 373.15], dtype=float)
 _PKW_VALS = np.array([14.94, 14.00, 13.27, 12.60, 12.26], dtype=float)
@@ -81,6 +89,29 @@ def water_dielectric_ref(T_K: float) -> float:
 def oh_molarity_from_ph(pH: float, T_K: float = 298.15) -> float:
     """Return equilibrium `[OH-]` (mol/L) at `(pH, T_K)` using temperature-dependent `pKw(T)`."""
     return float(10.0 ** (float(pH) - water_pkw(T_K)))
+
+
+def free_ch2o_fraction(T_K: float) -> float:
+    """Return physical free unmasked formaldehyde fraction at T_K in liquid water."""
+    t = float(T_K)
+    if t < 273.15 or t > 373.15:
+        raise ValueError(f"Temperature {t} K is outside liquid water range [273.15, 373.15] K.")
+    inv_t = 1.0 / t
+    inv_298 = 1.0 / 298.15
+    inv_353 = 1.0 / 353.15
+    ln_f298 = math.log(FREE_CH2O_FRAC_298K)
+    ln_f353 = math.log(FREE_CH2O_FRAC_353K)
+    slope = (ln_f353 - ln_f298) / (inv_353 - inv_298)
+    ln_f = ln_f298 + slope * (inv_t - inv_298)
+    return float(math.exp(ln_f))
+
+
+def std_1atm_to_1m_kcal(T_K: float) -> float:
+    """Standard-state compression free energy (kcal/mol) from 1 atm ideal gas to 1 mol/L solution."""
+    t = float(T_K)
+    if t <= 0.0:
+        raise ValueError(f"Temperature must be positive, got {t}.")
+    return float(R_KCAL_MOL_K * t * math.log(R_L_ATM_MOL_K * t))
 
 
 def water_diffusion_k_bimol(T_K: float = 298.15) -> float:
@@ -331,3 +362,52 @@ def native_pyscf_thermo_summary(
         "n_imag_or_nonpos_filtered": int(n_filtered),
         "sym_number": int(th["sym_number"][0]) if "sym_number" in th else 1,
     }
+
+
+def formula_counts(symbols: Sequence[str]) -> Dict[str, int]:
+    """Return element symbol counts dictionary sorted alphabetically."""
+    counts: Dict[str, int] = {}
+    for s in symbols:
+        sym = str(s).strip()
+        counts[sym] = counts.get(sym, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def formula_str(symbols: Sequence[str], charge: int = 0) -> str:
+    """Return standard Hill-system chemical formula string with optional charge suffix."""
+    fc = formula_counts(symbols)
+    parts: List[str] = []
+    if "C" in fc:
+        parts.append("C" if fc["C"] == 1 else f"C{fc['C']}")
+        if "H" in fc:
+            parts.append("H" if fc["H"] == 1 else f"H{fc['H']}")
+        for k in sorted(fc.keys()):
+            if k not in ("C", "H"):
+                parts.append(k if fc[k] == 1 else f"{k}{fc[k]}")
+    else:
+        for k in sorted(fc.keys()):
+            parts.append(k if fc[k] == 1 else f"{k}{fc[k]}")
+
+    q = int(charge)
+    if q == 0:
+        suffix = ""
+    elif q == -1:
+        suffix = "-"
+    elif q < -1:
+        suffix = f"{abs(q)}-"
+    elif q == 1:
+        suffix = "+"
+    else:
+        suffix = f"{q}+"
+
+    return "".join(parts) + suffix
+
+
+def format_xyz(symbols: Sequence[str], coords_ang: np.ndarray, comment: str = "") -> str:
+    """Format standard XYZ geometry string for inspection or checkpoint storage."""
+    coords = np.asarray(coords_ang, dtype=float)
+    lines = [str(len(symbols)), str(comment)]
+    for sym, xyz in zip(symbols, coords):
+        lines.append(f"{sym:<2s}  {xyz[0]:12.7f}  {xyz[1]:12.7f}  {xyz[2]:12.7f}")
+    return "\n".join(lines)
+
