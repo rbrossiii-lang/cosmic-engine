@@ -246,12 +246,18 @@ def check_src_portability(repo_root: Path = REPO_ROOT) -> list[str]:
     return errs
 
 
+def _strip_equation_annotation(eq: str) -> str:
+    """Remove trailing prose annotations like '(6-ring water-assisted proton relay)' while keeping chemical groups like '(OH)'."""
+    return re.sub(r"\s+\([^()]*\s+[^()]*\)\s*$", "", eq.strip())
+
+
 def parse_chemical_side(side: str | list[str]) -> dict[str, int]:
-    """Parse chemical formulas like '2 H2O + HCN' or ['H2O', 'HCN'] into element totals."""
+    """Parse chemical formulas like '2 H2O + HCN', '[HOCH=CH-O]- + H2O', or ['H2O', 'HCN'] into element totals."""
     tokens = [side] if isinstance(side, str) else list(side)
     counts: dict[str, int] = {}
     for raw in tokens:
-        for part in str(raw).split("+"):
+        cleaned = _strip_equation_annotation(str(raw))
+        for part in cleaned.split("+"):
             s = part.strip()
             if not s:
                 continue
@@ -260,7 +266,11 @@ def parse_chemical_side(side: str | list[str]) -> dict[str, int]:
             m_coef = re.match(r"^(\d+)\s*(.+)$", s)
             coef = int(m_coef.group(1)) if m_coef else 1
             formula = m_coef.group(2).strip() if m_coef else s
-            # Expand single-level parenthesized groups e.g. Mg(OH)2
+            # Strip stereochemistry prefixes (Z-, E-, cis-, trans-, anti-, syn-)
+            formula = re.sub(r"^(?:cis|trans|anti|syn|[ZE])-", "", formula)
+            # Strip square brackets around complex ions and structural bond markers (-, =)
+            formula = formula.replace("[", "").replace("]", "").replace("=", "").replace("-", "")
+            # Expand parenthesized groups e.g. Mg(OH)2 or CH2(OH)O
             while "(" in formula and ")" in formula:
                 formula_new = re.sub(
                     r"\(([^()]+)\)(\d*)",
@@ -278,14 +288,104 @@ def parse_chemical_side(side: str | list[str]) -> dict[str, int]:
     return counts
 
 
+_HUMAN_TIME_UNITS_S: dict[str, float] = {
+    "fs": 1e-15,
+    "ps": 1e-12,
+    "ns": 1e-9,
+    "us": 1e-6,
+    "μs": 1e-6,
+    "ms": 1e-3,
+    "s": 1.0,
+    "sec": 1.0,
+    "min": 60.0,
+    "h": 3600.0,
+    "hr": 3600.0,
+    "d": 86400.0,
+    "day": 86400.0,
+    "yr": 365.25 * 86400.0,
+    "y": 365.25 * 86400.0,
+}
+
+
+def parse_human_time_s(raw: Any) -> float | None:
+    """Parse human-readable clock times like '716.53 ps', '77.22 ms', '1.02e+10 yr' into seconds."""
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    m = re.match(r"^\s*([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*([A-Za-zμ]+)\s*$", str(raw))
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2).lower()
+    factor = _HUMAN_TIME_UNITS_S.get(unit)
+    return val * factor if factor is not None else None
+
+
+def extract_scorecard_valleys_and_hills(data: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract stable valley and reaction hilltop entries across Rung 1..6 scorecard schemas."""
+    valley_items: list[dict[str, Any]] = []
+    hill_items: list[dict[str, Any]] = []
+
+    for key in ("valleys", "verified_valleys", "molecules", "feedstock_molecules"):
+        raw_list = data.get(key)
+        if isinstance(raw_list, list):
+            for item in raw_list:
+                if isinstance(item, dict):
+                    if item.get("role") == "hilltop" or item.get("is_transition_state") is True:
+                        hill_items.append(item)
+                    else:
+                        valley_items.append(item)
+
+    for key in ("reaction_hills", "transitions", "transition_states", "verified_ts_saddles"):
+        raw_list = data.get(key)
+        if isinstance(raw_list, list):
+            for item in raw_list:
+                if isinstance(item, dict):
+                    hill_items.append(item)
+
+    return valley_items, hill_items
+
+
+def _extract_eyring_pair(h: dict[str, Any], env: dict[str, Any]) -> tuple[float | None, float | None, int, float]:
+    """Return (barrier_eV, clock_time_s, reaction_order, concentration_M) for Eyring sanity checks."""
+    # Canonical Rung 3 / canary fields
+    barrier_ev = h.get("barrier_eV", h.get("delta_g_dag_eV"))
+    if barrier_ev is None and h.get("barrier_kcal_mol") is not None:
+        barrier_ev = float(h["barrier_kcal_mol"]) * KCAL_MOL_TO_EV
+    clock_s = h.get("clock_time_s")
+    if barrier_ev is not None and clock_s is not None:
+        return (
+            float(barrier_ev),
+            float(clock_s),
+            int(h.get("reaction_order", 1)),
+            float(h.get("concentration_M", env.get("feedstock_molarity", 1.0))),
+        )
+
+    # Rung 4 schema pairs: (barrier_kcal_key, human_time_key, order, conc_M)
+    rung4_pairs = (
+        ("dG_dag_298K_fwd_kcal_mol", "t_half_298K_human", 1, 1.0),
+        ("dG_dag_298K_55p5M_kcal_mol", "t_half_298K_55p5M_human", 1, 1.0),
+        ("dG_dag_298K_1M_qrrho_kcal_mol", "t_half_298K_unmasked_100mM_human", 2, 0.1),
+        ("dG_dag_298K_1M_qrrho_kcal_mol", "t_half_298K_pH7_human", 2, 1e-7),
+    )
+    for b_key, t_key, order, conc_m in rung4_pairs:
+        if h.get(b_key) is not None and h.get(t_key) is not None:
+            parsed_t = parse_human_time_s(h.get(t_key))
+            if parsed_t is not None:
+                return float(h[b_key]) * KCAL_MOL_TO_EV, parsed_t, order, conc_m
+
+    return None, None, 1, 1.0
+
+
 def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.json") -> list[str]:
     """
     Safdi Anti-Gaming & Physical Sanity Validator on Protocell Scorecards:
       1. Zero lookup-table flag check.
       2. Undeclared environment assumption smuggling detector (vs DEFAULT_AMBIENT_WATER_BOX).
-      3. Valley vibration honesty (N_imag == 0, min_freq_cm1 > 0).
-      4. Hilltop vibration honesty (N_imag == 1, imag_freq_cm1 <= -15 cm^-1).
-      5. Exact elemental atom & charge conservation across reaction steps.
+      3. Valley vibration honesty (N_imag == 0, min_freq_cm1 / min_real_freq_cm1 > 0).
+      4. Hilltop vibration honesty (N_imag == 1, imag_freq_cm1 <= -15 cm^-1, IRC endpoints N_imag == 0).
+      5. Exact elemental atom & charge conservation across reaction steps (reactants/products or equation).
       6. Eyring clock-time sign & magnitude sanity (catches sign flips & eV/kcal/Hartree bugs).
     """
     errs: list[str] = []
@@ -325,25 +425,7 @@ def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.jso
         )
 
     # 2. Gather candidate valleys & hilltops if present in scorecard
-    valley_items: list[dict[str, Any]] = []
-    hill_items: list[dict[str, Any]] = []
-
-    for key in ("valleys", "molecules", "feedstock_molecules"):
-        raw_list = data.get(key)
-        if isinstance(raw_list, list):
-            for item in raw_list:
-                if isinstance(item, dict):
-                    if item.get("role") == "hilltop" or item.get("is_transition_state") is True:
-                        hill_items.append(item)
-                    else:
-                        valley_items.append(item)
-
-    for key in ("reaction_hills", "transitions", "transition_states"):
-        raw_list = data.get(key)
-        if isinstance(raw_list, list):
-            for item in raw_list:
-                if isinstance(item, dict):
-                    hill_items.append(item)
+    valley_items, hill_items = extract_scorecard_valleys_and_hills(data)
 
     # 3. Validate stable valleys (N_imag == 0)
     for idx, v in enumerate(valley_items):
@@ -352,6 +434,8 @@ def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.jso
         if n_imag is not None and int(n_imag) != 0:
             errs.append(f"[{label}] FAKE VALLEY '{name}': claimed stable valley has n_imag={n_imag} (must be 0).")
         min_f = v.get("min_freq_cm1")
+        if min_f is None:
+            min_f = v.get("min_real_freq_cm1")
         if min_f is None and isinstance(v.get("frequencies_cm1"), list) and v["frequencies_cm1"]:
             min_f = min(float(x) for x in v["frequencies_cm1"])
         if min_f is not None and float(min_f) <= 0.0:
@@ -359,7 +443,7 @@ def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.jso
 
     # 4. Validate reaction hilltops (N_imag == 1, atom balance, Eyring clock-time sanity)
     for idx, h in enumerate(hill_items):
-        name = h.get("name") or h.get("reaction") or f"hilltop#{idx + 1}"
+        name = h.get("name") or h.get("id") or h.get("reaction") or f"hilltop#{idx + 1}"
         n_imag = h.get("n_imag", h.get("N_imag"))
         if n_imag is not None and int(n_imag) != 1:
             errs.append(
@@ -372,14 +456,25 @@ def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.jso
             errs.append(
                 f"[{label}] WEAK/FAKE HILLTOP '{name}': imaginary frequency {imag_f} cm^-1 > -15.0 cm^-1 (grid noise or valley)."
             )
+        for ep_key in ("rc_n_imag", "pc_n_imag"):
+            ep_val = h.get(ep_key)
+            if ep_val is not None and int(ep_val) != 0:
+                errs.append(
+                    f"[{label}] FAKE IRC ENDPOINT in '{name}': {ep_key}={ep_val} (must be 0)."
+                )
 
-        # Atom & charge conservation
+        # Atom & charge conservation (from explicit reactants/products OR 'equation' string)
         reactants = h.get("reactants")
         products = h.get("products")
+        if (not reactants or not products) and isinstance(h.get("equation"), str):
+            eq_clean = _strip_equation_annotation(h["equation"])
+            m_eq = re.split(r"\s*(?:->|→)\s*", eq_clean, maxsplit=1)
+            if len(m_eq) == 2 and m_eq[0].strip() and m_eq[1].strip():
+                reactants, products = m_eq[0].strip(), m_eq[1].strip()
         if reactants and products:
             r_atoms = parse_chemical_side(reactants)
             p_atoms = parse_chemical_side(products)
-            if r_atoms != p_atoms:
+            if r_atoms and p_atoms and r_atoms != p_atoms:
                 errs.append(
                     f"[{label}] ATOM CONSERVATION VIOLATION in '{name}': reactants {r_atoms} != products {p_atoms}."
                 )
@@ -391,17 +486,12 @@ def validate_scorecard_physics(data: dict[str, Any], label: str = "scorecard.jso
                 )
 
         # Eyring clock-time sign & magnitude sanity check
-        barrier_ev = h.get("barrier_eV", h.get("delta_g_dag_eV"))
-        if barrier_ev is None and h.get("barrier_kcal_mol") is not None:
-            barrier_ev = float(h["barrier_kcal_mol"]) * KCAL_MOL_TO_EV
-        clock_s = h.get("clock_time_s")
+        barrier_ev, clock_s, order, conc_m = _extract_eyring_pair(h, env)
         if barrier_ev is not None and clock_s is not None:
             b_ev = float(barrier_ev)
             tau_rep = float(clock_s)
             t_step = float(h.get("temperature_K", temp_k))
-            kappa = float(h.get("tunneling_kappa", 1.0))
-            order = int(h.get("reaction_order", 1))
-            conc_m = float(h.get("concentration_M", env.get("feedstock_molarity", 1.0)))
+            kappa = float(h.get("tunneling_kappa", h.get("kappa_eckart_298K", 1.0)))
             if not math.isfinite(tau_rep) or tau_rep <= 0.0:
                 errs.append(f"[{label}] UNPHYSICAL CLOCK TIME in '{name}': clock_time_s={tau_rep}.")
             elif kappa <= 0.0 or kappa > 1e7:
@@ -427,7 +517,7 @@ def cmd_check_drift(_args: argparse.Namespace) -> int:
     state = load_state()
     checked_scorecards: set[str] = set()
 
-    # 1. Validate linear rung locking & physical existence of gate artifacts
+    # 1. Validate linear rung locking & physical existence/passage of gate artifacts
     rungs = sorted(state["rungs"], key=lambda r: int(r["rung"]))
     active_rung = int(state["active_rung"])
     for r in rungs:
@@ -435,13 +525,25 @@ def cmd_check_drift(_args: argparse.Namespace) -> int:
         st = r["status"]
         if st == "COMPLETED":
             sc = REPO_ROOT / r["required_scorecard"]
-            toy = REPO_ROOT / r["required_toy"]
             if not sc.exists():
                 errors.append(f"Rung {num} marked COMPLETED, missing scorecard: {r['required_scorecard']}")
             else:
                 checked_scorecards.add(r["required_scorecard"])
-            if not toy.exists():
-                errors.append(f"Rung {num} marked COMPLETED, missing HTML toy: {r['required_toy']}")
+                try:
+                    sc_data = json.loads(sc.read_text(encoding="utf-8"))
+                    if sc_data.get("exit_gate_passed") is not True:
+                        errors.append(
+                            f"Rung {num} marked COMPLETED, but '{r['required_scorecard']}' has "
+                            f"exit_gate_passed={sc_data.get('exit_gate_passed')!r} (must be True)."
+                        )
+                except Exception as exc:
+                    errors.append(f"Rung {num} marked COMPLETED, invalid JSON in '{r['required_scorecard']}': {exc}")
+            # Legacy HTML toys were superseded on Dec 23 by Law 1 (`docs/report/index.html` + `research-visuals`),
+            # so only enforce `required_toy` for completed legacy Rungs 1..3.
+            if num <= 3 and r.get("required_toy"):
+                toy = REPO_ROOT / r["required_toy"]
+                if not toy.exists():
+                    errors.append(f"Rung {num} marked COMPLETED, missing HTML toy: {r['required_toy']}")
         if num > 1 and st in {"IN_PROGRESS", "COMPLETED"}:
             prev = rungs[num - 2]
             if prev["status"] != "COMPLETED":

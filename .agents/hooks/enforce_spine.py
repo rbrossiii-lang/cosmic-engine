@@ -139,7 +139,7 @@ def handle_stop(payload: dict) -> dict:
                         f"(Sprint #{sp_cur}, {sp_done}/4 sprints completed, {elapsed_min:.1f}/55.0 min elapsed). "
                         "Do NOT stop early! Keep stepping `cycle_graph.py` with fresh isolated-context SME `self` "
                         "subagents (`.agents/experts/*.md`) across all 4 CPU cores until `SYNTHESIS -> READY_TO_COMMIT "
-                        "-> complete` unlocks, `git pull --rebase origin main && git push origin main`, and output "
+                        "-> complete` unlocks, `bash scripts/push_and_verify.sh`, and output "
                         "your jargon-free `state/latest_briefing.md`."
                     ),
                 }

@@ -119,6 +119,26 @@
       "id": "silicon_backbone_in_liquid_water",
       "why_it_died": "Silicon hydrides spontaneously burn up in liquid water (-3.69 eV downhill into silicic acid + H2) and silicon dioxide locks into solid quartz rock (-3.70 eV) instead of staying a free dissolved food gas like CO2 (+2.53 eV uphill).",
       "cycle": "exp18_rung1_quarks_to_atoms"
+    },
+    {
+      "id": "uncatalyzed_co2_plus_h2_in_water",
+      "why_it_died": "Uncatalyzed aqueous CO2 + H2 -> HCOOH faces a giant energy hill with a ~1.01e+32 yr half-life at 25 C (IRC-verified TS9_R01_CO2_H2); requires catalysis rather than bare aqueous collision.",
+      "cycle": "exp20_rung3_quantum_hill_referee_marathon"
+    },
+    {
+      "id": "uncatalyzed_strecker_ch2o_plus_hcn",
+      "why_it_died": "Uncatalyzed CH2O + HCN -> HOCH2CN (TS_R11_strecker_uncat, IRC-verified) has a 42.8 kcal/mol electronic barrier and 4.80e+15 yr half-life at 0.1 M, 25 C.",
+      "cycle": "exp22_rung4_self_copying_loop_marathon"
+    },
+    {
+      "id": "neutral_water_glycolaldehyde_enolization_ts_f1_w1",
+      "why_it_died": "Neutral +1 H2O glycolaldehyde enolization (TS_F1_enol_w1, IRC-verified) takes 5.54e+12 yr at 55.5 M H2O, 25 C (2.86e+08 yr at 80 C); base (OH-) or metal (Mg2+) catalysis is mandatory.",
+      "cycle": "exp23_rung4_self_copying_loop_marathon"
+    },
+    {
+      "id": "neutral_hcn_hydrolysis_ts_r08_w1",
+      "why_it_died": "Neutral +1 H2O HCN hydrolysis (TS_R08_w1, IRC-verified) takes 1.02e+10 yr at 55.5 M H2O, 25 C (4.43e+06 yr at 80 C); far too slow to compete with millisecond base-catalyzed formose steps.",
+      "cycle": "exp22_rung4_self_copying_loop_marathon"
     }
   ],
   "cycle_history": [
