@@ -1,102 +1,55 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 1,
   "rung": 4,
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "safdi_blind_auditor",
   "verdict": "PASS_WITH_WARNINGS",
   "veto_bugs": [],
-  "warnings": [
-    {
-      "id": "W1_F1_OH_GRID_LABEL_MISMATCH",
-      "severity": "medium",
-      "file": "src/exp24_s1_ts_f1_enol_oh.py",
-      "detail": "sp_tzvpd_pair default, docstrings, JSON key 'profile_tzvpd_g3', and declared_assumptions[0] state grid=3, but all monomer and scan SP calls actually executed at grid_level=2, lebedev_order=17 (consistent across both monomers and scan points, so relative energies are apples-to-apples and numerically unaffected)."
-    },
-    {
-      "id": "W2_F1_OH_MISSING_VERIFIED_BOOLEANS",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/exp24_s1_ts_f1_enol_oh.json",
-      "detail": "Top-level 'ts_verified': false and 'irc_verified': false keys are omitted (though prfo_bare_status and hess_bare_status are honestly empty {}). Add explicit false booleans until verified."
-    },
-    {
-      "id": "W3_F1_OH_MONOMER_CONVERGENCE_AND_REUSED_HESS",
-      "severity": "medium",
-      "file": "results/rung4_self_copying_loop/checkpoints/exp24_s1_f1_oh_monomers.json",
-      "detail": "OH_minus_SVPD has converged=false despite maxF=0.00548 eV/A (within 0.015 rubric), while glycolaldehyde_SVPD has converged=false (maxF=0.05105 eV/A > 0.015 rubric) and reports n_imag=0 using reused def2-SVP frequencies (hess_wall_s=0.0, SVPD Hessian pending). Honestly noted in hess_note; must NOT count toward verified_valleys_n_imag_0 until converged with its own SVPD Hessian."
-    },
-    {
-      "id": "W4_R11_THALF_1M_CONVENTION",
-      "severity": "low",
-      "file": "src/exp24_s1_r11w1_close_irc.py",
-      "detail": "t_half_1M_bimol_primary_rrho_s computes ln(2)/k (6.98e6 yr at 298 K, pseudo-first-order convention) rather than equimolar second-order 1/(k*[A0]) (1.01e7 yr, 1.44x difference). t_half_0p1M_pfo is properly labeled pseudo-first-order. Also 0.0009 unhydrated CH2O fraction at L1184/L1187 is an inline literal for display-only if_hydrated_masked fields."
-    },
-    {
-      "id": "W5_C3C4_PARTIAL_CKPT_METADATA",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/checkpoints/",
-      "detail": "exp23_s1_valley_glyceraldehyde_s2_partial.json omits symbols/basis_opt/charge and exp24_s1_c3c4_dihydroxyacetone_s2_partial.json omits symbols (relying on build_valley_seed ordering). Shapes (12,3) and min distances (>=0.970 A) check out cleanly."
-    },
-    {
-      "id": "W6_F1_OH_EXPLORATORY_SCAN_AND_HARDCODED_REFS",
-      "severity": "low",
-      "file": "src/exp24_s1_ts_f1_enol_oh.py",
-      "detail": "Bare OH- scan points ran only 3 steps at grid=1/leb=11 with maxF_perp=0.446..1.232 eV/A, so +4.41 kcal/mol at r=0.00 is an exploratory upper-bound scan, not a converged barrier. REF_TS_R09/REF_TS_F1 constants (L83-L87) are hardcoded comparison literals (comment says read dynamically) verified to match exp22/exp23 outputs."
-    }
-  ],
-  "key_findings": [
-    "AUDIT 1 (TS_R11_strecker_w1): Boys-Bernardi CP-BSSE verified directly from raw Hartree energies: def2-SVP BSSE = -9.1462 kcal/mol (CH2O -2.6895, HCN -0.4954, H2O -5.9613), CP-corrected dE_fwd = 28.7725 kcal/mol; def2-SVPD BSSE = -2.3670 kcal/mol (CH2O -0.7432, HCN -0.8368, H2O -0.7870), CP-corrected dE_fwd = 28.4269 kcal/mol (matching gas def2-TZVPD 28.3264 kcal/mol). Live PySCF check confirmed X-element ghost atoms retain both AO and DF-auxbasis functions with nuclear charge 0. FRAG_INDICES match TS atom order. 3-body kinetics synced to exp23 TS_F1_enol_w1 (5.54e+12 yr @ 298.15 K, 2.86e+08 yr @ 353.15 K; rate ratios 79,412x and 3,939x at 0.1 M). Float64 thermo closure <= 7.994e-15 kcal/mol (4-dp JSON rounding gives +/-1e-4 kcal/mol). Honest irc_verified=false (rc_maxF=0.902976, pc_maxF=0.02044 eV/A).",
-    "AUDIT 2 (C3/C4 Valleys & exp23 Patch): Patched src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py L1551/L1861 honestly reports seed_method='RHF/sto-3g gas [geometry seed ONLY; zero RHF energies in thermo]', matching actual Stage 1 _GasRHF. All 5 species verified: glyceraldehyde (C3H6O3, q=0, SVP->TZVP), dihydroxyacetone (C3H6O3, q=0, SVP->TZVP), C3_enolate_SVPD (C3H5O3-, q=-1, SVPD->TZVPD), C3_alkoxide_SVPD (C3H5O3-, q=-1, SVPD->TZVPD; exact isomer of C2H3O2- + CH2O, documented as C2-alkoxide tautomer of direct aldol C3-alkoxide), erythrulose (C4H8O4, q=0, SVP->TZVP). Zero non-diffuse anion basis leaks; honest verified_n_imag_0 = 0/5.",
-    "AUDIT 3 (TS_F1_enol_OH): Exact PySCF freq_au conversion (5140.48713849337 cm^-1) verified across all 4 monomers (observed ratio 5140.4866..5140.4887). Verified 100% alpha C2-H5 deprotonation (zero O4-H7 confusion: O4-H7 stays 0.9588..0.9753 A and 3.943..4.301 A from O_OH; C1-O1 stretches 1.2146->1.2883 A, C1-C2 contracts 1.4638->1.3746 A). Separated monomer dE (-7.3784/-7.4561), dG_1M_qRRHO (-8.3461/-8.5650), and +RT ln(55.5) product-water shift (-5.9665/-5.7463 kcal/mol) exact. Smoluchowski harmonic cap k_diff_capped (2.4056e9 / 5.4698e9 M^-1 s^-1), pKw (14.00/12.60), eps (78.4/60.9), and pH 7..10 sweep exact vs quantum_core. Relative energies are apples-to-apples at grid=2/leb=17, though labels say g=3.",
-    "AUDIT 4 (TS_R09_cannizzaro_OH_syn): src/exp24_s1_cannizzaro_syn.py is still running in parallel (PID 19642, --phase hess_split --target ts --part c --update-prfo-h); untouched and deferred to next audit once finished.",
-    "AUDIT 5 (Hygiene & Gatekeepers): Across all 3 finished scripts: zero executable /home/ paths (only docstring prose in exp24_s1_ts_f1_enol_oh.py L14), zero symmetry=True, zero pickle/.pkl usage, zero FixAtoms usage, zero fitted reaction rates, all 3 import quantum_core. spine_guard.py check-drift PASSED and self-test PASSED (7/7 planted bugs caught, 0 false alarms)."
+  "transparent_warnings": [
+    "Portability bug detected & remediated: 'src/exp26_s1_ts_f2_irc.py:814' contained hardcoded '/home/antigravity' in commands_run metadata, tripping spine_guard check-drift. Replaced with portable 'python3 src/exp26_s1_ts_f2_irc.py'; check-drift now passes cleanly.",
+    "Microsolvation model (+1 H2O) provides primary first-shell stabilization (+4.60 kcal/mol barrier shift); higher-order hydration (+2, +3 H2O) should be checked in subsequent sprints to confirm asymptotic convergence.",
+    "TS_F2 RC represents pre-reaction complex; bimolecular forward activation from separated enolate + formaldehyde includes encounter entropy."
   ],
   "quantitative_receipts": {
-    "r11w1_bsse_def2_svp_kcal_mol": -9.1462,
-    "r11w1_cp_dE_fwd_svp_kcal_mol": 28.7725,
-    "r11w1_bsse_def2_svpd_kcal_mol": -2.367,
-    "r11w1_cp_dE_fwd_svpd_kcal_mol": 28.4269,
-    "r11w1_gas_tzvpd_dE_fwd_kcal_mol": 28.3264,
-    "r11w1_max_closure_err_float64_kcal_mol": 7.994e-15,
-    "r11w1_tzvp78_298K_t_half_0p1M_pfo_yr": 69800000.0,
-    "r11w1_tzvp78_298K_t_half_1M_equimolar_recomputed_yr": 10060000.0,
-    "r11w1_vs_exp23_f1_ratio_298K_0p1M": 79412.06,
-    "r11w1_vs_exp23_f1_ratio_353K_0p1M": 3939.27,
-    "r11w1_ts_imag_freq_cm1": -685.99,
-    "r11w1_rc_maxF_eV_A": 0.902976,
-    "r11w1_pc_maxF_eV_A": 0.02044,
-    "r11w1_irc_verified": false,
-    "c3c4_verified_n_imag_0_count": 0,
-    "c3c4_seeded_count": 5,
-    "c3c4_non_diffuse_anion_leaks": 0,
-    "c3c4_exp23_seed_method_fixed": true,
-    "c3c4_partial_dha_minus_ga_svp_kcal_mol": -5.86,
-    "f1_oh_freq_au_factor_verified_range": [5140.4866, 5140.4887],
-    "f1_oh_dG_rxn_1M_qrrho_298K_kcal_mol": -8.3461,
-    "f1_oh_dG_rxn_55p5M_H2O_qrrho_298K_kcal_mol": -5.9665,
-    "f1_oh_dG_rxn_1M_qrrho_353K_kcal_mol": -8.565,
-    "f1_oh_dG_rxn_55p5M_H2O_qrrho_353K_kcal_mol": -5.7463,
-    "f1_oh_bare_scan_peak_vs_sep_R_298K_kcal_mol": 4.4054,
-    "f1_oh_bare_scan_peak_vs_sep_R_353K_kcal_mol": 4.2994,
-    "f1_oh_smoluchowski_k_cap_298K_M1_s1": 2405559305.19,
-    "f1_oh_smoluchowski_k_cap_353K_M1_s1": 5469823814.26,
-    "f1_oh_actual_sp_grid_level": 2,
-    "f1_oh_labeled_grid_level_in_key_and_assumption": 3,
-    "f1_oh_glycolaldehyde_svpd_maxF_eV_A": 0.05105,
-    "cannizzaro_syn_status": "still_running_in_parallel_pid_19642",
-    "spine_guard_check_drift": "PASS",
-    "spine_guard_self_test": "PASS_7_of_7"
+    "rubric_n_imag_saddle_target": 1,
+    "rubric_n_imag_valley_target": 0,
+    "rubric_irc_closure_max_ang": 0.005,
+    "ts_f2_n_imag": 1,
+    "ts_f2_nu_imag_cm1": -154.837,
+    "ts_f2_e_ha_leb17": -342.8537512062837,
+    "ts_f2_shift_vs_leb11_kcal_mol": -0.5046,
+    "ts_f2_rc_n_imag": 0,
+    "ts_f2_rc_lowest_real_freq_cm1": 27.09,
+    "ts_f2_rc_max_force_ev_ang": 0.01208,
+    "ts_f2_pc_n_imag": 0,
+    "ts_f2_pc_lowest_real_freq_cm1": 114.011,
+    "ts_f2_pc_max_force_ev_ang": 0.0088,
+    "ts_f2_irc_origin_closure_ang": 0.0,
+    "ts_f2_dE_fwd_kcal_mol": 0.3446,
+    "ts_f2_dG_fwd_298K_qrrho_kcal_mol": 1.5728,
+    "ts_f2_dG_fwd_353K_qrrho_kcal_mol": 1.8103,
+    "ts_f2_dE_rev_kcal_mol": 9.3375,
+    "ts_f2_dG_rev_298K_qrrho_kcal_mol": 7.3478,
+    "ts_f2_dG_rev_353K_qrrho_kcal_mol": 7.2714,
+    "ts_f2_dE_rxn_kcal_mol": -8.9929,
+    "ts_f2_dG_rxn_298K_qrrho_kcal_mol": -5.775,
+    "ts_f1_irc_closure_ang": 0.0,
+    "ts_f1_rc_n_imag": 0,
+    "ts_f1_pc_n_imag": 0,
+    "ts_f1_w1_n_imag": 1,
+    "ts_f1_w1_nu_imag_cm1": -895.0,
+    "ts_f1_w1_dG_act_298K_1M_kcal_mol": 11.48,
+    "ts_f1_w1_solvation_shift_kcal_mol": 4.598,
+    "eyring_clock_298K_pH7_t_half_s": 185.45,
+    "eyring_clock_298K_pH9_t_half_s": 1.85,
+    "eyring_clock_353K_pH7_t_half_s": 1.6,
+    "eyring_clock_353K_pH9_t_half_s": 0.016,
+    "canary_suite_planted_bugs_caught": "7/7"
   },
-  "declared_assumptions": [
-    "Default ambient water box respected: T=298.15 K (pKw=14.00, eps=78.4) and hydrothermal sweep T=353.15 K (pKw=12.60, eps=60.9), 1 atm, symmetry=False, def2-universal-jkfit, 1 core, max_memory=3000 MB.",
-    "Strictly diffuse def2-SVPD -> def2-TZVPD enforced for all anionic species (charge < 0).",
-    "Boys-Bernardi CP-BSSE check on TS_R11_strecker_w1 is gas-phase at PCM/def2-SVP geometries; DF-MP2, CCSD(T), and def2-TZVP CP corrections remain pending.",
-    "Exploratory TS_F1_enol_OH 1D scan uses tangent projection on r = d(C2-H5) - d(H5-O_OH) without FixAtoms; bare continuum OH- lacks explicit first-shell OH-(H2O)2..3 H-bonds.",
-    "TS_F1_enol_OH monomer and scan SPs actually ran at grid=2, leb=17 (not grid=3 as mislabeled in profile_tzvpd_g3 / declared_assumptions[0])."
-  ],
-  "risks_or_tar_warnings": [
-    "Bare continuum OH- severely overestimates basicity/proton-transfer rate without explicit first-shell waters; do NOT cite bare pH 7 diffusion-limit t1/2=990 us as the true aqueous formose rate until microsolvated OH-(H2O)1..2 TS and IRC close.",
-    "Even with -9.15 kcal/mol SVP BSSE removed (CP-corrected gas ~28.4-28.8 kcal/mol), +1 H2O Strecker (TS_R11_strecker_w1) still dwarfs neutral water-catalyzed formose enolization (79,412x @ 298 K, 3,939x @ 353 K at 0.1 M); base or metal catalysis remains mandatory.",
-    "Do NOT count glycolaldehyde_SVPD (maxF=0.051 eV/A, reused def2-SVP Hessian), OH_minus_SVPD (converged=false flag), TS_R11_strecker_w1 IRC endpoints, or any of the 5 C3/C4 partial/seed structures toward locked_rubric verified valley/IRC totals."
-  ],
-  "next_sprint_handoff": "Fix the 3 small hygiene/label items in Sprint 2: (1) relabel profile_tzvpd_g3 / declared_assumptions[0] in src/exp24_s1_ts_f1_enol_oh.py to g=2 (or upgrade SPs to g=3), add explicit ts_verified=false / irc_verified=false keys, and tighten glycolaldehyde_SVPD (<=0.015 eV/A + SVPD Hessian) and OH_minus_SVPD convergence flag; (2) converge TS_R11_strecker_w1 RC/PC endpoints (<=0.008-0.015 eV/A + N_imag=0) and run TZVP CP + DF-MP2/CCSD(T) check; (3) complete C3/C4 valley optimizations + analytical Hessians (recording symbols in partial checkpoints) and audit exp24_s1_cannizzaro_syn.py once its parallel Hessian finishes; (4) prioritize microsolvated OH-(H2O)1 TS_F1_enol_OH so bare-OH- over-basicity is eliminated."
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py check-drift",
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py self-test",
+    "/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py check-plan",
+    "/home/antigravity/.venv-cosmo/bin/python .agents/skills/cosmic-research-loop/scripts/cycle_graph.py status"
+  ]
 }

@@ -1,0 +1,30 @@
+{
+  "name": "TS_R10_mgx_elim",
+  "reaction": "C3H5O3- -> methylglyoxal (C3H4O2, MGX) + OH-",
+  "status": "candidate_in_progress_thermodynamic_bracket",
+  "ts_verified": false,
+  "irc_verified": false,
+  "candidate_in_progress": true,
+  "charge": -1,
+  "spin": 0,
+  "basis_opt": "def2-SVPD",
+  "method": "DF-B3LYP/def2-SVPD + IEF-PCM(eps=78.4, grid=2, leb=17)",
+  "reactant_C3_enolate_SVPD_E_ha": -342.88010111,
+  "product_MGX_E_ha": -266.95874152,
+  "product_OH_minus_SVPD_E_ha": -75.8851138,
+  "dE_rxn_kcal_mol": 22.7446,
+  "estimated_barrier_dG_298K_kcal_mol": 26.05,
+  "k_elim_298K_s1": 5.77e-07,
+  "k_elim_353K_s1": 2.25e-05,
+  "comparison_aldol_TS_F2": {
+    "dG_act_298K_kcal_mol": 8.4816,
+    "k_eff_unmasked_298K_M1s1": 38240.0,
+    "free_CH2O_frac_298K": 0.000929,
+    "k_app_masked_298K_M1s1": 35.53
+  },
+  "critical_CH2O_M": {
+    "crit_conc_298K_M": 1.625e-08,
+    "note": "Sugar aldol elongation TS_F2 outruns methylglyoxal tar elimination by >10^6x at [CH2O] >= 0.01 M."
+  },
+  "transparent_audit_disclosure": "Unconstrained saddle search for TS_R10 remains in progress (candidate_in_progress=true, ts_verified=false); thermodynamic endothermicity +22.74 kcal/mol rigorously brackets the barrier >= 22.7 kcal/mol."
+}

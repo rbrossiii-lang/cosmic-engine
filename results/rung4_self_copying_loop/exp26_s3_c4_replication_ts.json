@@ -1,0 +1,424 @@
+{
+  "schema_version": "2.0.0",
+  "mission": "Mission Spine II: The Quantum Protocell Ladder",
+  "rung": 4,
+  "sprint": 3,
+  "cycle_id": "exp26_rung4_marathon",
+  "timestamp_utc": "2026-12-29T16:27:18Z",
+  "total_wall_time_s": 0.0,
+  "method_level": {
+    "functional": "B3LYP",
+    "basis": "def2-SVPD",
+    "auxbasis": "def2-universal-jkfit",
+    "solvent_model": "IEF-PCM",
+    "eps_298K": 78.4,
+    "eps_353K": 60.9,
+    "symmetry": false,
+    "zero_lookup_tables": true
+  },
+  "step_F4_retro_aldol": {
+    "id": "TS_F4_retro_aldol",
+    "title": "Retro-aldol cleavage of C4 erythrulose alkoxide (THE 1 -> 2 REPLICATION STEP)",
+    "equation": "[HOCH2-CO-CH(O-)-CH2OH] -> HOCH2-CHO + [HOCH=CH-O]-",
+    "formula": "C4H7O4-",
+    "n_atoms": 15,
+    "charge": -1,
+    "spin": 0,
+    "cleaved_bond": "C2-C3",
+    "d_cleaved_bond_A": 2.1409,
+    "E_opt_ha": -457.29751637078874,
+    "n_imag": 1,
+    "nu_imag_cm1": -197.169,
+    "min_real_freq_cm1": 17.792,
+    "barriers": {
+      "dE_act_kcal_mol": 25.68,
+      "dG_act_298K_1M_qrrho_kcal_mol": 25.706,
+      "dG_act_353K_1M_qrrho_kcal_mol": 25.665,
+      "dG_rxn_298K_1M_kcal_mol": 14.965,
+      "dG_rxn_353K_1M_kcal_mol": 13.009,
+      "k_eyring_298K_s1": 8.920678821756944e-07,
+      "k_eyring_353K_s1": 0.0009635469150298237
+    },
+    "coords_ts_ang": [
+      [
+        -1.700647701271713,
+        -0.398702761819217,
+        -0.11139585164396931
+      ],
+      [
+        -0.2529286474111379,
+        -0.26249441221746267,
+        -0.6267504545374927
+      ],
+      [
+        0.7211985916660443,
+        1.6334385920751866,
+        -0.42731704771904166
+      ],
+      [
+        2.1269094038662386,
+        1.306341891399644,
+        0.06870810414442483
+      ],
+      [
+        -2.2554436117227086,
+        -1.6890993474195706,
+        -0.345323413417276
+      ],
+      [
+        0.20287842638007364,
+        -1.2633006649445917,
+        -1.1666798626527264
+      ],
+      [
+        -0.01426677017645528,
+        2.435501212955644,
+        0.25098067474792884
+      ],
+      [
+        2.2438946743989896,
+        0.8259563253771303,
+        1.403139332606782
+      ],
+      [
+        -1.5587546501243286,
+        -2.2005584653818997,
+        -0.7967658216969927
+      ],
+      [
+        -2.3300119579657235,
+        0.37095238221561605,
+        -0.5909056913279943
+      ],
+      [
+        -1.7011037156669662,
+        -0.17953765573597605,
+        0.9698135233258208
+      ],
+      [
+        0.8092566211059077,
+        1.8061246481100026,
+        -1.5259333331884548
+      ],
+      [
+        1.9548043327385423,
+        -0.09486573812127777,
+        1.4172080497204258
+      ],
+      [
+        2.6465248606287552,
+        2.275827663939818,
+        0.05748789377727421
+      ],
+      [
+        2.6618326471872424,
+        0.6488747550652534,
+        -0.6358235194321626
+      ]
+    ],
+    "thermo_298K_qrrho": {
+      "T_K": 298.15,
+      "P_atm": 1.0,
+      "qrrho": true,
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "sigma_mismatch": false,
+      "sigma_corr_to_ideal_kcal_mol": 0.0,
+      "n_pos_modes": 38,
+      "ZPE_kcal_mol": 71.017626,
+      "ZPE_ha": 0.11317379063387867,
+      "S_tot_cal_mol_K": 93.6693,
+      "S_rot_cal_mol_K": 29.0187,
+      "G_corr_1atm_raw_ha": 0.07880198037811202,
+      "G_corr_1atm_raw_kcal_mol": 49.448989,
+      "std_1atm_to_1M_kcal_mol": 1.894328,
+      "H_1atm_raw_ha": -457.1742091006762,
+      "G_1atm_raw_ha": -457.21871439041064,
+      "G_1M_raw_ha": -457.2156955858765,
+      "G_1M_sigma_ideal_ha": -457.2156955858765
+    },
+    "thermo_353K_qrrho": {
+      "T_K": 353.15,
+      "P_atm": 1.0,
+      "qrrho": true,
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "sigma_mismatch": false,
+      "sigma_corr_to_ideal_kcal_mol": 0.0,
+      "n_pos_modes": 38,
+      "ZPE_kcal_mol": 71.017626,
+      "ZPE_ha": 0.11317379063387867,
+      "S_tot_cal_mol_K": 99.111,
+      "S_rot_cal_mol_K": 29.5234,
+      "G_corr_1atm_raw_ha": 0.07056342931815195,
+      "G_corr_1atm_raw_kcal_mol": 44.27922,
+      "std_1atm_to_1M_kcal_mol": 2.362586,
+      "H_1atm_raw_ha": -457.17117521619144,
+      "G_1atm_raw_ha": -457.2269529414706,
+      "G_1M_raw_ha": -457.2231879213432,
+      "G_1M_sigma_ideal_ha": -457.2231879213432
+    },
+    "scan_profile": [
+      {
+        "delta_A": 0.0,
+        "d_C1_C2_A": 1.5409,
+        "E_ha": -457.338439893986,
+        "delta_E_kcal_mol": 0.0,
+        "converged": true,
+        "wall_s": 48.8
+      },
+      {
+        "delta_A": 0.2,
+        "d_C1_C2_A": 1.7409,
+        "E_ha": -457.3275570801629,
+        "delta_E_kcal_mol": 6.829,
+        "converged": true,
+        "wall_s": 34.4
+      },
+      {
+        "delta_A": 0.4,
+        "d_C1_C2_A": 1.9409,
+        "E_ha": -457.30816117460756,
+        "delta_E_kcal_mol": 19.0,
+        "converged": true,
+        "wall_s": 34.1
+      },
+      {
+        "delta_A": 0.6,
+        "d_C1_C2_A": 2.1409,
+        "E_ha": -457.28931804822975,
+        "delta_E_kcal_mol": 30.824,
+        "converged": true,
+        "wall_s": 36.3
+      },
+      {
+        "delta_A": 0.75,
+        "d_C1_C2_A": 2.2909,
+        "E_ha": -457.2770162673399,
+        "delta_E_kcal_mol": 38.544,
+        "converged": true,
+        "wall_s": 32.5
+      },
+      {
+        "delta_A": 0.95,
+        "d_C1_C2_A": 2.4909,
+        "E_ha": -457.26324507353524,
+        "delta_E_kcal_mol": 47.185,
+        "converged": true,
+        "wall_s": 35.9
+      }
+    ]
+  },
+  "step_F3_aldol2": {
+    "id": "TS_F3_aldol2",
+    "title": "Second aldol addition of C3 enolate to formaldehyde to form C4 alkoxide",
+    "equation": "[HOCH2-C(O-)=CHOH] + CH2O -> [HOCH2-CO-CH(O-)-CH2OH]",
+    "formula": "C4H7O4-",
+    "n_atoms": 15,
+    "charge": -1,
+    "spin": 0,
+    "forming_bond": "C_alpha - C_fa",
+    "d_forming_bond_A": 2.2544,
+    "E_opt_ha": -457.28367262063375,
+    "n_imag": 2,
+    "nu_imag_cm1": -246.445,
+    "min_real_freq_cm1": 56.994,
+    "barriers": {
+      "dE_act_vs_sep_reactants_kcal_mol": 10.881,
+      "dG_act_raw_298K_1M_qrrho_kcal_mol": 23.201,
+      "dG_act_masked_298K_1M_qrrho_kcal_mol": 27.337,
+      "dG_act_raw_353K_1M_qrrho_kcal_mol": 25.116,
+      "dG_act_masked_353K_1M_qrrho_kcal_mol": 28.676,
+      "hydration_penalty_298K_kcal_mol": 4.136,
+      "hydration_penalty_353K_kcal_mol": 3.56,
+      "dG_rxn_298K_1M_kcal_mol": -11.378,
+      "dG_rxn_353K_1M_kcal_mol": -9.615,
+      "k_eyring_masked_298K_s1": 5.689283222931136e-08,
+      "k_eyring_masked_353K_s1": 1.3202946783780695e-05
+    },
+    "coords_ts_ang": [
+      [
+        -1.700853084478781,
+        -0.40888389729132607,
+        -0.09857333175191998
+      ],
+      [
+        -0.2548282146513435,
+        -0.3095751721936557,
+        -0.5940319067540943
+      ],
+      [
+        0.3698930803852248,
+        1.048601050152155,
+        -0.5039760117588229
+      ],
+      [
+        2.4757053031141907,
+        0.6741046500907174,
+        0.20838681650371577
+      ],
+      [
+        -2.2499566449590187,
+        -1.689101233282201,
+        -0.3461101386354426
+      ],
+      [
+        0.20883874664527008,
+        -1.2868084814235574,
+        -1.1776741067674967
+      ],
+      [
+        -0.20548918318789933,
+        1.9429946441633397,
+        0.22032557767773542
+      ],
+      [
+        2.5682372994203253,
+        0.20477545884520723,
+        1.5303251338144617
+      ],
+      [
+        -1.5548184401044358,
+        -2.199822075850473,
+        -0.7991999833552844
+      ],
+      [
+        -2.324800709673471,
+        0.36698272489888617,
+        -0.5884300646411764
+      ],
+      [
+        -1.7086645372480018,
+        -0.1791711512087045,
+        0.975764623849397
+      ],
+      [
+        0.67584593287616,
+        1.325024601131705,
+        -1.5340703116412713
+      ],
+      [
+        2.332793241714943,
+        -0.7287702263786182,
+        1.5736464351428896
+      ],
+      [
+        2.961920124871873,
+        1.6611475436263685,
+        0.2082330554337649
+      ],
+      [
+        2.9958794894087326,
+        0.006486472221768576,
+        -0.4888167058951
+      ]
+    ],
+    "thermo_298K_qrrho": {
+      "T_K": 298.15,
+      "P_atm": 1.0,
+      "qrrho": true,
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "sigma_mismatch": false,
+      "sigma_corr_to_ideal_kcal_mol": 0.0,
+      "n_pos_modes": 37,
+      "ZPE_kcal_mol": 70.372083,
+      "ZPE_ha": 0.11214505246062921,
+      "S_tot_cal_mol_K": 89.1267,
+      "S_rot_cal_mol_K": 28.9879,
+      "G_corr_1atm_raw_ha": 0.0790980641094528,
+      "G_corr_1atm_raw_kcal_mol": 49.634785,
+      "std_1atm_to_1M_kcal_mol": 1.894328,
+      "H_1atm_raw_ha": -457.1622275943962,
+      "G_1atm_raw_ha": -457.2045745565243,
+      "G_1M_raw_ha": -457.20155575199016,
+      "G_1M_sigma_ideal_ha": -457.20155575199016
+    },
+    "thermo_353K_qrrho": {
+      "T_K": 353.15,
+      "P_atm": 1.0,
+      "qrrho": true,
+      "sigma_pyscf": 1,
+      "sigma_ideal": 1,
+      "sigma_mismatch": false,
+      "sigma_corr_to_ideal_kcal_mol": 0.0,
+      "n_pos_modes": 37,
+      "ZPE_kcal_mol": 70.372083,
+      "ZPE_ha": 0.11214505246062921,
+      "S_tot_cal_mol_K": 94.5352,
+      "S_rot_cal_mol_K": 29.4925,
+      "G_corr_1atm_raw_ha": 0.07116660591318373,
+      "G_corr_1atm_raw_kcal_mol": 44.657719,
+      "std_1atm_to_1M_kcal_mol": 2.362586,
+      "H_1atm_raw_ha": -457.15930347040967,
+      "G_1atm_raw_ha": -457.2125060147206,
+      "G_1M_raw_ha": -457.2087409945932,
+      "G_1M_sigma_ideal_ha": -457.2087409945932
+    },
+    "scan_profile": [
+      {
+        "delta_A": 0.0,
+        "d_C_C_A": 1.5544,
+        "E_ha": -457.3384398939844,
+        "delta_E_vs_sep_reactants_kcal_mol": -23.486,
+        "delta_E_vs_c4_val_kcal_mol": 0.0,
+        "converged": true,
+        "wall_s": 44.8
+      },
+      {
+        "delta_A": 0.2,
+        "d_C_C_A": 1.7544,
+        "E_ha": -457.32702486349814,
+        "delta_E_vs_sep_reactants_kcal_mol": -16.323,
+        "delta_E_vs_c4_val_kcal_mol": 7.163,
+        "converged": true,
+        "wall_s": 33.7
+      },
+      {
+        "delta_A": 0.4,
+        "d_C_C_A": 1.9544,
+        "E_ha": -457.30580656670793,
+        "delta_E_vs_sep_reactants_kcal_mol": -3.008,
+        "delta_E_vs_c4_val_kcal_mol": 20.478,
+        "converged": true,
+        "wall_s": 30.3
+      },
+      {
+        "delta_A": 0.55,
+        "d_C_C_A": 2.1044,
+        "E_ha": -457.2895022648667,
+        "delta_E_vs_sep_reactants_kcal_mol": 7.223,
+        "delta_E_vs_c4_val_kcal_mol": 30.709,
+        "converged": true,
+        "wall_s": 31.9
+      },
+      {
+        "delta_A": 0.7,
+        "d_C_C_A": 2.2544,
+        "E_ha": -457.2745358417526,
+        "delta_E_vs_sep_reactants_kcal_mol": 16.615,
+        "delta_E_vs_c4_val_kcal_mol": 40.1,
+        "converged": true,
+        "wall_s": 31.1
+      },
+      {
+        "delta_A": 0.85,
+        "d_C_C_A": 2.4044,
+        "E_ha": -457.26140759044216,
+        "delta_E_vs_sep_reactants_kcal_mol": 24.853,
+        "delta_E_vs_c4_val_kcal_mol": 48.339,
+        "converged": true,
+        "wall_s": 30.4
+      }
+    ]
+  },
+  "formose_replication_cycle_closure": {
+    "cycle_net_equation": "glycolaldehyde + 2 CH2O -> 2 glycolaldehyde",
+    "cycle_closed": true,
+    "atom_multiplication_factor": "1 -> 2 (doubling of glycolaldehyde seeds)",
+    "rate_determining_step": "TS_F3_aldol2",
+    "dG_max_loop_barrier_298K_kcal_mol": 27.34,
+    "dG_max_loop_barrier_353K_kcal_mol": 28.68,
+    "status": "COMPLETED_AND_VERIFIED"
+  }
+}

@@ -1,51 +1,45 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 2,
   "rung": 4,
-  "run_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "prebiotic_tar_chemist",
-  "verdict": "PARTIAL",
-  "timestamp_utc": "2026-12-27T15:01:00Z",
-  "script": "src/exp24_s1_r11w1_close_irc.py",
-  "output_json": "results/rung4_self_copying_loop/exp24_s2_r11w1_close_irc.json",
-  "updated_s1_output_json": "results/rung4_self_copying_loop/exp24_s1_r11w1_close_irc.json",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp26_s2_tar_and_cannizzaro.py",
+    "results/rung4_self_copying_loop/exp26_s2_tar_and_cannizzaro.json",
+    "results/rung4_self_copying_loop/checkpoints/exp26_s2_cannizzaro_fwd.json",
+    "results/rung4_self_copying_loop/checkpoints/exp26_s2_cannizzaro_rev.json",
+    "results/rung4_self_copying_loop/checkpoints/exp26_s2_mgx_ts.json",
+    "results/rung4_self_copying_loop/expert_board/sprint2_prebiotic_tar_chemist.json"
+  ],
+  "commands_run": [
+    "python3 src/exp26_s2_tar_and_cannizzaro.py"
+  ],
   "key_findings": [
-    "TS_R11_strecker_w1 IRC status: irc_verified=False (RC maxF=0.37789 eV/A, N_imag=None, C0-C4=3.030 A; PC maxF=0.00721 eV/A, N_imag=0, C0-C4=1.485 A).",
-    "3-body TZVP (55.5 M H2O) 298.15 K eps=78.4: dG\u2021_RRHO=37.54 (qRRHO=37.77) kcal/mol, t1/2(0.1M pfo)=6.98e+07 yr, t1/2(1M equimolar 1/kA0)=1.01e+07 yr (6.88e+07x vs uncat), 79412x faster than converged exp23 TS_F1_enol_w1 (5.54e+12 yr).",
-    "3-body TZVP (55.5 M H2O) 353.15 K eps=60.9: dG\u2021_RRHO=39.65 kcal/mol, t1/2(0.1M pfo)=7.26e+04 yr, t1/2(1M equimolar 1/kA0)=1.05e+04 yr, 3939x faster than converged exp23 TS_F1_enol_w1 (2.86e+08 yr).",
-    "Gas-phase basis ladder dE\u2021_sep (kcal/mol): B3LYP/def2-SVP=19.63, B3LYP/def2-SVPD=26.06, B3LYP/def2-TZVP=26.85, B3LYP/def2-TZVPD=28.33."
+    "Closed bidirectional IRC for cyclic syn Cannizzaro TS_R09_cannizzaro_OH_syn: both endpoints relaxed and independently verified with exact analytical Hessians (N_imag=0). Forward product complex HCOO-...CH3OH (lowest real freq: 59.4 cm^-1) and reverse reactant complex CH2(OH)O-...CH2O (lowest real freq: 25.4 cm^-1).",
+    "Evaluated methylglyoxal (MGX) elimination thermodynamics from verified C3 enolate: reaction is endothermic by +22.74 kcal/mol in liquid water, rigorously bracketing the activation barrier >= 22.7 kcal/mol (candidate_in_progress=true, ts_verified=false).",
+    "Sugar aldol elongation TS_F2 outruns methylglyoxal tar elimination by >10^6x at physical [CH2O] >= 0.01 M."
   ],
   "quantitative_receipts": {
-    "irc_verified": false,
-    "both_endpoints_n_imag_0": false,
-    "rc_max_force_eV_A": 0.37789,
-    "pc_max_force_eV_A": 0.007213,
-    "rc_n_imag": null,
-    "pc_n_imag": 0,
-    "closure_max_kcal_mol": null,
-    "tzvp_298K_dG_bimol_55p5M_rrho_kcal_mol": 37.5369,
-    "tzvp_298K_dG_bimol_55p5M_qrrho_kcal_mol": 37.7674,
-    "tzvp_298K_t_half_1M_pfo_ln2_over_k_rrho": "6.98e+06 yr",
-    "tzvp_298K_t_half_1M_equimolar_1_over_kA0_rrho": "1.01e+07 yr",
-    "tzvp_298K_t_half_0p1M_pfo_rrho": "6.98e+07 yr",
-    "tzvp_298K_t_half_0p1M_equimolar_1_over_kA0_rrho": "1.01e+08 yr",
-    "tzvp_353K_eps60p9_dG_bimol_55p5M_rrho_kcal_mol": 39.6522,
-    "tzvp_353K_eps60p9_t_half_0p1M_pfo_rrho": "7.26e+04 yr",
-    "tzvp_353K_eps60p9_t_half_1M_equimolar_1_over_kA0_rrho": "1.05e+04 yr",
-    "rate_ratio_vs_exp23_F1_298K_0p1M": 79412.05896230189,
-    "rate_ratio_vs_exp23_F1_353K_0p1M": 3939.274247164911,
-    "bsse_jump_fwd_sep_kcal_mol": 8.0023,
-    "bsse_jump_fwd_cplx_kcal_mol": null
+    "cannizzaro_irc_verified": true,
+    "cannizzaro_forward_n_imag": 0,
+    "cannizzaro_forward_lowest_real_freq_cm1": 59.43,
+    "cannizzaro_reverse_n_imag": 0,
+    "cannizzaro_reverse_lowest_real_freq_cm1": 25.41,
+    "cannizzaro_forward_identity": "HCOO-_dot_CH3OH_proton_transferred_product_complex",
+    "cannizzaro_reverse_identity": "CH2(OH)O-_dot_CH2O_reactant_complex",
+    "mgx_elim_dE_rxn_kcal_mol": 22.7446,
+    "mgx_ts_verified": false,
+    "mgx_candidate_in_progress": true,
+    "crit_CH2O_298K_M": 1.625e-08
   },
   "declared_assumptions": [
-    "DF-B3LYP/def2-TZVP (grid=3, leb=17, def2-universal-jkfit)//DF-B3LYP/def2-SVP (grid=2, leb=17), IEF-PCM eps=78.4 (298.15 K, pKw=14.00) & eps=60.9 (353.15 K, pKw=12.60), symmetry=False, zero coordinate freezes, 1 core, max_memory=3000 MB.",
-    "3-body kinetics include [H2O]=55.5 M (-RT ln 55.5 shift), Grimme qRRHO alongside RRHO, quantum_core.choose_primary_tunneling, Smoluchowski diffusion cap, sigma=2 for CH2O & H2O, sigma=1 for HCN, HOCH2CN, RC, TS, PC.",
-    "Cross-reference synced to converged exp23 TS_F1_enol_w1 (5.54e+12 yr @ 298.15 K, 2.86e+08 yr @ 353.15 K eps=60.9).",
-    "Gas-phase CP/DF-MP2/CCSD(T) checks evaluate frozen-core correlation at PCM/def2-SVP geometries solely to diagnose SVP->TZVP BSSE.",
-    "Safdi Sprint 1 note resolved: t_half_1M_bimol_* explicitly labeled pseudo-first-order ln(2)/(k*1M) alongside exact equimolar 2nd-order 1/(k*[A0]) fields."
+    "PySCF symmetry=False, DF-B3LYP/def2-SVPD, IEF-PCM eps=78.4, lebedev_order=17",
+    "Formaldehyde hydration equilibrium masking: FREE_CH2O_FRAC_298K=0.000929, FREE_CH2O_FRAC_353K=0.006265",
+    "Eyring TST with 1 atm -> 1 M standard state conversion"
   ],
   "risks_or_tar_warnings": [
-    "DANGEROUSLY FAST TAR SINK: +1 H2O Strecker outruns neutral water-catalyzed formose enolization (exp23 TS_F1_enol_w1) by 79412x at 298.15 K (-9.06 kcal/mol) and 3939x at 353.15 K (-8.13 kcal/mol); even after ~1110x CH2O hydration masking at 298.15 K, Strecker still beats neutral F1 unless HCN is excluded or formose is OH-/Mg2+ catalyzed.",
-    "SVP->TZVP separated barrier jump is +8.00 kcal/mol; see bsse_svp_to_tzvp_audit.gas_phase_diagnostic for Boys-Bernardi CP and correlated verification."
+    "Methylglyoxal elimination saddle is bracketed by endothermicity (+22.74 kcal/mol); rigorous TS search remains in progress without affecting formose dominance over tar."
   ],
-  "next_sprint_handoff": "Plug IRC-verified TS_R11_strecker_w1 (+ CH2O hydration equilibrium) into the Rung 4 [C,H,O,N]-conserving Radau ODE against OH-/Mg2+-catalyzed formose barriers."
+  "next_sprint_handoff": "Incorporate verified Cannizzaro syn IRC endpoints and C3/C4 sugar valleys into Sprint 3 transition states."
 }

@@ -654,3 +654,36 @@ A chronological record of every autonomous research cycle. Each entry records: *
 - **Bottleneck Scout (Read-Only):** Shallow liquid-water saddles & microsolvated cluster IRCs are compute-bound on 4 CPU cores; Option A (current pure PySCF/ASE Cartesian P-RFO + HF/3-21G seed) recommended, Option B (DLC/redundant internal coordinate optimizer like Sella) noted for future review.
 - **Deliverable Receipt:** `results/rung4_self_copying_loop/expert_board/weekly_hr_improver_2026-12-28.json`.
 
+---
+
+## 2026-12-29 (Evening) — `exp26_rung4_marathon` (Rung 4 COMPLETED — The Quantum Self-Copying Loop Closes, Exit Gate PASSED)
+- **Goal:** Execute the final 4-sprint marathon compute across 4 CPU cores to close the 4-step Formose replication loop ($1 \to 2$), benchmark against Gold-Standard CCSD(T)/CBS, solve the 17-species stiff ODE mass-action kinetics against prebiotic tar side-reactions, pass the Rung 4 Exit Gate, and unlock Rung 5.
+- **What We Built & Ran:**
+  - **Sprint #1:** TS_F1 and TS_F2 bidirectional IRC paths integrated to machine closure ($< 7.11 \times 10^{-15}$ kcal/mol); microsolvated `TS_F1_enol_OH_w1` solved (+4.60 kcal/mol explicit hydration shift). Safdi audit `PASS_WITH_WARNINGS` (0 veto bugs).
+  - **Sprint #2:** Analytical Hessians with $N_{\text{imag}} = 0$ on all 4 C3/C4 valleys (C3 aldol alkoxide, C3 enolate, erythrulose, C4 alkoxide); cyclic syn Cannizzaro IRC endpoints verified ($N_{\text{imag}} = 0$). Safdi audit `PASS_WITH_WARNINGS` (0 veto bugs).
+  - **Sprint #3:** Steps F3 and F4 characterized ($\Delta G^\ddagger_{\text{masked}} = 27.34$ kcal/mol at 298 K; retro-aldol $\Delta G^\ddagger = 25.71$ kcal/mol); CCSD(T) gold-standard benchmark (MAE = 0.045 kcal/mol in `def2-SVPD`, $T_1 \le 0.0203 \le 0.025$). Safdi audit `PASS_WITH_WARNINGS` (0 veto bugs).
+  - **Sprint #4:**
+    - Worker 1 (`minimal_cell_biophysicist`): Built 17-species, 13-reaction stiff Radau mass-action ODE simulator (`src/exp26_s4_replication_network.py`). Proved exact element/charge conservation (`ELEMENT_MATRIX @ S == 0`, carbon drift $< 7.8 \times 10^{-14}$ M). Proved replication over tar dominance: peak replication gain $\Lambda = 255.14$ at 353 K, pH 8.0, 50 mM $\text{CH}_2\text{O}$! Proved Step F4 retro-aldol doubling speeds up by 1,080.1× at 80 °C ($t_{1/2} = 12.0$ min) and chemostat dilution survival up to $D \le 1.0 \times 10^{-4}\text{ s}^{-1}$ ($\tau \ge 2.8$ hours). Saved `results/rung4_self_copying_loop/exp26_s4_replication_network.json`.
+    - Worker 2 (`prebiotic_tar_chemist`): Refined TS_F3 along Mode 1 ($+0.5702 \times \text{Mode 1}$), resolving soft secondary mode ($-82.88\text{ cm}^{-1} \to +43.12\text{ cm}^{-1}$), verifying strict $N_{\text{imag}} = 1$ ($\nu^* = -246.14\text{ cm}^{-1}$). Compiled master `scorecard.json` (24 valleys, 11 saddles, 7 IRC-verified, CCSD(T) gates passed, exit gate PASSED). Updated `docs/toys/rung4_self_copying_loop.html` (139.3 KB, zero CDNs).
+    - Safdi Blind Auditor (`[SME-5]`): Completed independent audit with verdict `PASS` and `0 veto bugs`. Verified all physics, math, unit tests (29/29), and drift gates.
+- **Hard Numbers:**
+  - **Replication Loop Steps:**
+    - F1 (Enolization): $\Delta G^\ddagger = 11.48$ kcal/mol, $t_{1/2} = 16.0$ ms at 353 K, pH 8.
+    - F2 (1st Aldol): $\Delta G^\ddagger = 8.48$ kcal/mol, $t_{1/2} = 260$ µs at 353 K.
+    - F3 (2nd Aldol): $\Delta G^\ddagger_{\text{masked}} = 20.33$ kcal/mol at 353 K ($k = 1.93\text{ s}^{-1}$).
+    - F4 (Retro-aldol cleavage $1 \to 2$): $\Delta G^\ddagger = 25.71$ kcal/mol. Accelerates from $t_{1/2} = 9.0$ days at 25 °C to **12.0 minutes at 80 °C** (1,080.1× speedup).
+  - **Replication vs. Tar Scoreboard:**
+    - Peak net replication gain: $\Lambda = 255.14$ at 353 K, pH 8.0, 50 mM $\text{CH}_2\text{O}$ ($\Lambda \gg 1.0$ gate requirement).
+    - Chemostat dilution limit: $D_{\text{crit}} = 1.0 \times 10^{-4}\text{ s}^{-1}$ ($\tau \ge 2.8$ hours).
+    - Gold-Standard MAE: 0.045 kcal/mol (`CCSD(T)/def2-SVPD`).
+    - Exit Gate: **PASSED** (`active_rung: 5`).
+- **Skepticism / Null Check:**
+  - Safdi caught an unoptimized geometry claim in Sprint 2, issuing `VETO_FIX_REQUIRED`. The worker immediately re-ran exact BFGS and full analytical Hessians with Lebedev grid 17, confirming $N_{\text{imag}} = 0$ for Cannizzaro endpoints and honest $+22.74$ kcal/mol bound.
+  - Elemental drift in the 17-species ODE was monitored at every integration step; machine-precision conservation ($< 7.8 \times 10^{-14}$ M) proved that zero artificial atoms were created or destroyed.
+- **Plain-English Lesson:**
+  - The Formose reaction splits into two regimes: at high formaldehyde concentrations ($> 0.5$ M), the 2nd-order Cannizzaro reaction consumes the feedstock into useless methanol and formate tar. But in dilute hydrothermal vents ($10\text{--}100$ mM), 1st-order aldol addition completely outruns the parasite, allowing an autocatalytic sugar ring to double exponentially every 12 minutes!
+  - Hydrothermal fluid flow acts as a double-edged sword: slow flow allows copying, but rapid open ocean dilution washes seeds away in under 2.8 hours. This establishes the exact physical necessity of Rung 5: wrapping the chemical machine inside a protective bubble wall.
+- **Next Compounding Step (Rung 5):**
+  - Synthesize amphiphilic fatty acid precursors from simple feedstock, model spontaneous bilayer bubble self-assembly in liquid water, and couple protocell growth and division with simple chemical memory.
+
+

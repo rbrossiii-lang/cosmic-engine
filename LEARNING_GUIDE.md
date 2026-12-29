@@ -588,3 +588,26 @@ When we tried to start a self-copying sugar ring (`1 → 2`) in completely neutr
 2. **Alkaline Water Flips the Switch (`exp24`):** In mildly alkaline water (like ancient alkaline vents or mineral pools), tiny negatively charged hydroxide ions (`OH⁻`) pluck that stubborn hydrogen off in **milliseconds**, turning the sugar into a negatively charged spark (`enolate`). Once awake, snapping onto a raw formaldehyde food molecule to grow a 3-carbon sugar takes just **1.94 milliseconds** at room temperature—even when `99.91%` of the food is temporarily wearing a water coat!
 3. **Outrunning the Competing Drain:** That same alkaline water also triggers a destructive side-reaction (`Cannizzaro`) that burns formaldehyde into dead alcohol and acid. Yet our blind quantum referee just proved that sugar growth (`1.94 ms`) beats the alkaline food drain (`271 ms`) by **140-to-1 at room temperature** and **55-to-1 in hot `80 °C` water**! Next, we test whether adding explicit water shells around hydroxide keeps that speed advantage—and measure the final step where a 4-carbon sugar splits cleanly back into **two** 2-carbon copies (`1 → 2`).
 
+---
+
+## 37. Mission Spine II (Rung 4 Completed): The Formose $1 \to 2$ Engine and the Deep Vent Sweet Spot
+
+With all 4 reaction steps calculated from pure quantum mechanics without any biology cheats, the first self-copying engine in liquid water is proven:
+1. **The 4-Step Sugar Doubling Engine:**
+   - **Step 1 (Activation):** Mild alkaline water plucks a proton off a 2-carbon sugar seed (`glycolaldehyde`), making an active negative spark in 16 milliseconds.
+   - **Step 2 (First Growth):** The spark grabs a 1-carbon formaldehyde food molecule, snapping into a 3-carbon sugar in 260 microseconds.
+   - **Step 3 (Second Growth):** A second formaldehyde molecule attaches, forming a 4-carbon sugar chain (`erythrulose`).
+   - **Step 4 (The Split):** The 4-carbon chain breaks right down the middle, producing **two identical 2-carbon sugar seeds**!
+   - Net reaction: **1 Seed + 2 Food Atoms $\to$ 2 Seeds**. One becomes two!
+2. **Why Deep Hot Vents Are Magic (1,080× Thermal Unlock):**
+   - At chilly room temperature ($25^\circ\text{C}$), the splitting step is slow—it takes about 9 days. But warm hydrothermal vents ($80^\circ\text{C}$) supply kinetic thermal kicks that accelerate the split by **over a thousand times**, down to just **12 minutes**!
+3. **Why Copying Beats Useless Tar:**
+   - When raw food is crowded, molecules collide with themselves, turning into dead acid and alcohol tar. That parasitic reaction requires **two food molecules colliding together** (second order).
+   - In contrast, copying requires only **one food molecule colliding with an active seed** (first order).
+   - In dilute hydrothermal waters ($10\text{--}100$ mM), seed-copying outpaces tar formation by **255 to 1**!
+4. **The Need for a Bubble Wall (Rung 5):**
+   - In open water, currents wash the seeds away. If the water flows out in under 2.8 hours, the loop gets diluted to extinction.
+   - This proves why nature cannot rely on open-water chemistry alone: to build a persistent organism, the self-copying machine must enclose itself inside a soap-like bubble wall.
+- *Try it yourself:* Open the **[Rung 4 Playable 3D Self-Copying Loop Lab](docs/toys/rung4_self_copying_loop.html)**!
+
+

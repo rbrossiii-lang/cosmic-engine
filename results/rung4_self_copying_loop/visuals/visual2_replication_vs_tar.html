@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #FFFFFF;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111111;
+    width: 960px;
+    height: 640px;
+    padding: 28px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.35;
+  }
+  svg {
+    width: 100%;
+    height: 530px;
+  }
+  text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div>
+  <h1>Replication Gain Over Tar Across Prebiotic Feedstock Levels</h1>
+  <div class="subtitle">Full stiff Radau mass-action network: Net replication ratio Λ = (copying flux) / (parasitic drain flux) stays strictly above 1.0</div>
+</div>
+
+<svg viewBox="0 0 880 530">
+  <!-- Plot Area: x: 90..740, y: 60..420 -->
+  <!-- Axes -->
+  <line x1="90" y1="420" x2="740" y2="420" stroke="#CBD5E1" stroke-width="1.5" />
+  <line x1="90" y1="60" x2="90" y2="420" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <!-- Grid lines (Horizontal log levels) -->
+  <!-- y=420 is log10(1) = 0 (Threshold) -->
+  <!-- y=348 is log10(10) = 1 -->
+  <!-- y=276 is log10(100) = 2 -->
+  <!-- y=204 is log10(1,000) = 3 -->
+  <!-- y=132 is log10(10,000) = 4 -->
+  <!-- y=60 is log10(100,000) = 5 -->
+
+  <line x1="90" y1="348" x2="740" y2="348" stroke="#F1F5F9" stroke-width="1" />
+  <text x="80" y="352" text-anchor="end" font-size="11" fill="#94A3B8">10</text>
+
+  <line x1="90" y1="276" x2="740" y2="276" stroke="#F1F5F9" stroke-width="1" />
+  <text x="80" y="280" text-anchor="end" font-size="11" fill="#94A3B8">100</text>
+
+  <line x1="90" y1="204" x2="740" y2="204" stroke="#F1F5F9" stroke-width="1" />
+  <text x="80" y="208" text-anchor="end" font-size="11" fill="#94A3B8">1,000</text>
+
+  <line x1="90" y1="132" x2="740" y2="132" stroke="#F1F5F9" stroke-width="1" />
+  <text x="80" y="136" text-anchor="end" font-size="11" fill="#94A3B8">10,000</text>
+
+  <line x1="90" y1="60" x2="740" y2="60" stroke="#F1F5F9" stroke-width="1" />
+  <text x="80" y="64" text-anchor="end" font-size="11" fill="#94A3B8">100,000</text>
+
+  <!-- Critical Threshold Line (Lambda = 1.0) -->
+  <line x1="90" y1="420" x2="740" y2="420" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,4" />
+  
+  <!-- Threshold Callout safely inside plot area -->
+  <rect x="540" y="394" width="195" height="22" rx="3" fill="#FEF2F2" stroke="#F87171" stroke-width="1" />
+  <text x="637" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">Threshold Λ = 1.0 (Replication Beats Tar)</text>
+
+  <!-- X-Axis Ticks (Feedstock concentrations) -->
+  <!-- x positions:
+       1 mM   -> x = 140
+       10 mM  -> x = 250
+       50 mM  -> x = 370
+       100 mM -> x = 460
+       500 mM -> x = 600
+       1000 mM-> x = 700
+  -->
+  <text x="140" y="440" text-anchor="middle" font-size="11" fill="#64748B">1 mM</text>
+  <text x="250" y="440" text-anchor="middle" font-size="11" fill="#64748B">10 mM</text>
+  <text x="370" y="440" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">50 mM</text>
+  <text x="460" y="440" text-anchor="middle" font-size="11" fill="#64748B">100 mM</text>
+  <text x="600" y="440" text-anchor="middle" font-size="11" fill="#64748B">500 mM</text>
+  <text x="700" y="440" text-anchor="middle" font-size="11" fill="#64748B">1,000 mM</text>
+  <text x="420" y="468" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Dissolved Formaldehyde Feedstock Concentration [CH₂O]</text>
+
+  <!-- Y-Axis Label -->
+  <text x="35" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 35 240)">Net Replication Ratio (Λ)</text>
+
+  <!-- Data Curve: 80 °C (353 K) Hydrothermal Vent Sweet Spot (Blue line) -->
+  <!-- Points at 80 °C:
+       1 mM:   7,101 (log10 = 3.85 -> y = 420 - 3.85*72 = 143)
+       10 mM:  832   (log10 = 2.92 -> y = 420 - 2.92*72 = 210)
+       50 mM:  152   (log10 = 2.18 -> y = 420 - 2.18*72 = 263)
+       100 mM: 67.4  (log10 = 1.83 -> y = 420 - 1.83*72 = 288)
+       500 mM: 7.01  (log10 = 0.84 -> y = 420 - 0.84*72 = 360)
+       1000 mM: 2.19 (log10 = 0.34 -> y = 420 - 0.34*72 = 395)
+  -->
+  <polyline points="140,143 250,210 370,263 460,288 600,360 700,395" fill="none" stroke="#2563EB" stroke-width="3.5" />
+
+  <!-- Data Points 80 °C -->
+  <circle cx="140" cy="143" r="5" fill="#2563EB" />
+  <circle cx="250" cy="210" r="5" fill="#2563EB" />
+  <circle cx="370" cy="263" r="7.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="460" cy="288" r="5" fill="#2563EB" />
+  <circle cx="600" cy="360" r="5" fill="#2563EB" />
+  <circle cx="700" cy="395" r="5" fill="#2563EB" />
+
+  <!-- Highlight Box at 50 mM (Vent Sweet Spot) -->
+  <rect x="300" y="205" width="140" height="46" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="370" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Vent Sweet Spot</text>
+  <text x="370" y="239" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">50 mM: Λ = 152–255×</text>
+
+  <!-- Data Curve: 25 °C Ambient (Green dotted curve) -->
+  <!-- Points at 25 °C:
+       50 mM: 80,572 (log10 = 4.90 -> y = 420 - 4.9*72 = 67)
+       100 mM: 34,108 (log10 = 4.53 -> y = 94)
+       500 mM: 2,678  (log10 = 3.43 -> y = 173)
+       1000 mM: 751   (log10 = 2.87 -> y = 213)
+  -->
+  <polyline points="370,67 460,94 600,173 700,213" fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6,4" />
+  <circle cx="370" cy="67" r="4.5" fill="#10B981" />
+  <circle cx="460" cy="94" r="4.5" fill="#10B981" />
+  <circle cx="600" cy="173" r="4.5" fill="#10B981" />
+  <circle cx="700" cy="213" r="4.5" fill="#10B981" />
+
+  <!-- Legends (Top Right) -->
+  <g transform="translate(480, 80)">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#2563EB" stroke-width="3" />
+    <circle cx="14" cy="0" r="4" fill="#2563EB" />
+    <text x="35" y="4" font-size="11" font-weight="600" fill="#1E293B">80 °C (Hydrothermal Vent — 12-min Doubling)</text>
+
+    <line x1="0" y1="20" x2="28" y2="20" stroke="#10B981" stroke-width="2" stroke-dasharray="4,3" />
+    <circle cx="14" cy="20" r="3.5" fill="#10B981" />
+    <text x="35" y="24" font-size="11" font-weight="600" fill="#1E293B">25 °C (Cold Seawater — 9-day Doubling)</text>
+  </g>
+
+  <!-- Explanatory note box (bottom left) -->
+  <rect x="110" y="300" width="220" height="52" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="120" y="318" font-size="10.5" font-weight="700" fill="#0F172A">Why Replication Always Wins:</text>
+  <text x="120" y="331" font-size="9.5" fill="#475569">Aldol copying is 1st order in CH₂O;</text>
+  <text x="120" y="343" font-size="9.5" fill="#475569">Cannizzaro tar is 2nd order in CH₂O.</text>
+</svg>
+</body>
+</html>

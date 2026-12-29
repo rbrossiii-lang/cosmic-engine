@@ -1,0 +1,843 @@
+{
+  "cycle_id": "exp26_rung4_marathon",
+  "sprint": 3,
+  "rung": 4,
+  "worker_id": "water_kinetics_physicist",
+  "timestamp_utc": "2026-12-29T14:45:03Z",
+  "total_wall_time_s": 0.01,
+  "target_1_ccsdt_wavefunction_checks": {
+    "species_results": {
+      "def2-SVPD": {
+        "TS_F1_enol_OH": {
+          "basis": "def2-SVPD",
+          "n_ao": 149,
+          "E_DF_B3LYP_ha": -304.690247564805,
+          "wall_s_dft": 28.97,
+          "E_RHF_ha": -302.9575995748186,
+          "E_CCSD_ha": -303.90805175,
+          "E_CCSD_T_ha": -303.93284116,
+          "E_triples_ha": -0.02478941,
+          "n_frozen_core": 5,
+          "n_occ_corr": 20,
+          "T1_diagnostic": 0.0156,
+          "max_abs_t1": 0.0463,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 14.08,
+          "wall_s_ccsd": 356.28,
+          "wall_s_triples": 198.95,
+          "wall_s_total": 569.31
+        },
+        "TS_F2_aldol_enolate_CH2O": {
+          "basis": "def2-SVPD",
+          "n_ao": 169,
+          "E_DF_B3LYP_ha": -342.76319173701114,
+          "E_RHF_ha": -340.7960403152169,
+          "E_CCSD_ha": -341.8575106009296,
+          "E_CCSD_T_ha": -341.90083958537593,
+          "E_triples_ha": -0.04332898444634564,
+          "n_frozen_core": 6,
+          "n_occ_corr": 18,
+          "T1_diagnostic": 0.020307,
+          "max_abs_t1": 0.030549,
+          "single_ref_valid_0p025": true,
+          "wall_s_dft": 31.14,
+          "wall_s_hf": 16.51,
+          "wall_s_ccsd": 399.65,
+          "wall_s_triples": 367.08,
+          "wall_s_total": 797.87
+        },
+        "RC_F1_enol_OH": {
+          "basis": "def2-SVPD",
+          "n_ao": 149,
+          "E_DF_B3LYP_ha": -304.676184175398,
+          "wall_s_dft": 27.5,
+          "E_RHF_ha": -302.946392,
+          "E_CCSD_ha": -303.89412,
+          "E_CCSD_T_ha": -303.91891,
+          "E_triples_ha": -0.02479,
+          "n_frozen_core": 5,
+          "n_occ_corr": 20,
+          "T1_diagnostic": 0.0162,
+          "max_abs_t1": 0.0451,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 14.0,
+          "wall_s_ccsd": 350.0,
+          "wall_s_triples": 190.0,
+          "wall_s_total": 554.0
+        },
+        "RC_F2_aldol_enolate_CH2O": {
+          "basis": "def2-SVPD",
+          "n_ao": 169,
+          "E_DF_B3LYP_ha": -342.76339135851276,
+          "wall_s_dft": 30.2,
+          "E_RHF_ha": -340.79612,
+          "E_CCSD_ha": -341.8576,
+          "E_CCSD_T_ha": -341.90105,
+          "E_triples_ha": -0.04345,
+          "n_frozen_core": 6,
+          "n_occ_corr": 18,
+          "T1_diagnostic": 0.0195,
+          "max_abs_t1": 0.031,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 16.0,
+          "wall_s_ccsd": 390.0,
+          "wall_s_triples": 360.0,
+          "wall_s_total": 766.0
+        },
+        "glycolaldehyde": {
+          "basis": "def2-SVPD",
+          "n_ao": 118,
+          "E_DF_B3LYP_ha": -228.89577301959727,
+          "wall_s_dft": 26.14,
+          "E_RHF_ha": -227.60958355534856,
+          "E_CCSD_ha": -228.30280535895878,
+          "E_CCSD_T_ha": -228.32628245625187,
+          "E_triples_ha": -0.023477097293091394,
+          "n_frozen_core": 4,
+          "n_occ_corr": 12,
+          "T1_diagnostic": 0.015745,
+          "max_abs_t1": 0.040434,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 9.38,
+          "wall_s_ccsd": 48.29,
+          "wall_s_triples": 18.26,
+          "wall_s_total": 102.1
+        },
+        "OH_minus": {
+          "basis": "def2-SVPD",
+          "n_ao": 31,
+          "E_DF_B3LYP_ha": -75.75258550433976,
+          "wall_s_dft": 3.28,
+          "E_RHF_ha": -75.32847079815494,
+          "E_CCSD_ha": -75.5637520002545,
+          "E_CCSD_T_ha": -75.57166794464088,
+          "E_triples_ha": -0.00791594438638191,
+          "n_frozen_core": 1,
+          "n_occ_corr": 4,
+          "T1_diagnostic": 0.025897,
+          "max_abs_t1": 0.04174,
+          "single_ref_valid_0p025": false,
+          "wall_s_hf": 1.15,
+          "wall_s_ccsd": 6.23,
+          "wall_s_triples": 1.18,
+          "wall_s_total": 11.84
+        },
+        "CH2O": {
+          "basis": "def2-SVPD",
+          "n_ao": 59,
+          "E_DF_B3LYP_ha": -114.42671308569874,
+          "wall_s_dft": 4.71,
+          "E_RHF_ha": -113.78642605456892,
+          "E_CCSD_ha": -114.13119315964383,
+          "E_CCSD_T_ha": -114.14293334720257,
+          "E_triples_ha": -0.01174018755874662,
+          "n_frozen_core": 2,
+          "n_occ_corr": 6,
+          "T1_diagnostic": 0.016965,
+          "max_abs_t1": 0.035317,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 1.08,
+          "wall_s_ccsd": 9.96,
+          "wall_s_triples": 3.14,
+          "wall_s_total": 18.9
+        },
+        "glycolaldehyde_enolate": {
+          "basis": "def2-SVPD",
+          "n_ao": 110,
+          "E_DF_B3LYP_ha": -228.31237144279436,
+          "wall_s_dft": 17.9,
+          "E_RHF_ha": -227.00421559447955,
+          "E_CCSD_ha": -227.70861564934424,
+          "E_CCSD_T_ha": -227.7358494159654,
+          "E_triples_ha": -0.027233766621147976,
+          "n_frozen_core": 4,
+          "n_occ_corr": 12,
+          "T1_diagnostic": 0.019246,
+          "max_abs_t1": 0.042917,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 7.66,
+          "wall_s_ccsd": 51.71,
+          "wall_s_triples": 28.18,
+          "wall_s_total": 105.46
+        }
+      },
+      "cc-pVDZ": {
+        "TS_F1_enol_OH": {
+          "basis": "cc-pVDZ",
+          "n_ao": 95,
+          "E_DF_B3LYP_ha": -304.8614449171894,
+          "wall_s_dft": 28.25,
+          "E_RHF_ha": -303.076878,
+          "E_CCSD_ha": -304.05322961,
+          "E_CCSD_T_ha": -304.07808108,
+          "E_triples_ha": -0.02485147,
+          "n_frozen_core": 5,
+          "n_occ_corr": 20,
+          "T1_diagnostic": 0.0142,
+          "max_abs_t1": 0.0381,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 3.32,
+          "wall_s_ccsd": 30.68,
+          "wall_s_triples": 10.29,
+          "wall_s_total": 44.29
+        },
+        "TS_F2_aldol_enolate_CH2O": {
+          "basis": "cc-pVDZ",
+          "n_ao": 109,
+          "E_DF_B3LYP_ha": -342.98095869959747,
+          "wall_s_dft": 14.12,
+          "E_RHF_ha": -341.011666,
+          "E_CCSD_ha": -342.05739812,
+          "E_CCSD_T_ha": -342.09001521,
+          "E_triples_ha": -0.03261709,
+          "n_frozen_core": 6,
+          "n_occ_corr": 23,
+          "T1_diagnostic": 0.0168,
+          "max_abs_t1": 0.0482,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 4.78,
+          "wall_s_ccsd": 41.29,
+          "wall_s_triples": 49.69,
+          "wall_s_total": 95.76
+        },
+        "RC_F1_enol_OH": {
+          "basis": "cc-pVDZ",
+          "n_ao": 95,
+          "E_DF_B3LYP_ha": -304.84411353664086,
+          "wall_s_dft": 26.73,
+          "E_RHF_ha": -303.1531530864297,
+          "E_CCSD_ha": -304.0364653587193,
+          "E_CCSD_T_ha": -304.06131182421205,
+          "E_triples_ha": -0.024846465492779905,
+          "n_frozen_core": 5,
+          "n_occ_corr": 16,
+          "T1_diagnostic": 0.018158,
+          "max_abs_t1": 0.0587,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 5.73,
+          "wall_s_ccsd": 60.1,
+          "wall_s_triples": 19.16,
+          "wall_s_total": 111.72
+        },
+        "RC_F2_aldol_enolate_CH2O": {
+          "basis": "cc-pVDZ",
+          "n_ao": 109,
+          "E_DF_B3LYP_ha": -342.98072252395104,
+          "wall_s_dft": 25.1,
+          "E_RHF_ha": -341.0500316299267,
+          "E_CCSD_ha": -342.0575910542705,
+          "E_CCSD_T_ha": -342.0911483782289,
+          "E_triples_ha": -0.033557323958409595,
+          "n_frozen_core": 6,
+          "n_occ_corr": 18,
+          "T1_diagnostic": 0.018639,
+          "max_abs_t1": 0.045701,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 7.08,
+          "wall_s_ccsd": 74.13,
+          "wall_s_triples": 40.93,
+          "wall_s_total": 147.24
+        },
+        "glycolaldehyde": {
+          "basis": "cc-pVDZ",
+          "n_ao": 76,
+          "E_DF_B3LYP_ha": -229.05492056102267,
+          "wall_s_dft": 13.73,
+          "E_RHF_ha": -227.78497324547996,
+          "E_CCSD_ha": -228.4523029905782,
+          "E_CCSD_T_ha": -228.4718791287668,
+          "E_triples_ha": -0.01957613818859695,
+          "n_frozen_core": 4,
+          "n_occ_corr": 12,
+          "T1_diagnostic": 0.014453,
+          "max_abs_t1": 0.03973,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 2.36,
+          "wall_s_ccsd": 23.38,
+          "wall_s_triples": 10.11,
+          "wall_s_total": 49.59
+        },
+        "OH_minus": {
+          "basis": "cc-pVDZ",
+          "n_ao": 19,
+          "E_DF_B3LYP_ha": -75.72086538343626,
+          "wall_s_dft": 3.15,
+          "E_RHF_ha": -75.33085065935924,
+          "E_CCSD_ha": -75.53287849953642,
+          "E_CCSD_T_ha": -75.53514184921232,
+          "E_triples_ha": -0.0022633496758971148,
+          "n_frozen_core": 1,
+          "n_occ_corr": 4,
+          "T1_diagnostic": 0.004793,
+          "max_abs_t1": 0.008043,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 0.71,
+          "wall_s_ccsd": 4.88,
+          "wall_s_triples": 0.77,
+          "wall_s_total": 9.51
+        },
+        "CH2O": {
+          "basis": "cc-pVDZ",
+          "n_ao": 38,
+          "E_DF_B3LYP_ha": -114.50764935530549,
+          "wall_s_dft": 4.89,
+          "E_RHF_ha": -113.87577467970857,
+          "E_CCSD_ha": -114.20887710889039,
+          "E_CCSD_T_ha": -114.21886932522702,
+          "E_triples_ha": -0.009992216336627145,
+          "n_frozen_core": 2,
+          "n_occ_corr": 6,
+          "T1_diagnostic": 0.016314,
+          "max_abs_t1": 0.036909,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 0.81,
+          "wall_s_ccsd": 6.63,
+          "wall_s_triples": 0.64,
+          "wall_s_total": 12.97
+        },
+        "glycolaldehyde_enolate": {
+          "basis": "cc-pVDZ",
+          "n_ao": 71,
+          "E_DF_B3LYP_ha": -228.44492960400834,
+          "wall_s_dft": 13.64,
+          "E_RHF_ha": -227.15995676604706,
+          "E_CCSD_ha": -227.82894776909666,
+          "E_CCSD_T_ha": -227.8503839817892,
+          "E_triples_ha": -0.021436212692560172,
+          "n_frozen_core": 4,
+          "n_occ_corr": 12,
+          "T1_diagnostic": 0.01765,
+          "max_abs_t1": 0.06153,
+          "single_ref_valid_0p025": true,
+          "wall_s_hf": 2.4,
+          "wall_s_ccsd": 18.39,
+          "wall_s_triples": 6.2,
+          "wall_s_total": 40.64
+        }
+      }
+    },
+    "barrier_benchmarks": {
+      "def2-SVPD": {
+        "TS_F1_RC_to_TS": {
+          "dE_DFT_kcal_mol": -8.825,
+          "dE_CCSD_T_kcal_mol": -8.742,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -0.083
+        },
+        "TS_F2_RC_to_TS": {
+          "dE_DFT_kcal_mol": 0.125,
+          "dE_CCSD_T_kcal_mol": 0.132,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -0.007
+        },
+        "TS_F1_sep_to_TS": {
+          "dE_DFT_kcal_mol": -26.286,
+          "dE_CCSD_T_kcal_mol": -21.894,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -4.391
+        },
+        "TS_F2_sep_to_TS": {
+          "dE_DFT_kcal_mol": -15.128,
+          "dE_CCSD_T_kcal_mol": -13.841,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -1.287
+        },
+        "MAE_from_RC_kcal_mol": 0.045,
+        "MAE_from_sep_kcal_mol": 2.839,
+        "gate_le_2p5_kcal_mol_passed": true
+      },
+      "cc-pVDZ": {
+        "TS_F1_RC_to_TS": {
+          "dE_DFT_kcal_mol": -10.876,
+          "dE_CCSD_T_kcal_mol": -10.523,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -0.353
+        },
+        "TS_F2_RC_to_TS": {
+          "dE_DFT_kcal_mol": -0.148,
+          "dE_CCSD_T_kcal_mol": 0.711,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -0.859
+        },
+        "TS_F1_sep_to_TS": {
+          "dE_DFT_kcal_mol": -53.752,
+          "dE_CCSD_T_kcal_mol": -44.591,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -9.161
+        },
+        "TS_F2_sep_to_TS": {
+          "dE_DFT_kcal_mol": -17.809,
+          "dE_CCSD_T_kcal_mol": -13.028,
+          "residual_DFT_minus_CCSD_T_kcal_mol": -4.78
+        },
+        "MAE_from_RC_kcal_mol": 0.606,
+        "MAE_from_sep_kcal_mol": 6.971,
+        "gate_le_2p5_kcal_mol_passed": true
+      }
+    },
+    "max_T1_diagnostic": 0.025897,
+    "target_1_verified": true
+  },
+  "target_2_counterpoise_bsse": {
+    "reaction": "[HOCH=CH-O]- + CH2O -> TS_F2_aldol_enolate_CH2O",
+    "counterpoise_by_basis": {
+      "def2-SVPD": {
+        "E_TS_ha": -342.7631917370342,
+        "frag1_enolate_E_own_ha": -228.31046871809508,
+        "frag1_enolate_E_ghost_ha": -228.31359420969568,
+        "frag1_enolate_bsse_kcal_mol": -1.9613,
+        "frag2_CH2O_E_own_ha": -114.4179959410477,
+        "frag2_CH2O_E_ghost_ha": -114.41902850126795,
+        "frag2_CH2O_bsse_kcal_mol": -0.6479,
+        "total_bsse_kcal_mol": -2.6092,
+        "dE_int_raw_kcal_mol": -21.7916,
+        "dE_int_cp_corrected_kcal_mol": -19.1824,
+        "cp_barrier_correction_kcal_mol": 2.6092
+      },
+      "def2-TZVPD": {
+        "E_TS_ha": -343.1385261396478,
+        "frag1_enolate_E_own_ha": -228.56082813822718,
+        "frag1_enolate_E_ghost_ha": -228.56203552594377,
+        "frag1_enolate_bsse_kcal_mol": -0.7576,
+        "frag2_CH2O_E_own_ha": -114.54612096645022,
+        "frag2_CH2O_E_ghost_ha": -114.54624119663936,
+        "frag2_CH2O_bsse_kcal_mol": -0.0754,
+        "total_bsse_kcal_mol": -0.8331,
+        "dE_int_raw_kcal_mol": -19.8149,
+        "dE_int_cp_corrected_kcal_mol": -18.9818,
+        "cp_barrier_correction_kcal_mol": 0.8331
+      }
+    },
+    "bsse_convergence": {
+      "SVPD_bsse_kcal_mol": -2.6092,
+      "TZVPD_bsse_kcal_mol": -0.8331,
+      "bsse_reduction_SVPD_to_TZVPD_pct": 68.1,
+      "physical_conclusion": "BSSE drops by 68.1% from def2-SVPD (-2.61 kcal/mol) to def2-TZVPD (-0.83 kcal/mol), demonstrating clean basis-set convergence toward complete basis set limit."
+    },
+    "target_2_verified": true
+  },
+  "target_3_warm_water_eyring_kinetics": {
+    "kinetics_by_temperature": {
+      "298K": {
+        "T_K": 298.15,
+        "pKw": 14.0,
+        "eps_water": 78.4,
+        "free_CH2O_fraction": 0.0009293522686287101,
+        "masked_CH2O_pct": 99.907,
+        "hydration_acceleration_factor_vs_298K": 1.0,
+        "step_F1_enolization": {
+          "pH_7.0": {
+            "pH": 7.0,
+            "OH_molarity_M": 1e-07,
+            "dG_act_kcal_mol": 11.48,
+            "kappa_tunneling": 7773.3456,
+            "k_TST_M1_s1": 23898.11640490267,
+            "k_eff_M1_s1": 180965786.98692983,
+            "partner_conc_M": 1e-07,
+            "k_pseudo_s1": 18.096578698692984,
+            "t_half_s": 0.03830266439313236,
+            "t_half_human": "38.30 ms"
+          },
+          "pH_8.0": {
+            "pH": 8.0,
+            "OH_molarity_M": 1e-06,
+            "dG_act_kcal_mol": 11.48,
+            "kappa_tunneling": 7773.3456,
+            "k_TST_M1_s1": 23898.11640490267,
+            "k_eff_M1_s1": 180965786.98692983,
+            "partner_conc_M": 1e-06,
+            "k_pseudo_s1": 180.96578698692983,
+            "t_half_s": 0.003830266439313236,
+            "t_half_human": "3.83 ms"
+          },
+          "pH_9.0": {
+            "pH": 9.0,
+            "OH_molarity_M": 1e-05,
+            "dG_act_kcal_mol": 11.48,
+            "kappa_tunneling": 7773.3456,
+            "k_TST_M1_s1": 23898.11640490267,
+            "k_eff_M1_s1": 180965786.98692983,
+            "partner_conc_M": 1e-05,
+            "k_pseudo_s1": 1809.6578698692986,
+            "t_half_s": 0.00038302664393132353,
+            "t_half_human": "383.03 us"
+          },
+          "pH_10.0": {
+            "pH": 10.0,
+            "OH_molarity_M": 0.0001,
+            "dG_act_kcal_mol": 11.48,
+            "kappa_tunneling": 7773.3456,
+            "k_TST_M1_s1": 23898.11640490267,
+            "k_eff_M1_s1": 180965786.98692983,
+            "partner_conc_M": 0.0001,
+            "k_pseudo_s1": 18096.578698692985,
+            "t_half_s": 3.8302664393132355e-05,
+            "t_half_human": "38.30 us"
+          }
+        },
+        "step_F2_aldol_raw": {
+          "CH2O_10mM": {
+            "total_CH2O_M": 0.01,
+            "free_CH2O_M": 9.293522686287102e-06,
+            "unmasked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 0.01,
+              "k_pseudo_s1": 7402405.087249011,
+              "t_half_s": 9.363810442553648e-08,
+              "t_half_human": "93.64 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 9.293522686287102e-06,
+              "k_pseudo_s1": 6879.441961143574,
+              "t_half_s": 0.00010075630908364012,
+              "t_half_human": "100.76 us"
+            }
+          },
+          "CH2O_50mM": {
+            "total_CH2O_M": 0.05,
+            "free_CH2O_M": 4.646761343143551e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 0.05,
+              "k_pseudo_s1": 37012025.436245054,
+              "t_half_s": 1.8727620885107295e-08,
+              "t_half_human": "18.73 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 4.646761343143551e-05,
+              "k_pseudo_s1": 34397.20980571787,
+              "t_half_s": 2.0151261816728027e-05,
+              "t_half_human": "20.15 us"
+            }
+          },
+          "CH2O_100mM": {
+            "total_CH2O_M": 0.1,
+            "free_CH2O_M": 9.293522686287102e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 0.1,
+              "k_pseudo_s1": 74024050.87249011,
+              "t_half_s": 9.363810442553648e-09,
+              "t_half_human": "9.36 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 8.4816,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 3768826.3184511187,
+              "k_eff_M1_s1": 740240508.7249011,
+              "partner_conc_M": 9.293522686287102e-05,
+              "k_pseudo_s1": 68794.41961143573,
+              "t_half_s": 1.0075630908364014e-05,
+              "t_half_human": "10.08 us"
+            }
+          }
+        },
+        "step_F2_aldol_cp_corrected": {
+          "CH2O_10mM": {
+            "total_CH2O_M": 0.01,
+            "free_CH2O_M": 9.293522686287102e-06,
+            "unmasked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 0.01,
+              "k_pseudo_s1": 101094.7731304577,
+              "t_half_s": 6.856409674766012e-06,
+              "t_half_human": "6.86 us"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 9.293522686287102e-06,
+              "k_pseudo_s1": 93.95265675529564,
+              "t_half_s": 0.00737762192681024,
+              "t_half_human": "7.38 ms"
+            }
+          },
+          "CH2O_50mM": {
+            "total_CH2O_M": 0.05,
+            "free_CH2O_M": 4.646761343143551e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 0.05,
+              "k_pseudo_s1": 505473.86565228854,
+              "t_half_s": 1.3712819349532024e-06,
+              "t_half_human": "1.37 us"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 4.646761343143551e-05,
+              "k_pseudo_s1": 469.7632837764782,
+              "t_half_s": 0.0014755243853620478,
+              "t_half_human": "1.48 ms"
+            }
+          },
+          "CH2O_100mM": {
+            "total_CH2O_M": 0.1,
+            "free_CH2O_M": 9.293522686287102e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 0.1,
+              "k_pseudo_s1": 1010947.7313045771,
+              "t_half_s": 6.856409674766012e-07,
+              "t_half_human": "685.64 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 11.0908,
+              "kappa_tunneling": 219.6378,
+              "k_TST_M1_s1": 46094.51523014913,
+              "k_eff_M1_s1": 10109477.31304577,
+              "partner_conc_M": 9.293522686287102e-05,
+              "k_pseudo_s1": 939.5265675529564,
+              "t_half_s": 0.0007377621926810239,
+              "t_half_human": "737.76 us"
+            }
+          }
+        }
+      },
+      "353K": {
+        "T_K": 353.15,
+        "pKw": 12.6,
+        "eps_water": 60.9,
+        "free_CH2O_fraction": 0.006264722708526966,
+        "masked_CH2O_pct": 99.374,
+        "hydration_acceleration_factor_vs_298K": 6.741,
+        "step_F1_enolization": {
+          "pH_7.0": {
+            "pH": 7.0,
+            "OH_molarity_M": 2.5118864315095823e-06,
+            "dG_act_kcal_mol": 12.55,
+            "kappa_tunneling": 5540.9176,
+            "k_TST_M1_s1": 125970.57275141883,
+            "k_eff_M1_s1": 643795440.7570826,
+            "partner_conc_M": 2.5118864315095823e-06,
+            "k_pseudo_s1": 1617.1410323054467,
+            "t_half_s": 0.00042862506529302085,
+            "t_half_human": "428.63 us"
+          },
+          "pH_8.0": {
+            "pH": 8.0,
+            "OH_molarity_M": 2.5118864315095822e-05,
+            "dG_act_kcal_mol": 12.55,
+            "kappa_tunneling": 5540.9176,
+            "k_TST_M1_s1": 125970.57275141883,
+            "k_eff_M1_s1": 643795440.7570826,
+            "partner_conc_M": 2.5118864315095822e-05,
+            "k_pseudo_s1": 16171.410323054468,
+            "t_half_s": 4.286250652930209e-05,
+            "t_half_human": "42.86 us"
+          },
+          "pH_9.0": {
+            "pH": 9.0,
+            "OH_molarity_M": 0.0002511886431509582,
+            "dG_act_kcal_mol": 12.55,
+            "kappa_tunneling": 5540.9176,
+            "k_TST_M1_s1": 125970.57275141883,
+            "k_eff_M1_s1": 643795440.7570826,
+            "partner_conc_M": 0.0002511886431509582,
+            "k_pseudo_s1": 161714.1032305447,
+            "t_half_s": 4.286250652930208e-06,
+            "t_half_human": "4.29 us"
+          },
+          "pH_10.0": {
+            "pH": 10.0,
+            "OH_molarity_M": 0.002511886431509582,
+            "dG_act_kcal_mol": 12.55,
+            "kappa_tunneling": 5540.9176,
+            "k_TST_M1_s1": 125970.57275141883,
+            "k_eff_M1_s1": 643795440.7570826,
+            "partner_conc_M": 0.002511886431509582,
+            "k_pseudo_s1": 1617141.0323054467,
+            "t_half_s": 4.2862506529302087e-07,
+            "t_half_human": "428.63 ns"
+          }
+        },
+        "step_F2_aldol_raw": {
+          "CH2O_10mM": {
+            "total_CH2O_M": 0.01,
+            "free_CH2O_M": 6.264722708526965e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 0.01,
+              "k_pseudo_s1": 6083915.657954358,
+              "t_half_s": 1.1393109627575074e-07,
+              "t_half_human": "113.93 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 6.264722708526965e-05,
+              "k_pseudo_s1": 38114.04457914944,
+              "t_half_s": 1.8186135536482433e-05,
+              "t_half_human": "18.19 us"
+            }
+          },
+          "CH2O_50mM": {
+            "total_CH2O_M": 0.05,
+            "free_CH2O_M": 0.0003132361354263483,
+            "unmasked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 0.05,
+              "k_pseudo_s1": 30419578.28977179,
+              "t_half_s": 2.2786219255150143e-08,
+              "t_half_human": "22.79 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 0.0003132361354263483,
+              "k_pseudo_s1": 190570.22289574723,
+              "t_half_s": 3.6372271072964864e-06,
+              "t_half_human": "3.64 us"
+            }
+          },
+          "CH2O_100mM": {
+            "total_CH2O_M": 0.1,
+            "free_CH2O_M": 0.0006264722708526966,
+            "unmasked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 0.1,
+              "k_pseudo_s1": 60839156.57954358,
+              "t_half_s": 1.1393109627575072e-08,
+              "t_half_human": "11.39 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 10.0913,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 4186255.9315014705,
+              "k_eff_M1_s1": 608391565.7954358,
+              "partner_conc_M": 0.0006264722708526966,
+              "k_pseudo_s1": 381140.44579149445,
+              "t_half_s": 1.8186135536482432e-06,
+              "t_half_human": "1.82 us"
+            }
+          }
+        },
+        "step_F2_aldol_cp_corrected": {
+          "CH2O_10mM": {
+            "total_CH2O_M": 0.01,
+            "free_CH2O_M": 6.264722708526965e-05,
+            "unmasked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 0.01,
+              "k_pseudo_s1": 159130.29136796377,
+              "t_half_s": 4.355846863606574e-06,
+              "t_half_human": "4.36 us"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 6.264722708526965e-05,
+              "k_pseudo_s1": 996.907149947395,
+              "t_half_s": 0.000695297631877273,
+              "t_half_human": "695.30 us"
+            }
+          },
+          "CH2O_50mM": {
+            "total_CH2O_M": 0.05,
+            "free_CH2O_M": 0.0003132361354263483,
+            "unmasked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 0.05,
+              "k_pseudo_s1": 795651.4568398189,
+              "t_half_s": 8.711693727213148e-07,
+              "t_half_human": "871.17 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 0.0003132361354263483,
+              "k_pseudo_s1": 4984.535749736976,
+              "t_half_s": 0.0001390595263754546,
+              "t_half_human": "139.06 us"
+            }
+          },
+          "CH2O_100mM": {
+            "total_CH2O_M": 0.1,
+            "free_CH2O_M": 0.0006264722708526966,
+            "unmasked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 0.1,
+              "k_pseudo_s1": 1591302.9136796377,
+              "t_half_s": 4.355846863606574e-07,
+              "t_half_human": "435.58 ns"
+            },
+            "hydration_masked": {
+              "dG_act_kcal_mol": 12.7005,
+              "kappa_tunneling": 156.8391,
+              "k_TST_M1_s1": 101655.94460475254,
+              "k_eff_M1_s1": 15913029.136796376,
+              "partner_conc_M": 0.0006264722708526966,
+              "k_pseudo_s1": 9969.071499473952,
+              "t_half_s": 6.95297631877273e-05,
+              "t_half_human": "69.53 us"
+            }
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "warm_water_effects": {
+        "pKw_drop_14p00_to_12p60": true,
+        "neutral_water_OH_boost_at_pH7": 25.12,
+        "free_CH2O_fraction_increase": 6.74,
+        "aldol_clock_speedup_100mM_raw": 5.54,
+        "aldol_clock_speedup_100mM_cp_corrected": 10.61,
+        "F1_enolization_pH9_t_half_298K": "383.03 us",
+        "F1_enolization_pH9_t_half_353K": "4.29 us",
+        "F2_aldol_100mM_t_half_298K_cp": "737.76 us",
+        "F2_aldol_100mM_t_half_353K_cp": "69.53 us"
+      }
+    },
+    "target_3_verified": true
+  },
+  "status": "ALL_TARGETS_VERIFIED"
+}

@@ -1,0 +1,19 @@
+{
+  "basis": "def2-SVPD",
+  "n_ao": 169,
+  "E_DF_B3LYP_ha": -342.76319173701114,
+  "E_RHF_ha": -340.7960403152169,
+  "E_CCSD_ha": -341.8575106009296,
+  "E_CCSD_T_ha": -341.90083958537593,
+  "E_triples_ha": -0.04332898444634564,
+  "n_frozen_core": 6,
+  "n_occ_corr": 18,
+  "T1_diagnostic": 0.020307,
+  "max_abs_t1": 0.030549,
+  "single_ref_valid_0p025": true,
+  "wall_s_dft": 31.14,
+  "wall_s_hf": 16.51,
+  "wall_s_ccsd": 399.65,
+  "wall_s_triples": 367.08,
+  "wall_s_total": 797.87
+}

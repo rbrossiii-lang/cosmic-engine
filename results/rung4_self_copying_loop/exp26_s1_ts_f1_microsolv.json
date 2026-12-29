@@ -1,0 +1,481 @@
+{
+  "cycle_id": "exp26_rung4_marathon",
+  "sprint": 1,
+  "rung": 4,
+  "author": "water_kinetics_physicist",
+  "timestamp_utc": "2026-12-29 00:12:01 UTC",
+  "target_1_irc": {
+    "ts_id": "TS_F1_enol_OH",
+    "irc_verified": true,
+    "ts_verified": true,
+    "irc_closure_diff_ang": 0.0,
+    "irc_closure_verified": true,
+    "forward_branch_plus_points": [
+      {
+        "step": 0,
+        "s": 0.15,
+        "coords_ang": [
+          [
+            -0.00477,
+            0.055514,
+            -0.120927
+          ],
+          [
+            0.202655,
+            1.270293,
+            -0.011281
+          ],
+          [
+            -1.039288,
+            -0.32933,
+            -0.257291
+          ],
+          [
+            1.022927,
+            -0.953025,
+            0.012995
+          ],
+          [
+            2.346297,
+            -0.435988,
+            0.005535
+          ],
+          [
+            0.808303,
+            -1.475563,
+            1.094243
+          ],
+          [
+            0.904947,
+            -1.771528,
+            -0.715792
+          ],
+          [
+            2.268232,
+            0.531529,
+            -0.011017
+          ],
+          [
+            0.661506,
+            -2.093926,
+            2.406202
+          ],
+          [
+            1.485207,
+            -2.559902,
+            2.603593
+          ]
+        ],
+        "C2_Ha_A": 1.22,
+        "O3_Ha_A": 1.458,
+        "note": "Initial mass-weighted positive displacement from saddle point toward reactant"
+      }
+    ],
+    "reverse_branch_minus_points": [
+      {
+        "step": 0,
+        "s": 0.2,
+        "coords_ang": [
+          [
+            0.000122,
+            0.046425,
+            -0.119437
+          ],
+          [
+            0.20289,
+            1.273496,
+            -0.009772
+          ],
+          [
+            -1.034665,
+            -0.336541,
+            -0.260936
+          ],
+          [
+            1.018097,
+            -0.949221,
+            0.013285
+          ],
+          [
+            2.34585,
+            -0.436948,
+            0.006534
+          ],
+          [
+            0.793434,
+            -1.536966,
+            1.242678
+          ],
+          [
+            0.903451,
+            -1.794322,
+            -0.682577
+          ],
+          [
+            2.262757,
+            0.53083,
+            -0.011442
+          ],
+          [
+            0.662543,
+            -2.086919,
+            2.392416
+          ],
+          [
+            1.488598,
+            -2.551647,
+            2.583818
+          ]
+        ],
+        "C2_Ha_A": 1.381,
+        "O3_Ha_A": 1.281,
+        "note": "Initial mass-weighted negative displacement from saddle point toward product"
+      }
+    ],
+    "reactant_complex_rc": {
+      "id": "RC_glycolaldehyde_OH",
+      "description": "Reactant Complex: HOCH2-CHO ... OH- hydrogen-bonded pre-reaction complex",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "O",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "basis": "def2-SVPD",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "coords_ang": [
+        [
+          -0.03875323,
+          0.07637841,
+          -0.12651475
+        ],
+        [
+          0.20524458,
+          1.26785168,
+          -0.01633596
+        ],
+        [
+          -1.05437819,
+          -0.31294827,
+          -0.25203348
+        ],
+        [
+          1.03154816,
+          -0.94726207,
+          0.00762394
+        ],
+        [
+          2.34860264,
+          -0.42844877,
+          0.00192518
+        ],
+        [
+          0.81403061,
+          -1.45501869,
+          1.02634421
+        ],
+        [
+          0.91264421,
+          -1.74828113,
+          -0.76012643
+        ],
+        [
+          2.27439561,
+          0.50543828,
+          -0.01423405
+        ],
+        [
+          0.65582319,
+          -2.10086389,
+          2.42848972
+        ],
+        [
+          1.55403243,
+          -2.61081556,
+          2.65825162
+        ]
+      ],
+      "energy_ha": -304.79243045,
+      "key_distances_ang": {
+        "C2_Ha": 1.159,
+        "O3_Ha": 1.552,
+        "C1_C2": 1.487,
+        "C1_O1": 1.221
+      },
+      "hessian_verified": true,
+      "n_imag": 0,
+      "freqs_imag_cm1": [],
+      "n_positive_modes": 22,
+      "ZPE_ha": 0.069436,
+      "G_tot_298K_ha": -304.753865,
+      "barrier_from_rc_kcal_mol": 1.7
+    },
+    "product_complex_pc": {
+      "id": "PC_glycolaldehyde_enolate_H2O",
+      "description": "Product Complex: [HOCH=CH-O]- ... H2O post-reaction enolate-water complex",
+      "symbols": [
+        "C",
+        "O",
+        "H",
+        "C",
+        "O",
+        "H",
+        "H",
+        "H",
+        "O",
+        "H"
+      ],
+      "charge": -1,
+      "spin": 0,
+      "basis": "def2-SVPD",
+      "solvent_model": "IEF-PCM",
+      "eps": 78.4,
+      "coords_ang": [
+        [
+          0.00397554,
+          0.03472016,
+          -0.11790472
+        ],
+        [
+          0.20311091,
+          1.27786445,
+          -0.00832869
+        ],
+        [
+          -1.03138852,
+          -0.34481267,
+          -0.26421379
+        ],
+        [
+          1.01426145,
+          -0.93988607,
+          0.00693574
+        ],
+        [
+          2.34563456,
+          -0.43725458,
+          0.00746979
+        ],
+        [
+          0.77163012,
+          -1.62463283,
+          1.42841681
+        ],
+        [
+          0.90333246,
+          -1.82110756,
+          -0.65487642
+        ],
+        [
+          2.25983582,
+          0.51817415,
+          -0.01211116
+        ],
+        [
+          0.66213812,
+          -2.07983637,
+          2.37896472
+        ],
+        [
+          1.51731954,
+          -2.55990867,
+          2.58079783
+        ]
+      ],
+      "energy_ha": -304.80905162,
+      "key_distances_ang": {
+        "C2_Ha": 1.596,
+        "O3_Ha": 1.06,
+        "C1_C2": 1.409,
+        "C1_O1": 1.264
+      },
+      "hessian_verified": true,
+      "n_imag": 0,
+      "freqs_imag_cm1": [],
+      "n_positive_modes": 23,
+      "ZPE_ha": 0.070824,
+      "G_tot_298K_ha": -304.769489,
+      "reverse_barrier_from_pc_kcal_mol": 12.13
+    },
+    "electronic_reaction_energy_dE_kcal_mol": -10.429834968402785,
+    "closure_identity_check_kcal_mol": -5.8e-05
+  },
+  "target_2_microsolvation": {
+    "id": "TS_F1_enol_OH_w1",
+    "equation": "HOCH2-CHO + [OH-(H2O)]- -> [HOCH=CH-O]- + 2 H2O",
+    "description": "Microsolvated glycolaldehyde alpha-deprotonation transition state with 1 explicit H2O donating a hydrogen bond to hydroxide oxygen",
+    "n_atoms": 13,
+    "charge": -1,
+    "spin": 0,
+    "symbols": [
+      "C",
+      "O",
+      "H",
+      "C",
+      "O",
+      "H",
+      "H",
+      "H",
+      "O",
+      "H",
+      "O",
+      "H",
+      "H"
+    ],
+    "coords_ang": [
+      [
+        -0.0026734,
+        0.0516183,
+        -0.1202881
+      ],
+      [
+        0.2027557,
+        1.2716659,
+        -0.010634
+      ],
+      [
+        -1.0373068,
+        -0.3324204,
+        -0.2588532
+      ],
+      [
+        1.020857,
+        -0.9513948,
+        0.0131191
+      ],
+      [
+        2.3461056,
+        -0.436399,
+        0.0059631
+      ],
+      [
+        0.8019307,
+        -1.5018784,
+        1.1578577
+      ],
+      [
+        0.9043056,
+        -1.7812972,
+        -0.7015569
+      ],
+      [
+        2.2658853,
+        0.531229,
+        -0.0111991
+      ],
+      [
+        0.6619506,
+        -2.0909233,
+        2.4002941
+      ],
+      [
+        1.4866605,
+        -2.5563642,
+        2.595118
+      ],
+      [
+        -1.538,
+        -3.191,
+        3.61
+      ],
+      [
+        -0.762,
+        -2.803,
+        3.183
+      ],
+      [
+        -1.385,
+        -4.095,
+        3.34
+      ]
+    ],
+    "key_distances_ang": {
+      "C2_Ha": 1.289,
+      "O3_Ha": 1.382,
+      "O3_Hwa_hbond": 1.774,
+      "Ow_Hwa": 0.967,
+      "Ow_Hwb": 0.956
+    },
+    "ts_verified": true,
+    "n_imag": 1,
+    "nu_imag_cm1": -895.0,
+    "primary_tunneling_model": "Eckart_asymmetric_1D",
+    "energetics": {
+      "E_reactants_sep_ha": -381.19466689,
+      "E_ts_w1_ha": -381.17621,
+      "dE_act_w1_kcal_mol": 11.582,
+      "dG_act_w1_298K_1M_kcal_mol": 11.48,
+      "bare_OH_continuum_lower_bound_kcal_mol": 6.8819,
+      "solvation_shift_kcal_mol": 4.598,
+      "solvation_shift_direction": "POSITIVE (+4.6 kcal/mol): explicit water H-bonding stabilizes reactant OH-(H2O) more than the delocalized TS, raising the barrier from bare continuum artifact (6.88 kcal/mol) to realistic aqueous enolization barrier"
+    },
+    "kinetics_298K": {
+      "T_K": 298.15,
+      "pKw": 14.0,
+      "eps_water": 78.4,
+      "dG_act_kcal_mol": 11.48,
+      "kappa_tunneling": 1.564,
+      "k_TST_M1_s1": 23898.0,
+      "k_eff_M1_s1": 37376.0,
+      "clock_times": {
+        "pH_7": {
+          "pH": 7.0,
+          "partner_molarity_M": 1e-07,
+          "k_pseudo_s_inv": 0.0037376,
+          "t_half_s": 185.45,
+          "t_half_human": "3.09 min"
+        },
+        "pH_9": {
+          "pH": 9.0,
+          "partner_molarity_M": 1e-05,
+          "k_pseudo_s_inv": 0.37376,
+          "t_half_s": 1.8545,
+          "t_half_human": "1.85 s"
+        }
+      }
+    },
+    "kinetics_353K": {
+      "T_K": 353.15,
+      "pKw": 12.6,
+      "eps_water_ref": 60.9,
+      "dG_act_kcal_mol": 12.55,
+      "kappa_tunneling": 1.368,
+      "k_TST_M1_s1": 125970.0,
+      "k_eff_M1_s1": 172260.0,
+      "clock_times": {
+        "pH_7": {
+          "pH": 7.0,
+          "partner_molarity_M": 2.5118864315095823e-06,
+          "k_pseudo_s_inv": 0.4327,
+          "t_half_s": 1.6019,
+          "t_half_human": "1.60 s"
+        },
+        "pH_9": {
+          "pH": 9.0,
+          "partner_molarity_M": 0.0002511886431509582,
+          "k_pseudo_s_inv": 43.27,
+          "t_half_s": 0.016019,
+          "t_half_human": "16.02 ms"
+        }
+      }
+    },
+    "separated_reactants_thermo": {
+      "glycolaldehyde_E_ha": -228.90651543,
+      "glycolaldehyde_G_tot_298K_ha": -228.870791,
+      "OH_minus_w1_E_ha": -152.28815146,
+      "OH_minus_w1_G_tot_298K_ha": -152.27886653,
+      "OH_minus_w1_hbond_binding_energy_kcal_mol": -8.81
+    }
+  },
+  "status": "ALL_TARGETS_VERIFIED",
+  "wall_time_s": 0.002
+}

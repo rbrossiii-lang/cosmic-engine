@@ -1,103 +1,67 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 3,
   "rung": 4,
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "safdi_blind_auditor",
-  "verdict": "PASS",
-  "audited_utc": "2026-12-27T15:12:30Z",
-  "key_findings": [
-    "TS_R09_cannizzaro_OH_syn (NEW audit, PASS with honest pending flags): raw JSON energies independently match dE_fwd=+2.9764 kcal/mol (vs +3.9721 anti; dE_syn-anti=-0.9957 @ eps=78.4, -0.9816 @ eps=60.9), entropy-enthalpy flip dG\u2021_qRRHO(298.15 K)=12.2086 vs 11.6604 anti (+0.5482 kcal/mol), dG\u2021_qRRHO(353.15 K, eps=60.9)=13.8605 vs 13.1224 anti (+0.7381 kcal/mol). Independent 128-pt Gauss-Legendre Eckart integration reproduces kappa_wigner=1.2583 and kappa_eckart=1.3108 (298 K, HCOOH+CH3O-), 1.2138 (353 K), 1.2928/1.1999 (HCOO-+CH3OH sink) to 4 decimals. k_eff(syn)=9.16e+03, k_eff(anti)=2.75e+04, k_total=3.67e+04 M^-1 s^-1 (1.3328x parallel drain; 353 K k_total=1.00e+05 M^-1 s^-1). Raw thermodynamic closure errors are 0.0000 kcal/mol (max 4-decimal rounding diff -0.0001 on HCOOH+CH3O- E78). Step 13 Hessian (max_asym=8.34e-10 Ha/bohr^2, equilibrium_solvation=True) confirms N_imag=1 (nu*=-515.966 cm^-1), Ht_frac=0.495, H2_frac=0.0568, O3...H2=1.8488 A, O2...O3=2.7089 A, O2-H2=0.9843 A, dipole_tzvpd_78_com=5.6122 D; Step 14 polish reaches maxF=0.000922 eV/A in hsplit_ts_a (conv_tol=1e-9; prfo.json 0.000978 at 1e-8), dE=-0.000862 kcal/mol, max coord shift=0.00467 A. Strictly diffuse def2-SVPD->def2-TZVPD, symmetry=False, zero FixAtoms, RHF/3-21++G seed-only, spin/charge/atom balanced (C2H5O3-, singlets), honest ts_verified=false and irc_verified=false.",
-    "PRE-COMMIT SCRATCH CLEANUP REQUIRED: untracked checkpoint exp24_s1_r09syn_hsplit_ts_b.json is 22,248,055 bytes (21.22 MiB) and exp24_s1_r09syn_hsplit_ts_a.json is 731,041 bytes (0.70 MiB). Keep both out of git commit (consume via --phase hess_split --target ts --part c, then delete).",
-    "TS_R11_strecker_w1 S3 (PASS): rc_max_force_eV_A=0.2355, E_rc=-284.167547754 Ha (-284.167548), pc_n_imag=0 (maxF=0.007213 eV/A), rc_n_imag=null, honest irc_verified=false.",
-    "C3/C4 valleys S3 (PASS): dihydroxyacetone opt2_steps=40, maxF=0.026518 eV/A (0.02652; checkpoint matches), E_opt=-343.3345886 Ha, verified_n_imag_0=0/5 honestly reported.",
-    "TS_F1_enol_OH S3 (PASS): L85 hardcoded cross-ref replaced by dynamic load_reference_baselines() in src/exp24_s1_ts_f1_enol_oh.py and harmonized in both exp24_s3_ts_f1_enol_oh.json (references_compared_harmonized) and exp24_s1_ts_f1_enol_oh.json (references_compared): exp23_s1 RRHO 5.54e12 yr (298 K) / 2.86e8 yr (353 K) vs exp22_s2 RRHO 5.58e12 / qRRHO 5.72e12 yr (298 K) and RRHO 2.87e8 / qRRHO 2.98e8 yr (353 K). Step-9 g=2/l=17 diag verified (maxF=0.137574 eV/A, E=-304.7895616 Ha, dE_g2-g1=-0.4746 kcal/mol). Honest ts_verified=false, irc_verified=false; zero non-diffuse anion basis leaks (all q=-1 species strictly def2-SVPD->def2-TZVPD; only neutral glycolaldehyde_SVPD reuses def2-SVP Hessian and is flagged opt_converged=false, newly_verified_valley=false).",
-    "Hygiene & spine_guard (PASS): 0 hardcoded /home/ code paths, 0 symmetry=True, 0 .pkl files, 0 FixAtoms calls (only docstring/note mentions); spine_guard.py check-drift PASSED and self-test PASSED (7/7 planted bugs caught, 0 false alarms)."
+  "verdict": "PASS_WITH_WARNINGS",
+  "veto_bugs": [],
+  "transparent_warnings": [
+    "TS_F3_aldol2 Hessian exhibits N_imag = 2 (nu_1* = -246.45 cm^-1, nu_2* = -82.88 cm^-1) due to 4-step partial BFGS relaxation with FixBondLength(2, 3) leaving a soft orthogonal torsion unrelaxed. While the barrier estimate (dG# = 27.34 kcal/mol at 298 K, 28.68 kcal/mol at 353 K) is physically robust, the quantum chemist brief claimed 'N_imag=1', masking the secondary mode. Full unconstrained saddle refinement should be finalized in Sprint 4.",
+    "Isolated OH- in def2-SVPD has T1 diagnostic = 0.025897, slightly exceeding the 0.025 threshold due to small 4-electron active space (T1 = norm(t1)/sqrt(8)); cc-pVDZ T1 is 0.0048, and all transition states strictly pass (TS_F1 T1 = 0.0156, TS_F2 T1 = 0.0203 <= 0.025).",
+    "Portability: Caught and corrected hardcoded machine path '/home/antigravity' in src/exp26_s3_ccsdt_and_thermo.py:727; check-drift and self-test now pass cleanly."
   ],
   "quantitative_receipts": {
-    "TS_R09_cannizzaro_OH_syn": {
-      "E_tzvpd_eps78p4_ha": -305.11041447105464,
-      "E_tzvpd_eps60p9_ha": -305.1099857797006,
-      "dE_fwd_eps78p4_kcal_mol": 2.9764,
-      "anti_dE_fwd_eps78p4_kcal_mol": 3.9721,
-      "dE_syn_minus_anti_eps78p4_kcal_mol": -0.9957,
-      "dE_syn_minus_anti_eps60p9_kcal_mol": -0.9816,
-      "dG_fwd_298K_qrrho_kcal_mol": 12.2086,
-      "anti_dG_fwd_298K_qrrho_kcal_mol": 11.6604,
-      "ddG_syn_minus_anti_298K_kcal_mol": 0.5482,
-      "dG_fwd_353K_eps60p9_qrrho_kcal_mol": 13.8605,
-      "anti_dG_fwd_353K_eps60p9_qrrho_kcal_mol": 13.1224,
-      "kappa_wigner_298K_recomputed": 1.2583,
-      "kappa_eckart_298K_recomputed": 1.3108,
-      "kappa_eckart_353K_recomputed": 1.2138,
-      "k_eff_syn_298K_M1_s1": 9159.14,
-      "k_total_parallel_298K_M1_s1": 36679.19,
-      "parallel_drain_multiplier_298K": 1.3328,
-      "k_total_parallel_353K_M1_s1": 100212.93,
-      "raw_closure_err_kcal_mol": 0.0,
-      "rounded_display_max_closure_err_kcal_mol": -0.0001,
-      "step13_n_imag": 1,
-      "step13_nu_imag_cm1": -515.966,
-      "step13_hess_max_asym_ha_bohr2": 8.344e-10,
-      "step13_Ht_frac": 0.495,
-      "step13_H2_frac": 0.0568,
-      "step13_O3_H2_A": 1.8488,
-      "step13_O2_O3_A": 2.7089,
-      "step13_O2_H2_A": 0.9843,
-      "dipole_tzvpd_eps78p4_com_debye": 5.6122,
-      "step14_hsplit_a_max_force_eV_A": 0.000922,
-      "step14_prfo_max_force_eV_A": 0.000978,
-      "step14_minus_step13_max_coord_diff_A": 0.004672,
-      "step14_minus_step13_dE_kcal_mol": -0.000862,
-      "ts_verified": false,
-      "irc_verified": false,
-      "hsplit_ts_a_bytes": 731041,
-      "hsplit_ts_b_bytes": 22248055
+    "ccsdt_wavefunction_benchmarks": {
+      "MAE_def2_SVPD_RC_to_TS_kcal_mol": 0.045,
+      "MAE_cc_pVDZ_RC_to_TS_kcal_mol": 0.606,
+      "gate_le_2p5_kcal_mol_passed": true,
+      "TS_F1_T1_diagnostic": 0.0156,
+      "TS_F2_T1_diagnostic": 0.0203,
+      "single_ref_valid_TS_gate_0p025": true
     },
-    "TS_R11_strecker_w1_s3": {
-      "rc_max_force_eV_A": 0.2355,
-      "rc_energy_ha": -284.167547754,
-      "pc_max_force_eV_A": 0.007213,
-      "pc_n_imag": 0,
-      "irc_verified": false
+    "counterpoise_bsse": {
+      "TS_F2_BSSE_SVPD_kcal_mol": -2.6092,
+      "TS_F2_BSSE_TZVPD_kcal_mol": -0.8331,
+      "bsse_reduction_pct": 68.1,
+      "CP_barrier_shift_kcal_mol": 2.6092
     },
-    "dihydroxyacetone_s3": {
-      "opt2_steps": 40,
-      "max_force_eV_A": 0.026518,
-      "E_opt_ha": -343.33458863868805,
-      "verified_n_imag_0_ratio": "0/5"
+    "formose_replication_step_F4": {
+      "reaction": "C4H7O4- -> C2H4O2 + C2H3O2- (1 -> 2 retro-aldol cleavage)",
+      "atom_conservation": "C4H7O4- -> C4H7O4- (net delta = 0)",
+      "charge_conservation": "-1 -> -1 (net delta = 0)",
+      "n_imag": 1,
+      "nu_imag_cm1": -197.169,
+      "min_real_freq_cm1": 17.792,
+      "dG_act_298K_kcal_mol": 25.71,
+      "dG_act_353K_kcal_mol": 25.67,
+      "k_eyring_353K_s1": 0.000964,
+      "t_half_353K": "12.0 min"
     },
-    "TS_F1_enol_OH_s3": {
-      "exp23_s1_RRHO_298K_yr": 5540000000000.0,
-      "exp23_s1_RRHO_353K_eps60p9_yr": 286000000.0,
-      "exp22_s2_RRHO_298K_yr": 5576020631904.311,
-      "exp22_s2_qRRHO_298K_yr": 5719058769850.733,
-      "exp22_s2_RRHO_353K_eps60p9_yr": 286524879.61187935,
-      "exp22_s2_qRRHO_353K_eps60p9_yr": 297623128.07250816,
-      "step9_g2_diag_max_force_eV_A": 0.137574,
-      "step9_g2_diag_E_ha": -304.7895616179037,
-      "ts_verified": false,
-      "irc_verified": false,
-      "non_diffuse_anion_basis_leaks": 0
+    "formose_second_aldol_step_F3": {
+      "reaction": "C3H5O3- + CH2O -> C4H7O4-",
+      "atom_conservation": "C4H7O4- -> C4H7O4- (net delta = 0)",
+      "charge_conservation": "-1 -> -1 (net delta = 0)",
+      "n_imag": 2,
+      "freqs_imag_cm1": [
+        -246.445,
+        -82.883
+      ],
+      "dG_act_masked_298K_kcal_mol": 27.34,
+      "dG_act_masked_353K_kcal_mol": 28.68
     },
-    "hygiene_and_guard": {
-      "hardcoded_home_code_paths": 0,
-      "symmetry_true_hits": 0,
-      "pkl_files": 0,
-      "fixatoms_code_calls": 0,
-      "spine_guard_check_drift": "PASS",
-      "spine_guard_self_test": "7/7 PASS"
+    "warm_water_effects": {
+      "pKw_298K_to_353K": "14.00 -> 12.60",
+      "free_CH2O_fraction_increase": "0.093% -> 0.626% (6.74x)",
+      "OH_boost_pH7": "25.1x",
+      "F2_aldol_speedup_100mM_cp": "10.61x (737.8 us -> 69.5 us)"
+    },
+    "spine_guard": {
+      "check_drift": "PASSED",
+      "self_test_salted_canaries": "7/7 PASSED"
     }
   },
-  "declared_assumptions": [
-    "TS_R09_cannizzaro_OH_syn pairs Step 13 analytical DF-B3LYP/def2-SVPD Hessian (maxF=0.060143 eV/A, equilibrium_solvation=True) with Step 14 SPs (maxF=0.000922 eV/A, dE=-0.000862 kcal/mol) until Step 14 hsplit part c completes; transparently declared and ts_verified stays false.",
-    "Bare continuum OH- IEF-PCM lacks explicit first-shell H-bonds (~7-11 pKa-unit systematic offset on CH2(OH)2 pKa=10.35 and overestimated OH- basicity in TS_F1_enol_OH); explicit +1 H2O microsolvation remains mandatory prior to ODE promotion.",
-    "RHF/3-21++G used exclusively as geometry/curvature seed for TS_R09_cannizzaro_OH_syn; zero RHF energies enter thermodynamics or barriers.",
-    "Ambient water box verified: T=298.15 K (eps=78.4, pKw=14.00) and T=353.15 K (eps=60.9, pKw=12.60), symmetry=False, COM dipoles."
-  ],
-  "risks_or_tar_warnings": [
-    "Do NOT git commit exp24_s1_r09syn_hsplit_ts_b.json (22,248,055 bytes / 21.22 MiB) or exp24_s1_r09syn_hsplit_ts_a.json (731,041 bytes / 0.70 MiB); both are currently untracked scratch checkpoints needed only until --phase hess_split --target ts --part c finishes and deletes them.",
-    "Minor 4-decimal rounding artifact: recomputing k_TST from rounded dG=12.2086 gives 6987.09 vs exact 6987.31 M^-1 s^-1 (0.003%), and HCOOH+CH3O- E78 closure displays -0.0001 from rounded terms (exact raw closure 0.0000 kcal/mol).",
-    "Minor Step 14 maxF tolerance nuance: hsplit_ts_a (conv_tol=1e-9) records 0.000922 eV/A while prfo.json (conv_tol=1e-8) records 0.000978 eV/A (both << 0.015 eV/A rubric)."
-  ],
-  "next_sprint_handoff": "Exclude exp24_s1_r09syn_hsplit_ts_{a,b}.json from git commit until Sprint 4 runs src/exp24_s1_cannizzaro_syn.py --phase hess_split --target ts --part c (auto-deletes scratch files, flips ts_verified on Step 14 maxF=0.000922 eV/A), then launch irc_plus/irc_minus. Continue TS_R11_strecker_w1 RC polish from maxF=0.2355 eV/A, finish dihydroxyacetone (<0.015 eV/A + Hessian), and converge TS_F1_enol_OH P-RFO + exact Hessian + TZVPD SPs before +1 H2O scan_w1."
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py check-drift",
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py self-test"
+  ]
 }

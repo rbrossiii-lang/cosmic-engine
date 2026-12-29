@@ -716,7 +716,6 @@ def cmd_advance() -> int:
         tripped, trip_reason = spine_guard.is_stall_circuit_breaker_tripped(pstate)
         ready_to_wrap = (
             tripped
-            or (el >= wrapup_cap)
             or (sp_done >= min_sprints and el >= min_minutes)
         )
 

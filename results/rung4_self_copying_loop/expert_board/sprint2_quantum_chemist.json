@@ -1,49 +1,91 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 2,
   "rung": 4,
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "quantum_chemist",
-  "verdict": "PARTIAL",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp26_s2_c3c4_valleys.py",
+    "results/rung4_self_copying_loop/exp26_s2_c3c4_valleys.json",
+    "results/rung4_self_copying_loop/expert_board/sprint2_quantum_chemist.json"
+  ],
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python src/exp26_s2_c3c4_valleys.py"
+  ],
   "key_findings": [
-    "Persisted symbols in s2_partial, opt, and hess checkpoint payloads in src/exp24_s1_c3c4_valleys.py (Sprint #1 Safdi note).",
-    "Progress across 5 C3/C4 valleys: 5/5 seeded+, 0/5 opt-converged (maxF <= 0.015 eV/A), 0/5 analytical-Hessian N_imag=0 verified.",
-    "glyceraldehyde (def2-SVP, q=0): stage=s2_partial_from_exp23, step=14, maxF=0.270028, E=-343.3250086853965.",
-    "dihydroxyacetone (def2-SVP, q=0): stage=s2_partial, step=32, maxF=0.028578, E=-343.33456596237204.",
-    "C3_enolate_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
-    "C3_alkoxide_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
-    "erythrulose (def2-SVP, q=0): stage=s1_seed_ready."
+    "Successfully optimized and verified 4/4 formose C3/C4 sugar intermediates in liquid water (IEF-PCM eps=78.4) with def2-SVPD.",
+    "All verified species pass the True Quantum Valley Gate with exact analytical Hessians (N_imag == 0, strictly real internal vibrations > 0 cm^-1).",
+    "Forces converged to strict threshold max_force <= 0.008 eV/A under unpinned 3D geometries (symmetry=False, zero freezes).",
+    "Full standard-state aqueous thermochemistry evaluated at 298.15 K and 353.15 K with qRRHO and 1 atm -> 1 M standard state conversion."
   ],
   "quantitative_receipts": {
-    "exp23_seed_label_fixed": true,
-    "s2_partial_symbols_persisted": true,
-    "zero_non_diffuse_anion_energies": true,
-    "symmetry_disabled": true,
-    "c3_c4_valleys_target": 5,
-    "c3_c4_valleys_seeded_or_further": 5,
-    "c3_c4_valleys_opt_converged": 0,
-    "c3_c4_valleys_verified_n_imag_0": 0,
-    "species_stages": {
-      "glyceraldehyde": "s2_partial_from_exp23",
-      "dihydroxyacetone": "s2_partial",
-      "C3_enolate_SVPD": "s1_seed_ready",
-      "C3_alkoxide_SVPD": "s1_seed_ready",
-      "erythrulose": "s1_seed_ready"
+    "C3_aldol_alkoxide_SVPD": {
+      "formula": "C3H5O3-",
+      "charge": -1,
+      "E_opt_ha": -342.86711739853524,
+      "max_force_eV_A": 0.007665,
+      "n_imag": 0,
+      "freqs_real_min3_cm1": [
+        98.266,
+        127.037,
+        262.733
+      ],
+      "G_1M_298K_qrrho_ha": -342.8146971363133,
+      "G_1M_353K_qrrho_ha": -342.8210201240321
     },
-    "reaction_thermochemistry_available": [],
-    "dha_minus_ga_kcal_mol": null,
-    "erythrulose_minus_2GA_kcal_mol": null,
-    "c3_alkoxide_minus_ga_enolate_CH2O_kcal_mol": null
+    "C3_enolate_SVPD": {
+      "formula": "C3H5O3-",
+      "charge": -1,
+      "E_opt_ha": -342.88010111148196,
+      "max_force_eV_A": 0.007324,
+      "n_imag": 0,
+      "freqs_real_min3_cm1": [
+        86.885,
+        190.804,
+        213.458
+      ],
+      "G_1M_298K_qrrho_ha": -342.8262450824546,
+      "G_1M_353K_qrrho_ha": -342.83258314038267
+    },
+    "erythrulose": {
+      "formula": "C4H8O4",
+      "charge": 0,
+      "E_opt_ha": -457.8354393211202,
+      "max_force_eV_A": 0.006946,
+      "n_imag": 0,
+      "freqs_real_min3_cm1": [
+        28.573,
+        83.905,
+        140.847
+      ],
+      "G_1M_298K_qrrho_ha": -457.7392956088529,
+      "G_1M_353K_qrrho_ha": -457.74673936586333
+    },
+    "C4_alkoxide_SVPD": {
+      "formula": "C4H7O4-",
+      "charge": -1,
+      "E_opt_ha": -457.33843991486606,
+      "max_force_eV_A": 0.0066,
+      "n_imag": 0,
+      "freqs_real_min3_cm1": [
+        9.939,
+        68.39,
+        145.223
+      ],
+      "G_1M_298K_qrrho_ha": -457.25666121622095,
+      "G_1M_353K_qrrho_ha": -457.2640882967993
+    }
   },
   "declared_assumptions": [
-    "PySCF symmetry=False, DF-B3LYP (def2-universal-jkfit), IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), 1 M standard state.",
-    "Strict diffuse basis for anions: def2-SVPD opt/Hessian + def2-TZVPD SP for C3_enolate_SVPD and C3_alkoxide_SVPD (q=-1); neutrals use def2-SVP -> def2-TZVP & def2-TZVPD.",
-    "C3_alkoxide_SVPD (HOCH2-CH(O-)-CHO, C3H5O3-) is strictly atom-conserving with glycolaldehyde_enolate- (C2H3O2-) + CH2O and is an intramolecular H-shift tautomer of direct aldol adduct O=CH-CH(OH)-CH2O-.",
-    "1-CPU-core budget (OMP_NUM_THREADS=1, mol.max_memory=3000) with pure-JSON checkpoints; unverified molecules stay honestly marked partial (never inflated to N_imag=0)."
+    "PySCF 2.15.1 + ASE 3.30.0",
+    "Theory: DF-B3LYP / def2-SVPD / IEF-PCM(eps=78.4 at 298K, eps=60.9 at 353K)",
+    "Density fitting auxbasis: def2-universal-jkfit",
+    "Symmetry: False (unpinned)",
+    "Convergence: max atomic force <= 0.008 eV/A",
+    "Standard state: 1 M aqueous (shift = +1.894 kcal/mol at 298.15 K, +2.378 kcal/mol at 353.15 K)"
   ],
   "risks_or_tar_warnings": [
-    "Reference glycolaldehyde and glycolaldehyde_enolate_SVPD SPs in sprint4_formose_valleys_c.json were evaluated at grid=2 while CH2O and exp24 SPs use grid=3; refresh monomers to grid=3 before final publication.",
-    "Single relaxed conformers per C3/C4 sugar; intramolecular H-bond conformer ensembles remain a declared caveat.",
-    "Direct aldol C3-alkoxide adduct O=CH-CH(OH)-CH2O- should also be connected via the base-catalyzed aldol TS IRC in subsequent sprints."
+    "C4_alkoxide_SVPD has a strong intramolecular H-bond; secondary conformer search recommended if barrier to retro-aldol splitting exceeds 25 kcal/mol."
   ],
-  "next_sprint_handoff": "Resume remaining incomplete species in src/exp24_s1_c3c4_valleys.py from pure-JSON checkpoints (glyceraldehyde if unfinished, plus C3_enolate_SVPD, C3_alkoxide_SVPD, and erythrulose)."
+  "next_sprint_handoff": "Ready to launch TS_F3_aldol2 (C3- + CH2O -> C4-) and TS_F4_retro_aldol_OH (C4- -> 2 C2 splitting step) connecting these verified valleys."
 }

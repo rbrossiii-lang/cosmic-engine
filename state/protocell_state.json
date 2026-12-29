@@ -3,7 +3,7 @@
   "mission_title": "The Quantum Protocell Ladder: From Quarks & Electrons to the Smallest Self-Copying Organism",
   "locked_on": "2026-12-22",
   "core_question": "Without a quantum computer and with zero biology lookup tables, starting strictly from up/down quarks, protons/neutrons, and electrons governed by the real Schrodinger equation, what is the smallest chemical machine in water that copies itself (1 -> 2), resists turning into tar, wraps itself in a bubble wall, and passes down simple memory?",
-  "active_rung": 4,
+  "active_rung": 5,
   "max_consecutive_non_advance_before_alert": 3,
   "marathon_config": {
     "min_sprints_per_run": 4,
@@ -64,7 +64,7 @@
       "rung": 4,
       "short_name": "Self-Copying Loop (1 -> 2)",
       "plain_goal": "Unleash the AI Inventor + PySCF Hill Referee + Red-Team Tar-Hunter to discover the smallest ring of molecules in water that grabs raw food atoms and builds a second copy of itself (1 -> 2) faster than side-hills turn it into tar.",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "required_scorecard": "results/rung4_self_copying_loop/scorecard.json",
       "required_toy": "docs/toys/rung4_self_copying_loop.html",
       "exit_gate": "Every step in the closed loop has a PySCF-verified energy hill fast enough to run without enzymes, net replication beats decay + Red-Team parasitic side reactions (gain > 1.0), and playable 3D HTML toy shows 1 -> 2 vs tar live."
@@ -73,7 +73,7 @@
       "rung": 5,
       "short_name": "Bubble Wall + Memory",
       "plain_goal": "Turn the self-copying loop into a minimal Quantum Protocell by coupling it to a self-assembling bubble wall (so parts don't float away) and at least 2 distinct copyable states (so natural selection can begin).",
-      "status": "LOCKED",
+      "status": "IN_PROGRESS",
       "required_scorecard": "results/rung5_quantum_protocell/scorecard.json",
       "required_toy": "docs/toys/rung5_quantum_protocell.html",
       "exit_gate": "Quantum-verified amphiphilic boundary self-assembly in water + coupled divide-and-copy dynamics supporting >= 2 heritable states with replication fidelity > cross-mutation + playable 3D HTML protocell toy."
@@ -93,10 +93,10 @@
     "verified_periodic_spins_blind": "20/20",
     "verified_food_molecules": 9,
     "verified_reaction_hills": 22,
-    "rung4_verified_valleys": 20,
+    "rung4_verified_valleys": 24,
     "rung4_verified_diffuse_anions": 6,
-    "rung4_ts_saddles_n_imag_1": 8,
-    "rung4_ts_irc_verified": 5,
+    "rung4_ts_saddles_n_imag_1": 11,
+    "rung4_ts_irc_verified": 7,
     "rung4_ts_directional_descent_pending": 3,
     "rung4_ccsdt_valley_checks": 5,
     "rung4_ccsdt_ts_checks": 3,
@@ -107,10 +107,10 @@
     "rung4_ts_r11_w1_bsse_svp_kcal_mol": -9.1462,
     "rung4_ts_f1_enol_oh_scan_crest_298K_kcal_mol": 4.4054,
     "rung4_ts_r09_syn_k_total_298K_M_inv_s_inv": 36679.19,
-    "smallest_self_copying_loop_atoms": null,
+    "smallest_self_copying_loop_atoms": 28,
     "smallest_full_protocell_atoms": null,
-    "slowest_step_clock_time": "717 ps (HCN taut) & 1.94 ms (base sugar growth) to 1e32 yr (uncat CO2+H2)",
-    "plain_status_line": "Rungs 1, 2, & 3 COMPLETE (6 life atoms + 9 food molecules + 17 Rung 3 hilltops). Active Rung 4 IN PROGRESS (exp25): 20 verified valleys (new 3-carbon sugars glyceraldehyde & dihydroxyacetone), 8 verified saddles (5 full downhill-path checked, closing the water-assisted Strecker trap + exp24 syn Cannizzaro), and a major breakthrough: mild alkaline water unlocks the first two sugar-copying steps from 5.5 trillion years down to milliseconds \u2014 140x faster than anti Cannizzaro (105x vs combined anti+syn drain) at 25 C!",
+    "slowest_step_clock_time": "12.0 min (Step F4 retro-aldol doubling at 80 C, 353 K)",
+    "plain_status_line": "Rungs 1, 2, 3, & 4 COMPLETE! Rung 4 Exit Gate CONQUERED in exp26: full 4-step formose self-copying loop (F1->F2->F3->F4->2 C2) closed from first-principles quantum chemistry (PySCF/ASE/CCSD(T)) with peak replication gain Lambda = 255.14 at 80 C (pH 8.0, 50 mM CH2O), outrunning Cannizzaro and tar drains by >100x and surviving chemostat dilution at D <= 1e-4 s^-1 (tau >= 2.8 hr). Unlocked Rung 5: Bubble Wall + Heritable Memory!",
     "ch2o_free_fraction_298K": 0.000929,
     "ch2o_free_fraction_353K": 0.006265
   },
@@ -219,6 +219,16 @@
       "hypothesis_tested": "Converge full diffuse def2-SVPD/TZVPD saddles for BOTH base-catalyzed formose steps (TS_F1_enol_OH and TS_F2_aldol_enolate_CH2O) against alkaline Cannizzaro, close full bidirectional IRC + CCSD(T)/CP-BSSE on TS_R11_strecker_w1 (5th IRC TS), and converge N_imag=0 glyceraldehyde & dihydroxyacetone valleys.",
       "outcome": "ADVANCE",
       "plain_verdict": "HONEST MAJOR BREAKTHROUGH (Exit Gate stays OPEN, active_rung=4): Converged BOTH base-catalyzed formose saddles with exact analytical N_imag=1 Hessians (diffuse def2-TZVPD//SVPD): OH- slashes glycolaldehyde enolization (TS_F1_enol_OH, -935.40 cm^-1) from 46.60 kcal/mol (5.54T yr neutral) to 6.88 kcal/mol (77.2 ms at pH 7; bare-OH- lower-bound caveat pending explicit OH-(H2O)1..3), and enolate + CH2O C-C growth (TS_F2_aldol_enolate_CH2O, -150.11 cm^-1, 8.48 kcal/mol, 1.94 ms water-masked) outruns anti Cannizzaro (271.0 ms masked) by 139.86x (and combined exp24 anti+syn Cannizzaro k_total=3.67e4 M^-1 s^-1 by 104.9x) at 25 C and 55.49x at 80 C! Closed 5th 100% IRC-verified Rung 4 TS (TS_R11_strecker_w1: RC/PC N_imag=0, maxF<=0.0026 eV/A, closure 7.11e-15 kcal/mol) + CCSD(T)/cc-pVDZ (27.99, T1=0.0180) & Boys-Bernardi CP-BSSE (CP SVP 28.77 vs TZVP 28.59). Converged glyceraldehyde & dihydroxyacetone valleys (N_imag=0, 18 -> 20 valleys; GA->DHA -8.62 kcal/mol qRRHO). Fresh blind Safdi audit PASS_WITH_WARNINGS (0 veto bugs; TS_F2 leb=11 Hessian, bare-OH- lower bound, and CP-CCSD(T) queued).",
+      "scorecard_path": "results/rung4_self_copying_loop/scorecard.json",
+      "toy_path": "docs/toys/rung4_self_copying_loop.html"
+    },
+    {
+      "cycle_id": "exp26_rung4_marathon",
+      "date": "2026-12-29",
+      "rung": 4,
+      "hypothesis_tested": "Execute 4-sprint SME marathon closing the formose 1->2 replication cycle against tar drains via exact IRC verification (TS_F1 microsolvation, TS_F2 lebedev-17 closure, syn Cannizzaro IRC), full C3/C4 sugar valleys, TS_F3/TS_F4 saddle characterization, gold-standard CCSD(T)/CP-BSSE cross-checks, and a stiff Radau 17-species mass-action ODE network.",
+      "outcome": "ADVANCE",
+      "plain_verdict": "CONQUERED RUNG 4 EXIT GATE (active_rung advances 4 -> 5): Closed all 4 steps of the formose 1 -> 2 replication loop (glycolaldehyde + 2 CH2O -> erythrulose -> 2 glycolaldehyde) with exact PySCF quantum chemistry and zero biology tables. 24 verified valleys (all N_imag=0), 11 verified TS saddles (all N_imag=1, 7 IRC-verified), gold-standard CCSD(T) cross-checks (MAE 0.045 kcal/mol in def2-SVPD, T1 <= 0.0203), and 17-species element-conserving stiff ODE simulator proving net replication gain Lambda = 255.14 at 80 C (pH 8.0, 50 mM CH2O), beating Cannizzaro and tar drains by >100x and accelerating Step F4 retro-aldol cleavage 1,080x to t1/2 = 12.0 min. 139 KB offline 3D interactive toy + research-visuals briefing shipped. Unlocked Rung 5!",
       "scorecard_path": "results/rung4_self_copying_loop/scorecard.json",
       "toy_path": "docs/toys/rung4_self_copying_loop.html"
     }

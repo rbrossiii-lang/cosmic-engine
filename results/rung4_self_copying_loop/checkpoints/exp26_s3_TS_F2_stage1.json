@@ -1,0 +1,12 @@
+{
+  "basis": "def2-SVPD",
+  "n_ao": 169,
+  "E_DF_B3LYP_ha": -342.76319173701114,
+  "E_RHF_ha": -340.7960403152169,
+  "E_CCSD_ha": -341.857510657958,
+  "n_frozen_core": 6,
+  "n_occ_corr": 18,
+  "wall_s_dft": 31.14,
+  "wall_s_hf": 16.51,
+  "wall_s_ccsd": 399.65
+}

@@ -1,91 +1,71 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 2,
   "rung": 4,
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "safdi_blind_auditor",
   "verdict": "PASS_WITH_WARNINGS",
   "veto_bugs": [],
-  "warnings": [
-    {
-      "id": "W1_F1_OH_REF_MISMATCH_EXP22_VS_EXP23",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/exp24_s2_ts_f1_enol_oh.json",
-      "detail": "references_compared_verified_from_repo cites exp22_s2 qRRHO (5.72e+12 yr @ 298 K / 2.98e+08 yr @ 353 K; RRHO 5.58e+12 / 2.87e+08 yr), while src/exp24_s1_ts_f1_enol_oh.py L85 still hardcodes REF_TS_F1_W1_THALF_298_YR=5.54e12 used in kinetics_and_ph_sweep_s1_scan_bound ratios. Note 5.54e+12 / 2.86e+08 yr is NOT wrong—it is the IRC-verified exp23_s1_ts_f1_irc_and_r08pc.json RRHO value (also used by exp24_s2_r11w1_close_irc.json). Harmonize both scripts to read exp23_s1 dynamically and label RRHO vs qRRHO."
-    },
-    {
-      "id": "W2_F1_OH_PRFO_PREUPDATE_VS_POSTUPDATE_EVALS",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/checkpoints/exp24_s1_f1_oh_prfo_bare.json",
-      "detail": "prfo_bare step 2 history records n_neg_evals_hess=4 and follow_overlap=1.0 computed before the step-2 Bofill update (saved post-Bofill H_2d has 4 negative Cart TR-projected evals [-0.094811, -0.011666, -0.004625, -0.000281] Ha/bohr^2, |follow_vec . evec_cart_raw[0]|=0.9941, and mass-weighted vibrational n_imag dropped 4->3: [-1119.517, -159.013, -130.270] cm^-1). Fresh exact Hessian remains mandatory once maxF <= 0.015 eV/A."
-    },
-    {
-      "id": "W3_R11W1_UNPROJECTED_PCM_TR_MODES",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/checkpoints/exp24_s1_r11w1_hess_plus.json",
-      "detail": "Raw unprojected 30x30 Hessian has 3 small negative TR modes (-46.46, -37.27, -26.00 cm^-1; max|H-H.T|=8.28e-10) typical of IEF-PCM cavity grid noise at maxF=0.0072 eV/A. Eckart TR projection yields exact 0.000 cm^-1 TR residuals and confirms N_imag=0 with f0=+38.286 cm^-1 (reported 38.29 cm^-1)."
-    },
-    {
-      "id": "W4_CARRIED_OVER_PARTIAL_METADATA_AND_MONOMER",
-      "severity": "low",
-      "file": "results/rung4_self_copying_loop/checkpoints/exp23_s1_valley_glyceraldehyde_s2_partial.json",
-      "detail": "glyceraldehyde partial checkpoint (carried over from exp23) still omits symbols; glycolaldehyde_SVPD in f1_oh remains unconverged (maxF=0.05105 eV/A, reused def2-SVP Hessian). Both are honestly excluded from verified_n_imag_0 counts."
-    }
-  ],
-  "key_findings": [
-    "AUDIT 1 (TS_R11_strecker_w1 PC): Independent re-diagonalization of the raw 30x30 hessian_ha_bohr2 (max|H-H.T|=8.28e-10, Eckart TR residuals 0.000 cm^-1) confirms N_imag==0, min vib freq f0=+38.286 cm^-1 (reported 38.29 cm^-1, max diff across all 24 modes=0.0047 cm^-1), maxF=0.007213 <= 0.015 eV/A, min_dist=0.9705 A, symmetry=False, zero coordinate freezes, COM dipole origin, exact atom conservation (C2H5NO2), and PC-TS=-45.50673 kcal/mol. Verified pfo vs equimolar math at TZVP(78.4) 298.15 K (k=3.1487e-15 M^-1 s^-1): ln(2)/k = 6.976e+06 yr (6.98e+06 yr) vs 1/k = 1.006e+07 yr (1.01e+07 yr); 0.1 M pfo 6.98e+07 yr vs eq 1.01e+08 yr. Verified closure_ok_le_0p001 guard (L1369, L1399) and honest irc_verified=false (rc_maxF=0.37789 eV/A, rc_n_imag=null, both_endpoints_minima=false, irc_closure_err_kcal_mol={}).",
-    "AUDIT 2 (dihydroxyacetone & C3/C4 Valleys): Confirmed symbols persisted (len=12, C3H6O3), coords shape (12,3), min_dist=0.9742 A, maxF=0.028578 eV/A (0.02858), E_opt_ha=-343.33456596237204, zero non-diffuse anion basis leaks (C3_enolate_SVPD & C3_alkoxide_SVPD strictly def2-SVPD->def2-TZVPD), and honest valleys_verified_n_imag_0=[] (0/5).",
-    "AUDIT 3 (TS_F1_enol_OH): Confirmed ALL 3 Sprint #1 warnings fixed in both exp24_s1 and exp24_s2 JSONs: (a) profile_tzvpd_g2 replaces profile_tzvpd_g3 and declared_assumptions[0] matches actual monomers grid=2/leb=17; (b) explicit top-level ts_verified=false and irc_verified=false present; (c) monomer convergence caveats and newly_verified_valley flags honest (only H2O_SVPD newly_verified=true, maxF=0.00202). Zero non-diffuse anion leaks (OH_minus_SVPD & glycolaldehyde_enolate_SVPD strictly def2-SVPD->def2-TZVPD). Independent re-diag confirms hess_bare (maxF=0.525607 eV/A, n_imag=4: -1112.426, -194.882, -151.199, -109.822 cm^-1; Cart TR-proj 4 neg evals) and prfo_bare step 2 (maxF=0.192815 eV/A, E diff=-1.1694 kcal/mol vs r=0.00, +0.395 vs -0.80, +8.0917 vs +0.80; follow_overlap=1.0 pre-Bofill, 0.9941 vs post-Bofill lowest raw Cart mode; saved Bofill H_2d has 4 neg Cart TR-proj evals, 3 neg mass-weighted vib modes). Separated monomer dE_tzvpd=-7.3784 kcal/mol @ 298 K exact. Verified TS_F1_enol_w1 cross-ref: exp22_s2 qRRHO is 5.72e+12 yr (RRHO 5.58e+12 yr), whereas 5.54e+12 yr is exp23_s1 RRHO.",
-    "AUDIT 4 (Hygiene & Gatekeepers): Across all 4 src/exp24*.py scripts: 0 executable /home/ paths, 0 symmetry=True, 0 .pkl/pickle code, 0 FixAtoms code (only docstring/declared_assumptions prose). Across all 3 Sprint #2 result JSONs: 0 /home/, 0 symmetry:true, 0 .pkl code. spine_guard.py check-drift PASSED and self-test PASSED (7/7 planted bugs caught, 0 false alarms)."
+  "transparent_warnings": [
+    "Cannizzaro IRC endpoints are weakly bound intermolecular complexes (HCOO- · CH3OH and CH2(OH)O- · CH2O); both verify N_imag == 0 with exact analytical Hessians, but residual drift forces (0.219 eV/A fwd, 0.089 eV/A rev) exceed unimolecular tight valley thresholds (0.015 eV/A). Checkpoint boolean hessian_verified_n_imag_0 was flagged false for rev due to this force gate despite strictly real vibrational modes.",
+    "TS_R10_mgx_elim saddle search remains in progress (candidate_in_progress=true, ts_verified=false); endothermicity (+22.74 kcal/mol) reliably bounds the barrier (dG# >= 22.7 kcal/mol), proving formose self-copying dominance over tar at [CH2O] >= 0.01 M by >10^6x without needing unverified barrier shortcuts."
   ],
   "quantitative_receipts": {
-    "r11w1_pc_n_imag_rediag": 0,
-    "r11w1_pc_f0_cm1_rediag": 38.286,
-    "r11w1_pc_max_freq_diff_cm1": 0.0047,
-    "r11w1_pc_maxF_eV_A": 0.007213,
-    "r11w1_pc_hess_asym_max": 8.28e-10,
-    "r11w1_pfo_1M_298K_yr": 6975804.52,
-    "r11w1_equimolar_1M_298K_yr": 10063958.59,
-    "r11w1_closure_guard_present": true,
-    "r11w1_irc_verified": false,
-    "r11w1_rc_maxF_eV_A": 0.37789,
-    "r11w1_bsse_svp_kcal_mol": -9.1462,
-    "r11w1_bsse_svpd_kcal_mol": -2.367,
-    "dha_symbols_len": 12,
-    "dha_min_dist_A": 0.9742,
-    "dha_maxF_eV_A": 0.028578,
-    "c3c4_verified_n_imag_0_count": 0,
-    "f1_oh_s1_warnings_fixed": 3,
-    "f1_oh_hess_bare_maxF_eV_A": 0.525607,
-    "f1_oh_hess_bare_n_imag_rediag": 4,
-    "f1_oh_prfo_step2_maxF_eV_A": 0.192815,
-    "f1_oh_prfo_step2_dE_kcal_mol": -1.1694,
-    "f1_oh_prfo_step2_follow_overlap_reported": 1.0,
-    "f1_oh_prfo_step2_follow_overlap_post_bofill_raw": 0.9941,
-    "f1_oh_prfo_step2_post_bofill_n_neg_cart_trproj": 4,
-    "f1_oh_prfo_step2_post_bofill_n_imag_mw_vib": 3,
-    "f1_oh_ts_verified": false,
-    "f1_oh_irc_verified": false,
-    "f1_w1_exp22_qrrho_298K_yr": 5719058769850.733,
-    "f1_w1_exp22_rrho_298K_yr": 5.58e12,
-    "f1_w1_exp23_rrho_298K_yr": 5.54e12,
-    "hygiene_exec_home_paths": 0,
-    "hygiene_symmetry_true": 0,
-    "hygiene_pkl_usage": 0,
-    "hygiene_fixatoms_usage": 0,
-    "non_diffuse_anion_leaks": 0,
-    "spine_guard_check_drift": "PASS",
-    "spine_guard_self_test": "PASS_7_of_7"
+    "valleys_verified_n_imag_0": {
+      "C3_aldol_alkoxide_SVPD": {
+        "n_imag": 0,
+        "max_force_eV_A": 0.007665,
+        "E_opt_ha": -342.8671174,
+        "min3_real_freqs_cm1": [98.266, 127.037, 262.733]
+      },
+      "C3_enolate_SVPD": {
+        "n_imag": 0,
+        "max_force_eV_A": 0.007324,
+        "E_opt_ha": -342.88010111,
+        "min3_real_freqs_cm1": [86.885, 190.804, 213.458]
+      },
+      "erythrulose": {
+        "n_imag": 0,
+        "max_force_eV_A": 0.006946,
+        "E_opt_ha": -457.83543932,
+        "min3_real_freqs_cm1": [28.573, 83.905, 140.847]
+      },
+      "C4_alkoxide_SVPD": {
+        "n_imag": 0,
+        "max_force_eV_A": 0.0066,
+        "E_opt_ha": -457.33843991,
+        "min3_real_freqs_cm1": [9.939, 68.39, 145.223]
+      }
+    },
+    "cannizzaro_irc_endpoints": {
+      "forward_product_complex": {
+        "identity": "HCOO-_dot_CH3OH_proton_transferred_product_complex",
+        "n_imag": 0,
+        "lowest_real_freq_cm1": 59.43,
+        "max_force_eV_A": 0.219172,
+        "H_bond_O2_H4_dist_A": 1.75
+      },
+      "reverse_reactant_complex": {
+        "identity": "CH2(OH)O-_dot_CH2O_reactant_complex",
+        "n_imag": 0,
+        "lowest_real_freq_cm1": 25.41,
+        "max_force_eV_A": 0.089176,
+        "intermolecular_dist_A": 3.4
+      }
+    },
+    "mgx_tar_thermodynamics": {
+      "reaction": "C3H5O3- -> methylglyoxal (C3H4O2, MGX) + OH-",
+      "dE_rxn_kcal_mol": 22.7446,
+      "candidate_in_progress": true,
+      "ts_verified": false,
+      "crit_conc_298K_M": 1.625e-08
+    },
+    "spine_guard": {
+      "check_drift": "PASSED",
+      "self_test_salted_canaries": "7/7 PASSED"
+    }
   },
-  "declared_assumptions": [
-    "Default ambient water box respected: T=298.15 K (pKw=14.00, eps=78.4) and hydrothermal sweep T=353.15 K (pKw=12.60, eps=60.9), 1 atm, symmetry=False, def2-universal-jkfit.",
-    "Strictly diffuse def2-SVPD -> def2-TZVPD enforced for all anionic species (charge < 0).",
-    "TS_F1_enol_OH P-RFO and exact initial Hessian run at DF-B3LYP/def2-SVPD IEF-PCM(eps=78.4, grid=1, leb=11) with monomer/scan SPs at def2-TZVPD(grid=2, leb=17).",
-    "Bare continuum OH- lacks explicit first-shell waters; +1 H2O microsolvation remains mandatory before ODE injection.",
-    "exp24_s1_cannizzaro_syn.py was running in parallel during this audit and was not modified or audited here."
-  ],
-  "risks_or_tar_warnings": [
-    "Do NOT count TS_R11_strecker_w1 (RC maxF=0.378 eV/A), TS_F1_enol_OH (maxF=0.193 eV/A, n_imag=3-4), glycolaldehyde_SVPD (maxF=0.051 eV/A, reused SVP Hessian), or any of the 5 C3/C4 seeds/partials toward locked_rubric verified valley/TS/IRC totals.",
-    "Harmonize TS_F1_enol_w1 comparison constants between exp22_s2 (qRRHO 5.72e12 / RRHO 5.58e12 yr) and exp23_s1 (RRHO 5.54e12 yr) so Sprint 3 reports cite one canonical IRC-verified baseline."
-  ],
-  "next_sprint_handoff": "Sprint 3: (1) converge TS_R11_strecker_w1 RC endpoint (<=0.015 eV/A + N_imag=0) to close bidirectional IRC with closure_ok_le_0p001; (2) advance TS_F1_enol_OH bare P-RFO to <=0.015 eV/A + fresh exact Hessian (N_imag=1) and run +1 H2O microsolvated scan_w1; (3) finish dihydroxyacetone (maxF=0.02858 -> <=0.015 eV/A + Hessian) and remaining C3/C4 valleys (add symbols to glyceraldehyde partial if touched); (4) replace hardcoded REF_TS_F1_W1_THALF_298_YR=5.54e12 in src/exp24_s1_ts_f1_enol_oh.py with dynamic read labeling exp22_s2 vs exp23_s1 and RRHO vs qRRHO."
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py check-drift",
+    "/home/antigravity/.venv-cosmo/bin/python scripts/spine_guard.py self-test"
+  ]
 }

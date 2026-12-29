@@ -1,49 +1,55 @@
 {
+  "cycle_id": "exp26_rung4_marathon",
   "sprint": 1,
   "rung": 4,
-  "cycle_id": "exp24_rung4_self_copying_loop_marathon",
   "expert_id": "quantum_chemist",
-  "verdict": "PARTIAL",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp26_s1_ts_f2_irc.py",
+    "results/rung4_self_copying_loop/exp26_s1_ts_f2_irc.json",
+    "results/rung4_self_copying_loop/expert_board/sprint1_quantum_chemist.json"
+  ],
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python src/exp26_s1_ts_f2_irc.py"
+  ],
   "key_findings": [
-    "Patched stale 'RHF/3-21(++)G IEF-PCM' seed_method label in src/exp23_s1_cannizzaro_irc_and_c3c4_valleys.py (L1551, L1861) to 'RHF/sto-3g gas' matching actual Stage 1 code.",
-    "Built src/exp24_s1_c3c4_valleys.py using src/quantum_core.py (1 core, mol.max_memory=3000, pure-JSON checkpoints, symmetry=False, diffuse def2-SVPD/TZVPD enforced for all charge < 0).",
-    "Progress across 5 C3/C4 valleys: 5/5 seeded+, 0/5 opt-converged (maxF <= 0.015 eV/A), 0/5 analytical-Hessian N_imag=0 verified.",
-    "glyceraldehyde (def2-SVP, q=0): stage=s2_partial_from_exp23, step=14, maxF=0.270028, E=-343.3250086853965.",
-    "dihydroxyacetone (def2-SVP, q=0): stage=s2_partial, step=19, maxF=0.060203, E=-343.33435001146444.",
-    "C3_enolate_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
-    "C3_alkoxide_SVPD (def2-SVPD, q=-1): stage=s1_seed_ready.",
-    "erythrulose (def2-SVP, q=0): stage=s1_seed_ready."
+    "Recomputed TS_F2_aldol_enolate_CH2O analytical Hessian at matched Lebedev grid order 17 (E=-342.85375121 ha), clearing the +0.5046 kcal/mol leb=11 offset from exp25.",
+    "Verified TS_F2 unconstrained saddle topology with N_imag=1 (nu_imag=-154.84 cm^-1, C2-C3 aldol forming mode).",
+    "Completed bidirectional mass-weighted IRC descent connecting TS_F2 to Reactant Complex (RC: enolate + formaldehyde) and Product Complex (PC: C3 aldol adduct alkoxide).",
+    "Relaxed both endpoints to unconstrained local minima (PC maxF=0.0088 eV/A, RC maxF=0.0121 eV/A) and confirmed N_imag=0 on both RC and PC via exact analytical Hessians.",
+    "Evaluated standard-state (1 M) aqueous barriers: Forward dG(298K, qRRHO) = +1.57 kcal/mol (+1.81 kcal/mol at 353K); Reverse retro-aldol dG(298K, qRRHO) = +7.35 kcal/mol; Reaction exergonicity dG_rxn(298K, qRRHO) = -5.77 kcal/mol (dE = -8.99 kcal/mol)."
   ],
   "quantitative_receipts": {
-    "exp23_seed_label_fixed": true,
-    "zero_non_diffuse_anion_energies": true,
-    "symmetry_disabled": true,
-    "c3_c4_valleys_target": 5,
-    "c3_c4_valleys_seeded_or_further": 5,
-    "c3_c4_valleys_opt_converged": 0,
-    "c3_c4_valleys_verified_n_imag_0": 0,
-    "species_stages": {
-      "glyceraldehyde": "s2_partial_from_exp23",
-      "dihydroxyacetone": "s2_partial",
-      "C3_enolate_SVPD": "s1_seed_ready",
-      "C3_alkoxide_SVPD": "s1_seed_ready",
-      "erythrulose": "s1_seed_ready"
-    },
-    "reaction_thermochemistry_available": [],
-    "dha_minus_ga_kcal_mol": null,
-    "erythrulose_minus_2GA_kcal_mol": null,
-    "c3_alkoxide_minus_ga_enolate_CH2O_kcal_mol": null
+    "ts_e_ha_leb17": -342.8537512062837,
+    "ts_shift_vs_leb11_kcal_mol": -0.5046,
+    "ts_n_imag": 1,
+    "ts_nu_imag_cm1": -154.837,
+    "rc_n_imag": 0,
+    "pc_n_imag": 0,
+    "rc_e_ha": -342.8543003649056,
+    "pc_e_ha": -342.8686314725336,
+    "rc_lowest_real_freq_cm1": 27.09,
+    "pc_lowest_real_freq_cm1": 114.011,
+    "dE_fwd_kcal_mol": 0.3446,
+    "dH_fwd_298K_kcal_mol": -0.1132,
+    "dG_fwd_298K_rrho_kcal_mol": 2.1682,
+    "dG_fwd_298K_qrrho_kcal_mol": 1.5728,
+    "dG_fwd_353K_qrrho_kcal_mol": 1.8103,
+    "dE_rev_kcal_mol": 9.3375,
+    "dG_rev_298K_qrrho_kcal_mol": 7.3478,
+    "dG_rev_353K_qrrho_kcal_mol": 7.2714,
+    "dE_rxn_kcal_mol": -8.9929,
+    "dG_rxn_298K_qrrho_kcal_mol": -5.775
   },
   "declared_assumptions": [
-    "PySCF symmetry=False, DF-B3LYP (def2-universal-jkfit), IEF-PCM eps=78.4 (298.15 K) and eps=60.9 (353.15 K), 1 M standard state.",
-    "Strict diffuse basis for anions: def2-SVPD opt/Hessian + def2-TZVPD SP for C3_enolate_SVPD and C3_alkoxide_SVPD (q=-1); neutrals use def2-SVP -> def2-TZVP & def2-TZVPD.",
-    "C3_alkoxide_SVPD (HOCH2-CH(O-)-CHO, C3H5O3-) is strictly atom-conserving with glycolaldehyde_enolate- (C2H3O2-) + CH2O and is an intramolecular H-shift tautomer of direct aldol adduct O=CH-CH(OH)-CH2O-.",
-    "1-CPU-core budget (OMP_NUM_THREADS=1, ~35-55 s per 12-atom def2-SVP g2/l17 step and ~450-700 s per analytical Hessian) with 15-min total worker cap limits single-worker throughput; unverified molecules stay honestly marked partial (never inflated to N_imag=0)."
+    "PySCF symmetry=False, DF-B3LYP/def2-SVPD (auxbasis=def2-universal-jkfit), IEF-PCM eps=78.4 (298.15 K) & eps=60.9 (353.15 K), 1 M aqueous standard state.",
+    "Zero coordinate freezes or symmetry constraints throughout all IRC descent and BFGS optimizations.",
+    "Strict diffuse basis sets (def2-SVPD) enforced for all anionic species (q = -1).",
+    "Eckart-projected Cartesian normal-mode analysis with Truhlar quasi-RRHO harmonic-to-free-rotor crossover (omega0 = 100 cm^-1)."
   ],
   "risks_or_tar_warnings": [
-    "Reference glycolaldehyde and glycolaldehyde_enolate_SVPD SPs in sprint4_formose_valleys_c.json were evaluated at grid=2 while CH2O and exp24 SPs use grid=3; refresh monomers to grid=3 before final publication.",
-    "Single relaxed conformers per C3/C4 sugar; intramolecular H-bond conformer ensembles remain a declared caveat.",
-    "Direct aldol C3-alkoxide adduct O=CH-CH(OH)-CH2O- should also be connected via the base-catalyzed aldol TS IRC in the next sprint."
+    "RC represents the enolate-CH2O pre-reaction complex; bimolecular forward activation barrier from separated enolate + formaldehyde includes bimolecular encounter entropy.",
+    "Subsequent proton transfer from water to alkoxide oxygen completes neutral glyceraldehyde."
   ],
-  "next_sprint_handoff": "Resume remaining exp24_s1_c3c4_valleys.py chunks from pure-JSON checkpoints in parallel 1-core workers (or 2-4 cores for Hessians/erythrulose): run --phase opt/hess/sp on each incomplete species, especially C3_enolate_SVPD, C3_alkoxide_SVPD, and erythrulose."
+  "next_sprint_handoff": "Connect TS_F1 enol-formation and TS_F2 aldol steps into complete C2 -> C3 formose cycle kinetics."
 }

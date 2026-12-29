@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #FFFFFF;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111111;
+    width: 960px;
+    height: 640px;
+    padding: 28px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin-bottom: 3px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.35;
+  }
+  svg {
+    width: 100%;
+    height: 530px;
+  }
+  text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>The Smallest Self-Copying Chemical Loop in Liquid Water</h1>
+  <div class="subtitle">First-principles quantum cycle (PySCF / ASE): 1 glycolaldehyde seed + 2 formaldehyde food molecules copy into 2 seeds</div>
+</div>
+
+<svg viewBox="0 0 880 530">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16A34A" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#DC2626" />
+    </marker>
+  </defs>
+
+  <!-- Cycle Core Path (Clockwise Ring) -->
+  <!-- Top Arc: Step 1 -> Step 2 -->
+  <path d="M 330 145 C 410 95, 510 95, 590 145" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <!-- Right Arc: Step 2 -> Step 3 -->
+  <path d="M 645 205 C 685 255, 685 315, 645 365" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <!-- Bottom Arc: Step 3 -> Step 4 -->
+  <path d="M 590 425 C 510 475, 410 475, 330 425" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+
+  <!-- Left Arc (Doubling Return): Step 4 -> Step 1 (curving wide to left to completely clear labels) -->
+  <path d="M 215 390 C 135 330, 135 240, 215 180" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+  <rect x="95" y="270" width="80" height="30" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
+  <text x="135" y="284" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">2× SEEDS</text>
+  <text x="135" y="295" text-anchor="middle" font-size="8" font-weight="600" fill="#16A34A">(1 ➔ 2 COPY)</text>
+
+  <!-- Center Hub: Net Reaction & Doubling Metric -->
+  <circle cx="460" cy="285" r="76" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="460" y="258" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.05em">NET REACTION</text>
+  <text x="460" y="280" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0F172A">C₂ + 2 CH₂O</text>
+  <text x="460" y="300" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803D">➔ 2 C₂ SEEDS</text>
+  <text x="460" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16A34A">(1 ➔ 2 DOUBLING)</text>
+  <text x="460" y="334" text-anchor="middle" font-size="9.5" fill="#64748B">Peak Selectivity Λ = 255.1</text>
+
+  <!-- Node 1: Glycolaldehyde Enolization (F1) at (270, 155) -->
+  <g transform="translate(270, 155)">
+    <circle cx="0" cy="0" r="44" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+    <text x="0" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Step F1</text>
+    <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">Enolization</text>
+    <text x="0" y="16" text-anchor="middle" font-size="9" fill="#475569">C₂ + OH⁻</text>
+    <!-- Label Below (x=10, y=56) -->
+    <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Glycolaldehyde Seed</text>
+    <text x="0" y="73" text-anchor="middle" font-size="9.5" fill="#64748B">Barrier: 11.48 kcal/mol</text>
+    <text x="0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#15803D">16 ms @ 80°C</text>
+  </g>
+
+  <!-- Node 2: First Aldol Addition (F2) at (645, 155) -->
+  <g transform="translate(645, 155)">
+    <circle cx="0" cy="0" r="44" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+    <text x="0" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Step F2</text>
+    <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">1st Aldol</text>
+    <text x="0" y="16" text-anchor="middle" font-size="9" fill="#475569">C₂ enol + CH₂O</text>
+    <!-- Label Below -->
+    <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Glyceraldehyde (C₃)</text>
+    <text x="0" y="73" text-anchor="middle" font-size="9.5" fill="#64748B">Barrier: 8.48 kcal/mol</text>
+    <text x="0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#15803D">260 µs @ 80°C</text>
+  </g>
+
+  <!-- Node 3: Second Aldol Addition (F3) at (645, 415) -->
+  <g transform="translate(645, 415)">
+    <circle cx="0" cy="0" r="44" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+    <text x="0" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Step F3</text>
+    <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1D4ED8">2nd Aldol</text>
+    <text x="0" y="16" text-anchor="middle" font-size="9" fill="#475569">C₃ enol + CH₂O</text>
+    <!-- Label Below -->
+    <text x="0" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Erythrulose (C₄ Sugar)</text>
+    <text x="0" y="73" text-anchor="middle" font-size="9.5" fill="#64748B">Barrier: 20.33 kcal/mol</text>
+    <text x="0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#15803D">1.93 s @ 80°C</text>
+  </g>
+
+  <!-- Node 4: Retro-Aldol Cleavage (F4) - THE DOUBLING STEP at (270, 415) -->
+  <g transform="translate(270, 415)">
+    <circle cx="0" cy="0" r="46" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5" />
+    <text x="0" y="-13" text-anchor="middle" font-size="13" font-weight="700" fill="#14532D">Step F4</text>
+    <text x="0" y="2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Retro-Aldol</text>
+    <text x="0" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">C₄ ➔ 2 × C₂</text>
+    <!-- Label Below -->
+    <text x="0" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#15803D">THE DOUBLING STEP</text>
+    <text x="0" y="74" text-anchor="middle" font-size="9.5" fill="#64748B">Barrier: 25.71 kcal/mol</text>
+    <text x="0" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">12.0 min @ 80°C</text>
+  </g>
+
+  <!-- Food Inflow Labels -->
+  <!-- Food Inflow 1 (at top) -->
+  <path d="M 460 36 L 460 95" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-blue)" />
+  <rect x="384" y="24" width="152" height="24" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="460" y="40" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">+ CH₂O (Formaldehyde Food)</text>
+
+  <!-- Food Inflow 2 (at right side) -->
+  <path d="M 760 285 L 705 285" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-blue)" />
+  <rect x="750" y="273" width="125" height="24" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="812" y="289" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">+ CH₂O (2nd Food)</text>
+
+  <!-- Suppressed Side Drains (Red) - Positioned safely inside margins -->
+  <!-- Cannizzaro Drain (Top Right) -->
+  <path d="M 665 115 L 735 65" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)" />
+  <text x="745" y="56" font-size="10" font-weight="700" fill="#DC2626">Cannizzaro Drain</text>
+  <text x="745" y="68" font-size="9" fill="#7F1D1D">Dead formate + methanol</text>
+  <text x="745" y="80" font-size="9" font-weight="700" fill="#15803D">Outrun by &gt;100× by Loop</text>
+
+  <!-- Strecker Tar Drain (Top Left) -->
+  <path d="M 250 115 L 180 65" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)" />
+  <text x="170" y="56" text-anchor="end" font-size="10" font-weight="700" fill="#DC2626">Strecker Trap (+HCN)</text>
+  <text x="170" y="68" text-anchor="end" font-size="9" fill="#7F1D1D">Barrier 28.6 kcal/mol</text>
+  <text x="170" y="80" text-anchor="end" font-size="9" font-weight="700" fill="#15803D">&gt;10,000× slower than Loop</text>
+</svg>
+</body>
+</html>

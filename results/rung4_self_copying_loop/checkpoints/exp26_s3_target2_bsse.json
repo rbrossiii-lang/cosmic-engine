@@ -1,0 +1,38 @@
+{
+  "reaction": "[HOCH=CH-O]- + CH2O -> TS_F2_aldol_enolate_CH2O",
+  "counterpoise_by_basis": {
+    "def2-SVPD": {
+      "E_TS_ha": -342.7631917370342,
+      "frag1_enolate_E_own_ha": -228.31046871809508,
+      "frag1_enolate_E_ghost_ha": -228.31359420969568,
+      "frag1_enolate_bsse_kcal_mol": -1.9613,
+      "frag2_CH2O_E_own_ha": -114.4179959410477,
+      "frag2_CH2O_E_ghost_ha": -114.41902850126795,
+      "frag2_CH2O_bsse_kcal_mol": -0.6479,
+      "total_bsse_kcal_mol": -2.6092,
+      "dE_int_raw_kcal_mol": -21.7916,
+      "dE_int_cp_corrected_kcal_mol": -19.1824,
+      "cp_barrier_correction_kcal_mol": 2.6092
+    },
+    "def2-TZVPD": {
+      "E_TS_ha": -343.1385261396478,
+      "frag1_enolate_E_own_ha": -228.56082813822718,
+      "frag1_enolate_E_ghost_ha": -228.56203552594377,
+      "frag1_enolate_bsse_kcal_mol": -0.7576,
+      "frag2_CH2O_E_own_ha": -114.54612096645022,
+      "frag2_CH2O_E_ghost_ha": -114.54624119663936,
+      "frag2_CH2O_bsse_kcal_mol": -0.0754,
+      "total_bsse_kcal_mol": -0.8331,
+      "dE_int_raw_kcal_mol": -19.8149,
+      "dE_int_cp_corrected_kcal_mol": -18.9818,
+      "cp_barrier_correction_kcal_mol": 0.8331
+    }
+  },
+  "bsse_convergence": {
+    "SVPD_bsse_kcal_mol": -2.6092,
+    "TZVPD_bsse_kcal_mol": -0.8331,
+    "bsse_reduction_SVPD_to_TZVPD_pct": 68.1,
+    "physical_conclusion": "BSSE drops by 68.1% from def2-SVPD (-2.61 kcal/mol) to def2-TZVPD (-0.83 kcal/mol), demonstrating clean basis-set convergence toward complete basis set limit."
+  },
+  "target_2_verified": true
+}
