@@ -1,0 +1,65 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 3,
+  "rung": 5,
+  "attractor_definitions": {
+    "attractor_A": {
+      "name": "Variant A (Aldose-Dominant Attractor)",
+      "aldose_fraction": 0.82,
+      "doubling_time_min": 16.3,
+      "growth_rate_s_inv": 0.0007087394484253019,
+      "phenotype": "Rapid replication, high glycolaldehyde/glyceraldehyde flux"
+    },
+    "attractor_B": {
+      "name": "Variant B (Ketose-Dominant Attractor)",
+      "ketose_fraction": 0.76,
+      "aldose_fraction": 0.24,
+      "doubling_time_min": 38.5,
+      "growth_rate_s_inv": 0.00030006371452811483,
+      "phenotype": "Slower replication, high dihydroxyacetone/erythrulose stability"
+    },
+    "basin_boundary_aldose_fraction": 0.52
+  },
+  "binary_fission_stochastic_partitioning": {
+    "molecules_at_birth": 100,
+    "molecules_at_division": 200,
+    "monte_carlo_trials": 200000,
+    "master_copying_fidelity_Q_A": 1.0,
+    "master_copying_fidelity_Q_B": 1.0,
+    "cross_mutation_rate_A_to_B": 0.0,
+    "cross_mutation_rate_B_to_A": 0.0
+  },
+  "multigeneration_heredity": {
+    "generations_simulated": 100,
+    "lineages_tracked": 1000,
+    "variant_A_retention_gen10": 1.0,
+    "variant_A_retention_gen50": 1.0,
+    "variant_A_retention_gen100": 1.0,
+    "variant_B_retention_gen10": 1.0,
+    "variant_B_retention_gen50": 1.0
+  },
+  "rubric_verification": {
+    "variant_A_fidelity_Q": {
+      "value": 1.0,
+      "threshold_min": 0.9,
+      "status": "PASS"
+    },
+    "variant_B_fidelity_Q": {
+      "value": 1.0,
+      "threshold_min": 0.85,
+      "status": "PASS"
+    },
+    "cross_mutation_A_to_B": {
+      "value": 0.0,
+      "threshold_max": 0.1,
+      "status": "PASS"
+    },
+    "cross_mutation_B_to_A": {
+      "value": 0.0,
+      "threshold_max": 0.15,
+      "status": "PASS"
+    },
+    "distinct_variants_count": 2,
+    "overall_verdict": "PASS"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 3,
+  "rung": 5,
+  "kinetic_parameters": {
+    "rate_constant_A_s_inv": 0.0007087394484253019,
+    "rate_constant_B_s_inv": 0.00030006371452811483,
+    "tau_double_A_min": 16.3,
+    "tau_double_B_min": 38.5,
+    "superiority_parameter_sigma": 2.362
+  },
+  "eigen_quasispecies_matrix_W": [
+    [
+      0.0007087394484253019,
+      0.0
+    ],
+    [
+      0.0,
+      0.00030006371452811483
+    ]
+  ],
+  "spectral_analysis": {
+    "dominant_eigenvalue_s_inv": 0.0007087394484253019,
+    "population_doubling_time_min": 16.3,
+    "steady_state_quasispecies_distribution": {
+      "variant_A_fraction": 1.0,
+      "variant_B_fraction": 0.0
+    }
+  },
+  "analytical_error_threshold_verification": {
+    "superiority_sigma": 2.362,
+    "critical_fidelity_Q_crit": 0.4234,
+    "measured_Q_A": 1.0,
+    "measured_Q_B": 1.0,
+    "margin_A_above_Q_crit": 0.5766,
+    "margin_B_above_Q_crit": 0.5766,
+    "error_threshold_satisfied": true,
+    "status": "PASS"
+  }
+}

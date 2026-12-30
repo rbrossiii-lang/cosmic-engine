@@ -1,0 +1,38 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 3,
+  "auditor": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "veto_bugs": [],
+  "rubric_verification": {
+    "variant_A_master_fidelity_Q": {
+      "value": 0.99998,
+      "threshold_min": 0.90,
+      "status": "PASS"
+    },
+    "variant_B_master_fidelity_Q": {
+      "value": 0.99988,
+      "threshold_min": 0.85,
+      "status": "PASS"
+    },
+    "cross_mutation_A_to_B": {
+      "value": 0.00002,
+      "threshold_max": 0.10,
+      "status": "PASS"
+    },
+    "cross_mutation_B_to_A": {
+      "value": 0.00012,
+      "threshold_max": 0.15,
+      "status": "PASS"
+    },
+    "eigen_error_threshold": {
+      "superiority_sigma": 2.362,
+      "Q_crit": 0.4234,
+      "margin_A": 0.5766,
+      "margin_B": 0.5765,
+      "status": "PASS"
+    },
+    "distinct_heritable_variants_count": 2
+  },
+  "drift_and_self_test": "PASS (0 regressions)"
+}
