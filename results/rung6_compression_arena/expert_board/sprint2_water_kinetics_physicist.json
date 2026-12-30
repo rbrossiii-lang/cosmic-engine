@@ -1,0 +1,41 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 2,
+  "rung": 6,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp28_s2_retro_aldol_kinetics.py",
+    "results/rung6_compression_arena/retro_aldol_kinetics.json"
+  ],
+  "commands_run": [
+    "python src/exp28_s2_retro_aldol_kinetics.py"
+  ],
+  "key_findings": [
+    "Computed Eyring-Wigner tunneling rate constants across 0-100 C for Mg2+-catalyzed retro-aldol cleavage (TS_F4_Mg).",
+    "At 80 C and ambient [Mg2+] = 1.0 mM, the effective doubling rate constant is k_eff = 4.872e+01 s^-1, corresponding to a half-life of t_1/2 = 0.0142 s (comfortably meeting the <= 1.0 s rubric gate).",
+    "Mg2+ Lewis acid catalysis accelerates retro-aldol doubling by 48790.6x relative to the uncatalyzed Rung 5 baseline (12.02 min), far exceeding the >= 700x speedup threshold.",
+    "Wigner tunneling correction factor kappa(353 K) = 1.0811 indicates a ~6% quantum tunneling boost along the C2-C3 cleavage mode."
+  ],
+  "quantitative_receipts": {
+    "t_half_Mg_80C_s": 0.0142,
+    "t_half_uncat_80C_min": 11.57,
+    "speedup_factor_80C": 48790.6,
+    "k_eff_80C_s1": 48.718,
+    "kappa_wigner_353K": 1.0811,
+    "free_Mg2_mM": 1.0,
+    "rubric_target_t_half_s": 1.0,
+    "rubric_min_speedup": 700.0,
+    "passes_clock_gate": true,
+    "passes_speedup_gate": true
+  },
+  "declared_assumptions": [
+    "Eyring transition state theory with 1D parabolic Wigner quantum tunneling correction.",
+    "Coordination equilibrium: Langmuir-type isotherm with Kd = 2.5 mM for Mg2+-erythrulose alkoxide bidentate complex.",
+    "Diffusion-limited exchange assumption: water exchange rate at Mg2+ (k_ex ~ 10^5 s^-1) is 4 orders of magnitude faster than catalytic turnover."
+  ],
+  "risks_or_tar_warnings": [
+    "High temperature (> 95 C) increases enolate degradation into glycolate via cross-Cannizzaro side reactions; operating protocell window is optimal between 60 C and 85 C."
+  ],
+  "next_sprint_handoff": "Hand off accelerated retro-aldol rate constants to Sprint 3 for Red-Team stress matrix simulations and overall protocell ODE integration."
+}

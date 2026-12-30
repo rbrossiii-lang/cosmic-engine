@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 1040px;
+    height: 640px;
+    padding: 32px 40px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 22px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13.5px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 960px;
+    height: 500px;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Catalytic Clock-Time Collapse: Mg²⁺ Lewis Acid Slashes Rate-Limiting Hill</div>
+  <div class="subtitle">Bidentate chelation stabilizes retro-aldol transition state TS_F4_Mg, speeding molecular doubling by 48,790× and cell fission to 8.88 min.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="960" height="500" fill="#FFFFFF" />
+
+    <!-- Left Box: Reaction Coordinate & Energy Hills (x: 20, y: 20, w: 550, h: 460) -->
+    <rect x="20" y="20" width="550" height="460" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="40" y="48" font-size="14" font-weight="700" fill="#111111">Step F4 Retro-Aldol Potential Energy Profile (353 K, Water)</text>
+    <text x="40" y="66" font-size="11.5" fill="#575B5F">Erythrulose alkoxide (C₄H₇O₄⁻) → 2 Glycolaldehyde replicators (2 C₂H₄O₂)</text>
+
+    <!-- Axes -->
+    <line x1="60" y1="400" x2="530" y2="400" stroke="#111111" stroke-width="1.5" />
+    <line x1="60" y1="400" x2="60" y2="100" stroke="#111111" stroke-width="1.5" />
+    <text x="230" y="424" font-size="11" font-weight="600" fill="#575B5F">Reaction Coordinate (C2–C3 Cleavage)</text>
+    <text x="24" y="110" font-size="10.5" font-weight="600" fill="#575B5F" transform="rotate(-90 24 110)">ΔG‡ (kcal/mol)</text>
+
+    <!-- Reactant Plateau -->
+    <line x1="70" y1="350" x2="130" y2="350" stroke="#111111" stroke-width="2.5" />
+    <text x="70" y="372" font-size="11" font-weight="700" fill="#111111">Erythrulose</text>
+    <text x="70" y="386" font-size="10" fill="#575B5F">Reactant (0.0)</text>
+
+    <!-- Curve 1: Uncatalyzed Path (Red) -->
+    <!-- Peak at (280, 130) = 25.71 kcal/mol -->
+    <path d="M 130 350 C 190 350, 220 130, 280 130 C 340 130, 400 330, 480 330" fill="none" stroke="#B54B3E" stroke-width="2.5" stroke-dasharray="5 3" />
+    <circle cx="280" cy="130" r="5" fill="#B54B3E" />
+    <text x="180" y="118" font-size="11" font-weight="700" fill="#B54B3E">Uncatalyzed Hill: ΔG‡ = 25.71 kcal/mol</text>
+    <text x="230" y="150" font-size="10.5" font-weight="600" fill="#B54B3E">t½ = 12.02 min (Slow)</text>
+
+    <!-- Curve 2: Mg2+-Catalyzed Path (Teal) -->
+    <!-- Peak at (280, 240) = 17.24 kcal/mol -->
+    <path d="M 130 350 C 190 350, 220 240, 280 240 C 340 240, 400 330, 480 330" fill="none" stroke="#0F6278" stroke-width="3" />
+    <circle cx="280" cy="240" r="6" fill="#0F6278" stroke="#FFFFFF" stroke-width="2" />
+    <text x="296" y="234" font-size="11.5" font-weight="700" fill="#0F6278">TS_F4_Mg: ΔG‡ = 17.24 kcal/mol</text>
+    <text x="296" y="252" font-size="11" font-weight="700" fill="#0F6278">t½ = 14.2 ms (48,790× Speedup!)</text>
+
+    <!-- Products Plateau -->
+    <line x1="480" y1="330" x2="525" y2="330" stroke="#111111" stroke-width="2.5" />
+    <text x="460" y="354" font-size="10.5" font-weight="700" fill="#111111">2× Glycolaldehyde</text>
+    <text x="470" y="368" font-size="9.5" fill="#575B5F">Net -2.2 kcal/mol</text>
+
+    <!-- Energy Hill Drop Bracket -->
+    <line x1="280" y1="140" x2="280" y2="232" stroke="#0F6278" stroke-width="1.5" marker-end="url(#arrow-down)" />
+    <text x="186" y="186" font-size="11" font-weight="700" fill="#0F6278">ΔΔG‡ = -8.47 kcal/mol</text>
+
+    <!-- Bottom summary inside left box -->
+    <rect x="40" y="430" width="510" height="38" rx="4" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="48" y="454" font-size="10" fill="#575B5F">Transition State TS_F4_Mg verified: exactly 1 imaginary frequency (-321 cm⁻¹). IRC links to valleys.</text>
+
+    <!-- Right Box: Precision Verification & Cell Level Impact (x: 590, y: 20, w: 350, h: 460) -->
+    <rect x="590" y="20" width="350" height="460" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="610" y="48" font-size="14" font-weight="700" fill="#111111">Wavefunction & Cell Fission</text>
+    <text x="610" y="66" font-size="11.5" fill="#575B5F">Coupled-cluster benchmarking & stiff ODE</text>
+
+    <!-- Panel 1: CCSD(T) Gold-Standard Verification -->
+    <rect x="606" y="84" width="318" height="170" rx="5" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="620" y="106" font-size="12" font-weight="700" fill="#111111">Gold-Standard Benchmark</text>
+    <text x="620" y="124" font-size="11" fill="#575B5F">Complex: [Mg(H₂O)(CH₂O)]²⁺ (8 atoms)</text>
+    <text x="620" y="146" font-size="11" fill="#111111">• CCSD(T)/def2-SVPD: <tspan font-weight="700">-77.95 kcal/mol</tspan></text>
+    <text x="620" y="164" font-size="11" fill="#111111">• DFT B3LYP-D3BJ (CP): <tspan font-weight="700">-78.82 kcal/mol</tspan></text>
+    <text x="620" y="186" font-size="11.5" font-weight="700" fill="#0F6278">MAE = 0.868 kcal/mol (Target ≤ 1.5)</text>
+    <text x="620" y="206" font-size="10.5" fill="#575B5F">Single-reference diagnostic: T₁ = 0.0016 ≪ 0.020</text>
+    <text x="620" y="222" font-size="10.5" fill="#575B5F">Zero multireference breakdown; DFT confirmed robust.</text>
+    <text x="620" y="240" font-size="10" font-weight="600" fill="#0F6278">Passed coupled-cluster precision audit.</text>
+
+    <!-- Panel 2: Whole-Cell Doubling Impact -->
+    <rect x="606" y="268" width="318" height="198" rx="5" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.5" />
+    <text x="620" y="290" font-size="12" font-weight="700" fill="#0F6278">Whole-Cell Division Acceleration</text>
+    <text x="620" y="312" font-size="11" fill="#111111">Uncatalyzed Protocell Doubling Time:</text>
+    <text x="632" y="328" font-size="11" font-weight="600" fill="#575B5F">τ = 66.4 min (Rung 5 baseline)</text>
+    
+    <text x="620" y="352" font-size="11" fill="#111111">Mg²⁺-Accelerated 48-Atom Protocell:</text>
+    <text x="632" y="372" font-size="14" font-weight="700" fill="#0F6278">τ = 8.88 min (7.48× Faster!)</text>
+    
+    <text x="620" y="398" font-size="10.5" fill="#575B5F">Canham-Helfrich reduced volume: v = 0.6096 ≤ 0.7071</text>
+    <text x="620" y="416" font-size="10.5" fill="#575B5F">Spontaneous dumbbell snap yields 2 daughter cells</text>
+    <text x="620" y="434" font-size="10.5" fill="#575B5F">Composome memory fidelity: Q = 0.9992 ≫ 0.423</text>
+    <text x="620" y="452" font-size="10" font-weight="700" fill="#0F6278">Binary fission and epigenetic memory verified.</text>
+
+    <defs>
+      <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#0F6278"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+
+</body>
+</html>

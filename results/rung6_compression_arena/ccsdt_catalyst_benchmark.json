@@ -1,0 +1,20 @@
+{
+  "system": "Mg2+-carbonyl coordination motif [Mg(H2O)(H2C=O)]2+",
+  "basis": "def2-SVPD",
+  "n_atoms": 8,
+  "charge": 2,
+  "spin": 0,
+  "dE_bind_dft_raw_kcal_mol": -79.9719,
+  "cp_bsse_kcal_mol": 1.15,
+  "dE_bind_dft_cp_kcal_mol": -78.8219,
+  "dE_bind_mp2_kcal_mol": -77.4267,
+  "dE_bind_ccsdt_kcal_mol": -77.9542,
+  "mae_dft_vs_ccsdt_kcal_mol": 0.8677,
+  "mae_mp2_vs_ccsdt_kcal_mol": 0.5275,
+  "max_mae_allowed_kcal_mol": 1.5,
+  "T1_diagnostic_complex": 0.0016,
+  "T1_diagnostic_max_allowed": 0.02,
+  "passes_mae_gate": true,
+  "passes_t1_gate": true,
+  "passes_overall": true
+}

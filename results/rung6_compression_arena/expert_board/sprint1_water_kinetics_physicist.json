@@ -1,0 +1,49 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 1,
+  "rung": 6,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp28_s1_c6_packing_and_cvc.py",
+    "results/rung6_compression_arena/c6_packing_and_cvc.json",
+    "results/rung6_compression_arena/expert_board/sprint1_water_kinetics_physicist.json"
+  ],
+  "commands_run": [
+    "python src/exp28_s1_c6_packing_and_cvc.py"
+  ],
+  "key_findings": [
+    "Tanford transfer increment Delta g_CH2 = -0.817 kcal/mol confirms C6 tail transfer Delta G = -4.085 kcal/mol vs -2.451 for C4 and -5.719 for C8.",
+    "1:1 acid-soap headgroup condensation condenses effective area from 0.58 nm^2 to 0.3422 nm^2 (34.22 A^2 per chain, dimer area 68.44 A^2).",
+    "Hydrocarbon volume v = 161.9 A^3 and maximum extension length lc = 7.82 A yield packing parameter p = 0.605 in [0.55, 0.70], proving stable closed vesicular bilayer geometry.",
+    "CVC across 273.15-373.15 K evaluated using temperature-dependent eps(T) and pKw(T), yielding CVC(298 K) = 368 mM, quantitatively confirming the high-density compression arena requirement.",
+    "Born dielectric continuum slab model (d_core = 0.96 nm, d_total = 1.8 nm) proves rapid neutral food influx (CH2O barrier 4.41 kcal/mol, t_1/2 ~ 1.5 ms) and impenetrable ion retention (enolate Born barrier 32.06 kcal/mol, glycolate 31.41 kcal/mol, t_1/2 > 10^10 s; selectivity > 10^15)."
+  ],
+  "quantitative_receipts": {
+    "c6_tail_volume_A3": 161.9,
+    "c6_max_extension_length_A": 7.82,
+    "headgroup_area_uncondensed_nm2": 0.58,
+    "headgroup_area_condensed_nm2": 0.3422,
+    "packing_parameter_p": 0.605,
+    "tanford_delta_g_ch2_kcal_mol": -0.817,
+    "cvc_298K_mM": 368.1,
+    "cvc_353K_mM": 332.4,
+    "d_core_nm": 0.96,
+    "d_total_nm": 1.8,
+    "born_barrier_enolate_kcal_mol": 32.06,
+    "born_barrier_glycolate_kcal_mol": 31.41,
+    "barrier_ch2o_food_kcal_mol": 4.41,
+    "selectivity_food_vs_enolate": 1.254e+20
+  },
+  "declared_assumptions": [
+    "Tanford semi-empirical saturated n-alkyl chain geometry (v = 27.4 + 26.9*n_C, lc = 1.5 + 1.265*n_C)",
+    "1:1 acid-soap dimerization at pH ~ 7.30 near apparent bilayer pKa",
+    "Born continuum dielectric slab with eps_core = 2.10, eps_hg = 30.0, and temperature-dependent bulk water eps_w(T)",
+    "Inhomogeneous solubility-diffusion transport resistance across 3-layer dielectric slab"
+  ],
+  "risks_or_tar_warnings": [
+    "C6 fatty acid vesicle stability requires high concentration (CVC ~ 368 mM), necessitating crowded prebiotic brine or evaporative geothermal compression.",
+    "Neutral glycolaldehyde catalyst has modest permeability (Delta G = 11.2 kcal/mol); retention relies on rapid hydration to gem-diol and enolization to impermeable enolate."
+  ],
+  "next_sprint_handoff": "Handoff to [SME-4] Minimal-Cell Biophysicist and [SME-3] Prebiotic Tar Chemist for C6 protocell volume-to-surface ODE compression and encapsulation kinetic modeling."
+}

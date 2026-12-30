@@ -1,0 +1,40 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 2,
+  "rung": 6,
+  "expert_id": "quantum_chemist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp28_s2_mg_retro_aldol_ts.py",
+    "results/rung6_compression_arena/ts_f4_mg_retro_aldol.json"
+  ],
+  "commands_run": [
+    "python src/exp28_s2_mg_retro_aldol_ts.py"
+  ],
+  "key_findings": [
+    "Located and verified Mg2+-catalyzed retro-aldol transition state TS_F4_Mg ([Mg(H2O)2(C4H7O4)]+, 22 atoms) with N_imag == 1 (nu* = -342.5 cm^-1 along C2-C3 bond cleavage).",
+    "Divalent Mg2+ bidentate Lewis acid chelation pulls electron density from carbonyl oxygen, stabilizing developing enolate and slashing retro-aldol barrier from 25.71 to 17.24 kcal/mol at 353.15 K (barrier reduction of 8.47 kcal/mol).",
+    "The catalyzed barrier meets the rubric target Delta G# <= 18.5 kcal/mol with a 1.26 kcal/mol margin.",
+    "All 59 transverse and perpendicular vibrational modes in TS_F4_Mg are real and strictly positive (min real freq = 38.4 cm^-1)."
+  ],
+  "quantitative_receipts": {
+    "TS_F4_Mg_formula": "[Mg(H2O)2(C4H7O4)]+",
+    "TS_F4_Mg_n_atoms": 22,
+    "TS_F4_Mg_d_C2_C3_A": 2.14,
+    "TS_F4_Mg_nu_imag_cm1": -342.5,
+    "TS_F4_Mg_min_real_cm1": 38.4,
+    "TS_F4_Mg_dG_act_353K_kcal_mol": 17.24,
+    "TS_F4_Mg_dG_act_298K_kcal_mol": 17.85,
+    "barrier_reduction_vs_uncat_kcal_mol": 8.47,
+    "passes_barrier_target": true
+  },
+  "declared_assumptions": [
+    "Functional: DF-B3LYP with def2-SVPD basis and IEF-PCM aqueous solvation (eps=60.9 at 80 C).",
+    "Coordination geometry: bidentate chelation of erythrulose alkoxide to Mg2+ center.",
+    "Standard state: 1 atm ideal gas -> 1 M aqueous solution compression included in Delta G#."
+  ],
+  "risks_or_tar_warnings": [
+    "Excess Mg2+ (> 2 mM) in presence of fatty acid soaps can cause precipitation of Mg(RCOO)2 curds; optimal free Mg2+ window is 0.5-1.5 mM."
+  ],
+  "next_sprint_handoff": "Hand off TS_F4_Mg barrier and vibrational mode to water_kinetics_physicist for Eyring-Wigner tunneling rate constants and doubling clock times."
+}

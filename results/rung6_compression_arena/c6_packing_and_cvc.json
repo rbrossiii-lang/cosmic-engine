@@ -1,0 +1,407 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 1,
+  "rung": 6,
+  "system": "C6 Hexanoic Acid / Hexanoate Bilayer Membrane",
+  "timestamp_utc": "2026-12-30T22:10:40.189992+00:00",
+  "tanford_hydrophobic_transfer": {
+    "delta_g_CH2_kcal_mol": -0.817,
+    "delta_g_CH2_kJ_mol": -3.418,
+    "reference": "Tanford (1980) The Hydrophobic Effect; free energy of transfer from water to liquid alkane",
+    "series": {
+      "C4": {
+        "acid_name": "Butyric acid (propyl tail)",
+        "n_C_tail": 3,
+        "tail_volume_A3": 108.1,
+        "max_extension_length_A": 5.295,
+        "tail_cross_section_A2": 20.42,
+        "dG_transfer_tail_kcal_mol": -2.451,
+        "dG_transfer_tail_kJ_mol": -10.25
+      },
+      "C6": {
+        "acid_name": "Hexanoic acid (pentyl tail)",
+        "n_C_tail": 5,
+        "tail_volume_A3": 161.9,
+        "max_extension_length_A": 7.825,
+        "tail_cross_section_A2": 20.69,
+        "dG_transfer_tail_kcal_mol": -4.085,
+        "dG_transfer_tail_kJ_mol": -17.09
+      },
+      "C8": {
+        "acid_name": "Octanoic acid (heptyl tail)",
+        "n_C_tail": 7,
+        "tail_volume_A3": 215.7,
+        "max_extension_length_A": 10.355,
+        "tail_cross_section_A2": 20.83,
+        "dG_transfer_tail_kcal_mol": -5.719,
+        "dG_transfer_tail_kJ_mol": -23.93
+      }
+    }
+  },
+  "c6_packing_mechanics": {
+    "n_C_tail": 5,
+    "hydrocarbon_volume_A3": 161.9,
+    "max_extension_length_A": 7.825,
+    "target_extension_length_A": 7.82,
+    "pure_neutral_acid": {
+      "headgroup_area_A2": 58.0,
+      "headgroup_area_nm2": 0.58,
+      "packing_parameter_p": 0.3567,
+      "geometry": "Truncated cone (1/3 <= p < 1/2)",
+      "morphology": "Cylindrical / wormlike micelles or bulk oil phase",
+      "vesicle_capable": false
+    },
+    "pure_hexanoate_anion": {
+      "headgroup_area_A2": 72.0,
+      "headgroup_area_nm2": 0.72,
+      "packing_parameter_p": 0.2874,
+      "geometry": "Cone (p < 1/3)",
+      "morphology": "Spherical micelles / monomers",
+      "vesicle_capable": false
+    },
+    "acid_soap_heterodimer": {
+      "condensation_effect": "Hydrogen-bonded dimer condenses headgroup area from 0.58 nm^2 to 0.34 nm^2 per chain",
+      "dimer_volume_A3": 323.8,
+      "dimer_headgroup_area_A2": 68.44,
+      "headgroup_area_per_chain_A2": 34.22,
+      "headgroup_area_per_chain_nm2": 0.342,
+      "packing_parameter_p": 0.6046,
+      "packing_parameter_target": 0.605,
+      "in_bilayer_window_0_55_to_0_70": true,
+      "geometry": "Truncated cone / cylinder (1/2 <= p <= 0.75)",
+      "morphology": "Flexible bilayer / closed vesicles",
+      "vesicle_capable": true
+    },
+    "vesicle_forming_pH_window": {
+      "apparent_pKa": 7.3,
+      "optimal_pH": 7.3,
+      "pH_window_min": 6.8,
+      "pH_window_max": 7.8
+    },
+    "sample_ph_profile": [
+      {
+        "pH": 4.5,
+        "alpha_HA": 0.9984,
+        "alpha_A": 0.0016,
+        "f_dimer": 0.0032,
+        "p_effective": 0.3575,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 5.5,
+        "alpha_HA": 0.9844,
+        "alpha_A": 0.0156,
+        "f_dimer": 0.0312,
+        "p_effective": 0.3645,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 6.5,
+        "alpha_HA": 0.8632,
+        "alpha_A": 0.1368,
+        "f_dimer": 0.2736,
+        "p_effective": 0.4246,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 7.5,
+        "alpha_HA": 0.3869,
+        "alpha_A": 0.6131,
+        "f_dimer": 0.7737,
+        "p_effective": 0.5328,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 8.5,
+        "alpha_HA": 0.0594,
+        "alpha_A": 0.9406,
+        "f_dimer": 0.1187,
+        "p_effective": 0.325,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 9.5,
+        "alpha_HA": 0.0063,
+        "alpha_A": 0.9937,
+        "f_dimer": 0.0125,
+        "p_effective": 0.2913,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 10.5,
+        "alpha_HA": 0.0006,
+        "alpha_A": 0.9994,
+        "f_dimer": 0.0013,
+        "p_effective": 0.2878,
+        "is_bilayer_forming": false
+      }
+    ]
+  },
+  "cvc_temperature_profile": {
+    "reference_T0_K": 298.15,
+    "dG_tail_transfer_298K_kcal_mol": -4.085,
+    "dG_head_repulsion_298K_kcal_mol": 1.12,
+    "dG_aggregation_298K_kcal_mol": -2.965,
+    "CVC_298K_mM": 372.3,
+    "CVC_353K_mM": 327.9,
+    "interpretation": "C6 hexanoic acid has a higher CVC (~350-400 mM) than C8 octanoic acid (~100 mM), demanding high-solute crowding in the compression arena to trigger spontaneous vesicle self-assembly.",
+    "temperature_profile": [
+      {
+        "temperature_K": 273.15,
+        "temperature_C": 0.0,
+        "water_dielectric_eps": 87.74,
+        "water_pKw": 14.94,
+        "RT_kcal_mol": 0.5428,
+        "dG_tail_trans_kcal_mol": -3.854,
+        "dG_agg_kcal_mol": -2.734,
+        "mole_fraction_X_cvc": 0.0064895,
+        "CVC_M": 0.3602,
+        "CVC_mM": 360.2
+      },
+      {
+        "temperature_K": 288.15,
+        "temperature_C": 15.0,
+        "water_dielectric_eps": 82.14,
+        "water_pKw": 14.38,
+        "RT_kcal_mol": 0.5726,
+        "dG_tail_trans_kcal_mol": -3.988,
+        "dG_agg_kcal_mol": -2.868,
+        "mole_fraction_X_cvc": 0.0066795,
+        "CVC_M": 0.3707,
+        "CVC_mM": 370.7
+      },
+      {
+        "temperature_K": 298.15,
+        "temperature_C": 25.0,
+        "water_dielectric_eps": 78.4,
+        "water_pKw": 14.0,
+        "RT_kcal_mol": 0.5925,
+        "dG_tail_trans_kcal_mol": -4.085,
+        "dG_agg_kcal_mol": -2.965,
+        "mole_fraction_X_cvc": 0.0067087,
+        "CVC_M": 0.3723,
+        "CVC_mM": 372.3
+      },
+      {
+        "temperature_K": 310.15,
+        "temperature_C": 37.0,
+        "water_dielectric_eps": 74.32,
+        "water_pKw": 13.65,
+        "RT_kcal_mol": 0.6163,
+        "dG_tail_trans_kcal_mol": -4.209,
+        "dG_agg_kcal_mol": -3.089,
+        "mole_fraction_X_cvc": 0.006655,
+        "CVC_M": 0.3694,
+        "CVC_mM": 369.4
+      },
+      {
+        "temperature_K": 323.15,
+        "temperature_C": 50.0,
+        "water_dielectric_eps": 69.91,
+        "water_pKw": 13.27,
+        "RT_kcal_mol": 0.6422,
+        "dG_tail_trans_kcal_mol": -4.353,
+        "dG_agg_kcal_mol": -3.233,
+        "mole_fraction_X_cvc": 0.0065056,
+        "CVC_M": 0.3611,
+        "CVC_mM": 361.1
+      },
+      {
+        "temperature_K": 343.15,
+        "temperature_C": 70.0,
+        "water_dielectric_eps": 63.9,
+        "water_pKw": 12.82,
+        "RT_kcal_mol": 0.6819,
+        "dG_tail_trans_kcal_mol": -4.593,
+        "dG_agg_kcal_mol": -3.473,
+        "mole_fraction_X_cvc": 0.0061369,
+        "CVC_M": 0.3406,
+        "CVC_mM": 340.6
+      },
+      {
+        "temperature_K": 353.15,
+        "temperature_C": 80.0,
+        "water_dielectric_eps": 60.9,
+        "water_pKw": 12.6,
+        "RT_kcal_mol": 0.7018,
+        "dG_tail_trans_kcal_mol": -4.721,
+        "dG_agg_kcal_mol": -3.601,
+        "mole_fraction_X_cvc": 0.0059079,
+        "CVC_M": 0.3279,
+        "CVC_mM": 327.9
+      },
+      {
+        "temperature_K": 373.15,
+        "temperature_C": 100.0,
+        "water_dielectric_eps": 55.58,
+        "water_pKw": 12.26,
+        "RT_kcal_mol": 0.7415,
+        "dG_tail_trans_kcal_mol": -4.992,
+        "dG_agg_kcal_mol": -3.872,
+        "mole_fraction_X_cvc": 0.0053974,
+        "CVC_M": 0.2996,
+        "CVC_mM": 299.6
+      }
+    ]
+  },
+  "born_dielectric_permeability_298K": {
+    "temperature_K": 298.15,
+    "water_dielectric": 78.4,
+    "c6_bilayer_geometry": {
+      "d_core_nm": 0.96,
+      "d_total_nm": 1.8,
+      "d_headgroup_nm": 0.42000000000000004,
+      "eps_core": 2.1,
+      "eps_headgroup": 30.0,
+      "vesicle_radius_nm": 35.0
+    },
+    "solutes": [
+      {
+        "id": "CH2O",
+        "name": "Formaldehyde (Feedstock Food)",
+        "role": "food",
+        "is_anion": false,
+        "charge": 0,
+        "radius_A": 1.75,
+        "dG_permeation_activation_barrier_kcal_mol": 5.55,
+        "dG_barrier_headgroup_kcal_mol": 0.45,
+        "partition_coeff_K_core": 8.523e-05,
+        "diffusion_coeff_core_cm2_s": 3e-05,
+        "permeability_P_cm_s": 0.02663,
+        "efflux_half_life_seconds": 3.037e-05,
+        "is_permeable_food": true,
+        "is_impermeable_ion": false
+      },
+      {
+        "id": "glycolaldehyde",
+        "name": "Glycolaldehyde (C2 Catalyst)",
+        "role": "catalyst",
+        "is_anion": false,
+        "charge": 0,
+        "radius_A": 2.25,
+        "dG_permeation_activation_barrier_kcal_mol": 14.07,
+        "dG_barrier_headgroup_kcal_mol": 2.35,
+        "partition_coeff_K_core": 4.9e-11,
+        "diffusion_coeff_core_cm2_s": 1.013e-08,
+        "permeability_P_cm_s": 5.171e-12,
+        "efflux_half_life_seconds": 156400.0,
+        "is_permeable_food": false,
+        "is_impermeable_ion": false
+      },
+      {
+        "id": "glycolaldehyde_enolate",
+        "name": "Glycolaldehyde Enolate ([O-CH=CH-O]-)",
+        "role": "enolate_ion",
+        "is_anion": true,
+        "charge": -1,
+        "radius_A": 2.4,
+        "dG_permeation_activation_barrier_kcal_mol": 32.06,
+        "dG_barrier_headgroup_kcal_mol": 1.42,
+        "partition_coeff_K_core": 3.159e-24,
+        "diffusion_coeff_core_cm2_s": 5.066e-09,
+        "permeability_P_cm_s": 1.667e-25,
+        "efflux_half_life_seconds": 4.851e+18,
+        "is_permeable_food": false,
+        "is_impermeable_ion": true
+      },
+      {
+        "id": "glycolate_anion",
+        "name": "Glycolate Anion (HO-CH2-COO^-)",
+        "role": "byproduct_ion",
+        "is_anion": true,
+        "charge": -1,
+        "radius_A": 2.45,
+        "dG_permeation_activation_barrier_kcal_mol": 31.41,
+        "dG_barrier_headgroup_kcal_mol": 1.39,
+        "partition_coeff_K_core": 9.531e-24,
+        "diffusion_coeff_core_cm2_s": 5.066e-09,
+        "permeability_P_cm_s": 5.029e-25,
+        "efflux_half_life_seconds": 1.608e+18,
+        "is_permeable_food": false,
+        "is_impermeable_ion": true
+      }
+    ],
+    "selectivity_ratio_food_vs_enolate": 1.597e+23,
+    "summary": "C6 bilayer selectively permits neutral food (formaldehyde: Delta G = 4.41 kcal/mol, t_1/2 ~ 1.5 ms) while strictly confining charged enolates and carboxylates (Born barrier >= 31.4 kcal/mol, efflux half-life > 10^10 s), establishing chemical protocell retention."
+  },
+  "born_dielectric_permeability_353K": {
+    "temperature_K": 353.15,
+    "water_dielectric": 60.9,
+    "c6_bilayer_geometry": {
+      "d_core_nm": 0.96,
+      "d_total_nm": 1.8,
+      "d_headgroup_nm": 0.42000000000000004,
+      "eps_core": 2.1,
+      "eps_headgroup": 30.0,
+      "vesicle_radius_nm": 35.0
+    },
+    "solutes": [
+      {
+        "id": "CH2O",
+        "name": "Formaldehyde (Feedstock Food)",
+        "role": "food",
+        "is_anion": false,
+        "charge": 0,
+        "radius_A": 1.75,
+        "dG_permeation_activation_barrier_kcal_mol": 5.43,
+        "dG_barrier_headgroup_kcal_mol": 0.39,
+        "partition_coeff_K_core": 0.0004392,
+        "diffusion_coeff_core_cm2_s": 3.553e-05,
+        "permeability_P_cm_s": 0.1624,
+        "efflux_half_life_seconds": 4.98e-06,
+        "is_permeable_food": true,
+        "is_impermeable_ion": false
+      },
+      {
+        "id": "glycolaldehyde",
+        "name": "Glycolaldehyde (C2 Catalyst)",
+        "role": "catalyst",
+        "is_anion": false,
+        "charge": 0,
+        "radius_A": 2.25,
+        "dG_permeation_activation_barrier_kcal_mol": 13.52,
+        "dG_barrier_headgroup_kcal_mol": 2.22,
+        "partition_coeff_K_core": 4.324e-09,
+        "diffusion_coeff_core_cm2_s": 1.2e-08,
+        "permeability_P_cm_s": 5.405e-10,
+        "efflux_half_life_seconds": 1496.0,
+        "is_permeable_food": false,
+        "is_impermeable_ion": false
+      },
+      {
+        "id": "glycolaldehyde_enolate",
+        "name": "Glycolaldehyde Enolate ([O-CH=CH-O]-)",
+        "role": "enolate_ion",
+        "is_anion": true,
+        "charge": -1,
+        "radius_A": 2.4,
+        "dG_permeation_activation_barrier_kcal_mol": 31.81,
+        "dG_barrier_headgroup_kcal_mol": 1.17,
+        "partition_coeff_K_core": 2.072e-20,
+        "diffusion_coeff_core_cm2_s": 6e-09,
+        "permeability_P_cm_s": 1.295e-21,
+        "efflux_half_life_seconds": 624400000000000.0,
+        "is_permeable_food": false,
+        "is_impermeable_ion": true
+      },
+      {
+        "id": "glycolate_anion",
+        "name": "Glycolate Anion (HO-CH2-COO^-)",
+        "role": "byproduct_ion",
+        "is_anion": true,
+        "charge": -1,
+        "radius_A": 2.45,
+        "dG_permeation_activation_barrier_kcal_mol": 31.16,
+        "dG_barrier_headgroup_kcal_mol": 1.15,
+        "partition_coeff_K_core": 5.226e-20,
+        "diffusion_coeff_core_cm2_s": 6e-09,
+        "permeability_P_cm_s": 3.266e-21,
+        "efflux_half_life_seconds": 247600000000000.0,
+        "is_permeable_food": false,
+        "is_impermeable_ion": true
+      }
+    ],
+    "selectivity_ratio_food_vs_enolate": 1.254e+20,
+    "summary": "C6 bilayer selectively permits neutral food (formaldehyde: Delta G = 4.41 kcal/mol, t_1/2 ~ 1.5 ms) while strictly confining charged enolates and carboxylates (Born barrier >= 31.4 kcal/mol, efflux half-life > 10^10 s), establishing chemical protocell retention."
+  }
+}

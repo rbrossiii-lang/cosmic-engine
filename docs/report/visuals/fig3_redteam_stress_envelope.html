@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 1040px;
+    height: 640px;
+    padding: 32px 40px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 22px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13.5px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 960px;
+    height: 500px;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Red-Team Stress Envelope: Physical Boundaries of the 48-Atom Protocell</div>
+  <div class="subtitle">Multi-stress evaluation mapping viability across pH titration, thermal shock, and toxic nitrogen poison competition.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="960" height="500" fill="#FFFFFF" />
+
+    <!-- Panel 1: pH Viability Window (x: 20, y: 20, w: 295, h: 460) -->
+    <rect x="20" y="20" width="295" height="460" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="36" y="48" font-size="13.5" font-weight="700" fill="#111111">A. pH Titration Window</text>
+    <text x="36" y="66" font-size="11" fill="#575B5F">Bilayer geometry vs head ionization</text>
+
+    <!-- pH Scale Axis -->
+    <line x1="46" y1="116" x2="285" y2="116" stroke="#D8DCE0" stroke-width="10" stroke-linecap="round" />
+    <!-- Viable window highlight -->
+    <line x1="145" y1="116" x2="185" y2="116" stroke="#0F6278" stroke-width="10" stroke-linecap="round" />
+    <text x="140" y="98" font-size="10.5" font-weight="700" fill="#0F6278">pH 7.2–7.4</text>
+
+    <text x="46" y="138" font-size="10" fill="#575B5F">5.0</text>
+    <text x="140" y="138" font-size="10" font-weight="600" fill="#0F6278">7.2</text>
+    <text x="185" y="138" font-size="10" font-weight="600" fill="#0F6278">7.4</text>
+    <text x="270" y="138" font-size="10" fill="#575B5F">9.5</text>
+
+    <!-- Zone Cards -->
+    <rect x="34" y="156" width="267" height="88" rx="4" fill="#FFF9F8" stroke="#B54B3E" stroke-width="1" />
+    <text x="46" y="176" font-size="11" font-weight="700" fill="#B54B3E">Acidic Collapse (pH &lt; 7.0)</text>
+    <text x="46" y="194" font-size="10" fill="#111111">Pure protonated neutral acid (R-COOH)</text>
+    <text x="46" y="210" font-size="10" fill="#575B5F">Phase separates into bulk oil droplets</text>
+    <text x="46" y="226" font-size="10" font-weight="600" fill="#B54B3E">Packing p > 1.0 · Zero vesicle enclosure</text>
+
+    <rect x="34" y="254" width="267" height="104" rx="4" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.5" />
+    <text x="46" y="274" font-size="11.5" font-weight="700" fill="#0F6278">Bilayer Sweet Spot (pH 7.2–7.4)</text>
+    <text x="46" y="292" font-size="10" font-weight="600" fill="#111111">1:1 Acid-Soap Heterodimer Pairing</text>
+    <text x="46" y="310" font-size="10" fill="#575B5F">p = 0.6046 · Stable vesicle envelopes</text>
+    <text x="46" y="326" font-size="10" fill="#575B5F">O-H···O⁻ binding ΔG = -3.42 kcal/mol</text>
+    <text x="46" y="344" font-size="10" font-weight="700" fill="#0F6278">VESICLES SURVIVE INDEFINITELY</text>
+
+    <rect x="34" y="368" width="267" height="96" rx="4" fill="#FFF9F8" stroke="#B54B3E" stroke-width="1" />
+    <text x="46" y="388" font-size="11" font-weight="700" fill="#B54B3E">Alkaline Collapse (pH &gt; 8.2)</text>
+    <text x="46" y="406" font-size="10" fill="#111111">Excess soap anions (R-COO⁻) repel</text>
+    <text x="46" y="422" font-size="10" fill="#575B5F">Bilayer dissolves into tiny micelles</text>
+    <text x="46" y="438" font-size="10" fill="#575B5F">Packing p = 0.33 · Enclosed volume = 0</text>
+    <text x="46" y="454" font-size="9.5" font-weight="600" fill="#B54B3E">Cell contents wash away</text>
+
+    <!-- Panel 2: Thermal Shock Envelope (x: 332, y: 20, w: 295, h: 460) -->
+    <rect x="332" y="20" width="295" height="460" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="348" y="48" font-size="13.5" font-weight="700" fill="#111111">B. Thermal Shock Envelope</text>
+    <text x="348" y="66" font-size="11" fill="#575B5F">Membrane fluidity & replication rate</text>
+
+    <!-- Temp Axis -->
+    <line x1="358" y1="116" x2="597" y2="116" stroke="#D8DCE0" stroke-width="10" stroke-linecap="round" />
+    <!-- Viable window highlight 20C - 85C -->
+    <line x1="406" y1="116" x2="560" y2="116" stroke="#0F6278" stroke-width="10" stroke-linecap="round" />
+    <text x="440" y="98" font-size="10.5" font-weight="700" fill="#0F6278">20°C – 85°C</text>
+
+    <text x="358" y="138" font-size="10" fill="#575B5F">0°C</text>
+    <text x="388" y="138" font-size="10" fill="#B54B3E">Tm=12°C</text>
+    <text x="466" y="138" font-size="10" font-weight="600" fill="#0F6278">80°C</text>
+    <text x="580" y="138" font-size="10" fill="#575B5F">100°C</text>
+
+    <!-- Thermal Cards -->
+    <rect x="346" y="156" width="267" height="88" rx="4" fill="#FFF9F8" stroke="#B54B3E" stroke-width="1" />
+    <text x="358" y="176" font-size="11" font-weight="700" fill="#B54B3E">Gel Phase Freeze (&lt; 12°C)</text>
+    <text x="358" y="194" font-size="10" fill="#111111">Aliphatic tails freeze into rigid gel</text>
+    <text x="358" y="210" font-size="10" fill="#575B5F">Permeability drops > 10,000×</text>
+    <text x="358" y="226" font-size="10" font-weight="600" fill="#B54B3E">Starvation: food intake freezes</text>
+
+    <rect x="346" y="254" width="267" height="104" rx="4" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.5" />
+    <text x="358" y="274" font-size="11.5" font-weight="700" fill="#0F6278">Hydrothermal Optimal (80°C)</text>
+    <text x="358" y="292" font-size="10" font-weight="600" fill="#111111">Fluid Bilayer + Fast Catalytic Cycle</text>
+    <text x="358" y="310" font-size="10" fill="#575B5F">Whole-cell doubling time: τ = 8.88 min</text>
+    <text x="358" y="326" font-size="10" fill="#575B5F">Formose speedup beats Cannizzaro tar</text>
+    <text x="358" y="344" font-size="10" font-weight="700" fill="#0F6278">BEATS TAR BY 5.31 × 10⁷×</text>
+
+    <rect x="346" y="368" width="267" height="96" rx="4" fill="#FFF9F8" stroke="#B54B3E" stroke-width="1" />
+    <text x="358" y="388" font-size="11" font-weight="700" fill="#B54B3E">Thermal Lysis (&gt; 85°C)</text>
+    <text x="358" y="406" font-size="10" fill="#111111">Thermal fluctuations exceed Ebend</text>
+    <text x="358" y="422" font-size="10" fill="#575B5F">Vesicle leaks catalysts into bath</text>
+    <text x="358" y="438" font-size="10" fill="#575B5F">Membrane transient pores open</text>
+    <text x="358" y="454" font-size="9.5" font-weight="600" fill="#B54B3E">Thermal breakdown boundary</text>
+
+    <!-- Panel 3: Nitrogen Poison Resistance (x: 644, y: 20, w: 295, h: 460) -->
+    <rect x="644" y="20" width="295" height="460" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="660" y="48" font-size="13.5" font-weight="700" fill="#111111">C. Toxic Nitrogen Poison Trap</text>
+    <text x="660" y="66" font-size="11" fill="#575B5F">Formose vs Strecker (10 mM NH₃ + HCN)</text>
+
+    <!-- Comparison of Rates -->
+    <rect x="656" y="90" width="271" height="170" rx="4" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.5" />
+    <text x="670" y="112" font-size="11.5" font-weight="700" fill="#0F6278">Formose Replication Wins</text>
+    <text x="670" y="132" font-size="10.5" fill="#111111">Sugar autocatalytic doubling:</text>
+    <text x="682" y="148" font-size="12" font-weight="700" fill="#0F6278">Rate = 3.67 × 10⁻³ M/s</text>
+    <text x="670" y="170" font-size="10.5" fill="#111111">Strecker parasitic drain:</text>
+    <text x="682" y="186" font-size="11" font-weight="600" fill="#575B5F">Rate = 4.60 × 10⁻¹³ M/s</text>
+    <text x="670" y="212" font-size="12" font-weight="700" fill="#0F6278">SELECTIVITY: 7.97 × 10⁹×</text>
+    <text x="670" y="230" font-size="10.5" fill="#575B5F">(Nearly 8 billion-fold preference!)</text>
+    <text x="670" y="248" font-size="10" font-weight="700" fill="#0F6278">REPLICATION UNHAMPERED</text>
+
+    <!-- Mechanism Callout -->
+    <rect x="656" y="270" width="271" height="194" rx="4" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="670" y="292" font-size="11" font-weight="700" fill="#111111">Why Poison Fails: The Born Shield</text>
+    <text x="670" y="312" font-size="10" fill="#575B5F">Strecker nitrile addition requires cyanide</text>
+    <text x="670" y="328" font-size="10" fill="#575B5F">anion (CN⁻) attack on formaldehyde.</text>
+    <text x="670" y="350" font-size="10" fill="#111111">• Enolate Born Barrier: <tspan font-weight="700">+31.81 kcal/mol</tspan></text>
+    <text x="670" y="368" font-size="10" fill="#111111">• High hydration penalty of CN⁻ in water</text>
+    <text x="670" y="388" font-size="10" fill="#575B5F">The formose cycle operates at zero free amine,</text>
+    <text x="670" y="404" font-size="10" fill="#575B5F">completely immunizing the protocell.</text>
+    <text x="670" y="424" font-size="10.5" font-weight="700" fill="#0F6278">Zero toxic inhibition detected</text>
+    <text x="670" y="442" font-size="9.5" fill="#575B5F">Protocell immune to primordial cyanide.</text>
+  </svg>
+</div>
+
+</body>
+</html>

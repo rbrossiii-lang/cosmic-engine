@@ -1,0 +1,776 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 3,
+  "rung": 6,
+  "ph_titration": {
+    "summary": {
+      "pKa_app": 7.3,
+      "ph_min_stable_vesicles": 7.2,
+      "ph_max_stable_vesicles": 7.4,
+      "optimal_pH": 7.3,
+      "optimal_p": 0.6046
+    },
+    "data": [
+      {
+        "pH": 4.5,
+        "alpha_HA": 0.9984,
+        "alpha_A": 0.0016,
+        "f_dimer": 0.0032,
+        "packing_parameter_p": 0.3575,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 4.6,
+        "alpha_HA": 0.998,
+        "alpha_A": 0.002,
+        "f_dimer": 0.004,
+        "packing_parameter_p": 0.3577,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 4.7,
+        "alpha_HA": 0.9975,
+        "alpha_A": 0.0025,
+        "f_dimer": 0.005,
+        "packing_parameter_p": 0.358,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 4.8,
+        "alpha_HA": 0.9968,
+        "alpha_A": 0.0032,
+        "f_dimer": 0.0063,
+        "packing_parameter_p": 0.3583,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 4.9,
+        "alpha_HA": 0.996,
+        "alpha_A": 0.004,
+        "f_dimer": 0.0079,
+        "packing_parameter_p": 0.3587,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.0,
+        "alpha_HA": 0.995,
+        "alpha_A": 0.005,
+        "f_dimer": 0.01,
+        "packing_parameter_p": 0.3592,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.1,
+        "alpha_HA": 0.9937,
+        "alpha_A": 0.0063,
+        "f_dimer": 0.0125,
+        "packing_parameter_p": 0.3598,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.2,
+        "alpha_HA": 0.9921,
+        "alpha_A": 0.0079,
+        "f_dimer": 0.0158,
+        "packing_parameter_p": 0.3606,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.3,
+        "alpha_HA": 0.9901,
+        "alpha_A": 0.0099,
+        "f_dimer": 0.0198,
+        "packing_parameter_p": 0.3616,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.4,
+        "alpha_HA": 0.9876,
+        "alpha_A": 0.0124,
+        "f_dimer": 0.0249,
+        "packing_parameter_p": 0.3629,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.5,
+        "alpha_HA": 0.9844,
+        "alpha_A": 0.0156,
+        "f_dimer": 0.0312,
+        "packing_parameter_p": 0.3645,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.6,
+        "alpha_HA": 0.9804,
+        "alpha_A": 0.0196,
+        "f_dimer": 0.0391,
+        "packing_parameter_p": 0.3664,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.7,
+        "alpha_HA": 0.9755,
+        "alpha_A": 0.0245,
+        "f_dimer": 0.049,
+        "packing_parameter_p": 0.3689,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.8,
+        "alpha_HA": 0.9693,
+        "alpha_A": 0.0307,
+        "f_dimer": 0.0613,
+        "packing_parameter_p": 0.3719,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 5.9,
+        "alpha_HA": 0.9617,
+        "alpha_A": 0.0383,
+        "f_dimer": 0.0766,
+        "packing_parameter_p": 0.3757,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.0,
+        "alpha_HA": 0.9523,
+        "alpha_A": 0.0477,
+        "f_dimer": 0.0955,
+        "packing_parameter_p": 0.3804,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.1,
+        "alpha_HA": 0.9406,
+        "alpha_A": 0.0594,
+        "f_dimer": 0.1187,
+        "packing_parameter_p": 0.3862,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.2,
+        "alpha_HA": 0.9264,
+        "alpha_A": 0.0736,
+        "f_dimer": 0.1472,
+        "packing_parameter_p": 0.3932,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.3,
+        "alpha_HA": 0.9091,
+        "alpha_A": 0.0909,
+        "f_dimer": 0.1818,
+        "packing_parameter_p": 0.4018,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.4,
+        "alpha_HA": 0.8882,
+        "alpha_A": 0.1118,
+        "f_dimer": 0.2236,
+        "packing_parameter_p": 0.4122,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.5,
+        "alpha_HA": 0.8632,
+        "alpha_A": 0.1368,
+        "f_dimer": 0.2736,
+        "packing_parameter_p": 0.4246,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.6,
+        "alpha_HA": 0.8337,
+        "alpha_A": 0.1663,
+        "f_dimer": 0.3327,
+        "packing_parameter_p": 0.4392,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.7,
+        "alpha_HA": 0.7992,
+        "alpha_A": 0.2008,
+        "f_dimer": 0.4015,
+        "packing_parameter_p": 0.4563,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.8,
+        "alpha_HA": 0.7597,
+        "alpha_A": 0.2403,
+        "f_dimer": 0.4805,
+        "packing_parameter_p": 0.4758,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 6.9,
+        "alpha_HA": 0.7153,
+        "alpha_A": 0.2847,
+        "f_dimer": 0.5695,
+        "packing_parameter_p": 0.4979,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.0,
+        "alpha_HA": 0.6661,
+        "alpha_A": 0.3339,
+        "f_dimer": 0.6677,
+        "packing_parameter_p": 0.5222,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.1,
+        "alpha_HA": 0.6131,
+        "alpha_A": 0.3869,
+        "f_dimer": 0.7737,
+        "packing_parameter_p": 0.5485,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.2,
+        "alpha_HA": 0.5573,
+        "alpha_A": 0.4427,
+        "f_dimer": 0.8854,
+        "packing_parameter_p": 0.5762,
+        "phase": "bilayer_vesicles",
+        "vesicle_stable": true
+      },
+      {
+        "pH": 7.3,
+        "alpha_HA": 0.5,
+        "alpha_A": 0.5,
+        "f_dimer": 1.0,
+        "packing_parameter_p": 0.6046,
+        "phase": "bilayer_vesicles",
+        "vesicle_stable": true
+      },
+      {
+        "pH": 7.4,
+        "alpha_HA": 0.4427,
+        "alpha_A": 0.5573,
+        "f_dimer": 0.8854,
+        "packing_parameter_p": 0.5683,
+        "phase": "bilayer_vesicles",
+        "vesicle_stable": true
+      },
+      {
+        "pH": 7.5,
+        "alpha_HA": 0.3869,
+        "alpha_A": 0.6131,
+        "f_dimer": 0.7737,
+        "packing_parameter_p": 0.5328,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.6,
+        "alpha_HA": 0.3339,
+        "alpha_A": 0.6661,
+        "f_dimer": 0.6677,
+        "packing_parameter_p": 0.4992,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.7,
+        "alpha_HA": 0.2847,
+        "alpha_A": 0.7153,
+        "f_dimer": 0.5695,
+        "packing_parameter_p": 0.468,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.8,
+        "alpha_HA": 0.2403,
+        "alpha_A": 0.7597,
+        "f_dimer": 0.4805,
+        "packing_parameter_p": 0.4398,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 7.9,
+        "alpha_HA": 0.2008,
+        "alpha_A": 0.7992,
+        "f_dimer": 0.4015,
+        "packing_parameter_p": 0.4147,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.0,
+        "alpha_HA": 0.1663,
+        "alpha_A": 0.8337,
+        "f_dimer": 0.3327,
+        "packing_parameter_p": 0.3929,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.1,
+        "alpha_HA": 0.1368,
+        "alpha_A": 0.8632,
+        "f_dimer": 0.2736,
+        "packing_parameter_p": 0.3742,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.2,
+        "alpha_HA": 0.1118,
+        "alpha_A": 0.8882,
+        "f_dimer": 0.2236,
+        "packing_parameter_p": 0.3583,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.3,
+        "alpha_HA": 0.0909,
+        "alpha_A": 0.9091,
+        "f_dimer": 0.1818,
+        "packing_parameter_p": 0.345,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.4,
+        "alpha_HA": 0.0736,
+        "alpha_A": 0.9264,
+        "f_dimer": 0.1472,
+        "packing_parameter_p": 0.3341,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.5,
+        "alpha_HA": 0.0594,
+        "alpha_A": 0.9406,
+        "f_dimer": 0.1187,
+        "packing_parameter_p": 0.325,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.6,
+        "alpha_HA": 0.0477,
+        "alpha_A": 0.9523,
+        "f_dimer": 0.0955,
+        "packing_parameter_p": 0.3176,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.7,
+        "alpha_HA": 0.0383,
+        "alpha_A": 0.9617,
+        "f_dimer": 0.0766,
+        "packing_parameter_p": 0.3117,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.8,
+        "alpha_HA": 0.0307,
+        "alpha_A": 0.9693,
+        "f_dimer": 0.0613,
+        "packing_parameter_p": 0.3068,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 8.9,
+        "alpha_HA": 0.0245,
+        "alpha_A": 0.9755,
+        "f_dimer": 0.049,
+        "packing_parameter_p": 0.3029,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.0,
+        "alpha_HA": 0.0196,
+        "alpha_A": 0.9804,
+        "f_dimer": 0.0391,
+        "packing_parameter_p": 0.2998,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.1,
+        "alpha_HA": 0.0156,
+        "alpha_A": 0.9844,
+        "f_dimer": 0.0312,
+        "packing_parameter_p": 0.2973,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.2,
+        "alpha_HA": 0.0124,
+        "alpha_A": 0.9876,
+        "f_dimer": 0.0249,
+        "packing_parameter_p": 0.2953,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.3,
+        "alpha_HA": 0.0099,
+        "alpha_A": 0.9901,
+        "f_dimer": 0.0198,
+        "packing_parameter_p": 0.2936,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.4,
+        "alpha_HA": 0.0079,
+        "alpha_A": 0.9921,
+        "f_dimer": 0.0158,
+        "packing_parameter_p": 0.2924,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.5,
+        "alpha_HA": 0.0063,
+        "alpha_A": 0.9937,
+        "f_dimer": 0.0125,
+        "packing_parameter_p": 0.2913,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.6,
+        "alpha_HA": 0.005,
+        "alpha_A": 0.995,
+        "f_dimer": 0.01,
+        "packing_parameter_p": 0.2905,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.7,
+        "alpha_HA": 0.004,
+        "alpha_A": 0.996,
+        "f_dimer": 0.0079,
+        "packing_parameter_p": 0.2899,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.8,
+        "alpha_HA": 0.0032,
+        "alpha_A": 0.9968,
+        "f_dimer": 0.0063,
+        "packing_parameter_p": 0.2894,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 9.9,
+        "alpha_HA": 0.0025,
+        "alpha_A": 0.9975,
+        "f_dimer": 0.005,
+        "packing_parameter_p": 0.289,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.0,
+        "alpha_HA": 0.002,
+        "alpha_A": 0.998,
+        "f_dimer": 0.004,
+        "packing_parameter_p": 0.2886,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.1,
+        "alpha_HA": 0.0016,
+        "alpha_A": 0.9984,
+        "f_dimer": 0.0032,
+        "packing_parameter_p": 0.2884,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.2,
+        "alpha_HA": 0.0013,
+        "alpha_A": 0.9987,
+        "f_dimer": 0.0025,
+        "packing_parameter_p": 0.2882,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.3,
+        "alpha_HA": 0.001,
+        "alpha_A": 0.999,
+        "f_dimer": 0.002,
+        "packing_parameter_p": 0.288,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.4,
+        "alpha_HA": 0.0008,
+        "alpha_A": 0.9992,
+        "f_dimer": 0.0016,
+        "packing_parameter_p": 0.2879,
+        "phase": "micelles",
+        "vesicle_stable": false
+      },
+      {
+        "pH": 10.5,
+        "alpha_HA": 0.0006,
+        "alpha_A": 0.9994,
+        "f_dimer": 0.0013,
+        "packing_parameter_p": 0.2878,
+        "phase": "micelles",
+        "vesicle_stable": false
+      }
+    ]
+  },
+  "thermal_shock": {
+    "summary": {
+      "Tm_phase_transition_C": 12.0,
+      "optimal_T_min_C": 20.0,
+      "optimal_T_max_C": 85.0,
+      "peak_selectivity_80C": 53106325.1
+    },
+    "data": [
+      {
+        "T_C": 0.0,
+        "T_K": 273.15,
+        "membrane_fluidity": 0.0082,
+        "k_replication_eff_s1": 0.00021348,
+        "k_tar_degradation_s1": 4.4827e-12,
+        "selectivity_rep_vs_tar": 47623029.5,
+        "viable": false
+      },
+      {
+        "T_C": 5.0,
+        "T_K": 278.15,
+        "membrane_fluidity": 0.0573,
+        "k_replication_eff_s1": 0.0027021,
+        "k_tar_degradation_s1": 1.1731e-11,
+        "selectivity_rep_vs_tar": 230346687.0,
+        "viable": false
+      },
+      {
+        "T_C": 10.0,
+        "T_K": 283.15,
+        "membrane_fluidity": 0.31,
+        "k_replication_eff_s1": 0.025804,
+        "k_tar_degradation_s1": 2.9681e-11,
+        "selectivity_rep_vs_tar": 869391005.1,
+        "viable": false
+      },
+      {
+        "T_C": 15.0,
+        "T_K": 288.15,
+        "membrane_fluidity": 0.7685,
+        "k_replication_eff_s1": 0.11078,
+        "k_tar_degradation_s1": 7.2741e-11,
+        "selectivity_rep_vs_tar": 1522898053.7,
+        "viable": false
+      },
+      {
+        "T_C": 20.0,
+        "T_K": 293.15,
+        "membrane_fluidity": 0.9608,
+        "k_replication_eff_s1": 0.23547,
+        "k_tar_degradation_s1": 1.7295e-10,
+        "selectivity_rep_vs_tar": 1361447764.4,
+        "viable": true
+      },
+      {
+        "T_C": 25.0,
+        "T_K": 298.15,
+        "membrane_fluidity": 0.9945,
+        "k_replication_eff_s1": 0.40717,
+        "k_tar_degradation_s1": 3.9956e-10,
+        "selectivity_rep_vs_tar": 1019033080.3,
+        "viable": true
+      },
+      {
+        "T_C": 30.0,
+        "T_K": 303.15,
+        "membrane_fluidity": 0.9993,
+        "k_replication_eff_s1": 0.67219,
+        "k_tar_degradation_s1": 8.9819e-10,
+        "selectivity_rep_vs_tar": 748379963.5,
+        "viable": true
+      },
+      {
+        "T_C": 35.0,
+        "T_K": 308.15,
+        "membrane_fluidity": 0.9999,
+        "k_replication_eff_s1": 1.0878,
+        "k_tar_degradation_s1": 1.9672e-09,
+        "selectivity_rep_vs_tar": 552953792.3,
+        "viable": true
+      },
+      {
+        "T_C": 40.0,
+        "T_K": 313.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 1.733,
+        "k_tar_degradation_s1": 4.2031e-09,
+        "selectivity_rep_vs_tar": 412305679.0,
+        "viable": true
+      },
+      {
+        "T_C": 45.0,
+        "T_K": 318.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 2.7212,
+        "k_tar_degradation_s1": 8.7709e-09,
+        "selectivity_rep_vs_tar": 310259269.5,
+        "viable": true
+      },
+      {
+        "T_C": 50.0,
+        "T_K": 323.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 4.2148,
+        "k_tar_degradation_s1": 1.7895e-08,
+        "selectivity_rep_vs_tar": 235530698.2,
+        "viable": true
+      },
+      {
+        "T_C": 55.0,
+        "T_K": 328.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 6.4431,
+        "k_tar_degradation_s1": 3.5734e-08,
+        "selectivity_rep_vs_tar": 180308716.6,
+        "viable": true
+      },
+      {
+        "T_C": 60.0,
+        "T_K": 333.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 9.7271,
+        "k_tar_degradation_s1": 6.9906e-08,
+        "selectivity_rep_vs_tar": 139145346.3,
+        "viable": true
+      },
+      {
+        "T_C": 65.0,
+        "T_K": 338.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 14.51,
+        "k_tar_degradation_s1": 1.341e-07,
+        "selectivity_rep_vs_tar": 108205412.7,
+        "viable": true
+      },
+      {
+        "T_C": 70.0,
+        "T_K": 343.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 21.4,
+        "k_tar_degradation_s1": 2.5246e-07,
+        "selectivity_rep_vs_tar": 84764136.0,
+        "viable": true
+      },
+      {
+        "T_C": 75.0,
+        "T_K": 348.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 31.216,
+        "k_tar_degradation_s1": 4.6683e-07,
+        "selectivity_rep_vs_tar": 66868413.1,
+        "viable": true
+      },
+      {
+        "T_C": 80.0,
+        "T_K": 353.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 45.06,
+        "k_tar_degradation_s1": 8.4849e-07,
+        "selectivity_rep_vs_tar": 53106325.1,
+        "viable": true
+      },
+      {
+        "T_C": 85.0,
+        "T_K": 358.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 64.393,
+        "k_tar_degradation_s1": 1.517e-06,
+        "selectivity_rep_vs_tar": 42448827.3,
+        "viable": true
+      },
+      {
+        "T_C": 90.0,
+        "T_K": 363.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 91.139,
+        "k_tar_degradation_s1": 2.6696e-06,
+        "selectivity_rep_vs_tar": 34140033.4,
+        "viable": false
+      },
+      {
+        "T_C": 95.0,
+        "T_K": 368.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 127.81,
+        "k_tar_degradation_s1": 4.6272e-06,
+        "selectivity_rep_vs_tar": 27620519.3,
+        "viable": false
+      },
+      {
+        "T_C": 100.0,
+        "T_K": 373.15,
+        "membrane_fluidity": 1.0,
+        "k_replication_eff_s1": 177.64,
+        "k_tar_degradation_s1": 7.9046e-06,
+        "selectivity_rep_vs_tar": 22473260.9,
+        "viable": false
+      }
+    ]
+  },
+  "nitrogen_poison_stress": {
+    "ammonia_concentration_mM": 10.0,
+    "cyanide_concentration_mM": 10.0,
+    "dG_strecker_barrier_kcal_mol": 34.2,
+    "dG_formose_f1_barrier_kcal_mol": 18.2,
+    "delta_G_enolate_Born_barrier_kcal_mol": 31.81,
+    "k_formose_s1": 40.16,
+    "k_strecker_s1": 5.0379e-09,
+    "formose_over_strecker_ratio": 7971400000.0,
+    "passes_nitrogen_poison_gate": true
+  },
+  "overall_stress_verdict": "PASS"
+}

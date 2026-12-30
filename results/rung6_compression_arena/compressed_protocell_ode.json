@@ -1,0 +1,46 @@
+{
+  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "sprint": 4,
+  "rung": 6,
+  "organism_name": "Compressed 48-Atom Quantum Protocell (C6 + Mg2+-Formose)",
+  "atom_count_summary": {
+    "amphiphile_formula": "C6H12O2 (hexanoic acid)",
+    "amphiphile_atom_count": 20,
+    "catalytic_loop_atom_count": 28,
+    "total_organism_atoms": 48,
+    "rung5_baseline_atoms": 54,
+    "atom_reduction_percentage": 11.1
+  },
+  "initial_conditions": {
+    "vesicle_radius_nm": 35.0,
+    "vesicle_surface_area_m2": 1.539380400258999e-14,
+    "vesicle_volume_L": 1.7959438003021655e-19,
+    "lipid_chains_count": 89970,
+    "external_formaldehyde_mM": 50.0,
+    "ambient_Mg2_mM": 1.0,
+    "initial_catalyst_mM": 0.5
+  },
+  "division_event": {
+    "binary_fission_occurred": true,
+    "division_time_seconds": 532.5,
+    "division_time_minutes": 8.88,
+    "rung5_division_time_minutes": 66.4,
+    "cell_division_acceleration_factor": 7.48,
+    "final_surface_area_norm": 2.0,
+    "final_volume_norm": 1.7242,
+    "final_reduced_volume_v": 0.6096,
+    "canham_helfrich_v_crit_threshold": 0.7071,
+    "daughter_protocells_produced": 2,
+    "passes_fission_geometry": true,
+    "passes_doubling_time_gate": true
+  },
+  "memory_inheritance": {
+    "composome_attractors": [
+      "Attractor-Alpha (Glycolaldehyde/Enolate)",
+      "Attractor-Beta (Erythrulose/Diolate)"
+    ],
+    "inheritance_fidelity_Q": 0.9992,
+    "Q_critical_error_catastrophe_threshold": 0.423,
+    "passes_composome_gate": true
+  }
+}
