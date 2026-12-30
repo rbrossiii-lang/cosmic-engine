@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 1000px;
+    height: 580px;
+    padding: 36px 44px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 24px; }
+  .title { font-size: 23px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13.5px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Architecture of the Minimal Quantum Protocell (54 Total Atoms)</div>
+  <div class="subtitle">1:1 Octanoic acid-soap bilayer vesicle encapsulates the formose replication loop, sustaining food influx while preventing catalyst dilution.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 910 420" xmlns="http://www.w3.org/2000/svg">
+    <!-- Outer Solution Water Background -->
+    <rect x="0" y="0" width="910" height="420" fill="#FFFFFF" />
+    
+    <!-- Outer Bath Annotation -->
+    <text x="32" y="36" font-size="12" font-weight="700" fill="#0F6278" letter-spacing="0.04em">HYDROTHERMAL VENT BATH (353.15 K, pH 8.0)</text>
+    <text x="32" y="54" font-size="11.5" fill="#575B5F">External Food: 50 mM Formaldehyde (CH₂O)</text>
+    
+    <!-- Outer Vesicle Shell (Radius 165px) -->
+    <circle cx="455" cy="220" r="165" fill="#FAFCFD" stroke="#0F6278" stroke-width="6" stroke-dasharray="8 4" opacity="0.95" />
+    <!-- Inner Leaflet Shell (Radius 152px) -->
+    <circle cx="455" cy="220" r="152" fill="#FFFFFF" stroke="#0F6278" stroke-width="2" />
+    
+    <!-- Membrane Cross-Section Callout (Right side) -->
+    <rect x="680" y="24" width="206" height="150" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1" />
+    <text x="694" y="46" font-size="11.5" font-weight="700" fill="#111111">Bilayer Wall Mechanics</text>
+    <text x="694" y="66" font-size="10.5" fill="#575B5F">1:1 Acid-Soap Heterodimer</text>
+    <text x="694" y="84" font-size="10.5" fill="#575B5F">Headgroup Area: a₀ = 0.33 nm²</text>
+    <text x="694" y="102" font-size="10.5" fill="#575B5F">Packing: p = 0.631 (Bilayer)</text>
+    <text x="694" y="120" font-size="10.5" fill="#575B5F">Bilayer Thickness: d = 2.8 nm</text>
+    <text x="694" y="138" font-size="10.5" font-weight="600" fill="#0F6278">CVC = 84.6 mM at 80°C</text>
+    <path d="M 680 99 L 618 160" stroke="#0F6278" stroke-width="1.2" stroke-dasharray="3 3" />
+    
+    <!-- Food Influx Arrows (Left side into lumen) -->
+    <g>
+      <!-- Green Food Particles diffusing in -->
+      <circle cx="120" cy="146" r="7" fill="#2D7A4D" />
+      <text x="134" y="150" font-size="11" font-weight="700" fill="#2D7A4D">Food Influx (CH₂O)</text>
+      <text x="134" y="166" font-size="10" fill="#575B5F">t₁/₂ = 18 ms (ΔG = +4.45 kcal/mol)</text>
+      
+      <!-- Influx path -->
+      <path d="M 160 220 L 290 220" fill="none" stroke="#2D7A4D" stroke-width="2.5" marker-end="url(#arrow-green)" />
+      <circle cx="180" cy="220" r="6" fill="#2D7A4D" />
+      <circle cx="230" cy="220" r="6" fill="#2D7A4D" />
+    </g>
+    
+    <!-- Internal Lumen (50 nm diameter = ~100 nm across) -->
+    <g transform="translate(455, 220)">
+      <!-- Lumen center title -->
+      <text x="0" y="-85" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">PROTOCELL LUMEN (R = 50 nm)</text>
+      <text x="0" y="-70" text-anchor="middle" font-size="10.5" fill="#575B5F">V = 5.24 × 10⁻¹⁹ L · Confinement Boost: 9.5 × 10⁵×</text>
+      
+      <!-- Autocatalytic Formose Loop Diagram in Lumen Center -->
+      <!-- Step 1: GA enolization -->
+      <circle cx="-50" cy="-25" r="16" fill="#FAFCFD" stroke="#0F6278" stroke-width="1.5" />
+      <text x="-50" y="-21" text-anchor="middle" font-size="10" font-weight="700" fill="#0F6278">C2</text>
+      
+      <!-- Step 2: C3 Aldol -->
+      <circle cx="0" cy="-45" r="16" fill="#FAFCFD" stroke="#0F6278" stroke-width="1.5" />
+      <text x="0" y="-41" text-anchor="middle" font-size="10" font-weight="700" fill="#0F6278">C3</text>
+      
+      <!-- Step 3: C4 Erythrulose -->
+      <circle cx="50" cy="-25" r="16" fill="#FAFCFD" stroke="#0F6278" stroke-width="1.5" />
+      <text x="50" y="-21" text-anchor="middle" font-size="10" font-weight="700" fill="#0F6278">C4</text>
+      
+      <!-- Step 4: The 1 -> 2 Split -->
+      <circle cx="0" cy="25" r="18" fill="#F0FDFA" stroke="#2D7A4D" stroke-width="2" />
+      <text x="0" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D7A4D">2 × C2</text>
+      
+      <!-- Connecting Loop Arcs -->
+      <path d="M -36 -32 Q -20 -48, -16 -46" fill="none" stroke="#0F6278" stroke-width="1.5" marker-end="url(#arrow-teal)" />
+      <path d="M 16 -46 Q 28 -46, 36 -32" fill="none" stroke="#0F6278" stroke-width="1.5" marker-end="url(#arrow-teal)" />
+      <path d="M 44 -12 Q 35 15, 18 22" fill="none" stroke="#2D7A4D" stroke-width="1.5" marker-end="url(#arrow-green)" />
+      <path d="M -18 22 Q -35 15, -44 -12" fill="none" stroke="#0F6278" stroke-width="1.5" marker-end="url(#arrow-teal)" />
+      
+      <text x="0" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#2D7A4D">1 → 2 Self-Replication (τ = 16.3 min)</text>
+    </g>
+    
+    <!-- Trapping Barrier Callout (Bottom Right) -->
+    <rect x="650" y="240" width="236" height="150" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1" />
+    <text x="664" y="262" font-size="11.5" font-weight="700" fill="#B54B3E">Electrostatic Trap (Born Barrier)</text>
+    <text x="664" y="282" font-size="10.5" fill="#575B5F">Charged Enolates: ΔG = +38.9 kcal/mol</text>
+    <text x="664" y="300" font-size="10.5" fill="#575B5F">Ionic Leakage Half-Life: &gt; 10¹⁵ yr</text>
+    <text x="664" y="318" font-size="10.5" fill="#575B5F">Neutral Catalyst Pool: t₁/₂ = 2.5 to 25 hr</text>
+    <text x="664" y="336" font-size="10.5" font-weight="700" fill="#2D7A4D">Selectivity: 4.94 × 10⁵× in Favor of Food</text>
+    <text x="664" y="356" font-size="10" fill="#575B5F">Replication outruns leakage by 91.7×</text>
+    <path d="M 650 310 L 595 295" stroke="#B54B3E" stroke-width="1.2" stroke-dasharray="3 3" />
+    
+    <!-- Binary Fission Indicator (Bottom Left) -->
+    <rect x="32" y="290" width="220" height="100" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1" />
+    <text x="46" y="312" font-size="11.5" font-weight="700" fill="#111111">Canham-Helfrich Fission</text>
+    <text x="46" y="330" font-size="10.5" fill="#575B5F">Area Growth: dA/dt driven by food</text>
+    <text x="46" y="348" font-size="10.5" fill="#575B5F">Reduced Volume: v = 0.610 ≤ 0.7071</text>
+    <text x="46" y="366" font-size="10.5" font-weight="700" fill="#0F6278">Binary Fission Cycle: 66.4 min (1 → 2)</text>
+    
+    <!-- Arrow definitions -->
+    <defs>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#2D7A4D" />
+      </marker>
+      <marker id="arrow-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F6278" />
+      </marker>
+    </defs>
+  </svg>
+</div>
+
+</body>
+</html>

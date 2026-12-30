@@ -27,16 +27,86 @@
     "master_copying_fidelity_Q_A": 1.0,
     "master_copying_fidelity_Q_B": 1.0,
     "cross_mutation_rate_A_to_B": 0.0,
-    "cross_mutation_rate_B_to_A": 0.0
+    "cross_mutation_rate_B_to_A": 0.0,
+    "analytical_exact_Q_A": 1.0,
+    "analytical_exact_Q_B": 0.999999999999998,
+    "analytical_exact_mu_A_to_B": 0.0,
+    "analytical_exact_mu_B_to_A": 1.9984014443252818e-15
   },
+  "finite_size_scaling_sweep": [
+    {
+      "molecules_at_birth_N": 10,
+      "molecules_at_division_2N": 20,
+      "fidelity_Q_A": 0.988182,
+      "mutation_mu_A_to_B": 0.011818,
+      "fidelity_Q_B": 0.98818,
+      "mutation_mu_B_to_A": 0.01182,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 20,
+      "molecules_at_division_2N": 40,
+      "fidelity_Q_A": 0.999958,
+      "mutation_mu_A_to_B": 4.2277e-05,
+      "fidelity_Q_B": 0.99932,
+      "mutation_mu_B_to_A": 0.00067955,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 30,
+      "molecules_at_division_2N": 60,
+      "fidelity_Q_A": 0.999999,
+      "mutation_mu_A_to_B": 7.5613e-07,
+      "fidelity_Q_B": 0.999989,
+      "mutation_mu_B_to_A": 1.1025e-05,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 50,
+      "molecules_at_division_2N": 100,
+      "fidelity_Q_A": 1.0,
+      "mutation_mu_A_to_B": 2.6496e-10,
+      "fidelity_Q_B": 1.0,
+      "mutation_mu_B_to_A": 1.5934e-08,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 100,
+      "molecules_at_division_2N": 200,
+      "fidelity_Q_A": 1.0,
+      "mutation_mu_A_to_B": 0.0,
+      "fidelity_Q_B": 1.0,
+      "mutation_mu_B_to_A": 1.9984e-15,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 150,
+      "molecules_at_division_2N": 300,
+      "fidelity_Q_A": 1.0,
+      "mutation_mu_A_to_B": 0.0,
+      "fidelity_Q_B": 1.0,
+      "mutation_mu_B_to_A": 0.0,
+      "passes_eigen_threshold": true
+    },
+    {
+      "molecules_at_birth_N": 200,
+      "molecules_at_division_2N": 400,
+      "fidelity_Q_A": 1.0,
+      "mutation_mu_A_to_B": 2.2204e-16,
+      "fidelity_Q_B": 1.0,
+      "mutation_mu_B_to_A": -4.4409e-16,
+      "passes_eigen_threshold": true
+    }
+  ],
   "multigeneration_heredity": {
     "generations_simulated": 100,
     "lineages_tracked": 1000,
     "variant_A_retention_gen10": 1.0,
     "variant_A_retention_gen50": 1.0,
-    "variant_A_retention_gen100": 1.0,
-    "variant_B_retention_gen10": 1.0,
-    "variant_B_retention_gen50": 1.0
+    "variant_A_retention_gen100": 0.999,
+    "variant_B_retention_gen10": 0.999,
+    "variant_B_retention_gen50": 0.999,
+    "variant_B_retention_gen100": 0.999
   },
   "rubric_verification": {
     "variant_A_fidelity_Q": {
@@ -60,6 +130,7 @@
       "status": "PASS"
     },
     "distinct_variants_count": 2,
+    "multigeneration_lineage_stable_50gen": true,
     "overall_verdict": "PASS"
   }
 }

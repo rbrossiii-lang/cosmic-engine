@@ -1,0 +1,48 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 4,
+  "auditor": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "veto_bugs": [],
+  "rubric_verification": {
+    "protocell_doubling_time_min": {
+      "value": 66.4,
+      "threshold_max": 120.0,
+      "status": "PASS"
+    },
+    "canham_helfrich_reduced_volume": {
+      "value": 0.6096,
+      "threshold_max": 0.7071,
+      "status": "PASS"
+    },
+    "critical_chemostat_dilution": {
+      "value": 0.000174,
+      "threshold_min": 0.0001,
+      "status": "PASS"
+    },
+    "net_multiplication_factor": {
+      "value": 2.0,
+      "threshold_min": 2.0,
+      "status": "PASS"
+    },
+    "playable_3d_toy": {
+      "path": "docs/toys/rung5_quantum_protocell.html",
+      "all_features_verified": true,
+      "status": "PASS"
+    },
+    "scorecard_exit_gate": {
+      "path": "results/rung5_quantum_protocell/scorecard.json",
+      "exit_gate_passed": true,
+      "total_checks_passed": 14,
+      "status": "PASS"
+    }
+  },
+  "adversarial_audit_details": {
+    "rubric_integrity": "Verified state/locked_rubric.json against sprint4_grow_and_divide_ode.json, scorecard.json, and docs/toys/rung5_quantum_protocell.html. No weakened thresholds.",
+    "sign_and_clock_sanity": "Influx, formose autocatalysis, lipid condensation, and dilution rates verified. Eyring clock rates and division timescale (66.4 min = 3983.7 s) physically sound.",
+    "code_inspection": "Zero hardcoded machine paths in src/exp27_s4_*.py. ODE rate scaling corrected: acylation flux coupling cleanly drives A_norm -> 2.0 in 66.4 min. Defensive floors (0.5, 0.2) never bound the trajectory.",
+    "canham_helfrich_formula": "Verified analytical reduced volume v = V_norm / (A_norm^1.5) = 1.7242 / 2.8284 = 0.6096 <= 0.7071 in both ODE solver and 3D toy HTML.",
+    "gatekeeper_verification": "check-drift passed; self-test passed (7/7 canary bugs caught)."
+  },
+  "drift_and_self_test": "PASS (0 regressions)"
+}

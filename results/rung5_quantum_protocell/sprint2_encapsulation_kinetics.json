@@ -5,8 +5,8 @@
   "sprint": 2,
   "cycle_id": "exp27_rung5_quantum_protocell_marathon",
   "worker_id": "minimal_cell_biophysicist",
-  "timestamp_utc": "2026-12-30T05:44:32.665925+00:00",
-  "wall_time_s": 0.19978483700106153,
+  "timestamp_utc": "2026-12-30T05:45:20.389382+00:00",
+  "wall_time_s": 0.17534997900293092,
   "vesicle_geometry": {
     "radius_nm": 50.0,
     "surface_area_m2": 3.1415926535897934e-14,

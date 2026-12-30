@@ -2,6 +2,14 @@
   "cycle_id": "exp27_rung5_quantum_protocell_marathon",
   "sprint": 3,
   "rung": 5,
+  "physicist_id": "water_kinetics_physicist",
+  "aqueous_solvent_environment": {
+    "temperature_K": 353.15,
+    "temperature_C": 80.0,
+    "pKw_at_temperature": 12.6,
+    "static_dielectric_eps": 60.9,
+    "disclosure": "Evaluated at 353.15 K using temperature-dependent water pKw(T) = 12.60 and dielectric eps(T) = 60.90 per SME mandate."
+  },
   "kinetic_parameters": {
     "rate_constant_A_s_inv": 0.0007087394484253019,
     "rate_constant_B_s_inv": 0.00030006371452811483,
@@ -21,10 +29,20 @@
   ],
   "spectral_analysis": {
     "dominant_eigenvalue_s_inv": 0.0007087394484253019,
+    "subdominant_eigenvalue_s_inv": 0.0003000637145281149,
     "population_doubling_time_min": 16.3,
     "steady_state_quasispecies_distribution": {
       "variant_A_fraction": 1.0,
       "variant_B_fraction": 0.0
+    },
+    "numpy_cross_verification": {
+      "dominant_eigenvalue_numpy": 0.0007087394484253019,
+      "eigenvalue_abs_diff": 0.0,
+      "distribution_numpy": [
+        1.0,
+        0.0
+      ],
+      "verified": true
     }
   },
   "analytical_error_threshold_verification": {
@@ -34,7 +52,134 @@
     "measured_Q_B": 1.0,
     "margin_A_above_Q_crit": 0.5766,
     "margin_B_above_Q_crit": 0.5766,
+    "passes_Q_A": true,
+    "passes_Q_B": true,
     "error_threshold_satisfied": true,
+    "error_catastrophe_avoided": true,
     "status": "PASS"
+  },
+  "error_threshold_transition_curve": [
+    {
+      "fidelity_Q": 0.2,
+      "mutation_rate_mu": 0.8,
+      "dominant_growth_rate_s_inv": 0.00047206360408199596,
+      "variant_A_fraction": 0.4209,
+      "variant_B_fraction": 0.5791,
+      "state": "ERROR_CATASTROPHE"
+    },
+    {
+      "fidelity_Q": 0.3,
+      "mutation_rate_mu": 0.7,
+      "dominant_growth_rate_s_inv": 0.00047990027083423883,
+      "variant_A_fraction": 0.44,
+      "variant_B_fraction": 0.56,
+      "state": "ERROR_CATASTROPHE"
+    },
+    {
+      "fidelity_Q": 0.4,
+      "mutation_rate_mu": 0.6,
+      "dominant_growth_rate_s_inv": 0.0004902753656093169,
+      "variant_A_fraction": 0.4654,
+      "variant_B_fraction": 0.5346,
+      "state": "ERROR_CATASTROPHE"
+    },
+    {
+      "fidelity_Q": 0.4234,
+      "mutation_rate_mu": 0.5766,
+      "dominant_growth_rate_s_inv": 0.0004931883906408531,
+      "variant_A_fraction": 0.4726,
+      "variant_B_fraction": 0.5274,
+      "state": "CRITICAL"
+    },
+    {
+      "fidelity_Q": 0.45,
+      "mutation_rate_mu": 0.55,
+      "dominant_growth_rate_s_inv": 0.0004967712649098868,
+      "variant_A_fraction": 0.4813,
+      "variant_B_fraction": 0.5187,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.5,
+      "mutation_rate_mu": 0.5,
+      "dominant_growth_rate_s_inv": 0.0005044015814767084,
+      "variant_A_fraction": 0.5,
+      "variant_B_fraction": 0.5,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.6,
+      "mutation_rate_mu": 0.4,
+      "dominant_growth_rate_s_inv": 0.0005241316837649652,
+      "variant_A_fraction": 0.5483,
+      "variant_B_fraction": 0.4517,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.7,
+      "mutation_rate_mu": 0.3,
+      "dominant_growth_rate_s_inv": 0.000552077266628043,
+      "variant_A_fraction": 0.6167,
+      "variant_B_fraction": 0.3833,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.8,
+      "mutation_rate_mu": 0.2,
+      "dominant_growth_rate_s_inv": 0.0005912157417578202,
+      "variant_A_fraction": 0.7124,
+      "variant_B_fraction": 0.2876,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.9,
+      "mutation_rate_mu": 0.1,
+      "dominant_growth_rate_s_inv": 0.0006435593680680112,
+      "variant_A_fraction": 0.8405,
+      "variant_B_fraction": 0.1595,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 0.95,
+      "mutation_rate_mu": 0.05,
+      "dominant_growth_rate_s_inv": 0.0006746671025648324,
+      "variant_A_fraction": 0.9166,
+      "variant_B_fraction": 0.0834,
+      "state": "HEREDITARY_SELECTION"
+    },
+    {
+      "fidelity_Q": 1.0,
+      "mutation_rate_mu": 0.0,
+      "dominant_growth_rate_s_inv": 0.0007087394484253019,
+      "variant_A_fraction": 1.0,
+      "variant_B_fraction": 0.0,
+      "state": "HEREDITARY_SELECTION"
+    }
+  ],
+  "stochastic_noise_quasispecies_balance": {
+    "mutation_rate_0.0001": {
+      "fidelity_Q": 0.9999,
+      "variant_A_master_fraction": 0.99983,
+      "variant_B_mutant_fraction": 0.00017,
+      "population_doubling_time_min": 16.3
+    },
+    "mutation_rate_0.001": {
+      "fidelity_Q": 0.999,
+      "variant_A_master_fraction": 0.99827,
+      "variant_B_mutant_fraction": 0.00173,
+      "population_doubling_time_min": 16.32
+    },
+    "mutation_rate_0.01": {
+      "fidelity_Q": 0.99,
+      "variant_A_master_fraction": 0.98279,
+      "variant_B_mutant_fraction": 0.01721,
+      "population_doubling_time_min": 16.46
+    },
+    "mutation_rate_0.05": {
+      "fidelity_Q": 0.95,
+      "variant_A_master_fraction": 0.91663,
+      "variant_B_mutant_fraction": 0.08337,
+      "population_doubling_time_min": 17.12
+    }
   }
 }

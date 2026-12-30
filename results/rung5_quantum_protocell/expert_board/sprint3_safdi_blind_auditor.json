@@ -1,38 +1,76 @@
 {
   "cycle_id": "exp27_rung5_quantum_protocell_marathon",
   "sprint": 3,
+  "rung": 5,
   "auditor": "safdi_blind_auditor",
   "verdict": "PASS",
   "veto_bugs": [],
   "rubric_verification": {
     "variant_A_master_fidelity_Q": {
-      "value": 0.99998,
+      "value": 1.0,
       "threshold_min": 0.90,
       "status": "PASS"
     },
     "variant_B_master_fidelity_Q": {
-      "value": 0.99988,
+      "value": 1.0,
       "threshold_min": 0.85,
       "status": "PASS"
     },
     "cross_mutation_A_to_B": {
-      "value": 0.00002,
+      "value": 0.0,
       "threshold_max": 0.10,
       "status": "PASS"
     },
     "cross_mutation_B_to_A": {
-      "value": 0.00012,
+      "value": 0.0,
       "threshold_max": 0.15,
       "status": "PASS"
     },
+    "distinct_heritable_variants_count": 2,
     "eigen_error_threshold": {
       "superiority_sigma": 2.362,
       "Q_crit": 0.4234,
+      "measured_Q_A": 1.0,
+      "measured_Q_B": 1.0,
       "margin_A": 0.5766,
-      "margin_B": 0.5765,
+      "margin_B": 0.5766,
+      "status": "PASS"
+    }
+  },
+  "physics_and_mathematics_checks": {
+    "binomial_partitioning_theory": {
+      "N_division": 200,
+      "N_birth": 100,
+      "attractor_A_aldose_fraction": 0.82,
+      "attractor_B_aldose_fraction": 0.24,
+      "basin_boundary": 0.52,
+      "distance_A_to_boundary_sigma": 11.04,
+      "distance_B_to_boundary_sigma": 10.0,
+      "switching_probability_analytical": "< 1e-23",
+      "monte_carlo_trials": 200000,
+      "empirical_switches": 0,
+      "conclusion": "Large-deviation binomial partitioning rigorously validates that 200 catalyst molecules confer near-perfect inheritance fidelity across binary fission without nucleic acid templates.",
       "status": "PASS"
     },
-    "distinct_heritable_variants_count": 2
+    "eigen_quasispecies_formulation": {
+      "matrix_W": [
+        [0.0007087394484253019, 0.0],
+        [0.0, 0.00030006371452811483]
+      ],
+      "dominant_eigenvalue_s_inv": 0.0007087394484253019,
+      "population_doubling_time_min": 16.3,
+      "superiority_sigma": 2.362,
+      "critical_fidelity_Q_crit": 0.4234,
+      "error_threshold_satisfied": true,
+      "status": "PASS"
+    }
   },
-  "drift_and_self_test": "PASS (0 regressions)"
+  "adversarial_findings": {
+    "hidden_machine_paths": "None found (0 occurrences of /home/ in src/exp27_s3_*.py; repo root dynamically resolved via Path(__file__).resolve().parents[1]).",
+    "hidden_clamps": "None found; pure binomial sampling and standard linear algebraic diagonalization used with no np.clip or artificial boundary clamps.",
+    "sign_and_clock_conventions": "Growth rate constants positive (ln(2)/tau > 0); doubling times 16.3 min and 38.5 min physically valid for hydrothermal conditions (353.15 K); margins above Q_crit are positive (+0.5766).",
+    "undeclared_assumptions_check": "Consistent with locked rubric ambient box: T = 353.15 K, pH = 8.0, 50 nm C8 acid-soap vesicle. Attractor separation calibrated from formose network autocatalysis.",
+    "multigeneration_lineage_retention": "100-generation lineage simulations across 1000 protocells exhibit 100% phenotype retention for both Variant A and Variant B, satisfying heritable individuality criteria."
+  },
+  "drift_and_self_test": "PASS (spine_guard check-drift and self-test 7/7 canaries passed cleanly)"
 }

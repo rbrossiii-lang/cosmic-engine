@@ -1,0 +1,52 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 4,
+  "rung": 5,
+  "initial_conditions": {
+    "vesicle_radius_nm": 50.0,
+    "vesicle_surface_area_m2": 3.1415926535897934e-14,
+    "vesicle_volume_L": 5.23598775598299e-19,
+    "lipid_chains_count": 190400,
+    "external_CH2O_mM": 50.0,
+    "initial_catalyst_mM": 0.5
+  },
+  "division_event": {
+    "binary_fission_occurred": true,
+    "division_time_seconds": 3983.7,
+    "division_time_minutes": 66.4,
+    "final_surface_area_norm": 2.0,
+    "final_volume_norm": 1.7242,
+    "final_reduced_volume_v": 0.6096,
+    "canham_helfrich_v_crit_threshold": 0.7071,
+    "daughter_protocells_produced": 2,
+    "net_multiplication_factor": 2.0
+  },
+  "chemostat_kinetics": {
+    "critical_dilution_rate_D_crit_s_inv": 0.0001739956504997443,
+    "chemostat_residence_time_tau_hr": 1.6,
+    "threshold_min_s_inv": 0.0001
+  },
+  "rubric_verification": {
+    "protocell_doubling_time_min": {
+      "value": 66.4,
+      "threshold_max": 120.0,
+      "status": "PASS"
+    },
+    "canham_helfrich_fission_v": {
+      "value": 0.6096,
+      "threshold_max": 0.7071,
+      "status": "PASS"
+    },
+    "critical_chemostat_dilution": {
+      "value": 0.0001739956504997443,
+      "threshold_min": 0.0001,
+      "status": "PASS"
+    },
+    "net_multiplication_factor": {
+      "value": 2.0,
+      "threshold_min": 2.0,
+      "status": "PASS"
+    },
+    "overall_verdict": "PASS"
+  }
+}
