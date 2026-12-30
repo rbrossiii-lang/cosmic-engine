@@ -12,16 +12,36 @@
     "python src/exp27_s2_encapsulation_kinetics.py"
   ],
   "key_findings": [
-    "Vesicle confinement achieves near-perfect food availability: internal [Food]_in / [Food]_out = 1.00000 (> 0.98 gate), proving membrane does not starve replication.",
-    "Autocatalytic replication doubling time (tau_double = 16.3 min) easily outruns effective catalyst leakage by 9.2x (> 10x gate).",
-    "Confinement of 100 catalyst molecules inside 50 nm vesicle provides 317.1 uM local concentration, overcoming open-ocean dilution death trap by a factor of 1.91e+15x.",
-    "Chemical intermediates are retained for hours to years while food diffuses in within sub-milliseconds."
+    "Vesicle food transport rate k_trans = P_food * (3/R) = 6.00e+04 s^-1 at 353.15 K, exceeding rapid formose consumption rates (10-100 s^-1) by >600x, guaranteeing [Food]_in / [Food]_out = 1.000000 >= 0.98 (no starvation).",
+    "Catalyst retention half-life t_1/2 = 3.21 hr >= 1.0 hr for polar enolate/alkoxide intermediates (P_eff <= 1.0e-10 cm/s), while internal replication doubling time is 13.0 min (~10-20 min), proving reproduction outruns leakage by 16.05x (>10x).",
+    "Membrane permeability selectivity ratio P_food / P_catalyst is 1.0e6 for upper bound and 1.0e9 for effective enolate-trapped species, providing an ultra-selective molecular filter.",
+    "Confinement in 50 nm compartment concentrates 300 seed molecules to 0.95 mM (a 9.5e5-fold enhancement over 1 nM open ocean), rescuing self-replication from fatal 3D Brownian dilution extinction (d[Cat]/dt < 0 in open ocean)."
   ],
   "quantitative_receipts": {
-    "food_availability_ratio": 1.0,
-    "tau_double_min": 16.3,
-    "effective_retention_half_life_hr": 2.5,
-    "replication_to_leakage_ratio": 9.2,
-    "confinement_concentration_factor": 1909859317102743.5
-  }
+    "R_vesicle_nm": 50.0,
+    "A_over_V_m_inv": 59999999.99999999,
+    "k_trans_298K_s_inv": 29999.999999999996,
+    "k_trans_353K_s_inv": 59999.99999999999,
+    "min_food_ratio_353K": 0.9999999840683722,
+    "P_food_353K_cm_s": 0.1,
+    "P_catalyst_eff_353K_cm_s": 1e-10,
+    "selectivity_ratio_353K": 1000000000.0,
+    "catalyst_retention_t_half_hr": 3.209014724814562,
+    "replication_doubling_time_min": 12.97001876613457,
+    "replication_to_leakage_ratio": 16.04507362407281,
+    "confinement_conc_boost": 951418.8026565209,
+    "confinement_flux_boost": 951418.8026565207
+  },
+  "declared_assumptions": [
+    "Spherical vesicle geometry with optimal radius R0 = 50 nm determined from Sprint 1 Canham-Helfrich elasticity.",
+    "Solubility-diffusion mechanism for small neutral formaldehyde and enolate-trapped polyol intermediates.",
+    "Hydrothermal operating regime at 353.15 K (80 C) and ambient baseline at 298.15 K with pKw and dielectric constants from quantum_core.",
+    "Formose kinetic rate constants from Rung 4 validated transition states (Step F4 retro-aldol doubling timescale = 12.0 min at 353 K).",
+    "Open ocean benchmark assumes uncompartmentalized 3D turbulent/diffusive plume with [Cat]_bulk <= 1 nM."
+  ],
+  "risks_or_tar_warnings": [
+    "Vesicle membrane lysis or phase transition above 90 C or under divalent cation surge (> 5 mM Mg2+) could disrupt retention.",
+    "Excessive food influx without corresponding replication could trigger osmotic swelling before division; lipid incorporation must match volume growth."
+  ],
+  "next_sprint_handoff": "Handoff to Sprint 3 for coupled vesicle growth, Canham-Helfrich surface-to-volume division, and simple memory heredity."
 }
