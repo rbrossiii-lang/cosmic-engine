@@ -1,0 +1,146 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 2,
+  "rung": 5,
+  "membrane_model": {
+    "lipid": "Octanoic acid / Octanoate (1:1) heterodimer",
+    "d_core_nm": 2.1,
+    "d_total_nm": 2.8,
+    "eps_core": 2.1,
+    "eps_headgroup": 30.0,
+    "vesicle_radius_nm": 50.0
+  },
+  "temperature_analysis": {
+    "298K": {
+      "temperature_K": 298.15,
+      "water_dielectric": 78.29,
+      "solutes": {
+        "formaldehyde_CH2O": {
+          "dG_trans_core_kcal_mol": 5.526,
+          "dG_trans_headgroup_kcal_mol": 0.83,
+          "partition_coefficient_K": 8.901866155022859e-05,
+          "diffusion_coeff_core_cm2_s": 2.5714285714285718e-05,
+          "permeability_P_cm_s": 0.010900244271456564,
+          "half_life_seconds": 0.00010598343231246417,
+          "half_life_human": "0.11 ms"
+        },
+        "glycolaldehyde_GA": {
+          "dG_trans_core_kcal_mol": 6.975,
+          "dG_trans_headgroup_kcal_mol": 1.87,
+          "partition_coefficient_K": 7.718606520033172e-06,
+          "diffusion_coeff_core_cm2_s": 1.9148936170212766e-05,
+          "permeability_P_cm_s": 0.000703824302738587,
+          "half_life_seconds": 0.0016413830787572576,
+          "half_life_human": "0.002 s"
+        },
+        "glyceraldehyde_C3": {
+          "dG_trans_core_kcal_mol": 9.711,
+          "dG_trans_headgroup_kcal_mol": 2.978,
+          "partition_coefficient_K": 7.617676093934626e-08,
+          "diffusion_coeff_core_cm2_s": 1.6071428571428572e-05,
+          "permeability_P_cm_s": 5.829854153521398e-06,
+          "half_life_seconds": 0.1981602404642389,
+          "half_life_human": "0.198 s"
+        },
+        "erythrulose_C4": {
+          "dG_trans_core_kcal_mol": 12.591,
+          "dG_trans_headgroup_kcal_mol": 4.098,
+          "partition_coefficient_K": 5.896497750628734e-10,
+          "diffusion_coeff_core_cm2_s": 1.3846153846153847e-05,
+          "permeability_P_cm_s": 3.8878007147002645e-08,
+          "half_life_seconds": 29.714622371592093,
+          "half_life_human": "29.715 s"
+        },
+        "glycolaldehyde_enolate_anion": {
+          "dG_trans_core_kcal_mol": 37.533,
+          "dG_trans_headgroup_kcal_mol": 1.665,
+          "partition_coefficient_K": 3.0787639062601856e-28,
+          "diffusion_coeff_core_cm2_s": 2.1951219512195127e-05,
+          "permeability_P_cm_s": 3.2182201110733657e-26,
+          "half_life_seconds": 3.5897025717980975e+19,
+          "half_life_human": "1.14e+12 yr"
+        }
+      },
+      "selectivity_P_food_over_P_catalyst": 15.487166653728224
+    },
+    "353K": {
+      "temperature_K": 353.15,
+      "water_dielectric": 60.97,
+      "solutes": {
+        "formaldehyde_CH2O": {
+          "dG_trans_core_kcal_mol": 5.402,
+          "dG_trans_headgroup_kcal_mol": 0.766,
+          "partition_coefficient_K": 0.0004536206437937455,
+          "diffusion_coeff_core_cm2_s": 3.0457823243333902e-05,
+          "permeability_P_cm_s": 0.0657918923247487,
+          "half_life_seconds": 1.7559083043712324e-05,
+          "half_life_human": "0.02 ms"
+        },
+        "glycolaldehyde_GA": {
+          "dG_trans_core_kcal_mol": 6.712,
+          "dG_trans_headgroup_kcal_mol": 1.777,
+          "partition_coefficient_K": 7.022878217723544e-05,
+          "diffusion_coeff_core_cm2_s": 2.2681357734397584e-05,
+          "permeability_P_cm_s": 0.007585162532442677,
+          "half_life_seconds": 0.0001523033021365218,
+          "half_life_human": "0.15 ms"
+        },
+        "glyceraldehyde_C3": {
+          "dG_trans_core_kcal_mol": 9.296,
+          "dG_trans_headgroup_kcal_mol": 2.843,
+          "partition_coefficient_K": 1.7662344190010282e-06,
+          "diffusion_coeff_core_cm2_s": 1.9036139527083686e-05,
+          "permeability_P_cm_s": 0.0001601061182744817,
+          "half_life_seconds": 0.007215497529911506,
+          "half_life_human": "0.007 s"
+        },
+        "erythrulose_C4": {
+          "dG_trans_core_kcal_mol": 12.023,
+          "dG_trans_headgroup_kcal_mol": 3.92,
+          "partition_coefficient_K": 3.629215532598931e-08,
+          "diffusion_coeff_core_cm2_s": 1.6400366361795175e-05,
+          "permeability_P_cm_s": 2.834307825740003e-06,
+          "half_life_seconds": 0.4075934485456327,
+          "half_life_human": "0.408 s"
+        },
+        "glycolaldehyde_enolate_anion": {
+          "dG_trans_core_kcal_mol": 37.239,
+          "dG_trans_headgroup_kcal_mol": 1.371,
+          "partition_coefficient_K": 9.013861778512857e-24,
+          "diffusion_coeff_core_cm2_s": 2.600058081748016e-05,
+          "permeability_P_cm_s": 1.116026864999138e-21,
+          "half_life_seconds": 1035141121745429.0,
+          "half_life_human": "32801642.8 yr"
+        }
+      },
+      "selectivity_P_food_over_P_catalyst": 8.673761708249316
+    }
+  },
+  "rubric_verification_353K": {
+    "food_CH2O": {
+      "dG_perm_kcal_mol": 5.402,
+      "dG_threshold_max": 6.5,
+      "t_half_seconds": 1.7559083043712324e-05,
+      "t_half_threshold_max": 0.1,
+      "status": "PASS"
+    },
+    "catalyst_GA": {
+      "dG_perm_kcal_mol": 6.712,
+      "dG_threshold_min": 12.0,
+      "t_half_hours": 0.0,
+      "t_half_threshold_min_hours": 1.0,
+      "status": "FAIL"
+    },
+    "enolate_anion": {
+      "dG_Born_kcal_mol": 37.239,
+      "dG_threshold_min": 30.0,
+      "status": "PASS"
+    },
+    "selectivity_ratio": {
+      "P_food_over_P_catalyst": 8.673761708249316,
+      "threshold_min": 100000.0,
+      "status": "FAIL"
+    },
+    "overall_verdict": "FAIL"
+  }
+}

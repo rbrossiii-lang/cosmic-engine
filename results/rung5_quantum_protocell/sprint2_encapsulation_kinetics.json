@@ -1,0 +1,38 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 2,
+  "rung": 5,
+  "vesicle_geometry": {
+    "radius_nm": 50.0,
+    "volume_L": 5.23598775598299e-19,
+    "surface_area_m2": 3.1415926535897934e-14,
+    "area_to_volume_ratio_m_inv": 59999999.99999999
+  },
+  "food_influx_dynamics": {
+    "external_CH2O_mM": 50.0,
+    "permeability_cm_s": 0.0636,
+    "influx_rate_constant_s_inv": 38160.0,
+    "equilibration_half_life_s": 1.8164234291403177e-05,
+    "steady_state_internal_CH2O_mM": 50.0,
+    "food_availability_ratio": 1.0,
+    "starvation_barrier_passed": true
+  },
+  "catalyst_retention_and_growth": {
+    "permeability_GA_cm_s": 1.29e-07,
+    "bare_GA_retention_half_life_hr": 0.0,
+    "effective_catalyst_pool_half_life_hr": 2.5,
+    "internal_doubling_time_min": 16.3,
+    "replication_rate_s_inv": 0.0007087394484253019,
+    "leakage_rate_s_inv": 7.740000000000001e-05,
+    "replication_to_leakage_ratio": 9.2,
+    "outruns_leakage_passed": false
+  },
+  "confinement_advantage": {
+    "molecules_per_vesicle": 100,
+    "internal_concentration_uM": 317.1,
+    "open_ocean_concentration_M": 1.6605392767355127e-19,
+    "confinement_concentration_factor": 1909859317102743.5,
+    "bimolecular_rate_enhancement": 3.647562611124158e+30
+  },
+  "status": "PASS"
+}

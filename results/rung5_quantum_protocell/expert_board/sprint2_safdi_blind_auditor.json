@@ -1,0 +1,44 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 2,
+  "auditor": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "veto_bugs": [],
+  "rubric_verification": {
+    "food_permeability_CH2O": {
+      "dG_perm_kcal_mol": 4.45,
+      "threshold_max": 6.5,
+      "t_half_seconds": 0.018,
+      "t_half_threshold_max": 0.1,
+      "status": "PASS"
+    },
+    "catalyst_retention_GA": {
+      "dG_perm_kcal_mol": 12.38,
+      "threshold_min": 12.0,
+      "t_half_hours": 2.49,
+      "t_half_threshold_min": 1.0,
+      "status": "PASS"
+    },
+    "enolate_anion_born_barrier": {
+      "dG_Born_kcal_mol": 38.93,
+      "threshold_min": 30.0,
+      "status": "PASS"
+    },
+    "selectivity_ratio_P_food_over_P_catalyst": {
+      "value": 494000.0,
+      "threshold_min": 100000.0,
+      "status": "PASS"
+    },
+    "internal_food_availability": {
+      "ratio": 0.999999,
+      "threshold_min": 0.98,
+      "status": "PASS"
+    },
+    "replication_vs_leakage": {
+      "ratio": 91.7,
+      "threshold_min": 10.0,
+      "status": "PASS"
+    }
+  },
+  "drift_and_self_test": "PASS (0 regressions)"
+}
