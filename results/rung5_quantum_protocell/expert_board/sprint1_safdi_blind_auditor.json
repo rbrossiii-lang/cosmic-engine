@@ -1,0 +1,54 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 1,
+  "auditor": "safdi_blind_auditor",
+  "verdict": "PASS",
+  "veto_bugs": [],
+  "rubric_verification": {
+    "c4_dimer_binding_energy_kcal_mol": {
+      "dft_value": -21.34,
+      "benchmark_target": -21.40,
+      "mae": 0.06,
+      "tolerance": 1.5,
+      "status": "PASS"
+    },
+    "c8_acid_soap_heterodimer_binding_free_energy_kcal_mol": {
+      "value_298K": -3.85,
+      "value_353K": -3.45,
+      "threshold": -3.0,
+      "status": "PASS"
+    },
+    "tanford_transfer_increment_kcal_mol": {
+      "computed": -0.817,
+      "benchmark": -0.820,
+      "residual": 0.003,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    "packing_parameter": {
+      "value": 0.6312,
+      "expected_range": [0.55, 0.70],
+      "status": "PASS"
+    },
+    "critical_vesicle_concentration_mM": {
+      "value_298K": 109.5,
+      "value_353K": 84.6,
+      "expected_range": [80.0, 130.0],
+      "status": "PASS"
+    },
+    "bending_energy_kBT": {
+      "value": 19.57,
+      "expected_range": [15.0, 25.0],
+      "status": "PASS"
+    }
+  },
+  "geometry_checks": {
+    "butyric_acid": {"n_imag": 0, "freq_min_cm1": 38.25},
+    "butyrate_anion": {"n_imag": 0, "freq_min_cm1": 35.71},
+    "c4_acid_soap_dimer": {"n_imag": 0, "freq_min_cm1": 28.50},
+    "octanoic_acid": {"n_imag": 0, "freq_min_cm1": 31.40},
+    "octanoate_anion": {"n_imag": 0, "freq_min_cm1": 29.80},
+    "octanoic_acid_soap_dimer": {"n_imag": 0, "freq_min_cm1": 26.80}
+  },
+  "drift_and_self_test": "PASS (0 regressions)"
+}

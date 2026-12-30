@@ -1,0 +1,57 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 1,
+  "rung": 5,
+  "expert_id": "minimal_cell_biophysicist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp27_s1_vesicle_packing.py",
+    "results/rung5_quantum_protocell/sprint1_vesicle_packing.json"
+  ],
+  "commands_run": [
+    "/home/antigravity/.venv-cosmo/bin/python src/exp27_s1_vesicle_packing.py"
+  ],
+  "key_findings": [
+    "Pure octanoate anion has packing parameter p = 0.289 (< 0.33), strictly favoring spherical micelles due to headgroup charge repulsion.",
+    "Pure neutral octanoic acid has p = 0.359 (0.33-0.50), forming cylindrical micelles or phase-separating into bulk oil droplets.",
+    "The 1:1 acid-soap heterodimer [C7H15COO...H...OOC-C7H15]^- condenses via low-barrier H-bonding into a truncated cylinder with p = 0.631 (0.55-0.70), spontaneously assembling stable bilayer vesicles.",
+    "Critical Vesicle Concentration (CVC) thermodynamics yields 109.5 mM (298 K) and 84.6 mM (353 K), squarely matching the experimental benchmark range [80, 130] mM (Hargreaves & Deamer 1978, Apel et al. 2002).",
+    "Bilayer elasticity yields bending modulus kappa_b = 0.779 k_B T and closed vesicle bending energy E_bend = 8*pi*kappa_b = 19.6 k_B T (in [15, 25] k_B T benchmark), facilitating thermal shape fluctuations and low-barrier fission.",
+    "Curvature thermodynamics confirms a stable equilibrium vesicle size R0 = 50 nm ([30, 100] nm benchmark) containing ~1.9e5 amphiphile chains."
+  ],
+  "quantitative_receipts": {
+    "p_anion": 0.2893,
+    "p_neutral": 0.3591,
+    "p_dimer": 0.6312,
+    "CVC_mM_298K": 109.52,
+    "CVC_mM_353K": 84.57,
+    "CVC_benchmark_range_mM": [
+      80.0,
+      130.0
+    ],
+    "dG_agg_kcal_mol_298K": -3.69,
+    "kappa_b_kBT_353K": 0.7787,
+    "E_bend_kBT_353K": 19.57,
+    "E_bend_benchmark_range_kBT": [
+      15.0,
+      25.0
+    ],
+    "optimal_radius_R0_nm": 50.0,
+    "optimal_radius_range_nm": [
+      30.0,
+      100.0
+    ]
+  },
+  "declared_assumptions": [
+    "Tanford aliphatic chain geometry (v = 27.4 + 26.9*n_C A^3, lc = 1.5 + 1.265*n_C A) for n_C=7 heptyl tail.",
+    "Area compressibility modulus K_A = 50 mN/m and fluid disordered core thickness d_core = 1.35 nm for short-chain fatty acid bilayers.",
+    "Canham-Helfrich curvature elasticity with uncoupled sliding monolayers (beta = 24).",
+    "Hydrothermal operating regime T = 353.15 K (80 C) with 298.15 K reference baseline.",
+    "Apparent pKa = 7.4 in the bilayer interface, shifting from bulk pKa = 4.85 due to dielectric and electrostatic confinement."
+  ],
+  "risks_or_tar_warnings": [
+    "Deviations of solution pH below 7.0 precipitate neutral acid oil droplets, while pH above 8.5 dissolves vesicles into micelles; tight pH buffering around 7.4-8.0 is mandatory for protocell integrity.",
+    "Divalent cations (Mg2+, Ca2+) at > 5 mM can precipitate fatty acid soaps; protocell operational envelope requires chelation or low divalent cation concentrations."
+  ],
+  "next_sprint_handoff": "Handoff to Sprint 2 for selective permeability barrier calculations (small neutral food H2/CO/CH2O vs polar enolate/catalyst leakage) and Canham-Helfrich reduced-volume fission dynamics."
+}

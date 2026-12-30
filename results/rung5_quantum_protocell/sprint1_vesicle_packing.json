@@ -1,0 +1,328 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 1,
+  "rung": 5,
+  "status": "PASS",
+  "surfactant_system": "Octanoic acid / octanoate / 1:1 acid-soap heterodimer in aqueous buffer",
+  "packing_parameters": {
+    "n_carbon_tail": 7,
+    "single_chain_volume_A3": 215.7,
+    "critical_chain_length_A": 10.355,
+    "chain_cross_section_A2": 20.831,
+    "pure_octanoate_anion": {
+      "headgroup_area_A2": 72.0,
+      "packing_parameter_p": 0.2893,
+      "geometry": "Cone (p < 1/3)",
+      "morphology": "Spherical micelles / monomers (no bilayer)",
+      "bilayer_vesicle_capable": false
+    },
+    "pure_neutral_octanoic_acid": {
+      "headgroup_area_A2": 58.0,
+      "packing_parameter_p": 0.3591,
+      "geometry": "Steep truncated cone (1/3 <= p < 1/2)",
+      "morphology": "Cylindrical / wormlike micelles or bulk oil phase",
+      "bilayer_vesicle_capable": false
+    },
+    "acid_soap_heterodimer": {
+      "dimer_hydrophobic_volume_A3": 431.4,
+      "dimer_headgroup_area_A2": 66.0,
+      "effective_area_per_chain_A2": 33.0,
+      "packing_parameter_p": 0.6312,
+      "geometry": "Truncated cone / cylinder (1/2 <= p <= 1)",
+      "morphology": "Flexible bilayer / closed vesicles",
+      "bilayer_vesicle_capable": true
+    },
+    "vesicle_forming_pH_window": {
+      "apparent_pKa": 7.4,
+      "pH_min_bilayer": 7.0,
+      "pH_max_bilayer": 8.2,
+      "description": "Bilayer vesicles only form around pH ~ 7.0-8.2 where 1:1 acid-soap heterodimer self-assembles"
+    },
+    "ph_scan_sample": [
+      {
+        "pH": 4.0,
+        "alpha_HA": 0.9996,
+        "alpha_A": 0.0004,
+        "f_dimer": 0.0008,
+        "p_effective": 0.3594,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 5.0,
+        "alpha_HA": 0.996,
+        "alpha_A": 0.004,
+        "f_dimer": 0.0079,
+        "p_effective": 0.3613,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 6.0,
+        "alpha_HA": 0.9617,
+        "alpha_A": 0.0383,
+        "f_dimer": 0.0766,
+        "p_effective": 0.38,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 7.0,
+        "alpha_HA": 0.7153,
+        "alpha_A": 0.2847,
+        "f_dimer": 0.5695,
+        "p_effective": 0.5141,
+        "is_bilayer_forming": true
+      },
+      {
+        "pH": 8.0,
+        "alpha_HA": 0.2008,
+        "alpha_A": 0.7992,
+        "f_dimer": 0.4015,
+        "p_effective": 0.4266,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 9.0,
+        "alpha_HA": 0.0245,
+        "alpha_A": 0.9755,
+        "f_dimer": 0.049,
+        "p_effective": 0.3061,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 10.0,
+        "alpha_HA": 0.0025,
+        "alpha_A": 0.9975,
+        "f_dimer": 0.005,
+        "p_effective": 0.291,
+        "is_bilayer_forming": false
+      },
+      {
+        "pH": 11.0,
+        "alpha_HA": 0.0003,
+        "alpha_A": 0.9997,
+        "f_dimer": 0.0005,
+        "p_effective": 0.2895,
+        "is_bilayer_forming": false
+      }
+    ]
+  },
+  "cvc_thermodynamics_298K": {
+    "temperature_K": 298.15,
+    "RT_kcal_mol": 0.5925,
+    "dG_tail_transfer_kcal_mol": -5.74,
+    "dG_headgroup_opposing_kcal_mol": 2.05,
+    "dG_aggregation_molefrac_kcal_mol": -3.69,
+    "dG_aggregation_1M_kcal_mol": -1.31,
+    "mole_fraction_X_cvc": 0.0019734,
+    "predicted_CVC_M": 0.1095,
+    "predicted_CVC_mM": 109.52,
+    "experimental_benchmark_range_mM": [
+      80.0,
+      130.0
+    ],
+    "in_benchmark_range": true,
+    "apparent_pKa": 7.4
+  },
+  "cvc_thermodynamics_353K": {
+    "temperature_K": 353.15,
+    "RT_kcal_mol": 0.7018,
+    "dG_tail_transfer_kcal_mol": -6.602,
+    "dG_headgroup_opposing_kcal_mol": 2.05,
+    "dG_aggregation_molefrac_kcal_mol": -4.552,
+    "dG_aggregation_1M_kcal_mol": -1.734,
+    "mole_fraction_X_cvc": 0.0015237,
+    "predicted_CVC_M": 0.0846,
+    "predicted_CVC_mM": 84.57,
+    "experimental_benchmark_range_mM": [
+      80.0,
+      130.0
+    ],
+    "in_benchmark_range": true,
+    "apparent_pKa": 7.4
+  },
+  "bilayer_elasticity_298K": {
+    "temperature_K": 298.15,
+    "kBT_J": 4.1164e-21,
+    "area_compressibility_K_A_mN_m": 50.0,
+    "hydrocarbon_core_thickness_nm": 1.35,
+    "bending_modulus_kappa_b_J": 3.7969e-21,
+    "bending_modulus_kappa_b_kBT": 0.9224,
+    "bending_modulus_kappa_b_kcal_mol": 0.5465,
+    "total_bending_energy_E_bend_J": 9.5426e-20,
+    "total_bending_energy_E_bend_kBT": 23.18,
+    "total_bending_energy_E_bend_kcal_mol": 13.73,
+    "benchmark_E_bend_range_kBT": [
+      15.0,
+      25.0
+    ],
+    "in_benchmark_range": true
+  },
+  "bilayer_elasticity_353K": {
+    "temperature_K": 353.15,
+    "kBT_J": 4.8758e-21,
+    "area_compressibility_K_A_mN_m": 50.0,
+    "hydrocarbon_core_thickness_nm": 1.35,
+    "bending_modulus_kappa_b_J": 3.7969e-21,
+    "bending_modulus_kappa_b_kBT": 0.7787,
+    "bending_modulus_kappa_b_kcal_mol": 0.5465,
+    "total_bending_energy_E_bend_J": 9.5426e-20,
+    "total_bending_energy_E_bend_kBT": 19.57,
+    "total_bending_energy_E_bend_kcal_mol": 13.73,
+    "benchmark_E_bend_range_kBT": [
+      15.0,
+      25.0
+    ],
+    "in_benchmark_range": true
+  },
+  "curvature_thermodynamics_353K": {
+    "temperature_K": 353.15,
+    "bending_energy_E_bend_kBT": 19.57,
+    "optimal_radius_R0_nm": 50.0,
+    "benchmark_optimal_radius_range_nm": [
+      30.0,
+      100.0
+    ],
+    "in_benchmark_range": true,
+    "radius_scan": [
+      {
+        "radius_nm": 15.0,
+        "aggregation_number_lipids": 17136,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.001142,
+        "delta_mu_bend_per_lipid_kcal_mol": 0.0008015,
+        "delta_mu_strain_per_lipid_kBT": 0.0083754,
+        "delta_mu_total_per_lipid_kBT": 0.0095174,
+        "internal_volume_zeptoliters": 11.25
+      },
+      {
+        "radius_nm": 20.0,
+        "aggregation_number_lipids": 30464,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.0006424,
+        "delta_mu_bend_per_lipid_kcal_mol": 0.0004508,
+        "delta_mu_strain_per_lipid_kBT": 0.0047111,
+        "delta_mu_total_per_lipid_kBT": 0.0053536,
+        "internal_volume_zeptoliters": 28.28
+      },
+      {
+        "radius_nm": 25.0,
+        "aggregation_number_lipids": 47600,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.0004112,
+        "delta_mu_bend_per_lipid_kcal_mol": 0.0002885,
+        "delta_mu_strain_per_lipid_kBT": 0.0030151,
+        "delta_mu_total_per_lipid_kBT": 0.0034263,
+        "internal_volume_zeptoliters": 57.19
+      },
+      {
+        "radius_nm": 30.0,
+        "aggregation_number_lipids": 68544,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.0002855,
+        "delta_mu_bend_per_lipid_kcal_mol": 0.0002004,
+        "delta_mu_strain_per_lipid_kBT": 0.0020938,
+        "delta_mu_total_per_lipid_kBT": 0.0023794,
+        "internal_volume_zeptoliters": 101.11
+      },
+      {
+        "radius_nm": 40.0,
+        "aggregation_number_lipids": 121856,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.0001606,
+        "delta_mu_bend_per_lipid_kcal_mol": 0.0001127,
+        "delta_mu_strain_per_lipid_kBT": 0.0011778,
+        "delta_mu_total_per_lipid_kBT": 0.0013384,
+        "internal_volume_zeptoliters": 246.57
+      },
+      {
+        "radius_nm": 50.0,
+        "aggregation_number_lipids": 190400,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 0.0001028,
+        "delta_mu_bend_per_lipid_kcal_mol": 7.213e-05,
+        "delta_mu_strain_per_lipid_kBT": 0.00075378,
+        "delta_mu_total_per_lipid_kBT": 0.00085657,
+        "internal_volume_zeptoliters": 489.8
+      },
+      {
+        "radius_nm": 60.0,
+        "aggregation_number_lipids": 274175,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 7.138e-05,
+        "delta_mu_bend_per_lipid_kcal_mol": 5.009e-05,
+        "delta_mu_strain_per_lipid_kBT": 0.00052346,
+        "delta_mu_total_per_lipid_kBT": 0.00059484,
+        "internal_volume_zeptoliters": 855.92
+      },
+      {
+        "radius_nm": 75.0,
+        "aggregation_number_lipids": 428399,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 4.568e-05,
+        "delta_mu_bend_per_lipid_kcal_mol": 3.206e-05,
+        "delta_mu_strain_per_lipid_kBT": 0.00033501,
+        "delta_mu_total_per_lipid_kBT": 0.0003807,
+        "internal_volume_zeptoliters": 1690.53
+      },
+      {
+        "radius_nm": 100.0,
+        "aggregation_number_lipids": 761598,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 2.57e-05,
+        "delta_mu_bend_per_lipid_kcal_mol": 1.803e-05,
+        "delta_mu_strain_per_lipid_kBT": 0.00018845,
+        "delta_mu_total_per_lipid_kBT": 0.00021414,
+        "internal_volume_zeptoliters": 4052.08
+      },
+      {
+        "radius_nm": 150.0,
+        "aggregation_number_lipids": 1713596,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 1.142e-05,
+        "delta_mu_bend_per_lipid_kcal_mol": 8.015e-06,
+        "delta_mu_strain_per_lipid_kBT": 8.3754e-05,
+        "delta_mu_total_per_lipid_kBT": 9.5174e-05,
+        "internal_volume_zeptoliters": 13828.42
+      },
+      {
+        "radius_nm": 200.0,
+        "aggregation_number_lipids": 3046393,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 6.424e-06,
+        "delta_mu_bend_per_lipid_kcal_mol": 4.508e-06,
+        "delta_mu_strain_per_lipid_kBT": 4.7111e-05,
+        "delta_mu_total_per_lipid_kBT": 5.3536e-05,
+        "internal_volume_zeptoliters": 32960.44
+      },
+      {
+        "radius_nm": 300.0,
+        "aggregation_number_lipids": 6854384,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 2.855e-06,
+        "delta_mu_bend_per_lipid_kcal_mol": 2.004e-06,
+        "delta_mu_strain_per_lipid_kBT": 2.0938e-05,
+        "delta_mu_total_per_lipid_kBT": 2.3794e-05,
+        "internal_volume_zeptoliters": 111857.82
+      },
+      {
+        "radius_nm": 500.0,
+        "aggregation_number_lipids": 19039955,
+        "E_bend_total_kBT": 19.57,
+        "delta_mu_bend_per_lipid_kBT": 1.028e-06,
+        "delta_mu_bend_per_lipid_kcal_mol": 7.213e-07,
+        "delta_mu_strain_per_lipid_kBT": 7.5378e-06,
+        "delta_mu_total_per_lipid_kBT": 8.5657e-06,
+        "internal_volume_zeptoliters": 520150.62
+      }
+    ]
+  },
+  "verification_summary": {
+    "p_anion_micelle_forming": true,
+    "p_neutral_cone_forming": true,
+    "p_dimer_bilayer_forming": true,
+    "cvc_298K_in_range": true,
+    "cvc_353K_in_range": true,
+    "E_bend_298K_in_range": true,
+    "E_bend_353K_in_range": true,
+    "R0_in_range": true
+  }
+}

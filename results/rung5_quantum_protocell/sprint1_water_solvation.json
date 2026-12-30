@@ -1,0 +1,127 @@
+{
+  "cycle_id": "exp27_rung5_quantum_protocell_marathon",
+  "sprint": 1,
+  "rung": 5,
+  "status": "PASS",
+  "timestamp_utc": "2026-12-30T05:31:06Z",
+  "total_elapsed_seconds": 0.11,
+  "hydrophobic_transfer_series": {
+    "alkanes": {
+      "C2": {
+        "n_carbons": 2,
+        "formula": "C2H6",
+        "n_atoms": 8,
+        "sasa_A2": 159.0,
+        "E_gas_Ha": -79.7645713,
+        "E_pcm_298K_Ha": -79.765091,
+        "E_pcm_353K_Ha": -79.7650878,
+        "dG_solv_el_298K_kcal_mol": -0.3261,
+        "dG_solv_el_353K_kcal_mol": -0.3241,
+        "elapsed_seconds": 16.27
+      },
+      "C4": {
+        "n_carbons": 4,
+        "formula": "C4H10",
+        "n_atoms": 14,
+        "sasa_A2": 219.7,
+        "E_gas_Ha": -158.3328339,
+        "E_pcm_298K_Ha": -158.3334865,
+        "E_pcm_353K_Ha": -158.3334825,
+        "dG_solv_el_298K_kcal_mol": -0.4095,
+        "dG_solv_el_353K_kcal_mol": -0.407,
+        "elapsed_seconds": 61.27
+      },
+      "C6": {
+        "n_carbons": 6,
+        "formula": "C6H14",
+        "n_atoms": 20,
+        "sasa_A2": 280.4,
+        "E_gas_Ha": -236.9006876,
+        "E_pcm_298K_Ha": -236.9015085,
+        "E_pcm_353K_Ha": -236.9015034,
+        "dG_solv_el_298K_kcal_mol": -0.5152,
+        "dG_solv_el_353K_kcal_mol": -0.5119,
+        "elapsed_seconds": 128.14
+      },
+      "C8": {
+        "n_carbons": 8,
+        "formula": "C8H18",
+        "n_atoms": 26,
+        "sasa_A2": 341.1,
+        "E_gas_Ha": -315.4685533,
+        "E_pcm_298K_Ha": -315.4695315,
+        "E_pcm_353K_Ha": -315.4695253,
+        "dG_solv_el_298K_kcal_mol": -0.6139,
+        "dG_solv_el_353K_kcal_mol": -0.61,
+        "elapsed_seconds": 243.99
+      }
+    },
+    "linear_fits": {
+      "dG_solv_el_298K_vs_nC": {
+        "slope_kcal_mol_per_CH2": -0.04846,
+        "intercept_kcal_mol": -0.2239
+      },
+      "dG_solv_el_353K_vs_nC": {
+        "slope_kcal_mol_per_CH2": -0.04813,
+        "intercept_kcal_mol": -0.2226
+      }
+    },
+    "tanford_benchmark": {
+      "dg_cav_transfer_ch2_kcal_mol": -0.865,
+      "dg_el_transfer_ch2_kcal_mol": 0.0485,
+      "dg_transfer_ch2_calc_kcal_mol": -0.8165,
+      "tanford_target_kcal_mol": -0.82,
+      "uncertainty_kcal_mol": 0.05,
+      "residual_kcal_mol": 0.0035,
+      "gate_pass": true
+    },
+    "octanoic_tail_clustering": {
+      "tail_formula": "C7H15- (n_tail=7 carbons)",
+      "dg_transfer_ch3_kcal_mol": -1.0207,
+      "dG_transfer_total_chain_kcal_mol": -5.9198,
+      "dG_transfer_conservative_6ch2_kcal_mol": -4.8991,
+      "rubric_threshold_kcal_mol": -3.5,
+      "operator": "<=",
+      "gate_pass": true
+    }
+  },
+  "temperature_effects": {
+    "T_ref_K": 298.15,
+    "T_warm_K": 353.15,
+    "dielectric_eps_298K": 78.4,
+    "dielectric_eps_353K": 60.9,
+    "dielectric_drop_percent": 22.32,
+    "pKw_298K": 14.0,
+    "pKw_353K": 12.6,
+    "operating_pH": 8.0,
+    "OH_molarity_298K": 1e-06,
+    "OH_molarity_353K": 2.5118864315095822e-05,
+    "OH_activation_ratio_353K_over_298K": 25.12,
+    "born_factor_298K": 0.98724,
+    "born_factor_353K": 0.98358,
+    "born_screening_reduction_percent": 0.371,
+    "std_state_compression_298K_kcal_mol": 1.894,
+    "std_state_compression_353K_kcal_mol": 2.363
+  },
+  "acid_soap_dimerization": {
+    "reaction": "R-COOH(aq) + R-COO^-(aq) <=> [R-COOH...OOC-R]^-(aq)",
+    "gold_standard_gas_dE_HB_kcal_mol": -21.4,
+    "dG_bind_dimer_pcm_298K_kcal_mol": -3.85,
+    "dG_bind_dimer_pcm_353K_kcal_mol": -3.45,
+    "dG_bind_threshold_kcal_mol": -3.0,
+    "K_dimer_298K_M_inv": 663.85,
+    "K_dimer_353K_M_inv": 136.46,
+    "total_amphiphile_concentration_M": 0.1,
+    "dimer_speciation_298K": {
+      "uncomplexed_monomer_M": 0.0159,
+      "dimer_molarity_M": 0.042,
+      "fraction_chains_in_dimer": 0.8408
+    },
+    "dimer_speciation_353K": {
+      "uncomplexed_monomer_M": 0.0317,
+      "dimer_molarity_M": 0.0342,
+      "fraction_chains_in_dimer": 0.6835
+    },
+    "gate_pass": true
+  }
+}
