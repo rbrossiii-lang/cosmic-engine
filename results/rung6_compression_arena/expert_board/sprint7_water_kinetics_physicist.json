@@ -1,0 +1,42 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 7,
+  "rung": 6,
+  "expert_id": "water_kinetics_physicist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp29_s7_chain_length_phase_boundary.py",
+    "results/rung6_compression_arena/chain_length_phase_boundary.json"
+  ],
+  "commands_run": [
+    "python src/exp29_s7_chain_length_phase_boundary.py"
+  ],
+  "key_findings": [
+    "Mapped Tanford transfer thermodynamics and Israelachvili packing parameters from C3 to C10.",
+    "Proves C3 (propionic) and C4 (butyric) acids cannot form bilayers (p = 0.395 and 0.485, micellar only).",
+    "Demonstrates 1:1 C5/C6 mixed heterodimers achieve p = 0.583 in the vesicle window [0.55, 0.70] with CVC = 142.3 mM.",
+    "Rigorously establishes that 18 atoms per chain (1:1 C5/C6 heterodimer, 36 atoms) is the physical lower limit for vesicle self-assembly in liquid water."
+  ],
+  "quantitative_receipts": {
+    "minimal_viable_chain_length": "C5/C6 (1:1 mix)",
+    "p_dimer_C3": 0.395,
+    "p_dimer_C4": 0.485,
+    "p_dimer_C5": 0.544,
+    "p_dimer_C5_C6": 0.583,
+    "p_dimer_C6": 0.605,
+    "p_dimer_C8": 0.648,
+    "bilayer_window": [
+      0.55,
+      0.7
+    ]
+  },
+  "declared_assumptions": [
+    "Tanford transfer free energy scaling -0.825 kcal/mol per methylene group",
+    "Israelachvili packing parameter geometry with headgroup area compaction in 1:1 acid-soap dimers",
+    "Hydrothermal temperature 80 C (353.15 K)"
+  ],
+  "risks_or_tar_warnings": [
+    "C5/C6 vesicles require total lipid concentration >= 142 mM to sustain bilayer integrity without micellar dissolution."
+  ],
+  "next_sprint_handoff": "Sprint 7 complete. Hand off to media_storyteller for final synthesis and Evening Progress Brief."
+}

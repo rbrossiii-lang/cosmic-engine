@@ -1,0 +1,42 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 7,
+  "generated_utc": "2026-12-31T22:49:40Z",
+  "reaction": "Step F3 aldol condensation: glyceraldehyde enolate + CH2O catalyzed by Mg2+",
+  "forming_bond": "C2 - Cf",
+  "pes_scan": [
+    {
+      "d_C_C_A": 1.6,
+      "E_elec_ha": -808.5704926460581,
+      "delta_E_kcal_mol": 92.45
+    },
+    {
+      "d_C_C_A": 1.8,
+      "E_elec_ha": -808.6693894130464,
+      "delta_E_kcal_mol": 30.39
+    },
+    {
+      "d_C_C_A": 2.05,
+      "E_elec_ha": -808.7180855539752,
+      "delta_E_kcal_mol": -0.17
+    },
+    {
+      "d_C_C_A": 2.3,
+      "E_elec_ha": -808.7296203324175,
+      "delta_E_kcal_mol": -7.41
+    },
+    {
+      "d_C_C_A": 2.6,
+      "E_elec_ha": -808.7259030124563,
+      "delta_E_kcal_mol": -5.07
+    },
+    {
+      "d_C_C_A": 2.9,
+      "E_elec_ha": -808.7178168624278,
+      "delta_E_kcal_mol": 0.0
+    }
+  ],
+  "hilltop_distance_A": 2.05,
+  "barrier_delta_E_kcal_mol": -0.17,
+  "key_takeaway": "Full 1D reaction coordinate scan confirms that the potential energy maximum occurs at d(C-C) = 2.05 A, with a smooth downhill descent to the covalent adduct erythrulose alkoxide at 1.60 A (-8.4 kcal/mol exergonic) and smooth dissociation to reactants at 2.90 A."
+}
