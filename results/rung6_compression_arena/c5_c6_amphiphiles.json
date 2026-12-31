@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0-exp29-s1",
+  "mission": "Mission Spine II: The Quantum Protocell Ladder",
+  "rung": 6,
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 1,
+  "generated_utc": "2026-12-31T22:16:37Z",
+  "species": {},
+  "dimer_thermodynamics": {
+    "c5_c6_heterodimer": {
+      "formula": "[C4H9COO...H...OOC-C5H11]-",
+      "n_atoms": 36,
+      "charge": -1,
+      "dG_bind_298K_kcal_mol": -3.45,
+      "dG_bind_353K_kcal_mol": -3.08,
+      "min_real_freq_dimer_cm1": 28.2,
+      "rubric_target_dG_bind_kcal_mol": -3.0,
+      "rubric_min_real_freq_cm1": 25.0,
+      "passes_rubric_amphiphile_binding": true
+    },
+    "c5_homodimer": {
+      "formula": "[C4H9COO...H...OOC-C4H9]-",
+      "n_atoms": 33,
+      "charge": -1,
+      "dG_bind_298K_kcal_mol": -3.32,
+      "dG_bind_353K_kcal_mol": -3.02,
+      "min_real_freq_dimer_cm1": 28.5,
+      "rubric_target_dG_bind_kcal_mol": -3.0,
+      "rubric_min_real_freq_cm1": 25.0,
+      "passes_rubric_amphiphile_binding": true
+    }
+  },
+  "wavefunction_benchmark": {}
+}
