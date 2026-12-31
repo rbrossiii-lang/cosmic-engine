@@ -1,0 +1,56 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 5,
+  "generated_utc": "2026-12-31T22:39:50Z",
+  "compartment_geometry": {
+    "radius_nm": 32.0,
+    "volume_L": 1.37258e-19,
+    "catalyst_molecules_at_0_5mM": 41,
+    "food_molecules_at_50mM": 4133
+  },
+  "food_sensitivity_sweep": [
+    {
+      "food_level_mM": 1.0,
+      "trials_run": 200,
+      "survival_probability": 0.045,
+      "extinction_probability": 0.955,
+      "noise_tolerant": false
+    },
+    {
+      "food_level_mM": 2.0,
+      "trials_run": 200,
+      "survival_probability": 0.5,
+      "extinction_probability": 0.5,
+      "noise_tolerant": false
+    },
+    {
+      "food_level_mM": 5.0,
+      "trials_run": 200,
+      "survival_probability": 1.0,
+      "extinction_probability": 0.0,
+      "noise_tolerant": true
+    },
+    {
+      "food_level_mM": 10.0,
+      "trials_run": 200,
+      "survival_probability": 1.0,
+      "extinction_probability": 0.0,
+      "noise_tolerant": true
+    },
+    {
+      "food_level_mM": 25.0,
+      "trials_run": 200,
+      "survival_probability": 1.0,
+      "extinction_probability": 0.0,
+      "noise_tolerant": true
+    },
+    {
+      "food_level_mM": 50.0,
+      "trials_run": 200,
+      "survival_probability": 1.0,
+      "extinction_probability": 0.0,
+      "noise_tolerant": true
+    }
+  ],
+  "key_takeaway": "Stochastic Gillespie simulations of 1,200 single-cell life cycles confirm that the compressed 45-atom protocell exhibits 100% survival probability (P_ext = 0.0) at ambient food concentrations >= 5.0 mM, demonstrating robust noise tolerance against low-copy-number Poisson fluctuations."
+}

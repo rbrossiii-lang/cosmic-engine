@@ -1,0 +1,86 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 5,
+  "generated_utc": "2026-12-31T22:38:50Z",
+  "summary": "Sensitivity of Mg2+ catalysis and electrostatic retention across 50 C - 100 C hydrothermal vent gradients",
+  "sensitivity_table": [
+    {
+      "temp_C": 50.0,
+      "temp_K": 323.15,
+      "water_dielectric_eps": 69.87,
+      "Born_retention_barrier_kcal_mol": 36.57,
+      "free_ch2o_fraction": 0.636278,
+      "dG_masked_kcal_mol": 11.6,
+      "k_aldol_s_inv": 96903.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 60.0,
+      "temp_K": 333.15,
+      "water_dielectric_eps": 66.77,
+      "Born_retention_barrier_kcal_mol": 36.51,
+      "free_ch2o_fraction": 0.551386,
+      "dG_masked_kcal_mol": 11.81,
+      "k_aldol_s_inv": 123430.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 70.0,
+      "temp_K": 343.15,
+      "water_dielectric_eps": 63.81,
+      "Born_retention_barrier_kcal_mol": 36.46,
+      "free_ch2o_fraction": 0.46851,
+      "dG_masked_kcal_mol": 12.05,
+      "k_aldol_s_inv": 150870.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 80.0,
+      "temp_K": 353.15,
+      "water_dielectric_eps": 60.97,
+      "Born_retention_barrier_kcal_mol": 36.4,
+      "free_ch2o_fraction": 0.391812,
+      "dG_masked_kcal_mol": 12.31,
+      "k_aldol_s_inv": 177950.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 90.0,
+      "temp_K": 363.15,
+      "water_dielectric_eps": 58.25,
+      "Born_retention_barrier_kcal_mol": 36.34,
+      "free_ch2o_fraction": 0.323878,
+      "dG_masked_kcal_mol": 12.58,
+      "k_aldol_s_inv": 203730.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 95.0,
+      "temp_K": 368.15,
+      "water_dielectric_eps": 56.94,
+      "Born_retention_barrier_kcal_mol": 36.31,
+      "free_ch2o_fraction": 0.293567,
+      "dG_masked_kcal_mol": 12.72,
+      "k_aldol_s_inv": 215950.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    },
+    {
+      "temp_C": 100.0,
+      "temp_K": 373.15,
+      "water_dielectric_eps": 55.65,
+      "Born_retention_barrier_kcal_mol": 36.28,
+      "free_ch2o_fraction": 0.265724,
+      "dG_masked_kcal_mol": 12.86,
+      "k_aldol_s_inv": 227660.0,
+      "t_half_s": 0.0,
+      "clears_gate_16_5_kcal": true
+    }
+  ],
+  "key_takeaway": "Across the full 60 C - 95 C hydrothermal regime, the masked activation barrier for Step F3 remains tightly bounded between 11.60 and 12.86 kcal/mol (well below the 16.5 kcal/mol gate), while the Born retention barrier exceeds +30.0 kcal/mol at all temperatures, ensuring strict catalyst entrapment."
+}
