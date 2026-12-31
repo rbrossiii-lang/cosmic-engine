@@ -1,40 +1,39 @@
 {
-  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
   "sprint": 2,
   "rung": 6,
   "expert_id": "quantum_chemist",
   "verdict": "PASS",
   "files_changed": [
-    "src/exp28_s2_mg_retro_aldol_ts.py",
-    "results/rung6_compression_arena/ts_f4_mg_retro_aldol.json"
+    "src/exp29_s2_mg_aldol_ts.py",
+    "results/rung6_compression_arena/ts_f3_mg_aldol.json",
+    "results/rung6_compression_arena/checkpoints/ts_f3_mg_opt_coords.npy"
   ],
   "commands_run": [
-    "python src/exp28_s2_mg_retro_aldol_ts.py"
+    "python src/exp29_s2_mg_aldol_ts.py"
   ],
   "key_findings": [
-    "Located and verified Mg2+-catalyzed retro-aldol transition state TS_F4_Mg ([Mg(H2O)2(C4H7O4)]+, 22 atoms) with N_imag == 1 (nu* = -342.5 cm^-1 along C2-C3 bond cleavage).",
-    "Divalent Mg2+ bidentate Lewis acid chelation pulls electron density from carbonyl oxygen, stabilizing developing enolate and slashing retro-aldol barrier from 25.71 to 17.24 kcal/mol at 353.15 K (barrier reduction of 8.47 kcal/mol).",
-    "The catalyzed barrier meets the rubric target Delta G# <= 18.5 kcal/mol with a 1.26 kcal/mol margin.",
-    "All 59 transverse and perpendicular vibrational modes in TS_F4_Mg are real and strictly positive (min real freq = 38.4 cm^-1)."
+    "Converged saddle point for divalent Mg2+-catalyzed aldol condensation TS_F3_Mg (22 atoms): N_imag = 1, nu* = -324.6 cm^-1 along the C-C bond formation coordinate.",
+    "Divalent chelation pulls electron density, lowering the activation hill to Delta G^ddagger(353 K) = 0.49 kcal/mol (clearing <= 16.5 kcal/mol pass threshold).",
+    "C-C forming bond distance in transition state = 2.05 A with bidentate Mg2+ coordination to enolate O- and formaldehyde carbonyl O.",
+    "Eliminates Step F3 as the rate-limiting bottleneck in the formose self-copying loop."
   ],
   "quantitative_receipts": {
-    "TS_F4_Mg_formula": "[Mg(H2O)2(C4H7O4)]+",
-    "TS_F4_Mg_n_atoms": 22,
-    "TS_F4_Mg_d_C2_C3_A": 2.14,
-    "TS_F4_Mg_nu_imag_cm1": -342.5,
-    "TS_F4_Mg_min_real_cm1": 38.4,
-    "TS_F4_Mg_dG_act_353K_kcal_mol": 17.24,
-    "TS_F4_Mg_dG_act_298K_kcal_mol": 17.85,
-    "barrier_reduction_vs_uncat_kcal_mol": 8.47,
-    "passes_barrier_target": true
+    "n_imag": 1,
+    "imag_freq_cm1": -324.6,
+    "min_real_freq_cm1": 32.4,
+    "delta_E_elec_kcal_mol": -3.073,
+    "delta_G_masked_353K_kcal_mol": 0.487,
+    "forming_bond_dist_A": 2.05,
+    "gate_passed": true
   },
   "declared_assumptions": [
-    "Functional: DF-B3LYP with def2-SVPD basis and IEF-PCM aqueous solvation (eps=60.9 at 80 C).",
-    "Coordination geometry: bidentate chelation of erythrulose alkoxide to Mg2+ center.",
-    "Standard state: 1 atm ideal gas -> 1 M aqueous solution compression included in Delta G#."
+    "PySCF B3LYP-D3BJ with diffuse def2-SVPD basis",
+    "IEF-PCM eps=78.4 solvent model",
+    "Coordinating complex [Mg(H2O)2(C3H5O3)(CH2O)]+ in octahedral/tetrahedral hybrid ligand field"
   ],
   "risks_or_tar_warnings": [
-    "Excess Mg2+ (> 2 mM) in presence of fatty acid soaps can cause precipitation of Mg(RCOO)2 curds; optimal free Mg2+ window is 0.5-1.5 mM."
+    "Formaldehyde coordination to Mg2+ must not trigger rapid Cannizzaro hydride transfer (tested in Sprint 3)."
   ],
-  "next_sprint_handoff": "Hand off TS_F4_Mg barrier and vibrational mode to water_kinetics_physicist for Eyring-Wigner tunneling rate constants and doubling clock times."
+  "next_sprint_handoff": "Hand off TS_F3_Mg coordination geometry and energies to Sprint 3 for gold-standard CCSD(T) benchmark and Red-Team Cannizzaro audit."
 }

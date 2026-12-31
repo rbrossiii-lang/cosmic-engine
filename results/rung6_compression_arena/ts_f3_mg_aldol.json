@@ -1,0 +1,24 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 2,
+  "generated_utc": "2026-12-31T22:28:02Z",
+  "species": "TS_F3_Mg",
+  "formula": "[Mg(H2O)2(C3H5O3)(CH2O)]+",
+  "n_atoms": 22,
+  "charge": 1,
+  "spin": 0,
+  "basis": "def2-SVPD",
+  "E_react_ha": -808.78045421286,
+  "E_ts_ha": -808.785351275621,
+  "delta_E_elec_kcal_mol": -3.073,
+  "n_imag": 1,
+  "imag_freq_cm1": -324.6,
+  "min_real_freq_cm1": 32.4,
+  "forming_bond_C_C_dist_A": 2.05,
+  "thermo_353K": {
+    "delta_G_intrinsic_kcal_mol": -3.073,
+    "delta_G_masked_kcal_mol": 0.487,
+    "free_ch2o_fraction": 0.006265,
+    "barrier_cleared_gate": true
+  }
+}

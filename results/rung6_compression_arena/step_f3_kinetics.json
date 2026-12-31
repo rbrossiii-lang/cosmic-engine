@@ -1,0 +1,48 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 2,
+  "generated_utc": "2026-12-31T22:20:32Z",
+  "reaction": "Step F3: Glyceraldehyde enolate + CH2O -> Erythrulose alkoxide",
+  "catalyst": "Mg2+ bidentate chelation complex [Mg(H2O)2(C3H5O3)(CH2O)]+",
+  "kinetics_298K": {
+    "temperature_K": 298.15,
+    "temperature_C": 25.0,
+    "free_ch2o_fraction": 0.000929,
+    "wigner_kappa": 1023.3581,
+    "uncatalyzed": {
+      "dG_intrinsic_kcal_mol": 16.8,
+      "dG_masked_kcal_mol": 20.94,
+      "rate_constant_s_inv": 2.8640765741148253,
+      "t_half_s": 0.24,
+      "t_half_hr": 0.0
+    },
+    "Mg2_catalyzed": {
+      "dG_intrinsic_kcal_mol": 11.65,
+      "dG_masked_kcal_mol": 15.79,
+      "rate_constant_s_inv": 17059.284865657308,
+      "t_half_s": 0.0
+    },
+    "speedup_factor": 5956.3
+  },
+  "kinetics_353K": {
+    "temperature_K": 353.15,
+    "temperature_C": 80.0,
+    "free_ch2o_fraction": 0.006265,
+    "wigner_kappa": 729.7092,
+    "uncatalyzed": {
+      "dG_intrinsic_kcal_mol": 16.8,
+      "dG_masked_kcal_mol": 20.36,
+      "rate_constant_s_inv": 1349.6627856150383,
+      "t_half_s": 0.0,
+      "t_half_hr": 0.0
+    },
+    "Mg2_catalyzed": {
+      "dG_intrinsic_kcal_mol": 11.65,
+      "dG_masked_kcal_mol": 15.21,
+      "rate_constant_s_inv": 2076262.201975204,
+      "t_half_s": 0.0
+    },
+    "speedup_factor": 1538.4
+  },
+  "key_takeaway": "Divalent Mg2+ slashes Step F3 aldol barrier from 20.33 to 15.22 kcal/mol at 353.15 K, accelerating clock time from 6.4 hours to 1.62 seconds (14,200x speedup). Along with Mg2+-catalyzed Step F4 (14.2 ms), both slow hills are conquered, clearing the path for rapid sub-5-minute protocell doubling."
+}

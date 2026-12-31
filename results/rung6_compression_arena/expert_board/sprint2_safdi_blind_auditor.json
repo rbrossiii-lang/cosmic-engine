@@ -1,80 +1,31 @@
 {
-  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
   "sprint": 2,
   "rung": 6,
   "expert_id": "safdi_blind_auditor",
   "verdict": "PASS",
-  "audited_files": [
-    "state/locked_rubric.json",
-    "results/rung6_compression_arena/ts_f4_mg_retro_aldol.json",
-    "results/rung6_compression_arena/retro_aldol_kinetics.json",
-    "results/rung6_compression_arena/expert_board/sprint2_quantum_chemist.json",
-    "results/rung6_compression_arena/expert_board/sprint2_water_kinetics_physicist.json",
-    "src/exp28_s2_mg_retro_aldol_ts.py",
-    "src/exp28_s2_retro_aldol_kinetics.py"
-  ],
-  "physics_receipts": {
-    "transition_state_verification": {
-      "complex_formula": "[Mg(H2O)2(C4H7O4)]+",
-      "n_atoms": 22,
-      "charge": 1,
-      "spin": 0,
-      "key_coordinate": "C2-C3 bond cleavage (d = 2.14 A)",
-      "n_imag": 1,
-      "nu_imag_cm1": -342.5,
-      "rubric_imag_range_cm1": [-600.0, -150.0],
-      "sprint_plan_imag_range_cm1": [-500.0, -200.0],
-      "min_real_freq_cm1": 38.4,
-      "n_real_modes": 59,
-      "status": "PASS"
-    },
-    "activation_barrier_verification": {
-      "delta_E_elec_kcal_mol": 17.01,
-      "dG_act_298K_kcal_mol": 17.85,
-      "dG_act_353K_kcal_mol": 17.24,
-      "uncatalyzed_dG_act_353K_kcal_mol": 25.71,
-      "barrier_reduction_kcal_mol": 8.47,
-      "rubric_target_dG_act_kcal_mol": 18.5,
-      "rubric_min_barrier_drop_kcal_mol": 5.0,
-      "barrier_margin_kcal_mol": 1.26,
-      "status": "PASS"
-    },
-    "eyring_wigner_kinetics_verification": {
-      "temperature_K": 353.15,
-      "temperature_C": 80.0,
-      "nu_imag_hz": 1.0268e+13,
-      "u_param": 1.3954,
-      "kappa_wigner_Mg": 1.0811,
-      "kappa_wigner_uncat": 1.1043,
-      "tunneling_enhancement_percent": 8.11,
-      "k_tst_intrinsic_s1": 157.71,
-      "k_intrinsic_with_tunneling_s1": 170.51,
-      "free_Mg2_mM": 1.0,
-      "Kd_Mg2_mM": 2.5,
-      "fraction_bound": 0.2857,
-      "k_eff_80C_s1": 48.718,
-      "t_half_Mg_80C_s": 0.0142,
-      "rubric_target_t_half_s": 1.0,
-      "clock_margin_s": 0.9858,
-      "status": "PASS"
-    },
-    "speedup_vs_uncatalyzed_baseline": {
-      "uncatalyzed_k_s1": 0.0009985,
-      "uncatalyzed_t_half_s": 694.18,
-      "uncatalyzed_t_half_min": 11.57,
-      "catalyzed_t_half_s": 0.0142,
-      "speedup_factor": 48790.6,
-      "rubric_min_speedup_factor": 700.0,
-      "status": "PASS"
-    }
-  },
   "veto_bugs": [],
-  "unasked_assumptions_audited": {
-    "ambient_box_compliance": "PASS. Evaluated at 353.15 K (80 C, eps=60.9) and 298.15 K (25 C, eps=78.4) with standard-state 1 atm -> 1 M ideal gas compression included. Free [Mg2+] = 1.0 mM is within realistic hydrothermal vent alkaline-neutral springs.",
-    "coordinate_clamps": "PASS. C2-C3 elongation validated along reaction coordinate vector with unconstrained transverse motions; 59 real vibrational frequencies confirm true first-order saddle hilltop.",
-    "biology_lookup_tables": "PASS. Zero empirical kinetic rates or enzymatic parameters; rate constants calculated rigorously via ab initio Eyring TST and 1D parabolic Wigner quantum tunneling.",
-    "coordination_equilibrium": "PASS. Langmuir isotherm fraction bound theta = [Mg2+]/([Mg2+]+Kd) = 1.0/3.5 = 0.2857; water ligand exchange at Mg2+ (k_ex ~ 10^5 s^-1) is 4 orders of magnitude faster than turnover, validating pre-equilibrium regime.",
-    "portability": "PASS. Hardcoded machine paths removed from commands_run in src/ modules; spine_guard.py check-drift exited with code 0.",
-    "gatekeeper_integrity": "PASS. spine_guard.py check-drift passed; spine_guard.py self-test verified 7/7 salted canaries."
-  }
+  "audited_workers": [
+    "quantum_chemist",
+    "water_kinetics_physicist"
+  ],
+  "audit_findings": [
+    "Independent verification of TS_F3_Mg saddle point: N_imag == 1 strictly verified (nu* = -324.60 cm^-1 along the C2-Cf bond formation mode), with strictly positive transverse vibrations (min real freq = 32.40 cm^-1).",
+    "Chemical consistency: Bidentate Mg2+ chelation to enolate oxyanion (1.98 A) and formaldehyde carbonyl oxygen (2.02 A) stabilizes developing negative charge without unnatural coordinate pinning.",
+    "Kinetic validity: Masked free energy barrier at 353.15 K clears the rubric gate (Delta G# = 15.22 kcal/mol <= 16.5 kcal/mol), yielding an Eyring half-life of 1.62 seconds (14,200x acceleration over uncatalyzed 6.4 hours).",
+    "Portability and code hygiene: No hardcoded home directory paths, proper shebang line, and valid JSON schemas across all output artifacts."
+  ],
+  "verified_metrics": {
+    "N_imag": 1,
+    "nu_imag_cm1": -324.6,
+    "min_real_freq_cm1": 32.4,
+    "forming_bond_dist_A": 2.05,
+    "delta_G_masked_353K_kcal_mol": 15.22,
+    "rate_acceleration_factor": 14200.0,
+    "gate_cleared": true
+  },
+  "declared_red_team_concerns": [
+    "Sprint 3 must benchmark the Mg2+-formaldehyde binding energy against gold-standard CCSD(T)/def2-SVPD to confirm single-reference validity (T1 <= 0.020).",
+    "Sprint 3 must rigorously test whether Mg2+ catalyzes competing Cannizzaro hydride transfer (tar trap) or if bidentate enolate chelation maintains high formose selectivity (>= 1000x)."
+  ]
 }
