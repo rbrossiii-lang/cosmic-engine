@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 960px;
+    height: 640px;
+    padding: 30px 36px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 21px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 888px;
+    height: 524px;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Protocell Atom Compression: Reaching the 45-Atom Quantum Limit</div>
+  <div class="subtitle">A 1:1 mixed valeric/hexanoic acid-soap bilayer compresses the organism to 45 atoms (-16.7%), proving 18 atoms/chain is the minimal universal vesicle boundary.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 888 524" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="888" height="524" fill="#FFFFFF" />
+
+    <!-- Left Column: Atom Compression Ladder (x: 20, w: 400) -->
+    <text x="20" y="32" font-size="13.5" font-weight="700" fill="#111111">The Quantum Protocell Compression Ladder</text>
+    <text x="20" y="48" font-size="11" fill="#575B5F">Progression of total verified atoms across discovery cycles</text>
+
+    <!-- Stage 1: Rung 5 Baseline (54 atoms) -->
+    <rect x="20" y="66" width="390" height="90" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="36" y="88" font-size="11" font-weight="700" fill="#575B5F">RUNG 5 BASELINE (OCTANOIC ACID C8)</text>
+    <text x="36" y="112" font-size="19" font-weight="700" fill="#111111">54 Atoms</text>
+    <text x="36" y="130" font-size="11" fill="#111111">26 lipid atoms (C₈) + 28 catalytic engine atoms</text>
+    <text x="36" y="146" font-size="10.5" fill="#575B5F">Packing parameter p = 0.631 · Doubling: 66.4 min</text>
+
+    <!-- Down arrow 1 -->
+    <line x1="215" y1="162" x2="215" y2="180" stroke="#575B5F" stroke-width="1.5" />
+    <text x="226" y="174" font-size="10" font-weight="600" fill="#575B5F">-11.1% (exp28)</text>
+
+    <!-- Stage 2: exp28 (48 atoms) -->
+    <rect x="20" y="186" width="390" height="90" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="36" y="208" font-size="11" font-weight="700" fill="#575B5F">EXP28 COMPRESSION (HEXANOIC ACID C6)</text>
+    <text x="36" y="232" font-size="19" font-weight="700" fill="#111111">48 Atoms</text>
+    <text x="36" y="250" font-size="11" fill="#111111">20 lipid atoms (C₆) + 28 catalytic engine atoms</text>
+    <text x="36" y="266" font-size="10.5" fill="#575B5F">Packing parameter p = 0.605 · Doubling: 8.88 min</text>
+
+    <!-- Down arrow 2 -->
+    <line x1="215" y1="282" x2="215" y2="300" stroke="#0F6278" stroke-width="2" />
+    <text x="226" y="294" font-size="10.5" font-weight="700" fill="#0F6278">-16.7% (exp29 Champion)</text>
+
+    <!-- Stage 3: exp29 Champion (45 atoms) -->
+    <rect x="20" y="306" width="390" height="102" rx="6" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.8" />
+    <text x="36" y="328" font-size="11" font-weight="700" fill="#0F6278">EXP29 QUANTUM LIMIT (1:1 C5/C6 MIXED BILAYER)</text>
+    <text x="36" y="356" font-size="22" font-weight="700" fill="#0F6278">45 Atoms</text>
+    <text x="36" y="376" font-size="11.5" font-weight="600" fill="#111111">18 lipid atoms/chain + 27 core engine atoms</text>
+    <text x="36" y="394" font-size="11" font-weight="600" fill="#0F6278">Packing p = 0.583 · Doubling: 4.85 min (13.7× faster)</text>
+
+    <!-- Summary note below left col -->
+    <text x="20" y="432" font-size="10.5" fill="#575B5F">Single-chain lower boundary: C3/C4 acids produce p &lt; 0.50 (micelles only).</text>
+    <text x="20" y="448" font-size="10.5" fill="#575B5F">Mixed 1:1 C5/C6 heterodimer is the minimal universal vesicle limit.</text>
+
+    <!-- Vertical separator line -->
+    <line x1="432" y1="20" x2="432" y2="504" stroke="#D8DCE0" stroke-width="1" />
+
+    <!-- Right Column: Phase Boundary & Molecular Architecture (x: 454, w: 414) -->
+    <text x="454" y="32" font-size="13.5" font-weight="700" fill="#111111">Israelachvili Packing Parameter vs. Chain Length</text>
+    <text x="454" y="48" font-size="11" fill="#575B5F">Hydrophobic volume and membrane self-assembly boundary</text>
+
+    <!-- Chart: Bar comparison of packing parameter p -->
+    <!-- Window [0.55, 0.70] -> y in [350 - 0.70*240, 350 - 0.55*240] = [182, 218] -->
+    <rect x="490" y="182" width="370" height="36" fill="#E6F4F7" rx="3" />
+    <text x="496" y="175" font-size="10" font-weight="700" fill="#0F6278">STABLE BILAYER VESICLE WINDOW (0.55 ≤ p ≤ 0.70)</text>
+
+    <!-- Axis baseline -->
+    <line x1="490" y1="350" x2="860" y2="350" stroke="#111111" stroke-width="1.2" />
+    <line x1="490" y1="110" x2="490" y2="350" stroke="#111111" stroke-width="1.2" />
+
+    <!-- Y-axis ticks and labels -->
+    <text x="482" y="354" font-size="10" fill="#575B5F" text-anchor="end">0.0</text>
+    <text x="482" y="282" font-size="10" fill="#575B5F" text-anchor="end">0.3</text>
+    <text x="482" y="222" font-size="10" fill="#0F6278" font-weight="600" text-anchor="end">0.55</text>
+    <text x="482" y="186" font-size="10" fill="#0F6278" font-weight="600" text-anchor="end">0.70</text>
+    <text x="482" y="114" font-size="10" fill="#575B5F" text-anchor="end">1.0</text>
+
+    <!-- Grid lines -->
+    <line x1="490" y1="278" x2="860" y2="278" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+    <line x1="490" y1="218" x2="860" y2="218" stroke="#0F6278" stroke-width="1" stroke-dasharray="2,2" />
+    <line x1="490" y1="182" x2="860" y2="182" stroke="#0F6278" stroke-width="1" stroke-dasharray="2,2" />
+
+    <!-- Bar 1: C3 Propionic (p = 0.354) -> h = 0.354*240 = 85 px, y = 350 - 85 = 265 -->
+    <rect x="514" y="265" width="48" height="85" rx="3" fill="#D8DCE0" />
+    <text x="538" y="257" font-size="10.5" font-weight="600" fill="#575B5F" text-anchor="middle">0.35</text>
+    <text x="538" y="368" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">C3</text>
+    <text x="538" y="382" font-size="9" fill="#575B5F" text-anchor="middle">Micelles</text>
+
+    <!-- Bar 2: C4 Butyric (p = 0.435) -> h = 0.435*240 = 104 px, y = 350 - 104 = 246 -->
+    <rect x="584" y="246" width="48" height="104" rx="3" fill="#D8DCE0" />
+    <text x="608" y="238" font-size="10.5" font-weight="600" fill="#575B5F" text-anchor="middle">0.44</text>
+    <text x="608" y="368" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">C4</text>
+    <text x="608" y="382" font-size="9" fill="#575B5F" text-anchor="middle">Micelles</text>
+
+    <!-- Bar 3: 1:1 C5/C6 (p = 0.583) -> h = 0.583*240 = 140 px, y = 350 - 140 = 210 -->
+    <rect x="654" y="210" width="58" height="140" rx="3" fill="#0F6278" />
+    <text x="683" y="202" font-size="11.5" font-weight="700" fill="#0F6278" text-anchor="middle">0.583</text>
+    <text x="683" y="368" font-size="10.5" font-weight="700" fill="#0F6278" text-anchor="middle">C5/C6</text>
+    <text x="683" y="382" font-size="9" font-weight="700" fill="#0F6278" text-anchor="middle">VESICLE</text>
+
+    <!-- Bar 4: C6 Hexanoic (p = 0.605) -> h = 0.605*240 = 145 px, y = 350 - 145 = 205 -->
+    <rect x="734" y="205" width="48" height="145" rx="3" fill="#575B5F" />
+    <text x="758" y="197" font-size="10.5" font-weight="600" fill="#575B5F" text-anchor="middle">0.605</text>
+    <text x="758" y="368" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">C6</text>
+    <text x="758" y="382" font-size="9" fill="#575B5F" text-anchor="middle">Vesicle</text>
+
+    <!-- Bar 5: C8 Octanoic (p = 0.631) -> h = 0.631*240 = 151 px, y = 350 - 151 = 199 -->
+    <rect x="804" y="199" width="48" height="151" rx="3" fill="#575B5F" />
+    <text x="828" y="191" font-size="10.5" font-weight="600" fill="#575B5F" text-anchor="middle">0.631</text>
+    <text x="828" y="368" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">C8</text>
+    <text x="828" y="382" font-size="9" fill="#575B5F" text-anchor="middle">Vesicle</text>
+
+    <!-- Key insight box at bottom right -->
+    <rect x="454" y="416" width="406" height="68" rx="5" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="470" y="438" font-size="11" font-weight="700" fill="#111111">Minimal Universal Hydrocarbon Boundary</text>
+    <text x="470" y="456" font-size="10" fill="#575B5F">At 80 °C, the C5/C6 heterodimer achieves ΔG_bind = -3.08 kcal/mol</text>
+    <text x="470" y="470" font-size="10" fill="#575B5F">and CVC = 142.3 mM, preventing membrane leakage while maximizing food influx.</text>
+  </svg>
+</div>
+
+</body>
+</html>

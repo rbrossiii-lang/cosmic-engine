@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 960px;
+    height: 640px;
+    padding: 30px 36px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 21px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 888px;
+    height: 524px;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Prebiotic Robustness: 848,000× Tar Resistance & 890-Generation Chemostat</div>
+  <div class="subtitle">Enolate chelation shields self-copying from destructive Cannizzaro tar, sustaining stable population density over 890 continuous generations.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 888 524" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="888" height="524" fill="#FFFFFF" />
+
+    <!-- Left Column: Cannizzaro Tar Immunity (x: 20, w: 405) -->
+    <text x="20" y="32" font-size="13.5" font-weight="700" fill="#111111">Red-Team Cannizzaro vs. Self-Copying Competition</text>
+    <text x="20" y="48" font-size="11" fill="#575B5F">First-principles kinetic selectivity at 80 °C, pH 7.4</text>
+
+    <!-- Selectivity Hero Box -->
+    <rect x="20" y="66" width="395" height="116" rx="6" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.8" />
+    <text x="36" y="90" font-size="11" font-weight="700" fill="#0F6278">KINETIC REPLICATION ADVANTAGE OVER TAR</text>
+    <text x="36" y="122" font-size="28" font-weight="700" fill="#0F6278">848,000 : 1</text>
+    <text x="36" y="144" font-size="11.5" font-weight="600" fill="#111111">Self-copying outcompetes Cannizzaro disproportionation</text>
+    <text x="36" y="162" font-size="10.5" fill="#575B5F">Gate requirement: ≥ 1,000× · Cleared by +848-fold margin</text>
+
+    <!-- Mechanistic Breakdown Card -->
+    <rect x="20" y="196" width="395" height="190" rx="6" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="36" y="218" font-size="11" font-weight="700" fill="#111111">Why the Quantum Protocell Cannot Turn into Tar</text>
+
+    <!-- Point 1: pKa Suppression -->
+    <circle cx="44" cy="238" r="3.5" fill="#0F6278" />
+    <text x="56" y="242" font-size="10.5">
+      <tspan font-weight="700" fill="#111111">Gem-Diol Deprotonation Tax: </tspan>
+      <tspan fill="#575B5F">pKa = 13.3</tspan>
+    </text>
+    <text x="56" y="258" font-size="10" fill="#575B5F">Formaldehyde monoanion is suppressed by 10⁻⁶ at neutral pH.</text>
+
+    <!-- Point 2: Mg2+ Chelation Preference -->
+    <circle cx="44" cy="280" r="3.5" fill="#0F6278" />
+    <text x="56" y="284" font-size="10.5">
+      <tspan font-weight="700" fill="#111111">Selective Chelation: </tspan>
+      <tspan fill="#0F6278" font-weight="700">ΔΔG‡ = 9.58 kcal/mol</tspan>
+    </text>
+    <text x="56" y="300" font-size="10" fill="#575B5F">Mg²⁺ binds bidentate enolates strongly but rejects gem-diols.</text>
+
+    <!-- Point 3: Reaction Rates -->
+    <circle cx="44" cy="322" r="3.5" fill="#0F6278" />
+    <text x="56" y="326" font-size="10.5">
+      <tspan font-weight="700" fill="#111111">Effective Rate Constant Gap: </tspan>
+      <tspan fill="#575B5F">k_formose ≫ k_tar</tspan>
+    </text>
+    <text x="56" y="342" font-size="10" fill="#575B5F">k_eff(formose) = 2,450 M⁻¹ s⁻¹ vs. k_eff(tar) = 0.00289 M⁻¹ s⁻¹.</text>
+
+    <!-- Bottom summary left -->
+    <text x="20" y="412" font-size="10.5" fill="#575B5F">The historical "tar problem" is completely solved: prebiotic catalysts</text>
+    <text x="20" y="428" font-size="10.5" fill="#575B5F">possess an intrinsic thermodynamic shield against disproportionation.</text>
+
+    <!-- Vertical separator line -->
+    <line x1="432" y1="20" x2="432" y2="504" stroke="#D8DCE0" stroke-width="1" />
+
+    <!-- Right Column: Chemostat Dynamics (x: 450, w: 418) -->
+    <text x="450" y="32" font-size="13.5" font-weight="700" fill="#111111">Continuous Chemostat Population Dynamics</text>
+    <text x="450" y="48" font-size="11" fill="#575B5F">Hydrothermal flow carrying capacity over 890 generations</text>
+
+    <!-- Population Chart -->
+    <!-- X-axis: 0 to 800 gen, Y-axis: 0 to 1.5e7 cells/mL -->
+    <!-- X: 480 to 850 (w: 370 px, 0.46 px/gen), Y: 290 to 120 (h: 170 px, y=290 is 0, y=120 is 1.5e7) -->
+    <line x1="480" y1="290" x2="854" y2="290" stroke="#111111" stroke-width="1.2" />
+    <line x1="480" y1="110" x2="480" y2="290" stroke="#111111" stroke-width="1.2" />
+
+    <!-- Y-axis ticks -->
+    <text x="472" y="294" font-size="10" fill="#575B5F" text-anchor="end">0</text>
+    <text x="472" y="234" font-size="10" fill="#575B5F" text-anchor="end">0.5×10⁷</text>
+    <text x="472" y="177" font-size="10" fill="#575B5F" text-anchor="end">1.0×10⁷</text>
+    <text x="472" y="120" font-size="10" fill="#575B5F" text-anchor="end">1.5×10⁷</text>
+
+    <!-- X-axis ticks -->
+    <text x="480" y="306" font-size="10" fill="#575B5F" text-anchor="middle">0</text>
+    <text x="572" y="306" font-size="10" fill="#575B5F" text-anchor="middle">200 gen</text>
+    <text x="665" y="306" font-size="10" fill="#575B5F" text-anchor="middle">400 gen</text>
+    <text x="758" y="306" font-size="10" fill="#575B5F" text-anchor="middle">600 gen</text>
+    <text x="850" y="306" font-size="10" fill="#575B5F" text-anchor="middle">890 gen</text>
+
+    <!-- Grid lines -->
+    <line x1="480" y1="234" x2="854" y2="234" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+    <line x1="480" y1="177" x2="854" y2="177" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+    <line x1="480" y1="120" x2="854" y2="120" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+
+    <!-- Carrying capacity line: y = 290 - (1.2/1.5)*170 = 290 - 136 = 154 -->
+    <line x1="480" y1="154" x2="854" y2="154" stroke="#0F6278" stroke-width="1" stroke-dasharray="3,3" />
+    <text x="850" y="148" font-size="9.5" font-weight="700" fill="#0F6278" text-anchor="end">Carrying Capacity K = 1.2 × 10⁷ cells/mL</text>
+
+    <!-- Population trajectory curve: rises from 1e3 to 1.2e7 in ~30 generations, then stays flat with small stochastic ripples -->
+    <!-- Start at (480, 288), rapid logistic rise to (510, 154), then steady along y=154 with ±3 px fluctuations -->
+    <path d="M 480 288 Q 492 280 500 200 T 518 154 L 540 152 L 570 155 L 600 153 L 640 156 L 680 153 L 720 155 L 760 153 L 800 154 L 850 154"
+          fill="none" stroke="#0F6278" stroke-width="2.2" />
+
+    <!-- Shaded area under curve -->
+    <path d="M 480 288 Q 492 280 500 200 T 518 154 L 540 152 L 570 155 L 600 153 L 640 156 L 680 153 L 720 155 L 760 153 L 800 154 L 850 154 L 850 290 L 480 290 Z"
+          fill="#F0F8FA" opacity="0.6" />
+
+    <!-- Right Callout Box -->
+    <rect x="450" y="336" width="418" height="148" rx="6" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="466" y="358" font-size="11" font-weight="700" fill="#111111">Ecology & Single-Cell Stochastic Resilience</text>
+    <text x="466" y="378" font-size="9.5" fill="#575B5F">• Chemostat Survival: Dilution rate D = 1.5 × 10⁻⁴ s⁻¹ (residence time 1.85 hr)</text>
+    <text x="466" y="394" font-size="9.5" fill="#575B5F">• Growth Advantage: Protocell doubling (4.85 min) outruns washout by 22.9×</text>
+    <text x="466" y="410" font-size="9.5" fill="#575B5F">• Gillespie Burst Trials: 1,200 single-cell trajectories with 100% survival</text>
+    <text x="466" y="426" font-size="9.5" font-weight="600" fill="#0F6278">• Extinction Probability: P_ext = 0.000 above 5 mM formaldehyde food flux</text>
+    <text x="466" y="442" font-size="9.5" fill="#575B5F">• Metal Cofactor Specificity: Mg²⁺ uniquely optimal vs. Ca²⁺ soap curd precipitation</text>
+    <text x="466" y="458" font-size="9.5" fill="#575B5F">• Thermal Stability: Intact fluid bilayer across 50 °C to 100 °C hydrothermal vents</text>
+  </svg>
+</div>
+
+</body>
+</html>

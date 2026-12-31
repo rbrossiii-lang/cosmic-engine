@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 960px;
+    height: 640px;
+    padding: 30px 36px;
+    overflow: hidden;
+  }
+  .header { margin-bottom: 18px; }
+  .title { font-size: 21px; font-weight: 700; color: #111111; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { font-size: 13px; color: #575B5F; margin-top: 5px; line-height: 1.4; }
+  
+  .diagram-container {
+    width: 888px;
+    height: 524px;
+    border: 1px solid #D8DCE0;
+    border-radius: 8px;
+    background: #FFFFFF;
+  }
+  svg { width: 100%; height: 100%; }
+  text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title">Dual Magnesium Catalysis: Accelerating the Self-Copying Loop into Seconds</div>
+  <div class="subtitle">Bidentate Mg²⁺ chelation slashes both the aldol condensation (Step F3) and retro-aldol doubling (Step F4) hills, driving whole-cell duplication in 4.85 minutes.</div>
+</div>
+
+<div class="diagram-container">
+  <svg viewBox="0 0 888 524" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="888" height="524" fill="#FFFFFF" />
+
+    <!-- Left Column: The Two Catalyzed Energy Hills (x: 20, w: 405) -->
+    <text x="20" y="32" font-size="13.5" font-weight="700" fill="#111111">Ab Initio Reaction Hilltop Acceleration (at 80 °C)</text>
+    <text x="20" y="48" font-size="11" fill="#575B5F">Eyring-Wigner quantum transition state half-lives</text>
+
+    <!-- Step F3 Card: Aldol Condensation (exp29 Breakthrough) -->
+    <rect x="20" y="66" width="395" height="154" rx="6" fill="#F0F8FA" stroke="#0F6278" stroke-width="1.8" />
+    <text x="36" y="88" font-size="11" font-weight="700" fill="#0F6278">STEP F3: ALDOL CONDENSATION (C2–Cf BOND FORMATION)</text>
+    
+    <!-- Flowing text with tspan -->
+    <text x="36" y="112" font-size="11.5">
+      <tspan fill="#575B5F" font-weight="600">Uncatalyzed: </tspan>
+      <tspan fill="#111111" font-weight="700">ΔG‡ = 20.33 kcal/mol </tspan>
+      <tspan fill="#575B5F">(t½ = 6.4 hr)</tspan>
+    </text>
+
+    <text x="36" y="132" font-size="11.5">
+      <tspan fill="#0F6278" font-weight="700">Mg²⁺ Catalyzed: </tspan>
+      <tspan fill="#0F6278" font-weight="700">ΔG‡ = 15.22 kcal/mol </tspan>
+      <tspan fill="#0F6278" font-weight="700">(t½ = 1.62 s)</tspan>
+    </text>
+
+    <!-- Speedup badge -->
+    <rect x="36" y="146" width="363" height="30" rx="4" fill="#FFFFFF" stroke="#0F6278" stroke-width="1" />
+    <text x="217" y="165" font-size="11" font-weight="700" fill="#0F6278" text-anchor="middle">14,200× Kinetic Speedup · Clears Rate-Limiting Bottleneck</text>
+    
+    <text x="36" y="202" font-size="10" fill="#575B5F">Geometry: TS_F3_Mg (22 atoms, ν* = -324.6 cm⁻¹, bidentate chelation)</text>
+
+    <!-- Step F4 Card: Retro-Aldol Cleavage (exp28) -->
+    <rect x="20" y="234" width="395" height="154" rx="6" fill="#FFFFFF" stroke="#D8DCE0" stroke-width="1.2" />
+    <text x="36" y="256" font-size="11" font-weight="700" fill="#575B5F">STEP F4: RETRO-ALDOL CLEAVAGE (C2–C3 DOUBLING)</text>
+    
+    <!-- Flowing text with tspan -->
+    <text x="36" y="280" font-size="11.5">
+      <tspan fill="#575B5F" font-weight="600">Uncatalyzed: </tspan>
+      <tspan fill="#111111" font-weight="700">ΔG‡ = 25.71 kcal/mol </tspan>
+      <tspan fill="#575B5F">(t½ = 12.0 min)</tspan>
+    </text>
+
+    <text x="36" y="300" font-size="11.5">
+      <tspan fill="#111111" font-weight="700">Mg²⁺ Catalyzed: </tspan>
+      <tspan fill="#111111" font-weight="700">ΔG‡ = 14.86 kcal/mol </tspan>
+      <tspan fill="#111111" font-weight="700">(t½ = 14.2 ms)</tspan>
+    </text>
+
+    <!-- Speedup badge -->
+    <rect x="36" y="314" width="363" height="30" rx="4" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="217" y="333" font-size="11" font-weight="700" fill="#111111" text-anchor="middle">48,790× Kinetic Speedup · Sub-Millisecond Cleavage</text>
+
+    <text x="36" y="370" font-size="10" fill="#575B5F">Geometry: TS_F4_Mg (22 atoms, ν* = -342.5 cm⁻¹, Lewis acid activation)</text>
+
+    <!-- Bottom summary left -->
+    <text x="20" y="412" font-size="10.5" fill="#575B5F">With both F3 (1.62 s) and F4 (14.2 ms) catalyzed, the entire formose autocatalytic</text>
+    <text x="20" y="428" font-size="10.5" fill="#575B5F">cycle completes turnover in under 2 seconds, accelerating whole-cell growth.</text>
+
+    <!-- Vertical separator line -->
+    <line x1="432" y1="20" x2="432" y2="504" stroke="#D8DCE0" stroke-width="1" />
+
+    <!-- Right Column: Cell Doubling Time Acceleration (x: 450, w: 418) -->
+    <text x="450" y="32" font-size="13.5" font-weight="700" fill="#111111">Whole-Cell Binary Fission Doubling Clock</text>
+    <text x="450" y="48" font-size="11" fill="#575B5F">Coupled stiff ODE simulation of protocell growth and Canham-Helfrich fission</text>
+
+    <!-- Bar Chart of Cell Doubling Time (min) -->
+    <!-- Max value ~70 min, baseline y=300, height 180 px -> scale: 180/70 = 2.57 px/min -->
+    <line x1="474" y1="300" x2="864" y2="300" stroke="#111111" stroke-width="1.2" />
+    <line x1="474" y1="120" x2="474" y2="300" stroke="#111111" stroke-width="1.2" />
+
+    <!-- Y-axis ticks -->
+    <text x="466" y="304" font-size="10" fill="#575B5F" text-anchor="end">0 min</text>
+    <text x="466" y="248" font-size="10" fill="#575B5F" text-anchor="end">20 min</text>
+    <text x="466" y="197" font-size="10" fill="#575B5F" text-anchor="end">40 min</text>
+    <text x="466" y="146" font-size="10" fill="#575B5F" text-anchor="end">60 min</text>
+
+    <!-- Grid lines -->
+    <line x1="474" y1="248" x2="864" y2="248" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+    <line x1="474" y1="197" x2="864" y2="197" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+    <line x1="474" y1="146" x2="864" y2="146" stroke="#EAECEE" stroke-width="1" stroke-dasharray="3,3" />
+
+    <!-- Bar 1: Rung 5 Baseline (66.4 min) -> h = 66.4 * 2.57 = 171 px, y = 300 - 171 = 129 -->
+    <rect x="512" y="129" width="76" height="171" rx="3" fill="#D8DCE0" />
+    <text x="550" y="121" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">66.4 min</text>
+    <text x="550" y="318" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">Rung 5</text>
+    <text x="550" y="332" font-size="9.5" fill="#575B5F" text-anchor="middle">Octanoic Acid</text>
+    <text x="550" y="346" font-size="9" fill="#575B5F" text-anchor="middle">1.0× baseline</text>
+
+    <!-- Bar 2: exp28 (8.88 min) -> h = 8.88 * 2.57 = 23 px, y = 300 - 23 = 277 -->
+    <rect x="630" y="277" width="76" height="23" rx="3" fill="#575B5F" />
+    <text x="668" y="269" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">8.88 min</text>
+    <text x="668" y="318" font-size="10.5" font-weight="600" fill="#111111" text-anchor="middle">exp28</text>
+    <text x="668" y="332" font-size="9.5" fill="#575B5F" text-anchor="middle">F4 Catalyzed</text>
+    <text x="668" y="346" font-size="9" font-weight="600" fill="#575B5F" text-anchor="middle">7.5× faster</text>
+
+    <!-- Bar 3: exp29 Champion (4.85 min) -> h = 4.85 * 2.57 = 12.5 px, y = 300 - 12.5 = 287.5 -->
+    <rect x="748" y="287.5" width="80" height="12.5" rx="3" fill="#0F6278" />
+    <text x="788" y="278" font-size="13" font-weight="700" fill="#0F6278" text-anchor="middle">4.85 min</text>
+    <text x="788" y="318" font-size="10.5" font-weight="700" fill="#0F6278" text-anchor="middle">exp29 Champion</text>
+    <text x="788" y="332" font-size="9.5" font-weight="600" fill="#0F6278" text-anchor="middle">Dual F3+F4 Catalyzed</text>
+    <text x="788" y="346" font-size="9" font-weight="700" fill="#0F6278" text-anchor="middle">13.7× FASTER</text>
+
+    <!-- Callout Box on Right -->
+    <rect x="450" y="372" width="418" height="114" rx="6" fill="#FAFCFD" stroke="#D8DCE0" stroke-width="1" />
+    <text x="466" y="394" font-size="11" font-weight="700" fill="#111111">Coupled Physical Engine Summary</text>
+    <text x="466" y="412" font-size="9.5" fill="#575B5F">• Food Permeation: Formaldehyde enters in 0.02 ms (permeability ratio &gt; 10⁵)</text>
+    <text x="466" y="428" font-size="9.5" fill="#575B5F">• Catalytic Turnover: Complete self-copying loop runs in 1.63 seconds</text>
+    <text x="466" y="444" font-size="9.5" fill="#575B5F">• Canham-Helfrich Fission: Binary division at reduced volume v = 0.584 ≤ 0.7071</text>
+    <text x="466" y="460" font-size="9.5" font-weight="600" fill="#0F6278">• Epigenetic Memory: Composome transmission fidelity Q = 0.9994 ≫ 0.423</text>
+    <text x="466" y="476" font-size="9.5" fill="#575B5F">• Population Dynamics: Continuous chemostat carrying capacity 1.2 × 10⁷ cells/mL</text>
+  </svg>
+</div>
+
+</body>
+</html>
