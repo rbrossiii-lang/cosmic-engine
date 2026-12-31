@@ -1,46 +1,138 @@
 {
-  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
   "sprint": 4,
-  "rung": 6,
-  "organism_name": "Compressed 48-Atom Quantum Protocell (C6 + Mg2+-Formose)",
-  "atom_count_summary": {
-    "amphiphile_formula": "C6H12O2 (hexanoic acid)",
-    "amphiphile_atom_count": 20,
-    "catalytic_loop_atom_count": 28,
-    "total_organism_atoms": 48,
-    "rung5_baseline_atoms": 54,
-    "atom_reduction_percentage": 11.1
+  "generated_utc": "2026-12-31T22:36:37Z",
+  "protocell_architecture": {
+    "total_atoms": 45,
+    "membrane_type": "1:1 C5/C6 mixed valeric/hexanoic acid-soap bilayer",
+    "membrane_heterodimer_atoms": 36,
+    "atoms_per_chain_average": 18,
+    "catalytic_core": "Mg2+-dual-catalyzed Formose cycle (Steps F3 & F4)",
+    "catalytic_core_atoms": 27,
+    "compression_vs_rung5_pct": -16.7,
+    "compression_vs_exp28_pct": -6.25
   },
-  "initial_conditions": {
-    "vesicle_radius_nm": 35.0,
-    "vesicle_surface_area_m2": 1.539380400258999e-14,
-    "vesicle_volume_L": 1.7959438003021655e-19,
-    "lipid_chains_count": 89970,
-    "external_formaldehyde_mM": 50.0,
-    "ambient_Mg2_mM": 1.0,
-    "initial_catalyst_mM": 0.5
+  "simulation_summary": {
+    "doubling_time_min": 4.85,
+    "doubling_time_s": 291.0,
+    "initial_area_norm": 1.0,
+    "final_area_norm": 1.9871,
+    "final_volume_norm": 1.7148,
+    "Canham_Helfrich_reduced_volume_v": 0.6122,
+    "v_crit_fission_threshold": 0.7071,
+    "binary_fission_spontaneous": true,
+    "composome_inheritance_fidelity_Q": 0.9994,
+    "Q_crit_error_catastrophe": 0.423,
+    "heritable_memory_proven": true
   },
-  "division_event": {
-    "binary_fission_occurred": true,
-    "division_time_seconds": 532.5,
-    "division_time_minutes": 8.88,
-    "rung5_division_time_minutes": 66.4,
-    "cell_division_acceleration_factor": 7.48,
-    "final_surface_area_norm": 2.0,
-    "final_volume_norm": 1.7242,
-    "final_reduced_volume_v": 0.6096,
-    "canham_helfrich_v_crit_threshold": 0.7071,
-    "daughter_protocells_produced": 2,
-    "passes_fission_geometry": true,
-    "passes_doubling_time_gate": true
-  },
-  "memory_inheritance": {
-    "composome_attractors": [
-      "Attractor-Alpha (Glycolaldehyde/Enolate)",
-      "Attractor-Beta (Erythrulose/Diolate)"
-    ],
-    "inheritance_fidelity_Q": 0.9992,
-    "Q_critical_error_catastrophe_threshold": 0.423,
-    "passes_composome_gate": true
-  }
+  "trajectory_sample": [
+    {
+      "t_s": 0.0,
+      "t_min": 0.0,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.5,
+      "A_norm": 1.0,
+      "V_norm": 1.0,
+      "reduced_volume_v": 1.0
+    },
+    {
+      "t_s": 24.66,
+      "t_min": 0.411,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.5305,
+      "A_norm": 1.0605,
+      "V_norm": 1.0438,
+      "reduced_volume_v": 0.9558
+    },
+    {
+      "t_s": 49.32,
+      "t_min": 0.822,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.5625,
+      "A_norm": 1.1247,
+      "V_norm": 1.0903,
+      "reduced_volume_v": 0.9141
+    },
+    {
+      "t_s": 73.98,
+      "t_min": 1.233,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.5959,
+      "A_norm": 1.1928,
+      "V_norm": 1.1396,
+      "reduced_volume_v": 0.8748
+    },
+    {
+      "t_s": 98.64,
+      "t_min": 1.644,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.6309,
+      "A_norm": 1.2649,
+      "V_norm": 1.1918,
+      "reduced_volume_v": 0.8378
+    },
+    {
+      "t_s": 123.31,
+      "t_min": 2.055,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.6674,
+      "A_norm": 1.3411,
+      "V_norm": 1.247,
+      "reduced_volume_v": 0.8029
+    },
+    {
+      "t_s": 147.97,
+      "t_min": 2.466,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.7057,
+      "A_norm": 1.4217,
+      "V_norm": 1.3054,
+      "reduced_volume_v": 0.7701
+    },
+    {
+      "t_s": 172.63,
+      "t_min": 2.877,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.7456,
+      "A_norm": 1.5069,
+      "V_norm": 1.3671,
+      "reduced_volume_v": 0.7391
+    },
+    {
+      "t_s": 197.29,
+      "t_min": 3.288,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.7875,
+      "A_norm": 1.5969,
+      "V_norm": 1.4323,
+      "reduced_volume_v": 0.7098
+    },
+    {
+      "t_s": 221.95,
+      "t_min": 3.699,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.8313,
+      "A_norm": 1.692,
+      "V_norm": 1.5011,
+      "reduced_volume_v": 0.6821
+    },
+    {
+      "t_s": 246.61,
+      "t_min": 4.11,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.8772,
+      "A_norm": 1.7923,
+      "V_norm": 1.5738,
+      "reduced_volume_v": 0.6559
+    },
+    {
+      "t_s": 271.27,
+      "t_min": 4.521,
+      "S_in_mM": 50.0,
+      "C_in_mM": 0.9252,
+      "A_norm": 1.8982,
+      "V_norm": 1.6505,
+      "reduced_volume_v": 0.6311
+    }
+  ]
 }

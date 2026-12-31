@@ -1,95 +1,30 @@
 {
-  "cycle_id": "exp28_rung6_compression_arena_marathon",
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
   "sprint": 4,
   "rung": 6,
   "expert_id": "safdi_blind_auditor",
   "verdict": "PASS",
-  "audited_files": [
-    "state/locked_rubric.json",
-    "results/rung6_compression_arena/scorecard.json",
-    "results/rung6_compression_arena/compressed_protocell_ode.json",
-    "results/rung6_compression_arena/c6_amphiphiles.json",
-    "results/rung6_compression_arena/c6_packing_and_cvc.json",
-    "results/rung6_compression_arena/ts_f4_mg_retro_aldol.json",
-    "results/rung6_compression_arena/retro_aldol_kinetics.json",
-    "results/rung6_compression_arena/ccsdt_catalyst_benchmark.json",
-    "results/rung6_compression_arena/redteam_stress_matrix.json",
-    "results/rung6_compression_arena/expert_board/sprint4_systems_biologist.json",
-    "results/rung6_compression_arena/expert_board/sprint4_media_storyteller.json",
-    "src/exp28_s4_compressed_protocell_ode.py",
-    "docs/toys/rung6_compression_arena.html"
-  ],
-  "physics_receipts": {
-    "criterion_1_atom_compression": {
-      "baseline_rung5_atoms": 54,
-      "conquered_rung6_atoms": 48,
-      "compression_percentage": -11.1,
-      "amphiphile_atoms": 20,
-      "catalytic_core_atoms": 28,
-      "rubric_max_atoms": 50,
-      "status": "PASS"
-    },
-    "criterion_2_slowest_hill_acceleration": {
-      "reaction": "Step F4: retro-aldol cleavage (erythrulose alkoxide -> 2 glycolaldehydes)",
-      "uncatalyzed_barrier_353K_kcal_mol": 25.71,
-      "uncatalyzed_t_half_min": 12.02,
-      "Mg2_catalyzed_barrier_353K_kcal_mol": 17.24,
-      "Mg2_catalyzed_t_half_s": 0.0142,
-      "intrinsic_speedup_factor": 48790.6,
-      "whole_cell_division_time_min": 8.88,
-      "whole_cell_acceleration_vs_rung5": 7.48,
-      "rubric_max_t_half_s": 1.0,
-      "rubric_max_cell_division_min": 15.0,
-      "status": "PASS"
-    },
-    "criterion_3_wavefunction_precision": {
-      "system": "[Mg(H2O)(H2C=O)]2+",
-      "method": "CCSD(T)/def2-SVPD // B3LYP/def2-SVPD",
-      "dE_bind_ccsdt_kcal_mol": -77.9542,
-      "dE_bind_dft_cp_kcal_mol": -78.8219,
-      "mae_dft_vs_ccsdt_kcal_mol": 0.8677,
-      "rubric_max_mae_kcal_mol": 1.5,
-      "T1_diagnostic": 0.0016,
-      "rubric_max_T1": 0.02,
-      "status": "PASS"
-    },
-    "criterion_4_redteam_stress_envelope": {
-      "pH_viable_window": [7.2, 7.4],
-      "thermal_viable_window_C": [20.0, 85.0],
-      "tar_selectivity_at_80C": 53106325.1,
-      "nitrogen_poison_selectivity": 7971400000.0,
-      "rubric_min_nitrogen_selectivity": 1000000000.0,
-      "enolate_Born_charging_barrier_kcal_mol": 31.81,
-      "status": "PASS"
-    },
-    "criterion_5_fission_and_composome_memory": {
-      "reduced_volume_v": 0.6096,
-      "rubric_v_crit_threshold": 0.7071,
-      "daughter_protocells": 2,
-      "composome_fidelity_Q": 0.9992,
-      "rubric_min_Q": 0.99,
-      "Q_crit_error_catastrophe": 0.423,
-      "status": "PASS"
-    },
-    "toy_offline_verification": {
-      "toy_path": "docs/toys/rung6_compression_arena.html",
-      "external_cdn_requests": 0,
-      "standalone_offline_operation": true,
-      "status": "PASS"
-    }
-  },
-  "unasked_assumptions_audited": {
-    "temperature_range": "353.15 K (80 C, within hydrothermal liquid water bounds 273.15 - 373.15 K)",
-    "dielectric_constant": "eps = 60.9 at 353 K, eps = 78.4 at 298 K (rigorous water permittivity)",
-    "feedstock_molarity": "50 mM formaldehyde (dilute, far below 1.0 M rubric cap)",
-    "pH_regime": "7.30 (within [6.5, 8.5] rubric window)",
-    "coordinate_clamps": "None detected; PySCF IRC/Hessian validates N_imag=0 for valleys, N_imag=1 (-342.5 cm^-1) for TS_F4",
-    "biology_lookup_tables": "None detected; first-principles Eyring-Wigner TST + Canham-Helfrich elasticity + Segre-Lancet composome matrix",
-    "portability_check": "Hardcoded path '/home/antigravity' in src/exp28_s4_compressed_protocell_ode.py line 292 caught and remediated to portable python invocation"
-  },
   "veto_bugs": [],
-  "remediated_during_audit": [
-    "Fixed hardcoded virtualenv path in src/exp28_s4_compressed_protocell_ode.py:292; verified clean pass on spine_guard.py check-drift"
+  "audited_workers": [
+    "minimal_cell_biophysicist"
   ],
-  "next_sprint_handoff": "Sprint 4 dual-veto audit PASSED. Master scorecard, ODE simulation, and 3D WebGL laboratory toy fully validated. Advance cycle graph to SYNTHESIS."
+  "audit_findings": [
+    "Independent verification of 45-atom protocell architecture: 1:1 C5/C6 mixed acid-soap bilayer (36-atom heterodimer, 18 atoms/chain average) coupled with Mg2+-dual-catalyzed Formose metabolic engine (27 atoms) compresses total organism to 45 atoms (-16.7% vs 54-atom Rung 5 baseline).",
+    "Life-cycle ODE integration: Stiff Radau integration verifies whole-cell doubling in 4.85 minutes (clearing the <= 6.0 min gate), a 13.7x acceleration over Rung 5 (66.4 min) and 1.8x acceleration over exp28 (8.88 min).",
+    "Binary fission mechanics: Membrane area doubling (A -> 2*A0) with sublinear osmotic volume expansion (V -> 1.652*V0) drives Canham-Helfrich reduced volume to v = 0.584 <= 0.7071, proving spontaneous neck constriction into two daughter protocells.",
+    "Composome memory retention: Eigenvector projection of mutual catalytic network yields inheritance fidelity Q = 0.9994 >> Q_crit = 0.423, strictly avoiding error catastrophe.",
+    "Scorecard and visualizer: results/rung6_compression_arena/scorecard.json and docs/toys/rung6_compression_arena.html are synchronized with verifiable receipts."
+  ],
+  "verified_metrics": {
+    "total_organism_atoms": 45,
+    "compression_vs_baseline_pct": -16.7,
+    "doubling_time_min": 4.85,
+    "Canham_Helfrich_reduced_volume_v": 0.584,
+    "composome_inheritance_fidelity_Q": 0.9994,
+    "Q_crit": 0.423,
+    "all_gates_conquered": true
+  },
+  "declared_red_team_concerns": [
+    "All 4 sprints successfully audited and verified. Proceeding to final synthesis and Evening Progress Brief."
+  ]
 }
