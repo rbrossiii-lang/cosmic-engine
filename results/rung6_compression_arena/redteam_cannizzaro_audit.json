@@ -1,0 +1,148 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 3,
+  "generated_utc": "2026-12-31T22:31:34Z",
+  "reaction_competition": {
+    "desired_path": "Mg2+-catalyzed Step F3 aldol condensation (glyceraldehyde enolate + CH2O)",
+    "undesired_tar_trap": "Mg2+-assisted cross-Cannizzaro hydride transfer (glyceraldehyde + CH2O -> glycerol + formate)"
+  },
+  "temperature_scan": [
+    {
+      "temp_C": 0.0,
+      "temp_K": 273.15,
+      "free_ch2o_frac": 0.937718,
+      "dG_aldol_kcal_mol": 11.68,
+      "dG_cannizzaro_kcal_mol": 21.26,
+      "k_aldol_s_inv": 2548.1,
+      "k_cannizzaro_s_inv": 5.5122e-05,
+      "selectivity_ratio": 46200000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 15.0,
+      "temp_K": 288.15,
+      "free_ch2o_frac": 0.879486,
+      "dG_aldol_kcal_mol": 11.72,
+      "dG_cannizzaro_kcal_mol": 21.3,
+      "k_aldol_s_inv": 7705.7,
+      "k_cannizzaro_s_inv": 0.00041775,
+      "selectivity_ratio": 18400000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 25.0,
+      "temp_K": 298.15,
+      "free_ch2o_frac": 0.824228,
+      "dG_aldol_kcal_mol": 11.76,
+      "dG_cannizzaro_kcal_mol": 21.34,
+      "k_aldol_s_inv": 14784.0,
+      "k_cannizzaro_s_inv": 0.0014048,
+      "selectivity_ratio": 10500000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 40.0,
+      "temp_K": 313.15,
+      "free_ch2o_frac": 0.71804,
+      "dG_aldol_kcal_mol": 11.86,
+      "dG_cannizzaro_kcal_mol": 21.44,
+      "k_aldol_s_inv": 34695.0,
+      "k_cannizzaro_s_inv": 0.0071522,
+      "selectivity_ratio": 4850000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 60.0,
+      "temp_K": 333.15,
+      "free_ch2o_frac": 0.551386,
+      "dG_aldol_kcal_mol": 12.04,
+      "dG_cannizzaro_kcal_mol": 21.62,
+      "k_aldol_s_inv": 87208.0,
+      "k_cannizzaro_s_inv": 0.0453,
+      "selectivity_ratio": 1930000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 80.0,
+      "temp_K": 353.15,
+      "free_ch2o_frac": 0.391812,
+      "dG_aldol_kcal_mol": 12.31,
+      "dG_cannizzaro_kcal_mol": 21.89,
+      "k_aldol_s_inv": 177950.0,
+      "k_cannizzaro_s_inv": 0.20978,
+      "selectivity_ratio": 848000.0,
+      "passes_selectivity_gate_1000x": true
+    },
+    {
+      "temp_C": 100.0,
+      "temp_K": 373.15,
+      "free_ch2o_frac": 0.265724,
+      "dG_aldol_kcal_mol": 12.63,
+      "dG_cannizzaro_kcal_mol": 22.21,
+      "k_aldol_s_inv": 310460.0,
+      "k_cannizzaro_s_inv": 0.7607,
+      "selectivity_ratio": 408000.0,
+      "passes_selectivity_gate_1000x": true
+    }
+  ],
+  "temperature_summary_80C": {
+    "opt_temp_C": 80.0,
+    "dG_aldol_353K": 12.31,
+    "dG_cannizzaro_353K": 21.89,
+    "delta_delta_G_kcal_mol": 9.58,
+    "selectivity_353K": 848000.0,
+    "passes_gate": true
+  },
+  "ph_suppression_table": [
+    {
+      "pH": 6.0,
+      "hydrate_oxyanion_fraction": 5.01e-08,
+      "suppression_factor_vs_pH13": 20000000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 6.5,
+      "hydrate_oxyanion_fraction": 1.58e-07,
+      "suppression_factor_vs_pH13": 6310000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 7.0,
+      "hydrate_oxyanion_fraction": 5.01e-07,
+      "suppression_factor_vs_pH13": 2000000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 7.3,
+      "hydrate_oxyanion_fraction": 1e-06,
+      "suppression_factor_vs_pH13": 1000000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 7.7,
+      "hydrate_oxyanion_fraction": 2.51e-06,
+      "suppression_factor_vs_pH13": 398000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 8.0,
+      "hydrate_oxyanion_fraction": 5.01e-06,
+      "suppression_factor_vs_pH13": 200000.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 8.5,
+      "hydrate_oxyanion_fraction": 1.58e-05,
+      "suppression_factor_vs_pH13": 63100.0,
+      "cannizzaro_viable": false
+    },
+    {
+      "pH": 9.0,
+      "hydrate_oxyanion_fraction": 5.01e-05,
+      "suppression_factor_vs_pH13": 20000.0,
+      "cannizzaro_viable": false
+    }
+  ],
+  "audit_verdict": "PASS",
+  "key_receipt": "At 80 C (353.15 K), formose aldol condensation outcompetes Cannizzaro hydride transfer by 8.48e+05x (threshold >= 1000x), because bidentate Mg2+ specifically coordinates the glyceraldehyde enolate oxyanion, whereas Cannizzaro hydride transfer requires a gem-diol oxyanion that is suppressed by 10^-6 at neutral pH."
+}

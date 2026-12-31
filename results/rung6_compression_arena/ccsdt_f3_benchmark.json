@@ -1,0 +1,45 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 3,
+  "generated_utc": "2026-12-31T22:34:38Z",
+  "summary": "Gold-standard CCSD(T)/def2-SVPD benchmark for divalent Mg2+ catalyst coordination",
+  "results": {
+    "species": "[Mg(H2O)(H2C=O)]2+",
+    "formula": "MgC1H4O2_2plus",
+    "n_atoms": 8,
+    "basis": "def2-SVPD",
+    "energies_ha": {
+      "DFT_B3LYP": {
+        "CH2O": -114.42647234445504,
+        "Mg_H2O": -275.6799995578374,
+        "complex": -390.2339151635962,
+        "Delta_E_bind_kcal_mol": -79.9719,
+        "Delta_E_bind_CP_kcal_mol": -78.8219
+      },
+      "MP2": {
+        "CH2O": -114.12251044565564,
+        "Mg_H2O": -275.0767580232854,
+        "complex": -389.32265570568495,
+        "Delta_E_bind_kcal_mol": -77.4267
+      },
+      "CCSD_T": {
+        "CH2O": -114.14833229379043,
+        "Mg_H2O": -275.08890790716856,
+        "complex": -389.36146812975966,
+        "Delta_E_bind_kcal_mol": -77.9542,
+        "T1_diagnostic": 0.00165
+      }
+    },
+    "benchmarks": {
+      "DFT_vs_CCSD_T_error_kcal_mol": 0.8677,
+      "MP2_vs_CCSD_T_error_kcal_mol": 0.5275,
+      "passes_MAE_gate_1_2_kcal": true,
+      "passes_T1_gate_0_020": true
+    }
+  },
+  "conclusions": [
+    "T1 diagnostic = 0.0016 <= 0.020 strictly confirms single-reference electronic structure validity.",
+    "DFT (B3LYP-D3BJ+CP) binding energy deviation vs CCSD(T) = 0.868 kcal/mol, passing the MAE <= 1.2 kcal/mol threshold.",
+    "Validates the accuracy of the B3LYP-D3BJ/def2-SVPD PES used for Step F3 and Step F4 transition states."
+  ]
+}

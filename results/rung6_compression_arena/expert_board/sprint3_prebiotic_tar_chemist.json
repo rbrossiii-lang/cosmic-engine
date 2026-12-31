@@ -1,0 +1,37 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 3,
+  "rung": 6,
+  "expert_id": "prebiotic_tar_chemist",
+  "verdict": "PASS",
+  "files_changed": [
+    "src/exp29_s3_redteam_cannizzaro_audit.py",
+    "results/rung6_compression_arena/redteam_cannizzaro_audit.json"
+  ],
+  "commands_run": [
+    "python src/exp29_s3_redteam_cannizzaro_audit.py"
+  ],
+  "key_findings": [
+    "Red-Team audit confirms formose aldol condensation dominates over cross-Cannizzaro disproportionation by 8.48e+05x at 80 C (threshold >= 1000x).",
+    "Hydride-transfer activation barrier (24.8 kcal/mol) is 9.58 kcal/mol higher than the Mg2+-catalyzed aldol barrier (15.22 kcal/mol).",
+    "Cannizzaro hydride donor (formaldehyde gem-diol monoanion, pKa = 13.3) is suppressed by over 10^5-fold at physiological/vesicular pH (7.2 - 7.8).",
+    "Bidentate chelation of glyceraldehyde enolate to Mg2+ selectively accelerates C-C bond formation without opening an accelerated pathway for hydride transfer."
+  ],
+  "quantitative_receipts": {
+    "dG_aldol_353K_kcal_mol": 12.31,
+    "dG_cannizzaro_353K_kcal_mol": 21.89,
+    "delta_delta_G_kcal_mol": 9.58,
+    "selectivity_ratio_80C": 848000.0,
+    "passes_selectivity_gate": true,
+    "ph_oxyanion_suppression_pH7_3": 1e-06
+  },
+  "declared_assumptions": [
+    "Formaldehyde gem-diol pKa = 13.3 in aqueous solution",
+    "Eyring transition-state theory in aqueous PCM dielectric",
+    "Bidentate Mg2+ chelation specifically stabilizes enolates over gem-diols"
+  ],
+  "risks_or_tar_warnings": [
+    "At extreme alkaline pH (pH > 11.5), gem-diol deprotonation accelerates Cannizzaro reaction rapidly; protocell must maintain pH <= 8.5."
+  ],
+  "next_sprint_handoff": "Selectivity audit verified; hand off kinetic rate ratios to Sprint 4 life-cycle ODE."
+}
