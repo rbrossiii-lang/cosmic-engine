@@ -1,0 +1,48 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 8,
+  "species": "TS_F3_Mg_IRC",
+  "method": "PySCF DF-B3LYP/def2-SVP/IEF-PCM(eps=60.9)",
+  "ts_energy_ha": -808.718086,
+  "fwd_barrier_drop_kcal_mol": 30.56,
+  "bwd_barrier_drop_kcal_mol": -7.33,
+  "irc_connected": true,
+  "nodes": [
+    {
+      "name": "tetrose_product_complex",
+      "d_C_C_A": 1.55,
+      "direction": "forward",
+      "E_hartree": -808.5313830470654,
+      "delta_E_vs_ts_kcal_mol": 117.16
+    },
+    {
+      "name": "forward_descent",
+      "d_C_C_A": 1.8,
+      "direction": "forward",
+      "E_hartree": -808.6693898460413,
+      "delta_E_vs_ts_kcal_mol": 30.56
+    },
+    {
+      "name": "transition_state_hilltop",
+      "d_C_C_A": 2.05,
+      "direction": "ts",
+      "E_hartree": -808.7180857602095,
+      "delta_E_vs_ts_kcal_mol": 0.0
+    },
+    {
+      "name": "backward_descent",
+      "d_C_C_A": 2.35,
+      "direction": "backward",
+      "E_hartree": -808.7297675847536,
+      "delta_E_vs_ts_kcal_mol": -7.33
+    },
+    {
+      "name": "reactant_complex",
+      "d_C_C_A": 2.7,
+      "direction": "backward",
+      "E_hartree": -808.7233102062419,
+      "delta_E_vs_ts_kcal_mol": -3.28
+    }
+  ],
+  "verified_utc": "2026-12-31T22:59:23Z"
+}

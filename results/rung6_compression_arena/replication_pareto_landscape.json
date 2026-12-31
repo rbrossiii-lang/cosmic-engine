@@ -1,0 +1,642 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 8,
+  "worker": "water_kinetics_physicist",
+  "mg_concentrations_tested_mM": [
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0
+  ],
+  "chain_lengths_tested": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "total_conditions": 54,
+  "viable_conditions": 48,
+  "viability_fraction": 0.889,
+  "optimal_point": {
+    "chain_length": "1:1 C5/C6 (mean 5.5)",
+    "mg_conc_mM": 5.0,
+    "t_doubling_min": 4.85,
+    "fidelity_Q": 0.9994,
+    "status": "global_pareto_optimum"
+  },
+  "grid": [
+    [
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 28.84,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.3465,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 15.34,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.6514,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 7.24,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 4.54,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 3.19,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 2.38,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 2.11,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 1.98,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 5,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 1.9,
+        "cvc_mM": 199.53,
+        "permeability_factor": 1.405,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      }
+    ],
+    [
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 29.17,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.3426,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 15.67,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.6376,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 7.57,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 4.87,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 3.52,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 2.71,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 2.44,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 2.31,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 6,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 2.23,
+        "cvc_mM": 79.43,
+        "permeability_factor": 0.712,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      }
+    ],
+    [
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 29.83,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.335,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 16.33,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.612,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 8.23,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 5.53,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 4.18,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 3.37,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 3.1,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 2.97,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 7,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 2.89,
+        "cvc_mM": 31.62,
+        "permeability_factor": 0.361,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      }
+    ],
+    [
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 31.13,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.3211,
+        "viable": false,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 17.63,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.567,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 9.53,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 6.83,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 5.48,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 4.67,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 4.4,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 4.26,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 8,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 4.18,
+        "cvc_mM": 12.59,
+        "permeability_factor": 0.183,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.9994,
+        "viable": false,
+        "limiting_factor": "diffusion"
+      }
+    ],
+    [
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 33.69,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.2967,
+        "viable": false,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 20.19,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.4951,
+        "viable": true,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 12.09,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.8269,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 9.39,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 8.04,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 7.23,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 6.96,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 6.82,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.9994,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 9,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 6.74,
+        "cvc_mM": 5.01,
+        "permeability_factor": 0.093,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.9994,
+        "viable": false,
+        "limiting_factor": "diffusion"
+      }
+    ],
+    [
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 0.1,
+        "t_doubling_min": 38.74,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 0.079,
+        "fidelity_Q": 0.258,
+        "viable": false,
+        "limiting_factor": "kinetics"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 0.2,
+        "t_doubling_min": 25.24,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 0.15,
+        "fidelity_Q": 0.396,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 0.5,
+        "t_doubling_min": 17.14,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 0.326,
+        "fidelity_Q": 0.5832,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 1.0,
+        "t_doubling_min": 14.44,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 0.536,
+        "fidelity_Q": 0.6922,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 2.0,
+        "t_doubling_min": 13.09,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 0.789,
+        "fidelity_Q": 0.7636,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 5.0,
+        "t_doubling_min": 12.28,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 1.103,
+        "fidelity_Q": 0.814,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 10.0,
+        "t_doubling_min": 12.01,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 1.271,
+        "fidelity_Q": 0.8323,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 20.0,
+        "t_doubling_min": 11.87,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 1.376,
+        "fidelity_Q": 0.8418,
+        "viable": true,
+        "limiting_factor": "diffusion"
+      },
+      {
+        "chain_length": 10,
+        "mg_conc_mM": 50.0,
+        "t_doubling_min": 11.79,
+        "cvc_mM": 2.0,
+        "permeability_factor": 0.047,
+        "f3_rate_s_minus_1": 1.448,
+        "fidelity_Q": 0.8476,
+        "viable": false,
+        "limiting_factor": "diffusion"
+      }
+    ]
+  ]
+}

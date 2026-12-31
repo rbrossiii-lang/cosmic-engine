@@ -1,0 +1,16 @@
+{
+  "cycle_id": "exp29_rung6_dual_catalysis_marathon",
+  "sprint": 8,
+  "verdict": "PASS",
+  "audit_summary": "Sprint 8 ab initio IRC connectivity and 2D replication Pareto landscape audited and verified: MEP connects TS_F3_Mg hilltop (d = 2.05 A, E = -808.718086 Ha) to reactant complex (d = 2.70 A) and forward tetrose product complex with exact 627.5095 kcal/mol/Ha unit conversion and 22-atom [Mg(H2O)2(C3H5O3)(CH2O)]+ charge +1 conservation. 2D replication Pareto landscape verifies 48/54 viable conditions with 1:1 C5/C6 bilayer at 5.0 mM Mg2+ as global Pareto optimum (doubling time 4.85 min, Q = 0.9994) while respecting >20 mM curd precipitation bounds. Hardcoded machine paths removed from src/; spine_guard check-drift and self-test (7/7 canary tests) passed cleanly.",
+  "veto_bugs": [],
+  "checks_passed": {
+    "irc_path_connectivity_valid": true,
+    "saddle_point_topology_consistent": true,
+    "pareto_landscape_physics_sound": true,
+    "no_hardcoded_paths_in_src": true,
+    "unit_conversions_accurate": true,
+    "spine_guard_drift_passed": true,
+    "spine_guard_selftest_passed": true
+  }
+}
